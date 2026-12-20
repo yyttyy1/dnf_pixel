@@ -1,0 +1,30 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / 编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+bin/
+obj/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 注意：docs/ 下的设计文档需要纳入版本管理，不忽略 .docx
