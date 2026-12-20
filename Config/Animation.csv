@@ -1,0 +1,6 @@
+﻿Id,Frames,FrameMs,Loop,Note
+idle,swordsman_idle,1000,1,待机
+walk,swordsman_walk_0|swordsman_walk_1|swordsman_walk_2|swordsman_walk_3,110,1,走路循环4帧
+atk_windup,swordsman_atk_windup,200,0,普攻-起手
+atk_strike,swordsman_atk_strike,140,0,普攻-挥砍（命中事件在这一段）
+atk_recovery,swordsman_atk_recovery,180,0,普攻-收招

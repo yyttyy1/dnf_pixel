@@ -28,3 +28,9 @@ __pycache__/
 venv/
 
 # 注意：docs/ 下的设计文档需要纳入版本管理，不忽略 .docx
+
+# .agents/：逐日日志、备份、临时文件只留本地；MEMORY.md、交接、技能入库
+/.agents/memory/*
+!/.agents/memory/MEMORY.md
+/.agents/backups/
+/.agents/tmp/

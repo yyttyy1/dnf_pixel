@@ -35,4 +35,17 @@
 
 ## 开发
 
-仓库初始化中，技术栈与构建方式待定。
+### 配置表与导表
+
+`Config/` 放 CSV 源表（`Animation` / `Skill` / `SkillSegment` / `SkillEvent`），`Tools/export-config.mjs` 负责校验并导出到 `prototype/data/`（`config.json` + `config.js`）。
+
+```powershell
+node Tools/export-config.mjs            # 校验并导出
+node Tools/export-config.mjs --check    # 只校验，不写文件
+```
+
+字段说明、枚举与校验规则见 [`Config/README.md`](Config/README.md)。
+
+### 原型
+
+`prototype/` 放 1.0 游戏原型（待开工），运行时配置在 `prototype/data/`。

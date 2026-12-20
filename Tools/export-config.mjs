@@ -1,0 +1,396 @@
+#!/usr/bin/env node
+/**
+ * Tools/export-config.mjs
+ * 配置表导出：Config/*.csv → prototype/data/config.json + config.js
+ *
+ * 用法：
+ *   node Tools/export-config.mjs            导出
+ *   node Tools/export-config.mjs --check    只校验，不写文件
+ *
+ * 规则（沿用 CollectionSand 导表惯例）：
+ *   - 表头必须按顺序匹配
+ *   - Id 唯一、枚举/数值范围/引用完整性全部校验
+ *   - 任何校验失败 → 打印原因、exit 1、不覆盖已有导出结果
+ *   - 校验全部通过后一次性写出
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const CONFIG_DIR = path.join(ROOT, 'Config');
+const OUT_DIR = path.join(ROOT, 'prototype', 'data');
+const CHECK_ONLY = process.argv.includes('--check');
+
+class TableError extends Error {}
+function fail(message) { throw new TableError(message); }
+
+/* ============================ CSV 解析 ============================ */
+
+function parseCsv(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+  let line = 1;
+  let rowStartLine = 1;
+
+  const pushRow = () => {
+    row.push(field);
+    field = '';
+    // 过滤纯空行
+    if (!(row.length === 1 && row[0].trim() === '')) {
+      rows.push({ fields: row, line: rowStartLine });
+    }
+    row = [];
+  };
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 1; }
+        else inQuotes = false;
+      } else {
+        field += ch;
+        if (ch === '\n') line += 1;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r') {
+      // 忽略 CR，按 LF 换行
+    } else if (ch === '\n') {
+      pushRow();
+      line += 1;
+      rowStartLine = line;
+    } else {
+      field += ch;
+    }
+  }
+  if (field !== '' || row.length > 0) pushRow();
+  return rows;
+}
+
+/* ============================ 表加载与取值 ============================ */
+
+function loadTable(file, headers) {
+  const full = path.join(CONFIG_DIR, file);
+  if (!fs.existsSync(full)) fail(`找不到配置表: Config/${file}`);
+  const raw = fs.readFileSync(full, 'utf8');
+  const rows = parseCsv(raw);
+  if (rows.length === 0) fail(`Config/${file} 是空表（至少需要表头）`);
+
+  const head = rows[0].fields.map((s) => s.trim());
+  if (head.length !== headers.length || head.some((h, i) => h !== headers[i])) {
+    fail(
+      `Config/${file} 表头必须按顺序为：\n    期望：${headers.join(',')}\n    实际：${head.join(',')}`
+    );
+  }
+
+  const out = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    const ctx = `Config/${file} 第 ${r.line} 行`;
+    if (r.fields.length !== headers.length) {
+      fail(`${ctx}：列数 ${r.fields.length}，应为 ${headers.length}（缺列或多列）`);
+    }
+    const obj = { __line: r.line };
+    headers.forEach((h, j) => { obj[h] = r.fields[j].trim(); });
+    out.push(obj);
+  }
+  return out;
+}
+
+function toNumber(value, ctx) {
+  if (!/^-?\d+(\.\d+)?$/.test(value)) fail(`${ctx}：应为数字，实际为 "${value}"`);
+  return Number(value);
+}
+
+function toInt(value, ctx) {
+  if (!/^-?\d+$/.test(value)) fail(`${ctx}：应为整数，实际为 "${value}"`);
+  return Number(value);
+}
+
+function toBool01(value, ctx) {
+  if (value === '1') return true;
+  if (value === '0') return false;
+  fail(`${ctx}：只能填 0 或 1，实际为 "${value}"`);
+}
+
+function toEnum(value, allowed, ctx) {
+  if (!allowed.includes(value)) fail(`${ctx}：只能填 ${allowed.join(' / ')}，实际为 "${value}"`);
+  return value;
+}
+
+function splitList(value) {
+  return value.split('|').map((s) => s.trim()).filter(Boolean);
+}
+
+/* ============================ 各表定义 ============================ */
+
+const ANIM_HEAD = ['Id', 'Frames', 'FrameMs', 'Loop', 'Note'];
+const SKILL_HEAD = ['Id', 'Name', 'Class', 'Kind', 'Cooldown', 'Mp', 'Charges', 'Target', 'Facing', 'MoveAllowed', 'Interruptible', 'Guard', 'OverrideSlots', 'Note'];
+const SEG_HEAD = ['SkillId', 'Index', 'Id', 'Anim', 'DurationScale', 'Carrier', 'Chain', 'CancelWindow'];
+const EVENT_HEAD = ['SkillId', 'SegmentIndex', 'Index', 'At', 'Type', 'Shape', 'SizeW', 'SizeH', 'OffsetX', 'OffsetY', 'Damage', 'HitstopMs', 'Active', 'Ref'];
+
+const KINDS = ['active', 'passive', 'buff', 'summon'];
+const TARGETS = ['direction', 'enemy', 'self', 'ground'];
+const FACINGS = ['cursor', 'target', 'input'];
+const CHAINS = ['next', 'end'];
+const EVENT_TYPES = ['hitbox', 'vfx', 'sfx', 'lunge', 'invuln', 'projectile'];
+const SHAPES = ['rect', 'circle'];
+
+/* ============================ 构建 ============================ */
+
+function buildAnimations() {
+  const rows = loadTable('Animation.csv', ANIM_HEAD);
+  const animations = {};
+  for (const r of rows) {
+    const ctx = `Config/Animation.csv 第 ${r.__line} 行`;
+    const id = r.Id;
+    if (!id) fail(`${ctx}：Id 不能为空`);
+    if (animations[id]) fail(`${ctx}：Id "${id}" 重复`);
+    const frames = splitList(r.Frames);
+    if (frames.length === 0) fail(`${ctx}：Frames 至少要有 1 帧（多帧用 | 分隔）`);
+    const frameMs = toNumber(r.FrameMs, `${ctx} FrameMs`);
+    if (frameMs <= 0) fail(`${ctx}：FrameMs 必须 > 0`);
+    const loop = toBool01(r.Loop, `${ctx} Loop`);
+    animations[id] = { frames, frameMs, loop };
+  }
+  return animations;
+}
+
+function buildSkills() {
+  const rows = loadTable('Skill.csv', SKILL_HEAD);
+  const skills = {};
+  for (const r of rows) {
+    const ctx = `Config/Skill.csv 第 ${r.__line} 行`;
+    const id = r.Id;
+    if (!id) fail(`${ctx}：Id 不能为空`);
+    if (skills[id]) fail(`${ctx}：Id "${id}" 重复`);
+    if (!r.Name) fail(`${ctx}：Name 不能为空`);
+    if (!r.Class) fail(`${ctx}：Class 不能为空`);
+    const kind = toEnum(r.Kind, KINDS, `${ctx} Kind`);
+    const cooldown = toNumber(r.Cooldown, `${ctx} Cooldown`);
+    if (cooldown < 0) fail(`${ctx}：Cooldown 不能为负`);
+    const mp = toNumber(r.Mp, `${ctx} Mp`);
+    if (mp < 0) fail(`${ctx}：Mp 不能为负`);
+    const charges = toInt(r.Charges, `${ctx} Charges`);
+    if (charges < 1) fail(`${ctx}：Charges 至少为 1`);
+    const target = toEnum(r.Target, TARGETS, `${ctx} Target`);
+    const facing = toEnum(r.Facing, FACINGS, `${ctx} Facing`);
+    const moveAllowed = toBool01(r.MoveAllowed, `${ctx} MoveAllowed`);
+    const interruptible = toBool01(r.Interruptible, `${ctx} Interruptible`);
+    const guard = toBool01(r.Guard, `${ctx} Guard`);
+    skills[id] = {
+      meta: { id, name: r.Name, class: r.Class, kind },
+      cost: { mp, cooldown, charges },
+      cast: { target, facing, moveAllowed, interruptible, guard },
+      segments: [],
+      overrideSlots: splitList(r.OverrideSlots),
+    };
+  }
+  return skills;
+}
+
+function buildSegments(skills) {
+  const rows = loadTable('SkillSegment.csv', SEG_HEAD);
+  const bySkill = {};
+  const seen = new Set();
+
+  for (const r of rows) {
+    const ctx = `Config/SkillSegment.csv 第 ${r.__line} 行`;
+    if (!skills[r.SkillId]) fail(`${ctx}：SkillId "${r.SkillId}" 不存在于 Skill.csv`);
+    const index = toInt(r.Index, `${ctx} Index`);
+    if (index < 1) fail(`${ctx}：Index 必须从 1 开始`);
+    const dupKey = `${r.SkillId}#${index}`;
+    if (seen.has(dupKey)) fail(`${ctx}：${r.SkillId} 的段序号 ${index} 重复`);
+    seen.add(dupKey);
+
+    if (!r.Id) fail(`${ctx}：Id（段名）不能为空`);
+    if (!r.Anim) fail(`${ctx}：Anim 不能为空`);
+    const durationScale = toNumber(r.DurationScale, `${ctx} DurationScale`);
+    if (durationScale <= 0) fail(`${ctx}：DurationScale 必须 > 0`);
+    if (!/^(actor|entity:[A-Za-z0-9_-]+)$/.test(r.Carrier)) {
+      fail(`${ctx}：Carrier 只能是 actor 或 entity:<id>，实际为 "${r.Carrier}"`);
+    }
+    const chain = toEnum(r.Chain, CHAINS, `${ctx} Chain`);
+    const cancelWindow = r.CancelWindow === '' ? 0 : toNumber(r.CancelWindow, `${ctx} CancelWindow`);
+    if (cancelWindow < 0) fail(`${ctx}：CancelWindow 不能为负`);
+    if (chain === 'next' && cancelWindow > 0) {
+      fail(`${ctx}：只有 Chain=end 的收尾段才能填 CancelWindow`);
+    }
+
+    (bySkill[r.SkillId] ||= []).push({
+      index,
+      id: r.Id,
+      anim: r.Anim,
+      durationScale,
+      carrier: r.Carrier,
+      events: [],
+      chain,
+      cancelWindow,
+    });
+  }
+
+  // 段序号必须从 1 连续，且每个技能至少 1 段
+  for (const skillId of Object.keys(skills)) {
+    const list = bySkill[skillId] || [];
+    if (list.length === 0) fail(`Skill "${skillId}" 没有任何段，至少需要 1 段（SkillSegment.csv）`);
+    list.sort((a, b) => a.index - b.index);
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].index !== i + 1) {
+        fail(`Skill "${skillId}" 的段序号必须从 1 连续递增，缺少序号 ${i + 1}`);
+      }
+    }
+    if (list[list.length - 1].chain !== 'end') {
+      fail(`Skill "${skillId}" 的最后一段（Index ${list.length}）Chain 必须为 end`);
+    }
+    skills[skillId].segments = list;
+  }
+  return bySkill;
+}
+
+function buildEvents(bySkill) {
+  const rows = loadTable('SkillEvent.csv', EVENT_HEAD);
+  const seen = new Set();
+
+  for (const r of rows) {
+    const ctx = `Config/SkillEvent.csv 第 ${r.__line} 行`;
+    if (!bySkill[r.SkillId]) fail(`${ctx}：SkillId "${r.SkillId}" 不存在于 SkillSegment.csv`);
+    const segIndex = toInt(r.SegmentIndex, `${ctx} SegmentIndex`);
+    const seg = bySkill[r.SkillId].find((s) => s.index === segIndex);
+    if (!seg) fail(`${ctx}：Skill "${r.SkillId}" 没有 SegmentIndex=${segIndex} 的段`);
+    const index = toInt(r.Index, `${ctx} Index`);
+    if (index < 1) fail(`${ctx}：Index 必须从 1 开始`);
+    const dupKey = `${r.SkillId}#${segIndex}#${index}`;
+    if (seen.has(dupKey)) fail(`${ctx}：同一段内事件序号 ${index} 重复`);
+    seen.add(dupKey);
+
+    const at = toNumber(r.At, `${ctx} At`);
+    if (at < 0 || at > 1) fail(`${ctx}：At 必须在 0~1 之间（段内归一化时间）`);
+    const type = toEnum(r.Type, EVENT_TYPES, `${ctx} Type`);
+    const active = toBool01(r.Active, `${ctx} Active`);
+
+    const ev = { index, at, type, active };
+
+    if (type === 'hitbox') {
+      ev.shape = toEnum(r.Shape, SHAPES, `${ctx} Shape（hitbox 必填）`);
+      const sizeW = toNumber(r.SizeW, `${ctx} SizeW`);
+      const sizeH = toNumber(r.SizeH, `${ctx} SizeH`);
+      if (sizeW <= 0 || sizeH <= 0) fail(`${ctx}：SizeW / SizeH 必须 > 0`);
+      const offsetX = toNumber(r.OffsetX, `${ctx} OffsetX`);
+      const offsetY = toNumber(r.OffsetY, `${ctx} OffsetY`);
+      const damage = toNumber(r.Damage, `${ctx} Damage`);
+      if (damage < 0) fail(`${ctx}：Damage 不能为负`);
+      const hitstopMs = r.HitstopMs === '' ? 0 : toNumber(r.HitstopMs, `${ctx} HitstopMs`);
+      if (hitstopMs < 0) fail(`${ctx}：HitstopMs 不能为负`);
+      Object.assign(ev, {
+        shape: ev.shape,
+        size: [sizeW, sizeH],
+        offset: [offsetX, offsetY],
+        damage,
+        hitstopMs,
+      });
+    }
+    if (r.Ref) ev.ref = r.Ref;
+
+    seg.events.push(ev);
+  }
+
+  // 段内事件按 Index 排序
+  for (const skillId of Object.keys(bySkill)) {
+    for (const seg of bySkill[skillId]) {
+      seg.events.sort((a, b) => a.index - b.index);
+    }
+  }
+}
+
+/* ============================ 汇总导出 ============================ */
+
+function buildConfig() {
+  const animations = buildAnimations();
+  const skills = buildSkills();
+  const bySkill = buildSegments(skills);
+  buildEvents(bySkill);
+
+  // 引用完整性：段引用的 Anim 必须存在；段 id 在技能内唯一
+  for (const skillId of Object.keys(skills)) {
+    const segIds = new Set();
+    for (const seg of skills[skillId].segments) {
+      if (!animations[seg.anim]) {
+        fail(`Skill "${skillId}" 的段 "${seg.id}" 引用了不存在的动画 "${seg.anim}"（Animation.csv）`);
+      }
+      if (segIds.has(seg.id)) fail(`Skill "${skillId}" 内段名 "${seg.id}" 重复`);
+      segIds.add(seg.id);
+    }
+  }
+
+  // 清理内部字段
+  for (const skillId of Object.keys(skills)) {
+    skills[skillId].segments = skills[skillId].segments.map((s) => ({
+      id: s.id,
+      anim: s.anim,
+      durationScale: s.durationScale,
+      carrier: s.carrier,
+      events: s.events.map(({ index, ...rest }) => rest),
+      chain: s.chain,
+      cancelWindow: s.cancelWindow,
+    }));
+  }
+
+  return { animations, skills };
+}
+
+/* ============================ 主流程 ============================ */
+
+function main() {
+  let config;
+  try {
+    config = buildConfig();
+  } catch (err) {
+    if (err instanceof TableError) {
+      console.error(`\n✗ 导表失败：\n  ${err.message}\n`);
+      process.exit(1);
+    }
+    throw err;
+  }
+
+  const jsonText = JSON.stringify(config, null, 2) + '\n';
+  const jsText =
+    '// 此文件由 Tools/export-config.mjs 从 Config/*.csv 自动生成，请勿手改。\n' +
+    'window.GAME_CONFIG = ' + JSON.stringify(config, null, 2) + ';\n';
+
+  const animCount = Object.keys(config.animations).length;
+  const skillCount = Object.keys(config.skills).length;
+  const segCount = Object.values(config.skills).reduce((n, s) => n + s.segments.length, 0);
+  const evCount = Object.values(config.skills).reduce(
+    (n, s) => n + s.segments.reduce((m, g) => m + g.events.length, 0),
+    0
+  );
+
+  if (CHECK_ONLY) {
+    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条`);
+    return;
+  }
+
+  try {
+    fs.mkdirSync(OUT_DIR, { recursive: true });
+    fs.writeFileSync(path.join(OUT_DIR, 'config.json'), jsonText, 'utf8');
+    fs.writeFileSync(path.join(OUT_DIR, 'config.js'), jsText, 'utf8');
+  } catch (err) {
+    console.error(`\n✗ 写出失败：${err.message}\n`);
+    process.exit(1);
+  }
+
+  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条`);
+  console.log('→ prototype/data/config.json（工具/服务端用）');
+  console.log('→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）');
+}
+
+main();
