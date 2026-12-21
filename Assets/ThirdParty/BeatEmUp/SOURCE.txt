@@ -1,0 +1,11 @@
+Source: https://github.com/HectorPulido/Beat-em-up-made-with-unity
+Commit: fa1fb3c3cd226fc2244ab8882a606c1accbc46c9
+Imported: 2026-12-21
+License: MIT; full original notice in LICENSE.txt
+
+Scope: seven unchanged C# files from Source/Assets/Scripts.
+No upstream artwork, prefabs, scenes, package manifest, ProjectSettings or Library imported.
+These are reference components, not connected to the current game scene.
+They still require upstream Animator states, event bindings and scene references.
+The upstream punch coroutine does not implement the project's configuration-driven skill timeline.
+Do not claim runtime gameplay integration from a successful compilation alone.
