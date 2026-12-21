@@ -3,9 +3,12 @@ window.GAME_CONFIG = {
   "animations": {
     "idle": {
       "frames": [
-        "swordsman_idle"
+        "swordsman_idle_0",
+        "swordsman_idle_1",
+        "swordsman_idle_2",
+        "swordsman_idle_3"
       ],
-      "frameMs": 1000,
+      "frameMs": 200,
       "loop": true
     },
     "walk": {

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剑魂 · 待机预览 | dnf_pixel</title>
+<style>
+  :root {
+    --bg: #10111a;
+    --panel: #181a26;
+    --line: #2a2d40;
+    --text: #e8eaf6;
+    --muted: #8c91ad;
+    --gold: #f2bc54;
+    --blue: #3f93e2;
+    --crimson: #c12f4e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #232742 0%, transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 28px 20px 48px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 24px; letter-spacing: 2px; font-weight: 700; }
+  h1 small { font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-left: 10px; font-weight: 400; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 12px; color: #cfd4ee; border: 1px solid var(--line);
+    background: #171927; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .chip b { color: var(--gold); font-weight: 600; }
+  .layout { display: grid; grid-template-columns: 420px 1fr; gap: 18px; align-items: stretch; }
+  .panel {
+    background: linear-gradient(180deg, #1a1c2b, #141622);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .stage-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .stage {
+    position: relative; width: 384px; height: 384px; border-radius: 10px; overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(70, 82, 140, .28), rgba(20, 22, 36, 0) 55%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 1px, transparent 1px 48px),
+      #151726;
+    border: 1px solid #252941;
+    cursor: pointer;
+  }
+  .stage .floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 58px;
+    background: linear-gradient(180deg, rgba(63, 147, 226, .10), rgba(16, 17, 26, .85));
+    border-top: 1px solid rgba(140, 160, 230, .18);
+  }
+  .stage .shadow {
+    position: absolute; left: 50%; bottom: 34px; width: 232px; height: 30px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, transparent 70%);
+  }
+  .stage img.sprite {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    width: 384px; height: 384px; image-rendering: pixelated; image-rendering: crisp-edges;
+    pointer-events: none; user-select: none;
+  }
+  .stage .hint { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: var(--muted); }
+  .toolbar { display: flex; gap: 8px; width: 100%; justify-content: center; }
+  button {
+    font: inherit; font-size: 12px; color: #dfe3fb; background: #1f2336; border: 1px solid #303550;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; transition: .15s;
+  }
+  button:hover { border-color: var(--gold); color: #fff; }
+  button.on { background: rgba(242, 188, 84, .14); border-color: var(--gold); color: var(--gold); }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .block-title { font-size: 12px; color: var(--muted); letter-spacing: 1px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  .block-title span { color: #b9bfe0; }
+  .scales { display: flex; gap: 18px; align-items: flex-end; padding: 8px 4px 2px; min-height: 214px; }
+  .scale-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scale-item .box {
+    display: flex; align-items: flex-end; justify-content: center;
+    background:
+      repeating-conic-gradient(rgba(255,255,255,.035) 0% 25%, transparent 0% 50%) 50% / 12px 12px,
+      #12131f;
+    border: 1px solid #262a41; border-radius: 8px; padding: 4px 8px 6px;
+  }
+  .scale-item img { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+  .scale-item em { font-style: normal; font-size: 11px; color: var(--muted); }
+  .strip { display: flex; gap: 10px; flex-wrap: wrap; }
+  .frame {
+    width: 128px; height: 128px; background: #12131f; border: 1px solid #262a41; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .frame img { width: 128px; height: 128px; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .frame b { position: absolute; left: 6px; top: 4px; font-size: 10px; color: var(--muted); font-weight: 400; }
+  .frame i { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #6d7394; font-style: normal; }
+  .notes { font-size: 12px; line-height: 1.8; color: #a7acd0; margin: 0; padding-left: 18px; }
+  .notes b { color: #dfe3fb; font-weight: 600; }
+  .notes .sw { color: var(--gold); }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .stage, .stage img.sprite { width: 320px; height: 320px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>剑魂 · 待机 <small>SWORDSMAN / IDLE</small></h1>
+    <div class="chips">
+      <div class="chip">画布 <b>64×64</b></div>
+      <div class="chip">帧数 <b>4</b></div>
+      <div class="chip">帧时长 <b>200ms</b></div>
+      <div class="chip">循环 <b>是</b></div>
+      <div class="chip">风格 <b>像素勇士 + 迷你剑神</b></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel stage-wrap">
+      <div class="stage" id="stage" title="点击切换 6x / 3x">
+        <div class="floor"></div>
+        <div class="shadow"></div>
+        <img class="sprite" id="big" src="../Assets/Art/Characters/Swordsman/Idle/swordsman_idle_0.png" alt="剑魂待机">
+        <div class="hint" id="hint">6x · 点击切换</div>
+      </div>
+      <div class="toolbar">
+        <button id="btnPlay" class="on">暂停</button>
+        <button id="btnScale" class="on">6x 放大</button>
+      </div>
+    </section>
+
+    <section class="side">
+      <div class="panel">
+        <div class="block-title"><span>游戏内实际大小对照</span><span>PPU 32 · 逻辑 640×360 ×3 显示</span></div>
+        <div class="scales">
+          <div class="scale-item">
+            <div class="box"><img id="s1" width="64" height="64" alt="1x"></div>
+            <em>1x · 64px</em>
+          </div>
+          <div class="scale-item">
+            <div class="box"><img id="s3" width="192" height="192" alt="3x"></div>
+            <em>3x · 192px（成品显示）</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="block-title"><span>帧序列</span><span>swordsman_idle_0 → 3</span></div>
+        <div class="strip" id="strip"></div>
+      </div>
+
+      <div class="panel">
+        <div class="block-title"><span>动作说明</span><span>wip</span></div>
+        <ul class="notes">
+          <li><b>呼吸：</b>上半身 1px 下沉回弹（第 1、2 帧），靴子与地面保持不动。</li>
+          <li><b>剑光脉动：</b>第 1、2 帧光剑核心提亮，形成能量“呼吸”感。</li>
+          <li><b>造型：</b>银白长发 + 黑金长大衣 + 蓝色腰带 + 深红羽翼（迷你剑神特征），右手光剑斜指地面。</li>
+          <li>帧文件：<span class="sw">Assets/Art/Characters/Swordsman/Idle/swordsman_idle_0..3.png</span></li>
+          <li>重新生成：<span class="sw">python Tools/art/make_swordsman_idle.py</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const BASE = '../Assets/Art/Characters/Swordsman/Idle/';
+  const frames = [0, 1, 2, 3].map(i => BASE + 'swordsman_idle_' + i + '.png');
+  const imgs = frames.map(src => { const im = new Image(); im.src = src; return im; });
+
+  let idx = 0, playing = true, scale = 6;
+  const big = document.getElementById('big');
+  const hint = document.getElementById('hint');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnScale = document.getElementById('btnScale');
+
+  const strip = document.getElementById('strip');
+  frames.forEach((src, i) => {
+    const d = document.createElement('div');
+    d.className = 'frame';
+    d.innerHTML = '<img src="' + src + '" alt="frame ' + i + '"><b>#' + i + '</b><i>200ms</i>';
+    strip.appendChild(d);
+  });
+
+  const s1 = document.getElementById('s1');
+  const s3 = document.getElementById('s3');
+
+  function show(i) {
+    idx = i;
+    big.src = frames[i];
+    s1.src = frames[i];
+    s3.src = frames[i];
+  }
+  show(0);
+
+  setInterval(() => {
+    if (!playing) return;
+    show((idx + 1) % frames.length);
+  }, 200);
+
+  btnPlay.addEventListener('click', () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? '暂停' : '播放';
+    btnPlay.classList.toggle('on', playing);
+  });
+
+  function applyScale() {
+    big.style.width = (64 * scale) + 'px';
+    big.style.height = (64 * scale) + 'px';
+    hint.textContent = scale + 'x · 点击切换';
+    btnScale.textContent = scale === 6 ? '6x 放大' : '3x 放大';
+  }
+  function toggleScale() {
+    scale = scale === 6 ? 3 : 6;
+    applyScale();
+  }
+  btnScale.addEventListener('click', toggleScale);
+  document.getElementById('stage').addEventListener('click', toggleScale);
+  applyScale();
+</script>
+</body>
+</html>
