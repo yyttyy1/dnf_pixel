@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "status": "ARCHIVED_UNAPPROVED_TRIALS_NOT_PRODUCTION_ASSETS",
+  "archived_at": "2026-12-22T20:24:56+08:00",
+  "user_request": "归档，git提交；本地commit并推送origin/master。",
+  "archive_method": "在原试作目录原位冻结，以本清单SHA-256和本次Git版本标识；不重复复制54MB素材，不删除或改写原图。",
+  "approval_boundary": "归档与提交仅保存试作和失败证据，不代表挥砍动作通过；不更换已认可的六帧Idle。",
+  "required_motion": "面向攻击方向，从角色自身左侧约90度的位置双手握同一剑柄起手，由明显肩腰扭转带动大幅横向挥砍；不是剑尖指左、胸前抱剑或向前送剑。",
+  "reference_order_scope": "只有用户提供的那张六缩略图按右至左理解；当前六/七帧输出维持各自记录顺序。",
+  "character_vfx_boundary": "角色和实体剑与Skill剑光/剑气/残影分离。历史含特效失败稿只作为淘汰证据。",
+  "generation_provenance": "所有本次新增原图都是AI生成试作；前两版实际hy-image-3.5替代模型，后四版服务未返回具体模型名称。不是PixelLab/RetroDiffusion/NanoBanana的成功实测。",
+  "external_references": {
+    "policy": "不复制外部DNF截图、裁图或用户视频到Git；只保留来源文字。",
+    "screenshot": "C:/Users/Administrator/.workbuddy/clipboard-images/clipboard-2026-12-22T08-30-16-800Z-c57d6ced.png",
+    "video": "C:/Users/Administrator/Downloads/QQ20261222-150345.mp4",
+    "excluded_local_reference_directory": ".agents/tmp/dnf-pose-guided-strike-v1/"
+  },
+  "exclusions": [
+    "第三方原游戏截图、视频及其裁图",
+    ".agents/tmp、.agents/tools、.agents/backups和Python缓存",
+    "凭据、生成服务令牌及本机配置",
+    "未下载或未验证的开源素材包，不冒称已入库"
+  ],
+  "bundles_count": 6,
+  "trial_files_count": 107,
+  "trial_bytes": 53759071,
+  "bundles": [
+    {
+      "directory": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1",
+      "outcome": "REJECTED_ACTION_TEST",
+      "reason": "默认替代模型而非nb3原模型实测；身体近站姿、剑光关系错误和跨格，用户已否定。",
+      "recorded_trial_status": "FAILED_ACTION_TEST_NOT_APPROVED",
+      "approved_for_production": false,
+      "unity_integrated": false,
+      "files_count": 30,
+      "bytes": 12286298,
+      "files": [
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/actual_result.gif",
+          "bytes": 383142,
+          "sha256": "9c67b5d7ebdd3d059b7a3f5c90b4e0f5e02295cee7ee43491baa35881cc9ccc7"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/contact_review.png",
+          "bytes": 116558,
+          "sha256": "b106b9f01ec640a67c6f7979ea481c22e2e39f05436cab71f8ea2536895e6959"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_00.png",
+          "bytes": 490197,
+          "sha256": "9986df81af0b6d3567c4db0d443a01985906eb32d74667a52200faa57bb3e441"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_01.png",
+          "bytes": 499647,
+          "sha256": "0925cafe87ae6aaeed0d950aae9359735595ce24b393c291eb0032b70e974130"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_02.png",
+          "bytes": 494544,
+          "sha256": "6d85b4815344d14907299a70b83b20c9fd188d94cd8d5fb7ba9107aeb77bba67"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_03.png",
+          "bytes": 498041,
+          "sha256": "df1635fbec31bf42e01da5c7fa2278a7f4a1704ee08d9b203752a4ea70c14804"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_04.png",
+          "bytes": 506661,
+          "sha256": "99c09f4435b5db745c83dc41826d7e24d3f60b44309a8a49b7a84c2406bd87f1"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_05.png",
+          "bytes": 548881,
+          "sha256": "fed3837f2d1318c4e646012e24039c0f70a6e664615b471f6d029e14b70151ec"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_06.png",
+          "bytes": 519634,
+          "sha256": "2726beb4c8e11bd237d4e6329d3a125d125e0c717702d515610479b12774807c"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/cut_frame_07.png",
+          "bytes": 494964,
+          "sha256": "ab9b2c42c632bf8849914860ce28f0d56a9bba189e9b950b3286c17046750a10"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_00.png",
+          "bytes": 15641,
+          "sha256": "4741d2976cb175f28c15431d1bf082cec808f5fae5aadaca156e842185ab86ee"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_01.png",
+          "bytes": 16130,
+          "sha256": "e59c147b5c8af589058cb9a1c5a331a1586841bc307e848784588e5490a6c13b"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_02.png",
+          "bytes": 15457,
+          "sha256": "8edaaa8113bd22c7df7d60e62a311334b7c6d02c98c6fcc5c73cd14fce009157"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_03.png",
+          "bytes": 15641,
+          "sha256": "9636621d81486f63cc960c147152475b379d47d9b02b4d0215923c4735434129"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_04.png",
+          "bytes": 16707,
+          "sha256": "39ac7f4808693677ce9ae667beff6bab09b813edc43b2b7b17229cacd79480e3"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_05.png",
+          "bytes": 21118,
+          "sha256": "1bd0d82e377cec76d4e54d7587d5e6e60aa2635fb1b7f741eb96cfb816114556"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_06.png",
+          "bytes": 18705,
+          "sha256": "e4bb5a503c0164e7075a469991a92096e2571ccf8240da363546edbbc9619b2f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frame_07.png",
+          "bytes": 15557,
+          "sha256": "ea6c7dd1cc10dc725aaa449207beda1430a30bc6fffeba84bbaa457967936459"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/frames_sheet.png",
+          "bytes": 131559,
+          "sha256": "19a65f026d70ab3e3b24fcf7af399c3c69ee4ffd711e84e2bfce9f6366a190bc"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/prepare_preview.py",
+          "bytes": 4429,
+          "sha256": "50bb1bc01eb67715ff4081b95587a9bf3ea93815ad3c8f79477d6140c793c0fa"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_00.png",
+          "bytes": 433827,
+          "sha256": "646ccd33a334a9c7826b606baa27ac0aaf545aeb4fb59d030338706695fe24c4"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_01.png",
+          "bytes": 441433,
+          "sha256": "9f86b4c797237c1f35a4d28610d074b749047f736a129030998cee61a0716ade"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_02.png",
+          "bytes": 437617,
+          "sha256": "2cb51f474e06681f185a11598aa453ee57bd04523f7754d48034e4fba0ecb27d"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_03.png",
+          "bytes": 439920,
+          "sha256": "b56dea68e937706a8b32c78840030ef51261a2bd5ddd5068d8b180d7c5fa98dd"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_04.png",
+          "bytes": 447578,
+          "sha256": "20829fd6984827572709eaca0831b53d71d8053d41f1edb8532f7f4eae798f6e"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_05.png",
+          "bytes": 483338,
+          "sha256": "f43927d1fb111e883e29ee57c22ee2cbf4be956ec44dac62116c8dc116940548"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_06.png",
+          "bytes": 457923,
+          "sha256": "8d00aa89ac8e2fca5cb05436661ed55c64b415bb294011126c485424a5cd149e"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/raw_cell_07.png",
+          "bytes": 438050,
+          "sha256": "bd64334cd79f9c140f41ee059fd5735cbf62324907d1ffcae6cbeb0c5b7bcd2f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/test_result.json",
+          "bytes": 1927,
+          "sha256": "c3269bb5545682b0264fd916c46b1a897bd499f7c29d4c7a315c4ab5eb7089c5"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/替代模型拔刀斩.png",
+          "bytes": 3881472,
+          "sha256": "c7dfd8f1ef6511be4d6ff3e1c19f19169c5e16e37c69f69c6fa073b0e329e05f"
+        }
+      ]
+    },
+    {
+      "directory": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx",
+      "outcome": "REJECTED_ACTION_TEST",
+      "reason": "去掉剑光后动作和透视仍失败，用户评价十分糟糕；疑似多余剑柄、跨格及身份漂移。",
+      "recorded_trial_status": "REJECTED_ACTION_TEST_NOT_APPROVED",
+      "approved_for_production": false,
+      "unity_integrated": false,
+      "files_count": 23,
+      "bytes": 9280610,
+      "files": [
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/contact_review.png",
+          "bytes": 261226,
+          "sha256": "a8609bb333ff6c93c5fce84c2c8be52a2949e105c5f477412c7b706c4068b666"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_00.png",
+          "bytes": 17174,
+          "sha256": "63c568f3364a65f68d03d74a24246702d35d0b5ff50335e6204b2c8ee5942ca2"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_01.png",
+          "bytes": 16760,
+          "sha256": "04192ca90bd3e33f45f81bd0f83aa8f1932d539cddc53c9a64987e19094dc67f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_02.png",
+          "bytes": 16028,
+          "sha256": "cfe4f0097905537271128acba43d8e28ea8fcfa5b45bfaa148a4979f238ba6fe"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_03.png",
+          "bytes": 16171,
+          "sha256": "7b5014cba70221992dc541c33d172b1b79d0ce40f69a43418eee60856ec9bd04"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_04.png",
+          "bytes": 17140,
+          "sha256": "472bcca42e1ddbbefdf90e5c4d94416ca071438cf24b250963e56fe6c180bf5d"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_05.png",
+          "bytes": 17029,
+          "sha256": "fa29a8d78198689923b202eb930238dc6c2000e1ed478e9f42ede3c314782799"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_06.png",
+          "bytes": 17180,
+          "sha256": "b69fd7cf7a11e6fa12b361e139121654721015d701000fe569df09cb11b7b056"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frame_07.png",
+          "bytes": 17252,
+          "sha256": "7db7be75067a651f4a0a904c28145e0a687c1e6075f5b222e5838edebe1c7ae1"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/frames_sheet.png",
+          "bytes": 131370,
+          "sha256": "b7829b72e65af799151ac41b17059abd5b239f3342d99aa3ebe0c95bed709450"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/iaido_no_vfx.apng.png",
+          "bytes": 129420,
+          "sha256": "d2ebf149350a9a38e0947b891fcb3591cfb94943c9203e24194dc3cf440a9df0"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/iaido_no_vfx.gif",
+          "bytes": 393428,
+          "sha256": "e5c5f6f10c078cbcbca23cc39eda50892dd1601cfefc80c2732601f1f748da3e"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/prepare_preview.py",
+          "bytes": 4162,
+          "sha256": "87e8c3c717c386d5663df63ca311b3d79e345ed8e61ceac85a414e7f9c37d67f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_00.png",
+          "bytes": 492639,
+          "sha256": "d706bccbf3143061d63ad8943bffb24594728330382532282970cb2a4a36419a"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_01.png",
+          "bytes": 497146,
+          "sha256": "b3ff2fa6aefb87c18a9040481913760da50b126e916df403420a43999bc5c74f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_02.png",
+          "bytes": 496105,
+          "sha256": "d3be1317b7301ca06a9f9b3c81e58697551c23dbb55fa53ec73cf96830a44a6f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_03.png",
+          "bytes": 505722,
+          "sha256": "28e321e717f1b13cdf9513448bd9d745d1f450a6b90c9b78fb037b4475155418"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_04.png",
+          "bytes": 496052,
+          "sha256": "ffe697d27af806fb94b315be0692a60e35192c52f8892facab16daedcb2cba7f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_05.png",
+          "bytes": 493980,
+          "sha256": "b25e98fc6ffc3228e9a3618adb5cd92b9dca6909889e8ee695ec1d7151a49305"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_06.png",
+          "bytes": 489775,
+          "sha256": "0d0f042f35447805f66b8d75e982c783a570c1a7c085160f11425e99cb954506"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/raw_cell_07.png",
+          "bytes": 492202,
+          "sha256": "0612285241b05636ab30a128a1122b3a9be7b807d39556ef3c01d53888592f5b"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/test_result.json",
+          "bytes": 1676,
+          "sha256": "c9fd42caf7e471abf9b6d220cf0825c2dfc9dcb213835c546ac4b7d6457f9a63"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/拔刀斩纯角色.png",
+          "bytes": 4260973,
+          "sha256": "5c197a42673f70317f8bd5683965db547f0b68a6ec017737964abd2bc8b294ef"
+        }
+      ]
+    },
+    {
+      "directory": ".agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1",
+      "outcome": "REJECTED_WRONG_TWO_HANDED_GRIP",
+      "reason": "助手误把双手挥砍读成单手伸剑，并把错误写入生成指令；不得作为动作锚点。",
+      "recorded_trial_status": "REJECTED_WRONG_TWO_HANDED_GRIP",
+      "approved_for_production": false,
+      "unity_integrated": false,
+      "files_count": 5,
+      "bytes": 4241118,
+      "files": [
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1/test_result.json",
+          "bytes": 3404,
+          "sha256": "752dcf89f378158e47bc807dbb10a0274d6ea0f3aadba060f5f27841d6ca0a71"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1/剑魂出刀128.png",
+          "bytes": 12503,
+          "sha256": "2d0747d3bc62128d66db44c611c3388800038d5be87d23119ba2bcff247f2d2f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1/剑魂出刀姿势.png",
+          "bytes": 2275666,
+          "sha256": "97c2f75274819b131a15388c807884f9b5830b1f2aafa2cce78fb6423def47a8"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1/剑魂出刀透明参考.png",
+          "bytes": 1928185,
+          "sha256": "3f6aea21260bb91fb3fe5287d50100c71c35e2b603b1fd85f420e304ffe3a433"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1/剑魂出刀预览.png",
+          "bytes": 21360,
+          "sha256": "87d3f6ad5253251772ae4b1e0c87e610cf0ed5777a497729c1c0979a3c3258a5"
+        }
+      ]
+    },
+    {
+      "directory": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2",
+      "outcome": "REVIEW_ONLY_NOT_APPROVED",
+      "reason": "双手同柄基本成立，但肩腰扭转/前倾不足、服装比例漂移；用户同意继续试作不等于正式验收。",
+      "recorded_trial_status": "REVIEW_ONLY_TWO_HANDED_GRIP_NOT_APPROVED",
+      "approved_for_production": false,
+      "unity_integrated": false,
+      "files_count": 5,
+      "bytes": 6477713,
+      "files": [
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2/test_result.json",
+          "bytes": 3344,
+          "sha256": "370de8faa9312ec1fafd0ad4f486a85cc695e9abaf2ccde5007a7095551c6067"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2/双手挥砍128.png",
+          "bytes": 11538,
+          "sha256": "94ac20f8f68c9e63cc264c9450e4caa94ebb43171315d94b13a3dea736e909c5"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2/双手挥砍姿势.png",
+          "bytes": 3203296,
+          "sha256": "f2410f714418cc4e5210262d93feb82bc56217f9e5c26736d25fe61f830802e5"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2/双手挥砍透明参考.png",
+          "bytes": 3239411,
+          "sha256": "89874a42c2be8961e125e75baba7694e159156127bf42e79a475091cd274fe49"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2/双手挥砍预览.png",
+          "bytes": 20124,
+          "sha256": "e180021a17d4830021b35fbd002f568df8b9b3c7d6a7a509dbdd164364bd3def"
+        }
+      ]
+    },
+    {
+      "directory": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1",
+      "outcome": "NOT_APPROVED_MISSING_LEFT_SIDE_WINDUP",
+      "reason": "六帧连续性不足，缺双手从角色自身左侧约90度持剑的大幅起手；第4格剑尖跨界，派生仅隔离第5格7像素污染。",
+      "recorded_trial_status": "REVIEW_ONLY_MOTION_CONTINUITY_NOT_APPROVED",
+      "approved_for_production": false,
+      "unity_integrated": false,
+      "files_count": 26,
+      "bytes": 12822552,
+      "files": [
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/alpha_cell_00.png",
+          "bytes": 707104,
+          "sha256": "4f14c2127f81bb200dfae5fb9d75a13bf9973c4ef141c438400808ec54ccb762"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/alpha_cell_01.png",
+          "bytes": 716866,
+          "sha256": "3efc07a7b0fbeadb452154a588a3ca1623d016c88a8e3b6cc7d0d3a353b2e879"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/alpha_cell_02.png",
+          "bytes": 710421,
+          "sha256": "9b785788f4d3e27ae003b9f30b81485b417a92cebca76d2b49f78ef5b10518ba"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/alpha_cell_03.png",
+          "bytes": 686269,
+          "sha256": "019ca2ed1defa4db8bd3e7c104544bae59dfbf304daec7f222073ba575a2dcbd"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/alpha_cell_04.png",
+          "bytes": 684970,
+          "sha256": "fa45a457e183353ff096265d9be60a54f1fdec4638d97d660143f09e15edd27e"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/alpha_cell_05.png",
+          "bytes": 677746,
+          "sha256": "62941db240522ad0a5421a1c8add62413665712892ff972992dadf9fc4b52ea7"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frame_00.png",
+          "bytes": 14096,
+          "sha256": "db0ff55cd4a7193fa4e9cd2cec004323b2441d68c6a3972b4f5b2393f2044a1f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frame_01.png",
+          "bytes": 14801,
+          "sha256": "fb71795e4711ffd5783dac87b30bef33d083e0573354e66177c1260757054f83"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frame_02.png",
+          "bytes": 14913,
+          "sha256": "c8371e3f7300053626c2ade8d3afbffcc7a8a45338b200d6112630bd02ec6c59"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frame_03.png",
+          "bytes": 15392,
+          "sha256": "600312531aafded8198e699a306dd1a1c7e757d1f0223dfb9b503640c6e15503"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frame_04.png",
+          "bytes": 15654,
+          "sha256": "6ad32064faa45cd7ecac75ab30144f1adb985538a8b057c1506782c74b5a3cbf"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frame_05.png",
+          "bytes": 15091,
+          "sha256": "9511973b56b02254eb0370df80b3c6ca0356b9ad86926b6afb92e77a5672ba19"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frames_sheet.png",
+          "bytes": 88149,
+          "sha256": "5a0c13ef4c85b5b3be8b49be9fe6dd948f57f35a93a56b84a63f33c4fc2f22e0"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/frames_strip.png",
+          "bytes": 87851,
+          "sha256": "11f8ae5c4b9e18ee44f4f7204d1339a0cc4efc352772a1473cb9ca6f13298d78"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/prepare_preview.py",
+          "bytes": 14501,
+          "sha256": "c36da30793873882756fb95a1df77124e6936f8abcdde0fa4665304748e121a2"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/raw_cell_00.png",
+          "bytes": 638777,
+          "sha256": "eedd25fb32669a291029c35e025ed0c0968047c2148bbf24fddaf4bcc5c73a40"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/raw_cell_01.png",
+          "bytes": 646728,
+          "sha256": "03e21d89d12f37c92cb24fa9fbfdc5ecc60fbe20a78af16fb53e002f6efc6338"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/raw_cell_02.png",
+          "bytes": 641623,
+          "sha256": "9d27a97accc28d942f104c49344bab4feae8bc5d6d022c68ad91a0cd490843b4"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/raw_cell_03.png",
+          "bytes": 619958,
+          "sha256": "8b1afdc180cd208f6444a4b15b95191ec5b4d354b94fa5027a2cbec30785d011"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/raw_cell_04.png",
+          "bytes": 618094,
+          "sha256": "92d054079c56eba8863f0118c7815d3c3cfa1d8471a24a614248ababdafac5cb"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/raw_cell_05.png",
+          "bytes": 613325,
+          "sha256": "d5dfcab34a493eea302667a47e5622fe8685337684ee2c6da7b564f71d2a0f4d"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/test_result.json",
+          "bytes": 11819,
+          "sha256": "1a12f84fe99605069a0f731eef1fb74efa82b6385b4a5a161be6347046f92e84"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/六帧动作对照.png",
+          "bytes": 103789,
+          "sha256": "bfaef74e45bc2c31a3ba257231de9081d2cbbcdb6bf54aa9d1ca789e99f6ac8d"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/双手挥砍六帧.png",
+          "bytes": 4166576,
+          "sha256": "7b6b7d400ae2c0fbd761a5dc0ab001295873d7cb02ccee03c7d5e9d6620287e3"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/双手挥砍连续预览.apng.png",
+          "bytes": 86713,
+          "sha256": "56f0cca409da1c7a8cdc2b5f71b41ebda8db27309cb621d43e63624b0e86d5bc"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/双手挥砍连续预览.gif",
+          "bytes": 211326,
+          "sha256": "5aee8ac4e353a85d4c32be19c555a5d36a58fbc0321f03178886b0e7ee8230a3"
+        }
+      ]
+    },
+    {
+      "directory": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2",
+      "outcome": "REJECTED_INSUFFICIENT_LEFT_90_DEGREE_WINDUP",
+      "reason": "补成七帧仍只是向画面左边挪握柄，未建立角色自身左侧约90度的大幅持剑起手、肩腰扭转和横扫轨迹；用户再次纠正。",
+      "recorded_trial_status": "REJECTED_INSUFFICIENT_LEFT_90_DEGREE_WINDUP",
+      "approved_for_production": false,
+      "unity_integrated": false,
+      "files_count": 18,
+      "bytes": 8650780,
+      "files": [
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_00.png",
+          "bytes": 12849,
+          "sha256": "834aa72a28fecda73b476167f06074ac5bab8add8f6e742ad88f1b52b6baaf06"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_01.png",
+          "bytes": 14096,
+          "sha256": "db0ff55cd4a7193fa4e9cd2cec004323b2441d68c6a3972b4f5b2393f2044a1f"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_02.png",
+          "bytes": 14801,
+          "sha256": "fb71795e4711ffd5783dac87b30bef33d083e0573354e66177c1260757054f83"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_03.png",
+          "bytes": 14913,
+          "sha256": "c8371e3f7300053626c2ade8d3afbffcc7a8a45338b200d6112630bd02ec6c59"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_04.png",
+          "bytes": 15392,
+          "sha256": "600312531aafded8198e699a306dd1a1c7e757d1f0223dfb9b503640c6e15503"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_05.png",
+          "bytes": 15654,
+          "sha256": "6ad32064faa45cd7ecac75ab30144f1adb985538a8b057c1506782c74b5a3cbf"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frame_06.png",
+          "bytes": 15091,
+          "sha256": "9511973b56b02254eb0370df80b3c6ca0356b9ad86926b6afb92e77a5672ba19"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frames_sheet.png",
+          "bytes": 101358,
+          "sha256": "14ef9c617348f7d44d6147f1d99a6329052523bd1d79f87d5c638c60d503ad1c"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/frames_strip.png",
+          "bytes": 100453,
+          "sha256": "ff4cd68029eeb7c09486ca1ae2903d5bf810112268adeae7de5161d7b0a5236a"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/prepare_preview.py",
+          "bytes": 9874,
+          "sha256": "e4977de36f3b6f2b2ec1f10e2d37b9093358465d91f518dee44f40b30da1b0f3"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/test_result.json",
+          "bytes": 3744,
+          "sha256": "6214d4c0a0bff16fee6710248a192c196639becbf33835986cfa607da40498f9"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/七帧动作对照.png",
+          "bytes": 120545,
+          "sha256": "a574ccd589b72ce383177217ebc4bfbceefe2178636b5edb328ed4932c7e3d23"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/七帧挥砍预览.apng.png",
+          "bytes": 98751,
+          "sha256": "a8cf7bf57315f9e614aca5b8303cff4089e7c0c66894d8c0502fcd6c6daf13c2"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/七帧挥砍预览.gif",
+          "bytes": 242177,
+          "sha256": "c5460a85d246b9324fcfb3bd38f97f44e862e605e667d1088d89dc92cdf36ca6"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/左侧蓄力补帧.png",
+          "bytes": 3440526,
+          "sha256": "7762115bf9abb847230d94e7a9647a66b1def81c59ee59f1d04f8e8dee17831d"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/左侧蓄力透明参考.png",
+          "bytes": 3529517,
+          "sha256": "fdeb646ea70ab0e512c46b6684cd0e160429fd4093860dae629c5f435290be95"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/新增起手帧预览.png",
+          "bytes": 20689,
+          "sha256": "69023ac8f4c728dc47a550e8c74d48520c285d3f53545b15c0cd9d5ccdcc45ab"
+        },
+        {
+          "path": ".agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/起手姿势检查.png",
+          "bytes": 880350,
+          "sha256": "0e27853ee194f463d40a8fd4874830961b834fc6a3e5a3da8dad957440c0013a"
+        }
+      ]
+    }
+  ],
+  "archive_support_files": [
+    {
+      "path": ".agents/art/swordsman/2026-12-22/slash-action-trials-archive/archive.py",
+      "bytes": 8600,
+      "sha256": "1440627f0cde7c3d67eea9cedd28e62ef6f4cf827a735e7639e959c829dbe860"
+    }
+  ],
+  "unchanged_production_baseline": [
+    {
+      "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+      "bytes": 11073,
+      "sha256": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+      "bytes": 11039,
+      "sha256": "671e7c42d4ca0fd81baac7ed1928281259f03c65390bdd5d2cceca0a7a55cf9c"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+      "bytes": 11085,
+      "sha256": "1e54ec88c9fbd7b6fdf554085ba940f18fd2f3ebc30315d024cc9c3cdda1a978"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+      "bytes": 10896,
+      "sha256": "b410b48891ba7328d59f989dff8fb1599d3d047820023129d089007e6bc1153c"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+      "bytes": 10881,
+      "sha256": "2dac0acf1d58ea61a6e3a53e3f062b99a0c7845bccf51df82dbe7ad66037b096"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png",
+      "bytes": 11107,
+      "sha256": "145e530b727eb83af0212cb0ad1d2139823b6a69ea9ccc6a96afd8c6ca3b8769"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/Hero.prefab",
+      "bytes": 16371,
+      "sha256": "ba029e8b45ca8beb870aa7065716d74169c3903d4c98690cd02342afe3b8d65e"
+    },
+    {
+      "path": "Assets/Art/Characters/Swordsman/HeroIdle.anim",
+      "bytes": 2945,
+      "sha256": "2e8fbb9ff0fe534ef0ee85d0820a9d5965589ae17593b0dd662f38155791e538"
+    },
+    {
+      "path": "Assets/Scenes/HeroPreview.unity",
+      "bytes": 21801,
+      "sha256": "4253b62eb8a6ca2d858f15baf6ed9554a1f971d55355ba35dbe881b03eda9c4b"
+    },
+    {
+      "path": "Assets/Scripts/Characters/HeroIdle.cs",
+      "bytes": 2643,
+      "sha256": "9b1979d94bce4c0a4b4f190892df3f5c30a5b6aad629961bb3c47611794ad5ee"
+    }
+  ],
+  "validation_boundary": "内容哈希/JSON/Python语法和预览结构可核验；这些不能证明动作质量、真实分层、授权审查或Unity运行已经通过。",
+  "resume_gate": "若用户以后要求继续，应先核准大幅左侧90度双手起手单帧，再处理横扫过渡；不自动生图、重抽、扩帧或恢复旧三工具测试。"
+}

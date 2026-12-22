@@ -1,0 +1,59 @@
+{
+  "status": "REJECTED_WRONG_TWO_HANDED_GRIP",
+  "user_correction": "用户明确指出参考是双手持剑的挥砍。助手误读为近侧单手伸剑、远侧手部分遮挡，生成指令错误导致结果持剑结构失败。",
+  "required_action_structure": "双手共同握住同一剑柄，两臂连续连接肩/肘/腕，肩腰转动带动横向挥砍，不是单手向前伸剑或刺击。",
+  "do_not_use_as_animation_anchor": true,
+  "date": "2026-12-22",
+  "user_request": "使用当前DNF动作截图给图片生成提供姿势和透视参考，保留已认可白发剑魂，现在开始绘制。",
+  "reference_order_scope": "仅当前六缩略图从右往左理解时间顺序，不是后续参考的默认顺序。",
+  "scope": "一次生成、一张出刀关键姿势确认稿；不是六帧动画，不接入Unity。",
+  "action_reference": "C:/Users/Administrator/.workbuddy/clipboard-images/clipboard-2026-12-22T08-30-16-800Z-c57d6ced.png",
+  "selected_pose": "当前截图从左数第二项，按右至左理解时为第5位置；原图本身不是经核实的连续帧源文件。",
+  "character_reference": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+  "generation_inputs_in_order": [
+    "用户原始动作截图",
+    ".agents/tmp/dnf-pose-guided-strike-v1/pose_second_from_left_4x.png",
+    ".agents/tmp/dnf-pose-guided-strike-v1/approved_hero_6x.png"
+  ],
+  "model": "按默认可用模型生成；服务结果未返回明确模型标识，未指定或冒称Nano Banana/PixelLab/Retro Diffusion。",
+  "cost_notice": "生成前已说明一张约5–10积分；服务未返回实际扣费数值。仅生成一次。",
+  "source": "剑魂出刀姿势.png",
+  "source_size": [2048, 2048],
+  "source_mode": "RGB",
+  "derived_files": [
+    "剑魂出刀透明参考.png",
+    "剑魂出刀128.png",
+    "剑魂出刀预览.png"
+  ],
+  "postprocess": {
+    "method": "从边界连通的近白区域移除背景，保留生成原图；联合内容框裁剪后最近邻缩到128画布。不是原生透明、不是原生128像素生成。",
+    "background_criteria": "min(R,G,B)>=225且max(R,G,B)-min(R,G,B)<=32，必须与画布边缘连通。",
+    "content_bbox": [397, 244, 1932, 1793],
+    "removed_background_pixels": 3426865,
+    "canvas": [128, 128],
+    "content_size": [111, 112],
+    "foot_line": 120,
+    "alpha_values": [0, 255],
+    "preview": "768x768最近邻放大，棋盘格仅用于预览。",
+    "risks": "自动去底可能保留封闭近白区域或损失边缘近白像素，尚非逐像素验收的生产Alpha；没有手绘补动作或修饰角色。"
+  },
+  "visual_review": {
+    "present": [
+      "一个白发蓝眼Q版持剑角色",
+      "向右伸臂、剑身横向、前后腿分开",
+      "未见黑色挥斩弧、剑光或粒子特效"
+    ],
+    "issues": [
+      "躯干前倾与肩胯扭转不足，尚未准确复现动作参考",
+      "原有长剑被缩短，武器比例漂移",
+      "服装、面部与手部细节不完全匹配原角色，远侧手的连接仍需审核",
+      "输出为高分辨率像素风图，近邻缩小并不保证理想像素簇和逐帧一致性"
+    ]
+  },
+  "unchanged": [
+    "认可的六帧Idle",
+    "Unity资源、预制体、场景与脚本",
+    "Git提交与远端"
+  ],
+  "next_gate": "只供用户验收单姿势；未经确认不扩帧、不重抽、不覆盖原角色。"
+}

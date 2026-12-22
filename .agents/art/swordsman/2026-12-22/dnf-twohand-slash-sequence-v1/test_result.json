@@ -1,0 +1,445 @@
+{
+  "status": "REVIEW_ONLY_MOTION_CONTINUITY_NOT_APPROVED",
+  "date": "2026-12-22",
+  "scope": "用户要求基于双手挥砍关键姿势v2制作连续图；六帧确认稿，不是正式动作入库。",
+  "inputs": [
+    "用户DNF截图（仅这张从右到左理解动作）",
+    "dnf-twohand-slash-keypose-v2/双手挥砍姿势.png"
+  ],
+  "request_failures": [
+    "前两次请求Maximum call stack size exceeded，均明确没有生成、没有扣费。",
+    "检查原图尺寸与元信息后，将两份参考制作成轻量RGB JPG副本，保留相同参考内容，第三次成功；原因未被服务明确诊断，不能确定为元信息故障。"
+  ],
+  "successful_generations": 1,
+  "model": "未指定，服务默认；未回传明确模型标识。",
+  "cost": "生成前说明约5–10积分；实际扣费未返回。失败请求明确未扣费。",
+  "source_size": [
+    2496,
+    1664
+  ],
+  "source_mode": "RGB",
+  "grid": [
+    3,
+    2
+  ],
+  "source_cell_size": [
+    832,
+    832
+  ],
+  "output_order": "上排左至右1/2/3，下排左至右4/5/6；不反转生成图。",
+  "frames": 6,
+  "canvas": [
+    224,
+    192
+  ],
+  "normalization": "全帧统一缩放至166×166，名义0.20、尺寸取整后166/832；按蓝色腰裤估计中心和实际脚底平移至224×192共同画布，无额外裁切。没有单帧拉伸、旋转、手绘补动作或插帧。",
+  "fragment_handling": "只在第5帧派生预览中隔离已核实的7像素贴左边跨格碎片；原始整图、raw_cell和alpha_cell保留该缺陷，未重建第4帧剑尖，其他小分量保留。",
+  "alpha": "边界连通近白去底；非原生透明，可能残留封闭白底或有近白边缘损失。派生帧Alpha仅0/255。",
+  "gif_durations_ms": [
+    300,
+    90,
+    60,
+    60,
+    120,
+    600
+  ],
+  "apng_durations_ms": [
+    300,
+    90,
+    65,
+    65,
+    120,
+    600
+  ],
+  "timing_source": "为查看动作手工设置，不是DNF原始时间或模型输出时间。末帧长停顿后重新播放，不表示无缝循环。",
+  "validation": {
+    "gif_frames": 6,
+    "gif_size": [
+      672,
+      576
+    ],
+    "gif_durations_verified": true,
+    "apng_frames": 6,
+    "apng_matches_rgba_frames": true,
+    "apng_durations_verified": true,
+    "all_frames_have_binary_alpha": true,
+    "all_frames_keep_resized_foreground_pixels": true,
+    "all_derived_canvases_avoid_additional_clipping": true,
+    "sheet_size": [
+      672,
+      384
+    ],
+    "strip_size": [
+      1344,
+      192
+    ],
+    "contact_size": [
+      1080,
+      682
+    ]
+  },
+  "checks": [
+    {
+      "index": 0,
+      "source_cell": [
+        0,
+        0,
+        832,
+        832
+      ],
+      "original_content_bbox": [
+        118,
+        148,
+        640,
+        727
+      ],
+      "content_bbox_after_fragment_isolation": [
+        118,
+        148,
+        640,
+        727
+      ],
+      "cross_cell_fragment_isolation": {
+        "removed_pixels": 0,
+        "bbox": null,
+        "coordinates": []
+      },
+      "waist_x_estimate": 493,
+      "requested_uniform_scale": 0.2,
+      "effective_scale_after_size_rounding": [
+        0.19951923076923078,
+        0.19951923076923078
+      ],
+      "translation_after_scale": [
+        14,
+        31
+      ],
+      "aligned_bbox_pixels": [
+        38,
+        61,
+        142,
+        176
+      ],
+      "background_pixels_removed": 582542,
+      "left_edge_content_pixels_in_original_cell": 0,
+      "right_edge_content_pixels_in_original_cell": 0,
+      "source_may_be_clipped_or_contaminated": false,
+      "derived_canvas_crops_visible_bbox": false,
+      "resized_foreground_pixel_count": 4357,
+      "placed_foreground_pixel_count": 4357,
+      "foot_y_exclusive": 176,
+      "duration_ms_for_apng": 300
+    },
+    {
+      "index": 1,
+      "source_cell": [
+        832,
+        0,
+        1664,
+        832
+      ],
+      "original_content_bbox": [
+        197,
+        147,
+        734,
+        746
+      ],
+      "content_bbox_after_fragment_isolation": [
+        197,
+        147,
+        734,
+        746
+      ],
+      "cross_cell_fragment_isolation": {
+        "removed_pixels": 0,
+        "bbox": null,
+        "coordinates": []
+      },
+      "waist_x_estimate": 364,
+      "requested_uniform_scale": 0.2,
+      "effective_scale_after_size_rounding": [
+        0.19951923076923078,
+        0.19951923076923078
+      ],
+      "translation_after_scale": [
+        39,
+        27
+      ],
+      "aligned_bbox_pixels": [
+        78,
+        56,
+        185,
+        176
+      ],
+      "background_pixels_removed": 577665,
+      "left_edge_content_pixels_in_original_cell": 0,
+      "right_edge_content_pixels_in_original_cell": 0,
+      "source_may_be_clipped_or_contaminated": false,
+      "derived_canvas_crops_visible_bbox": false,
+      "resized_foreground_pixel_count": 4563,
+      "placed_foreground_pixel_count": 4563,
+      "foot_y_exclusive": 176,
+      "duration_ms_for_apng": 90
+    },
+    {
+      "index": 2,
+      "source_cell": [
+        1664,
+        0,
+        2496,
+        832
+      ],
+      "original_content_bbox": [
+        166,
+        148,
+        732,
+        746
+      ],
+      "content_bbox_after_fragment_isolation": [
+        166,
+        148,
+        732,
+        746
+      ],
+      "cross_cell_fragment_isolation": {
+        "removed_pixels": 0,
+        "bbox": null,
+        "coordinates": []
+      },
+      "waist_x_estimate": 338,
+      "requested_uniform_scale": 0.2,
+      "effective_scale_after_size_rounding": [
+        0.19951923076923078,
+        0.19951923076923078
+      ],
+      "translation_after_scale": [
+        45,
+        27
+      ],
+      "aligned_bbox_pixels": [
+        78,
+        57,
+        191,
+        176
+      ],
+      "background_pixels_removed": 576414,
+      "left_edge_content_pixels_in_original_cell": 0,
+      "right_edge_content_pixels_in_original_cell": 0,
+      "source_may_be_clipped_or_contaminated": false,
+      "derived_canvas_crops_visible_bbox": false,
+      "resized_foreground_pixel_count": 4601,
+      "placed_foreground_pixel_count": 4601,
+      "foot_y_exclusive": 176,
+      "duration_ms_for_apng": 65
+    },
+    {
+      "index": 3,
+      "source_cell": [
+        0,
+        832,
+        832,
+        1664
+      ],
+      "original_content_bbox": [
+        178,
+        114,
+        832,
+        718
+      ],
+      "content_bbox_after_fragment_isolation": [
+        178,
+        114,
+        832,
+        718
+      ],
+      "cross_cell_fragment_isolation": {
+        "removed_pixels": 0,
+        "bbox": null,
+        "coordinates": []
+      },
+      "waist_x_estimate": 360,
+      "requested_uniform_scale": 0.2,
+      "effective_scale_after_size_rounding": [
+        0.19951923076923078,
+        0.19951923076923078
+      ],
+      "translation_after_scale": [
+        40,
+        33
+      ],
+      "aligned_bbox_pixels": [
+        76,
+        56,
+        206,
+        176
+      ],
+      "background_pixels_removed": 571394,
+      "left_edge_content_pixels_in_original_cell": 0,
+      "right_edge_content_pixels_in_original_cell": 10,
+      "source_may_be_clipped_or_contaminated": true,
+      "derived_canvas_crops_visible_bbox": false,
+      "resized_foreground_pixel_count": 4808,
+      "placed_foreground_pixel_count": 4808,
+      "foot_y_exclusive": 176,
+      "duration_ms_for_apng": 65
+    },
+    {
+      "index": 4,
+      "source_cell": [
+        832,
+        832,
+        1664,
+        1664
+      ],
+      "original_content_bbox": [
+        0,
+        114,
+        812,
+        718
+      ],
+      "content_bbox_after_fragment_isolation": [
+        137,
+        114,
+        812,
+        718
+      ],
+      "cross_cell_fragment_isolation": {
+        "removed_pixels": 7,
+        "bbox": [
+          0,
+          355,
+          1,
+          362
+        ],
+        "coordinates": [
+          [
+            0,
+            355
+          ],
+          [
+            0,
+            356
+          ],
+          [
+            0,
+            357
+          ],
+          [
+            0,
+            358
+          ],
+          [
+            0,
+            359
+          ],
+          [
+            0,
+            360
+          ],
+          [
+            0,
+            361
+          ]
+        ],
+        "reason": "第4格越界进入第5格的贴左边剑尖碎片；仅在派生预览隔离，未补回第4格。原格和去底原格均保留。",
+        "other_small_components": "保留，包括靠近第5帧剑尖的46像素分量。"
+      },
+      "waist_x_estimate": 318,
+      "requested_uniform_scale": 0.2,
+      "effective_scale_after_size_rounding": [
+        0.19951923076923078,
+        0.19951923076923078
+      ],
+      "translation_after_scale": [
+        49,
+        33
+      ],
+      "aligned_bbox_pixels": [
+        76,
+        56,
+        211,
+        176
+      ],
+      "background_pixels_removed": 569875,
+      "left_edge_content_pixels_in_original_cell": 7,
+      "right_edge_content_pixels_in_original_cell": 0,
+      "source_may_be_clipped_or_contaminated": true,
+      "derived_canvas_crops_visible_bbox": false,
+      "resized_foreground_pixel_count": 4879,
+      "placed_foreground_pixel_count": 4879,
+      "foot_y_exclusive": 176,
+      "duration_ms_for_apng": 120
+    },
+    {
+      "index": 5,
+      "source_cell": [
+        1664,
+        832,
+        2496,
+        1664
+      ],
+      "original_content_bbox": [
+        143,
+        114,
+        734,
+        718
+      ],
+      "content_bbox_after_fragment_isolation": [
+        143,
+        114,
+        734,
+        718
+      ],
+      "cross_cell_fragment_isolation": {
+        "removed_pixels": 0,
+        "bbox": null,
+        "coordinates": []
+      },
+      "waist_x_estimate": 326,
+      "requested_uniform_scale": 0.2,
+      "effective_scale_after_size_rounding": [
+        0.19951923076923078,
+        0.19951923076923078
+      ],
+      "translation_after_scale": [
+        47,
+        33
+      ],
+      "aligned_bbox_pixels": [
+        76,
+        56,
+        193,
+        176
+      ],
+      "background_pixels_removed": 574915,
+      "left_edge_content_pixels_in_original_cell": 0,
+      "right_edge_content_pixels_in_original_cell": 0,
+      "source_may_be_clipped_or_contaminated": false,
+      "derived_canvas_crops_visible_bbox": false,
+      "resized_foreground_pixel_count": 4676,
+      "placed_foreground_pixel_count": 4676,
+      "foot_y_exclusive": 176,
+      "duration_ms_for_apng": 600
+    }
+  ],
+  "visual_review": {
+    "observed": [
+      "六个角色姿势，双手基本均在同一柄附近；无单独胸前空闲拳。",
+      "没有黑色剑光、残影或粒子，角色与Skill特效分离。",
+      "第1帧剑在左侧，后续剑转向右侧。"
+    ],
+    "issues": [
+      "第2/3帧和第4/5帧动作过近，躯干旋转不足，容易读成持剑前伸而不是横向挥砍。",
+      "第1到第2帧缺少清楚的横向转剑中间姿态，剑朝向跳变。",
+      "原始第4帧（索引3）剑尖跨右侧格界，碎片进入第5格；未补画修复源图截断。",
+      "剑长/角度和脸部/衣服细节仍漂移，手部细节不能视为已通过。",
+      "六帧生成不代表动作连续性已经合格。"
+    ]
+  },
+  "unchanged": [
+    "Unity资源与默认六帧Idle",
+    "Git提交与远端"
+  ],
+  "approved_by_user": false,
+  "automatic_paid_reroll": false
+}

@@ -1,0 +1,59 @@
+{
+  "status": "REVIEW_ONLY_TWO_HANDED_GRIP_NOT_APPROVED",
+  "date": "2026-12-22",
+  "user_request": "用户纠正为双手持剑挥砍后说继续吧累了；继续制作一张关键姿势，不自动扩展动画。",
+  "reference_order_scope": "仅当前用户六缩略图按右至左理解，不对其他参考设默认顺序。",
+  "selected_pose": "当前截图从左数第二项，单姿势参考；缩略图本身不是已验证的完整连续动画。",
+  "action_reference": "C:/Users/Administrator/.workbuddy/clipboard-images/clipboard-2026-12-22T08-30-16-800Z-c57d6ced.png",
+  "character_reference": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+  "generation_inputs": [
+    "用户原动作截图",
+    ".agents/tmp/dnf-pose-guided-strike-v1/pose_second_from_left_4x.png",
+    ".agents/tmp/dnf-pose-guided-strike-v1/approved_hero_6x.png"
+  ],
+  "generation_count_this_turn": 1,
+  "generation_cost": "生成前告知约5–10积分；服务未返回实际扣费。",
+  "model": "未指定模型，采用服务默认；服务未回传实际模型标识。不是PixelLab/RetroDiffusion/NanoBanana实测。",
+  "prompt_correction": "两只独立的手前后相邻握住同一剑柄；两臂连接各自肩肘腕，以肩腰转动带动横向挥砍，不允许一手胸前悬空；剔除参考图的黑色挥剑轨迹与全部Skill特效。",
+  "source": "双手挥砍姿势.png",
+  "source_mode": "RGB",
+  "source_size": [2048, 2048],
+  "derived_files": [
+    "双手挥砍透明参考.png",
+    "双手挥砍128.png",
+    "双手挥砍预览.png"
+  ],
+  "postprocess": {
+    "background": "从画布边界连通的近白区域去底，条件min(R,G,B)>=225且色差max-min<=32；没有修改人体、手和武器。保留原图。",
+    "removed_pixels": 3545103,
+    "content_bbox": [350, 357, 1966, 1720],
+    "native_alpha": false,
+    "native_128px": false,
+    "review_canvas": [128, 128],
+    "review_content_size": [120, 101],
+    "review_foot_line": 120,
+    "preview": "768x768最近邻放大，棋盘格仅为展示底色。",
+    "alpha_values": [0, 255],
+    "limitations": "去底与缩小均为自动派生，不是生产级逐像素验收；宽姿势适配128画布造成角色整体小于Idle，正式动作需共享锚点与更宽画布，不能直接覆盖Idle。"
+  },
+  "visual_review": {
+    "checked_regions": "原图过大未能显示后，查看原尺寸人物区域、1000px双手局部与剑尖局部，没有重新生成。",
+    "observed": [
+      "两只相邻手掌位于同一蓝色剑柄，前方同一护手后方；没有胸前空闲手",
+      "两臂向共同握持区域汇合，前后脚展开",
+      "一个完整实体剑身，剑尖未截断",
+      "未见黑色挥剑弧、剑气、残影、发光或场景"
+    ],
+    "remaining_issues": [
+      "躯干仍偏直，前倾与肩胯扭转弱于动作参考，单帧挥砍感未充分成立",
+      "头身与四肢比例、服装细节仍有身份漂移",
+      "手部和袖口重叠细节还需像素级检查",
+      "高分辨率像素风生成后缩小不保证干净像素簇或跨帧一致性"
+    ]
+  },
+  "approved_by_user": false,
+  "unity_integrated": false,
+  "default_idle_changed": false,
+  "git_committed": false,
+  "next_gate": "展示本次单张关键姿势；未经认可不扩帧、不自动收费重抽。"
+}

@@ -2,7 +2,84 @@
 
 2026-12-21 01:0x：项目从 `C:/Users/98166/WorkBuddy/2026-12-20-20-26-15/dnf_pixel` 移到 `C:/Users/98166/Desktop/dnf_pixel`；记录迁到 `.agents/`。新会话按 `AGENTS.md` → `.agents/HANDOFF.md` → `.agents/memory/MEMORY.md` → 最新 `handoff-*.md` 读取。
 
-## 当前：2026-12-22 六帧沉肩＋双眼眨眼 Idle 已定版归档
+## 当前：2026-12-22 挥砍动作试作归档，按用户要求提交Git
+
+- 用户最新指示“归档，git提交”，包含本地commit并push到origin/master；本轮停止作图，不再扩帧、重抽或替换Unity。归档不代表素材认可，已认可默认六帧Idle继续保留。
+- 采用原位冻结而非重复复制：`.agents/art/swordsman/2026-12-22/slash-action-trials-archive/manifest.json`索引6版试作、107项原图/透明派生/切帧/图集/动图/脚本/测试记录，共53,759,071字节。配套`archive.py`默认只读核验SHA-256与清单，`--create`仅在无清单时首次冻结；修改试作应另起版本。另记录10项未变正式Idle/Unity资源的SHA-256，未移动或删除原文件。
+- 归档覆盖`nb3-iaido-pilot-v1`、`iaido-substitute-v2-no-vfx`、`dnf-pose-guided-strike-v1`、`dnf-twohand-slash-keypose-v2`、`dnf-twohand-slash-sequence-v1`、`dnf-twohand-slash-sequence-v2`。前两八帧版/错误单手版为淘汰；双手关键姿势未验收；六帧连续性及大幅起手未通过；七帧版明确REJECTED_INSUFFICIENT_LEFT_90_DEGREE_WINDUP，不作为合格动作锚点。无特效旧版原测试状态从待审核同步为用户已淘汰，脚本与JSON一致。
+- 已通过：归档107项及脚本/10项正式资源哈希，97张静图/动图完整解码，4个原预览脚本语法、6份测试JSON；六帧/七帧GIF和APNG帧数，旧六帧在七帧版逐像素保留，224×192画布/二值Alpha/脚底y=176；配置校验动画5/技能1/段3/事件1；已扫描试作文本未发现疑似凭据。外部DNF截图/视频/裁图、临时依赖、缓存、miora均不入Git；归档初检遇miora后按现有忽略规则排除，未删除本机文件。
+- 本次验证不等于动作质量、五部件分层或Unity运行验收；未启动Unity编译或PlayMode。时间戳最初读取缺tzdata后改用Windows时区API，未安装额外依赖。token用量或压缩阈值不可读取，无法精确判断90%；阶段交接写`.agents/handoffs/handoff-20261222-202301-131.md`。提交结果以本轮最终Git输出和远端SHA核对为准，不在提交前写入虚构提交号。
+- 暂存范围已核实111项，仅本轮试作/归档索引/工作记录/交接；108项被清单索引的试作和核验脚本与Git暂存字节SHA-256一致，14项暂存文本凭据模式扫描无匹配，正式目录无改动。默认`diff --check`把按归档原字节保留的CRLF误报为空白；显式以`core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol`识别Windows行尾后检查通过，未为消除误报改写冻结文件或跳过hooks。
+
+## 历史：2026-12-22 用户再次纠正挥砍幅度，七帧起手不合格
+
+- 用户最新指出：“原图的幅度很大的，是从左侧90持剑挥砍的”。这里不能继续只按画面左边移动握柄或剑尖处理；需要先把角色自身左侧约90°的持剑起手、双手/剑柄相对胸口的空间关系，以及明显的肩腰扭转建立，再向前做大幅横向挥砍。
+- 当前新增起手仍是胸肩偏正面、双臂从身前交叠把握柄挪向画面左边，不能视为满足该幅度。七帧版本的起手动作方案不合格，不能因帧数补齐而称修正完成；也不能只调播放速度或继续塞中间帧来掩盖。若后续获准制作，应先重新核准大幅侧向起手单帧，再处理至出刀的过渡，不沿用错误姿势当动作锚点。
+- 本次仅记录用户纠正并撤回起手合格判断，未新增付费生成、未改旧图、Unity或Git；用户说90按约90°理解，不擅自推定整段挥砍弧度。
+
+## 历史：2026-12-22 按用户纠正补左侧起手，七帧预览未通过幅度要求
+
+- 用户指出：“少了一帧，第一帧两只手持剑应该再身体左侧，你第一帧就在身体前方了”。确认误把“剑尖在左边”等同于“双手与剑柄在身体左侧”，原第1帧不能当完整起手。只补一张双手及剑柄位于身体左侧的蓄力帧，接到旧六帧之前，不重做旧六帧。
+- 生成前说明约5–10积分；以原动作截图轻量副本和旧raw_cell_00作为动作/外观参考，仅生成一次，实际模型标识及扣费未返回，未自动重抽。独立归档 `.agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v2/`，含`左侧蓄力补帧.png`（2048×2048 RGB）、透明派生、`起手姿势检查.png`、`新增起手帧预览.png`、7张`frame_00..06.png`（224×192）、`frames_sheet.png`（896×384，4×2末格空）、`frames_strip.png`（1568×192）、`七帧挥砍预览.gif`/APNG、`七帧动作对照.png`、脚本和test_result.json。
+- 新帧双手与剑柄可见地移至躯干画面左侧，不再仅将剑尖指左；但肩胸仍偏正面，左后蓄力的扭腰和远侧手臂遮挡不足，两臂仍从身前交叠到握柄，不能夸称复现参考透视。服装/头发/手部细节漂移，新旧首帧过渡仍需验收；原六帧姿势重复和源图剑尖跨格问题保持记录，不掩盖。
+- 已验证：GIF/APNG均7帧；新增起手300ms，旧六帧原时长保留；APNG与各透明PNG逐帧RGBA一致，原六帧逐像素不变，Alpha仅0/255，全帧脚底y=176，新帧没有额外裁切。新2048原图统一缩至166×166再平移，匹配旧832格缩至166×166的比例；未单帧变形/旋转/补画。只交付确认稿，未改Unity/Idle、未提交Git。token用量或压缩阈值不可读取，无法精确判断90%。
+
+## 历史：2026-12-22 双手挥砍六帧连续图预览已制作，动作未验收
+
+- 用户要求“这版的连续图来一个”。以双手挥砍关键姿势v2和用户动作截图为参考，生成一张2496×1664 RGB六帧图；输出按上排左至右1/2/3、下排左至右4/5/6播放。原参考只有该截图按右至左理解，不倒放新输出。前两次请求报Maximum call stack size exceeded且明确未生成未扣费，制作相同内容的轻量RGB JPG输入后第三次成功；故障根因未明确。实际模型标识与实际扣费未返回，不冒称PixelLab/Retro Diffusion/nb3实测。
+- 归档 `.agents/art/swordsman/2026-12-22/dnf-twohand-slash-sequence-v1/`：保留`双手挥砍六帧.png`、`raw_cell_00..05.png`、`alpha_cell_00..05.png`；派生`frame_00..05.png`（224×192透明）、`frames_sheet.png`（672×384）、`frames_strip.png`（1344×192）、`双手挥砍连续预览.gif`（672×576）、`双手挥砍连续预览.apng.png`、`六帧动作对照.png`（1080×682）、`prepare_preview.py`与`test_result.json`。脚本可复现本次切帧/对齐/预览，不生成或补画动作。
+- 全帧统一最近邻缩放832→166（名义0.20，尺寸取整后166/832），按蓝色腰裤估计中心平移，实际脚底统一到y=176。发现旧192宽派生画布额外裁切后，改为共同224×192画布，不逐帧拉伸或缩剑。透明来自边界连通近白去底，非原生Alpha，仍可能有封闭白底/近白边缘损失。
+- 原始第4格剑尖跨右界进入第5格；仅在第5帧派生预览隔离已核实的7像素贴左边碎片（x=0,y=355..361），保留46像素近剑尖小分量及原始图/原始去底格，不补画或隐瞒第4格源图截断。两次单姿势旧稿保持各自作废/待验收状态，不混用错误单手v1。
+- 实际检查通过：GIF与APNG均6帧；GIF时长300/90/60/60/120/600ms，APNG为300/90/65/65/120/600ms；APNG逐帧RGBA与透明PNG一致，Alpha仅0/255，所有帧缩放后的前景像素数与放置后相同，六个派生画布均无新增裁切。GIF使用共享调色板，仅预览合成棋盘底；手工时序不是DNF原时序，末帧停顿后重播，不是无缝循环。
+- 动作质量仍未通过：双手同柄基本保住且无剑光，但第2/3帧、第4/5帧过近，转腰/前倾不足，第1→2帧剑朝向跳变，剑长和脸/服装细节漂移，源图第4格剑尖跨界。标记REVIEW_ONLY_MOTION_CONTINUITY_NOT_APPROVED，不称动作复现成功或用户已验收。此阶段只交付连续图预览，不再付费重抽。
+- 未改Unity/认可六帧Idle，未提交或推送Git；本轮核实HEAD仍为`e7652ef86cc68f393f0e2c385f0b156a1034acda`，工作树仅工作记录修改与此前/本次独立试作目录未跟踪。token用量或压缩阈值不可读取，无法精确判断90%；阶段恢复信息保存在本工作记录与该目录test_result.json。
+
+## 历史：2026-12-22 双手挥砍关键姿势 v2 待验收
+
+- 用户纠正双手持剑后说“继续吧累了”。本轮预告约5–10积分后只生成一张；原动作截图、左数第二姿势裁图和认可角色放大参考共同输入，明确两只手相邻握同一剑柄、两臂汇合、转腰挥砍、无剑光，不输入上一版错误图作为锚点。
+- 独立归档 `.agents/art/swordsman/2026-12-22/dnf-twohand-slash-keypose-v2/`：`双手挥砍姿势.png`（2048×2048 RGB原图）、`双手挥砍透明参考.png`、`双手挥砍128.png`、`双手挥砍预览.png`、`test_result.json`。实际模型标识与实际扣费未返回，不冒称专用工具或nb3实测。
+- 查看原尺寸人物/双手/剑尖局部：两只相邻手均在同一蓝色剑柄、同一护手后方；没有胸前空闲手；一把实体剑，剑尖完整，无黑色挥剑弧或其他Skill特效。原图过大显示失败后仅裁局部检查，没有重新生成。
+- 仍未达完整动作验收：躯干偏直、前倾和肩胯扭转不足，头身及服装细节有漂移，握持/袖口细节仍需检查。标记REVIEW_ONLY_TWO_HANDED_GRIP_NOT_APPROVED，不称已完成拔刀斩或用户已认可。
+- 透明派生为边界连通近白去底而非原生Alpha；128画布内容120×101、脚底120，因横向剑长压缩角色大小，仅供看图，不是最终统一尺度素材。不自动扩帧/重抽，不替换认可Idle/Unity，不提交Git。
+
+## 作废：2026-12-22 双手挥砍参考误读导致关键姿势 v1 失败
+
+- 用户提供截图 `C:/Users/Administrator/.workbuddy/clipboard-images/clipboard-2026-12-22T08-30-16-800Z-c57d6ced.png`，强调仅此图按右至左理解，不是后续素材默认顺序。用户要求现在绘制，沿用认可角色并借DNF动作表达透视，无剑光。
+- 助手选取左数第二项，裁图放大和认可角色放大图与原截图共同输入，预告约5–10积分后仅生成一次单姿势。产物 `.agents/art/swordsman/2026-12-22/dnf-pose-guided-strike-v1/剑魂出刀姿势.png`（2048×2048RGB），附本地去白底透明参考、128画布派生稿、棋盘格预览与test_result.json；非原生透明或原生像素生成，服务没有返回明确模型标识和实际扣费。尚未正式展示派生文件，不作为通过稿。
+- 用户纠正：“你看不出来吗，是双手持剑的挥砍”。确认助手把动作误读成近侧单手伸剑/另一手遮挡，并在生成指令中写入错误结构；不能归咎参考不清。正确动作为双手握同一剑柄、两臂连接肩肘腕、肩腰转动带动横向挥砍，不是单手伸剑或刺击。
+- 本版test_result状态已改为REJECTED_WRONG_TWO_HANDED_GRIP，不得作为动画锚点或继续补帧；另有剑偏短、肩腰转动弱、服装身份漂移问题。未自动重抽或继续收费，未替换Unity或认可Idle、未提交Git。当前应先把双手握持结构核准后再决定是否生成。
+
+## 路线：2026-12-22 已有动作素材约束透视的改绘
+
+- 用户最新决定：“那我用开源素材，或者一些别人游戏的素材，然后改改吧，毕竟我们缺的是透视方面，而不是图片的生成能力”。后续优先找合适的已有动作底稿，解决身体转向、近远肢体遮挡、握剑/剑鞘关系及动作时序，再保持认可白发剑魂造型重绘；不再把无约束生成整张精灵表作为默认方案。
+- 已重新核实作者页：LuizMelo Martial Hero/2均明确CC0、可商用，Attack各6帧/4帧；rvros Animated Pixel Adventurer含Sword Draw、Sword Sheathe、Attack及原始aseprite文件，允许商用修改但禁止素材再分发。仍未下载或验收实际动作，不能宣称有可用拔刀斩或已完成特效分层。
+- 选型优先相近镜头角度、头身比及握剑方式；128×128是当前画布大小，不等于应把小角色机械放大到128px。优先CC0或明确允许修改及所需发布方式的授权素材；未授权商业游戏图只作动作/透视分析参考，不直接改色换头后纳入成品或公开Git。角色与剑光Skill特效继续分离。尚未开始改绘或修改Unity。
+
+## 已完成调研：2026-12-22 真实开发者的 AI 像素工具
+
+- 用户已否定无特效 v2（“十分糟糕”），两版 hy-image-3.5 精灵表均视为淘汰试作，不再修补或自动重抽。最新要求是“你搜一下别人ai像素风的话都是用什么工具”。本阶段只调研，未生成、未付费、未安装工具、未改 Unity 或默认 Idle、未提交 Git。
+- 已核实第一手开发者披露：Steam《Monster Movie Mayhem》（HaddyForge）明确采用 PixelLab 生成/辅助角色概念、精灵与动画帧，再用 PixelLab、Aseprite 审核、修整和迭代，并直言原始 AI 输出通常不能直接进游戏。来源：https://store.steampowered.com/app/5110320/Monster_Movie_Mayhem/?l=english 。这是作者使用声明，不是工具质量独立评测。
+- 已通过 GitHub 读取 chongdashu/vibejam-starter-pack 的 `.agents/skills/retro-diffusion/SKILL.md` 与 `references/animation-workflows.md`，确认实际使用 Retro Diffusion 专用动画模式、参考图规范化、透明图集导出及失败记录；64px anchor 的正面记录不能外推为本项目128px长剑拔刀斩已验证。作者近战补帧文章的中文转载还记录弓身打击改拳击、从两张表选帧、统一联合bbox/脚底/画布以及针对红色渐变校色；已取得原作者X链接，但未直接读取原帖，细节按转述标注。来源：https://github.com/chongdashu/vibejam-starter-pack/blob/main/.agents/skills/retro-diffusion/references/animation-workflows.md 、https://www.jxxy.net/ai/articles/chongdashu-2044360324938158468/ 。
+- 新开源实例 themessie/comfy-sprite-lab：已读取 README，仓库公开 Wan 路线的设计图、walk/idle/run/wave GIF与脚本，采用 Qwen-Image + Wan2.2 → 选帧 → 缩小/去底 → 全角色统一调色板/轮廓清理/可选头锁；作者明确保留纹理闪烁、背面重绘等限制。开发硬件为3080Ti 12GB，不是1050Ti 4GB本机已验证方案；其H3分支及示例素材有独立许可，不因代码MIT就全部可商用。来源：https://github.com/themessie/comfy-sprite-lab 。未安装、未运行或逐帧独立验收其样例。
+- 已读取 Pixel Art XL 原始模型卡，确认为 SDXL 静态像素风 LoRA，推荐近邻缩小8倍，不能当作角色连续动作模型。来源：https://huggingface.co/nerijs/pixel-art-xl/raw/main/README.md 。
+- PixelLab 官网明确宣传文字/骨架动画、方向旋转和Aseprite集成，入门教程自身示范生成后修头与手；功能存在不等于指定拔刀动作可靠。官网免费层文字不能推翻此前用户账号“Animate from image仅付费”的实际拦截，本项目不再声称其可免费完成参考图动画。来源：https://www.pixellab.ai/ 、https://www.pixellab.ai/docs/getting-started/ 。
+- 调研结论：优先考察 PixelLab / Retro Diffusion 的专用角色动画而非继续通用模型一次画8格；Aseprite是验收修整环境，MCP是操作接口，均不自动增加模型绘画/动作能力。没有可靠使用率统计，不宣称最常用或成功率。严格零付费且当前硬件不变时，现成合法动作底模/素材更现实；需保持角色、实体长剑动作与后续Skill剑光特效分离。
+- 此前免费素材页已核实：luizmelo MartialHero/2为CC0；clembod Warrior与rvros AnimatedPixelAdventurer允许商用修改但限制独立再分发。尚未下载包或检查剑光是否分层，不放入公开仓库。
+- token 用量或压缩阈值不可读取，无法精确判断90%；本阶段结论保存在本文件，未创建额外交接文档。
+
+## 暂停：2026-12-22 三工具拔刀斩对比测试受环境阻塞
+
+- 用户要求按 SpriteKiln → Spiffy Asset Studio → nb3 顺序，各制作同一剑魂的拔刀斩以比较效果；没有授权以其他模型结果冒充工具测试。
+- 原角色参考为 `Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png`。用户视频 `C:/Users/Administrator/Downloads/QQ20261222-150345.mp4` 只作动作参考，不复制游戏素材进成品；2.72秒、440×260、约30.16fps，后半段为压低重心蓄力、横向拔斩、蓝白剑弧、收势。
+- 本机已核实 GTX1050Ti 4GB、31.9GiB RAM；D盘约696.8GiB可用，C盘约25.3GiB。未检测到 Docker；WSL 启动被安全策略 Program Blacklist 明确禁止，未重试、不绕过。前两套 Wan14B 路线不适合当前本机可靠验证，需远程GPU；nb3需外部图像生成服务。
+- 在忽略目录 `.agents/tools/video-ref-deps/` 安装 imageio-ffmpeg，仅用于解码用户视频。参考关键帧位于 `.agents/tmp/iaido-tool-comparison/`。没有下载大模型、没有安装三工具、没有付费生成，也没有产出测试动画或修改Unity资源。
+- 用户选择“那先做第三个”，先测试nb3。已读取其SKILL及prompt模板，以认可原图与用户视频关键帧作为输入，在独立目录 `.agents/art/swordsman/2026-12-22/nb3-iaido-pilot-v1/` 尝试单张8帧精灵表。
+- 指定 Nano Banana 3 的生成请求被服务拒绝：模型不可用；返回明确 Nothing was generated and no credits were used。当前只返回 Hy Image3.5、MiniMax H3 Image、Kling Image4 等可用模型。未擅自改模型、未扣费、未生成。现有目录为空，不是交付产物。
+- 用户同意“换现有模型先看效果”。默认 hy-image-3.5 经透明背景/比例参数拒绝（均未扣费）后成功生成一张4:3八帧图；人物基本保持站姿、剑光跨格，动作测试失败。已切帧及制作 actual_result.gif，记录 test_result.json；不计为nb3原方案实测，不接入Unity。
+- 用户最新纠正：“不要剑光，剑光是后面做skill的特效”。角色动作素材严格不带剑光/剑气/残影/发光，技能特效独立制作。按此要求从原图重新生成一张纯角色拔刀斩，独立目录 `.agents/art/swordsman/2026-12-22/iaido-substitute-v2-no-vfx/`；实际模型hy-image-3.5，不是nb3原模型实测。
+- v2输出原始2368×1728图、8张192×192透明派生PNG、`iaido_no_vfx.gif`、APNG、精灵表及`contact_review.png`与`test_result.json`；预览时序300/140/160/220/60/100/180/450ms，手工指定用于看图。仅等格切帧/近邻缩放/边界相连中灰去背，没有手绘补动作。原图已有剑在身后到向前伸出变化且未见剑光；仍有疑似多余剑柄、剑尖跨格、身份/像素细节改变，不合格生产素材、不接入Unity。未自动继续扣费重抽。token用量或压缩阈值不可读取，无法精确判断90%。
+
+## 历史：2026-12-22 六帧沉肩＋双眼眨眼 Idle 已定版归档
 
 - 用户随后要求提交Git：本轮将默认Idle/归档、播放资源、PixelCore工具与试作记录、Unity MCP缺失Build源码修复一并入库并推送master。配置校验通过（动画5/技能1/段3/事件1）；凭据扫描未发现疑似密钥。新增 `.gitattributes` 保持美术归档原始字节，防止Windows换行转换破坏manifest哈希；Unity生成空白及第三方原样源码空行警告保留。运行验证限制不变。
 - 用户确认“归档吧”。冻结目录 `.agents/art/swordsman/2026-12-22/approved-shoulder-blink-idle-archive/`，含29项文件（源、六帧、预览/图集、Unity引用与播放快照），manifest.json 全量SHA-256核对通过。原制作目录provenance标记已认可归档；本次不改动画/Unity、不提交Git。Unity编译/PlayMode仍未验证。

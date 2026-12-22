@@ -1,0 +1,43 @@
+{
+  "status": "REJECTED_ACTION_TEST_NOT_APPROVED",
+  "user_feedback": "用户评价：不能说一塌糊涂吧，只能说十分糟糕，找找工具或者免费资源吧。该版已淘汰，不再作为可用动画或动作锚点。",
+  "do_not_use_as_animation_anchor": true,
+  "actual_model": "hy-image-3.5; user-approved substitute, NOT Nano Banana 3 benchmark",
+  "requested_action": "Character-only drawing sword horizontal slash; NO sword light, arc, energy, afterimages or skill VFX",
+  "reference_character": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+  "motion_reference": "User QQ20261222-150345.mp4; latter-half motion only",
+  "raw_size": [
+    2368,
+    1728
+  ],
+  "grid": [
+    4,
+    2
+  ],
+  "preview_frame_size": [
+    192,
+    192
+  ],
+  "durations_ms": [
+    300,
+    140,
+    160,
+    220,
+    60,
+    100,
+    180,
+    450
+  ],
+  "timing_note": "Manually assigned preview timing, not generated motion timing.",
+  "processing": "Equal-cell crops, border-connected neutral gray removal, uniform nearest resizing, shared canvas padding. No pose repaint or animation repair.",
+  "observations": [
+    "No sword-light effect present in reviewed action frames",
+    "Visible anticipation and rightward physical sword pose compared to first failed attempt",
+    "Suspicious additional hilt near free hand",
+    "Sword tip crosses equal-cell boundary in some frames",
+    "Identity/pixel-grid details differ from original; needs review"
+  ],
+  "alpha": "Binary derived alpha; not native model transparency, possible enclosed gray residue",
+  "unity_changed": false,
+  "equipment_layers_complete": false
+}

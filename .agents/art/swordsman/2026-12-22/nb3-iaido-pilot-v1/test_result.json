@@ -1,0 +1,57 @@
+{
+  "status": "FAILED_ACTION_TEST_NOT_APPROVED",
+  "requested_route": "nb3-pixel-character-craft adapted reference-guidance approach",
+  "actual_model": "hy-image-3.5 (default substitute explicitly accepted by user)",
+  "not_original_nb3_benchmark": true,
+  "original_model_attempt": "Nano Banana 3 unavailable; rejected without generation or credits",
+  "other_rejected_requests": [
+    "native transparency unsupported",
+    "2:1 aspect unsupported"
+  ],
+  "successful_generations": 1,
+  "input_character": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+  "motion_reference": "C:/Users/Administrator/Downloads/QQ20261222-150345.mp4; latter-half slash; reference only",
+  "raw_source_dimensions": [
+    2368,
+    1728
+  ],
+  "raw_grid": [
+    4,
+    2
+  ],
+  "output_frame_dimensions": [
+    192,
+    192
+  ],
+  "durations_ms": [
+    250,
+    120,
+    140,
+    180,
+    60,
+    90,
+    180,
+    450
+  ],
+  "timing_note": "Preview timing manually assigned for review; not generated timing or measured motion.",
+  "processing": "Uniform cell crops; conservative border-connected neutral-gray key; nearest scaling and shared padding. No pose redraw, retiming repair, or manual animation substitute.",
+  "background_pixels_removed": [
+    400014,
+    398611,
+    402492,
+    400156,
+    391239,
+    351738,
+    370463,
+    400248
+  ],
+  "known_failures": [
+    "Body remains near ready pose; anticipation and drawing-sword action not achieved",
+    "Sword and sword effect relationship incorrect",
+    "Effects cross equal-cell boundaries and are clipped by uniform extraction",
+    "Pixel density and fine details differ from original"
+  ],
+  "alpha_note": "Binary alpha from deterministic background key, not native model alpha; may retain enclosed gray residue. Not production-cleaned.",
+  "unity_modified": false,
+  "official_layered_equipment_asset": false
+}
