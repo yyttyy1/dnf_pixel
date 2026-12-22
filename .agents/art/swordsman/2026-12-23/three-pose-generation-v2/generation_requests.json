@@ -1,0 +1,68 @@
+{
+  "source_document": "docs/白发剑士三帧挥斩提示词.md",
+  "status": "REJECTED_BY_USER_SWORD_PERSPECTIVE_FAILED",
+  "approved_for_game": false,
+  "user_review": {
+    "date": "2026-12-23",
+    "verbatim": "我已经看到了，三张全都只有40分，身体动作给60，剑的透视关系0",
+    "overall_score_each_frame": 40,
+    "body_motion_score": 60,
+    "sword_perspective_score": 0,
+    "disposition": "All three images rejected. Preserve originals and matting outputs only as failed trials; do not use them as pose anchors, interpolate, reroll, publish as completed assets or integrate into Unity without new user direction."
+  },
+  "delivery_state": {
+    "raw_images": "Three 2048x2048 RGB images retained unmodified.",
+    "matting_outputs": "Three 2048x2048 RGBA outputs saved under matting/. Each alpha range is 0-255 with all content inside the canvas. These are separately matted derivatives, not native transparent generation.",
+    "matting_mapping": {
+      "frame_1": "matting/processed_image_1439661065-ProcessImageAsync-cb87f38eb81ed32ccc482e6d787ea2dbt_1.png",
+      "frame_2": "matting/processed_image_1439661065-ProcessImageAsync-592e9e934fa5489747769c7836835889t_1.png",
+      "frame_3": "matting/processed_image_1439661065-ProcessImageAsync-ed68c8454e5387bef6a36a9bad02e99ct_1.png"
+    },
+    "matting_preflight_issue": "Frames 1 and 3 initially stopped before submission because requests could not be installed. After another process installed requests successfully, each was submitted once and completed. No duplicate service task was submitted.",
+    "preview": "Not assembled; user interrupted and rejected the three raw images.",
+    "unity_changed": false,
+    "five_part_layering_complete": false,
+    "further_generation": "Paused after user rejection."
+  },
+  "model_selection": "Default model; no model parameter specified. The rejected transparent request identified hy-image-3.5; successful responses did not return an explicit model id.",
+  "billing": {
+    "preannounced_estimate_credits_per_image": [5, 10],
+    "preannounced_estimate_credits_total": [15, 30],
+    "successful_image_calls": 3,
+    "actual_charged_credits": null,
+    "transparency_preflight": "background=transparent rejected: hy-image-3.5 does not support native transparency. Service explicitly said nothing generated and no credits used. Subsequent calls used opaque white and separate matting."
+  },
+  "references": [
+    {"index": 1, "path": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png", "role": "Approved in-game character, pixel style and proportions"},
+    {"index": 2, "path": ".agents/art/swordsman/2026-12-21/白发剑士长剑改版.png", "role": "Approved character concept and weapon; ignore green background"},
+    {"index": 3, "path": "C:/Users/98166/AppData/Local/Temp/codex-clipboard-ee38fcd7-5dce-4319-b05c-97c511c1e592.png", "role": "Action-only three-pose screenshot, left/middle/right", "source_url": "https://www.aigei.com/set/dixiachengyuyongshi.html#items", "external_reference_copied_into_archive": false},
+    {"index": 4, "path": ".agents/art/swordsman/2026-12-23/three-pose-generation-v2/挥斩一蓄力.png", "role": "First generated frame added only for frames 2 and 3 to constrain character identity, canvas and scale"}
+  ],
+  "requests": [
+    {
+      "name": "挥斩一蓄力",
+      "reference_indices": [1, 2, 3],
+      "output": "挥斩一蓄力.png",
+      "prompt": "将图1和图2中的原创白发剑士改成图3从左数第1个姿势，只输出一张独立动作关键帧。图1为已认可的实际128×128游戏角色，是像素风格、头身比和外观的主要依据；图2是同一角色的造型和长剑参考，完全忽略绿色背景。图3只取左侧的蓄力姿势、肢体遮挡及剑柄位置，不复制其成年人体型、服装或网页边框。不要三联画、不要多角色、不要精灵表。所有左右均指画面方向。\n\n共用提示词：\n原创 Q 版像素白发剑士，白色短刺发，佩戴小巧的银灰色发扣，身穿蓝灰与米白配色的简洁短装，肤色自然偏浅，持一把宽刃长剑。保持角色定稿图的头身比、脸型、发型、四肢粗细、服装结构与配色，剑的长度、宽度和护手造型保持一致。\n2D 横版动作游戏角色精灵，固定平视镜头，清晰的像素轮廓，用明暗色块表现体积。三帧使用相同的画布尺寸、像素比例和地面基线。以头部大小校准角色比例，前倾时自然降低身高，不要为了填满画布而放大人物。头发、双脚和剑尖完整入画。只画角色与一把实体剑，所有挥剑特效单独制作。\n\n第一帧｜宽站举剑蓄力：\n双脚向左右分开，站距明显宽于肩，两脚踩实。双腿基本伸直，膝盖微松，重心落在两脚之间。髋部接近正对镜头，上身略微扭转，头稍低，肩膀抬起。\n双臂屈肘抬到上胸至肩部高度，前臂在胸前交叠，部分遮住下半张脸。双手靠拢，握柄位置在画面左肩附近。长剑从握柄向画面左下方伸出，剑尖明显低于握柄，剑身呈平缓的左下斜线。\n下盘站稳，上身收紧蓄力。保持头顶高于双手，不要把剑举过头顶，也不要提前蹲下或跨步。\n\n负面提示词：\n角色换装，发型改变，服装变色，头身比漂移，人物忽大忽小，剑身伸缩，双剑，额外剑柄，剑身与握柄错位，手掌脱离剑柄，多余肢体，关节反折，双脚悬空，左右镜像，夸张透视，俯视，仰视，镜头缩放，剑气，刀光，拖影，速度线，发光，烟尘，粒子，运动模糊，像素边缘模糊，地面阴影，场景背景，文字，水印，裁切头发、脚或剑尖。\n\n输出：单张正方形画布，干净均匀纯白底，无投影，无绿底，无棋盘格；人物和一把实体剑完整入画，四边留足空白，鞋底位于同一水平地面基线。保持清晰方形像素块，不要抗锯齿插画。只做第一帧指定姿势，不增加其他动作。"
+    },
+    {
+      "name": "挥斩二出刀",
+      "reference_indices": [1, 2, 3, 4],
+      "output": "挥斩二出刀.png",
+      "prompt": "将图1和图2中的原创白发剑士改成图3从左数第2个姿势，只输出一张独立动作关键帧。图1是已认可的实际128×128游戏角色，图2是同一角色的造型与宽刃长剑参考，完全忽略绿色背景。图3仅取中间姿势的前倾压身、跨步、肩肘腕遮挡和实体剑方向，不复制成年人体型、服装或网页边框；中间姿势腿前的弧线是被排除的特效，绝对不要沿它画出第二把剑。图4是本轮已经生成的第一帧，必须保持相同头部大小、像素块大小、发型、服装细节、四肢粗细、剑的造型与画布尺寸；只改变动作。不照抄图4直立的身体。不要三联画、不要多角色、不要精灵表。所有左右均指画面方向。\n\n共用提示词：\n原创 Q 版像素白发剑士，白色短刺发，佩戴小巧的银灰色发扣，身穿蓝灰与米白配色的简洁短装，肤色自然偏浅，持一把宽刃长剑。保持角色定稿图的头身比、脸型、发型、四肢粗细、服装结构与配色，剑的长度、宽度和护手造型保持一致。\n2D 横版动作游戏角色精灵，固定平视镜头，清晰的像素轮廓，用明暗色块表现体积。三帧使用相同的画布尺寸、像素比例和地面基线。以头部大小校准角色比例，前倾时自然降低身高，不要为了填满画布而放大人物。头发、双脚和剑尖完整入画。只画角色与一把实体剑，所有挥剑特效单独制作。\n\n第二帧｜前倾跨步挥斩：\n角色面向画面右侧，重心迅速向右下方移动。躯干从髋部向前压低，肩膀明显越过腰部，头部随肩向前探出，下巴微收。画面右侧前腿屈膝承重，前脚踩实；左侧后腿向左后方蹬伸，脚跟抬起，形成大幅度的前后跨步。\n髋部带动肩膀转动，双手从胸前压到腰腹附近，剑柄贴近身体。画面左侧的肘部向后上方突出，前臂斜向下收回腰侧。长剑处于低位横扫途中，以握柄与实体刃根的连接方向确定剑身，不把腿前向右延伸的弧线画成第二把剑。\n突出后脚蹬地、前膝承重、肩头前压同时发生的瞬间。用身体姿势表现速度，移除腰后和腿前的弧形拖影。\n\n负面提示词：\n角色换装，发型改变，服装变色，头身比漂移，人物忽大忽小，剑身伸缩，双剑，额外剑柄，剑身与握柄错位，手掌脱离剑柄，多余肢体，关节反折，双脚悬空，左右镜像，夸张透视，俯视，仰视，镜头缩放，剑气，刀光，拖影，速度线，发光，烟尘，粒子，运动模糊，像素边缘模糊，地面阴影，场景背景，文字，水印，裁切头发、脚或剑尖。\n\n输出：与图4一致的正方形单张画布，干净均匀纯白底，无投影，无绿底，无棋盘格，四边留足空白。鞋底地面基线与图4相同，头部等大但因躯干前倾自然降低；不要为了填满画布而放大角色。只画一个人和一把完整实体剑，不画剑鞘，不增添其他动作。"
+    },
+    {
+      "name": "挥斩三收势",
+      "reference_indices": [1, 2, 3, 4],
+      "output": "挥斩三收势.png",
+      "prompt": "将图1和图2中的原创白发剑士改成图3从左数第3个姿势，只输出一张独立动作关键帧。图1是已认可的实际128×128游戏角色，图2是同一角色的造型与宽刃长剑参考，完全忽略绿色背景。图3仅取最右姿势的低位前倾弓步、双手收髋、剑身向画面左后的方向、近远手臂的遮挡，不复制成年人体型、服装或网页边框。图4是本轮已生成的第一帧，必须保持相同头部大小、像素块大小、发型、服装细节、四肢粗细、剑的造型与画布尺寸；只改变动作。不照抄图4的直立身体。不要三联画、不要多角色、不要精灵表。所有左右均指画面方向。\n\n共用提示词：\n原创 Q 版像素白发剑士，白色短刺发，佩戴小巧的银灰色发扣，身穿蓝灰与米白配色的简洁短装，肤色自然偏浅，持一把宽刃长剑。保持角色定稿图的头身比、脸型、发型、四肢粗细、服装结构与配色，剑的长度、宽度和护手造型保持一致。\n2D 横版动作游戏角色精灵，固定平视镜头，清晰的像素轮廓，用明暗色块表现体积。三帧使用相同的画布尺寸、像素比例和地面基线。以头部大小校准角色比例，前倾时自然降低身高，不要为了填满画布而放大人物。头发、双脚和剑尖完整入画。只画角色与一把实体剑，所有挥剑特效单独制作。\n\n第三帧｜前倾弓步，低位收势：\n角色仍面向画面右侧，头部略低，胸口保持在腰部前方。右侧前腿屈膝稳住身体，左侧后腿向后伸展，后脚跟抬起。保留前后跨步，不要起身或并脚。\n双肘弯曲，靠画面左侧的手肘向后突出，手腕和剑柄收至下腹与髋部附近。剑身从腰侧伸向画面左后方，接近水平，剑尖略低于握柄。剑身的下倾角度小于第一帧，剑尖保持离地。\n挥斩已经结束，身体仍有向前的惯性。与中图相比，双手更靠近髋部，剑身轮廓清楚、稳定。保留手臂与躯干的遮挡关系，不重新举剑。\n\n负面提示词：\n角色换装，发型改变，服装变色，头身比漂移，人物忽大忽小，剑身伸缩，双剑，额外剑柄，剑身与握柄错位，手掌脱离剑柄，多余肢体，关节反折，双脚悬空，左右镜像，夸张透视，俯视，仰视，镜头缩放，剑气，刀光，拖影，速度线，发光，烟尘，粒子，运动模糊，像素边缘模糊，地面阴影，场景背景，文字，水印，裁切头发、脚或剑尖。\n\n输出：与图4一致的正方形单张画布，干净均匀纯白底，无投影，无绿底，无棋盘格，四边留足空白。鞋底地面基线与图4相同，头部等大但因躯干前倾自然降低；不要为了填满画布而放大角色。只画一个人和一把完整实体剑，不画剑鞘，不增添其他动作。"
+    }
+  ],
+  "visual_review": {
+    "status": "NOT_APPROVED_POSE_AND_GRIP_REQUIREMENTS_NOT_MET",
+    "frame_1": "Wide standing pose and sword down-left present; hand/handle arrangement remains ambiguous; sword slopes more steeply than action reference and lower face not occluded as requested.",
+    "frame_2": "Insufficient forward torso compression and shoulder-over-hip offset; rear heel not raised clearly; second hand is held near abdomen and does not clearly join the same hilt. Not a successful two-handed sweep.",
+    "frame_3": "Leftward near-horizontal sword present, but torso remains too upright, legs too symmetric and both boots substantially planted; two hands are separated along abdomen/hilt region rather than convincingly grouped on the same hilt; blade length differs.",
+    "shared": "One character and one visible solid sword per raw image, no visible slash VFX, hair/feet/sword tips inside the canvas. Identity broadly retained but details and exact proportions are not pixel-identical; production sprite scale/palette and five-part dress-up are not complete. No additional paid rerolls authorized or performed."
+  }
+}
