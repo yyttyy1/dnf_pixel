@@ -36,21 +36,18 @@ namespace DnfPixel.EditorTools
         [MenuItem("DNF Pixel/Install hero Animator")]
         public static void Install()
         {
-            // Hold the original pose, sweep the blade for six ticks, then restore it.
-            var rest = Frame("hero_idle_0");
-            var keys = new ObjectReferenceKeyframe[9];
-            keys[0] = new ObjectReferenceKeyframe { time = 0f, value = rest };
-            for (int i = 0; i < 6; i++)
-                keys[i + 1] = new ObjectReferenceKeyframe { time = (5 + i) / 10f, value = Frame($"hero_glint_{i}") };
-            keys[7] = new ObjectReferenceKeyframe { time = 1.1f, value = rest };
-            keys[8] = new ObjectReferenceKeyframe { time = 1.7f, value = rest };
+            // Original shoulder breathing plus a brief synchronized blink.
+            float[] times = { 0f, 0.7f, 0.88f, 1.28f, 1.35f, 1.46f, 1.68f };
+            var keys = new ObjectReferenceKeyframe[times.Length];
+            for (int i = 0; i < keys.Length; i++)
+                keys[i] = new ObjectReferenceKeyframe { time = times[i], value = Frame($"hero_idle_{i % 6}") };
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(Root + "HeroIdle.anim");
             if (clip == null) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip, Root + "HeroIdle.anim"); }
-            clip.frameRate = 10;
+            clip.frameRate = 100;
             var binding = EditorCurveBinding.PPtrCurve(Target, typeof(SpriteRenderer), "m_Sprite");
             AnimationUtility.SetObjectReferenceCurve(clip, binding, keys);
             var settings = AnimationUtility.GetAnimationClipSettings(clip);
-            settings.stopTime = 1.7f;
+            settings.stopTime = 1.68f;
             settings.loopTime = true;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(Root + "Hero.controller");
@@ -87,7 +84,7 @@ namespace DnfPixel.EditorTools
                 UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(go.scene);
             }
             AssetDatabase.SaveAssets();
-            Debug.Log("Hero Idle: blade glint, 1.7s loop. Scene not auto-saved.");
+            Debug.Log("Hero Idle: six-frame shoulder breathing and blink, 1.68s loop. Scene not auto-saved.");
         }
     }
 }

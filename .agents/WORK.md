@@ -2,7 +2,28 @@
 
 2026-12-21 01:0x：项目从 `C:/Users/98166/WorkBuddy/2026-12-20-20-26-15/dnf_pixel` 移到 `C:/Users/98166/Desktop/dnf_pixel`；记录迁到 `.agents/`。新会话按 `AGENTS.md` → `.agents/HANDOFF.md` → `.agents/memory/MEMORY.md` → 最新 `handoff-*.md` 读取。
 
-## 当前：1.0 原型（Unity 工程已建，剑魂 idle 首版完成）
+## 当前：2026-12-22 六帧沉肩＋双眼眨眼 Idle 已定版归档
+
+- 用户随后要求提交Git：本轮将默认Idle/归档、播放资源、PixelCore工具与试作记录、Unity MCP缺失Build源码修复一并入库并推送master。配置校验通过（动画5/技能1/段3/事件1）；凭据扫描未发现疑似密钥。新增 `.gitattributes` 保持美术归档原始字节，防止Windows换行转换破坏manifest哈希；Unity生成空白及第三方原样源码空行警告保留。运行验证限制不变。
+- 用户确认“归档吧”。冻结目录 `.agents/art/swordsman/2026-12-22/approved-shoulder-blink-idle-archive/`，含29项文件（源、六帧、预览/图集、Unity引用与播放快照），manifest.json 全量SHA-256核对通过。原制作目录provenance标记已认可归档；本次不改动画/Unity、不提交Git。Unity编译/PlayMode仍未验证。
+
+- 用户要求只把双眼眨眼并入原Idle，不保留独立俏皮动作，并允许6帧。现用6张 `IdleV2/hero_idle_0..5.png`，700/180/400/70/110/220ms，1.68秒循环。
+- 保留原沉肩姿势，不含偏头或上扬嘴角。前3帧和末帧逐像素等于原四姿势；新增第4/5帧只改眼部。原4张.meta/GUID不变，新增两张独立GUID。
+- 同步 HeroIdle.cs 每帧时长、Hero.prefab/现有HeroPreview场景的6帧列表、HeroIdle.anim曲线和两个生成器；未执行重建场景或Animator迁移。只做静态校验，尚未Unity编译/PlayMode验证；独立C#编译检查被环境拦截，未绕过。
+- 成品源/预览/图集：`.agents/art/swordsman/2026-12-22/shoulder-blink-idle-v1/`。改前14项备份 `.agents/backups/idle-before-blink-20261222/`。
+- 独立俏皮v1/v2已标作废并移出art目录，只留 `.agents/backups/rejected-playful-idles-20261222/` 回退副本；不作为候选或交付保留。未提交Git。
+
+## 历史：2026-12-22 新默认 Idle 已获认可
+
+- 当前工程路径：`D:/UnityWork/dnf_pixel`。用户已认可 Aseprite 四帧沉肩呼吸，指定替换默认 Idle。
+- 正式选用帧：`Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_0..3.png`，128×128，500/180/500/220ms，循环 1.4s。
+- 分层编辑源及预览：`.agents/art/swordsman/2026-12-22/aseprite-shoulder-idle-v1/`；仍是动作分层，不是五部件换装成品。
+- 用户明确要求只替换图片，让 Unity 自动沿用引用。已备份旧图并将新四帧覆盖 `IdleV2/hero_idle_0..3.png`，文件名、.meta/GUID 全保留；Animator、Prefab、场景和生成脚本没有本轮改动，仍使用原有播放时序（不是新预览的1.4s）。
+- 停止批处理接入并撤回该方案的脚本修改。第二次运行通过脚本编译但安装报 MissingComponentException（Hero无Animator）；未完成采样/PlayMode验证，磁盘动画与场景未发生变更。旧图备份 `.agents/backups/idle-before-shoulder-20261222/png/`。
+- 排查发现嵌入 unity-mcp 10.3.0 的 `Editor/Tools/Build/` 被 `build/` 忽略规则排除；按其锁定提交 `aa5fc638d623f56178d50329d9ad8c541a57fe66` 恢复4个源码与.meta并核对上游blob，忽略规则改为根级 `/build/`。
+- 不操作当前另一个正在运行的 RE Unity 工程；不自动提交 Git。
+
+## 历史：1.0 原型（Unity 工程已建，剑魂 idle 首版完成）
 
 - 2026-12-21 19:45：本机工作副本在 `D:/UnityWork/dnf_pixel`；远端 `origin` = https://github.com/yyttyy1/dnf_pixel.git（`master`）。克隆/推送需走本机代理（见日志）。
 - 2026-12-21 19:55：仓库根创建 Unity 2022.3.62f3 2D 工程（`Assets/`、`Packages/`、`ProjectSettings/`），来源 2D 模板；`.gitignore` 已加 Unity 忽略项；批处理首次导入 exit 0 无编译错误。提交 `5599c9a` 已推送。

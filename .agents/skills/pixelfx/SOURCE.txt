@@ -1,0 +1,30 @@
+pixelfx（上游引入记录）
+======================
+
+- 上游：https://github.com/patch-gg/pixelfx
+- 提交：5294518ce7c72e48b6100a744596e0acf57f2826（main，2026-11-12T08:42:34Z）
+- 版本：package.json 0.3.1
+- 引入日期：2026-12-22
+- 归档：.agents/tools/pixelfx-main.zip
+  sha256 930c7c16d8a1a6c431324179654777ce9a83aeb6204b9868d2b63458e79ce241
+- 许可：MIT（见 engine/LICENSE）；上游 NOTICE.md 一并保留。
+  注意：gallery/ 下的 Patch Pixel 字体不属于 MIT，本次未引入 gallery/。
+
+本目录内容
+----------
+- SKILL.md            项目适配后的使用说明与流程（上游 skills/pixelfx/SKILL.md 改写）
+- engine/             上游 src/、tools/、docs/{AUTHORING,CATALOG}.md、package.json、LICENSE、NOTICE.md 原样复制
+                      ROOT 由 tools/lib/fxlib.mjs 按自身位置推导（tools/ 与 src/ 同级），故保持此结构
+- references/          上游 docs/AUTHORING.md 与 docs/CATALOG.md 的副本，便于直接查阅
+
+未引入
+------
+- gallery/（12M 预览图与字体）、docs/readme/（12M 截图）、.claude-plugin/、.github/、README.md
+- 上游记录目录 records/、sheets/ 不入库（engine/.gitignore 已忽略）
+
+使用边界（本项目）
+------------------
+- 244 个上游特效 + 示例角色（24×38 dummy）只作参考/灵感，不直接作为成品素材入库；
+  需要时再逐项挑选重制或按其方法新做。
+- 本项目新做特效源码放 engine/src/fx/dnf/<name>.js，导出产物再决定是否进 Unity。
+- 任何改写自上游或 Hugo Duprez（Sprite Fusion）代码的文件，按上游要求保留两行 credit。

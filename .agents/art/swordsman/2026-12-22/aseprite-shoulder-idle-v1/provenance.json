@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-22",
+  "status": "approved-default-idle",
+  "approval": "2026-12-22 用户确认：嗯还行这个就作为新的idle",
+  "source": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+  "sourceGitBlob": "bef19fe5c1615d0a95c452e99a4d45a7bac308c5",
+  "method": "Aseprite AI Artist 0.9.0 live editing on Aseprite 1.3.18.2-dev. Saved an independent .aseprite copy, discarded inherited frames 2-4 in the copy, split original pixels into lower-fixed, torso, head, arms-weapon; retained hidden original-backup. Blit and cel move operations created 4 offset keys. Neck bridge and occluded leg repair copied existing source pixels. No image generation or replacement character.",
+  "canvas": [128, 128],
+  "durationsMs": [500, 180, 500, 220],
+  "loopMs": 1400,
+  "tag": "idle_shoulder",
+  "poses": [
+    {"frame": 0, "torsoY": 0, "headY": 0, "armsWeaponY": 0},
+    {"frame": 1, "torsoY": 1, "headY": 0, "armsWeaponY": 0},
+    {"frame": 2, "torsoY": 1, "headY": 1, "armsWeaponY": 1},
+    {"frame": 3, "torsoY": 0, "headY": 1, "armsWeaponY": 1}
+  ],
+  "validation": {
+    "firstFrameIdenticalToSource": true,
+    "alphaValues": [0, 255],
+    "opaquePixelCounts": [4038, 4041, 4007, 4006],
+    "footRegionFixed": true,
+    "asepriteChecks": "layers, animation, antialiasing, export_readiness and layerFrames contract clean",
+    "review": "Reviewed live preview and filmstrip. Deliberately subtle 1-pixel motion. Not a full five-part paper-doll rig; face/head not separated, arms and weapon share a layer. User approved this animation as the new default idle on 2026-12-22."
+  },
+  "exports": {
+    "source": "shoulder_idle.aseprite",
+    "sheet": "shoulder_idle_sheet.png",
+    "atlas": "shoulder_idle_sheet.json",
+    "preview": "shoulder_idle_preview.gif",
+    "losslessAnimation": "shoulder_idle_lossless.apng",
+    "contactSheet": "shoulder_idle_contact.png",
+    "frames": "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_0..3.png"
+  },
+  "exportNote": "MCP frames and gif ops returned structured-output schema errors and created no files. PNG exported per frame through MCP; spritesheet exported through MCP. GIF (quantized preview only), APNG and contact sheet packaged from exported PNGs using Pillow; no sprite pixels redrawn in packaging.",
+  "unityIntegrated": "Images replaced at existing IdleV2 paths at user request; .meta/GUID and existing animation timing preserved. Play Mode not verified.",
+  "originalFilesOverwritten": "IdleV2/hero_idle_0..3.png replaced by corresponding ShoulderIdleV1 frames after byte-verified backup in .agents/backups/idle-before-shoulder-20261222/png/.",
+  "sourceNote": "The source path now contains approved frame 0; its pixels remain identical to the original. Frames 1..3 at the old paths now contain the new poses.",
+  "timingNote": "1400ms is the Aseprite/GIF source timing; Unity playback timing was deliberately not changed under the final user instruction."
+}

@@ -1,0 +1,55 @@
+{
+  "status": "approved-default-idle-archived",
+  "approval": "2026-12-22 用户要求归档，定版为原沉肩呼吸加双眼眨眼，6帧/1.68秒",
+  "archive": ".agents/art/swordsman/2026-12-22/approved-shoulder-blink-idle-archive/",
+  "action": "original shoulder breathing plus synchronized blink; no tilt or smile",
+  "size": [
+    128,
+    128
+  ],
+  "durationsMs": [
+    700,
+    180,
+    400,
+    70,
+    110,
+    220
+  ],
+  "totalMs": 1680,
+  "basePoseIndices": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    3
+  ],
+  "sourceType": "Flattened composite archive edited live in Aseprite",
+  "validation": {
+    "sixUniqueGUIDs": true,
+    "originalFourMetaRetained": true,
+    "sixFrameExportsMatchInstalledAndSheet": true,
+    "prefabAndSceneListsAndDurationsMatch": true,
+    "animationCurveAndMappingMatch": true,
+    "gifApngAndAsepriteDurationsMatch": true,
+    "originalFourBreathingPosesRetained": true,
+    "onlyEyesChangedInTwoAdditionalFrames": true,
+    "asepriteStructuralChecks": "Clean",
+    "unityCompileAndPlayMode": "Not run; independent C# compiler check blocked by environment, no bypass attempted"
+  },
+  "rejectedPlayfulAnimations": "Removed from art directory, rollback copies only in .agents/backups/rejected-playful-idles-20261222",
+  "hashes": {
+    "hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    "hero_idle_1.png": "671e7c42d4ca0fd81baac7ed1928281259f03c65390bdd5d2cceca0a7a55cf9c",
+    "hero_idle_2.png": "1e54ec88c9fbd7b6fdf554085ba940f18fd2f3ebc30315d024cc9c3cdda1a978",
+    "hero_idle_3.png": "b410b48891ba7328d59f989dff8fb1599d3d047820023129d089007e6bc1153c",
+    "hero_idle_4.png": "2dac0acf1d58ea61a6e3a53e3f062b99a0c7845bccf51df82dbe7ad66037b096",
+    "hero_idle_5.png": "145e530b727eb83af0212cb0ad1d2139823b6a69ea9ccc6a96afd8c6ca3b8769",
+    "shoulder_blink.aseprite": "3ee1b174ab9e051fc69eb6bc2b7ddf512f144dc1a6663532a93f07b91a36bb3b",
+    "shoulder_blink_contact.png": "bfd5ff94ef56b78cae99fd23c9b8f9142d03c1a093dfcbf8e12ff8f1a9f3f754",
+    "shoulder_blink_lossless.apng": "5f0c39801243bc93f4e0c87c11aa2b964c2360e326d69f69c301beef2ffc6b5a",
+    "shoulder_blink_preview.gif": "69cdfb2cfa32de392b047619de9e0cc8a7a551b7a5b8a91afd84ce33573dd3b0",
+    "shoulder_blink_sheet.json": "504a2bdd046a64e3b43c0ee639d3edd5de6f2bc68db9e22a4921db32d29f293a",
+    "shoulder_blink_sheet.png": "28b5db2388621cdc55ba74b8f68273a2993988c0c6f6561a9dc6967e1eedeb92"
+  }
+}

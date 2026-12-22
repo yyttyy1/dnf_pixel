@@ -1,36 +1,14 @@
 {
-  "source": ".agents/art/swordsman/2026-12-21/\u767d\u53d1\u5251\u58eb\u5f85\u673a\u56db\u5e27.png",
-  "kind": "temporary composite, not separated",
-  "frame_ms": 200,
-  "canvas": [
-    128,
-    128
-  ],
-  "source_boxes": [
-    [
-      301,
-      134,
-      700,
-      921
-    ],
-    [
-      287,
-      134,
-      684,
-      921
-    ],
-    [
-      287,
-      134,
-      684,
-      921
-    ],
-    [
-      280,
-      150,
-      676,
-      921
-    ]
-  ],
-  "method": "4 equal cells; global background key tolerance 48 plus green fringe removal (specific to this nongreen character); shared nearest scale; baseline 120"
+  "source": ".agents/art/swordsman/2026-12-22/shoulder-blink-idle-v1/shoulder_blink.aseprite",
+  "kind": "six-frame shoulder-breathing composite with synchronized blink; not five-part equipment art",
+  "status": "current-default-idle",
+  "canvas": [128, 128],
+  "frameCount": 6,
+  "durationsMs": [700, 180, 400, 70, 110, 220],
+  "totalMs": 1680,
+  "base": ".agents/art/swordsman/2026-12-22/approved-default-idle-archive/frames/hero_idle_0..3.png",
+  "basePoseIndices": [0, 1, 2, 2, 2, 3],
+  "edits": "Only frame 4 and 5 eye regions changed against corresponding original breathing pose; no playful head tilt or raised mouth corner",
+  "unity": "Original four PNG meta/GUIDs retained, two new frames added. Existing HeroIdle component, prefab, scene frame lists and animation clip synchronized to 1.68s. No scene rebuild or Animator migration run.",
+  "runtimeValidation": "Static resource/timing validation only; Unity compilation and Play Mode not verified"
 }

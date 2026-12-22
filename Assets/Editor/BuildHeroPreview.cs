@@ -12,7 +12,7 @@ namespace DnfPixel.EditorTools
         public static void Build()
         {
             AssetDatabase.Refresh();
-            var frames = new Sprite[4];
+            var frames = new Sprite[6];
             for (int i = 0; i < frames.Length; i++)
             {
                 string path = $"Assets/Art/Characters/Swordsman/IdleV2/hero_idle_{i}.png";
@@ -47,7 +47,7 @@ namespace DnfPixel.EditorTools
             composite.transform.SetParent(hero.transform, false);
             var renderer = composite.AddComponent<SpriteRenderer>();
             renderer.sprite = frames[0];
-            hero.AddComponent<HeroIdle>().Configure(renderer, frames, 0.2f);
+            hero.AddComponent<HeroIdle>().Configure(renderer, frames, new[] { 0.7f, 0.18f, 0.4f, 0.07f, 0.11f, 0.22f });
             const string prefabPath = "Assets/Art/Characters/Swordsman/Hero.prefab";
             PrefabUtility.SaveAsPrefabAsset(hero, prefabPath);
             const string scenePath = "Assets/Scenes/HeroPreview.unity";
@@ -56,7 +56,7 @@ namespace DnfPixel.EditorTools
             AssetDatabase.SaveAssets();
             ConfigureHeroAnimator.Install();
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), scenePath);
-            Debug.Log("HERO_PREVIEW_OK: four sprites, five reserved slots, composite idle, prefab and scene saved");
+            Debug.Log("HERO_PREVIEW_OK: six sprites, five reserved slots, shoulder-blink idle, prefab and scene saved");
         }
     }
 }
