@@ -2,7 +2,11 @@
 
 2026-12-21 01:0x：项目从 `C:/Users/98166/WorkBuddy/2026-12-20-20-26-15/dnf_pixel` 移到 `C:/Users/98166/Desktop/dnf_pixel`；记录迁到 `.agents/`。新会话按 `AGENTS.md` → `.agents/HANDOFF.md` → `.agents/memory/MEMORY.md` → 最新 `handoff-*.md` 读取。
 
-## 当前：2026-12-23 提交 3D 姿势参考方案与生成提示词
+## 当前：2026-12-23 归档角色动作绘制生产章程 v1
+
+- 通用建模、绑定、Pose 与逐帧绘制流程见 [生产章程](art/pipelines/2026-12-23-3d-pose-to-pixel/角色动作绘制生产章程-v1.md)，横斩仅为验证案例。当前为待实测方案，下一步先确认 Blender 路径和待机叠图。此次仅归档文档，原试图保留在本地。
+
+## 历史：2026-12-23 提交 3D 姿势参考方案与生成提示词
 
 - 用户最新要求“git提交”，按项目约定执行本地 commit 并 push 到 origin/master。
 - 提交范围为 3D 候选路线 README、完整 prompts、长期记忆、工作记录与相关阶段交接。保留 `.agents/art/swordsman/2026-12-23/three-pose-generation-v2/` 中由另一项制作产生的未跟踪图片，不纳入本次文档提交。
