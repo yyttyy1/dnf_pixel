@@ -10,6 +10,13 @@ namespace DnfPixel.Combat
         public SkillDefinition[] skills;
         public EnemyDefinition[] enemies;
         public EnemyAttackDefinition[] enemyAttacks;
+        public CharacterLevelData[] progression;
+        public ItemDefinition[] items;
+        public RecipeDefinition[] recipes;
+        public ModifierDefinition[] modifiers;
+        public DropTableEntry[] dropTable;
+        public DungeonRoomDefinition[] dungeons;
+        public EnhancementDefinition[] enhancements;
 
         public AnimationData Animation(string id)
         {
@@ -99,5 +106,78 @@ namespace DnfPixel.Combat
         public bool interruptible;
         public int phase;
         public bool wallStun;
+    }
+
+    [Serializable]
+    public sealed class CharacterLevelData
+    {
+        public string id;
+        public int level;
+        public float expToNext, baseHp, baseMp, baseAttack;
+        public string[] unlocks;
+    }
+
+    [Serializable]
+    public sealed class StatModifierData
+    {
+        public string stat;
+        public float value;
+    }
+
+    [Serializable]
+    public sealed class ItemDefinition
+    {
+        public string id, name, kind, slot, rarity, recipeId;
+        public int requiredLevel;
+        public StatModifierData[] baseStats;
+        public string[] effectIds;
+    }
+
+    [Serializable]
+    public sealed class MaterialCostData
+    {
+        public string itemId;
+        public int quantity;
+    }
+
+    [Serializable]
+    public sealed class RecipeDefinition
+    {
+        public string id, outputItem, unlockFlag;
+        public MaterialCostData[] materialCosts;
+        public int goldCost;
+        public bool repeatable;
+    }
+
+    [Serializable]
+    public sealed class ModifierDefinition
+    {
+        public string id, trigger, condition, operation;
+        public float value, cap;
+    }
+
+    [Serializable]
+    public sealed class DropTableEntry
+    {
+        public string id, entryKind, entry;
+        public int room, quantity;
+        public float weight;
+        public bool guarantee, firstClearOnly;
+    }
+
+    [Serializable]
+    public sealed class DungeonRoomDefinition
+    {
+        public string id, name, requiredFlag;
+        public int layer, requiredLevel, seedSalt;
+    }
+
+    [Serializable]
+    public sealed class EnhancementDefinition
+    {
+        public int fromLevel, toLevel, goldCost;
+        public float attackBonus, successChance;
+        public MaterialCostData[] materialCosts;
+        public string failureLoss;
     }
 }

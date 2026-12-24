@@ -1,6 +1,18 @@
 # dnf_pixel 工作记录
 
-## 当前：2026-12-24 v0.2 / M1 战斗垂直切片
+## 当前：2026-12-24 v0.3 / M2 养成最小闭环
+
+- 用户授权本会话只推进 M2，并补充要求完成后直接本地 commit 与 push；不重做或等待 M1 真人验收，保留旧暮铃道场与 M1 规则。开工时 HEAD `f42cb6d`，初始只有 `.agents/memory/MEMORY.md` 的用户改动。
+- 新增 `Assets/Scripts/Progression/`：等级/经验、物品实例和材料、四槽与双预设、配方、确定性掉落、Modifier 构筑参数、武器非破坏强化、请求幂等、原子档案提交，以及 `AdventureSession` 包装现有 `BattleSimulation` 的三层流程。
+- 新增七张源表：`CharacterProgression`、`Item`、`Recipe`、`Modifier`、`DropTable`、`DungeonRoom`、`Enhancement`。当前 10 等级、11 件装备、3 配方、7 Modifier、3 强化段；导表继续全量校验失败不覆盖旧导出。
+- 存档 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`；Editor 自动走 `.agents/tmp/m2-editor-save/save.json`，构建支持 `-save-path`。采用 temp 完整写入、SHA-256/JSON/结构校验、原子替换与 `.bak`，覆盖半写、缺字段、损坏、过新版本、v0 迁移与删档/重练分离。
+- 新 Unity 正常入口 `Assets/Scenes/ProgressionLoop.unity` / `Builds/ProgressionLoop/DnfPixelM2.exe`，菜单 `DNF Pixel → Build progression loop (Windows x64)`。城镇可查看四槽、预设、背包、材料、制作、强化和三层入口；Editor 用 MCP 实际进入 Play Mode、按 `1` 进入第一层、退出写测试档并重进读档。
+- MCP Play Mode 抓到并修复：`CombatSliceView` 的 `Arial.ttf` 阻断异常改为 `LegacyRuntime.ttf`；竖屏 Game View 下 HUD 非等比拉伸改为等比例居中；右下按钮与页脚重叠已收紧。
+- 实际验证：`export-config --check`、`Run-CombatTests.ps1`、旧 `Run-TrainingTests.ps1`、新增 `Run-ProgressionTests.ps1` 全通过；Unity 2022.3.62f3 编译与 Windows 构建成功；独立 exe 正常窗口启动、自动抓图后 exit 0，保存测试档可由磁盘回读。
+- 未验收：M1 正式动作/手感/听感/十分钟试玩仍未人工验收；M2 只完成规则与正常入口，仍需真人走完 20–30 分钟评估装备是否真正改变操作、最终数值平衡、正式美术与最终发布菜单。
+- 并发工作核对：另一会话在 19:25 新增 `.agents/handoffs/handoff-20261224-192508-979.md` 并修改总体/版本计划，要求 M1 默认改为 DNF 键位、加入跳跃和独立改键；它只改策划与交接，源码尚未实装。本会话没有覆盖这些文档，也没有把这部分报为完成；M2 仍然使用当前源码的 M1 输入层，后续必须先合入 M1 InputRouter 并让 M2 消费它。
+
+## 历史：2026-12-24 v0.2 / M1 战斗垂直切片
 
 - 用户要求只推进 v0.2/M1，保留暮铃道场，不提前做装备、长期存档、城镇或联机。已按“战斗骨架 → 敌人 → 技能/UI → 独立场景表现”包完成规则可玩部分，并保持每包命令行回归。
 - 新增 Unity 无关的 `BattleSimulation` / `CombatActor` / `EnemyBrain` / `CombatEvents`：120 Hz 固定 tick、原始命令与时延封顶、玩家/敌人快照、离散事件、三房流程和本房重试。保留 `Training/` 与 `Main.unity`，未改旧道场规则。
@@ -9,7 +21,8 @@
 - 新增 `CombatSlice.unity`、键鼠控制、HUD、预警线/落点、首领阶段血条、失败/暂停/重试与本房流程，程序化事件音效已接入。独立 Windows 构建入口为 `DNF Pixel → Build combat slice (Windows x64)`，产物在 `Builds/CombatSlice/TrialMountain.exe`。
 - 实际验证：导表 `--check` 通过（动画14/技能4/段12/事件3/敌人3/招式5）；`Run-CombatTests.ps1` 与旧 `Run-TrainingTests.ps1` 全部通过；Unity 2022.3.62f3 编译、场景生成与 Windows 构建 exit 0。构建烟测 15 秒存活且无脚本异常；自动抓图复核了 HUD、巡山偶占位体、冲锋方向线和规则占位标记。修正了抓图发现的两处真实问题：敌人移动把秒误当毫秒导致瞬移，以及占位敌人精灵不可见。
 - 明确未完成：正式走跑/四动作/格挡/受击帧未制作，当前合图位移、倾斜、剑光与几何敌人均只算规则占位；自动会话缺少音频设备（FMOD 软件无声输出），键鼠手感、音效听感、新玩家读预警、十分钟试玩意愿和数值手感均未人工验收，因此 M1 只能报“规则可玩”，不能报完整退出。
-- 工作区基于 `32344c4`，未提交 Git。下一步先按试玩反馈修规则/键位并制作正式动作；人工验收后再决定是否进入 M2；上下文 token 用量与压缩阈值不可读取，无法精确判断 90%。
+- 2026-12-24 用户指出当前操作方式不好，要求对齐原版 DNF，并补充必须支持修改键位。已修订版本计划：操作改造纳入 v0.2/M1，作为 M2 进入条件；默认改为方向键移动、X 普攻、C 跳跃、A/S/D 追斩/破势/回风守、Z 拾取交互、1–6 道具栏、Esc 暂停，取消鼠标攻击/瞄准。新增可持久化改键界面、冲突提示、恢复默认、输入动作层与相应自动测试；当前源码仍为旧键位，尚未实装。
+- 当前 `HEAD` 为 `f42cb6d`，比 `origin/master` 领先一笔；本次操作计划修订尚未提交 Git。下一步先按 DNF 默认键位和可改键要求改造输入层并制作正式动作；上下文 token 用量与压缩阈值不可读取，无法精确判断 90%。
 - 2026-12-24 19:09 追加归档：用户询问动画制作能力与图片位置后，已核对并向用户展示三类证据：已认可并接入游戏的六帧待机（`approved-shoulder-blink-idle-archive`）、明确作废未接入的七帧挥砍试作（`dnf-twohand-slash-sequence-v2`）以及当前 M1 规则占位截图 `.agents/tmp/combat-slice-warning-3.png`。结论重申：可以制作帧序列并导入 Unity，但本轮没有新作动画；M1 正式动作未验收，后续应先让用户确认普攻/追斩/破势的起手、出刀、收招关键姿势，再扩帧。此次只补项目记录，未改源码/素材/场景，未提交。
 
 ## 历史：2026-12-24 项目总体计划书 v1

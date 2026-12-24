@@ -16,12 +16,15 @@ namespace DnfPixel.Combat
         private readonly Queue<CombatEvent> events = new Queue<CombatEvent>();
         private readonly bool enemyAi;
         private readonly SkillTimeline basic, chase, @break, guard;
+        private readonly CombatBuild build;
         private readonly float[] actionBufferMs = new float[5];
         private CombatEnemy[] enemies = Array.Empty<CombatEnemy>();
         private CombatAction action;
         private int bufferedAim;
         private float chaseWindowMs, hurtMs, transitionMs;
         private bool chaseLunged, breakRefund;
+        private bool empoweredBreak;
+        private float breakDamageScale = 1f;
 
         public BattlePhase Phase { get; private set; }
         public int Room { get; private set; }
@@ -41,6 +44,14 @@ namespace DnfPixel.Combat
         public float ChaseCooldownMs => chase == null ? 0 : chase.CooldownMs;
         public float BreakCooldownMs => @break == null ? 0 : @break.CooldownMs;
         public float GuardCooldownMs => guard == null ? 0 : guard.CooldownMs;
+        public float MaxHp => build.maxHp;
+        public float MaxMp => build.maxMp;
+        public float AttackScale => build.attackScale;
+        public float DamageReductionPercent => build.damageReductionPercent;
+        public float DamageTakenPercent => build.damageTakenPercent;
+        public float CooldownScale => build.cooldownScale;
+        public bool EmpoweredBreakReady => empoweredBreak;
+        public CombatBuild Build => build.Clone();
         public string SegmentId => ActiveTimeline?.SegmentId;
         public float ActionProgress => ActiveTimeline == null ? 0 : ActiveTimeline.SegmentProgress;
         public bool GuardActive => action == CombatAction.Guard && guard != null && guard.IsCasting &&
@@ -64,10 +75,11 @@ namespace DnfPixel.Combat
             }
         }
 
-        public BattleSimulation(CombatConfig configuration, bool enableEnemyAi = true)
+        public BattleSimulation(CombatConfig configuration, bool enableEnemyAi = true, CombatBuild combatBuild = null)
         {
             config = configuration ?? throw new ArgumentNullException(nameof(configuration));
             enemyAi = enableEnemyAi;
+            build = (combatBuild ?? new CombatBuild()).Clone();
             basic = new SkillTimeline(config, "swordsman_basic_attack");
             chase = FindTimeline("swordsman_chase");
             @break = FindTimeline("swordsman_break");
@@ -81,8 +93,8 @@ namespace DnfPixel.Combat
             events.Clear();
             Room = 0;
             ElapsedMs = 0;
-            Hp = PlayerMaxHp;
-            Mp = PlayerMaxMp;
+            Hp = MaxHp;
+            Mp = MaxMp;
             ResetCooldowns();
             BeginRoom();
         }
@@ -90,8 +102,8 @@ namespace DnfPixel.Combat
         public void RetryRoom()
         {
             events.Clear();
-            Hp = PlayerMaxHp;
-            Mp = PlayerMaxMp;
+            Hp = MaxHp;
+            Mp = MaxMp;
             ResetCooldowns();
             BeginRoom();
         }
@@ -101,8 +113,8 @@ namespace DnfPixel.Combat
             if (room < 0 || room >= RoomCount) throw new ArgumentOutOfRangeException(nameof(room));
             events.Clear();
             Room = room;
-            Hp = PlayerMaxHp;
-            Mp = PlayerMaxMp;
+            Hp = MaxHp;
+            Mp = MaxMp;
             ResetCooldowns();
             BeginRoom();
         }
@@ -170,6 +182,8 @@ namespace DnfPixel.Combat
             Walking = false;
             hurtMs = chaseWindowMs = transitionMs = 0;
             chaseLunged = breakRefund = false;
+            empoweredBreak = false;
+            breakDamageScale = 1f;
             Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
             foreach (var timeline in AllTimelines()) timeline.CancelCurrent();
             if (Room == 0)
@@ -214,6 +228,8 @@ namespace DnfPixel.Combat
             Walking = false;
             hurtMs = chaseWindowMs = transitionMs = 0;
             chaseLunged = breakRefund = false;
+            empoweredBreak = false;
+            breakDamageScale = 1f;
             Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
             foreach (var timeline in AllTimelines()) timeline.Reset();
         }
@@ -253,7 +269,7 @@ namespace DnfPixel.Combat
                      actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0)
                 StartChase();
             else if (action == CombatAction.BasicAttack && actionBufferMs[(int)CombatAction.BasicAttack] > 0 &&
-                     basic.TryStart())
+                     basic.TryStart(build.cooldownScale))
             {
                 actionBufferMs[(int)CombatAction.BasicAttack] = 0;
                 Facing = bufferedAim;
@@ -261,7 +277,7 @@ namespace DnfPixel.Combat
             }
         }
 
-        private bool TryStart(SkillTimeline timeline) => timeline.TryStart();
+        private bool TryStart(SkillTimeline timeline) => timeline.TryStart(build.cooldownScale);
 
         private void StartAction(CombatAction next, float mpCost)
         {
@@ -269,6 +285,12 @@ namespace DnfPixel.Combat
             actionBufferMs[(int)next] = 0;
             if (next == CombatAction.Chase) chaseLunged = false;
             if (next == CombatAction.Break) breakRefund = false;
+            if (next == CombatAction.Break)
+            {
+                breakDamageScale = 1f + (empoweredBreak
+                    ? Math.Max(0, build.perfectBlockBreakBonusPercent) / 100f : 0);
+                empoweredBreak = false;
+            }
             Mp = Math.Max(0, Mp - mpCost);
             Facing = bufferedAim;
             Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, next.ToString());
@@ -279,7 +301,7 @@ namespace DnfPixel.Combat
         {
             if (chase == null) return;
             if (action == CombatAction.BasicAttack) basic.CancelCurrent();
-            if (!chase.TryStart()) return;
+            if (!chase.TryStart(build.cooldownScale)) return;
             StartAction(CombatAction.Chase, 20);
             chaseWindowMs = 0;
         }
@@ -307,7 +329,7 @@ namespace DnfPixel.Combat
                 {
                     if (action == CombatAction.Break && breakRefund)
                     {
-                        Mp = Math.Min(PlayerMaxMp, Mp + 25);
+                        Mp = Math.Min(MaxMp, Mp + 25);
                         @break.ClearCooldown();
                         breakRefund = false;
                     }
@@ -323,6 +345,8 @@ namespace DnfPixel.Combat
             bool landed = false;
             float centerX = X + Facing * hit.offset[0];
             float reach = hit.size[0] * .5f;
+            float damage = hit.damage * Math.Max(0, build.attackScale);
+            if (action == CombatAction.Break) damage *= breakDamageScale;
             bool interrupted = false, blockedBreak = false;
             foreach (var enemy in enemies)
             {
@@ -336,18 +360,18 @@ namespace DnfPixel.Combat
                         continue;
                     }
                     string interruptedAttack = enemy.CurrentAttack == null ? null : enemy.CurrentAttack.id;
-                    DamageEnemy(enemy, Math.Min(hit.damage, enemy.Health), "break");
+                    DamageEnemy(enemy, Math.Min(damage, enemy.Health), "break");
                     if (enemy.IsAlive)
                     {
                         EnemyBrain.Interrupt(enemy, enemy.Definition.kind == "watcher" ? 1100 : 900);
-                        Emit(CombatEventType.Interrupted, "player", enemy.InstanceId, hit.damage,
+                        Emit(CombatEventType.Interrupted, "player", enemy.InstanceId, damage,
                             enemy.X, enemy.Y, interruptedAttack);
                     }
                     interrupted = landed = true;
                 }
                 else
                 {
-                    DamageEnemy(enemy, Math.Min(hit.damage, enemy.Health), null);
+                    DamageEnemy(enemy, Math.Min(damage, enemy.Health), null);
                     landed = true;
                 }
             }
@@ -362,11 +386,18 @@ namespace DnfPixel.Combat
             }
             if (landed)
             {
-                Emit(CombatEventType.Hit, "player", null, hit.damage, X, Y, action.ToString());
+                Emit(CombatEventType.Hit, "player", null, damage, X, Y, action.ToString());
                 if (action == CombatAction.BasicAttack)
                 {
-                    Mp = Math.Min(PlayerMaxMp, Mp + 8);
+                    float restore = 8 + Math.Max(0, build.basicHitMpBonus);
+                    if (MaxHp > 0 && Hp * 100f / MaxHp >= build.highHpThresholdPercent)
+                        restore += Math.Max(0, build.basicHitHighHpBonus);
+                    Mp = Math.Min(MaxMp, Mp + restore);
                     chaseWindowMs = 450;
+                }
+                else if (action == CombatAction.Chase)
+                {
+                    chase.RefundCooldown(build.chaseHitCooldownRefundMs);
                 }
             }
             return landed;
@@ -447,18 +478,22 @@ namespace DnfPixel.Combat
             {
                 if (PerfectGuardActive)
                 {
-                    Mp = Math.Min(PlayerMaxMp, Mp + 25);
+                    Mp = Math.Min(MaxMp, Mp + 25);
+                    if (build.perfectBlockBreakBonusPercent > 0) empoweredBreak = true;
                     Emit(CombatEventType.PerfectBlocked, "player", enemy.InstanceId, 0, X, Y, attack.id);
                 }
                 else
                 {
-                    Mp = Math.Min(PlayerMaxMp, Mp + 10);
+                    Mp = Math.Min(MaxMp, Mp + 10);
                     Emit(CombatEventType.Blocked, "player", enemy.InstanceId, 0, X, Y, attack.id);
                 }
                 return;
             }
 
-            Hp = Math.Max(0, Hp - attack.damage);
+            float taken = Math.Max(1, attack.damage *
+                (1f + Math.Max(-50, build.damageTakenPercent) / 100f) *
+                (1f - Math.Clamp(build.damageReductionPercent, 0, 90) / 100f));
+            Hp = Math.Max(0, Hp - taken);
             hurtMs = 360;
             int away = Math.Sign(X - enemy.X);
             if (away == 0) away = -enemy.Facing;

@@ -493,5 +493,681 @@
       "phase": 2,
       "wallStun": true
     }
-  }
+  },
+  "progression": [
+    {
+      "id": "swordsman_lv_1",
+      "level": 1,
+      "expToNext": 60,
+      "baseHp": 100,
+      "baseMp": 100,
+      "baseAttack": 10,
+      "unlocks": [
+        "skill.swordsman_basic_attack",
+        "skill.swordsman_chase",
+        "skill.swordsman_break",
+        "skill.swordsman_guard"
+      ]
+    },
+    {
+      "id": "swordsman_lv_2",
+      "level": 2,
+      "expToNext": 90,
+      "baseHp": 110,
+      "baseMp": 105,
+      "baseAttack": 11,
+      "unlocks": [
+        "equipment.accessory"
+      ]
+    },
+    {
+      "id": "swordsman_lv_3",
+      "level": 3,
+      "expToNext": 120,
+      "baseHp": 120,
+      "baseMp": 110,
+      "baseAttack": 12,
+      "unlocks": [
+        "recipe.tempered_blade"
+      ]
+    },
+    {
+      "id": "swordsman_lv_4",
+      "level": 4,
+      "expToNext": 150,
+      "baseHp": 135,
+      "baseMp": 115,
+      "baseAttack": 14,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_5",
+      "level": 5,
+      "expToNext": 190,
+      "baseHp": 150,
+      "baseMp": 120,
+      "baseAttack": 16,
+      "unlocks": [
+        "recipe.ashguard_mail"
+      ]
+    },
+    {
+      "id": "swordsman_lv_6",
+      "level": 6,
+      "expToNext": 230,
+      "baseHp": 165,
+      "baseMp": 130,
+      "baseAttack": 18,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_7",
+      "level": 7,
+      "expToNext": 280,
+      "baseHp": 180,
+      "baseMp": 140,
+      "baseAttack": 20,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_8",
+      "level": 8,
+      "expToNext": 340,
+      "baseHp": 200,
+      "baseMp": 150,
+      "baseAttack": 23,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_9",
+      "level": 9,
+      "expToNext": 420,
+      "baseHp": 220,
+      "baseMp": 160,
+      "baseAttack": 26,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_10",
+      "level": 10,
+      "expToNext": 0,
+      "baseHp": 240,
+      "baseMp": 175,
+      "baseAttack": 30,
+      "unlocks": []
+    }
+  ],
+  "items": [
+    {
+      "id": "worn_sword",
+      "name": "旧制短剑",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 2
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "watchman_blade",
+      "name": "巡林人短刃",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 3
+        }
+      ],
+      "effectIds": [
+        "basic_mp_4"
+      ],
+      "recipeId": ""
+    },
+    {
+      "id": "tempered_blade",
+      "name": "暮铁长剑",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 7
+        }
+      ],
+      "effectIds": [
+        "chase_refund_800"
+      ],
+      "recipeId": "tempered_blade"
+    },
+    {
+      "id": "gatebreaker_edge",
+      "name": "断门锋",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "epic",
+      "requiredLevel": 6,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 12
+        }
+      ],
+      "effectIds": [
+        "perfect_break_75"
+      ],
+      "recipeId": ""
+    },
+    {
+      "id": "scout_jacket",
+      "name": "山行短衣",
+      "kind": "equipment",
+      "slot": "top",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 15
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "ashguard_mail",
+      "name": "灰铸胸甲",
+      "kind": "equipment",
+      "slot": "top",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 25
+        },
+        {
+          "stat": "Defense",
+          "value": 8
+        }
+      ],
+      "effectIds": [],
+      "recipeId": "ashguard_mail"
+    },
+    {
+      "id": "windstep_boots",
+      "name": "轻履",
+      "kind": "equipment",
+      "slot": "boots",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 10
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "reckless_boots",
+      "name": "逐风战靴",
+      "kind": "equipment",
+      "slot": "boots",
+      "rarity": "rare",
+      "requiredLevel": 2,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": -15
+        }
+      ],
+      "effectIds": [
+        "reckless_guard",
+        "reckless_cooldown"
+      ],
+      "recipeId": "reckless_boots"
+    },
+    {
+      "id": "watch_charm",
+      "name": "巡山护符",
+      "kind": "equipment",
+      "slot": "accessory",
+      "rarity": "common",
+      "requiredLevel": 2,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 15
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "echo_charm",
+      "name": "回响佩饰",
+      "kind": "equipment",
+      "slot": "accessory",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 25
+        }
+      ],
+      "effectIds": [
+        "basic_high_hp_6"
+      ],
+      "recipeId": ""
+    },
+    {
+      "id": "duelist_charm",
+      "name": "守势徽记",
+      "kind": "equipment",
+      "slot": "accessory",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 2
+        }
+      ],
+      "effectIds": [
+        "perfect_break_50"
+      ],
+      "recipeId": ""
+    },
+    {
+      "id": "iron_ore",
+      "name": "暮铁矿石",
+      "kind": "material",
+      "slot": "",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "ash_wood",
+      "name": "灰纹木料",
+      "kind": "material",
+      "slot": "",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "gate_shard",
+      "name": "守门残片",
+      "kind": "material",
+      "slot": "",
+      "rarity": "rare",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    }
+  ],
+  "recipes": [
+    {
+      "id": "tempered_blade",
+      "outputItem": "tempered_blade",
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 2
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.tempered_blade",
+      "repeatable": false
+    },
+    {
+      "id": "ashguard_mail",
+      "outputItem": "ashguard_mail",
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 3
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.ashguard_mail",
+      "repeatable": false
+    },
+    {
+      "id": "reckless_boots",
+      "outputItem": "reckless_boots",
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 1
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "",
+      "repeatable": false
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "basic_mp_4",
+      "trigger": "BasicHit",
+      "condition": "",
+      "operation": "RestoreMp",
+      "value": 4,
+      "cap": 8
+    },
+    {
+      "id": "basic_high_hp_6",
+      "trigger": "BasicHit",
+      "condition": "HpAbove:70",
+      "operation": "RestoreMp",
+      "value": 6,
+      "cap": 12
+    },
+    {
+      "id": "chase_refund_800",
+      "trigger": "ChaseHit",
+      "condition": "",
+      "operation": "RefundCooldownMs",
+      "value": 800,
+      "cap": 1200
+    },
+    {
+      "id": "perfect_break_75",
+      "trigger": "PerfectBlock",
+      "condition": "",
+      "operation": "EmpowerNextBreakPercent",
+      "value": 75,
+      "cap": 100
+    },
+    {
+      "id": "perfect_break_50",
+      "trigger": "PerfectBlock",
+      "condition": "",
+      "operation": "EmpowerNextBreakPercent",
+      "value": 50,
+      "cap": 100
+    },
+    {
+      "id": "reckless_guard",
+      "trigger": "Build",
+      "condition": "",
+      "operation": "DamageTakenPercent",
+      "value": 20,
+      "cap": 35
+    },
+    {
+      "id": "reckless_cooldown",
+      "trigger": "Build",
+      "condition": "",
+      "operation": "CooldownReductionPercent",
+      "value": 25,
+      "cap": 40
+    }
+  ],
+  "dropTable": [
+    {
+      "id": "floor_1_xp",
+      "room": 1,
+      "entryKind": "xp",
+      "entry": "xp",
+      "weight": 1,
+      "quantity": 60,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_iron",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "iron_ore",
+      "weight": 1,
+      "quantity": 3,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_random_blade",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "watchman_blade",
+      "weight": 60,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_random_boots",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "windstep_boots",
+      "weight": 25,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_random_charm",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "watch_charm",
+      "weight": 15,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_xp",
+      "room": 2,
+      "entryKind": "xp",
+      "entry": "xp",
+      "weight": 1,
+      "quantity": 90,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_ash",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "ash_wood",
+      "weight": 1,
+      "quantity": 2,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_random_jacket",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "scout_jacket",
+      "weight": 35,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_random_boots",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "reckless_boots",
+      "weight": 35,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_random_charm",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "echo_charm",
+      "weight": 30,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_xp",
+      "room": 3,
+      "entryKind": "xp",
+      "entry": "xp",
+      "weight": 1,
+      "quantity": 120,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_shard",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "gate_shard",
+      "weight": 1,
+      "quantity": 1,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_random_charm",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "duelist_charm",
+      "weight": 40,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_random_mail",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "ashguard_mail",
+      "weight": 45,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_random_shard",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "gate_shard",
+      "weight": 15,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    }
+  ],
+  "dungeons": [
+    {
+      "id": "trial_1",
+      "layer": 1,
+      "name": "巡山偶教学",
+      "requiredLevel": 1,
+      "requiredFlag": "",
+      "seedSalt": 101
+    },
+    {
+      "id": "trial_2",
+      "layer": 2,
+      "name": "抛石偶组合",
+      "requiredLevel": 2,
+      "requiredFlag": "equipment.accessory",
+      "seedSalt": 211
+    },
+    {
+      "id": "trial_3",
+      "layer": 3,
+      "name": "守门人深处",
+      "requiredLevel": 3,
+      "requiredFlag": "weapon.enhancement.1",
+      "seedSalt": 307
+    }
+  ],
+  "enhancements": [
+    {
+      "fromLevel": 0,
+      "toLevel": 1,
+      "attackBonus": 2,
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 1
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "successChance": 1,
+      "failureLoss": "materials_only"
+    },
+    {
+      "fromLevel": 1,
+      "toLevel": 2,
+      "attackBonus": 4,
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 2
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "successChance": 0.75,
+      "failureLoss": "materials_only"
+    },
+    {
+      "fromLevel": 2,
+      "toLevel": 3,
+      "attackBonus": 7,
+      "materialCosts": [
+        {
+          "itemId": "gate_shard",
+          "quantity": 1
+        },
+        {
+          "itemId": "iron_ore",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "successChance": 0.5,
+      "failureLoss": "materials_only"
+    }
+  ]
 }

@@ -21,6 +21,16 @@
 
 当前状态是**规则可玩**：固定 120 Hz 核心、三类敌人、四动作、MP/冷却、阶段/硬直、失败重试与规则回放均已接入。**正式动作验收尚未完成**：走路、普攻、追斩、破势、格挡和受击仍使用待机合图配合程序位移/倾斜/剑光，敌人使用明确标注的原创几何占位轮廓；键鼠手感与音效听感仍需人工试玩。
 
+## v0.3 / M2 养成闭环
+
+打开 [`Assets/Scenes/ProgressionLoop.unity`](Assets/Scenes/ProgressionLoop.unity) 点 Play，或选择菜单 `DNF Pixel → Build progression loop (Windows x64)` 后运行 `Builds/ProgressionLoop/DnfPixelM2.exe`。城镇面板提供两层首通后的配方、武器强化、四槽装备、预设切换和三层入口；第一层按 `1` 或点击按钮进入，第二、三层随等级与强化条件开放。
+
+默认操作沿用当前源代码战斗切片：WASD 移动，J/空格/鼠标左键普攻，K 追斩，L 破势，I/右 Shift 回风守，R 只重练本房，Esc 暂停，F5 手工保存。M1 另一会话已经追加“方向键 / X / C / A / S / D + 可改键”的策划交接，但该输入改造尚未并入当前源码；M2 完成时没有重做或覆盖该任务。
+
+存档正常写入 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`；Unity Editor 自动使用 `.agents/tmp/m2-editor-save/save.json`，独立构建可用 `-save-path <路径>` 指定测试档。写入临时文件并校验后替换，保留 `.bak`；删档需在城镇再次确认，`R` 只重练当前房。字段、版本、迁移和恢复规则见 [`docs/M2养成闭环与存档.md`](docs/M2养成闭环与存档.md)。
+
+当前结果是**规则闭环与 Windows 构建通过**：Lv.1–10 数据表、11 件装备、3 个配方、武器 +0→+3 非破坏强化、确定性掉落、首通幂等、四槽/双预设、Modifier 战斗参数、原子存档和新档三层闭环自动测试均通过。真人完整时间、键鼠手感、最终平衡与 M1 正式动作仍未人工验收。
+
 | 操作 | 按键 |
 | --- | --- |
 | 左右移动、前后换位 | WASD 或方向键 |
@@ -75,6 +85,7 @@ node Tools/export-config.mjs            # 校验并导出
 node Tools/export-config.mjs --check    # 只校验，不写文件
 pwsh -NoProfile -File Tools/Tests/Run-TrainingTests.ps1  # PowerShell 7.1+，读取已导出的 Unity 配置
 pwsh -NoProfile -File Tools/Tests/Run-CombatTests.ps1    # M1 固定 tick、敌人、四动作与阶段规则
+pwsh -NoProfile -File Tools/Tests/Run-ProgressionTests.ps1  # M2 掉落、装备、制作、强化、恢复与闭环
 ```
 
 字段说明、枚举与校验规则见 [`Config/README.md`](Config/README.md)。
@@ -84,4 +95,5 @@ pwsh -NoProfile -File Tools/Tests/Run-CombatTests.ps1    # M1 固定 tick、敌�
 - `Assets/Scripts/Training/TrainingGame.cs` 采集输入，按 120 Hz 消费指令，失焦自动暂停。`TrainingRoom` 管理脚底坐标、纵深判定、机关和房间状态。`Combat/SkillTimeline` 按表推进技能段和命中事件。二者不依赖 Unity，可直接在命令行演算。
 - `TrainingView` 负责渲染、脚底排序及受击反馈，`TrainingHud` 负责中文界面。角色继续用现有 IdleV2 合图待机；走路和普攻暂用位移、倾身和剑光占位。正式帧以脚底为锚点、32 PPU，按 `Animation.csv` 的帧名命名，拖到 `Main Camera → Training Game → Action Frames` 即可替换。
 - `Assets/Scripts/Combat/BattleSimulation.cs` 是 Unity 无关的 M1 规则核心；`EnemyBrain` 只推进同一敌人状态，`CombatSliceGame` / `View` / `Hud` 只读取快照和事件。规则测试可用固定命令和固定 tick 直接重放，不依赖编辑器帧率。
+- `Assets/Scripts/Progression/` 是 Unity 无关的 M2 规则与存档层；`AdventureSession` 包装现有 `BattleSimulation`，`M2AdventureGame` / `Hud` 只提交命令并读取状态。M1 的 `CombatSlice`、旧 `Main` 道场与输入/敌人规则继续保留。
 - `prototype/` 保留早期网页试验。当前可玩入口是 Unity 的 `Main`（道场）与 `CombatSlice`（M1 战斗切片）。

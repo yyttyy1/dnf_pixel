@@ -1,6 +1,6 @@
 # 配置表
 
-`Config/` 下是运行时配置的**源表**（CSV，UTF-8 无 BOM）。M1 使用六张表：玩家技能四表，以及敌人定义/招式两表。改完表后跑一次导表脚本，同步生成 Unity 和网页运行时配置。
+`Config/` 下是运行时配置的**源表**（CSV，UTF-8 无 BOM）。M1 使用技能四表与敌人两表；M2 再增加成长、物品、配方、修饰器、掉落、地下城与强化七表。改完表后跑一次导表脚本，同步生成 Unity 和网页运行时配置。
 
 ```powershell
 # 在 dnf_pixel 根目录
@@ -131,6 +131,32 @@ Enemy.csv ──1:N──► EnemyAttack.csv
 - `SkillEvent.csv`：普攻 12、追斩 18、破势 20 三个命中事件；消耗、冷却和特殊语义由技能和规则核心共同消费。
 - `Enemy.csv`：巡山偶 70 HP、抛石偶 55 HP、双阶段守门人 240 HP（半血换阶段）。
 - `EnemyAttack.csv`：巡山冲撞、抛石落点、守门冲撞、不可打断的短距砸击、二阶段撞墙冲锋。
+
+## M2 成长表
+
+M2 七张表与战斗六表一起接受全量校验；任一引用、唯一性、数值范围或枚举错误都会让整个导出失败，旧 JSON/JS 不被覆盖。Unity 输出仍以数组保存（由 `JsonUtility` 读取），网页/工具输出保留同类字段。
+
+| 表 | 字段 | 约束与用途 |
+| --- | --- | --- |
+| `CharacterProgression.csv` | `Id,Level,ExpToNext,BaseHp,BaseMp,BaseAttack,Unlocks` | 当前完整且连续定义 Lv.1–10；1–9 级经验必须 > 0，10 级为 0；`Unlocks` 引用现有技能、配方或 `equipment.accessory`。 |
+| `Item.csv` | `Id,Name,Kind,Slot,Rarity,RequiredLevel,BaseStats,EffectIds,RecipeId` | `Kind=equipment/material`；M2 装备槽为 `weapon/top/boots/accessory`，三档稀有度 `common/rare/epic`；装备必须 8–12 件；属性写作 `MaxHp:+15\|Defense:+8`。 |
+| `Recipe.csv` | `Id,OutputItem,MaterialCosts,GoldCost,UnlockFlag,Repeatable` | 输出必须是装备；材料必须是 material；成本写作 `iron_ore:2\|ash_wood:1`；`UnlockFlag` 必须能在等级解锁中找到；M2 当前三条配方均一次性。 |
+| `Modifier.csv` | `Id,Trigger,Condition,Operation,Value,Cap` | 触发器 `Build/BasicHit/ChaseHit/PerfectBlock`；条件为空或 `HpAbove:1~100` / `HpBelow:1~100`；操作为受支持枚举，非事件操作只能用于 Build；`Cap` 防叠加无限增长。 |
+| `DropTable.csv` | `Id,Room,EntryKind,Entry,Weight,Quantity,Guarantee,FirstClearOnly` | 三层都要求保底经验与随机池；item 引用必须存在；固定种子在等权/权重表上可复现；首通行由已领取集合和请求号防重。 |
+| `DungeonRoom.csv` | `Id,Layer,Name,RequiredLevel,RequiredFlag,SeedSalt` | 必须连续定义 1–3 层；需求等级必须存在；RequiredFlag 必须能由等级、配方或武器强化解锁；SeedSalt 参与可保存种子派生。 |
+| `Enhancement.csv` | `FromLevel,ToLevel,AttackBonus,MaterialCosts,GoldCost,SuccessChance,FailureLoss` | 必须连续覆盖武器 0→1→2→3；成功率在 `(0,1]`；M2 `FailureLoss` 只允许 `materials_only`，即失败不碎装、不掉级。 |
+
+当前 M2 数据：
+
+- `CharacterProgression.csv`：完整 Lv.1–10；基础生命 100→240、MP 100→175、攻击 10→30。Lv.2 解锁饰品槽，Lv.3 解锁暮铁长剑配方，Lv.5 解锁灰铸胸甲配方。
+- `Item.csv`：11 件装备与 3 种材料。四类槽位均有小样；普通/稀有/史诗三档可测试。巡林人短刃提高普攻回蓝，暮铁长剑在追斩命中时返冷却，断门锋与守势徽记强化精准格挡后的下一次破势，逐风战靴降低冷却但增加承伤并减少生命。
+- `Recipe.csv`：暮铁长剑、灰铸胸甲、逐风战靴三条一次性配方。
+- `Modifier.csv`：普攻回蓝（含高血条件）、追斩返冷却、精准格挡后破势、牺牲防御换冷却七项固定规则。
+- `DropTable.csv`：三层均有确定性经验、推进材料和仅一次随机池；第一、二层保底合计正好到达 Lv.3，且足以制作暮铁长剑并强化到 +1。
+- `DungeonRoom.csv`：第一层 Lv.1；第二层 Lv.2 且已解锁饰品；第三层 Lv.3 且已有 `weapon.enhancement.1`。
+- `Enhancement.csv`：+0→+1 必成，+1→+2 为 75%，+2→+3 为 50%；每级成本、攻击增量与成功率均从表读取，失败只消耗当次材料。
+
+导表 `--check` 当前统计应包含：等级 10、装备 11、配方 3、强化 3 段。
 
 训练房继续只消费原有普攻数据；v0.2/M1 独立切片的 `BattleSimulation` 另外消费四项技能、MP/冷却、敌人移动与招式表。当前普攻仍在 200 + 140 × 0.35 = 249 ms 触发，未命中则没有顿帧。键盘出招锁定按键时朝向；鼠标左键锁定光标所在侧。
 

@@ -51,7 +51,7 @@ namespace DnfPixel.Combat
             phases = skill.segments.Select(segment => new Phase(config, segment)).ToArray();
         }
 
-        public bool TryStart()
+        public bool TryStart(float cooldownScale = 1f)
         {
             if (IsFrozen || cooldownMs > 0) return false;
             // 仅最后一段末尾的取消窗口内可以提前衔接下一次施放。
@@ -59,7 +59,7 @@ namespace DnfPixel.Combat
                 Current.DurationMs - elapsedMs > Current.Data.cancelWindow * 1000f)) return false;
 
             EnterPhase(0);
-            cooldownMs = skill.cooldown * 1000f;
+            cooldownMs = skill.cooldown * 1000f * Math.Max(0, cooldownScale);
             return true;
         }
 
@@ -77,6 +77,8 @@ namespace DnfPixel.Combat
         }
 
         public void ClearCooldown() => cooldownMs = 0;
+        public void RefundCooldown(float milliseconds) =>
+            cooldownMs = Math.Max(0, cooldownMs - Math.Max(0, milliseconds));
 
         private void EnterPhase(int index)
         {

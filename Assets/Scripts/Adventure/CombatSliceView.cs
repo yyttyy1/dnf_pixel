@@ -52,7 +52,7 @@ namespace DnfPixel.Adventure
             heroShadow = Layer("Hero shadow", art.Shadow, 0);
             sweep = Layer("Placeholder slash", art.Sweep, 1400);
             guardAura = Layer("Guard arc", art.Warning, 1450);
-            labelFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            labelFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         }
 
         private SpriteRenderer Layer(string name, Sprite sprite, int order)

@@ -140,6 +140,13 @@ const SEG_HEAD = ['SkillId', 'Index', 'Id', 'Anim', 'DurationScale', 'Carrier', 
 const EVENT_HEAD = ['SkillId', 'SegmentIndex', 'Index', 'At', 'Type', 'Shape', 'SizeW', 'SizeH', 'OffsetX', 'OffsetY', 'Damage', 'HitstopMs', 'Active', 'Ref'];
 const ENEMY_HEAD = ['Id', 'Name', 'Kind', 'MaxHp', 'MoveSpeed', 'DepthWeight', 'Radius', 'DepthRadius', 'PhaseThreshold', 'Attacks', 'Note'];
 const ATTACK_HEAD = ['EnemyId', 'Id', 'Name', 'Shape', 'WarningMs', 'ActiveMs', 'RecoveryMs', 'Damage', 'RangeX', 'RangeDepth', 'Speed', 'Interruptible', 'Phase', 'WallStun', 'Note'];
+const PROGRESSION_HEAD = ['Id', 'Level', 'ExpToNext', 'BaseHp', 'BaseMp', 'BaseAttack', 'Unlocks'];
+const ITEM_HEAD = ['Id', 'Name', 'Kind', 'Slot', 'Rarity', 'RequiredLevel', 'BaseStats', 'EffectIds', 'RecipeId'];
+const RECIPE_HEAD = ['Id', 'OutputItem', 'MaterialCosts', 'GoldCost', 'UnlockFlag', 'Repeatable'];
+const MODIFIER_HEAD = ['Id', 'Trigger', 'Condition', 'Operation', 'Value', 'Cap'];
+const DROP_HEAD = ['Id', 'Room', 'EntryKind', 'Entry', 'Weight', 'Quantity', 'Guarantee', 'FirstClearOnly'];
+const DUNGEON_HEAD = ['Id', 'Layer', 'Name', 'RequiredLevel', 'RequiredFlag', 'SeedSalt'];
+const ENHANCEMENT_HEAD = ['FromLevel', 'ToLevel', 'AttackBonus', 'MaterialCosts', 'GoldCost', 'SuccessChance', 'FailureLoss'];
 
 const KINDS = ['active', 'passive', 'buff', 'summon'];
 const TARGETS = ['direction', 'enemy', 'self', 'ground'];
@@ -149,6 +156,17 @@ const EVENT_TYPES = ['hitbox', 'vfx', 'sfx', 'lunge', 'invuln', 'projectile'];
 const SHAPES = ['rect', 'circle'];
 const ENEMY_KINDS = ['watcher', 'thrower', 'boss'];
 const ENEMY_SHAPES = ['circle', 'line'];
+const ITEM_KINDS = ['equipment', 'material'];
+const EQUIPMENT_SLOTS = ['weapon', 'top', 'boots', 'accessory'];
+const RARITIES = ['common', 'rare', 'epic'];
+const STAT_NAMES = ['MaxHp', 'MaxMp', 'Attack', 'Defense'];
+const MODIFIER_TRIGGERS = ['Build', 'BasicHit', 'ChaseHit', 'PerfectBlock'];
+const MODIFIER_OPERATIONS = [
+  'AddMaxHp', 'AddMaxMp', 'AddAttack', 'DamageReduction',
+  'DamageTakenPercent', 'CooldownReductionPercent', 'RestoreMp',
+  'RefundCooldownMs', 'EmpowerNextBreakPercent',
+];
+const DROP_ENTRY_KINDS = ['item', 'xp'];
 
 /* ============================ 构建 ============================ */
 
@@ -394,6 +412,268 @@ function buildEnemyAttacks(enemies) {
   return attacks;
 }
 
+function parseCost(value, ctx) {
+  const costs = [];
+  const seen = new Set();
+  for (const part of splitList(value)) {
+    const pair = part.split(':');
+    if (pair.length !== 2 || !pair[0]) fail(`${ctx}：材料成本 "${part}" 应写成 item_id:数量`);
+    const itemId = pair[0].trim();
+    const quantity = toInt(pair[1].trim(), `${ctx} 材料 ${itemId} 数量`);
+    if (quantity <= 0) fail(`${ctx}：材料 ${itemId} 数量必须 > 0`);
+    if (seen.has(itemId)) fail(`${ctx}：材料 ${itemId} 重复出现`);
+    seen.add(itemId);
+    costs.push({ itemId, quantity });
+  }
+  return costs;
+}
+
+function parseStats(value, ctx) {
+  const stats = [];
+  const seen = new Set();
+  for (const part of splitList(value)) {
+    const pair = part.split(':');
+    if (pair.length !== 2) fail(`${ctx}：属性 "${part}" 应写成 名称:+数值`);
+    const stat = toEnum(pair[0].trim(), STAT_NAMES, `${ctx} 属性名`);
+    const amount = toNumber(pair[1].trim().replace(/^\+/, ''), `${ctx} 属性 ${stat}`);
+    if (amount === 0) fail(`${ctx}：属性 ${stat} 不能为 0`);
+    if (seen.has(stat)) fail(`${ctx}：属性 ${stat} 重复出现`);
+    seen.add(stat);
+    stats.push({ stat, value: amount });
+  }
+  return stats;
+}
+
+function buildProgression() {
+  const rows = loadTable('CharacterProgression.csv', PROGRESSION_HEAD);
+  const levels = [];
+  const seen = new Set();
+  for (const r of rows) {
+    const ctx = `Config/CharacterProgression.csv 第 ${r.__line} 行`;
+    if (!r.Id) fail(`${ctx}：Id 不能为空`);
+    const level = toInt(r.Level, `${ctx} Level`);
+    if (level < 1 || level > 10) fail(`${ctx}：M2 等级必须在 1~10`);
+    if (seen.has(level)) fail(`${ctx}：Level ${level} 重复`);
+    seen.add(level);
+    const expToNext = toNumber(r.ExpToNext, `${ctx} ExpToNext`);
+    if (level < 10 && expToNext <= 0) fail(`${ctx}：1~9 级 ExpToNext 必须 > 0`);
+    if (level === 10 && expToNext !== 0) fail(`${ctx}：10 级 ExpToNext 必须为 0`);
+    const baseHp = toNumber(r.BaseHp, `${ctx} BaseHp`);
+    const baseMp = toNumber(r.BaseMp, `${ctx} BaseMp`);
+    const baseAttack = toNumber(r.BaseAttack, `${ctx} BaseAttack`);
+    if (baseHp <= 0 || baseMp < 0 || baseAttack < 0) fail(`${ctx}：基础属性范围非法`);
+    levels.push({
+      id: r.Id, level, expToNext, baseHp, baseMp, baseAttack,
+      unlocks: splitList(r.Unlocks),
+    });
+  }
+  levels.sort((a, b) => a.level - b.level);
+  if (levels.length !== 10 || levels.some((row, index) => row.level !== index + 1)) {
+    fail('Config/CharacterProgression.csv：M2 必须完整且连续填写 Level 1~10');
+  }
+  return levels;
+}
+
+function buildItems() {
+  const rows = loadTable('Item.csv', ITEM_HEAD);
+  const items = [];
+  const ids = new Set();
+  for (const r of rows) {
+    const ctx = `Config/Item.csv 第 ${r.__line} 行`;
+    if (!r.Id) fail(`${ctx}：Id 不能为空`);
+    if (ids.has(r.Id)) fail(`${ctx}：Id "${r.Id}" 重复`);
+    ids.add(r.Id);
+    if (!r.Name) fail(`${ctx}：Name 不能为空`);
+    const kind = toEnum(r.Kind, ITEM_KINDS, `${ctx} Kind`);
+    if (kind === 'equipment') {
+      toEnum(r.Slot, EQUIPMENT_SLOTS, `${ctx} Slot`);
+      const requiredLevel = toInt(r.RequiredLevel, `${ctx} RequiredLevel`);
+      if (requiredLevel < 1 || requiredLevel > 10) fail(`${ctx}：RequiredLevel 必须在 1~10`);
+      toEnum(r.Rarity, RARITIES, `${ctx} Rarity`);
+      items.push({
+        id: r.Id, name: r.Name, kind, slot: r.Slot, rarity: r.Rarity, requiredLevel,
+        baseStats: parseStats(r.BaseStats, `${ctx} BaseStats`),
+        effectIds: splitList(r.EffectIds), recipeId: r.RecipeId,
+      });
+    } else {
+      if (r.Slot || r.EffectIds || r.RecipeId) fail(`${ctx}：材料不能填写槽位、效果或配方`);
+      if (r.BaseStats) fail(`${ctx}：材料不能有装备属性`);
+      if (toInt(r.RequiredLevel, `${ctx} RequiredLevel`) !== 1) fail(`${ctx}：材料 RequiredLevel 固定为 1`);
+      toEnum(r.Rarity, RARITIES, `${ctx} Rarity`);
+      items.push({
+        id: r.Id, name: r.Name, kind, slot: '', rarity: r.Rarity, requiredLevel: 1,
+        baseStats: [], effectIds: [], recipeId: '',
+      });
+    }
+  }
+  const equipment = items.filter((item) => item.kind === 'equipment');
+  if (equipment.length < 8 || equipment.length > 12) {
+    fail(`Config/Item.csv：M2 装备应为 8~12 件，当前 ${equipment.length} 件`);
+  }
+  for (const slot of EQUIPMENT_SLOTS) {
+    if (!equipment.some((item) => item.slot === slot)) fail(`Config/Item.csv：缺少 ${slot} 槽装备`);
+  }
+  return items;
+}
+
+function buildRecipes(items) {
+  const rows = loadTable('Recipe.csv', RECIPE_HEAD);
+  const recipes = [];
+  const ids = new Set();
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  for (const r of rows) {
+    const ctx = `Config/Recipe.csv 第 ${r.__line} 行`;
+    if (!r.Id) fail(`${ctx}：Id 不能为空`);
+    if (ids.has(r.Id)) fail(`${ctx}：Id "${r.Id}" 重复`);
+    ids.add(r.Id);
+    const output = itemById.get(r.OutputItem);
+    if (!output || output.kind !== 'equipment') fail(`${ctx}：OutputItem "${r.OutputItem}" 不是已定义装备`);
+    const materialCosts = parseCost(r.MaterialCosts, ctx);
+    if (materialCosts.length === 0) fail(`${ctx}：MaterialCosts 不能为空`);
+    for (const cost of materialCosts) {
+      const material = itemById.get(cost.itemId);
+      if (!material || material.kind !== 'material') fail(`${ctx}：材料 "${cost.itemId}" 未定义或不是 material`);
+    }
+    const goldCost = toInt(r.GoldCost, `${ctx} GoldCost`);
+    if (goldCost < 0) fail(`${ctx}：GoldCost 不能为负`);
+    recipes.push({
+      id: r.Id, outputItem: r.OutputItem, materialCosts, goldCost,
+      unlockFlag: r.UnlockFlag, repeatable: toBool01(r.Repeatable, `${ctx} Repeatable`),
+    });
+  }
+  return recipes;
+}
+
+function buildModifiers() {
+  const rows = loadTable('Modifier.csv', MODIFIER_HEAD);
+  const modifiers = [];
+  const ids = new Set();
+  for (const r of rows) {
+    const ctx = `Config/Modifier.csv 第 ${r.__line} 行`;
+    if (!r.Id) fail(`${ctx}：Id 不能为空`);
+    if (ids.has(r.Id)) fail(`${ctx}：Id "${r.Id}" 重复`);
+    ids.add(r.Id);
+    const trigger = toEnum(r.Trigger, MODIFIER_TRIGGERS, `${ctx} Trigger`);
+    const operation = toEnum(r.Operation, MODIFIER_OPERATIONS, `${ctx} Operation`);
+    const value = toNumber(r.Value, `${ctx} Value`);
+    const cap = toNumber(r.Cap, `${ctx} Cap`);
+    if (cap < 0) fail(`${ctx}：Cap 不能为负`);
+    if (trigger === 'Build' && ['RestoreMp', 'RefundCooldownMs', 'EmpowerNextBreakPercent'].includes(operation)) {
+      fail(`${ctx}：${operation} 必须绑定战斗事件触发器`);
+    }
+    if (trigger !== 'Build' && ['AddMaxHp', 'AddMaxMp', 'AddAttack', 'DamageReduction',
+      'DamageTakenPercent', 'CooldownReductionPercent'].includes(operation)) {
+      fail(`${ctx}：${operation} 只能用于 Build 触发器`);
+    }
+    if (r.Condition && !/^(HpAbove|HpBelow):(1|100|[1-9][0-9])$/.test(r.Condition)) {
+      fail(`${ctx}：Condition 只能为空或 HpAbove:HpBelow 百分比（1~100）`);
+    }
+    modifiers.push({ id: r.Id, trigger, condition: r.Condition, operation, value, cap });
+  }
+  return modifiers;
+}
+
+function buildDungeons(progression, recipes, enhancements) {
+  const rows = loadTable('DungeonRoom.csv', DUNGEON_HEAD);
+  const dungeons = [];
+  const ids = new Set();
+  const unlockRows = new Set(progression.flatMap((row) => row.unlocks));
+  for (const recipe of recipes) if (recipe.unlockFlag) unlockRows.add(recipe.unlockFlag);
+  for (const row of enhancements) unlockRows.add(`weapon.enhancement.${row.toLevel}`);
+  for (const r of rows) {
+    const ctx = `Config/DungeonRoom.csv 第 ${r.__line} 行`;
+    if (!r.Id) fail(`${ctx}：Id 不能为空`);
+    if (ids.has(r.Id)) fail(`${ctx}：Id "${r.Id}" 重复`);
+    ids.add(r.Id);
+    if (!r.Name) fail(`${ctx}：Name 不能为空`);
+    const layer = toInt(r.Layer, `${ctx} Layer`);
+    if (layer < 1 || layer > 3) fail(`${ctx}：Layer 必须是 1~3`);
+    const requiredLevel = toInt(r.RequiredLevel, `${ctx} RequiredLevel`);
+    if (requiredLevel < 1 || requiredLevel > 10) fail(`${ctx}：RequiredLevel 必须在 1~10`);
+    if (r.RequiredFlag && !unlockRows.has(r.RequiredFlag)) {
+      fail(`${ctx}：RequiredFlag "${r.RequiredFlag}" 没有对应解锁来源`);
+    }
+    const seedSalt = toInt(r.SeedSalt, `${ctx} SeedSalt`);
+    if (seedSalt < 0) fail(`${ctx}：SeedSalt 不能为负`);
+    dungeons.push({ id: r.Id, layer, name: r.Name, requiredLevel, requiredFlag: r.RequiredFlag, seedSalt });
+  }
+  dungeons.sort((a, b) => a.layer - b.layer);
+  if (dungeons.length !== 3 || dungeons.some((row, index) => row.layer !== index + 1)) {
+    fail('Config/DungeonRoom.csv：必须连续定义 1~3 层');
+  }
+  return dungeons;
+}
+
+function buildEnhancements(items) {
+  const rows = loadTable('Enhancement.csv', ENHANCEMENT_HEAD);
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  const levels = [];
+  for (const r of rows) {
+    const ctx = `Config/Enhancement.csv 第 ${r.__line} 行`;
+    const fromLevel = toInt(r.FromLevel, `${ctx} FromLevel`);
+    const toLevel = toInt(r.ToLevel, `${ctx} ToLevel`);
+    if (fromLevel < 0 || toLevel !== fromLevel + 1 || toLevel > 3) {
+      fail(`${ctx}：强化必须连续覆盖武器 0→1→2→3`);
+    }
+    const attackBonus = toNumber(r.AttackBonus, `${ctx} AttackBonus`);
+    if (attackBonus <= 0) fail(`${ctx}：AttackBonus 必须 > 0`);
+    const materialCosts = parseCost(r.MaterialCosts, ctx);
+    if (materialCosts.length === 0) fail(`${ctx}：MaterialCosts 不能为空`);
+    for (const cost of materialCosts) {
+      const material = itemById.get(cost.itemId);
+      if (!material || material.kind !== 'material') fail(`${ctx}：材料 "${cost.itemId}" 未定义或不是 material`);
+    }
+    const goldCost = toInt(r.GoldCost, `${ctx} GoldCost`);
+    const successChance = toNumber(r.SuccessChance, `${ctx} SuccessChance`);
+    if (goldCost < 0 || successChance <= 0 || successChance > 1) {
+      fail(`${ctx}：GoldCost 不能为负，SuccessChance 必须在 (0, 1]`);
+    }
+    if (r.FailureLoss !== 'materials_only') fail(`${ctx}：FailureLoss 在 M2 只能是 materials_only`);
+    levels.push({ fromLevel, toLevel, attackBonus, materialCosts, goldCost, successChance, failureLoss: r.FailureLoss });
+  }
+  levels.sort((a, b) => a.fromLevel - b.fromLevel);
+  if (levels.length !== 3 || levels.some((row, index) => row.fromLevel !== index)) {
+    fail('Config/Enhancement.csv：必须完整定义 0→1、1→2、2→3 三行');
+  }
+  return levels;
+}
+
+function buildDrops(dungeons, items) {
+  const rows = loadTable('DropTable.csv', DROP_HEAD);
+  const drops = [];
+  const ids = new Set();
+  const rooms = new Set(dungeons.map((room) => room.layer));
+  const itemIds = new Set(items.map((item) => item.id));
+  for (const r of rows) {
+    const ctx = `Config/DropTable.csv 第 ${r.__line} 行`;
+    if (!r.Id) fail(`${ctx}：Id 不能为空`);
+    if (ids.has(r.Id)) fail(`${ctx}：Id "${r.Id}" 重复`);
+    ids.add(r.Id);
+    const room = toInt(r.Room, `${ctx} Room`);
+    if (!rooms.has(room)) fail(`${ctx}：Room ${room} 不存在`);
+    const entryKind = toEnum(r.EntryKind, DROP_ENTRY_KINDS, `${ctx} EntryKind`);
+    if (entryKind === 'item' && !itemIds.has(r.Entry)) fail(`${ctx}：Entry "${r.Entry}" 不存在于 Item.csv`);
+    if (entryKind === 'xp' && r.Entry !== 'xp') fail(`${ctx}：xp 条目的 Entry 必须是 xp`);
+    const weight = toNumber(r.Weight, `${ctx} Weight`);
+    const quantity = toInt(r.Quantity, `${ctx} Quantity`);
+    if (weight <= 0 || quantity <= 0) fail(`${ctx}：Weight / Quantity 必须 > 0`);
+    drops.push({
+      id: r.Id, room, entryKind, entry: r.Entry, weight, quantity,
+      guarantee: toBool01(r.Guarantee, `${ctx} Guarantee`),
+      firstClearOnly: toBool01(r.FirstClearOnly, `${ctx} FirstClearOnly`),
+    });
+  }
+  for (let room = 1; room <= 3; room++) {
+    if (!drops.some((row) => row.room === room && row.entryKind === 'xp' && row.guarantee)) {
+      fail(`Config/DropTable.csv：第 ${room} 层缺少保底经验`);
+    }
+    if (!drops.some((row) => row.room === room && !row.guarantee)) {
+      fail(`Config/DropTable.csv：第 ${room} 层缺少随机掉落池`);
+    }
+  }
+  return drops;
+}
+
 /* ============================ 汇总导出 ============================ */
 
 function buildConfig() {
@@ -403,6 +683,13 @@ function buildConfig() {
   buildEvents(bySkill);
   const enemies = buildEnemies();
   const enemyAttacks = buildEnemyAttacks(enemies);
+  const progression = buildProgression();
+  const items = buildItems();
+  const recipes = buildRecipes(items);
+  const modifiers = buildModifiers();
+  const enhancements = buildEnhancements(items);
+  const dungeons = buildDungeons(progression, recipes, enhancements);
+  const dropTable = buildDrops(dungeons, items);
 
   // 引用完整性：段引用的 Anim 必须存在；段 id 在技能内唯一
   for (const skillId of Object.keys(skills)) {
@@ -413,6 +700,43 @@ function buildConfig() {
       }
       if (segIds.has(seg.id)) fail(`Skill "${skillId}" 内段名 "${seg.id}" 重复`);
       segIds.add(seg.id);
+    }
+  }
+
+  // M2 跨表引用：解锁、装备效果、配方和现有技能必须全部有定义。
+  const skillIds = new Set(Object.keys(skills));
+  const recipeIds = new Set(recipes.map((recipe) => recipe.id));
+  const modifierIds = new Set(modifiers.map((modifier) => modifier.id));
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  const progressionUnlocks = new Set(progression.flatMap((row) => row.unlocks));
+  for (const unlock of progressionUnlocks) {
+    if (unlock.startsWith('skill.')) {
+      if (!skillIds.has(unlock.slice('skill.'.length))) fail(`CharacterProgression 引用了不存在的技能解锁 "${unlock}"`);
+    } else if (unlock.startsWith('recipe.')) {
+      if (!recipeIds.has(unlock.slice('recipe.'.length))) fail(`CharacterProgression 引用了不存在的配方解锁 "${unlock}"`);
+    } else if (unlock !== 'equipment.accessory') {
+      fail(`CharacterProgression 含未知解锁词 "${unlock}"`);
+    }
+  }
+  for (const item of items) {
+    for (const effectId of item.effectIds) {
+      if (!modifierIds.has(effectId)) fail(`Item "${item.id}" 引用了不存在的 Modifier "${effectId}"`);
+    }
+    if (item.recipeId) {
+      const recipe = recipes.find((candidate) => candidate.id === item.recipeId);
+      if (!recipe || recipe.outputItem !== item.id) {
+        fail(`Item "${item.id}" 的 RecipeId "${item.recipeId}" 不存在或未产出该装备`);
+      }
+    }
+  }
+  for (const recipe of recipes) {
+    if (recipe.unlockFlag && !progressionUnlocks.has(recipe.unlockFlag)) {
+      fail(`Recipe "${recipe.id}" 的 UnlockFlag "${recipe.unlockFlag}" 没有等级解锁来源`);
+    }
+  }
+  for (const drop of dropTable) {
+    if (drop.entryKind === 'item' && !itemById.has(drop.entry)) {
+      fail(`DropTable "${drop.id}" 引用了不存在的物品`);
     }
   }
 
@@ -429,7 +753,10 @@ function buildConfig() {
     }));
   }
 
-  return { animations, skills, enemies, enemyAttacks };
+  return {
+    animations, skills, enemies, enemyAttacks,
+    progression, items, recipes, modifiers, dropTable, dungeons, enhancements,
+  };
 }
 
 /* ============================ 主流程 ============================ */
@@ -459,6 +786,13 @@ function main() {
       ({ ...meta, ...cost, ...cast, segments, overrideSlots })),
     enemies: Object.entries(config.enemies).map(([id, enemy]) => ({ id, ...enemy })),
     enemyAttacks: Object.entries(config.enemyAttacks).map(([id, attack]) => ({ id, ...attack })),
+    progression: config.progression,
+    items: config.items,
+    recipes: config.recipes,
+    modifiers: config.modifiers,
+    dropTable: config.dropTable,
+    dungeons: config.dungeons,
+    enhancements: config.enhancements,
   }, null, 2) + '\n';
 
   const animCount = Object.keys(config.animations).length;
@@ -470,9 +804,10 @@ function main() {
   );
   const enemyCount = Object.keys(config.enemies).length;
   const enemyAttackCount = Object.keys(config.enemyAttacks).length;
+  const equipmentCount = config.items.filter((item) => item.kind === 'equipment').length;
 
   if (CHECK_ONLY) {
-    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条`);
+    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条 / 等级 ${config.progression.length} 条 / 装备 ${equipmentCount} 件 / 配方 ${config.recipes.length} 条 / 强化 ${config.enhancements.length} 段`);
     return;
   }
 
@@ -487,7 +822,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条`);
+  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条 / 等级 ${config.progression.length} 条 / 装备 ${equipmentCount} 件 / 配方 ${config.recipes.length} 条 / 强化 ${config.enhancements.length} 段`);
   console.log('→ prototype/data/config.json（工具/服务端用）');
   console.log('→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）');
   console.log('→ Assets/Data/CombatConfig.json（Unity TextAsset）');

@@ -8,6 +8,8 @@
 
 **用户说「提交 git / 提交代码」时：`git add -A` → `git commit` → `git push`，一次做完，不要停在 commit 等确认。**
 
+- 2026-12-24 用户再次明确确认：「下次我说 git 提交要包括推送」。后续收到该指令必须直接完成本地提交并推送到 `origin/master`；只有用户明确说“只提交别推”，或 push 因权限/网络/冲突失败时才允许停在本地 commit，并须如实报告未推送状态与失败原因。
+
 - 仓库：`C:/Users/98166/Desktop/dnf_pixel`（原在 `C:/Users/98166/WorkBuddy/2026-12-20-20-26-15/dnf_pixel`）
 - 远程：`origin` = https://github.com/yyttyy1/dnf_pixel.git，分支 `master`，已配置上游追踪；GitHub 账号 `yyttyy1`。
 - 不推送的情况只有两种：用户明确说「只提交别推」，或 `git push` 因冲突/权限失败——后者如实报错，不要自作主张强推。
@@ -66,6 +68,10 @@
 
 - 2026-12-23动作参考视频QQ20261222-235904.mp4已拆为428张314×342 PNG（可变帧率，平均29.71795fps）。完整本地参考与浏览页位于 .agents/tmp/video-reference/QQ20261222-235904/；独立ZIP备份位于 .agents/backups/video-reference/QQ20261222-235904-frames-20261223-001857.zip。可共享来源、时间索引及哈希清单位于 .agents/art/references/2026-12-23/QQ20261222-235904/；原视频/参考图片不入Git，换电脑须另迁移ZIP。
 - 2026-12-24项目总体计划书 v1 与版本详细计划书 v1 已归档。详细版把路线标为 v0.1/M0 基线、v0.2/M1 战斗、v0.3/M2 养成、v0.4/M3 城镇、v0.7/M4 单人内容、v0.9/M5 局域网、v1.0 发布、v2.0 护石，并写出初始技能/敌人值、模块边界、测试和退出条件；下一会话只从 v0.2/M1 开始。
+- 2026-12-24 用户确定操作基线：出厂默认对齐 DNF 原始键盘布局（方向键移动、X 普攻、C 跳跃、A/S/D/F/G/H 技能栏、Z 拾取/交互、1–6 道具栏、Esc 暂停），必须支持玩家修改键位、冲突处理、恢复默认和跨会话保存。操作改造归入 v0.2/M1，是进入 M2 的阻塞条件；鼠标只用于界面，不再负责默认攻击或瞄准。
 - 2026-12-24 v0.2/M1 已实现“规则可玩”：`BattleSimulation` 固定 120 Hz 核心、巡山偶/抛石偶/双阶段守门人、普攻/追斩/破势/回风守、MP/冷却/格挡、三房重试、独立 `CombatSlice.unity` 与 Windows 构建均接通，旧道场保留。实际命令测试、Unity 编译/构建和抓图通过；正式动作帧、键鼠手感、音效听感与人工十分钟试玩仍待验收，所以 M1 尚未完整退出，不得提前进入 M2 或报告正式动作完成。
+- 2026-12-24 用户明确在缺少人工试玩时继续推进 M2，不重做 M1。v0.3/M2 已新增 Unity 无关的成长/物品/配方/Modifier/确定性掉落/非破坏强化/原子存档，并由 `AdventureSession` 包装原 `BattleSimulation`；正常入口是 `ProgressionLoop.unity` / `Builds/ProgressionLoop/DnfPixelM2.exe`。规则、自动测试、Unity MCP Play Mode、退出重进读档与独立构建已通过；真人 20–30 分钟闭环、操作手感和最终平衡仍需人工验收。
+- M2 长期档为 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`，当前 envelope 版本 1，保留 `.bak`，Editor 自动使用 `.agents/tmp/m2-editor-save/save.json`。写档必须经临时文件完整写入与 checksum/结构校验后原子替换；制作、强化和首通先在克隆档结算，写盘成功后才提交内存状态。格式、v0→v1 迁移和恢复策略见 `docs/M2养成闭环与存档.md`。
+- 并发 M1 操作改造目前只更新了计划、长期记录和交接，源码仍是 WASD/J/K/L/鼠标瞄准；M2 正常入口暂用这套既有输入。后续完成 `InputRouter`/改键后必须让 `M2AdventureGame` 消费同一动作映射，并回归 `CombatSlice`、旧道场与 M2，不能把策划修订报成已实装。
 
 见 `.agents/WORK.md` 与最新交接。
