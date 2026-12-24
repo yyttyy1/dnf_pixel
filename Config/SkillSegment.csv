@@ -2,3 +2,12 @@
 swordsman_basic_attack,1,windup,atk_windup,1,actor,next,
 swordsman_basic_attack,2,strike,atk_strike,1,actor,next,
 swordsman_basic_attack,3,recovery,atk_recovery,1,actor,end,0.12
+swordsman_chase,1,dash,chase_dash,1,actor,next,
+swordsman_chase,2,strike,chase_strike,1,actor,next,
+swordsman_chase,3,recovery,chase_recovery,1,actor,end,
+swordsman_break,1,windup,break_windup,1,actor,next,
+swordsman_break,2,strike,break_strike,1,actor,next,
+swordsman_break,3,recovery,break_recovery,1,actor,end,
+swordsman_guard,1,perfect,guard_perfect,1,actor,next,
+swordsman_guard,2,guard,guard_hold,1,actor,next,
+swordsman_guard,3,recovery,guard_recovery,1,actor,end,

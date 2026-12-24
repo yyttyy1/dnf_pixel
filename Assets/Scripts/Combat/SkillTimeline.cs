@@ -42,6 +42,8 @@ namespace DnfPixel.Combat
         public string FrameName => IsCasting
             ? Current.Animation.FrameAt((float)(elapsedMs / Current.Data.durationScale)) : null;
         public float CooldownMs => (float)cooldownMs;
+        public float ElapsedMs => IsCasting ? (float)elapsedMs : 0;
+        public float DurationMs => IsCasting ? Current.DurationMs : 0;
 
         public SkillTimeline(CombatConfig config, string skillId)
         {
@@ -66,6 +68,15 @@ namespace DnfPixel.Combat
             EnterPhase(-1);
             freezeMs = cooldownMs = 0;
         }
+
+        // 取消当前动作但保留已经流逝的公共冷却；供取消窗口内的衔接动作使用。
+        public void CancelCurrent()
+        {
+            EnterPhase(-1);
+            freezeMs = 0;
+        }
+
+        public void ClearCooldown() => cooldownMs = 0;
 
         private void EnterPhase(int index)
         {

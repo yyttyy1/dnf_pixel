@@ -1,2 +1,5 @@
 ﻿Id,Name,Class,Kind,Cooldown,Mp,Charges,Target,Facing,MoveAllowed,Interruptible,Guard,OverrideSlots,Note
 swordsman_basic_attack,普通攻击,swordsman,active,0.35,0,1,direction,cursor,0,0,0,segments[].durationScale|segments[].carrier|segments[].events[].active,剑士普攻：全职业节奏基准
+swordsman_chase,追斩,swordsman,active,4,20,1,direction,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,M1：普攻命中后短窗口朝面向突进；不自动追踪
+swordsman_break,破势,swordsman,active,8,25,1,direction,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,M1：打断蓄力或令普通敌人硬直；首领霸体失败退款
+swordsman_guard,回风守,swordsman,active,5,0,1,self,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,M1：前150ms精准格挡，其后短促基础格挡

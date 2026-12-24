@@ -1,0 +1,6 @@
+EnemyId,Id,Name,Shape,WarningMs,ActiveMs,RecoveryMs,Damage,RangeX,RangeDepth,Speed,Interruptible,Phase,WallStun,Note
+watcher_guard,watcher_charge,巡山冲撞,line,900,500,1100,24,350,52,520,1,1,0,预警方向线锁定时可取纵深躲开或破势
+stone_thrower,thrower_stone,抛石落点,circle,750,1,350,22,86,64,0,1,1,0,落点锁定后可移动离开
+gatekeeper,gate_charge,守门冲撞,line,820,500,950,26,380,58,560,1,1,0,第一阶段主力冲撞
+gatekeeper,gate_slam,短距砸击,circle,520,130,880,24,150,74,0,0,1,0,近身范围砸击不可打断
+gatekeeper,gate_wall_charge,撞墙冲锋,line,720,500,720,32,500,62,620,1,2,1,第二阶段可破势或在墙侧引导撞墙

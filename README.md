@@ -6,6 +6,21 @@
 
 用 Unity **2022.3.62f3** 打开仓库根目录，打开 [`Assets/Scenes/Main.unity`](Assets/Scenes/Main.unity)，点 Play。`HeroPreview` 只展示角色待机。要打 Windows 包，选菜单 `DNF Pixel → Build training (Windows x64)`，运行 `Builds/Training/DuskDojo.exe`，分发请保留同目录数据与 DLL。
 
+## v0.2 / M1 战斗垂直切片
+
+打开 [`Assets/Scenes/CombatSlice.unity`](Assets/Scenes/CombatSlice.unity) 点 Play，或选择菜单 `DNF Pixel → Build combat slice (Windows x64)` 后运行 `Builds/CombatSlice/TrialMountain.exe`。切片按“巡山偶教学 → 抛石偶组合 → 双阶段守门人”推进；`R` 只重试当前房，旧暮铃道场仍保留在 `Main.unity`。
+
+| 操作 | 按键 |
+| --- | --- |
+| 移动与纵深换位 | WASD 或方向键 |
+| 普攻（确认命中回 8 MP，打开追斩窗口） | J、空格或鼠标左键 |
+| 追斩（20 MP / 4s；朝输入方向前移） | K |
+| 破势（25 MP / 8s；打断可破招式） | L |
+| 回风守（0 MP / 5s；前 150ms 精准格挡） | I 或右 Shift |
+| 暂停、重试本房、音效开关 | Esc、R、M |
+
+当前状态是**规则可玩**：固定 120 Hz 核心、三类敌人、四动作、MP/冷却、阶段/硬直、失败重试与规则回放均已接入。**正式动作验收尚未完成**：走路、普攻、追斩、破势、格挡和受击仍使用待机合图配合程序位移/倾斜/剑光，敌人使用明确标注的原创几何占位轮廓；键鼠手感与音效听感仍需人工试玩。
+
 | 操作 | 按键 |
 | --- | --- |
 | 左右移动、前后换位 | WASD 或方向键 |
@@ -19,23 +34,23 @@
 
 > **一句话定位：局域网版的 90 版本 DNF。**
 
-不是模仿 90 版本，而是把 90 版本"伤害不是门槛、职业特色说了算"的黄金状态冻结成可重复的永恒状态——用房间制每局清零，给数值膨胀装上断路器。任何设计拿不准时问一句："这让房间更像 90 版本，还是推向 110 版本？"
+以《像素勇士》的城镇探索、建设与隐藏事件为外循环，加入 DNF 90 版本的等级、技能、装备与地下城养成；用归零练习房和团本数值同步守住“伤害不是门槛、职业特色说了算”的终局。任何设计拿不准时问一句：“它让成长改变玩法，还是只把下一关的伤害数字抬高？”
 
 ## 项目规模与定位
 
-- **小游戏，非长线网游**：一个团本作为结局，明确句点，打通即圆满。
+- **小游戏，非长线网游**：长期成长保存在单次完整旅程中，一个团本作为结局，明确句点，打通即圆满；不设置依赖日活的体力、每日任务或付费成长。
 - **后续更新走 mod 路线**（如全职业换新）：横向扩展玩法，不纵向堆叠数值。
 - **最终 Boss「抹平者」**：把一切职业同化成均质最优解的存在，收束"特色 vs 抹平"主题。
 
 ## 开发路线
 
-- **1.0 游戏原型**：先立住核心玩法与职业特色——战斗手感、技能形态、输出节奏、资源循环，原型职业可玩可测。不引入护石系统。
+- **1.0 完整旅程**：先立住剑士的战斗手感、技能形态、输出节奏与资源循环，再逐步接入 90 级成长、装备构筑、暮铃镇与地区冒险；终局团本同步基础数值，保留构筑效果和职业分工。
 - **2.0 护石系统**：在成型的职业特色之上放大特色，落地形态优化为主的护石设计。
 
 ## 联机设计要点
 
-- 房间制，建房后从 0 开始；单局闭环，无需角色进度存储（跨局留下的是"理解"，清不掉）。
-- 自由发育 + 世界 boss 双轨；公共频道邀请组队。
+- 单人主线保存角色与城镇进度；战斗房间重试时清空残局，归零练习房和终局团本不继承上一房的临时状态。
+- 基础数值同步后考察构筑与岗位贡献；先完成两人合作，再扩展局域网组队。
 - 团本按职业特色三维度分工：上火山（输出节奏）、压能量（资源循环）、切形态（技能形态）。
 - 护石 2 周成型；团本送保底配置，发育线提供个性化选择。
 
@@ -46,17 +61,20 @@
 - 《护石系统改造：计划书与功能方案》—— 背景与问题定义、ADR 决策、功能方案参数、版本规划与验证清单。
 - 《游戏定位与联机设计·讨论纪要》—— 设计宪章、最终阶段、联机结构、与护石的关系、待确认项。
 - [《从暮铃道场到第一座小镇》](docs/从暮铃道场到第一座小镇.md) —— 《像素勇士》玩法调研与首趟冒险提案，尚未实装。
+- [《dnf_pixel 项目总体计划书 v1》](docs/项目总体计划书-像素勇士与90养成-v1.md) —— 当前总方向：像素勇士外循环、DNF 90 版本养成、内容范围、联机边界与里程碑。
+- [《dnf_pixel 版本详细计划书 v1》](docs/版本详细计划书-v1.md) —— 供后续开发会话执行的版本拆解、初始规则、数据边界、测试与退出条件。
 
 ## 开发
 
 ### 配置表与导表
 
-`Config/` 放 CSV 源表（`Animation` / `Skill` / `SkillSegment` / `SkillEvent`），`Tools/export-config.mjs` 将其校验并同步导出到 `Assets/Data/CombatConfig.json`（Unity）与 `prototype/data/`（网页）。
+`Config/` 放 CSV 源表（`Animation` / `Skill` / `SkillSegment` / `SkillEvent` / `Enemy` / `EnemyAttack`），`Tools/export-config.mjs` 将其校验并同步导出到 `Assets/Data/CombatConfig.json`（Unity）与 `prototype/data/`（网页）。
 
 ```powershell
 node Tools/export-config.mjs            # 校验并导出
 node Tools/export-config.mjs --check    # 只校验，不写文件
 pwsh -NoProfile -File Tools/Tests/Run-TrainingTests.ps1  # PowerShell 7.1+，读取已导出的 Unity 配置
+pwsh -NoProfile -File Tools/Tests/Run-CombatTests.ps1    # M1 固定 tick、敌人、四动作与阶段规则
 ```
 
 字段说明、枚举与校验规则见 [`Config/README.md`](Config/README.md)。
@@ -65,4 +83,5 @@ pwsh -NoProfile -File Tools/Tests/Run-TrainingTests.ps1  # PowerShell 7.1+，读
 
 - `Assets/Scripts/Training/TrainingGame.cs` 采集输入，按 120 Hz 消费指令，失焦自动暂停。`TrainingRoom` 管理脚底坐标、纵深判定、机关和房间状态。`Combat/SkillTimeline` 按表推进技能段和命中事件。二者不依赖 Unity，可直接在命令行演算。
 - `TrainingView` 负责渲染、脚底排序及受击反馈，`TrainingHud` 负责中文界面。角色继续用现有 IdleV2 合图待机；走路和普攻暂用位移、倾身和剑光占位。正式帧以脚底为锚点、32 PPU，按 `Animation.csv` 的帧名命名，拖到 `Main Camera → Training Game → Action Frames` 即可替换。
-- `prototype/` 保留早期网页试验。当前可玩入口是 Unity 主场景。
+- `Assets/Scripts/Combat/BattleSimulation.cs` 是 Unity 无关的 M1 规则核心；`EnemyBrain` 只推进同一敌人状态，`CombatSliceGame` / `View` / `Hud` 只读取快照和事件。规则测试可用固定命令和固定 tick 直接重放，不依赖编辑器帧率。
+- `prototype/` 保留早期网页试验。当前可玩入口是 Unity 的 `Main`（道场）与 `CombatSlice`（M1 战斗切片）。

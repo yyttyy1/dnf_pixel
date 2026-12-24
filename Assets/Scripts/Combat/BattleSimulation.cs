@@ -1,0 +1,501 @@
+using System;
+using System.Collections.Generic;
+
+namespace DnfPixel.Combat
+{
+    // Unity 无关的规则核心。所有坐标均为美术像素、左上原点、脚底锚点。
+    public sealed class BattleSimulation
+    {
+        public const float TickMs = CombatFrameClock.TickMs;
+        public const float Width = 1194, Height = 672;
+        public const float Left = 68, Right = Width - 68, Back = 424, Front = 582;
+        public const float PlayerMaxHp = 100, PlayerMaxMp = 100;
+        public const int RoomCount = 3;
+
+        private readonly CombatConfig config;
+        private readonly Queue<CombatEvent> events = new Queue<CombatEvent>();
+        private readonly bool enemyAi;
+        private readonly SkillTimeline basic, chase, @break, guard;
+        private readonly float[] actionBufferMs = new float[5];
+        private CombatEnemy[] enemies = Array.Empty<CombatEnemy>();
+        private CombatAction action;
+        private int bufferedAim;
+        private float chaseWindowMs, hurtMs, transitionMs;
+        private bool chaseLunged, breakRefund;
+
+        public BattlePhase Phase { get; private set; }
+        public int Room { get; private set; }
+        public float ElapsedMs { get; private set; }
+        public float X { get; private set; }
+        public float Y { get; private set; }
+        public int Facing { get; private set; }
+        public float Hp { get; private set; }
+        public float Mp { get; private set; }
+        public float HurtMs => hurtMs;
+        public bool Walking { get; private set; }
+        public CombatAction Action => action;
+        public CombatEnemy[] Enemies => enemies;
+        public bool Finished => Phase == BattlePhase.Completed || Phase == BattlePhase.Defeated;
+        public bool RoomActive => Phase == BattlePhase.Fighting;
+        public float BasicCooldownMs => basic.CooldownMs;
+        public float ChaseCooldownMs => chase == null ? 0 : chase.CooldownMs;
+        public float BreakCooldownMs => @break == null ? 0 : @break.CooldownMs;
+        public float GuardCooldownMs => guard == null ? 0 : guard.CooldownMs;
+        public string SegmentId => ActiveTimeline?.SegmentId;
+        public float ActionProgress => ActiveTimeline == null ? 0 : ActiveTimeline.SegmentProgress;
+        public bool GuardActive => action == CombatAction.Guard && guard != null && guard.IsCasting &&
+            (guard.SegmentId == "perfect" || guard.SegmentId == "guard");
+        public bool PerfectGuardActive => action == CombatAction.Guard && guard != null && guard.IsCasting &&
+            guard.SegmentId == "perfect";
+        public string CurrentRoomName => Room == 0 ? "巡山偶教学" : Room == 1 ? "抛石偶组合" : "双阶段守门人";
+
+        private SkillTimeline ActiveTimeline
+        {
+            get
+            {
+                switch (action)
+                {
+                    case CombatAction.BasicAttack: return basic;
+                    case CombatAction.Chase: return chase;
+                    case CombatAction.Break: return @break;
+                    case CombatAction.Guard: return guard;
+                    default: return null;
+                }
+            }
+        }
+
+        public BattleSimulation(CombatConfig configuration, bool enableEnemyAi = true)
+        {
+            config = configuration ?? throw new ArgumentNullException(nameof(configuration));
+            enemyAi = enableEnemyAi;
+            basic = new SkillTimeline(config, "swordsman_basic_attack");
+            chase = FindTimeline("swordsman_chase");
+            @break = FindTimeline("swordsman_break");
+            guard = FindTimeline("swordsman_guard");
+            // 第二包会接上敌人 AI；此骨架先保持敌人不可行动，用于固定 tick 与状态重置回归。
+            ResetRun();
+        }
+
+        public void ResetRun()
+        {
+            events.Clear();
+            Room = 0;
+            ElapsedMs = 0;
+            Hp = PlayerMaxHp;
+            Mp = PlayerMaxMp;
+            ResetCooldowns();
+            BeginRoom();
+        }
+
+        public void RetryRoom()
+        {
+            events.Clear();
+            Hp = PlayerMaxHp;
+            Mp = PlayerMaxMp;
+            ResetCooldowns();
+            BeginRoom();
+        }
+
+        public void StartRoom(int room)
+        {
+            if (room < 0 || room >= RoomCount) throw new ArgumentOutOfRangeException(nameof(room));
+            events.Clear();
+            Room = room;
+            Hp = PlayerMaxHp;
+            Mp = PlayerMaxMp;
+            ResetCooldowns();
+            BeginRoom();
+        }
+
+        public bool TryDrainEvent(out CombatEvent result) => events.TryDequeue(out result);
+
+        public void Tick(CombatCommand command)
+        {
+            if (Finished) return;
+            ElapsedMs += TickMs;
+            if (Phase == BattlePhase.RoomCleared)
+            {
+                transitionMs -= TickMs;
+                if (transitionMs <= 0)
+                {
+                    if (Room + 1 >= RoomCount)
+                    {
+                        Phase = BattlePhase.Completed;
+                        Emit(CombatEventType.Victory, "player", null, 0, X, Y);
+                    }
+                    else
+                    {
+                        Room++;
+                        BeginRoom();
+                    }
+                }
+                return;
+            }
+            if (Phase != BattlePhase.Fighting) return;
+
+            Buffer(command);
+            TryStartBufferedAction(command);
+            float activeMs = AdvancePlayer(TickMs);
+            hurtMs = Math.Max(0, hurtMs - activeMs);
+            chaseWindowMs = Math.Max(0, chaseWindowMs - activeMs);
+            AgeBuffers(activeMs);
+            if (hurtMs > 0)
+            {
+                Walking = false;
+                UpdateEnemies(0);
+                return;
+            }
+
+            bool canMove = action == CombatAction.None || ActiveTimeline.MoveAllowed;
+            Walking = canMove && (command.Horizontal != 0 || command.Depth != 0);
+            if (Walking)
+            {
+                if (command.Horizontal != 0) Facing = command.Horizontal;
+                float dt = activeMs * (command.Horizontal != 0 && command.Depth != 0 ? .707107f : 1);
+                X = Clamp(X + command.Horizontal * dt * .29f, Left, Right);
+                Y = Clamp(Y + command.Depth * dt * .17f, Back, Front);
+            }
+
+            UpdateEnemies(activeMs);
+            CheckRoom();
+        }
+
+        private void BeginRoom()
+        {
+            Phase = BattlePhase.Fighting;
+            X = 280;
+            Y = 500;
+            Facing = 1;
+            action = CombatAction.None;
+            Walking = false;
+            hurtMs = chaseWindowMs = transitionMs = 0;
+            chaseLunged = breakRefund = false;
+            Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
+            foreach (var timeline in AllTimelines()) timeline.CancelCurrent();
+            if (Room == 0)
+                enemies = new[] { Enemy("watcher_guard", 760, 500, "watcher-1") };
+            else if (Room == 1)
+                enemies = new[] {
+                    Enemy("stone_thrower", 850, 448, "thrower-1"),
+                    Enemy("stone_thrower", 760, 560, "thrower-2")
+                };
+            else enemies = new[] { Enemy("gatekeeper", 830, 500, "gatekeeper-1") };
+        }
+
+        private CombatEnemy Enemy(string id, float x, float y, string instanceId)
+        {
+            var definition = config.Enemy(id);
+            var attacks = new EnemyAttackDefinition[definition.attacks.Length];
+            for (int i = 0; i < attacks.Length; i++)
+                attacks[i] = config.EnemyAttack(definition.attacks[i]);
+            return new CombatEnemy(definition, attacks, instanceId, x, y);
+        }
+
+        private SkillTimeline FindTimeline(string id)
+        {
+            foreach (var skill in config.skills ?? Array.Empty<SkillDefinition>())
+                if (skill.id == id) return new SkillTimeline(config, id);
+            return null;
+        }
+
+        private SkillTimeline[] AllTimelines()
+        {
+            var result = new List<SkillTimeline>(4);
+            if (basic != null) result.Add(basic);
+            if (chase != null) result.Add(chase);
+            if (@break != null) result.Add(@break);
+            if (guard != null) result.Add(guard);
+            return result.ToArray();
+        }
+
+        private void ResetCooldowns()
+        {
+            action = CombatAction.None;
+            Walking = false;
+            hurtMs = chaseWindowMs = transitionMs = 0;
+            chaseLunged = breakRefund = false;
+            Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
+            foreach (var timeline in AllTimelines()) timeline.Reset();
+        }
+
+        private void Buffer(CombatCommand command)
+        {
+            bufferedAim = command.Aim != 0 ? command.Aim : command.Horizontal != 0 ? command.Horizontal : Facing;
+            if (command.BasicAttack) actionBufferMs[(int)CombatAction.BasicAttack] = 140;
+            if (command.Chase) actionBufferMs[(int)CombatAction.Chase] = 140;
+            if (command.Break) actionBufferMs[(int)CombatAction.Break] = 180;
+            if (command.Guard) actionBufferMs[(int)CombatAction.Guard] = 90;
+        }
+
+        private void AgeBuffers(float ms)
+        {
+            for (int i = 0; i < actionBufferMs.Length; i++)
+                actionBufferMs[i] = Math.Max(0, actionBufferMs[i] - ms);
+        }
+
+        private void TryStartBufferedAction(CombatCommand command)
+        {
+            if (hurtMs > 0) return;
+            if (action == CombatAction.None)
+            {
+                if (actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0 &&
+                    chase != null) StartChase();
+                else if (actionBufferMs[(int)CombatAction.Break] > 0 && Mp >= 25 &&
+                         @break != null && TryStart(@break))
+                    StartAction(CombatAction.Break, 25);
+                else if (actionBufferMs[(int)CombatAction.Guard] > 0 &&
+                         guard != null && TryStart(guard))
+                    StartAction(CombatAction.Guard, 0);
+                else if (actionBufferMs[(int)CombatAction.BasicAttack] > 0 && TryStart(basic))
+                    StartAction(CombatAction.BasicAttack, 0);
+            }
+            else if (action == CombatAction.BasicAttack &&
+                     actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0)
+                StartChase();
+            else if (action == CombatAction.BasicAttack && actionBufferMs[(int)CombatAction.BasicAttack] > 0 &&
+                     basic.TryStart())
+            {
+                actionBufferMs[(int)CombatAction.BasicAttack] = 0;
+                Facing = bufferedAim;
+                Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, "basic");
+            }
+        }
+
+        private bool TryStart(SkillTimeline timeline) => timeline.TryStart();
+
+        private void StartAction(CombatAction next, float mpCost)
+        {
+            action = next;
+            actionBufferMs[(int)next] = 0;
+            if (next == CombatAction.Chase) chaseLunged = false;
+            if (next == CombatAction.Break) breakRefund = false;
+            Mp = Math.Max(0, Mp - mpCost);
+            Facing = bufferedAim;
+            Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, next.ToString());
+            if (next == CombatAction.BasicAttack) Emit(CombatEventType.Swing, "player");
+        }
+
+        private void StartChase()
+        {
+            if (chase == null) return;
+            if (action == CombatAction.BasicAttack) basic.CancelCurrent();
+            if (!chase.TryStart()) return;
+            StartAction(CombatAction.Chase, 20);
+            chaseWindowMs = 0;
+        }
+
+        private float AdvancePlayer(float deltaMs)
+        {
+            var current = ActiveTimeline;
+            float active = deltaMs;
+            foreach (var timeline in AllTimelines())
+            {
+                if (ReferenceEquals(timeline, current)) continue;
+                timeline.Advance(deltaMs, null);
+            }
+            if (current != null)
+            {
+                string previousSegment = current.SegmentId;
+                active = current.Advance(deltaMs, ResolvePlayerHit);
+                if (ReferenceEquals(current, chase) && previousSegment != "strike" &&
+                    current.SegmentId == "strike" && !chaseLunged)
+                {
+                    chaseLunged = true;
+                    X = Clamp(X + Facing * 90, Left, Right);
+                }
+                if (!current.IsCasting)
+                {
+                    if (action == CombatAction.Break && breakRefund)
+                    {
+                        Mp = Math.Min(PlayerMaxMp, Mp + 25);
+                        @break.ClearCooldown();
+                        breakRefund = false;
+                    }
+                    action = CombatAction.None;
+                    Walking = false;
+                }
+            }
+            return active;
+        }
+
+        private bool ResolvePlayerHit(SkillEvent hit)
+        {
+            bool landed = false;
+            float centerX = X + Facing * hit.offset[0];
+            float reach = hit.size[0] * .5f;
+            bool interrupted = false, blockedBreak = false;
+            foreach (var enemy in enemies)
+            {
+                if (!enemy.IsAlive || Math.Abs(Y - enemy.Y) > 32) continue;
+                if (Math.Abs(centerX - enemy.X) > reach + enemy.Radius) continue;
+                if (action == CombatAction.Break)
+                {
+                    if (enemy.Definition.kind == "boss" && !enemy.IsInterruptible)
+                    {
+                        blockedBreak = true;
+                        continue;
+                    }
+                    string interruptedAttack = enemy.CurrentAttack == null ? null : enemy.CurrentAttack.id;
+                    DamageEnemy(enemy, Math.Min(hit.damage, enemy.Health), "break");
+                    if (enemy.IsAlive)
+                    {
+                        EnemyBrain.Interrupt(enemy, enemy.Definition.kind == "watcher" ? 1100 : 900);
+                        Emit(CombatEventType.Interrupted, "player", enemy.InstanceId, hit.damage,
+                            enemy.X, enemy.Y, interruptedAttack);
+                    }
+                    interrupted = landed = true;
+                }
+                else
+                {
+                    DamageEnemy(enemy, Math.Min(hit.damage, enemy.Health), null);
+                    landed = true;
+                }
+            }
+            if (action == CombatAction.Break && !interrupted)
+            {
+                if (blockedBreak)
+                {
+                    breakRefund = true;
+                    Emit(CombatEventType.BreakFailed, "player", null, 0, X, Y, "armored");
+                }
+                return false;
+            }
+            if (landed)
+            {
+                Emit(CombatEventType.Hit, "player", null, hit.damage, X, Y, action.ToString());
+                if (action == CombatAction.BasicAttack)
+                {
+                    Mp = Math.Min(PlayerMaxMp, Mp + 8);
+                    chaseWindowMs = 450;
+                }
+            }
+            return landed;
+        }
+
+        private void DamageEnemy(CombatEnemy enemy, float damage, string detail)
+        {
+            if (!enemy.IsAlive || damage <= 0) return;
+            enemy.Damage = damage;
+            enemy.Health = Math.Max(0, enemy.Health - damage);
+            enemy.FlashMs = 320;
+            if (enemy.Health <= 0)
+            {
+                enemy.State = EnemyState.Dead;
+                enemy.StateMs = enemy.StateDurationMs = 0;
+                Emit(CombatEventType.EnemyDied, "player", enemy.InstanceId, damage, enemy.X, enemy.Y, detail);
+                return;
+            }
+            if (enemy.Definition.kind == "boss" && !enemy.PhaseChanged &&
+                enemy.Health <= enemy.MaxHealth * enemy.Definition.phaseThreshold)
+            {
+                enemy.PhaseChanged = true;
+                enemy.Phase = 2;
+                EnemyBrain.Interrupt(enemy, 900);
+                Emit(CombatEventType.EnteredPhase, enemy.InstanceId, "player", 0, enemy.X, enemy.Y, "2");
+            }
+        }
+
+        private void UpdateEnemies(float deltaMs)
+        {
+            foreach (var enemy in enemies)
+            {
+                enemy.FlashMs = Math.Max(0, enemy.FlashMs - deltaMs);
+                if (!enemyAi) continue;
+                EnemyBrain.Update(enemy, X, Y, deltaMs, ResolveCharge, ResolveArea,
+                    (item, attack) => Emit(CombatEventType.EnemyWarning, item.InstanceId, null,
+                        0, item.X, item.Y, attack.id),
+                    (item, attack) => Emit(CombatEventType.EnemyAttack, item.InstanceId, null,
+                        attack.damage, item.X, item.Y, attack.id),
+                    (item, attack) => Emit(CombatEventType.WallStunned, item.InstanceId, null,
+                        0, item.X, item.Y, attack.id));
+            }
+        }
+
+        private bool ResolveCharge(CombatEnemy enemy, EnemyAttackDefinition attack, float fromX, float toX)
+        {
+            float low = Math.Min(fromX, toX) - enemy.Radius;
+            float high = Math.Max(fromX, toX) + enemy.Radius;
+            if (X < low || X > high) return false;
+            if (Math.Abs(Y - enemy.ChargeAxisY) > attack.rangeDepth * .5f + 12) return false;
+            bool fromFront = -enemy.ChargeDirection * Facing > 0;
+            ReceiveEnemyHit(enemy, attack, fromFront);
+            return true;
+        }
+
+        private bool ResolveArea(CombatEnemy enemy, EnemyAttackDefinition attack)
+        {
+            if (attack.id == "thrower_stone")
+            {
+                bool hit = Math.Abs(X - enemy.TargetX) <= attack.rangeX * .5f + 10 &&
+                           Math.Abs(Y - enemy.TargetY) <= attack.rangeDepth * .5f + 8;
+                if (hit) ReceiveEnemyHit(enemy, attack);
+                return hit;
+            }
+
+            float dx = (X - enemy.TargetX) / (attack.rangeX * .5f + 12);
+            float dy = (Y - enemy.TargetY) / (attack.rangeDepth * .5f + 10);
+            bool inside = dx * dx + dy * dy <= 1;
+            if (inside) ReceiveEnemyHit(enemy, attack);
+            return inside;
+        }
+
+        private void ReceiveEnemyHit(CombatEnemy enemy, EnemyAttackDefinition attack, bool? frontOverride = null)
+        {
+            if (hurtMs > 0 || Hp <= 0) return;
+            bool fromFront = frontOverride ?? (enemy.X - X) * Facing >= -8;
+            if (GuardActive && fromFront)
+            {
+                if (PerfectGuardActive)
+                {
+                    Mp = Math.Min(PlayerMaxMp, Mp + 25);
+                    Emit(CombatEventType.PerfectBlocked, "player", enemy.InstanceId, 0, X, Y, attack.id);
+                }
+                else
+                {
+                    Mp = Math.Min(PlayerMaxMp, Mp + 10);
+                    Emit(CombatEventType.Blocked, "player", enemy.InstanceId, 0, X, Y, attack.id);
+                }
+                return;
+            }
+
+            Hp = Math.Max(0, Hp - attack.damage);
+            hurtMs = 360;
+            int away = Math.Sign(X - enemy.X);
+            if (away == 0) away = -enemy.Facing;
+            X = Clamp(X + away * 34, Left, Right);
+            Emit(CombatEventType.PlayerHurt, enemy.InstanceId, "player", attack.damage, X, Y, attack.id);
+        }
+
+        private void CheckRoom()
+        {
+            if (Hp <= 0 && Phase == BattlePhase.Fighting)
+            {
+                Phase = BattlePhase.Defeated;
+                Emit(CombatEventType.Defeated, "enemy", "player", 0, X, Y);
+                return;
+            }
+            if (RoomActive && EnemiesRemaining() == 0 && action == CombatAction.None)
+            {
+                Phase = BattlePhase.RoomCleared;
+                transitionMs = 850;
+                Emit(CombatEventType.RoomCleared, null, null, 0, X, Y, Room.ToString());
+            }
+        }
+
+        private int EnemiesRemaining()
+        {
+            int remaining = 0;
+            foreach (var enemy in enemies) if (enemy.IsAlive) remaining++;
+            return remaining;
+        }
+
+        private void Emit(CombatEventType type, string source = null, string target = null, float damage = 0,
+            float x = 0, float y = 0, string detail = null)
+        {
+            events.Enqueue(new CombatEvent(type, source, target, damage, x, y, detail));
+        }
+
+        private static float Clamp(float value, float min, float max) =>
+            Math.Max(min, Math.Min(max, value));
+    }
+}

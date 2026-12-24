@@ -8,6 +8,8 @@ namespace DnfPixel.Combat
     {
         public AnimationData[] animations;
         public SkillDefinition[] skills;
+        public EnemyDefinition[] enemies;
+        public EnemyAttackDefinition[] enemyAttacks;
 
         public AnimationData Animation(string id)
         {
@@ -21,6 +23,20 @@ namespace DnfPixel.Combat
             foreach (var skill in skills)
                 if (skill.id == id) return skill;
             throw new ArgumentException($"Unknown skill: {id}");
+        }
+
+        public EnemyDefinition Enemy(string id)
+        {
+            foreach (var enemy in enemies ?? Array.Empty<EnemyDefinition>())
+                if (enemy.id == id) return enemy;
+            throw new ArgumentException($"Unknown enemy: {id}");
+        }
+
+        public EnemyAttackDefinition EnemyAttack(string id)
+        {
+            foreach (var attack in enemyAttacks ?? Array.Empty<EnemyAttackDefinition>())
+                if (attack.id == id) return attack;
+            throw new ArgumentException($"Unknown enemy attack: {id}");
         }
     }
 
@@ -65,5 +81,23 @@ namespace DnfPixel.Combat
         public bool active;
         public float at, damage, hitstopMs;
         public float[] size, offset;
+    }
+
+    [Serializable]
+    public sealed class EnemyDefinition
+    {
+        public string id, name, kind;
+        public float maxHp, moveSpeed, depthWeight, radius, depthRadius, phaseThreshold;
+        public string[] attacks;
+    }
+
+    [Serializable]
+    public sealed class EnemyAttackDefinition
+    {
+        public string enemyId, id, name, shape;
+        public float warningMs, activeMs, recoveryMs, damage, rangeX, rangeDepth, speed;
+        public bool interruptible;
+        public int phase;
+        public bool wallStun;
     }
 }

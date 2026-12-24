@@ -138,6 +138,8 @@ const ANIM_HEAD = ['Id', 'Frames', 'FrameMs', 'Loop', 'Note'];
 const SKILL_HEAD = ['Id', 'Name', 'Class', 'Kind', 'Cooldown', 'Mp', 'Charges', 'Target', 'Facing', 'MoveAllowed', 'Interruptible', 'Guard', 'OverrideSlots', 'Note'];
 const SEG_HEAD = ['SkillId', 'Index', 'Id', 'Anim', 'DurationScale', 'Carrier', 'Chain', 'CancelWindow'];
 const EVENT_HEAD = ['SkillId', 'SegmentIndex', 'Index', 'At', 'Type', 'Shape', 'SizeW', 'SizeH', 'OffsetX', 'OffsetY', 'Damage', 'HitstopMs', 'Active', 'Ref'];
+const ENEMY_HEAD = ['Id', 'Name', 'Kind', 'MaxHp', 'MoveSpeed', 'DepthWeight', 'Radius', 'DepthRadius', 'PhaseThreshold', 'Attacks', 'Note'];
+const ATTACK_HEAD = ['EnemyId', 'Id', 'Name', 'Shape', 'WarningMs', 'ActiveMs', 'RecoveryMs', 'Damage', 'RangeX', 'RangeDepth', 'Speed', 'Interruptible', 'Phase', 'WallStun', 'Note'];
 
 const KINDS = ['active', 'passive', 'buff', 'summon'];
 const TARGETS = ['direction', 'enemy', 'self', 'ground'];
@@ -145,6 +147,8 @@ const FACINGS = ['cursor', 'target', 'input'];
 const CHAINS = ['next', 'end'];
 const EVENT_TYPES = ['hitbox', 'vfx', 'sfx', 'lunge', 'invuln', 'projectile'];
 const SHAPES = ['rect', 'circle'];
+const ENEMY_KINDS = ['watcher', 'thrower', 'boss'];
+const ENEMY_SHAPES = ['circle', 'line'];
 
 /* ============================ 构建 ============================ */
 
@@ -312,6 +316,84 @@ function buildEvents(bySkill) {
   }
 }
 
+function buildEnemies() {
+  const rows = loadTable('Enemy.csv', ENEMY_HEAD);
+  const enemies = {};
+  for (const r of rows) {
+    const ctx = `Config/Enemy.csv 第 ${r.__line} 行`;
+    const id = r.Id;
+    if (!id) fail(`${ctx}：Id 不能为空`);
+    if (enemies[id]) fail(`${ctx}：Id "${id}" 重复`);
+    if (!r.Name) fail(`${ctx}：Name 不能为空`);
+    const kind = toEnum(r.Kind, ENEMY_KINDS, `${ctx} Kind`);
+    const maxHp = toNumber(r.MaxHp, `${ctx} MaxHp`);
+    if (maxHp <= 0) fail(`${ctx}：MaxHp 必须 > 0`);
+    const moveSpeed = toNumber(r.MoveSpeed, `${ctx} MoveSpeed`);
+    if (moveSpeed < 0) fail(`${ctx}：MoveSpeed 不能为负`);
+    const depthWeight = toNumber(r.DepthWeight, `${ctx} DepthWeight`);
+    if (depthWeight <= 0 || depthWeight > 1) fail(`${ctx}：DepthWeight 必须在 (0, 1]`);
+    const radius = toNumber(r.Radius, `${ctx} Radius`);
+    const depthRadius = toNumber(r.DepthRadius, `${ctx} DepthRadius`);
+    if (radius <= 0 || depthRadius <= 0) fail(`${ctx}：Radius / DepthRadius 必须 > 0`);
+    const phaseThreshold = toNumber(r.PhaseThreshold, `${ctx} PhaseThreshold`);
+    if (phaseThreshold < 0 || phaseThreshold > 1) fail(`${ctx}：PhaseThreshold 必须在 0~1`);
+    if (kind === 'boss' && (phaseThreshold <= 0 || phaseThreshold >= 1)) {
+      fail(`${ctx}：Boss 必须有 (0, 1) 内的 PhaseThreshold`);
+    }
+    if (kind !== 'boss' && phaseThreshold !== 0) fail(`${ctx}：非 Boss 的 PhaseThreshold 必须为 0`);
+    const attacks = splitList(r.Attacks);
+    if (attacks.length === 0) fail(`${ctx}：Attacks 至少要有 1 个招式`);
+    enemies[id] = { name: r.Name, kind, maxHp, moveSpeed, depthWeight, radius, depthRadius, phaseThreshold, attacks };
+  }
+  return enemies;
+}
+
+function buildEnemyAttacks(enemies) {
+  const rows = loadTable('EnemyAttack.csv', ATTACK_HEAD);
+  const attacks = {};
+  for (const r of rows) {
+    const ctx = `Config/EnemyAttack.csv 第 ${r.__line} 行`;
+    if (!enemies[r.EnemyId]) fail(`${ctx}：EnemyId "${r.EnemyId}" 不存在于 Enemy.csv`);
+    const id = r.Id;
+    if (!id) fail(`${ctx}：Id 不能为空`);
+    if (attacks[id]) fail(`${ctx}：Id "${id}" 重复`);
+    if (!r.Name) fail(`${ctx}：Name 不能为空`);
+    const shape = toEnum(r.Shape, ENEMY_SHAPES, `${ctx} Shape`);
+    const warningMs = toNumber(r.WarningMs, `${ctx} WarningMs`);
+    const activeMs = toNumber(r.ActiveMs, `${ctx} ActiveMs`);
+    const recoveryMs = toNumber(r.RecoveryMs, `${ctx} RecoveryMs`);
+    const damage = toNumber(r.Damage, `${ctx} Damage`);
+    if (warningMs <= 0 || activeMs <= 0 || recoveryMs < 0 || damage <= 0) {
+      fail(`${ctx}：WarningMs / ActiveMs / Damage 必须 > 0，RecoveryMs 不能为负`);
+    }
+    const rangeX = toNumber(r.RangeX, `${ctx} RangeX`);
+    const rangeDepth = toNumber(r.RangeDepth, `${ctx} RangeDepth`);
+    if (rangeX <= 0 || rangeDepth <= 0) fail(`${ctx}：RangeX / RangeDepth 必须 > 0`);
+    const speed = toNumber(r.Speed, `${ctx} Speed`);
+    if (speed < 0) fail(`${ctx}：Speed 不能为负`);
+    if (shape === 'line' && speed <= 0) fail(`${ctx}：line 招式 Speed 必须 > 0`);
+    const interruptible = toBool01(r.Interruptible, `${ctx} Interruptible`);
+    const phase = toInt(r.Phase, `${ctx} Phase`);
+    if (phase !== 1 && phase !== 2) fail(`${ctx}：Phase 只能是 1 或 2`);
+    const wallStun = toBool01(r.WallStun, `${ctx} WallStun`);
+    attacks[id] = {
+      enemyId: r.EnemyId, name: r.Name, shape, warningMs, activeMs, recoveryMs, damage,
+      rangeX, rangeDepth, speed, interruptible, phase, wallStun,
+    };
+  }
+
+  for (const enemy of Object.values(enemies)) {
+    for (const attackId of enemy.attacks) {
+      const attack = attacks[attackId];
+      if (!attack) fail(`Enemy "${enemy.name}" 引用了不存在的招式 "${attackId}"`);
+      if (attack.enemyId !== Object.keys(enemies).find((id) => enemies[id] === enemy)) {
+        fail(`Enemy "${enemy.name}" 的招式 "${attackId}" 属于其他敌人`);
+      }
+    }
+  }
+  return attacks;
+}
+
 /* ============================ 汇总导出 ============================ */
 
 function buildConfig() {
@@ -319,6 +401,8 @@ function buildConfig() {
   const skills = buildSkills();
   const bySkill = buildSegments(skills);
   buildEvents(bySkill);
+  const enemies = buildEnemies();
+  const enemyAttacks = buildEnemyAttacks(enemies);
 
   // 引用完整性：段引用的 Anim 必须存在；段 id 在技能内唯一
   for (const skillId of Object.keys(skills)) {
@@ -345,7 +429,7 @@ function buildConfig() {
     }));
   }
 
-  return { animations, skills };
+  return { animations, skills, enemies, enemyAttacks };
 }
 
 /* ============================ 主流程 ============================ */
@@ -373,6 +457,8 @@ function main() {
     animations: Object.entries(config.animations).map(([id, anim]) => ({ id, ...anim })),
     skills: Object.values(config.skills).map(({ meta, cost, cast, segments, overrideSlots }) =>
       ({ ...meta, ...cost, ...cast, segments, overrideSlots })),
+    enemies: Object.entries(config.enemies).map(([id, enemy]) => ({ id, ...enemy })),
+    enemyAttacks: Object.entries(config.enemyAttacks).map(([id, attack]) => ({ id, ...attack })),
   }, null, 2) + '\n';
 
   const animCount = Object.keys(config.animations).length;
@@ -382,9 +468,11 @@ function main() {
     (n, s) => n + s.segments.reduce((m, g) => m + g.events.length, 0),
     0
   );
+  const enemyCount = Object.keys(config.enemies).length;
+  const enemyAttackCount = Object.keys(config.enemyAttacks).length;
 
   if (CHECK_ONLY) {
-    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条`);
+    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条`);
     return;
   }
 
@@ -399,7 +487,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条`);
+  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条`);
   console.log('→ prototype/data/config.json（工具/服务端用）');
   console.log('→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）');
   console.log('→ Assets/Data/CombatConfig.json（Unity TextAsset）');
