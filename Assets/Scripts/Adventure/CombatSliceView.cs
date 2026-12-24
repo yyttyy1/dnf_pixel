@@ -133,6 +133,20 @@ namespace DnfPixel.Adventure
             }
         }
 
+        public void SetVisible(bool visible)
+        {
+            if (root != null) root.gameObject.SetActive(visible);
+        }
+
+        public void SetBackdrop(Sprite replacement)
+        {
+            if (background == null) return;
+            background.sprite = replacement;
+            if (replacement)
+                background.transform.localScale = new Vector3(BattleSimulation.Width / replacement.rect.width,
+                    BattleSimulation.Height / replacement.rect.height, 1);
+        }
+
         private void DrawHero(BattleSimulation battle, bool stopped)
         {
             bool idlePose = battle.Action == CombatAction.None && !battle.Walking;
@@ -140,6 +154,7 @@ namespace DnfPixel.Adventure
             if (animator) animator.enabled = !stopped && idlePose;
             float reach = 0, lift = 0, angle = 0, scaleX = 1, scaleY = 1;
             if (battle.Walking) lift = Mathf.Abs(Mathf.Sin(battle.ElapsedMs * .014f)) * 3;
+            if (battle.IsJumping) lift += battle.JumpHeight;
             switch (battle.Action)
             {
                 case CombatAction.BasicAttack:

@@ -7,16 +7,14 @@ namespace DnfPixel.Training
 
     public readonly struct PlayerCommand
     {
-        public readonly int Horizontal, Depth, Aim;
+        public readonly int Horizontal, Depth;
         public readonly bool Attack;
 
-        // Aim 表示按下出剑时的朝向，未指定时沿用方向输入或当前朝向。
-        public PlayerCommand(int horizontal, int depth, bool attack, int aim = 0)
+        public PlayerCommand(int horizontal, int depth, bool attack)
         {
             Horizontal = Math.Sign(horizontal);
             Depth = Math.Sign(depth);
             Attack = attack;
-            Aim = Math.Sign(aim);
         }
     }
 
@@ -70,7 +68,7 @@ namespace DnfPixel.Training
         private readonly Func<SkillEvent, bool> resolveHit;
         private readonly AnimationData walk;
         private float betweenMs, bufferedMs, walkMs;
-        private int bufferedAim, remaining;
+        private int remaining;
 
         public RoomPhase Phase { get; private set; }
         public int Wave { get; private set; }
@@ -133,14 +131,13 @@ namespace DnfPixel.Training
                 return;
             }
 
+            if (input.Horizontal != 0) Facing = input.Horizontal;
             if (input.Attack && remaining > 0)
             {
                 bufferedMs = 110;
-                bufferedAim = input.Aim != 0 ? input.Aim : input.Horizontal != 0 ? input.Horizontal : Facing;
             }
             if (remaining > 0 && bufferedMs > 0 && Skill.TryStart())
             {
-                Facing = bufferedAim;
                 bufferedMs = 0;
             }
             bool canMove = Skill.MoveAllowed;

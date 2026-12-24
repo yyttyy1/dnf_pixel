@@ -27,6 +27,9 @@
 
 - **配置驱动**：`Skill → SkillSegment → SkillEvent` 三层。段是护石改造的最小单位（`durationScale` 加速 / `carrier` 脱手 / `events[].active` 多段变单段）。事件 `at` 用段内归一化 0–1（加速时自动等比前移）；顿帧用绝对 ms（不随加速缩）。`overrideSlots` 白名单留给 2.0。
 - **表格**：`Config/*.csv`（UTF-8 无 BOM），沿用 CollectionSand 的 CSV 导表惯例；导表 `node Tools/export-config.mjs`（先校验后写，失败 exit 1 不覆盖）；`--check` 只校验。字段见 `Config/README.md`。
+- **输入**：默认 DNF 键位为方向键、`X` 普攻、`C` 单跳、`A/S/D` 追斩/破势/回风守、`Z` 交互、`Esc` 暂停；`F/G/H` 与 `1–6` 只作未来技能/道具槽保留。战斗、HUD、旧道场和 M2 只消费稳定 `InputActionId`；`UnityEngine.KeyCode` 仅允许出现在 `UnityKeyboardAdapter`。鼠标只操作 UI，攻击方向来自角色 `Facing`。个人键位独立存于 `%LOCALAPPDATA%/DnfPixel/settings/input.json`，详见 `docs/输入方式与改键.md`。
+- **M3 世界与地图**：城镇/探索以 `WorldArea → WorldInteractable → Requirements/Outcomes → WorldState` 驱动；修桥与修钟共享 `bell_cord`，必须记录明确的 `unselected/bridge/clock` 并原子提交。两路都进入同一守门人；桥路直达，钟路一次敲铃。普通通关只亮镇口灯，隐藏救援才亮全街并改变 NPC，不给永久战斗垄断。M3 正常入口是 `DuskTown.unity` / `Builds/DuskTown/DnfPixelM3.exe`，详见 `docs/M3暮铃镇探索与地图.md`。
+- **M3 原创地图**：城镇/探索采用俯视 3/4 像素箱庭，暖米石、赭红屋顶、草木绿、金色灯火；地图以 Aseprite 分层直绘为主，重复地面纹样可用瓦片规则组织，建筑/地标/状态必须独立轮廓与透明层。城镇 640×360，战斗底图 1194×672 低对比，全部 32 PPU、真实 Alpha；只学画风构图，不复制参考布局、瓦片、建筑、角色或图标。资产在 `Assets/Art/World/DuskTown/`，来源/哈希留档 `.agents/art/maps/2026-12-25-dusk-town-m3/`。
 - **美术**：像素风以**帧动画**为主（参考 DNF 剑魂的帧数节奏，只学节奏参数不抄素材；原游戏素材不入库、不入成品）。逻辑分辨率 640×360，×3 显示。
 - **平台**：偏 PC；1.0 原型用零依赖 HTML5 Canvas（`file://` 可直开，故另出 `window.GAME_CONFIG` 的 `config.js`）。
 - **工具环境**：node v22 可用；无 PIL；页面验证用预览截图。
@@ -73,7 +76,8 @@
 - 2026-12-24 用户确认地图画风喜欢《像素勇士传说 2.0》：城镇/地区探索参考俯视 3/4 像素箱庭、圆润小比例角色、高饱和区域配色、密集但有序的石路/草木/建筑与明显地标，并保留本作暮色山城基调。只学画法与构图，不复制地图布局、瓦片、角色、建筑或图标；战斗房先保证脚底纵深、预警和攻击判定可读。该要求列入 v0.4/M3 地图交付与验收，详见版本详细计划 5.3。
 - 2026-12-24 v0.2/M1 已实现“规则可玩”：`BattleSimulation` 固定 120 Hz 核心、巡山偶/抛石偶/双阶段守门人、普攻/追斩/破势/回风守、MP/冷却/格挡、三房重试、独立 `CombatSlice.unity` 与 Windows 构建均接通，旧道场保留。实际命令测试、Unity 编译/构建和抓图通过；正式动作帧、键鼠手感、音效听感与人工十分钟试玩仍待验收，所以 M1 尚未完整退出，不得提前进入 M2 或报告正式动作完成。
 - 2026-12-24 用户明确在缺少人工试玩时继续推进 M2，不重做 M1。v0.3/M2 已新增 Unity 无关的成长/物品/配方/Modifier/确定性掉落/非破坏强化/原子存档，并由 `AdventureSession` 包装原 `BattleSimulation`；正常入口是 `ProgressionLoop.unity` / `Builds/ProgressionLoop/DnfPixelM2.exe`。规则、自动测试、Unity MCP Play Mode、退出重进读档与独立构建已通过；真人 20–30 分钟闭环、操作手感和最终平衡仍需人工验收。
-- M2 长期档为 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`，当前 envelope 版本 1，保留 `.bak`，Editor 自动使用 `.agents/tmp/m2-editor-save/save.json`。写档必须经临时文件完整写入与 checksum/结构校验后原子替换；制作、强化和首通先在克隆档结算，写盘成功后才提交内存状态。格式、v0→v1 迁移和恢复策略见 `docs/M2养成闭环与存档.md`。
-- 并发 M1 操作改造目前只更新了计划、长期记录和交接，源码仍是 WASD/J/K/L/鼠标瞄准；M2 正常入口暂用这套既有输入。后续完成 `InputRouter`/改键后必须让 `M2AdventureGame` 消费同一动作映射，并回归 `CombatSlice`、旧道场与 M2，不能把策划修订报成已实装。
+- 长期档为 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`，M3 当前 envelope 版本 2，保留 `.bak`，Editor 分别使用 `.agents/tmp/m2-editor-save/` 与 `.agents/tmp/m3-editor-save/` 开发档。写档必须经临时文件完整写入与 checksum/结构校验后原子替换；制作、强化、首通和世界修复先在克隆档结算，写盘成功后才提交内存状态。M2 字段、v0/v1 迁移与恢复策略见 `docs/M2养成闭环与存档.md`，M3 世界扩展见 `docs/M3暮铃镇探索与地图.md`。
+- 2026-12-24 已完成输入改造：`Assets/Scripts/Input/` 提供稳定动作表、逐场景 `InputRouter`、短按缓存、冲突处理、独立 JSON 持久化与共用改键页；`CombatSlice`、M2 正常入口和旧暮铃道场均消费同一映射，不再读鼠标瞄准或硬编码战斗键。`BattleSimulation` 增加最小单跳状态，不改既有数值。新增 `Run-InputTests.ps1` 并接入 `Run-CombatTests.ps1`；规则、Unity Play Mode、三入口 Windows 构建和独立烟测通过。真人键盘/改键点击手感仍待验收，不能报成 M1 完整人工退出。
+- 2026-12-25 v0.4/M3 已完成：可自由行走暮铃镇、六功能点、断桥/钟楼互斥原子修复、两路同一首领、明确路线/传送点、隐藏点灯人事件、原创 3/4 像素地图与状态层、存档 v2/迁移/恢复、M3 自动测试、DuskTown Play Mode、Windows 构建和截图均通过；`DuskTown.unity` / `Builds/DuskTown/DnfPixelM3.exe` 是当前正常入口，M0/M1/M2 保留。真人完整键盘行走、点击确认手感、音效听感与地图最终美术偏好仍待人工验收。
 
 见 `.agents/WORK.md` 与最新交接。

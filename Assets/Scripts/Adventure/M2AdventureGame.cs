@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using DnfPixel.Audio;
 using DnfPixel.Combat;
+using DnfPixel.Input;
 using DnfPixel.Progression;
 using UnityEngine;
 
@@ -26,6 +27,7 @@ namespace DnfPixel.Adventure
         private CombatSliceView view;
         private CombatAudio sound;
         private M2AdventureHud hud;
+        private KeyBindingOverlay keyBindings;
         private string capturePath;
 
         public ProgressionService Service { get; private set; }
@@ -36,6 +38,8 @@ namespace DnfPixel.Adventure
         public BattleSimulation VisibleBattle => Mode == M2GameMode.Dungeon ? session.Battle : townPreview;
         public BattleSimulation Battle => session == null ? null : session.Battle;
         public bool Muted => sound != null && sound.Muted;
+        public InputRouter Input { get; private set; }
+        public KeyBindingOverlay KeyBindings => keyBindings;
 
         public void Configure(TextAsset progressionConfig, GameObject hero, Sprite stage, Sprite enemy)
         {
@@ -58,6 +62,12 @@ namespace DnfPixel.Adventure
             storage = new ProfileStorage(savePath);
             Service = new ProgressionService(config, storage);
             session = new AdventureSession(config, Service);
+            Input = new InputRouter(new InputSettingsStore(ArgumentAfter("-input-settings-path")));
+            keyBindings = gameObject.AddComponent<KeyBindingOverlay>();
+            keyBindings.Initialize(Input);
+            keyBindings.Opened += HandleSettingsOpened;
+            Input.Changed += Draw;
+            if (Input.RecoveredFromInvalid) Debug.LogWarning("DnfPixel input: " + Input.StatusMessage);
             Message = Service.LoadMessage + "  ·  存档：" + Service.StorageDescription;
             sound = gameObject.AddComponent<CombatAudio>();
             view = new CombatSliceView(heroPrefab, backdrop, enemySprite);
@@ -66,6 +76,8 @@ namespace DnfPixel.Adventure
             RefreshTownPreview();
             FitCamera();
             capturePath = ArgumentAfter("-capture-m2");
+            if (!string.IsNullOrEmpty(ArgumentAfter("-open-input-settings")))
+                keyBindings.OpenSettings();
             if (!string.IsNullOrEmpty(capturePath)) StartCoroutine(CaptureAndQuit());
             Draw();
         }
@@ -90,54 +102,58 @@ namespace DnfPixel.Adventure
         private void Update()
         {
             FitCamera();
-            if (Input.GetKeyDown(KeyCode.M) && sound != null)
+            if (keyBindings.IsOpen) return;
+
+            Input.Poll();
+            if (Input.IsPressed(InputActionId.Mute) && sound != null)
             {
                 sound.Muted = !sound.Muted;
+                Input.Consume(InputActionId.Mute);
+                Draw();
                 return;
             }
             if (Mode == M2GameMode.Town)
             {
-                if (Input.GetKeyDown(KeyCode.F5)) SaveNow();
-                if (Input.GetKeyDown(KeyCode.Alpha1)) EnterLayer(1);
-                if (Input.GetKeyDown(KeyCode.Alpha2)) EnterLayer(2);
-                if (Input.GetKeyDown(KeyCode.Alpha3)) EnterLayer(3);
+                if (Input.IsPressed(InputActionId.QuickSave)) SaveNow();
+                Input.ClearUnconsumed();
                 Draw();
                 return;
             }
 
-            if (Input.GetKeyDown(KeyCode.R)) RetryCurrentRoom();
-            if (Input.GetKeyDown(KeyCode.Escape) && !session.Completed && !session.GateReached)
-                SetPaused(!Paused);
-            if (Input.GetKeyDown(KeyCode.F5)) SaveNow();
-            if (Paused || session.GateReached || session.Completed || session.RewardBlocked ||
-                session.Battle == null) { Draw(); return; }
-
-            int x = Key(KeyCode.D, KeyCode.RightArrow) - Key(KeyCode.A, KeyCode.LeftArrow);
-            int y = Key(KeyCode.S, KeyCode.DownArrow) - Key(KeyCode.W, KeyCode.UpArrow);
-            bool click = Input.GetMouseButtonDown(0);
-            bool basic = Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Space) || click;
-            bool chase = Input.GetKeyDown(KeyCode.K);
-            bool @break = Input.GetKeyDown(KeyCode.L);
-            bool guard = Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.RightShift);
-            int aim = x;
-            if (click)
+            if (Input.IsPressed(InputActionId.Retry))
             {
-                float cursor = stageCamera.ScreenToWorldPoint(Input.mousePosition).x;
-                aim = cursor < CombatSliceView.Position(session.Battle.X, session.Battle.Y).x ? -1 : 1;
+                RetryCurrentRoom();
+                return;
             }
-            else if (aim == 0) aim = session.Battle.Facing;
+            if (Input.IsPressed(InputActionId.Pause) && !session.Completed && !session.GateReached)
+                SetPaused(!Paused);
+            if (Input.IsPressed(InputActionId.QuickSave)) SaveNow();
+            if (Paused || session.GateReached || session.Completed || session.RewardBlocked ||
+                session.Battle == null)
+            {
+                Input.ClearUnconsumed();
+                Draw();
+                return;
+            }
+
+            int x = Input.Axis(InputActionId.MoveLeft, InputActionId.MoveRight);
+            int y = Input.Axis(InputActionId.MoveUp, InputActionId.MoveDown);
+            bool basic = Input.IsPressed(InputActionId.BasicAttack);
+            bool jump = Input.IsPressed(InputActionId.Jump);
+            bool chase = Input.IsPressed(InputActionId.Chase);
+            bool @break = Input.IsPressed(InputActionId.Break);
+            bool guard = Input.IsPressed(InputActionId.Guard);
 
             int ticks = clock.AccumulateMs(Time.unscaledDeltaTime * 1000f);
             for (int i = 0; i < ticks; i++)
             {
                 session.Tick(new CombatCommand(x, y, i == 0 && basic, i == 0 && chase,
-                    i == 0 && @break, i == 0 && guard, aim));
+                    i == 0 && @break, i == 0 && guard, jump: i == 0 && jump));
                 DrainEvents();
             }
+            if (ticks > 0) Input.ClearUnconsumed();
             Draw();
         }
-
-        private static int Key(KeyCode a, KeyCode b) => Input.GetKey(a) || Input.GetKey(b) ? 1 : 0;
 
         public void EnterLayer(int layer)
         {
@@ -149,6 +165,8 @@ namespace DnfPixel.Adventure
             Mode = M2GameMode.Dungeon;
             Paused = false;
             clock.Clear();
+            Input.ClearUnconsumed();
+            session.Battle?.ClearPendingInput();
             sound.StopAll();
             Message = session.LastMessage;
             Draw();
@@ -165,6 +183,7 @@ namespace DnfPixel.Adventure
             Mode = M2GameMode.Town;
             Paused = false;
             clock.Clear();
+            Input.ClearUnconsumed();
             sound.StopAll();
             Message = result + "；退出与回镇均恢复到最近安全点";
             RefreshTownPreview();
@@ -181,6 +200,7 @@ namespace DnfPixel.Adventure
             while (session.TryDrainEvent(out _)) { }
             Paused = false;
             clock.Clear();
+            Input.ClearUnconsumed();
             sound.StopAll();
             Message = session.LastMessage;
             Draw();
@@ -256,6 +276,11 @@ namespace DnfPixel.Adventure
             if (SaveNow()) Application.Quit();
         }
 
+        public void OpenInputSettings()
+        {
+            if (keyBindings != null) keyBindings.OpenSettings();
+        }
+
         public ItemInstance Find(string instanceId)
         {
             foreach (var item in Service.Profile.inventory)
@@ -279,7 +304,23 @@ namespace DnfPixel.Adventure
         {
             Paused = value;
             clock.Clear();
+            Input.ClearUnconsumed();
+            if (value && Mode == M2GameMode.Dungeon && session?.Battle != null)
+                session.Battle.ClearPendingInput();
             sound.StopAll();
+            Draw();
+        }
+
+        private void HandleSettingsOpened()
+        {
+            Input.ClearUnconsumed();
+            clock.Clear();
+            sound.StopAll();
+            if (Mode == M2GameMode.Dungeon && session?.Battle != null)
+            {
+                Paused = true;
+                session.Battle.ClearPendingInput();
+            }
             Draw();
         }
 
@@ -334,6 +375,7 @@ namespace DnfPixel.Adventure
 
         private void OnDestroy()
         {
+            if (Input != null) Input.Changed -= Draw;
             view?.Dispose();
         }
     }

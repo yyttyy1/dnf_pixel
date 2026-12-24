@@ -277,6 +277,39 @@ namespace DnfPixel.Progression
             }
         }
 
+        // 世界交互与长期进度共用同一份克隆、校验、写盘提交；回调返回 null 表示成功。
+        internal bool TryCommitAtomic(Func<GameProfile, string> action, out string message)
+        {
+            lock (this)
+            {
+                var candidate = Profile.Clone();
+                string error;
+                try { error = action(candidate); }
+                catch (Exception exception)
+                {
+                    message = "世界事务失败：" + exception.Message;
+                    return false;
+                }
+                if (!string.IsNullOrEmpty(error))
+                {
+                    message = error;
+                    return false;
+                }
+                try
+                {
+                    store.Save(candidate);
+                    Profile = candidate;
+                    message = "";
+                    return true;
+                }
+                catch (Exception exception)
+                {
+                    message = "原子结算未提交：" + exception.Message;
+                    return false;
+                }
+            }
+        }
+
         private ProgressionResult Commit(Func<GameProfile, ProgressionResult> action)
         {
             var candidate = Profile.Clone();

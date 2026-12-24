@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Resolve-Path (Join-Path $PSScriptRoot '../..')
 $sources = @(
     Get-ChildItem (Join-Path $root 'Assets/Scripts/Combat/*.cs') -File
+    Get-Item (Join-Path $root 'Assets/Scripts/World/WorldDefinition.cs')
     Get-Item (Join-Path $root 'Assets/Scripts/Training/TrainingRoom.cs')
     Get-Item (Join-Path $PSScriptRoot 'SkillTimelineTests.cs')
     Get-Item (Join-Path $PSScriptRoot 'TrainingRoomTests.cs')

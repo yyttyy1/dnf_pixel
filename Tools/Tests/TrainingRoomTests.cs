@@ -34,9 +34,9 @@ public static class TrainingRoomTests
         throw new InvalidOperationException($"Cannot reach ({x}, {y}) from ({room.X}, {room.Y})");
     }
 
-    private static void Swing(TrainingRoom room, int aim = 0)
+    private static void Swing(TrainingRoom room, int direction = 0)
     {
-        room.Tick(new PlayerCommand(0, 0, true, aim));
+        room.Tick(new PlayerCommand(direction, 0, true));
         Check(room.Skill.IsCasting, "Attack did not start");
         Until(room, () => !room.Skill.IsCasting, "swing");
     }
@@ -63,12 +63,12 @@ public static class TrainingRoomTests
         Check(room.Hits == 0, "Hit across depth lanes");
         WalkTo(room, room.X, target.Y);
         Swing(room, -1);
-        Check(room.Hits == 0 && room.Facing == -1, "Aim away from the dummy should miss");
+        Check(room.Hits == 0 && room.Facing == -1, "Facing away from the dummy should miss");
         float x = room.X, y = room.Y;
-        room.Tick(new PlayerCommand(-1, 1, true, 1));
-        Hold(room, 30, -1, 1);
+        room.Tick(new PlayerCommand(1, 1, true));
+        Hold(room, 30, 1, 1);
         Check(room.X == x && room.Y == y && room.Facing == 1 && room.Skill.IsFrozen,
-            "Attack must lock movement, respect explicit aim and freeze on contact");
+            "Attack must lock movement, use facing and freeze on contact");
         Until(room, () => !room.Skill.IsCasting, "right attack");
         Check(room.Hits == 1 && target.Health == target.MaxHealth - 12, "Wrong damage or duplicate hit");
         WalkTo(room, target.X + 65, target.Y);

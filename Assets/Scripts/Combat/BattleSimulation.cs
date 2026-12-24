@@ -11,6 +11,8 @@ namespace DnfPixel.Combat
         public const float Left = 68, Right = Width - 68, Back = 424, Front = 582;
         public const float PlayerMaxHp = 100, PlayerMaxMp = 100;
         public const int RoomCount = 3;
+        public const float JumpDurationMs = 560f;
+        public const float JumpPeakPixels = 48f;
 
         private readonly CombatConfig config;
         private readonly Queue<CombatEvent> events = new Queue<CombatEvent>();
@@ -20,8 +22,7 @@ namespace DnfPixel.Combat
         private readonly float[] actionBufferMs = new float[5];
         private CombatEnemy[] enemies = Array.Empty<CombatEnemy>();
         private CombatAction action;
-        private int bufferedAim;
-        private float chaseWindowMs, hurtMs, transitionMs;
+        private float chaseWindowMs, hurtMs, transitionMs, jumpRemainingMs, jumpBufferMs;
         private bool chaseLunged, breakRefund;
         private bool empoweredBreak;
         private float breakDamageScale = 1f;
@@ -36,6 +37,9 @@ namespace DnfPixel.Combat
         public float Mp { get; private set; }
         public float HurtMs => hurtMs;
         public bool Walking { get; private set; }
+        public bool IsJumping => jumpRemainingMs > 0;
+        public float JumpHeight => !IsJumping ? 0 :
+            (float)Math.Sin(Math.PI * (1 - jumpRemainingMs / JumpDurationMs)) * JumpPeakPixels;
         public CombatAction Action => action;
         public CombatEnemy[] Enemies => enemies;
         public bool Finished => Phase == BattlePhase.Completed || Phase == BattlePhase.Defeated;
@@ -121,6 +125,33 @@ namespace DnfPixel.Combat
 
         public bool TryDrainEvent(out CombatEvent result) => events.TryDequeue(out result);
 
+        // M3 钟楼旧门路线的一次性场景机关：只打断当前首领招式，不增加永久攻击或改变普通入口。
+        public bool RingBell()
+        {
+            if (Room != RoomCount - 1 || Phase != BattlePhase.Fighting) return false;
+            bool rang = false;
+            foreach (var enemy in enemies)
+            {
+                if (!enemy.IsAlive || enemy.Definition.kind != "boss") continue;
+                if (enemy.CurrentAttack == null ||
+                    (enemy.State != EnemyState.Warning && enemy.State != EnemyState.Attacking)) continue;
+                string interrupted = enemy.CurrentAttack == null ? null : enemy.CurrentAttack.id;
+                EnemyBrain.Interrupt(enemy, 1800);
+                Emit(CombatEventType.Interrupted, "world.bell", enemy.InstanceId, 0,
+                    enemy.X, enemy.Y, interrupted ?? "bell");
+                rang = true;
+            }
+            return rang;
+        }
+
+        // 打开设置或暂停时丢弃未消费短按和空中状态；不重置冷却、生命或敌人。
+        public void ClearPendingInput()
+        {
+            jumpRemainingMs = 0;
+            jumpBufferMs = 0;
+            Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
+        }
+
         public void Tick(CombatCommand command)
         {
             if (Finished) return;
@@ -145,9 +176,14 @@ namespace DnfPixel.Combat
             }
             if (Phase != BattlePhase.Fighting) return;
 
+            // 当前版本只有左右朝向；方向一接触就转向，攻击与防守始终读取这个值。
+            if (command.Horizontal != 0) Facing = command.Horizontal;
             Buffer(command);
+            TryStartBufferedJump();
             TryStartBufferedAction(command);
             float activeMs = AdvancePlayer(TickMs);
+            if (jumpRemainingMs > 0)
+                jumpRemainingMs = Math.Max(0, jumpRemainingMs - activeMs);
             hurtMs = Math.Max(0, hurtMs - activeMs);
             chaseWindowMs = Math.Max(0, chaseWindowMs - activeMs);
             AgeBuffers(activeMs);
@@ -181,6 +217,8 @@ namespace DnfPixel.Combat
             action = CombatAction.None;
             Walking = false;
             hurtMs = chaseWindowMs = transitionMs = 0;
+            jumpRemainingMs = 0;
+            jumpBufferMs = 0;
             chaseLunged = breakRefund = false;
             empoweredBreak = false;
             breakDamageScale = 1f;
@@ -227,6 +265,8 @@ namespace DnfPixel.Combat
             action = CombatAction.None;
             Walking = false;
             hurtMs = chaseWindowMs = transitionMs = 0;
+            jumpRemainingMs = 0;
+            jumpBufferMs = 0;
             chaseLunged = breakRefund = false;
             empoweredBreak = false;
             breakDamageScale = 1f;
@@ -236,22 +276,30 @@ namespace DnfPixel.Combat
 
         private void Buffer(CombatCommand command)
         {
-            bufferedAim = command.Aim != 0 ? command.Aim : command.Horizontal != 0 ? command.Horizontal : Facing;
             if (command.BasicAttack) actionBufferMs[(int)CombatAction.BasicAttack] = 140;
             if (command.Chase) actionBufferMs[(int)CombatAction.Chase] = 140;
             if (command.Break) actionBufferMs[(int)CombatAction.Break] = 180;
             if (command.Guard) actionBufferMs[(int)CombatAction.Guard] = 90;
+            if (command.Jump && !IsJumping) jumpBufferMs = 120;
         }
 
         private void AgeBuffers(float ms)
         {
             for (int i = 0; i < actionBufferMs.Length; i++)
                 actionBufferMs[i] = Math.Max(0, actionBufferMs[i] - ms);
+            jumpBufferMs = Math.Max(0, jumpBufferMs - ms);
+        }
+
+        private void TryStartBufferedJump()
+        {
+            if (hurtMs > 0 || IsJumping || action != CombatAction.None || jumpBufferMs <= 0) return;
+            jumpRemainingMs = JumpDurationMs;
+            jumpBufferMs = 0;
         }
 
         private void TryStartBufferedAction(CombatCommand command)
         {
-            if (hurtMs > 0) return;
+            if (hurtMs > 0 || IsJumping) return;
             if (action == CombatAction.None)
             {
                 if (actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0 &&
@@ -272,7 +320,6 @@ namespace DnfPixel.Combat
                      basic.TryStart(build.cooldownScale))
             {
                 actionBufferMs[(int)CombatAction.BasicAttack] = 0;
-                Facing = bufferedAim;
                 Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, "basic");
             }
         }
@@ -292,7 +339,6 @@ namespace DnfPixel.Combat
                 empoweredBreak = false;
             }
             Mp = Math.Max(0, Mp - mpCost);
-            Facing = bufferedAim;
             Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, next.ToString());
             if (next == CombatAction.BasicAttack) Emit(CombatEventType.Swing, "player");
         }

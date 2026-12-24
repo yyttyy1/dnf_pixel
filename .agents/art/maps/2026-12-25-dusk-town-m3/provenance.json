@@ -1,0 +1,61 @@
+{
+  "stage": "v0.4/M3",
+  "date": "2026-12-25",
+  "authorship": "Original project pixel art generated from primitives in make_dusk_town_assets.py; no reference frames, tilesets, layouts, characters or icons were copied.",
+  "reference_boundary": "Style direction only: top-down 3/4 pixel diorama, rounded proportions, dense ordered paths/gardens/buildings; no source pixels imported.",
+  "asset_spec": {
+    "town_canvas": [
+      640,
+      360
+    ],
+    "battle_canvas": [
+      1194,
+      672
+    ],
+    "pixels_per_unit": 32,
+    "filter": "Point",
+    "compression": "none"
+  },
+  "files": {
+    "town_base.png": {
+      "sha256": "c18dce36e44178deed5196241c89b1582add81d6c823527db30dc87bffe065de",
+      "bytes": 27548
+    },
+    "town_bridge_open.png": {
+      "sha256": "0e7a553d37286b9691bb1e5c57d4baa053941d1f234b4c02a197ff108774d524",
+      "bytes": 1224
+    },
+    "town_clock_stopped.png": {
+      "sha256": "c156536be2a0955fa4b5ce888e1c395c11ebaf1aeaa3d627d5eef8ef696b7e6a",
+      "bytes": 1155
+    },
+    "town_clock_ringing.png": {
+      "sha256": "1367fd5fdbfc3136f73df476ae6325b52b8e34347d002130c35fd67947152813",
+      "bytes": 1274
+    },
+    "town_lamp_gate_on.png": {
+      "sha256": "25ef9110a8600e3329fe2ac317dddaa8df30b7c61fdf6e31a5830811fcd265c8",
+      "bytes": 1327
+    },
+    "town_lamps_all_on.png": {
+      "sha256": "e4626fc392dd4d4f5f92c67b04ba5269e3c8f302fda7c59ed620fe6a581381be",
+      "bytes": 2463
+    },
+    "town_inn_open.png": {
+      "sha256": "6c46b0432dcfa36829e24e63b2b26e56be9ec3537e4f3d9aa478f8e01a53c326",
+      "bytes": 1264
+    },
+    "town_lamplighter_rescued.png": {
+      "sha256": "adbc04b4662ee20152415d0a41184537e52f1aac4da0fdb18a07efe4058cfbf8",
+      "bytes": 1344
+    },
+    "battle_mountain.png": {
+      "sha256": "f7d52f86c59876451d85ea1a1c7e1fd48cd448fa366cd87073ecb640f9f3709d",
+      "bytes": 45789
+    },
+    "battle_tower.png": {
+      "sha256": "d84e01e05b1711f22c90cbbd8d9540f75268c45418453f64594a9036a28d5d46",
+      "bytes": 46142
+    }
+  }
+}

@@ -54,7 +54,9 @@ namespace DnfPixel.Progression
                 return new ProfileLoad {
                     Status = version == 0 ? ProfileLoadStatus.Current : ProfileLoadStatus.Current,
                     Profile = profile,
-                    Message = version == 0 ? "已从 v0 存档迁移到 v1（下次写档落盘）" : "已读取存档"
+                    Message = version < SaveEnvelope.CurrentVersion
+                        ? $"已从 v{version} 存档迁移到 v{SaveEnvelope.CurrentVersion}（下次写档落盘）"
+                        : "已读取存档"
                 };
             }
             string formalError = error;

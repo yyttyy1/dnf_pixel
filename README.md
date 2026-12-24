@@ -2,7 +2,19 @@
 
 代号 `dnf_pixel`，一个像素风格的 DNF 题材**小游戏**。
 
-## 开始试玩 · 暮铃道场
+## 当前正常入口 · v0.4 / M3 暮铃镇
+
+用 Unity **2022.3.62f3** 打开仓库根目录，打开 [`Assets/Scenes/DuskTown.unity`](Assets/Scenes/DuskTown.unity) 点 Play；Windows 构建为 `Builds/DuskTown/DnfPixelM3.exe`，菜单为 `DNF Pixel → Build dusk town M3 (Windows x64)`。
+
+新档从暮铃镇出发：方向键沿石路自由行走，靠近建筑、断桥、钟楼或山门按 `Z` 交互。道场进入已有手动战斗，公告栏显示主线/线索/已完成变化，工坊与仓库直接复用 M2 规则，旅馆完成明确休整，山门只显示当前真正可进入的路线。第一趟山道首通必得唯一材料“暮铃铜丝绳”；断桥与钟楼只能确认修复一处：
+
+- 修桥：桥面接通，哨塔侧路绕过前两场普通遭遇，直达同一场守门人首领。
+- 修钟：铜钟恢复摆动，旧门后可在首领预警时按一次 `Z` 敲铃打断当前招式。
+- 两路都能通关；普通通关只点亮镇口灯，诱使守门人撞裂墙救出点灯人后，整条街灯与 NPC 才改变。隐藏事件不提供永久攻击。
+
+存档沿用 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`，M3 升为 envelope v2；旧 M2 v1 会保留等级、装备、材料、配方、强化与预设并补安全世界默认值。临时写入、SHA-256/结构校验、原子替换、`.bak` 与损坏恢复策略不变。详细说明见 [`docs/M3暮铃镇探索与地图.md`](docs/M3暮铃镇探索与地图.md)。
+
+## 保留入口 · 暮铃道场
 
 用 Unity **2022.3.62f3** 打开仓库根目录，打开 [`Assets/Scenes/Main.unity`](Assets/Scenes/Main.unity)，点 Play。`HeroPreview` 只展示角色待机。要打 Windows 包，选菜单 `DNF Pixel → Build training (Windows x64)`，运行 `Builds/Training/DuskDojo.exe`，分发请保留同目录数据与 DLL。
 
@@ -12,20 +24,19 @@
 
 | 操作 | 按键 |
 | --- | --- |
-| 移动与纵深换位 | WASD 或方向键 |
-| 普攻（确认命中回 8 MP，打开追斩窗口） | J、空格或鼠标左键 |
-| 追斩（20 MP / 4s；朝输入方向前移） | K |
-| 破势（25 MP / 8s；打断可破招式） | L |
-| 回风守（0 MP / 5s；前 150ms 精准格挡） | I 或右 Shift |
-| 暂停、重试本房、音效开关 | Esc、R、M |
+| 移动与纵深换位 | 方向键 |
+| 普攻（确认命中回 8 MP，打开追斩窗口） | X |
+| 单跳 | C |
+| 追斩（20 MP / 4s；朝当前面向位移） | A |
+| 破势（25 MP / 8s；打断可破招式） | S |
+| 回风守（0 MP / 5s；前 150ms 精准格挡） | D |
+| 拾取 / 交互、暂停、重试本房、音效、保存 | Z、Esc、R、M、F5 |
 
 当前状态是**规则可玩**：固定 120 Hz 核心、三类敌人、四动作、MP/冷却、阶段/硬直、失败重试与规则回放均已接入。**正式动作验收尚未完成**：走路、普攻、追斩、破势、格挡和受击仍使用待机合图配合程序位移/倾斜/剑光，敌人使用明确标注的原创几何占位轮廓；键鼠手感与音效听感仍需人工试玩。
 
 ## v0.3 / M2 养成闭环
 
-打开 [`Assets/Scenes/ProgressionLoop.unity`](Assets/Scenes/ProgressionLoop.unity) 点 Play，或选择菜单 `DNF Pixel → Build progression loop (Windows x64)` 后运行 `Builds/ProgressionLoop/DnfPixelM2.exe`。城镇面板提供两层首通后的配方、武器强化、四槽装备、预设切换和三层入口；第一层按 `1` 或点击按钮进入，第二、三层随等级与强化条件开放。
-
-默认操作沿用当前源代码战斗切片：WASD 移动，J/空格/鼠标左键普攻，K 追斩，L 破势，I/右 Shift 回风守，R 只重练本房，Esc 暂停，F5 手工保存。M1 另一会话已经追加“方向键 / X / C / A / S / D + 可改键”的策划交接，但该输入改造尚未并入当前源码；M2 完成时没有重做或覆盖该任务。
+打开 [`Assets/Scenes/ProgressionLoop.unity`](Assets/Scenes/ProgressionLoop.unity) 点 Play，或选择菜单 `DNF Pixel → Build progression loop (Windows x64)` 后运行 `Builds/ProgressionLoop/DnfPixelM2.exe`。城镇面板提供配方、武器强化、四槽装备、预设切换和三层入口；入口与操作已经统一消费 `InputRouter`。
 
 存档正常写入 `%LOCALAPPDATA%/DnfPixel/profiles/save.json`；Unity Editor 自动使用 `.agents/tmp/m2-editor-save/save.json`，独立构建可用 `-save-path <路径>` 指定测试档。写入临时文件并校验后替换，保留 `.bak`；删档需在城镇再次确认，`R` 只重练当前房。字段、版本、迁移和恢复规则见 [`docs/M2养成闭环与存档.md`](docs/M2养成闭环与存档.md)。
 
@@ -33,10 +44,8 @@
 
 | 操作 | 按键 |
 | --- | --- |
-| 左右移动、前后换位 | WASD 或方向键 |
-| 沿当前方向出剑 | J 或空格；连续点按可以衔接下一剑 |
-| 朝鼠标一侧出剑 | 鼠标左键 |
-| 暂停 / 继续、重练、切换音效 | Esc、R、M |
+| 移动、攻击、跳跃、追斩、破势、回风守 | 方向键、X、C、A、S、D |
+| 交互、暂停、重练、音效、保存 | Z、Esc、R、M、F5 |
 
 先靠近木桩并对齐脚底，再出剑。第二波起，机关脚下的红圈会向外充满，充满时在圈内扣一颗心；可先砍一刀，向上或向下躲开，再回来补刀。打完三波通关，三颗心耗尽则失败。**当前是本地单人训练房**；联机和护石属于后续阶段。
 
@@ -78,7 +87,7 @@
 
 ### 配置表与导表
 
-`Config/` 放 CSV 源表（`Animation` / `Skill` / `SkillSegment` / `SkillEvent` / `Enemy` / `EnemyAttack`），`Tools/export-config.mjs` 将其校验并同步导出到 `Assets/Data/CombatConfig.json`（Unity）与 `prototype/data/`（网页）。
+`Config/` 放 CSV 源表（战斗、成长、掉落与强化，以及 `WorldArea` / `WorldInteractable` / `WorldRoute`），`Tools/export-config.mjs` 全量校验后同步导出到 `Assets/Data/CombatConfig.json`（Unity）与 `prototype/data/`（网页）。
 
 ```powershell
 node Tools/export-config.mjs            # 校验并导出
@@ -86,6 +95,7 @@ node Tools/export-config.mjs --check    # 只校验，不写文件
 pwsh -NoProfile -File Tools/Tests/Run-TrainingTests.ps1  # PowerShell 7.1+，读取已导出的 Unity 配置
 pwsh -NoProfile -File Tools/Tests/Run-CombatTests.ps1    # M1 固定 tick、敌人、四动作与阶段规则
 pwsh -NoProfile -File Tools/Tests/Run-ProgressionTests.ps1  # M2 掉落、装备、制作、强化、恢复与闭环
+pwsh -NoProfile -File Tools/Tests/Run-M3Tests.ps1          # M3 世界事务、双路线、迁移、隐藏事件与交互
 ```
 
 字段说明、枚举与校验规则见 [`Config/README.md`](Config/README.md)。
@@ -96,4 +106,5 @@ pwsh -NoProfile -File Tools/Tests/Run-ProgressionTests.ps1  # M2 掉落、装备
 - `TrainingView` 负责渲染、脚底排序及受击反馈，`TrainingHud` 负责中文界面。角色继续用现有 IdleV2 合图待机；走路和普攻暂用位移、倾身和剑光占位。正式帧以脚底为锚点、32 PPU，按 `Animation.csv` 的帧名命名，拖到 `Main Camera → Training Game → Action Frames` 即可替换。
 - `Assets/Scripts/Combat/BattleSimulation.cs` 是 Unity 无关的 M1 规则核心；`EnemyBrain` 只推进同一敌人状态，`CombatSliceGame` / `View` / `Hud` 只读取快照和事件。规则测试可用固定命令和固定 tick 直接重放，不依赖编辑器帧率。
 - `Assets/Scripts/Progression/` 是 Unity 无关的 M2 规则与存档层；`AdventureSession` 包装现有 `BattleSimulation`，`M2AdventureGame` / `Hud` 只提交命令并读取状态。M1 的 `CombatSlice`、旧 `Main` 道场与输入/敌人规则继续保留。
-- `prototype/` 保留早期网页试验。当前可玩入口是 Unity 的 `Main`（道场）与 `CombatSlice`（M1 战斗切片）。
+- `Assets/Scripts/World/` 是 Unity 无关的 M3 世界规则：`WorldService` 处理需求、修复选择、原子扣费、路线/传送点与隐藏事件，`TownWalkController` 管理脚底坐标和不可穿越边界；`M3TownGame` / `Hud` 只读取世界标记切换原创像素层。
+- `prototype/` 保留早期网页试验。当前正常入口是 `DuskTown`；`ProgressionLoop`、`CombatSlice` 与 `Main` 作为 M2/M1/M0 回归入口保留。

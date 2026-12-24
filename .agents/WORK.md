@@ -1,5 +1,28 @@
 # dnf_pixel 工作记录
 
+## 当前：2026-12-25 v0.4 / M3 暮铃镇、探索路线与地图画风
+
+- 用户要求完整完成 M3，保留工作区已有输入改造与 M2 入口，不提交、不等待真人反馈；完成后必须提供可查验的地图源图路径。
+- 开工实查 `D:/dnf`、`master`、HEAD `3c42e0c`；输入改造和 `.agents` 记录属于上一会话未提交改动，全部保留。M3 继续消费同一 `InputRouter`，不恢复硬编码键位。
+- 新增 Unity 无关世界层 `Assets/Scripts/World/`：`WorldArea → WorldInteractable → Requirements/Outcomes → WorldState`，`WorldService` 负责明确互斥选择、原子修复、路线/传送点、休整与隐藏事件；`TownWalkController` 负责脚底坐标、纵深与不可穿越边界。
+- 存档升为 envelope v2，新增世界选择、路线、传送、事件、一次性奖励、设施状态与任务阶段；v1 M2 迁移保留全部资产，缺失/重复/损坏世界状态回退备份，未知未来标记保留。
+- 新增三张 CSV 世界表与 `bell_cord` 首通保底；修桥直达同一守门人房，修钟旧门可一次敲铃打断；普通通关只亮镇口灯，救出点灯人后全街灯与 NPC 改变，不给永久攻击。
+- 新正常入口 `Assets/Scenes/DuskTown.unity` 与 `Builds/DuskTown/DnfPixelM3.exe`；六功能点、可走城镇、公告/工坊/仓库/旅馆/山门、修复确认、路线选择、隐藏线索与战斗返回全部接入。
+- 原创地图在 `Assets/Art/World/DuskTown/`，640×360 城镇与独立状态层、1194×672 低对比战斗底图、32 PPU；分层源 `dusk_town_layers.aseprite`，绘制脚本 `Tools/art/make_dusk_town_assets.py`，来源/哈希留档 `.agents/art/maps/2026-12-25-dusk-town-m3/`。
+- 自动测试、Unity 2022.3.62f3 批处理编译、实际 DuskTown Play Mode、Windows 构建、真实规则构建烟测与 1280×720 截图均完成；最终证据、路径和未人工验收项见本阶段 handoff。
+- 用户未要求提交，因此保持本地改动，不 commit/push。
+
+## 当前：2026-12-24 v0.2 / M1 输入方式与可修改键位
+
+- 用户要求只完成输入改造及回归：默认 DNF 键位、最小单跳、统一输入层、改键界面与独立持久化、自动测试、Unity Play Mode 和 Windows 构建；不进入 M3，不提交 Git，不等真人试玩。
+- 开工实查工程 `D:/dnf`、分支 `master`、HEAD `3c42e0c`、工作树干净且跟踪 `origin/master`。按顺序读取入口规则、交接规则、长期约定、工作记录、总体/详细计划和 19:25、19:50 及更晚两份交接。
+- 新增 `Assets/Scripts/Input/`：显式固定数值/字符串的 `InputActionId`、默认表、逻辑键盘键、冲突交换/覆盖/取消、保留 F/G/H 与 1–6、捕获时 Esc 取消、共用改键页、唯一 `KeyCode` 适配层、逐场景 `InputRouter` 与短按缓冲。
+- 个人键位独立存 `%LOCALAPPDATA%/DnfPixel/settings/input.json`；损坏保留 `.invalid` 并写不含原文的 `.log` 后回退默认。与角色 `save.json` 无耦合，支持 `-input-settings-path` 隔离验证。
+- `CombatSliceGame`、`M2AdventureGame`、`TrainingGame` 不再读硬编码 `KeyCode`、鼠标按键或鼠标坐标；三者 HUD 实时显示映射。M2 不再用数字 1–3 选层，保留键只作未来技能/道具槽。攻击与防守只读角色 `Facing`。
+- `BattleSimulation` 增加 `560 ms` 单跳、`120 ms` 有效时间缓冲、禁止空中动作和暂停/重练清理；未改技能时间轴、伤害、冷却、Modifier、掉落、强化或存档数值。`CombatSliceView` 只做占位抬升。
+- 新增 `docs/输入方式与改键.md` 与 `Tools/Tests/Run-InputTests.ps1`，并把输入测试接入 `Run-CombatTests.ps1`。必跑导表和四套规则测试均已准备；最终结果、Unity 与构建证据见本阶段 handoff。
+- 阶段完成时新建 handoff；用户未授权提交，因此保持本地未暂存/未提交状态。自动验证不等于真人键盘、鼠标改键点击和跳跃手感验收。
+
 ## 当前：2026-12-24 v0.3 / M2 养成最小闭环
 
 - 用户授权本会话只推进 M2，并补充要求完成后直接本地 commit 与 push；不重做或等待 M1 真人验收，保留旧暮铃道场与 M1 规则。开工时 HEAD `f42cb6d`，初始只有 `.agents/memory/MEMORY.md` 的用户改动。

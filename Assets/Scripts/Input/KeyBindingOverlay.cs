@@ -1,0 +1,291 @@
+using System;
+using UnityEngine;
+
+namespace DnfPixel.Input
+{
+    [DefaultExecutionOrder(900)]
+    public sealed class KeyBindingOverlay : MonoBehaviour
+    {
+        private const float W = 1280, H = 720;
+        private readonly Color ink = new Color32(18, 17, 28, 248);
+        private readonly Color panel = new Color32(40, 38, 55, 250);
+        private readonly Color brass = new Color32(166, 118, 74, 255);
+        private readonly Color gold = new Color32(255, 217, 136, 255);
+        private readonly Color ivory = new Color32(250, 239, 214, 255);
+        private readonly Color jade = new Color32(109, 226, 185, 255);
+        private readonly Color coral = new Color32(255, 123, 105, 255);
+        private Font font;
+        private Texture2D inkTexture, panelTexture, buttonTexture, brassTexture, goldTexture;
+        private GUIStyle title, heading, body, small, button, dangerButton;
+        private InputActionId captureAction = InputActionId.None;
+        private InputActionId conflictAction = InputActionId.None;
+        private InputActionId pendingConflict = InputActionId.None;
+        private InputKey pendingKey;
+        private string message = "";
+
+        public InputRouter Router { get; private set; }
+        public bool IsOpen { get; private set; }
+        public bool ShowPauseLauncher { get; set; }
+        public event Action Opened;
+
+        public void Initialize(InputRouter router)
+        {
+            Router = router;
+            font = Font.CreateDynamicFontFromOSFont(new[] {
+                "Microsoft YaHei", "Microsoft YaHei UI", "SimHei", "PingFang SC", "Noto Sans CJK SC", "Arial"
+            }, 22);
+            inkTexture = Texture(ink);
+            panelTexture = Texture(panel);
+            buttonTexture = Texture(new Color32(66, 61, 83, 255));
+            brassTexture = Texture(brass);
+            goldTexture = Texture(gold);
+            title = Style(32, gold, FontStyle.Bold);
+            heading = Style(21, ivory, FontStyle.Bold);
+            body = Style(18, ivory, FontStyle.Normal);
+            small = Style(15, new Color32(207, 197, 180, 255), FontStyle.Normal);
+            button = Style(17, ivory, FontStyle.Normal);
+            button.normal.background = buttonTexture;
+            button.hover.background = brassTexture;
+            button.active.background = brassTexture;
+            button.alignment = TextAnchor.MiddleCenter;
+            button.padding = new RectOffset(8, 8, 4, 4);
+            dangerButton = new GUIStyle(button);
+            dangerButton.normal.textColor = coral;
+            message = Router.StatusMessage;
+        }
+
+        public void OpenSettings()
+        {
+            if (IsOpen || Router == null) return;
+            IsOpen = true;
+            captureAction = InputActionId.None;
+            conflictAction = InputActionId.None;
+            pendingConflict = InputActionId.None;
+            message = Router.StatusMessage;
+            if (Opened != null) Opened();
+        }
+
+        public void CloseSettings()
+        {
+            IsOpen = false;
+            captureAction = InputActionId.None;
+            conflictAction = InputActionId.None;
+        }
+
+        private void OnGUI()
+        {
+            if (Router == null || !IsOpen)
+            {
+                if (!ShowPauseLauncher || Router == null) return;
+                float scale = Mathf.Min(Screen.width / W, Screen.height / H);
+                float offsetX = (Screen.width - W * scale) * .5f;
+                float offsetY = (Screen.height - H * scale) * .5f;
+                GUI.matrix = Matrix4x4.TRS(new Vector3(offsetX, offsetY, 0), Quaternion.identity,
+                    new Vector3(scale, scale, 1));
+                if (GUI.Button(new Rect(542, 508, 200, 42), "按键设置", button)) OpenSettings();
+                return;
+            }
+
+            float uiScale = Mathf.Min(Screen.width / W, Screen.height / H);
+            float uiOffsetX = (Screen.width - W * uiScale) * .5f;
+            float uiOffsetY = (Screen.height - H * uiScale) * .5f;
+            GUI.matrix = Matrix4x4.TRS(new Vector3(uiOffsetX, uiOffsetY, 0), Quaternion.identity,
+                new Vector3(uiScale, uiScale, 1));
+            DrawSettings();
+        }
+
+        private void DrawSettings()
+        {
+            Event current = Event.current;
+            if (captureAction != InputActionId.None && current.type == EventType.KeyDown)
+            {
+                InputKey key = UnityKeyboardAdapter.FromKeyCode(current.keyCode);
+                current.Use();
+                HandleCapturedKey(key);
+                return;
+            }
+            if (conflictAction != InputActionId.None && current.type == EventType.KeyDown &&
+                UnityKeyboardAdapter.FromKeyCode(current.keyCode) == InputKey.Escape)
+            {
+                current.Use();
+                CancelCapture("已取消本次录入；已保存键位未改变");
+                return;
+            }
+            if (captureAction == InputActionId.None && conflictAction == InputActionId.None &&
+                current.type == EventType.KeyDown &&
+                UnityKeyboardAdapter.FromKeyCode(current.keyCode) == InputKey.Escape)
+            {
+                current.Use();
+                CloseSettings();
+                return;
+            }
+
+            GUI.DrawTexture(new Rect(0, 0, W, H), inkTexture);
+            GUI.DrawTexture(new Rect(120, 44, 1040, 632), panelTexture);
+            GUI.DrawTexture(new Rect(120, 44, 1040, 4), goldTexture);
+            GUI.Label(new Rect(152, 62, 620, 44), "按键设置 · DNF 键位", title);
+            GUI.Label(new Rect(152, 106, 920, 28),
+                "点击动作后按新键。Esc 只取消本次录入，不会退出设置。F/G/H 与 1–6 为后续槽位保留。", small);
+
+            int index = 0;
+            foreach (var definition in InputActionCatalog.All)
+            {
+                if (!definition.Listed) continue;
+                int column = index / 7;
+                int row = index % 7;
+                float x = 152 + column * 486;
+                float y = 144 + row * 58;
+                string key = InputKeyCatalog.DisplayName(Router.Profile.GetKey(definition.Id));
+                string text = definition.DisplayName.PadRight(12, '　') + "   [" + key + "]";
+                if (GUI.Button(new Rect(x, y, 462, 48), text, button))
+                    BeginCapture(definition.Id);
+                index++;
+            }
+
+            string status = captureAction == InputActionId.None ? message :
+                $"正在录入「{InputActionCatalog.Get(captureAction).DisplayName}」：请按新键，Esc 取消本次录入";
+            GUI.Label(new Rect(152, 564, 760, 30), status, captureAction == InputActionId.None ? small : heading);
+            if (GUI.Button(new Rect(152, 612, 180, 42), "恢复 DNF 默认", button))
+            {
+                captureAction = InputActionId.None;
+                conflictAction = InputActionId.None;
+                bool saved = Router.RestoreDefaults();
+                message = saved ? "已恢复方向键 / X / C / A / S / D / Z / Esc 的 DNF 默认键位" :
+                    Router.StatusMessage;
+            }
+            if (GUI.Button(new Rect(968, 612, 160, 42), "关闭设置", button)) CloseSettings();
+
+            if (conflictAction != InputActionId.None) DrawConflict();
+        }
+
+        private void BeginCapture(InputActionId action)
+        {
+            captureAction = action;
+            conflictAction = InputActionId.None;
+            pendingConflict = InputActionId.None;
+            message = "";
+        }
+
+        private void HandleCapturedKey(InputKey key)
+        {
+            if (captureAction == InputActionId.None) return;
+            KeyCaptureDecision decision = KeyBindingCapturePolicy.Decide(key);
+            if (decision == KeyCaptureDecision.Cancel)
+            {
+                CancelCapture("已取消本次录入；已保存键位未改变");
+                return;
+            }
+            if (decision == KeyCaptureDecision.Unsupported)
+            {
+                message = "这个键不受支持，请重新点击动作后再录入";
+                captureAction = InputActionId.None;
+                return;
+            }
+            if (decision == KeyCaptureDecision.Reserved)
+            {
+                message = "F/G/H 是后续技能槽，1–6 是后续道具槽；这些键保留，不能绑定到当前动作";
+                captureAction = InputActionId.None;
+                return;
+            }
+
+            var result = Router.Assign(captureAction, key);
+            if (result.NeedsConflictChoice)
+            {
+                pendingConflict = result.Action;
+                pendingKey = result.Key;
+                conflictAction = result.ConflictingAction;
+                captureAction = InputActionId.None;
+                return;
+            }
+            FinishAssignment(result, null);
+        }
+
+        private void FinishAssignment(BindingAttemptResult result, BindingConflictResolution? resolution)
+        {
+            if (result.Status == BindingAttemptStatus.Conflict || result.Status == BindingAttemptStatus.Cancelled)
+            {
+                captureAction = InputActionId.None;
+                conflictAction = InputActionId.None;
+                message = "已取消本次录入；已保存键位未改变";
+                return;
+            }
+            if (result.Status == BindingAttemptStatus.Unchanged)
+                message = "该动作已经使用此键，键位未改变";
+            else if (result.Status == BindingAttemptStatus.Assigned)
+            {
+                string actionName = InputActionCatalog.Get(result.Action).DisplayName;
+                string conflictText = "";
+                if (result.ConflictingAction != InputActionId.None)
+                {
+                    var other = InputActionCatalog.Get(result.ConflictingAction).DisplayName;
+                    conflictText = resolution == BindingConflictResolution.Swap
+                        ? $"；已与「{other}」交换" : $"；已覆盖「{other}」，旧动作变为未绑定";
+                }
+                message = $"「{actionName}」已改为 {InputKeyCatalog.DisplayName(result.Key)}{conflictText}。{Router.StatusMessage}";
+            }
+            else message = "键位未改变";
+            captureAction = InputActionId.None;
+            conflictAction = InputActionId.None;
+            pendingConflict = InputActionId.None;
+        }
+
+        private void DrawConflict()
+        {
+            GUI.DrawTexture(new Rect(0, 0, W, H), inkTexture);
+            GUI.DrawTexture(new Rect(300, 190, 680, 330), panelTexture);
+            GUI.DrawTexture(new Rect(300, 190, 680, 4), goldTexture);
+            GUI.Label(new Rect(332, 210, 616, 42), "新键已被占用", title);
+            string action = InputActionCatalog.Get(pendingConflict).DisplayName;
+            string owner = InputActionCatalog.Get(conflictAction).DisplayName;
+            GUI.Label(new Rect(334, 264, 612, 70),
+                $"「{InputKeyCatalog.DisplayName(pendingKey)}」当前属于「{owner}」。\n请明确选择交换、覆盖或取消，不会静默生成同键双绑定。",
+                body);
+            if (GUI.Button(new Rect(332, 350, 180, 44), "交换", button))
+                ResolveConflict(BindingConflictResolution.Swap);
+            if (GUI.Button(new Rect(550, 350, 180, 44), "覆盖", dangerButton))
+                ResolveConflict(BindingConflictResolution.Overwrite);
+            if (GUI.Button(new Rect(768, 350, 180, 44), "取消", button))
+                CancelCapture("已取消本次录入；已保存键位未改变");
+            GUI.Label(new Rect(334, 430, 612, 48),
+                $"交换：把「{action}」原来的键交给「{owner}」。\n覆盖：把「{owner}」清为未绑定。", small);
+        }
+
+        private void ResolveConflict(BindingConflictResolution resolution)
+        {
+            if (pendingConflict == InputActionId.None || conflictAction == InputActionId.None) return;
+            var result = Router.Assign(pendingConflict, pendingKey, resolution);
+            FinishAssignment(result, resolution);
+        }
+
+        private void CancelCapture(string text)
+        {
+            captureAction = InputActionId.None;
+            conflictAction = InputActionId.None;
+            pendingConflict = InputActionId.None;
+            message = text;
+        }
+
+        private GUIStyle Style(int size, Color color, FontStyle fontStyle)
+        {
+            return new GUIStyle {
+                font = font, fontSize = size, fontStyle = fontStyle, normal = { textColor = color },
+                wordWrap = true, richText = false
+            };
+        }
+
+        private static Texture2D Texture(Color color)
+        {
+            var texture = new Texture2D(1, 1, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            texture.SetPixel(0, 0, color);
+            texture.Apply(false, true);
+            return texture;
+        }
+
+        private void OnDestroy()
+        {
+            if (font) Destroy(font);
+            foreach (var texture in new[] { inkTexture, panelTexture, buttonTexture, brassTexture, goldTexture })
+                if (texture) Destroy(texture);
+        }
+    }
+}

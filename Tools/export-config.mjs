@@ -147,6 +147,9 @@ const MODIFIER_HEAD = ['Id', 'Trigger', 'Condition', 'Operation', 'Value', 'Cap'
 const DROP_HEAD = ['Id', 'Room', 'EntryKind', 'Entry', 'Weight', 'Quantity', 'Guarantee', 'FirstClearOnly'];
 const DUNGEON_HEAD = ['Id', 'Layer', 'Name', 'RequiredLevel', 'RequiredFlag', 'SeedSalt'];
 const ENHANCEMENT_HEAD = ['FromLevel', 'ToLevel', 'AttackBonus', 'MaterialCosts', 'GoldCost', 'SuccessChance', 'FailureLoss'];
+const WORLD_AREA_HEAD = ['Id', 'Name', 'Palette', 'Description', 'Bounds', 'EntryX', 'EntryY', 'Backdrop'];
+const WORLD_INTERACTABLE_HEAD = ['Id', 'Area', 'Kind', 'Name', 'X', 'Y', 'Prompt', 'RequirementKind', 'RequirementValue', 'RequirementAmount', 'RequirementFlag', 'OutcomeKind', 'OutcomeValue', 'OutcomeFlag', 'Description', 'ConfirmText', 'SuccessText'];
+const WORLD_ROUTE_HEAD = ['Id', 'Area', 'Name', 'Layer', 'RequiredChoice', 'RequiredFlag', 'EntryFlag', 'Mode', 'Description', 'SuccessText'];
 
 const KINDS = ['active', 'passive', 'buff', 'summon'];
 const TARGETS = ['direction', 'enemy', 'self', 'ground'];
@@ -167,6 +170,13 @@ const MODIFIER_OPERATIONS = [
   'RefundCooldownMs', 'EmpowerNextBreakPercent',
 ];
 const DROP_ENTRY_KINDS = ['item', 'xp'];
+const WORLD_PALETTES = ['town', 'mountain', 'tower'];
+const WORLD_BACKDROPS = ['town', 'battle_mountain', 'battle_tower'];
+const WORLD_INTERACTABLE_KINDS = ['facility', 'repair', 'clue', 'npc'];
+const WORLD_REQUIREMENT_KINDS = ['none', 'item', 'flag', 'level'];
+const WORLD_OUTCOME_KINDS = ['panel', 'rest', 'repair', 'clue', 'none'];
+const WORLD_CHOICES = ['', 'bridge', 'clock'];
+const WORLD_ROUTE_MODES = ['standard', 'boss_direct', 'boss_bell'];
 
 /* ============================ 构建 ============================ */
 
@@ -674,6 +684,126 @@ function buildDrops(dungeons, items) {
   return drops;
 }
 
+function buildWorldAreas() {
+  const rows = loadTable('WorldArea.csv', WORLD_AREA_HEAD);
+  const areas = [];
+  const ids = new Set();
+  for (const r of rows) {
+    const ctx = `Config/WorldArea.csv 第 ${r.__line} 行`;
+    if (!r.Id || ids.has(r.Id)) fail(`${ctx}：Id 不能为空或重复`);
+    ids.add(r.Id);
+    if (!r.Name || !r.Description) fail(`${ctx}：Name / Description 不能为空`);
+    const palette = toEnum(r.Palette, WORLD_PALETTES, `${ctx} Palette`);
+    const backdrop = toEnum(r.Backdrop, WORLD_BACKDROPS, `${ctx} Backdrop`);
+    const bounds = splitList(r.Bounds).map((value) => toInt(value, `${ctx} Bounds`));
+    if (bounds.length !== 4 || bounds[0] >= bounds[2] || bounds[1] >= bounds[3]) {
+      fail(`${ctx}：Bounds 必须写成 minX|minY|maxX|maxY，且最小必须小于最大`);
+    }
+    const entryX = toInt(r.EntryX, `${ctx} EntryX`);
+    const entryY = toInt(r.EntryY, `${ctx} EntryY`);
+    if (entryX < bounds[0] || entryX > bounds[2] || entryY < bounds[1] || entryY > bounds[3]) {
+      fail(`${ctx}：Entry 必须位于 Bounds 内`);
+    }
+    areas.push({
+      id: r.Id, name: r.Name, palette, description: r.Description, backdrop,
+      boundsMinX: bounds[0], boundsMinY: bounds[1], boundsMaxX: bounds[2], boundsMaxY: bounds[3],
+      entryX, entryY,
+    });
+  }
+  for (const required of ['dusk_town', 'mountain_road', 'old_tower']) {
+    if (!ids.has(required)) fail(`Config/WorldArea.csv：缺少 M3 区域 "${required}"`);
+  }
+  return areas;
+}
+
+function buildWorldInteractables(areas, items) {
+  const rows = loadTable('WorldInteractable.csv', WORLD_INTERACTABLE_HEAD);
+  const result = [];
+  const ids = new Set();
+  const areaById = new Map(areas.map((area) => [area.id, area]));
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  for (const r of rows) {
+    const ctx = `Config/WorldInteractable.csv 第 ${r.__line} 行`;
+    if (!r.Id || ids.has(r.Id)) fail(`${ctx}：Id 不能为空或重复`);
+    ids.add(r.Id);
+    const area = areaById.get(r.Area);
+    if (!area) fail(`${ctx}：Area "${r.Area}" 不存在于 WorldArea.csv`);
+    const kind = toEnum(r.Kind, WORLD_INTERACTABLE_KINDS, `${ctx} Kind`);
+    const x = toInt(r.X, `${ctx} X`);
+    const y = toInt(r.Y, `${ctx} Y`);
+    if (x < area.boundsMinX || x > area.boundsMaxX || y < area.boundsMinY || y > area.boundsMaxY) {
+      fail(`${ctx}：交互点必须位于所属区域 Bounds 内`);
+    }
+    const requirementKind = toEnum(r.RequirementKind, WORLD_REQUIREMENT_KINDS, `${ctx} RequirementKind`);
+    const requirementAmount = toInt(r.RequirementAmount, `${ctx} RequirementAmount`);
+    if (requirementAmount < 0) fail(`${ctx}：RequirementAmount 不能为负`);
+    if (requirementKind === 'item') {
+      if (!itemById.has(r.RequirementValue) || itemById.get(r.RequirementValue).kind !== 'material' ||
+          requirementAmount <= 0) {
+        fail(`${ctx}：item 需求必须引用材料且数量 > 0`);
+      }
+    }
+    if (requirementKind === 'flag' && !r.RequirementFlag) fail(`${ctx}：flag 需求缺少 RequirementFlag`);
+    if (requirementKind === 'level' && (requirementAmount < 1 || requirementAmount > 10)) {
+      fail(`${ctx}：level 需求必须在 1~10`);
+    }
+    const outcomeKind = toEnum(r.OutcomeKind, WORLD_OUTCOME_KINDS, `${ctx} OutcomeKind`);
+    if (!r.OutcomeFlag) fail(`${ctx}：OutcomeFlag 不能为空`);
+    if (outcomeKind === 'repair') {
+      if (requirementKind !== 'item' || !['bridge', 'clock'].includes(r.OutcomeValue)) {
+        fail(`${ctx}：repair 必须消耗物品且 OutcomeValue 为 bridge / clock`);
+      }
+    }
+    if (!r.Name || !r.Prompt || !r.Description || !r.SuccessText) {
+      fail(`${ctx}：Name / Prompt / Description / SuccessText 不能为空`);
+    }
+    result.push({
+      id: r.Id, area: r.Area, kind, name: r.Name, x, y, prompt: r.Prompt,
+      requirementKind, requirementValue: r.RequirementValue, requirementAmount,
+      requirementFlag: r.RequirementFlag, outcomeKind, outcomeValue: r.OutcomeValue,
+      outcomeFlag: r.OutcomeFlag, description: r.Description, confirmText: r.ConfirmText,
+      successText: r.SuccessText,
+    });
+  }
+  for (const id of ['dojo', 'notice_board', 'workshop', 'storage', 'inn', 'gate', 'bridge', 'clock', 'cracked_wall']) {
+    if (!ids.has(id)) fail(`Config/WorldInteractable.csv：缺少 M3 功能点 "${id}"`);
+  }
+  return result;
+}
+
+function buildWorldRoutes(areas, interactables) {
+  const rows = loadTable('WorldRoute.csv', WORLD_ROUTE_HEAD);
+  const result = [];
+  const ids = new Set();
+  const areaIds = new Set(areas.map((area) => area.id));
+  const knownFlags = new Set(interactables.flatMap((row) => [row.outcomeFlag, row.requirementFlag]).filter(Boolean));
+  for (const r of rows) {
+    const ctx = `Config/WorldRoute.csv 第 ${r.__line} 行`;
+    if (!r.Id || ids.has(r.Id)) fail(`${ctx}：Id 不能为空或重复`);
+    ids.add(r.Id);
+    if (!areaIds.has(r.Area)) fail(`${ctx}：Area "${r.Area}" 不存在`);
+    const layer = toInt(r.Layer, `${ctx} Layer`);
+    if (layer < 1 || layer > 3) fail(`${ctx}：Layer 必须是 1~3`);
+    const requiredChoice = toEnum(r.RequiredChoice, WORLD_CHOICES, `${ctx} RequiredChoice`);
+    const mode = toEnum(r.Mode, WORLD_ROUTE_MODES, `${ctx} Mode`);
+    if (requiredChoice && !r.RequiredFlag) fail(`${ctx}：互斥路线缺少 RequiredFlag`);
+    if (r.RequiredFlag && !knownFlags.has(r.RequiredFlag)) fail(`${ctx}：RequiredFlag 没有世界交互来源`);
+    if (r.EntryFlag && !knownFlags.has(r.EntryFlag)) fail(`${ctx}：EntryFlag 没有世界交互来源`);
+    if (mode !== 'standard' && !requiredChoice) fail(`${ctx}：特殊路线必须声明互斥修复选择`);
+    if (!r.Name || !r.Description || !r.SuccessText) fail(`${ctx}：Name / Description / SuccessText 不能为空`);
+    result.push({
+      id: r.Id, area: r.Area, name: r.Name, layer, requiredChoice,
+      requiredFlag: r.RequiredFlag, entryFlag: r.EntryFlag, mode,
+      description: r.Description, successText: r.SuccessText,
+    });
+  }
+  if (!result.some((row) => row.mode === 'boss_direct') ||
+      !result.some((row) => row.mode === 'boss_bell')) {
+    fail('Config/WorldRoute.csv：必须同时定义修桥直达与修钟敲铃两条首领路线');
+  }
+  return result;
+}
+
 /* ============================ 汇总导出 ============================ */
 
 function buildConfig() {
@@ -690,6 +820,9 @@ function buildConfig() {
   const enhancements = buildEnhancements(items);
   const dungeons = buildDungeons(progression, recipes, enhancements);
   const dropTable = buildDrops(dungeons, items);
+  const worldAreas = buildWorldAreas();
+  const worldInteractables = buildWorldInteractables(worldAreas, items);
+  const worldRoutes = buildWorldRoutes(worldAreas, worldInteractables);
 
   // 引用完整性：段引用的 Anim 必须存在；段 id 在技能内唯一
   for (const skillId of Object.keys(skills)) {
@@ -756,6 +889,7 @@ function buildConfig() {
   return {
     animations, skills, enemies, enemyAttacks,
     progression, items, recipes, modifiers, dropTable, dungeons, enhancements,
+    worldAreas, worldInteractables, worldRoutes,
   };
 }
 
@@ -793,6 +927,9 @@ function main() {
     dropTable: config.dropTable,
     dungeons: config.dungeons,
     enhancements: config.enhancements,
+    worldAreas: config.worldAreas,
+    worldInteractables: config.worldInteractables,
+    worldRoutes: config.worldRoutes,
   }, null, 2) + '\n';
 
   const animCount = Object.keys(config.animations).length;
@@ -805,9 +942,10 @@ function main() {
   const enemyCount = Object.keys(config.enemies).length;
   const enemyAttackCount = Object.keys(config.enemyAttacks).length;
   const equipmentCount = config.items.filter((item) => item.kind === 'equipment').length;
+  const worldCount = `区域 ${config.worldAreas.length} 个 / 交互 ${config.worldInteractables.length} 个 / 路线 ${config.worldRoutes.length} 条`;
 
   if (CHECK_ONLY) {
-    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条 / 等级 ${config.progression.length} 条 / 装备 ${equipmentCount} 件 / 配方 ${config.recipes.length} 条 / 强化 ${config.enhancements.length} 段`);
+    console.log(`✓ 校验通过：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条 / 等级 ${config.progression.length} 条 / 装备 ${equipmentCount} 件 / 配方 ${config.recipes.length} 条 / 强化 ${config.enhancements.length} 段 / ${worldCount}`);
     return;
   }
 
@@ -822,7 +960,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条 / 等级 ${config.progression.length} 条 / 装备 ${equipmentCount} 件 / 配方 ${config.recipes.length} 条 / 强化 ${config.enhancements.length} 段`);
+  console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条 / 敌人 ${enemyCount} 条 / 招式 ${enemyAttackCount} 条 / 等级 ${config.progression.length} 条 / 装备 ${equipmentCount} 件 / 配方 ${config.recipes.length} 条 / 强化 ${config.enhancements.length} 段 / ${worldCount}`);
   console.log('→ prototype/data/config.json（工具/服务端用）');
   console.log('→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）');
   console.log('→ Assets/Data/CombatConfig.json（Unity TextAsset）');

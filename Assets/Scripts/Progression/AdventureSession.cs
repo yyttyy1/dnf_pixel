@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using DnfPixel.Combat;
+using DnfPixel.World;
 
 namespace DnfPixel.Progression
 {
@@ -10,9 +11,11 @@ namespace DnfPixel.Progression
         private readonly CombatConfig combatConfig;
         private readonly ProgressionService progression;
         private readonly bool enableEnemyAi;
+        private readonly WorldService world;
         private readonly Queue<CombatEvent> combatEvents = new Queue<CombatEvent>();
         private long encounterSeed;
         private bool roomRewardHandled, roomRewardBlocked;
+        private bool worldRouteCompleted;
         private string pendingRequestId;
         private int pendingRoom, observedRoom;
 
@@ -24,12 +27,19 @@ namespace DnfPixel.Progression
         public string LastMessage { get; private set; } = "";
         public RewardSummary LastReward { get; private set; }
         public int? UnlockedNextLayer { get; private set; }
+        public bool WorldBoss { get; private set; }
+        public bool BellAvailable { get; private set; }
+        public bool HiddenEventResolved { get; private set; }
+        public string WorldRouteId { get; private set; } = "";
+        public string WorldAreaId { get; private set; } = "";
 
-        public AdventureSession(CombatConfig config, ProgressionService service, bool enableEnemyAi = true)
+        public AdventureSession(CombatConfig config, ProgressionService service, bool enableEnemyAi = true,
+            WorldService world = null)
         {
             combatConfig = config ?? throw new ArgumentNullException(nameof(config));
             progression = service ?? throw new ArgumentNullException(nameof(service));
             this.enableEnemyAi = enableEnemyAi;
+            this.world = world;
         }
 
         public bool Enter(int layer, out string message)
@@ -43,9 +53,48 @@ namespace DnfPixel.Progression
             Completed = GateReached = roomRewardHandled = roomRewardBlocked = false;
             LastReward = null;
             UnlockedNextLayer = null;
+            WorldBoss = false;
+            BellAvailable = false;
+            HiddenEventResolved = false;
+            WorldRouteId = "";
+            WorldAreaId = "";
+            worldRouteCompleted = false;
             combatEvents.Clear();
             LastMessage = $"进入第 {layer} 层";
             message = LastMessage;
+            return true;
+        }
+
+        public bool EnterWorldRoute(WorldRouteDefinition route, out string message)
+        {
+            if (world == null) { message = "世界规则未接入"; return false; }
+            if (!world.CanUseRoute(route, out message)) return false;
+            encounterSeed = progression.NextEncounterSeed(route.layer);
+            Battle = new BattleSimulation(combatConfig, enableEnemyAi, progression.CreateBuild());
+            Battle.StartRoom(route.layer - 1);
+            observedRoom = Battle.Room;
+            Active = true;
+            Completed = GateReached = roomRewardHandled = roomRewardBlocked = false;
+            LastReward = null;
+            UnlockedNextLayer = null;
+            combatEvents.Clear();
+            WorldBoss = route.mode != "standard";
+            BellAvailable = route.mode == "boss_bell";
+            HiddenEventResolved = world.HasEvent(WorldService.HiddenEventId);
+            WorldRouteId = route.id;
+            WorldAreaId = route.area;
+            worldRouteCompleted = false;
+            LastMessage = route.description;
+            message = LastMessage;
+            return true;
+        }
+
+        public bool UseBell()
+        {
+            if (!Active || Completed || GateReached || !WorldBoss || !BellAvailable || Battle == null) return false;
+            if (!Battle.RingBell()) return false;
+            BellAvailable = false;
+            LastMessage = "钟声穿过旧门：守门人的招式被打断并露出破绽";
             return true;
         }
 
@@ -64,6 +113,16 @@ namespace DnfPixel.Progression
                 combatEvents.Enqueue(item);
                 if (item.Type == CombatEventType.RoomCleared && !roomRewardHandled)
                     ResolveRoomClear(Battle.Room);
+                if (item.Type == CombatEventType.WallStunned && WorldBoss &&
+                    Battle.Room == BattleSimulation.RoomCount - 1 && !HiddenEventResolved && world != null)
+                {
+                    var hidden = world.DiscoverHiddenEvent($"hidden:{encounterSeed}:{Battle.Room}");
+                    if (hidden.Ok || hidden.Code == WorldCode.AlreadyResolved)
+                    {
+                        HiddenEventResolved = true;
+                        LastMessage = hidden.Message;
+                    }
+                }
                 if (item.Type == CombatEventType.Victory)
                 {
                     Completed = true;
@@ -106,6 +165,10 @@ namespace DnfPixel.Progression
             observedRoom = Battle.Room;
             pendingRequestId = null;
             GateReached = false;
+            if (WorldBoss)
+                BellAvailable = WorldRouteId.Length > 0 && world != null &&
+                    world.Route(WorldRouteId).mode == "boss_bell" &&
+                    !world.State.claimedWorldRewards.Contains("route:" + WorldRouteId);
             LastMessage = $"只重练第 {Battle.Room + 1} 层；没有删除或改写角色进度";
             return true;
         }
@@ -150,6 +213,17 @@ namespace DnfPixel.Progression
             {
                 string ignored;
                 if (progression.CanEnterLayer(nextLayer, out ignored)) UnlockedNextLayer = nextLayer;
+            }
+            if (WorldBoss && !worldRouteCompleted && world != null)
+            {
+                var route = world.CompleteRoute(WorldRouteId, $"route:{encounterSeed}:{pendingRoom + 1}",
+                    HiddenEventResolved || world.HasEvent(WorldService.HiddenEventId));
+                if (route.Ok || route.Code == WorldCode.AlreadyResolved)
+                {
+                    worldRouteCompleted = true;
+                    LastMessage += "；" + route.Message;
+                }
+                else LastMessage += "；路线状态待重试：" + route.Message;
             }
         }
 

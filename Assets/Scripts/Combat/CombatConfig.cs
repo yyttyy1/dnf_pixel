@@ -1,4 +1,5 @@
 using System;
+using DnfPixel.World;
 
 namespace DnfPixel.Combat
 {
@@ -17,6 +18,9 @@ namespace DnfPixel.Combat
         public DropTableEntry[] dropTable;
         public DungeonRoomDefinition[] dungeons;
         public EnhancementDefinition[] enhancements;
+        public WorldAreaDefinition[] worldAreas;
+        public WorldInteractableDefinition[] worldInteractables;
+        public WorldRouteDefinition[] worldRoutes;
 
         public AnimationData Animation(string id)
         {

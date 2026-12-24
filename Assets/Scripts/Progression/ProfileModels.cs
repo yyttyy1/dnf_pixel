@@ -75,6 +75,43 @@ namespace DnfPixel.Progression
     }
 
     [Serializable]
+    public sealed class FacilityState
+    {
+        public string id, state;
+
+        public FacilityState Clone() => new FacilityState { id = id, state = state };
+    }
+
+    [Serializable]
+    public sealed class WorldState
+    {
+        public string landmarkChoice = "unselected";
+        public string questStage = "arrival";
+        public List<string> worldFlags = new List<string>();
+        public List<string> openedRoutes = new List<string>();
+        public List<string> teleports = new List<string>();
+        public List<string> discoveredEvents = new List<string>();
+        public List<string> claimedWorldRewards = new List<string>();
+        public List<FacilityState> facilities = new List<FacilityState>();
+
+        public WorldState Clone()
+        {
+            var copy = new WorldState {
+                landmarkChoice = landmarkChoice,
+                questStage = questStage,
+            };
+            copy.worldFlags.AddRange(worldFlags ?? new List<string>());
+            copy.openedRoutes.AddRange(openedRoutes ?? new List<string>());
+            copy.teleports.AddRange(teleports ?? new List<string>());
+            copy.discoveredEvents.AddRange(discoveredEvents ?? new List<string>());
+            copy.claimedWorldRewards.AddRange(claimedWorldRewards ?? new List<string>());
+            foreach (var facility in facilities ?? new List<FacilityState>())
+                copy.facilities.Add(facility.Clone());
+            return copy;
+        }
+    }
+
+    [Serializable]
     public sealed class GameProfile
     {
         public string classId = "swordsman";
@@ -93,6 +130,7 @@ namespace DnfPixel.Progression
         public List<string> claimedRewards = new List<string>();
         public List<string> processedRequestIds = new List<string>();
         public List<EquipmentPreset> presets = new List<EquipmentPreset>();
+        public WorldState world = new WorldState();
 
         public GameProfile Clone()
         {
@@ -111,6 +149,7 @@ namespace DnfPixel.Progression
             foreach (var recipe in recipes ?? new List<RecipeMark>())
                 copy.recipes.Add(new RecipeMark { recipeId = recipe.recipeId, outputInstanceId = recipe.outputInstanceId });
             foreach (var preset in presets ?? new List<EquipmentPreset>()) copy.presets.Add(preset.Clone());
+            copy.world = world == null ? new WorldState() : world.Clone();
             return copy;
         }
     }

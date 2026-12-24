@@ -60,19 +60,19 @@ namespace DnfPixel.Combat
 
     public readonly struct CombatCommand
     {
-        public readonly int Horizontal, Depth, Aim;
-        public readonly bool BasicAttack, Chase, Break, Guard;
+        public readonly int Horizontal, Depth;
+        public readonly bool BasicAttack, Chase, Break, Guard, Jump;
 
         public CombatCommand(int horizontal = 0, int depth = 0, bool basicAttack = false,
-            bool chase = false, bool @break = false, bool guard = false, int aim = 0)
+            bool chase = false, bool @break = false, bool guard = false, bool jump = false)
         {
             Horizontal = Math.Sign(horizontal);
             Depth = Math.Sign(depth);
-            Aim = Math.Sign(aim);
             BasicAttack = basicAttack;
             Chase = chase;
             Break = @break;
             Guard = guard;
+            Jump = jump;
         }
     }
 

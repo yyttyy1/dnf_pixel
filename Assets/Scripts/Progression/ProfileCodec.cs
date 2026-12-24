@@ -28,6 +28,7 @@ namespace DnfPixel.Progression
                 + ",\"materials\":" + Materials(profile.materials)
                 + ",\"recipes\":" + Recipes(profile.recipes)
                 + ",\"presets\":" + Presets(profile.presets)
+                + ",\"world\":" + World(profile.world)
                 + "}";
         }
 
@@ -42,9 +43,33 @@ namespace DnfPixel.Progression
                 + ",\"materials\":" + Materials(profile.materials) + "}";
         }
 
+        public static string EncodeLegacyV1(GameProfile profile)
+        {
+            if (profile == null) throw new ArgumentNullException(nameof(profile));
+            return "{"
+                + "\"classId\":" + SaveJson.Quote(profile.classId)
+                + ",\"level\":" + SaveJson.Number(profile.level)
+                + ",\"experience\":" + SaveJson.Number(profile.experience)
+                + ",\"gold\":" + SaveJson.Number(profile.gold)
+                + ",\"seed\":" + SaveJson.Number(profile.seed)
+                + ",\"encounterCounter\":" + SaveJson.Number(profile.encounterCounter)
+                + ",\"itemSequence\":" + SaveJson.Number(profile.itemSequence)
+                + ",\"activePresetId\":" + SaveJson.Quote(profile.activePresetId)
+                + ",\"skills\":" + Strings(profile.unlockedSkills)
+                + ",\"features\":" + Strings(profile.unlockedFeatures)
+                + ",\"claimedRewards\":" + Strings(profile.claimedRewards)
+                + ",\"processedRequests\":" + Strings(profile.processedRequestIds)
+                + ",\"inventory\":" + Instances(profile.inventory)
+                + ",\"materials\":" + Materials(profile.materials)
+                + ",\"recipes\":" + Recipes(profile.recipes)
+                + ",\"presets\":" + Presets(profile.presets)
+                + "}";
+        }
+
         public static GameProfile Decode(string payload, int version)
         {
-            if (version != 0 && version != 1) throw new ArgumentException($"Unsupported save version: {version}");
+            if (version != 0 && version != 1 && version != 2)
+                throw new ArgumentException($"Unsupported save version: {version}");
             var root = SaveJson.Parse(payload) as Dictionary<string, object>;
             if (root == null) throw new ArgumentException("Save payload must be an object");
             if (version == 0) return DecodeV0(root);
@@ -67,6 +92,7 @@ namespace DnfPixel.Progression
             profile.materials = RequiredMaterials(root, "materials");
             profile.recipes = RequiredRecipes(root, "recipes");
             profile.presets = RequiredPresets(root, "presets");
+            if (version >= 2) profile.world = RequiredWorld(root, "world");
             Validate(profile);
             return profile;
         }
@@ -106,7 +132,8 @@ namespace DnfPixel.Progression
                 throw new ArgumentException("Negative profile counter");
             if (profile.unlockedSkills == null || profile.unlockedFeatures == null ||
                 profile.inventory == null || profile.materials == null || profile.recipes == null ||
-                profile.claimedRewards == null || profile.processedRequestIds == null || profile.presets == null)
+                profile.claimedRewards == null || profile.processedRequestIds == null || profile.presets == null ||
+                profile.world == null)
                 throw new ArgumentException("Missing profile collection");
             Unique(profile.unlockedSkills, "skill");
             Unique(profile.unlockedFeatures, "feature");
@@ -135,6 +162,30 @@ namespace DnfPixel.Progression
                 if (preset == null || string.IsNullOrEmpty(preset.id) || !presetIds.Add(preset.id))
                     throw new ArgumentException("Invalid equipment preset");
             if (!presetIds.Contains(profile.activePresetId)) throw new ArgumentException("Active preset is missing");
+            ValidateWorld(profile.world);
+        }
+
+        private static void ValidateWorld(WorldState world)
+        {
+            if (world.landmarkChoice != "unselected" && world.landmarkChoice != "bridge" &&
+                world.landmarkChoice != "clock")
+                throw new ArgumentException("Invalid landmark choice");
+            if (string.IsNullOrEmpty(world.questStage)) throw new ArgumentException("Missing quest stage");
+            if (world.worldFlags == null || world.openedRoutes == null || world.teleports == null ||
+                world.discoveredEvents == null || world.claimedWorldRewards == null ||
+                world.facilities == null) throw new ArgumentException("Missing world collection");
+            Unique(world.worldFlags, "world flag");
+            Unique(world.openedRoutes, "opened route");
+            Unique(world.teleports, "teleport");
+            Unique(world.discoveredEvents, "discovered event");
+            Unique(world.claimedWorldRewards, "world reward");
+            var facilityIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var facility in world.facilities)
+            {
+                if (facility == null || string.IsNullOrEmpty(facility.id) ||
+                    string.IsNullOrEmpty(facility.state) || !facilityIds.Add(facility.id))
+                    throw new ArgumentException("Invalid facility state");
+            }
         }
 
         private static void Unique(List<string> values, string label)
@@ -190,6 +241,22 @@ namespace DnfPixel.Progression
                     + ",\"boots\":" + SaveJson.Quote(item.boots)
                     + ",\"accessory\":" + SaveJson.Quote(item.accessory) + "}");
             return "[" + string.Join(",", parts) + "]";
+        }
+
+        private static string World(WorldState world)
+        {
+            var facilities = new List<string>();
+            foreach (var item in world.facilities)
+                facilities.Add("{\"id\":" + SaveJson.Quote(item.id)
+                    + ",\"state\":" + SaveJson.Quote(item.state) + "}");
+            return "{\"landmarkChoice\":" + SaveJson.Quote(world.landmarkChoice)
+                + ",\"questStage\":" + SaveJson.Quote(world.questStage)
+                + ",\"worldFlags\":" + Strings(world.worldFlags)
+                + ",\"openedRoutes\":" + Strings(world.openedRoutes)
+                + ",\"teleports\":" + Strings(world.teleports)
+                + ",\"discoveredEvents\":" + Strings(world.discoveredEvents)
+                + ",\"claimedWorldRewards\":" + Strings(world.claimedWorldRewards)
+                + ",\"facilities\":[" + string.Join(",", facilities) + "]}";
         }
 
         private static Dictionary<string, object> Object(object value, string name)
@@ -300,11 +367,34 @@ namespace DnfPixel.Progression
             }
             return result;
         }
+
+        private static WorldState RequiredWorld(Dictionary<string, object> root, string name)
+        {
+            var row = Object(Required(root, name), name);
+            var result = new WorldState {
+                landmarkChoice = RequiredString(row, "landmarkChoice"),
+                questStage = RequiredString(row, "questStage"),
+                worldFlags = RequiredStrings(row, "worldFlags"),
+                openedRoutes = RequiredStrings(row, "openedRoutes"),
+                teleports = RequiredStrings(row, "teleports"),
+                discoveredEvents = RequiredStrings(row, "discoveredEvents"),
+                claimedWorldRewards = RequiredStrings(row, "claimedWorldRewards"),
+            };
+            foreach (var value in Array(row, "facilities"))
+            {
+                var facility = Object(value, "facility");
+                result.facilities.Add(new FacilityState {
+                    id = RequiredString(facility, "id"),
+                    state = RequiredString(facility, "state"),
+                });
+            }
+            return result;
+        }
     }
 
     public static class SaveEnvelope
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
         public const string Format = "dnf_pixel_save";
 
         public static string Create(string payload, int version)

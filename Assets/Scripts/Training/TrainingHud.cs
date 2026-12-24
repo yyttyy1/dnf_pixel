@@ -1,4 +1,5 @@
 using System;
+using DnfPixel.Input;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -24,10 +25,13 @@ namespace DnfPixel.Training
         private readonly TargetInfo[] targets = new TargetInfo[2];
         private readonly GameObject intermission, warning, result, resume, retry;
         private readonly Text wave, timer, hits, pauseKey, soundKey, title, resultTime, resultHits;
+        private readonly Text[] directionKeys = new Text[4];
+        private readonly Text basicKey, pauseKeyBinding, retryKeyBinding, muteKeyBinding;
+        private readonly Text resumeKeyBinding, resultRetryKeyBinding;
         private readonly RawImage accent;
         private int lastSecond = -1, lastHits = -1;
 
-        public TrainingHud(Sprite portrait, Camera camera)
+        public TrainingHud(Sprite portrait, Camera camera, InputProfile input)
         {
             font = Font.CreateDynamicFontFromOSFont(new[] {
                 "Microsoft YaHei", "Microsoft YaHei UI", "SimHei", "PingFang SC", "Noto Sans CJK SC", "Arial"
@@ -92,18 +96,26 @@ namespace DnfPixel.Training
 
             Fill(stage, 0, 611, Width, 61, Shadow);
             Fill(stage, 0, 611, Width, 2, Brass);
-            Key(stage, 212, 626, 30, "W");
-            Key(stage, 246, 626, 30, "A");
-            Key(stage, 280, 626, 30, "S");
-            Key(stage, 314, 626, 30, "D");
+            directionKeys[0] = Key(stage, 212, 626, 30,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveUp)));
+            directionKeys[1] = Key(stage, 246, 626, 30,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveLeft)));
+            directionKeys[2] = Key(stage, 280, 626, 30,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveDown)));
+            directionKeys[3] = Key(stage, 314, 626, 30,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveRight)));
             Label(stage, 350, 625, 51, 34, "走位", 19, Ivory);
-            Key(stage, 448, 626, 32, "J");
+            basicKey = Key(stage, 448, 626, 32,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.BasicAttack)));
             Label(stage, 486, 625, 51, 34, "出剑", 19, Ivory);
-            Key(stage, 584, 626, 52, "Esc");
+            pauseKeyBinding = Key(stage, 584, 626, 52,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.Pause)));
             pauseKey = Label(stage, 642, 625, 51, 34, "暂停", 19, Ivory);
-            Key(stage, 740, 626, 32, "R");
+            retryKeyBinding = Key(stage, 740, 626, 32,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.Retry)));
             Label(stage, 778, 625, 51, 34, "重练", 19, Ivory);
-            Key(stage, 876, 626, 32, "M");
+            muteKeyBinding = Key(stage, 876, 626, 32,
+                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.Mute)));
             soundKey = Label(stage, 914, 625, 79, 34, "音效 开", 19, Jade);
 
             var overlay = Fill(stage, 0, 0, Width, Height, new Color32(14, 11, 28, 165)).rectTransform;
@@ -116,11 +128,11 @@ namespace DnfPixel.Training
             Fill(overlay, Center - 164, 363, 328, 2, Brass);
             var continueBox = Box(overlay, "Resume", Center - 122, 390, 108, 34);
             resume = continueBox.gameObject;
-            Key(continueBox, 0, 0, 52, "Esc");
+            resumeKeyBinding = Key(continueBox, 0, 0, 52, "");
             Label(continueBox, 58, -1, 50, 34, "继续", 19, Ivory);
             var retryBox = Box(overlay, "Retry", Center - 45, 390, 90, 34);
             retry = retryBox.gameObject;
-            Key(retryBox, 0, 0, 32, "R");
+            resultRetryKeyBinding = Key(retryBox, 0, 0, 32, "");
             Label(retryBox, 38, -1, 50, 34, "重练", 19, Ivory);
         }
 
@@ -130,8 +142,20 @@ namespace DnfPixel.Training
             if (font) Object.Destroy(font);
         }
 
-        public void Draw(TrainingRoom room, bool paused, bool muted)
+        public void Draw(TrainingRoom room, bool paused, bool muted,
+            InputProfile input, InputRouter router)
         {
+            directionKeys[0].text = router.KeyLabel(InputActionId.MoveUp);
+            directionKeys[1].text = router.KeyLabel(InputActionId.MoveLeft);
+            directionKeys[2].text = router.KeyLabel(InputActionId.MoveDown);
+            directionKeys[3].text = router.KeyLabel(InputActionId.MoveRight);
+            basicKey.text = router.KeyLabel(InputActionId.BasicAttack);
+            pauseKeyBinding.text = router.KeyLabel(InputActionId.Pause);
+            retryKeyBinding.text = router.KeyLabel(InputActionId.Retry);
+            muteKeyBinding.text = router.KeyLabel(InputActionId.Mute);
+            resumeKeyBinding.text = router.KeyLabel(InputActionId.Pause);
+            resultRetryKeyBinding.text = router.KeyLabel(InputActionId.Retry);
+
             for (int i = 0; i < targets.Length; i++) targets[i].Draw(i < room.Targets.Length ? room.Targets[i] : null);
             for (int i = 0; i < hearts.Length; i++) hearts[i].SetActive(i < room.Hearts);
             int seconds = (int)(room.ElapsedMs / 1000);
@@ -216,12 +240,12 @@ namespace DnfPixel.Training
             if (full) Fill(parent, x + 4, y + 4, 6, 3, Ivory);
         }
 
-        private void Key(Transform parent, int x, int y, int w, string key)
+        private Text Key(Transform parent, int x, int y, int w, string key)
         {
             Fill(parent, x, y + 2, w, 30, Brass);
             Fill(parent, x + 2, y, w - 4, 29, Ivory);
             Fill(parent, x, y + 2, w, 25, Ivory);
-            Label(parent, x, y - 1, w, 30, key, 17, Ink, true);
+            return Label(parent, x, y - 1, w, 30, key, 17, Ink, true);
         }
 
         private static void Panel(Transform parent, int x, int y, int w, int h)

@@ -1,0 +1,4 @@
+Id,Area,Name,Layer,RequiredChoice,RequiredFlag,EntryFlag,Mode,Description,SuccessText
+mountain_trial,mountain_road,山道·巡山偶与试炼,1,,,,standard,当前山道普通试炼仍按 M2 等级与装备门槛进入。,山道试炼已推进，回镇不要求重打普通房。
+sentry_route,mountain_road,哨塔侧路·守门人,3,bridge,world.choice.bridge,world.choice.bridge,boss_direct,断桥接通后可绕过前两场普通遭遇，直接进入同一场守门人首领战。,哨塔侧路已经走通；回镇传送点保留，首领不重复结算。
+bell_gate,old_tower,钟楼旧门·守门人,3,clock,world.choice.clock,world.choice.clock,boss_bell,旧门后仍是同一位守门人；战斗中按交互键可敲一次铃打断当前招式。,钟楼旧门已经走通；铜铃只在本房生效，不提供永久攻击垄断。

@@ -1,5 +1,6 @@
 using DnfPixel.Audio;
 using DnfPixel.Combat;
+using DnfPixel.Input;
 using UnityEngine;
 
 namespace DnfPixel.Training
@@ -16,21 +17,35 @@ namespace DnfPixel.Training
         private TrainingView view;
         private TrainingHud hud;
         private TrainingAudio sound;
+        private InputRouter input;
+        private KeyBindingOverlay keyBindings;
         private Camera stageCamera;
         private float lagMs;
         private bool attackQueued;
-        private int aim;
         public TrainingRoom Room { get; private set; }
         public bool Paused { get; private set; }
+
+        public void OpenInputSettings()
+        {
+            if (keyBindings != null) keyBindings.OpenSettings();
+        }
 
         private void Awake()
         {
             stageCamera = GetComponent<Camera>();
             Room = new TrainingRoom(JsonUtility.FromJson<CombatConfig>(combatConfig.text));
+            input = new InputRouter(new InputSettingsStore(ArgumentAfter("-input-settings-path")));
+            keyBindings = gameObject.AddComponent<KeyBindingOverlay>();
+            keyBindings.Initialize(input);
+            keyBindings.Opened += () => SetPaused(true);
+            input.Changed += Draw;
+            if (input.RecoveredFromInvalid) Debug.LogWarning("DnfPixel input: " + input.StatusMessage);
             sound = gameObject.AddComponent<TrainingAudio>();
             view = new TrainingView(heroPrefab, backdrop, dummy, actionFrames);
-            hud = new TrainingHud(view.Portrait, stageCamera);
+            hud = new TrainingHud(view.Portrait, stageCamera, input.Profile);
             FitCamera();
+            if (!string.IsNullOrEmpty(ArgumentAfter("-open-input-settings")))
+                keyBindings.OpenSettings();
             Draw();
         }
 
@@ -40,59 +55,72 @@ namespace DnfPixel.Training
                 TrainingRoom.Width / stageCamera.aspect) / (2 * TrainingView.PixelsPerUnit);
         }
 
-        private static int Key(KeyCode a, KeyCode b) => Input.GetKey(a) || Input.GetKey(b) ? 1 : 0;
+        private static string ArgumentAfter(string flag)
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            for (int i = 0; i + 1 < args.Length; i++)
+                if (args[i] == flag) return args[i + 1];
+            return null;
+        }
 
         private void Update()
         {
             FitCamera();
-            if (Input.GetKeyDown(KeyCode.M))
+            if (keyBindings.IsOpen) return;
+
+            input.Poll();
+            if (input.IsPressed(InputActionId.Mute))
             {
                 sound.Muted = !sound.Muted;
-                hud.Draw(Room, Paused, sound.Muted);
+                input.Consume(InputActionId.Mute);
+                Draw();
             }
-            if (Input.GetKeyDown(KeyCode.R))
+            if (input.IsPressed(InputActionId.Retry))
             {
                 Room.Reset();
                 SetPaused(false);
                 return;
             }
-            if (Input.GetKeyDown(KeyCode.Escape) && !Room.Finished) SetPaused(!Paused);
-            if (Room.Finished || Paused) return;
-
-            int x = Key(KeyCode.D, KeyCode.RightArrow) - Key(KeyCode.A, KeyCode.LeftArrow);
-            int y = Key(KeyCode.S, KeyCode.DownArrow) - Key(KeyCode.W, KeyCode.UpArrow);
-            bool click = Input.GetMouseButtonDown(0);
-            if (Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Space) || click)
+            if (input.IsPressed(InputActionId.Pause) && !Room.Finished) SetPaused(!Paused);
+            if (Room.Finished || Paused)
             {
-                attackQueued = true;
-                float cursor = stageCamera.ScreenToWorldPoint(Input.mousePosition).x;
-                aim = click ? (cursor < TrainingView.Position(Room.X, Room.Y).x ? -1 : 1)
-                    : x != 0 ? x : Room.Facing;
+                input.ClearUnconsumed();
+                Draw();
+                return;
             }
+
+            int x = input.Axis(InputActionId.MoveLeft, InputActionId.MoveRight);
+            int y = input.Axis(InputActionId.MoveUp, InputActionId.MoveDown);
+            attackQueued = input.IsPressed(InputActionId.BasicAttack);
 
             // 帧间锁存短按；卡顿时限制追帧数，防止切回窗口后战斗快进。
             lagMs += Mathf.Min(Time.unscaledDeltaTime * 1000, 100);
+            int ticks = 0;
             while (lagMs >= TrainingRoom.TickMs)
             {
                 var oldPhase = Room.Phase;
                 string oldSegment = Room.Skill.SegmentId;
                 int hits = Room.Hits, hearts = Room.Hearts;
-                Room.Tick(new PlayerCommand(x, y, attackQueued, aim));
+                Room.Tick(new PlayerCommand(x, y, attackQueued));
                 attackQueued = false;
+                ticks++;
                 lagMs -= TrainingRoom.TickMs;
                 if (Room.Skill.SegmentId == "strike" && oldSegment != "strike") sound.Swing();
                 if (hits != Room.Hits || hearts != Room.Hearts) sound.Hit();
                 if (oldPhase == RoomPhase.Fighting && (Room.Phase == RoomPhase.Intermission || Room.Phase == RoomPhase.Cleared))
                     sound.ClearRoom();
             }
+            if (ticks > 0) input.ClearUnconsumed();
             Draw();
         }
 
         private void SetPaused(bool value)
         {
             Paused = value;
+            keyBindings.ShowPauseLauncher = value && !Room.Finished;
             lagMs = 0;
             attackQueued = false;
+            input.ClearUnconsumed();
             sound.StopAll();
             Draw();
         }
@@ -105,11 +133,12 @@ namespace DnfPixel.Training
         private void Draw()
         {
             view.Draw(Room, Paused || Room.Finished);
-            hud.Draw(Room, Paused, sound.Muted);
+            hud.Draw(Room, Paused, sound.Muted, input.Profile, input);
         }
 
         private void OnDestroy()
         {
+            if (input != null) input.Changed -= Draw;
             hud?.Dispose();
             view?.Dispose();
         }

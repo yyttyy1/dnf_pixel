@@ -149,7 +149,7 @@ M2 七张表与战斗六表一起接受全量校验；任一引用、唯一性�
 当前 M2 数据：
 
 - `CharacterProgression.csv`：完整 Lv.1–10；基础生命 100→240、MP 100→175、攻击 10→30。Lv.2 解锁饰品槽，Lv.3 解锁暮铁长剑配方，Lv.5 解锁灰铸胸甲配方。
-- `Item.csv`：11 件装备与 3 种材料。四类槽位均有小样；普通/稀有/史诗三档可测试。巡林人短刃提高普攻回蓝，暮铁长剑在追斩命中时返冷却，断门锋与守势徽记强化精准格挡后的下一次破势，逐风战靴降低冷却但增加承伤并减少生命。
+- `Item.csv`：11 件装备与 4 种材料。四类槽位均有小样；普通/稀有/史诗三档可测试。M3 新增 `bell_cord`（暮铃铜丝绳）作为两条修复路线共享的首通保底关键材料。
 - `Recipe.csv`：暮铁长剑、灰铸胸甲、逐风战靴三条一次性配方。
 - `Modifier.csv`：普攻回蓝（含高血条件）、追斩返冷却、精准格挡后破势、牺牲防御换冷却七项固定规则。
 - `DropTable.csv`：三层均有确定性经验、推进材料和仅一次随机池；第一、二层保底合计正好到达 Lv.3，且足以制作暮铁长剑并强化到 +1。
@@ -157,6 +157,18 @@ M2 七张表与战斗六表一起接受全量校验；任一引用、唯一性�
 - `Enhancement.csv`：+0→+1 必成，+1→+2 为 75%，+2→+3 为 50%；每级成本、攻击增量与成功率均从表读取，失败只消耗当次材料。
 
 导表 `--check` 当前统计应包含：等级 10、装备 11、配方 3、强化 3 段。
+
+## M3 世界表
+
+M3 再增加三张源表，并与战斗、成长表一起全量校验；引用不存在、坐标越界、互斥路线缺少来源或修复材料类型错误都会阻止导出覆盖。
+
+| 表 | 字段 | 约束与用途 |
+| --- | --- | --- |
+| `WorldArea.csv` | `Id,Name,Palette,Description,Bounds,EntryX,EntryY,Backdrop` | `Bounds=minX\|minY\|maxX\|maxY`；入口必须在边界内；M3 必须包含 `dusk_town`、`mountain_road`、`old_tower`。 |
+| `WorldInteractable.csv` | `Id,Area,Kind,Name,X,Y,Prompt,RequirementKind,RequirementValue,RequirementAmount,RequirementFlag,OutcomeKind,OutcomeValue,OutcomeFlag,Description,ConfirmText,SuccessText` | `Kind=facility/repair/clue/npc`；需求 `none/item/flag/level`；结果 `panel/rest/repair/clue/none`；修复必须消耗 material，且结果只能为 `bridge/clock`。 |
+| `WorldRoute.csv` | `Id,Area,Name,Layer,RequiredChoice,RequiredFlag,EntryFlag,Mode,Description,SuccessText` | `RequiredChoice` 为空、`bridge` 或 `clock`；模式 `standard/boss_direct/boss_bell`；必须同时有修桥直达与修钟敲铃两种首领路线。 |
+
+当前 M3 数据为 3 个区域、9 个交互点和 3 条路线。六个城镇功能点为道场、公告栏、工坊、仓库、旅馆和山门；断桥/钟楼是互斥修复；塔下裂墙给出隐藏事件线索。`bell_cord` 在第一层首通保底 1 根，不依赖随机掉落。
 
 训练房继续只消费原有普攻数据；v0.2/M1 独立切片的 `BattleSimulation` 另外消费四项技能、MP/冷却、敌人移动与招式表。当前普攻仍在 200 + 140 × 0.35 = 249 ms 触发，未命中则没有顿帧。键盘出招锁定按键时朝向；鼠标左键锁定光标所在侧。
 

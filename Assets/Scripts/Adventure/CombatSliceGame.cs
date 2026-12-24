@@ -1,6 +1,7 @@
 using System.Collections;
 using DnfPixel.Audio;
 using DnfPixel.Combat;
+using DnfPixel.Input;
 using UnityEngine;
 
 namespace DnfPixel.Adventure
@@ -17,11 +18,16 @@ namespace DnfPixel.Adventure
         private CombatSliceView view;
         private CombatSliceHud hud;
         private CombatAudio sound;
+        private InputRouter input;
+        private KeyBindingOverlay keyBindings;
         private string capturePath;
         public BattleSimulation Battle { get; private set; }
         public bool Paused { get; private set; }
 
-        private static int Key(KeyCode a, KeyCode b) => Input.GetKey(a) || Input.GetKey(b) ? 1 : 0;
+        public void OpenInputSettings()
+        {
+            if (keyBindings != null) keyBindings.OpenSettings();
+        }
 
         public void Configure(TextAsset config, GameObject hero, Sprite stage, Sprite enemy)
         {
@@ -36,9 +42,15 @@ namespace DnfPixel.Adventure
             stageCamera = GetComponent<Camera>();
             var config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
             Battle = new BattleSimulation(config);
+            input = new InputRouter(new InputSettingsStore(ArgumentAfter("-input-settings-path")));
+            keyBindings = gameObject.AddComponent<KeyBindingOverlay>();
+            keyBindings.Initialize(input);
+            keyBindings.Opened += () => SetPaused(true);
+            input.Changed += Draw;
+            if (input.RecoveredFromInvalid) Debug.LogWarning("DnfPixel input: " + input.StatusMessage);
             sound = gameObject.AddComponent<CombatAudio>();
             view = new CombatSliceView(heroPrefab, backdrop, enemySprite);
-            hud = new CombatSliceHud(view.Portrait, stageCamera);
+            hud = new CombatSliceHud(view.Portrait, stageCamera, input.Profile);
             FitCamera();
             capturePath = ArgumentAfter("-capture-slice");
             if (!string.IsNullOrEmpty(capturePath))
@@ -52,6 +64,8 @@ namespace DnfPixel.Adventure
                     Battle.Tick(default);
                 }
             }
+            if (!string.IsNullOrEmpty(ArgumentAfter("-open-input-settings")))
+                keyBindings.OpenSettings();
             Draw();
             if (!string.IsNullOrEmpty(capturePath)) StartCoroutine(CaptureAndQuit());
         }
@@ -82,45 +96,50 @@ namespace DnfPixel.Adventure
         private void Update()
         {
             FitCamera();
-            if (Input.GetKeyDown(KeyCode.M))
+            if (keyBindings.IsOpen) return;
+
+            input.Poll();
+            if (input.IsPressed(InputActionId.Mute))
             {
                 sound.Muted = !sound.Muted;
+                input.Consume(InputActionId.Mute);
                 Draw();
             }
-            if (Input.GetKeyDown(KeyCode.R))
+            if (input.IsPressed(InputActionId.Retry))
             {
                 if (Battle.Phase == BattlePhase.Completed) Battle.ResetRun();
                 else Battle.RetryRoom();
                 SetPaused(false);
                 return;
             }
-            if (Input.GetKeyDown(KeyCode.Escape) && !Battle.Finished) SetPaused(!Paused);
-            if (Paused || Battle.Finished) return;
-
-            int x = Key(KeyCode.D, KeyCode.RightArrow) - Key(KeyCode.A, KeyCode.LeftArrow);
-            int y = Key(KeyCode.S, KeyCode.DownArrow) - Key(KeyCode.W, KeyCode.UpArrow);
-            bool click = Input.GetMouseButtonDown(0);
-            bool basic = Input.GetKeyDown(KeyCode.J) || Input.GetKeyDown(KeyCode.Space) || click;
-            bool chase = Input.GetKeyDown(KeyCode.K);
-            bool @break = Input.GetKeyDown(KeyCode.L);
-            bool guard = Input.GetKeyDown(KeyCode.I) || Input.GetKeyDown(KeyCode.RightShift);
-            int aim = 0;
-            if (click)
+            if (input.IsPressed(InputActionId.Pause) && !Battle.Finished)
             {
-                float cursor = stageCamera.ScreenToWorldPoint(Input.mousePosition).x;
-                aim = cursor < CombatSliceView.Position(Battle.X, Battle.Y).x ? -1 : 1;
+                SetPaused(!Paused);
+                return;
             }
-            else if (x != 0) aim = x;
-            else if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) aim = -1;
-            else if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) aim = 1;
+            if (Paused || Battle.Finished)
+            {
+                input.ClearUnconsumed();
+                Draw();
+                return;
+            }
+
+            int x = input.Axis(InputActionId.MoveLeft, InputActionId.MoveRight);
+            int y = input.Axis(InputActionId.MoveUp, InputActionId.MoveDown);
+            bool basic = input.IsPressed(InputActionId.BasicAttack);
+            bool jump = input.IsPressed(InputActionId.Jump);
+            bool chase = input.IsPressed(InputActionId.Chase);
+            bool @break = input.IsPressed(InputActionId.Break);
+            bool guard = input.IsPressed(InputActionId.Guard);
 
             int ticks = clock.AccumulateMs(Time.unscaledDeltaTime * 1000f);
             for (int i = 0; i < ticks; i++)
             {
                 Battle.Tick(new CombatCommand(x, y, i == 0 && basic, i == 0 && chase,
-                    i == 0 && @break, i == 0 && guard, aim));
+                    i == 0 && @break, i == 0 && guard, jump: i == 0 && jump));
                 DrainEvents();
             }
+            if (ticks > 0) input.ClearUnconsumed();
             Draw();
         }
 
@@ -148,7 +167,10 @@ namespace DnfPixel.Adventure
         private void SetPaused(bool value)
         {
             Paused = value;
+            keyBindings.ShowPauseLauncher = value && !Battle.Finished;
             clock.Clear();
+            input.ClearUnconsumed();
+            if (value) Battle.ClearPendingInput();
             sound.StopAll();
             Draw();
         }
@@ -161,11 +183,12 @@ namespace DnfPixel.Adventure
         private void Draw()
         {
             view.Draw(Battle, Paused || Battle.Finished);
-            hud.Draw(Battle, Paused, sound != null && sound.Muted);
+            hud.Draw(Battle, Paused, sound != null && sound.Muted, input.Profile, input);
         }
 
         private void OnDestroy()
         {
+            if (input != null) input.Changed -= Draw;
             hud?.Dispose();
             view?.Dispose();
         }

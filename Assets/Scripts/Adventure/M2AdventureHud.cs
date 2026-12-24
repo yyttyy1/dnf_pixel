@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DnfPixel.Combat;
+using DnfPixel.Input;
 using DnfPixel.Progression;
 using UnityEngine;
 
@@ -87,7 +88,10 @@ namespace DnfPixel.Adventure
             var build = Game.Service.CreateBuild();
             Box(new Rect(0, 0, W, H), inkTexture);
             Label(new Rect(42, 24, 900, 48), "暮铃试炼 · 养成最小闭环", title);
-            Label(new Rect(920, 34, 320, 30), "F5 保存 · 回镇与退出自动保存", small);
+            Label(new Rect(866, 34, 224, 30),
+                Game.Input.KeyLabel(InputActionId.QuickSave) + " 保存 · 回镇与退出自动保存", small);
+            if (GUI.Button(new Rect(1090, 24, 158, 36), "按键设置", button))
+                Game.OpenInputSettings();
 
             Box(new Rect(32, 86, 390, 590), panelTexture);
             Label(new Rect(52, 100, 340, 36), $"剑士  Lv.{profile.level}  经验 {profile.experience}/{Game.Service.LevelData.expToNext}", heading);
@@ -128,7 +132,8 @@ namespace DnfPixel.Adventure
             }
             Label(new Rect(832, 548, 396, 24), "材料：" + Materials(profile), small);
             Label(new Rect(832, 574, 396, 20), "R 只重练战斗房；删档只在城镇单独确认", small);
-            if (GUI.Button(new Rect(832, 598, 180, 38), "F5 保存进度", button)) Game.SaveNow();
+            if (GUI.Button(new Rect(832, 598, 180, 38),
+                Game.Input.KeyLabel(InputActionId.QuickSave) + " 保存进度", button)) Game.SaveNow();
             if (GUI.Button(new Rect(1022, 598, 206, 38), "保存并退出", button)) Game.SaveAndQuit();
             string deleteText = deleteArmed ? "再次点击：删除旧档并新建" : "删档（需再次确认）";
             if (GUI.Button(new Rect(832, 642, 396, 38), deleteText, redButton))
@@ -233,17 +238,18 @@ namespace DnfPixel.Adventure
             Label(new Rect(446, 28, 390, 30), Game.Session.LastMessage, body);
             Label(new Rect(446, 58, 390, 24),
                 $"追斩返还 {build.chaseHitCooldownRefundMs:0}ms  普攻回蓝 +{build.basicHitMpBonus:0}", small);
-            if (GUI.Button(new Rect(1070, 28, 184, 42), "保存并返回城镇", button)) Game.LeaveDungeon();
+            if (GUI.Button(new Rect(978, 28, 100, 42), "按键设置", button)) Game.OpenInputSettings();
+            if (GUI.Button(new Rect(1086, 28, 168, 42), "保存并返回城镇", button)) Game.LeaveDungeon();
 
-            Box(new Rect(210, 660, 860, 46), panelStyle);
-            Label(new Rect(226, 668, 828, 30),
-                "WASD 移动  J/空格 普攻  K 追斩  L 破势  I/右Shift 回风守  R 只重练本房  Esc 暂停  F5 保存", small);
+            Box(new Rect(64, 660, 1152, 46), panelStyle);
+            Label(new Rect(80, 668, 1120, 30), CombatHints(), small);
 
             bool overlay = Game.Paused || Game.Session.GateReached || Game.Session.Completed ||
                            Game.Session.RewardBlocked || battle.Phase == BattlePhase.Defeated;
             if (!overlay) return;
-            Box(new Rect(390, 210, 500, 250), panelStyle);
-            string titleText = "战斗暂停", detail = "继续当前房间；Esc 恢复";
+            Box(new Rect(390, 210, 500, 292), panelStyle);
+            string titleText = "战斗暂停",
+                detail = $"继续当前房间；按 {Game.Input.KeyLabel(InputActionId.Pause)} 恢复";
             if (Game.Session.Completed)
             {
                 titleText = "三层试炼完成"; detail = "首通经验与材料已写档，可安全返回并退出重进";
@@ -269,9 +275,33 @@ namespace DnfPixel.Adventure
                  Game.Paused) && GUI.Button(new Rect(660, 382, 190, 42), "保存并返回城镇", button))
                 Game.LeaveDungeon();
             if (!Game.Session.Completed && !Game.Session.GateReached &&
-                GUI.Button(new Rect(430, 382, 190, 42), "只重练当前房 [R]", button))
+                GUI.Button(new Rect(430, 382, 190, 42),
+                    "只重练当前房 [" + Game.Input.KeyLabel(InputActionId.Retry) + "]", button))
                 Game.RetryCurrentRoom();
+            if (GUI.Button(new Rect(660, 432, 190, 42), "按键设置", button))
+                Game.OpenInputSettings();
         }
+
+        private string CombatHints()
+        {
+            var input = Game.Input.Profile;
+            string directions = InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveLeft)) +
+                                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveUp)) +
+                                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveDown)) +
+                                InputKeyCatalog.DisplayName(input.GetKey(InputActionId.MoveRight));
+            return "方向 [" + directions + "]  " +
+                   KeyHint(input, InputActionId.BasicAttack, "普攻") +
+                   KeyHint(input, InputActionId.Jump, "跳跃") +
+                   KeyHint(input, InputActionId.Chase, "追斩") +
+                   KeyHint(input, InputActionId.Break, "破势") +
+                   KeyHint(input, InputActionId.Guard, "回风守") +
+                   KeyHint(input, InputActionId.Retry, "重练") +
+                   KeyHint(input, InputActionId.Pause, "暂停") +
+                   KeyHint(input, InputActionId.QuickSave, "保存");
+        }
+
+        private static string KeyHint(InputProfile profile, InputActionId action, string label) =>
+            "[" + InputKeyCatalog.DisplayName(profile.GetKey(action)) + "]" + label + "  ";
 
         private string ItemName(ItemInstance item)
         {

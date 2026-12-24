@@ -4,6 +4,7 @@ $root = Resolve-Path (Join-Path $PSScriptRoot '../..')
 $sources = @(
     Get-ChildItem (Join-Path $root 'Assets/Scripts/Combat/*.cs') -File
     Get-ChildItem (Join-Path $root 'Assets/Scripts/Progression/*.cs') -File
+    Get-ChildItem (Join-Path $root 'Assets/Scripts/World/*.cs') -File
     Get-Item (Join-Path $PSScriptRoot 'ProgressionM2Tests.cs')
 )
 Add-Type -Path $sources.FullName

@@ -235,7 +235,7 @@ public static class CombatCoreTests
         basic.Tick(new CombatCommand(@break: true));
         Tick(basic, 75);
         while (!watcher.IsAttacking) basic.Tick(default);
-        basic.Tick(new CombatCommand(guard: true, aim: 1));
+        basic.Tick(new CombatCommand(guard: true));
         Tick(basic, 38);
         Check(basic.Hp == 100 && basic.Mp == 85 && HasEvent(basic, CombatEventType.Blocked),
             "Base block did not prevent frontal damage and restore 10 MP");
@@ -247,7 +247,7 @@ public static class CombatCoreTests
         Tick(perfect, 75);
         while (!watcher.IsAttacking) perfect.Tick(default);
         Tick(perfect, 20);
-        perfect.Tick(new CombatCommand(guard: true, aim: 1));
+        perfect.Tick(new CombatCommand(guard: true));
         Tick(perfect, 22);
         Check(perfect.Hp == 100 && perfect.Mp == 100 && HasEvent(perfect, CombatEventType.PerfectBlocked),
             "Perfect block did not prevent damage and restore 25 MP");
@@ -255,10 +255,10 @@ public static class CombatCoreTests
         var back = new BattleSimulation(config);
         watcher = back.Enemies[0];
         watcher.X = 460;
-        back.Tick(new CombatCommand(@break: true, aim: -1));
+        back.Tick(new CombatCommand(-1, 0, @break: true));
         Tick(back, 75);
         while (!watcher.IsAttacking) back.Tick(default);
-        back.Tick(new CombatCommand(guard: true, aim: -1));
+        back.Tick(new CombatCommand(-1, 0, guard: true));
         Tick(back, 38);
         Check(back.Hp == 76 && back.Mp == 75, "Guard incorrectly blocked an attack from behind");
 
