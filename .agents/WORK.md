@@ -10,7 +10,7 @@
 - 新正常入口 `Assets/Scenes/DuskTown.unity` 与 `Builds/DuskTown/DnfPixelM3.exe`；六功能点、可走城镇、公告/工坊/仓库/旅馆/山门、修复确认、路线选择、隐藏线索与战斗返回全部接入。
 - 原创地图在 `Assets/Art/World/DuskTown/`，640×360 城镇与独立状态层、1194×672 低对比战斗底图、32 PPU；分层源 `dusk_town_layers.aseprite`，绘制脚本 `Tools/art/make_dusk_town_assets.py`，来源/哈希留档 `.agents/art/maps/2026-12-25-dusk-town-m3/`。
 - 自动测试、Unity 2022.3.62f3 批处理编译、实际 DuskTown Play Mode、Windows 构建、真实规则构建烟测与 1280×720 截图均完成；最终证据、路径和未人工验收项见本阶段 handoff。
-- 用户未要求提交，因此保持本地改动，不 commit/push。
+- 用户随后要求“归档，git提交”；当前任务已按项目约定完成本地提交并推送，构建与临时截图未纳入 Git。
 
 ## 当前：2026-12-24 v0.2 / M1 输入方式与可修改键位
 
