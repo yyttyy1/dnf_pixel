@@ -1,0 +1,117 @@
+{
+  "animations": [
+    {
+      "id": "idle",
+      "frames": [
+        "swordsman_idle_0",
+        "swordsman_idle_1",
+        "swordsman_idle_2",
+        "swordsman_idle_3"
+      ],
+      "frameMs": 200,
+      "loop": true
+    },
+    {
+      "id": "walk",
+      "frames": [
+        "swordsman_walk_0",
+        "swordsman_walk_1",
+        "swordsman_walk_2",
+        "swordsman_walk_3"
+      ],
+      "frameMs": 110,
+      "loop": true
+    },
+    {
+      "id": "atk_windup",
+      "frames": [
+        "swordsman_atk_windup"
+      ],
+      "frameMs": 200,
+      "loop": false
+    },
+    {
+      "id": "atk_strike",
+      "frames": [
+        "swordsman_atk_strike"
+      ],
+      "frameMs": 140,
+      "loop": false
+    },
+    {
+      "id": "atk_recovery",
+      "frames": [
+        "swordsman_atk_recovery"
+      ],
+      "frameMs": 180,
+      "loop": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "swordsman_basic_attack",
+      "name": "普通攻击",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 0,
+      "cooldown": 0.35,
+      "charges": 1,
+      "target": "direction",
+      "facing": "cursor",
+      "moveAllowed": false,
+      "interruptible": false,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "atk_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "atk_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.35,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                72,
+                52
+              ],
+              "offset": [
+                40,
+                -30
+              ],
+              "damage": 12,
+              "hitstopMs": 70
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "atk_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0.12
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    }
+  ]
+}

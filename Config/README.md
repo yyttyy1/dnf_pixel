@@ -1,6 +1,6 @@
 # 配置表
 
-`Config/` 下是运行时配置的**源表**（CSV，UTF-8 无 BOM）。改完表后跑一次导表脚本，生成 `prototype/data/` 下的运行时 JSON。
+`Config/` 下是运行时配置的**源表**（CSV，UTF-8 无 BOM）。改完表后跑一次导表脚本，同步生成 Unity 和网页运行时配置。
 
 ```powershell
 # 在 dnf_pixel 根目录
@@ -12,6 +12,7 @@ node Tools/export-config.mjs --check    # 只校验，不写文件
 
 | 文件 | 用途 |
 | --- | --- |
+| `Assets/Data/CombatConfig.json` | `Main.unity` 引用的 TextAsset；`animations` 和 `skills` 使用带 `id` 的数组，方便 `JsonUtility` 反序列化 |
 | `prototype/data/config.json` | 工具 / 服务端 / 未来引擎使用 |
 | `prototype/data/config.js` | 浏览器 `file://` 直接 `<script>` 加载（`window.GAME_CONFIG`）——`fetch` 读本地 JSON 会被 CORS 拦，所以多出一份 JS 形式 |
 
@@ -73,7 +74,7 @@ Skill.csv ──1:N──► SkillSegment.csv ──1:N──► SkillEvent.csv
 | `DurationScale` | 段时长倍率，> 0（护石"加速"改这里） |
 | `Carrier` | 谁来演这一段：`actor`（角色本体）或 `entity:<id>`（脱手后的持续实体） |
 | `Chain` | `next`（播完进下一段）/ `end`（技能结束） |
-| `CancelWindow` | 仅 `end` 段可填：收招后多少秒可取消（≥ 0，可空） |
+| `CancelWindow` | 仅 `end` 段可填：收招结束前多少秒内可衔接下一次施放（≥ 0，可空；仍需冷却结束） |
 
 ## SkillEvent.csv（段内事件）
 
@@ -99,4 +100,6 @@ Skill.csv ──1:N──► SkillSegment.csv ──1:N──► SkillEvent.csv
 - `SkillSegment.csv`：上面那个技能的 3 段
 - `SkillEvent.csv`：`strike` 段 35% 处的 1 个 hitbox 事件（72×52，前偏 40，上偏 30，伤害 12，顿帧 70ms）
 
-角色帧名（`swordsman_*`）等明天画像素小人时按这些名字产出，不匹配的话导表不报错（校验只查 Animation 的内部一致性），由运行时检查。
+训练房用 `Animation.csv` 控制走路节奏和技能段时长，用 `SkillEvent.csv` 中启用的 `hitbox` 做判定。当前普攻在 200 + 140 × 0.35 = 249 ms 触发，未命中则没有顿帧。键盘出招锁定按键时朝向；鼠标左键锁定光标所在侧。其他事件、脱手实体、消耗与护石字段为预留。
+
+正式动作帧在 `Main Camera → Training Game → Action Frames` 中按精灵名匹配；缺少对应帧时用待机合图做动作占位。六帧待机继续由 `Hero.prefab` 自己驱动。运行 `pwsh -NoProfile -File Tools/Tests/Run-TrainingTests.ps1` 可验证当前基准节奏与训练房流程；若主动修改基准数值，请同步调整对应期望值。

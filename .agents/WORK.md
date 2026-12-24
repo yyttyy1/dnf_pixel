@@ -1,5 +1,10 @@
 # dnf_pixel 工作记录
 
+## 2026-12-24 暮铃道场训练框架与后续方向
+
+- 本地试玩 Builds/Training/DuskDojo.exe；Unity 工程 Main，逻辑测试与验证包截图通过，走路挥砍暂用占位，实机键鼠手感和音效待人验。尚未提交。
+- 后续提案 docs/从暮铃道场到第一座小镇.md（巡山偶、追斩、修桥/修钟、隐藏救援）；详见 .agents/handoffs/handoff-20261224-002733-845.md 。
+
 2026-12-21 01:0x：项目从 `C:/Users/98166/WorkBuddy/2026-12-20-20-26-15/dnf_pixel` 移到 `C:/Users/98166/Desktop/dnf_pixel`；记录迁到 `.agents/`。新会话按 `AGENTS.md` → `.agents/HANDOFF.md` → `.agents/memory/MEMORY.md` → 最新 `handoff-*.md` 读取。
 
 ## 当前：2026-12-23 按用户要求提交全部本地改动

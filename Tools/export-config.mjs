@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Tools/export-config.mjs
- * 配置表导出：Config/*.csv → prototype/data/config.json + config.js
+ * 配置表导出：Config/*.csv → prototype/data/config.json + config.js、Assets/Data/CombatConfig.json
  *
  * 用法：
  *   node Tools/export-config.mjs            导出
@@ -21,6 +21,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const CONFIG_DIR = path.join(ROOT, 'Config');
 const OUT_DIR = path.join(ROOT, 'prototype', 'data');
+const UNITY_DIR = path.join(ROOT, 'Assets', 'Data');
 const CHECK_ONLY = process.argv.includes('--check');
 
 class TableError extends Error {}
@@ -366,6 +367,14 @@ function main() {
     '// 此文件由 Tools/export-config.mjs 从 Config/*.csv 自动生成，请勿手改。\n' +
     'window.GAME_CONFIG = ' + JSON.stringify(config, null, 2) + ';\n';
 
+  // Unity JsonUtility 无法反序列化以 Id 为键的字典。数组元素各自携带 Id，
+  // 并把技能主表还原为单层字段，段与事件保持和网页版本相同的结构。
+  const unityText = JSON.stringify({
+    animations: Object.entries(config.animations).map(([id, anim]) => ({ id, ...anim })),
+    skills: Object.values(config.skills).map(({ meta, cost, cast, segments, overrideSlots }) =>
+      ({ ...meta, ...cost, ...cast, segments, overrideSlots })),
+  }, null, 2) + '\n';
+
   const animCount = Object.keys(config.animations).length;
   const skillCount = Object.keys(config.skills).length;
   const segCount = Object.values(config.skills).reduce((n, s) => n + s.segments.length, 0);
@@ -381,8 +390,10 @@ function main() {
 
   try {
     fs.mkdirSync(OUT_DIR, { recursive: true });
+    fs.mkdirSync(UNITY_DIR, { recursive: true });
     fs.writeFileSync(path.join(OUT_DIR, 'config.json'), jsonText, 'utf8');
     fs.writeFileSync(path.join(OUT_DIR, 'config.js'), jsText, 'utf8');
+    fs.writeFileSync(path.join(UNITY_DIR, 'CombatConfig.json'), unityText, 'utf8');
   } catch (err) {
     console.error(`\n✗ 写出失败：${err.message}\n`);
     process.exit(1);
@@ -391,6 +402,7 @@ function main() {
   console.log(`✓ 导表完成：动画 ${animCount} 条 / 技能 ${skillCount} 条 / 段 ${segCount} 条 / 事件 ${evCount} 条`);
   console.log('→ prototype/data/config.json（工具/服务端用）');
   console.log('→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）');
+  console.log('→ Assets/Data/CombatConfig.json（Unity TextAsset）');
 }
 
 main();
