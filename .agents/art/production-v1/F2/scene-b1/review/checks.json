@@ -1,0 +1,163 @@
+{
+  "X": {
+    "after": 58,
+    "before": 70,
+    "damage": 12,
+    "tick": 35
+  },
+  "cases": 15,
+  "clips": 11,
+  "events": {
+    "air": [
+      [
+        78,
+        "launch",
+        "jump-rise"
+      ],
+      [
+        93,
+        "hurt",
+        "PlayerHurt:thrower-1:player:thrower_stone:246:500:22"
+      ],
+      [
+        145,
+        "land",
+        "jump-fall"
+      ]
+    ],
+    "back": [
+      [
+        93,
+        "hurt",
+        "PlayerHurt:thrower-1:player:thrower_stone:246:500:22"
+      ]
+    ],
+    "bell": [
+      [
+        36,
+        "interrupt",
+        "Interrupted:world.bell:gatekeeper-1:gate_slam:393:488:0"
+      ]
+    ],
+    "block": [
+      [
+        93,
+        "block",
+        "Blocked:player:thrower-1:thrower_stone:280:500:0"
+      ]
+    ],
+    "hit": [
+      [
+        35,
+        "hit",
+        "Hit:player::BasicAttack:280:500:12"
+      ]
+    ],
+    "hurt": [
+      [
+        93,
+        "hurt",
+        "PlayerHurt:thrower-1:player:thrower_stone:246:500:22"
+      ]
+    ],
+    "interrupt": [
+      [
+        47,
+        "interrupt",
+        "Interrupted:player:gatekeeper-1:gate_charge:393:488:20"
+      ],
+      [
+        47,
+        "hit",
+        "Hit:player::Break:280:500:20"
+      ]
+    ],
+    "jump": [
+      [
+        5,
+        "launch",
+        "jump-rise"
+      ],
+      [
+        72,
+        "land",
+        "jump-fall"
+      ]
+    ],
+    "perfect": [
+      [
+        93,
+        "perfect",
+        "PerfectBlocked:player:thrower-1:thrower_stone:280:500:0"
+      ]
+    ],
+    "phase": [
+      [
+        47,
+        "phase",
+        "EnteredPhase:gatekeeper-1:player:2:393:488:0"
+      ],
+      [
+        47,
+        "interrupt",
+        "Interrupted:player:gatekeeper-1:gate_charge:393:488:20"
+      ],
+      [
+        47,
+        "hit",
+        "Hit:player::Break:280:500:20"
+      ]
+    ],
+    "repel": [
+      [
+        47,
+        "repel",
+        "BreakFailed:player::armored:280:500:0"
+      ]
+    ],
+    "reset": [
+      [
+        5,
+        "launch",
+        "jump-rise"
+      ]
+    ],
+    "stun": [
+      [
+        131,
+        "stun",
+        "WallStunned:gatekeeper-1::gate_wall_charge:106:488:0"
+      ]
+    ],
+    "vanish": [
+      [
+        35,
+        "vanish",
+        "EnemyDied:player:thrower-1::374.0998:495.5252:12"
+      ],
+      [
+        35,
+        "hit",
+        "Hit:player::BasicAttack:280:500:12"
+      ]
+    ],
+    "whiff": []
+  },
+  "fxFiles": 97,
+  "journeySha256": "809dfd031744d61f545a8150659f0d1813f8ae5749bdd69d20ffcaad12cef9d9",
+  "limits": "M4 combat fixtures with frozen native event poses, not Unity, real-time animation or target-specific Hit telemetry.",
+  "outputs": {
+    "render/index.json": "46b515dd307e096d219fd721490a95ea6ede19bc416888ea44b730710eecced9",
+    "review/anchors.csv": "0bdd939276bb0020995527d7bb7bde628437a806f4dd990bc320bdc49547eb57",
+    "review/contacts.apng": "d91258ba8daa6fec7291a16469938c91761b18de192e094e41dde0cfb7f9e75f",
+    "review/contacts.png": "dfc767954d5f3444651a6977e10e8c5875d485a81a5c310b7ab1e7bb95b78370",
+    "review/inputs.json": "7ed3a8634108ac17a03ffd2213a8d2af0c8c19160bc09b366c475729c203e8be",
+    "review/slow.apng": "fda81aeee8302b413e370bbbedb79d4afa10a49f55213fe53661b633da28823b",
+    "review/trace.csv": "19f8a1b8609afc30dc7623794d906843ff283986f0bbf4eaf6dfcc7903d4b44b",
+    "review/without.png": "70a1a4993f7e9a0a3edda220ea77b617e39eaef2557ccc74d7f7007f222a3a11"
+  },
+  "rows": 2098,
+  "spawns": 21,
+  "tickHz": 120,
+  "witnesses": 16
+}

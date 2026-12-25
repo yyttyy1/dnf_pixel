@@ -1,0 +1,13 @@
+Issue,Group,File,Line,Severity,Status,Responsibility,Required evidence
+1,walk,swordsman_walk_0..3,Animation.csv:3,P0,missing,角色移动帧负责人,4真实PNG与像素/绑定检查
+2,basic_attack,swordsman_atk_windup|swordsman_atk_strike|swordsman_atk_recovery,Animation.csv:4-6,P0,missing,普攻三段负责人,3真实PNG与事件时序检查
+3,chase,swordsman_chase_dash|swordsman_chase_strike|swordsman_chase_recovery,Animation.csv:7-9,P0,placeholder,追斩技能帧负责人,3真实PNG并移除占位标记
+4,break,swordsman_break_windup|swordsman_break_strike|swordsman_break_recovery,Animation.csv:10-12,P0,placeholder,破势技能帧负责人,3真实PNG并移除占位标记
+5,guard,swordsman_guard_perfect|swordsman_guard_hold|swordsman_guard_recovery,Animation.csv:13-15,P0,placeholder,格挡/回风守帧负责人,3真实PNG并移除占位标记
+6,whirlwind,swordsman_whirlwind_windup|swordsman_whirlwind_sweep|swordsman_whirlwind_recovery,Animation.csv:16-18,P0,placeholder,旋风技能帧负责人,3真实PNG并移除占位标记
+7,parry,swordsman_parry_draw|swordsman_parry_riposte|swordsman_parry_recovery,Animation.csv:19-21,P0,placeholder,招架技能帧负责人,3真实PNG并移除占位标记
+8,skyfall,swordsman_skyfall_windup|swordsman_skyfall_strike|swordsman_skyfall_recovery,Animation.csv:22-24,P0,placeholder,天落技能帧负责人,3真实PNG并移除占位标记
+9,edge_storm,swordsman_edge_storm_windup|swordsman_edge_storm_wave|swordsman_edge_storm_recovery,Animation.csv:25-27,P0,placeholder,刃风技能帧负责人,3真实PNG并移除占位标记
+10,quest_table,Quest.csv,Config:missing,P0,missing,任务数据负责人,Quest.csv契约与入口唯一性检查
+11,reward_table,Reward.csv,Config:missing,P0,missing,任务数据负责人,Reward.csv契约与奖励来源检查
+12,gatebreaker_source,gatebreaker_edge,Config/Item.csv:5,P0,formal_missing,物品来源/配方负责人,正式来源链和重复领取/迁移证据

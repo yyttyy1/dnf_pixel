@@ -1,0 +1,13 @@
+Gate PASS: reject other node, Lv89, missing actual C4-04 win, missing either claim
+plain WIN seed=20261225 tick=2111 hp=100.0 0:Cue:起拍 180:Open:起拍 219:Beat:1:BasicAttack 299:Beat:2:BasicAttack 299:Cue:错拍 401:Open:错拍 443:Beat:1:BasicAttack 523:Beat:2:BasicAttack 523:Cue:倒流 524:Open:倒流 703:PerfectBlock 824:Interrupt 824:Cue:折线 postS=0mp/80boss 914:Open:折线 978:Fold:1:BasicAttack 1128:Fold:2:BasicAttack 1128:Cue:返照 1218:Open:返照 1337:Fold:1:BasicAttack 1487:Fold:2:BasicAttack 1487:Cue:留痕 1547:Open:留痕 2111:Victory:ENDGAME_TRIAL
+guard WIN seed=20261225 tick=1951 hp=100.0 0:Cue:起拍 180:Open:起拍 219:Beat:1:BasicAttack 299:Beat:2:BasicAttack 299:Cue:错拍 401:Open:错拍 443:Beat:1:BasicAttack 523:Beat:2:BasicAttack 523:Cue:倒流 524:Open:倒流 703:PerfectBlock 824:Interrupt 824:Cue:折线 postS=0mp/60boss 914:Open:折线 978:Fold:1:BasicAttack 1128:Fold:2:BasicAttack 1128:Cue:返照 1218:Open:返照 1337:Fold:1:BasicAttack 1487:Fold:2:BasicAttack 1487:Cue:留痕 1547:Open:留痕 1951:Victory:ENDGAME_TRIAL
+flow WIN seed=20261225 tick=2111 hp=66.0 0:Cue:起拍 180:Open:起拍 219:Beat:1:BasicAttack 299:Beat:2:BasicAttack 299:Cue:错拍 401:Open:错拍 443:Beat:1:BasicAttack 523:Beat:2:BasicAttack 523:Cue:倒流 524:Open:倒流 703:Hurt 824:Interrupt 824:Cue:折线 postS=19mp/80boss 914:Open:折线 978:Fold:1:BasicAttack 1128:Fold:2:BasicAttack 1128:Cue:返照 1218:Open:返照 1337:Fold:1:BasicAttack 1487:Fold:2:BasicAttack 1487:Cue:留痕 1547:Open:留痕 2111:Victory:ENDGAME_TRIAL
+chase WIN seed=20261225 tick=1953 hp=59.2 0:Cue:起拍 180:Open:起拍 219:Beat:1:BasicAttack 260:Beat:2:Chase 260:Cue:错拍 362:Open:错拍 404:Beat:1:BasicAttack 484:Beat:2:BasicAttack 484:Cue:倒流 485:Open:倒流 664:Hurt 785:Interrupt 785:Cue:折线 postS=11mp/80boss 875:Open:折线 939:Fold:1:BasicAttack 970:Fold:2:Chase 970:Cue:返照 1060:Open:返照 1179:Fold:1:BasicAttack 1329:Fold:2:BasicAttack 1329:Cue:留痕 1389:Open:留痕 1953:Victory:ENDGAME_TRIAL
+Beat FAIL as expected: Expired:Beat@360 -> retry WIN@1953
+Early FAIL as expected: Expired:Beat@360 -> retry WIN@1953
+Defeated FAIL as expected: Defeated@1024 -> retry WIN@1953
+Drain FAIL as expected: Expired:Drain@1324 -> retry WIN@1953
+Fold FAIL as expected: Expired:Fold@1295 -> retry WIN@1953
+WrongLane FAIL as expected: Expired:Fold@1295 -> retry WIN@1953
+Core FAIL as expected: Expired:Core@2289 -> retry WIN@1953
+PASS abandon to town, no settlement; seeds 0..7 mirrored Y=444/556 retry clear

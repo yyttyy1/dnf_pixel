@@ -1,0 +1,96 @@
+diff --git a/Config/CharacterProgression.csv b/Config/CharacterProgression.csv
+--- a/Config/CharacterProgression.csv
++++ b/Config/CharacterProgression.csv
+@@ -18,7 +18,7 @@
+ swordsman_lv_17,17,558,290,189,38,
+ swordsman_lv_18,18,567,297,191,39,
+ swordsman_lv_19,19,576,305,194,40,
+-swordsman_lv_20,20,585,312,196,41,
++swordsman_lv_20,20,585,312,196,41,skill.swordsman_whirlwind
+ swordsman_lv_21,21,594,320,198,42,
+ swordsman_lv_22,22,604,327,201,44,
+ swordsman_lv_23,23,613,335,203,45,
+@@ -38,7 +38,7 @@
+ swordsman_lv_37,37,756,447,239,60,
+ swordsman_lv_38,38,767,455,242,62,
+ swordsman_lv_39,39,778,464,245,63,
+-swordsman_lv_40,40,790,472,248,64,
++swordsman_lv_40,40,790,472,248,64,skill.swordsman_parry
+ swordsman_lv_41,41,801,481,251,65,
+ swordsman_lv_42,42,812,489,254,66,
+ swordsman_lv_43,43,824,498,257,67,
+@@ -58,7 +58,7 @@
+ swordsman_lv_57,57,998,624,302,83,
+ swordsman_lv_58,58,1012,633,305,84,
+ swordsman_lv_59,59,1025,643,309,85,
+-swordsman_lv_60,60,1038,652,312,86,
++swordsman_lv_60,60,1038,652,312,86,skill.swordsman_skyfall
+ swordsman_lv_61,61,1052,662,316,87,
+ swordsman_lv_62,62,1066,671,319,88,
+ swordsman_lv_63,63,1080,681,323,90,
+@@ -78,7 +78,7 @@
+ swordsman_lv_77,77,1285,821,376,105,
+ swordsman_lv_78,78,1300,831,380,106,
+ swordsman_lv_79,79,1316,842,384,108,
+-swordsman_lv_80,80,1332,852,388,109,
++swordsman_lv_80,80,1332,852,388,109,skill.swordsman_edge_storm
+ swordsman_lv_81,81,1348,863,392,110,
+ swordsman_lv_82,82,1364,873,396,111,
+ swordsman_lv_83,83,1380,884,400,112,
+diff --git a/Assets/Scripts/Combat/CombatBuild.cs b/Assets/Scripts/Combat/CombatBuild.cs
+--- a/Assets/Scripts/Combat/CombatBuild.cs
++++ b/Assets/Scripts/Combat/CombatBuild.cs
+@@ -18,9 +18,15 @@
+         public float chaseHitCooldownRefundMs;
+         public float perfectBlockBreakBonusPercent;
+ 
++        // 战斗只读进房时的已学技能，不持有角色档或可变技能列表。
++        private readonly string[] unlockedSkills;
++        public CombatBuild() : this(Array.Empty<string>()) { }
++        internal CombatBuild(string[] learned) { unlockedSkills = (string[])learned.Clone(); }
++        public bool HasUnlockedSkill(string skillId) => Array.IndexOf(unlockedSkills, skillId) >= 0;
++
+         public CombatBuild Clone()
+         {
+-            return new CombatBuild {
++            return new CombatBuild(unlockedSkills) {
+                 maxHp = maxHp,
+                 maxMp = maxMp,
+                 attackScale = attackScale,
+diff --git a/Assets/Scripts/Progression/CombatBuildFactory.cs b/Assets/Scripts/Progression/CombatBuildFactory.cs
+--- a/Assets/Scripts/Progression/CombatBuildFactory.cs
++++ b/Assets/Scripts/Progression/CombatBuildFactory.cs
+@@ -42,7 +42,7 @@
+                     effects.Add(catalog.Modifier(effectId));
+             }
+ 
+-            var build = new CombatBuild {
++            var build = new CombatBuild(LearnedSkills(profile)) {
+                 maxHp = Math.Max(1, hp),
+                 maxMp = Math.Max(1, mp),
+                 attackScale = attack / Math.Max(1, catalog.Config.progression[0].baseAttack),
+@@ -93,6 +93,24 @@
+             return build;
+         }
+ 
++        private string[] LearnedSkills(GameProfile profile)
++        {
++            // 读取不补发；忽略旧档中的未知、跨职业和未到等级的技能。
++            var learned = new List<string>();
++            foreach (var level in catalog.Config.progression)
++            {
++                if (level.level > profile.level) break;
++                foreach (var token in level.unlocks ?? Array.Empty<string>())
++                {
++                    if (!token.StartsWith("skill.", StringComparison.Ordinal)) continue;
++                    string id = token.Substring("skill.".Length);
++                    if (profile.unlockedSkills.Contains(id) && catalog.Config.Skill(id).@class == profile.classId &&
++                        !learned.Contains(id)) learned.Add(id);
++                }
++            }
++            return learned.ToArray();
++        }
++
+         public static EquipmentPreset ActivePreset(GameProfile profile)
+         {
+             if (profile.presets != null)

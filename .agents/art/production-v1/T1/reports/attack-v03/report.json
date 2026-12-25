@@ -1,0 +1,72 @@
+{
+  "source": "H0 188bedc / rig-check.json + preview.py; H3 readback/samples.json",
+  "action": "swordsman_basic_attack",
+  "count": 29,
+  "config": {
+    "segments": [
+      {
+        "id": "windup",
+        "start": 0,
+        "duration": 200.0,
+        "frames": [
+          "swordsman_atk_windup"
+        ],
+        "frame_ms": 200.0,
+        "loop": false
+      },
+      {
+        "id": "strike",
+        "start": 200.0,
+        "duration": 140.0,
+        "frames": [
+          "swordsman_atk_strike"
+        ],
+        "frame_ms": 140.0,
+        "loop": false
+      },
+      {
+        "id": "recovery",
+        "start": 340.0,
+        "duration": 180.0,
+        "frames": [
+          "swordsman_atk_recovery"
+        ],
+        "frame_ms": 180.0,
+        "loop": false
+      }
+    ],
+    "duration": 520.0,
+    "events": [
+      {
+        "type": "hitbox",
+        "ms": 249.0,
+        "hitstop_ms": 70
+      }
+    ],
+    "loop": false
+  },
+  "measured": {
+    "segments_ms": {
+      "windup": 200,
+      "strike": 140,
+      "recovery": 180
+    },
+    "total_ms": 520,
+    "hit_ms": [
+      249
+    ],
+    "grip_px": 0.003131,
+    "ground_y_px": 0.542839,
+    "planted_drift_px": 1.5e-05,
+    "excluded_tail_ms": 800,
+    "native_ms": 520,
+    "slow_ms": 2080
+  },
+  "issues": [],
+  "status": "pass",
+  "manual_review": [
+    "剪影、手指贴柄及遮挡",
+    "过渡与手感、实机位移、规则顿帧",
+    "五件清稿与换装"
+  ]
+}

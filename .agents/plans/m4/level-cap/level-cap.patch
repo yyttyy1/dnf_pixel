@@ -1,0 +1,440 @@
+diff --git a/Assets/Scripts/Combat/CombatConfig.cs b/Assets/Scripts/Combat/CombatConfig.cs
+--- a/Assets/Scripts/Combat/CombatConfig.cs
++++ b/Assets/Scripts/Combat/CombatConfig.cs
+@@ -116,8 +116,8 @@
+     public sealed class CharacterLevelData
+     {
+         public string id;
+-        public int level;
+-        public float expToNext, baseHp, baseMp, baseAttack;
++        public int level, expToNext;
++        public float baseHp, baseMp, baseAttack;
+         public string[] unlocks;
+     }
+ 
+diff --git a/Assets/Scripts/Progression/ProfileCodec.cs b/Assets/Scripts/Progression/ProfileCodec.cs
+--- a/Assets/Scripts/Progression/ProfileCodec.cs
++++ b/Assets/Scripts/Progression/ProfileCodec.cs
+@@ -126,8 +126,11 @@
+         {
+             if (profile == null) throw new ArgumentException("Profile is null");
+             if (string.IsNullOrEmpty(profile.classId)) throw new ArgumentException("Missing classId");
+-            if (profile.level < 1 || profile.level > 10) throw new ArgumentException("Level out of range");
++            if (profile.level < 1 || profile.level > ProgressionCatalog.MaxLevel)
++                throw new ArgumentException("Level out of range");
+             if (profile.experience < 0) throw new ArgumentException("Experience cannot be negative");
++            if (profile.level == ProgressionCatalog.MaxLevel && profile.experience != 0)
++                throw new ArgumentException("Experience must be zero at max level");
+             if (profile.gold < 0 || profile.itemSequence < 0 || profile.encounterCounter < 0)
+                 throw new ArgumentException("Negative profile counter");
+             if (profile.unlockedSkills == null || profile.unlockedFeatures == null ||
+diff --git a/Assets/Scripts/Progression/ProfileStorage.cs b/Assets/Scripts/Progression/ProfileStorage.cs
+--- a/Assets/Scripts/Progression/ProfileStorage.cs
++++ b/Assets/Scripts/Progression/ProfileStorage.cs
+@@ -29,6 +29,11 @@
+         public string BackupPath => SavePath + ".bak";
+         public string TempPath => SavePath + ".tmp";
+         public string Description => SavePath;
++        private ProgressionCatalog catalog;
++
++        // 正式档、备份和临时档必须使用同一张经验表校验，才能安全回退。
++        internal ProfileStorage WithCatalog(ProgressionCatalog levels) =>
++            new ProfileStorage(SavePath) { catalog = levels };
+ 
+         public ProfileStorage(string explicitPath = null)
+         {
+@@ -80,6 +85,7 @@
+         public void Save(GameProfile profile)
+         {
+             ProfileCodec.Validate(profile);
++            catalog?.ValidateProgress(profile);
+             string payload = ProfileCodec.Encode(profile);
+             string envelope = SaveEnvelope.Create(payload, SaveEnvelope.CurrentVersion);
+             string directory = Path.GetDirectoryName(SavePath);
+@@ -139,7 +145,7 @@
+             }
+         }
+ 
+-        private static bool TryRead(string path, out GameProfile profile, out int version,
++        private bool TryRead(string path, out GameProfile profile, out int version,
+             out string payload, out string error)
+         {
+             profile = null;
+@@ -151,6 +157,7 @@
+             {
+                 string text = Utf8.GetString(File.ReadAllBytes(path));
+                 profile = SaveEnvelope.Decode(text, out version, out payload);
++                catalog?.ValidateProgress(profile);
+                 return true;
+             }
+             catch (Exception exception)
+diff --git a/Assets/Scripts/Progression/ProgressionCatalog.cs b/Assets/Scripts/Progression/ProgressionCatalog.cs
+--- a/Assets/Scripts/Progression/ProgressionCatalog.cs
++++ b/Assets/Scripts/Progression/ProgressionCatalog.cs
+@@ -5,19 +5,37 @@
+ {
+     public sealed class ProgressionCatalog
+     {
++        public const int MaxLevel = 90;
+         public readonly CombatConfig Config;
+ 
+         public ProgressionCatalog(CombatConfig config)
+         {
+             Config = config ?? throw new ArgumentNullException(nameof(config));
+-            if (config.progression == null || config.progression.Length == 0)
+-                throw new ArgumentException("M2 progression table is missing", nameof(config));
++            if (config.progression == null || config.progression.Length != MaxLevel)
++                throw new ArgumentException($"Expected {MaxLevel} progression rows", nameof(config));
++            long total = 0;
++            for (int level = 1; level <= MaxLevel; level++)
++            {
++                var row = config.progression[level - 1];
++                if (row == null || row.level != level ||
++                    (level == MaxLevel ? row.expToNext != 0 : row.expToNext <= 0))
++                    throw new ArgumentException($"Invalid progression at level {level}", nameof(config));
++                total += row.expToNext;
++            }
++            if (total > int.MaxValue) throw new ArgumentException("Total XP exceeds Int32", nameof(config));
+         }
+ 
+         public CharacterLevelData Level(int level)
+         {
+-            foreach (var row in Config.progression) if (row.level == level) return row;
+-            throw new ArgumentException($"Unknown character level: {level}");
++            if (level < 1 || level > MaxLevel) throw new ArgumentException($"Unknown character level: {level}");
++            return Config.progression[level - 1];
++        }
++
++        public void ValidateProgress(GameProfile profile)
++        {
++            int threshold = Level(profile.level).expToNext;
++            if (profile.experience < 0 || (threshold == 0 ? profile.experience != 0 : profile.experience >= threshold))
++                throw new ArgumentException($"Invalid experience at level {profile.level}");
+         }
+ 
+         public ItemDefinition Item(string id)
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -64,11 +64,13 @@
+         public ProgressionService(CombatConfig config, IProfileStore store)
+         {
+             catalog = new ProgressionCatalog(config);
+-            this.store = store ?? throw new ArgumentNullException(nameof(store));
++            if (store == null) throw new ArgumentNullException(nameof(store));
++            this.store = store is ProfileStorage disk ? disk.WithCatalog(catalog) : store;
+             buildFactory = new CombatBuildFactory(catalog);
+-            var loaded = store.Load();
++            var loaded = this.store.Load();
+             LoadMessage = loaded.Message;
+             Profile = loaded.Profile ?? NewProfile();
++            catalog.ValidateProgress(Profile);
+         }
+ 
+         public CharacterLevelData LevelData => catalog.Level(Profile.level);
+@@ -363,7 +365,7 @@
+             var summary = new RewardSummary { levelBefore = candidate.level };
+             foreach (var row in selected)
+             {
+-                if (row.entryKind == "xp") summary.experience += row.quantity;
++                if (row.entryKind == "xp") summary.experience += AddExperience(candidate, row.quantity);
+                 else
+                 {
+                     var definition = catalog.Item(row.entry);
+@@ -382,7 +384,6 @@
+                     }
+                 }
+             }
+-            AddExperience(candidate, summary.experience);
+             summary.levelAfter = candidate.level;
+             return summary;
+         }
+@@ -394,35 +395,39 @@
+             return false;
+         }
+ 
+-        private void AddExperience(GameProfile profile, int amount)
+-        {
+-            if (amount <= 0) return;
+-            profile.experience += amount;
+-            while (profile.level < 10)
+-            {
+-                var current = catalog.Level(profile.level);
+-                if (profile.experience < current.expToNext) break;
+-                profile.experience -= (int)current.expToNext;
++        // 仅对事务克隆结算；返回实际入账值，封顶溢出部分不显示为已获得。
++        internal int AddExperience(GameProfile profile, int amount)
++        {
++            if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
++            catalog.ValidateProgress(profile);
++            int remaining = amount;
++            while (remaining > 0 && profile.level < ProgressionCatalog.MaxLevel)
++            {
++                int needed = catalog.Level(profile.level).expToNext - profile.experience;
++                if (remaining < needed)
++                {
++                    profile.experience += remaining;
++                    return amount;
++                }
++                remaining -= needed;
++                profile.experience = 0;
+                 profile.level++;
+                 RefreshUnlocks(profile);
+             }
+-            if (profile.level >= 10) profile.experience = 0;
++            return amount - remaining;
+         }
+ 
+         private void RefreshUnlocks(GameProfile profile)
+         {
+-            for (int level = 1; level <= profile.level; level++)
+-            {
+-                foreach (string unlock in catalog.Level(level).unlocks ?? Array.Empty<string>())
+-                {
+-                    if (unlock.StartsWith("skill.", StringComparison.Ordinal))
+-                    {
+-                        string skill = unlock.Substring("skill.".Length);
+-                        if (!profile.unlockedSkills.Contains(skill)) profile.unlockedSkills.Add(skill);
+-                    }
+-                    else if (!profile.unlockedFeatures.Contains(unlock))
+-                        profile.unlockedFeatures.Add(unlock);
+-                }
++            foreach (string unlock in catalog.Level(profile.level).unlocks ?? Array.Empty<string>())
++            {
++                if (unlock.StartsWith("skill.", StringComparison.Ordinal))
++                {
++                    string skill = unlock.Substring("skill.".Length);
++                    if (!profile.unlockedSkills.Contains(skill)) profile.unlockedSkills.Add(skill);
++                }
++                else if (!profile.unlockedFeatures.Contains(unlock))
++                    profile.unlockedFeatures.Add(unlock);
+             }
+         }
+ 
+diff --git a/Config/CharacterProgression.csv b/Config/CharacterProgression.csv
+--- a/Config/CharacterProgression.csv
++++ b/Config/CharacterProgression.csv
+@@ -8,4 +8,84 @@
+ swordsman_lv_7,7,280,180,140,20,
+ swordsman_lv_8,8,340,200,150,23,
+ swordsman_lv_9,9,420,220,160,26,
+-swordsman_lv_10,10,0,240,175,30,
++swordsman_lv_10,10,500,240,175,30,
++swordsman_lv_11,11,508,247,177,31,
++swordsman_lv_12,12,516,254,179,32,
++swordsman_lv_13,13,524,261,181,33,
++swordsman_lv_14,14,532,268,183,34,
++swordsman_lv_15,15,541,275,185,36,
++swordsman_lv_16,16,550,282,187,37,
++swordsman_lv_17,17,558,290,189,38,
++swordsman_lv_18,18,567,297,191,39,
++swordsman_lv_19,19,576,305,194,40,
++swordsman_lv_20,20,585,312,196,41,
++swordsman_lv_21,21,594,320,198,42,
++swordsman_lv_22,22,604,327,201,44,
++swordsman_lv_23,23,613,335,203,45,
++swordsman_lv_24,24,622,342,205,46,
++swordsman_lv_25,25,632,350,208,47,
++swordsman_lv_26,26,642,358,210,48,
++swordsman_lv_27,27,652,366,213,49,
++swordsman_lv_28,28,662,374,215,50,
++swordsman_lv_29,29,672,382,218,51,
++swordsman_lv_30,30,682,390,221,52,
++swordsman_lv_31,31,692,398,223,54,
++swordsman_lv_32,32,702,406,226,55,
++swordsman_lv_33,33,713,414,228,56,
++swordsman_lv_34,34,724,422,231,57,
++swordsman_lv_35,35,734,430,234,58,
++swordsman_lv_36,36,745,438,237,59,
++swordsman_lv_37,37,756,447,239,60,
++swordsman_lv_38,38,767,455,242,62,
++swordsman_lv_39,39,778,464,245,63,
++swordsman_lv_40,40,790,472,248,64,
++swordsman_lv_41,41,801,481,251,65,
++swordsman_lv_42,42,812,489,254,66,
++swordsman_lv_43,43,824,498,257,67,
++swordsman_lv_44,44,836,506,260,68,
++swordsman_lv_45,45,848,515,263,69,
++swordsman_lv_46,46,860,524,266,70,
++swordsman_lv_47,47,872,533,269,72,
++swordsman_lv_48,48,884,542,272,73,
++swordsman_lv_49,49,896,551,275,74,
++swordsman_lv_50,50,908,560,279,75,
++swordsman_lv_51,51,921,569,282,76,
++swordsman_lv_52,52,934,578,285,77,
++swordsman_lv_53,53,946,587,288,78,
++swordsman_lv_54,54,959,596,292,80,
++swordsman_lv_55,55,972,605,295,81,
++swordsman_lv_56,56,985,614,298,82,
++swordsman_lv_57,57,998,624,302,83,
++swordsman_lv_58,58,1012,633,305,84,
++swordsman_lv_59,59,1025,643,309,85,
++swordsman_lv_60,60,1038,652,312,86,
++swordsman_lv_61,61,1052,662,316,87,
++swordsman_lv_62,62,1066,671,319,88,
++swordsman_lv_63,63,1080,681,323,90,
++swordsman_lv_64,64,1094,690,326,91,
++swordsman_lv_65,65,1108,700,330,92,
++swordsman_lv_66,66,1122,710,334,93,
++swordsman_lv_67,67,1136,720,337,94,
++swordsman_lv_68,68,1150,730,341,95,
++swordsman_lv_69,69,1165,740,345,96,
++swordsman_lv_70,70,1180,750,348,98,
++swordsman_lv_71,71,1194,760,352,99,
++swordsman_lv_72,72,1209,770,356,100,
++swordsman_lv_73,73,1224,780,360,101,
++swordsman_lv_74,74,1239,790,364,102,
++swordsman_lv_75,75,1254,800,368,103,
++swordsman_lv_76,76,1270,810,372,104,
++swordsman_lv_77,77,1285,821,376,105,
++swordsman_lv_78,78,1300,831,380,106,
++swordsman_lv_79,79,1316,842,384,108,
++swordsman_lv_80,80,1332,852,388,109,
++swordsman_lv_81,81,1348,863,392,110,
++swordsman_lv_82,82,1364,873,396,111,
++swordsman_lv_83,83,1380,884,400,112,
++swordsman_lv_84,84,1396,894,405,113,
++swordsman_lv_85,85,1412,905,409,114,
++swordsman_lv_86,86,1428,916,413,116,
++swordsman_lv_87,87,1445,927,417,117,
++swordsman_lv_88,88,1462,938,422,118,
++swordsman_lv_89,89,1478,949,426,119,
++swordsman_lv_90,90,0,960,431,120,
+diff --git a/Config/README.md b/Config/README.md
+--- a/Config/README.md
++++ b/Config/README.md
+@@ -138,7 +138,7 @@
+ 
+ | 表 | 字段 | 约束与用途 |
+ | --- | --- | --- |
+-| `CharacterProgression.csv` | `Id,Level,ExpToNext,BaseHp,BaseMp,BaseAttack,Unlocks` | 当前完整且连续定义 Lv.1–10；1–9 级经验必须 > 0，10 级为 0；`Unlocks` 引用现有技能、配方或 `equipment.accessory`。 |
++| `CharacterProgression.csv` | `Id,Level,ExpToNext,BaseHp,BaseMp,BaseAttack,Unlocks` | 完整且连续定义 Lv.1–90；1–89 级经验为正整数，90 级为 0。Lv.10→11 需 500，升至 Lv.90 累计 76,433。`Unlocks` 仅引用现有技能、配方或 `equipment.accessory`。 |
+ | `Item.csv` | `Id,Name,Kind,Slot,Rarity,RequiredLevel,BaseStats,EffectIds,RecipeId` | `Kind=equipment/material`；M2 装备槽为 `weapon/top/boots/accessory`，三档稀有度 `common/rare/epic`；装备必须 8–12 件；属性写作 `MaxHp:+15\|Defense:+8`。 |
+ | `Recipe.csv` | `Id,OutputItem,MaterialCosts,GoldCost,UnlockFlag,Repeatable` | 输出必须是装备；材料必须是 material；成本写作 `iron_ore:2\|ash_wood:1`；`UnlockFlag` 必须能在等级解锁中找到；M2 当前三条配方均一次性。 |
+ | `Modifier.csv` | `Id,Trigger,Condition,Operation,Value,Cap` | 触发器 `Build/BasicHit/ChaseHit/PerfectBlock`；条件为空或 `HpAbove:1~100` / `HpBelow:1~100`；操作为受支持枚举，非事件操作只能用于 Build；`Cap` 防叠加无限增长。 |
+@@ -146,9 +146,9 @@
+ | `DungeonRoom.csv` | `Id,Layer,Name,RequiredLevel,RequiredFlag,SeedSalt` | 必须连续定义 1–3 层；需求等级必须存在；RequiredFlag 必须能由等级、配方或武器强化解锁；SeedSalt 参与可保存种子派生。 |
+ | `Enhancement.csv` | `FromLevel,ToLevel,AttackBonus,MaterialCosts,GoldCost,SuccessChance,FailureLoss` | 必须连续覆盖武器 0→1→2→3；成功率在 `(0,1]`；M2 `FailureLoss` 只允许 `materials_only`，即失败不碎装、不掉级。 |
+ 
+-当前 M2 数据：
++当前成长数据：
+ 
+-- `CharacterProgression.csv`：完整 Lv.1–10；基础生命 100→240、MP 100→175、攻击 10→30。Lv.2 解锁饰品槽，Lv.3 解锁暮铁长剑配方，Lv.5 解锁灰铸胸甲配方。
++- `CharacterProgression.csv`：完整 Lv.1–90；基础生命 100→960、MP 100→431、攻击 10→120。Lv.2 解锁饰品槽，Lv.3 解锁暮铁长剑配方，Lv.5 解锁灰铸胸甲配方。现有三层奖励仅覆盖早期成长。
+ - `Item.csv`：11 件装备与 4 种材料。四类槽位均有小样；普通/稀有/史诗三档可测试。M3 新增 `bell_cord`（暮铃铜丝绳）作为两条修复路线共享的首通保底关键材料。
+ - `Recipe.csv`：暮铁长剑、灰铸胸甲、逐风战靴三条一次性配方。
+ - `Modifier.csv`：普攻回蓝（含高血条件）、追斩返冷却、精准格挡后破势、牺牲防御换冷却七项固定规则。
+diff --git a/Tools/export-config.mjs b/Tools/export-config.mjs
+--- a/Tools/export-config.mjs
++++ b/Tools/export-config.mjs
+@@ -23,6 +23,8 @@
+ const OUT_DIR = path.join(ROOT, 'prototype', 'data');
+ const UNITY_DIR = path.join(ROOT, 'Assets', 'Data');
+ const CHECK_ONLY = process.argv.includes('--check');
++const MAX_LEVEL = 90;
++const INT_MAX = 2147483647;
+ 
+ class TableError extends Error {}
+ function fail(message) { throw new TableError(message); }
+@@ -462,12 +464,12 @@
+     const ctx = `Config/CharacterProgression.csv 第 ${r.__line} 行`;
+     if (!r.Id) fail(`${ctx}：Id 不能为空`);
+     const level = toInt(r.Level, `${ctx} Level`);
+-    if (level < 1 || level > 10) fail(`${ctx}：M2 等级必须在 1~10`);
++    if (level < 1 || level > MAX_LEVEL) fail(`${ctx}：等级必须在 1~${MAX_LEVEL}`);
+     if (seen.has(level)) fail(`${ctx}：Level ${level} 重复`);
+     seen.add(level);
+-    const expToNext = toNumber(r.ExpToNext, `${ctx} ExpToNext`);
+-    if (level < 10 && expToNext <= 0) fail(`${ctx}：1~9 级 ExpToNext 必须 > 0`);
+-    if (level === 10 && expToNext !== 0) fail(`${ctx}：10 级 ExpToNext 必须为 0`);
++    const expToNext = toInt(r.ExpToNext, `${ctx} ExpToNext`);
++    if (level < MAX_LEVEL && expToNext <= 0) fail(`${ctx}：未满级时 ExpToNext 必须 > 0`);
++    if (level === MAX_LEVEL && expToNext !== 0) fail(`${ctx}：满级时 ExpToNext 必须为 0`);
+     const baseHp = toNumber(r.BaseHp, `${ctx} BaseHp`);
+     const baseMp = toNumber(r.BaseMp, `${ctx} BaseMp`);
+     const baseAttack = toNumber(r.BaseAttack, `${ctx} BaseAttack`);
+@@ -478,9 +480,11 @@
+     });
+   }
+   levels.sort((a, b) => a.level - b.level);
+-  if (levels.length !== 10 || levels.some((row, index) => row.level !== index + 1)) {
+-    fail('Config/CharacterProgression.csv：M2 必须完整且连续填写 Level 1~10');
+-  }
++  if (levels.length !== MAX_LEVEL || levels.some((row, index) => row.level !== index + 1)) {
++    fail(`Config/CharacterProgression.csv：必须完整且连续填写 Level 1~${MAX_LEVEL}`);
++  }
++  if (levels.reduce((sum, row) => sum + row.expToNext, 0) > INT_MAX)
++    fail('Config/CharacterProgression.csv：累计经验超出 Int32 范围');
+   return levels;
+ }
+ 
+@@ -498,7 +502,7 @@
+     if (kind === 'equipment') {
+       toEnum(r.Slot, EQUIPMENT_SLOTS, `${ctx} Slot`);
+       const requiredLevel = toInt(r.RequiredLevel, `${ctx} RequiredLevel`);
+-      if (requiredLevel < 1 || requiredLevel > 10) fail(`${ctx}：RequiredLevel 必须在 1~10`);
++      if (requiredLevel < 1 || requiredLevel > MAX_LEVEL) fail(`${ctx}：RequiredLevel 必须在 1~${MAX_LEVEL}`);
+       toEnum(r.Rarity, RARITIES, `${ctx} Rarity`);
+       items.push({
+         id: r.Id, name: r.Name, kind, slot: r.Slot, rarity: r.Rarity, requiredLevel,
+@@ -599,7 +603,7 @@
+     const layer = toInt(r.Layer, `${ctx} Layer`);
+     if (layer < 1 || layer > 3) fail(`${ctx}：Layer 必须是 1~3`);
+     const requiredLevel = toInt(r.RequiredLevel, `${ctx} RequiredLevel`);
+-    if (requiredLevel < 1 || requiredLevel > 10) fail(`${ctx}：RequiredLevel 必须在 1~10`);
++    if (requiredLevel < 1 || requiredLevel > MAX_LEVEL) fail(`${ctx}：RequiredLevel 必须在 1~${MAX_LEVEL}`);
+     if (r.RequiredFlag && !unlockRows.has(r.RequiredFlag)) {
+       fail(`${ctx}：RequiredFlag "${r.RequiredFlag}" 没有对应解锁来源`);
+     }
+@@ -666,6 +670,7 @@
+     if (entryKind === 'xp' && r.Entry !== 'xp') fail(`${ctx}：xp 条目的 Entry 必须是 xp`);
+     const weight = toNumber(r.Weight, `${ctx} Weight`);
+     const quantity = toInt(r.Quantity, `${ctx} Quantity`);
++    if (quantity > INT_MAX) fail(`${ctx}：Quantity 超出 Int32 范围`);
+     if (weight <= 0 || quantity <= 0) fail(`${ctx}：Weight / Quantity 必须 > 0`);
+     drops.push({
+       id: r.Id, room, entryKind, entry: r.Entry, weight, quantity,
+@@ -744,8 +749,8 @@
+       }
+     }
+     if (requirementKind === 'flag' && !r.RequirementFlag) fail(`${ctx}：flag 需求缺少 RequirementFlag`);
+-    if (requirementKind === 'level' && (requirementAmount < 1 || requirementAmount > 10)) {
+-      fail(`${ctx}：level 需求必须在 1~10`);
++    if (requirementKind === 'level' && (requirementAmount < 1 || requirementAmount > MAX_LEVEL)) {
++      fail(`${ctx}：level 需求必须在 1~${MAX_LEVEL}`);
+     }
+     const outcomeKind = toEnum(r.OutcomeKind, WORLD_OUTCOME_KINDS, `${ctx} OutcomeKind`);
+     if (!r.OutcomeFlag) fail(`${ctx}：OutcomeFlag 不能为空`);
+diff --git a/Tools/Tests/ProgressionM2Tests.cs b/Tools/Tests/ProgressionM2Tests.cs
+--- a/Tools/Tests/ProgressionM2Tests.cs
++++ b/Tools/Tests/ProgressionM2Tests.cs
+@@ -274,19 +274,10 @@
+             "Chase-hit cooldown refund modifier did not change battle cooldown");
+     }
+ 
+-    private static void CheckStorageRecovery()
++    private static void CheckStorageRecovery(CombatConfig config)
+     {
+         string path = NewTempStore();
+         var store = new ProfileStorage(path);
+-        // Use a complete M2 profile for storage, independent of drop configuration.
+-        var config = new CombatConfig {
+-            progression = new[] { new CharacterLevelData { id = "lv1", level = 1, expToNext = 60,
+-                baseHp = 100, baseMp = 100, baseAttack = 10, unlocks = new string[0] } },
+-            items = new ItemDefinition[0], recipes = new RecipeDefinition[0],
+-            modifiers = new ModifierDefinition[0], dropTable = new DropTableEntry[0],
+-            dungeons = new DungeonRoomDefinition[0], enhancements = new EnhancementDefinition[0],
+-        };
+-        store = new ProfileStorage(path);
+         var profile1 = NewService(config, NewTempStore()).Profile;
+         profile1.level = 2; profile1.experience = 10;
+         store.Save(profile1);
+@@ -449,7 +440,7 @@
+             CheckBuildAndActionModifiers(config);
+             CheckCraftAndEnhancement(config);
+             CheckActionRulePairs(config);
+-            CheckStorageRecovery();
++            CheckStorageRecovery(config);
+             CheckAtomicFailure(config);
+             CheckEndToEndClosedLoop(config);
+         }

@@ -1,0 +1,376 @@
+"""Original pixel cels. Row: start X plus one symbol per pixel; '.' leaves the earlier layer alone.
+Icons at (0,0), hand-held art relative to (96,128) of the 256x192 sheet. Sections start at Y.
+"""
+KEY = dict(zip('knfsrmWicbdgytahlpovuq', '''
+outline blue face raised rim muted highlight text copper bronze alertBase
+brass focus aqua mp hp success danger ink panel disabled well
+'''.split(), strict=True))
+
+# Icon, pommel / grip, blade, guard, blade tip and pommel center in local coordinates.
+ART = {
+    'worn_sword': (
+        (1, '''
+20 kk
+17 kkWmk
+15 kkWWrsk
+14 kWWmrskk
+13 kWmrrsfk
+12 kWmrsfk
+11 kWmrsfk
+10 kmrrsfk
+9 krmsrfk
+8 kWmsrmk
+7 kWmrsfk
+3 kk.kWmrsfk
+2 kcgkiWrsfk
+2 kbggcbrfk
+3 kkbygcgkk
+4 khbbkbcgck
+3 khpdk.kggk
+2 kppdk...kk
+1 kgcdkhhk
+1 kicbhpppk
+2 kkhpdkpk
+4 kkk..k
+'''),
+        (11, '''
+3 kkk
+2 kicck
+2 kgcbkk
+3 kbgbddk
+3 kkdhhpbk
+2 khpkhpddk
+1 khpdkdhhpk
+1 kppdkkkhpbbk
+2 kkppkkkkdhhpk
+3 kphk....khpbbk
+2 khpdk....kdhhpk
+2 kppkkk....khpbbk
+2 kdk..k.....kdhhpk
+3 k..........khpbbk
+15 kbhhpk
+16 kbbbdk
+17 kdddk
+18 kkk
+'''),
+        (24, '''
+18 kkk
+17 ksmWkk
+16 kfsrmWkk
+16 kfsrmWWmk
+16 knfsrmWimk
+16 kssfsrrWimk
+17 krsfsrrWimk
+18 kmsfsrmWimk
+19 kmsfsrmWWmk
+20 kmsfsrmWWmk
+21 kmsfsrmWWmk
+22 kmsfsrmWmmk
+23 krsfsrmrrk
+24 krsfsrrsk
+25 krsfsrmrrk
+26 krsfsrmWmmk
+27 kmsfsrmWWmk
+28 kmsfsrmWWmk
+29 kmsfsrmWWmk
+30 kmsfsrmWWmk
+31 krsfsrmWWmk
+32 krsfsrmWmmk
+33 kkrsfrmWmmk
+35 krsfrmWmmk
+36 kkrsrmWmmk
+38 krsrmWmk
+39 kkrsmWmk
+41 kkrmmk
+43 kkmk
+45 kk
+'''),
+        (20, '''
+22 kkk
+21 kiggk
+20 kigcbk
+19 kigcbk
+18 kggbkk
+16 kkgcbk
+15 kggggbk
+14 kigrrcgk
+13 kigcfbgk
+12 kigcbkkk
+11 kggbkk
+11 kgcbk
+11 kbck
+12 kk
+'''), (46,53), (4,13)),
+    'watchman_blade': (
+        (1, '''
+19 k
+19 kWk
+18 kWik
+17 kiWmk
+15 kkiWmrk
+13 kkiWmrrsk
+11 kkiWmrlrsfk
+10 kWWmrltsnsfk
+9 kWWmrltsnfrsk
+2 kkk..kkWmrltsnfrsk
+2 kilkkWmrltsnfrskk
+2 kglcgmrtsnfsrkk
+3 kclllgnfffkkk
+4 kbgiggkkk
+4 kltcglggkkk
+3 ktlfkbcllllik
+3 krsk..kkcggk
+2 ktlfk...kkk
+2 krsk
+1 kglfk
+1 kcgk
+2 kk
+'''),
+        (12, '''
+5 kkk
+4 kigck
+4 kgltfk
+4 kclgggk
+5 kbggfnk
+6 kkstsnk
+8 kfftnnk
+9 ktssfnk
+10 kfttfnk
+11 kftssnk
+12 knfttsnk
+13 knftssnk
+14 knfttfnk
+15 knggggk
+15 kkbccbk
+17 kkkk
+'''),
+        (25, '''
+19 kkk
+18 kfrrkk
+17 kfrrmWkk
+17 kfflrmWWkk
+17 knsltrmWiWkk
+17 kfnsltrmWWmkk
+18 kfnsltrmWmmkk
+19 kffnsltrmWmmkkk
+20 kffnsltrrmmWWWkkk...................kkk
+21 kffnsltrrrmmWWWWkkk.............kkkWik
+22 kffnslttrrrmmmWWWWWkkkk......kkkWWimk
+23 kffnssltttrrrmmmmWWWWWWkkkkkkWWWWimk
+24 kfffnsslltttrrrmmmmWWWWWWWWWWWWWWmk
+25 kfffnsslltttttrrrrrmmmmmmmmmmmmmk
+26 kfssfnssslllttttttrrrrrrrrrrrkk
+27 kfsssfnssssllllltttttttttttkk
+28 kffrssffnsssssllllllllsskkk
+29 kkfrrsssffffssssssssskkkk
+31 kkfrrrssssffffffkkkk
+33 kkffrrrssssskkk
+35 kkkkkkkkk
+'''),
+        (18, '''
+22 kk
+21 kigk
+21 kglk
+21 kglck
+20 kglcbk
+19 kcilcbk
+18 kcllbgk
+17 kclbgck
+16 kgbgcck
+15 kggigbk
+13 kkgbllck
+10 kkkigclck
+9 kigglcbck
+8 kiglllbkk
+8 kglggbk
+8 kgbbkk
+8 kckk
+8 kk
+'''), (58,33), (7,15)),
+    'tempered_blade': (
+        (1, '''
+20 kkk
+17 kkWWtk
+15 kkWWmtak
+13 kkWWmtask
+12 kWmtaskk
+11 kWmtask
+10 kWmtask
+9 kWmtask
+8 kWmtask
+8 kWtask
+7 kWtask
+6 kktask
+5 kiggbkk
+5 kgatgbk
+4 ksgabggk
+1 kttamakgck
+2 kkrsak.kk
+2 kasnfk
+1 ktnask
+1 kkgrk
+2 kik
+3 k
+'''),
+        (8, '''
+-2 kkkk
+-1 katttkk
+0 kkaaaatk
+2 kkssaakkkk
+0 kkkksskgigck
+-1 kattttkgcbkkk
+0 kkaasgbbsnk
+2 kkkknranfnk
+6 kkkanmank
+9 krnanfk
+10 knfsank
+11 knmatfk
+12 knsnfnk
+13 kfratfk
+14 knrnfnk
+15 kfratfk
+16 kggggck
+17 kbbcbk
+18 kkkk
+'''),
+        (24, '''
+18 kkk
+17 kfraWkk
+17 kfstamWkk
+17 knfstatWkk
+18 knffatmmWkk
+19 knffatmmWkk
+20 knffatmWWkk
+21 kknfttmWWkk
+23 knfatmmWWkk
+24 kknfttmWWkkk
+26 knfaammWWkkk
+27 kknfatmWWkk
+29 knfattmmWWkk
+30 kknfaattmmWWkk
+32 kknffaattmmWWkk
+34 kknfffaattmmWWWkk
+36 kkknfffaattmmmWWWkk
+39 kkknfffaattmmmWWWkkk
+42 kkknfffaattmmmmWWWkk
+45 kkknfffaattmmWWWWkk
+48 kkkknfffaattmkk
+52 kkkknffffkk
+56 kkkkk
+'''),
+        (20, '''
+20 kkkk
+18 kkigggk
+17 kigbbbgk
+16 kigbncbk
+15 kigbnafk
+14 kigbnatkk
+13 kigbnatmck
+12 kigbantgbk
+12 kgbfatgbk
+12 kgbnggbk
+12 kgbggbk
+13 kggbk
+14 kkk
+'''), (63,43), (8,12)),
+    'gatebreaker_edge': (
+        (1, '''
+16 kkkk
+14 kkWWiiykk
+13 kWWmmryiyk
+12 kWWmrfphgyk
+11 kWWmrfnhycbk
+10 kWWmrfnbgcbkk
+9 kWWmrfnbggkk
+8 kWWmrfhhyk
+7 kWWmrfnhygk
+2 kkk.kWWmrfnbggk
+2 kiykgWWmrfngyk
+2 kgybbgyfngyykkk
+3 kbysrgyyybbgygk
+4 kygpihrgbkkyik
+4 kgbphigyk.kggk
+3 khbgyyygkkggykk
+3 khdkbgggyyygkk
+2 khddk.kkkkkk
+2 kddk
+1 kygk
+1 kigk
+2 kk
+'''),
+        (10, '''
+4 kkkk
+3 kiyggk
+3 kygcbck
+3 kgcbdgk
+4 kbgghhk
+4 kkphbbdk
+3 khphdbbbdk
+3 khhdkbbhpbk
+2 khddk.kbhpbdk
+2 kppk...kbbhpbk
+2 kdpk....kbbhpbdk
+2 kdpk......kbbhpbk
+3 kphk......kdbhpbk
+3 kphk.......kdbbggk
+3 kdhdk.......kgggygk
+4 kdbk.......kkccbbk
+5 kk........kkkkkk
+'''),
+        (23, '''
+21 kkk
+20 kgigkk
+18 kkgyyyykk
+17 kyyysrsggkk
+16 kgybsfsrmWWkk
+16 kybsfnfrmmWWWkk
+16 kbsfnnfrsmmmWWikk
+16 kgsfnnffrsmWWWWiWkk
+17 kggsfnnffrsmmWWWWiWkk
+18 kygcffnnffsrrmWWWWiWkk
+19 kbgygnnfffrsrrmmWWWWiWkk
+20 kkbgynnnhffrsrrmmWWWWiWkk
+22 kcbygnnhhffrsrrmmmWWWWiWkk
+24 kcbgynnhpnnfsrrmmmWWWWiWkk
+26 kcgynnnhphnnfsrrmmmWWWWiWkk
+28 kggynnnbphhnnfsrrmmmWWWWiWkk
+29 kkkgynnnnbbinffssrrmmmWWWWiWkk
+32 kgygnnnnnffffssrrmmmWWWWiWk
+33 kkbgkynnnnffffssrrmmmWWWWik
+35 kgykggnnnnffffssrrmmmWWik
+36 kkkkbygnnnnffffssrrmWWik
+40 kgbygggnnnffffssrmWik
+40 kgyybbgnnnnfffsrmWWik
+41 kkkgybbbbnnfffsrmWik
+44 kkgbybbnnfffsrWik
+46 kkgyhbnnffsrWik
+47 kkbypihnffrWik
+49 kkyyphnnrWik
+50 kkbbyhgnrWk
+52 kkbyygrWk
+54 kkbbgWk
+56 kkgyk
+58 kkk
+'''),
+        (18, '''
+21 kk..kkk
+21 kygkiyyk
+20 kiygygyyk
+20 kygggbbck
+20 kgbbbsfgk
+19 kygbnkfgk
+18 kyygbsgck
+17 kyyphgggk
+16 kyhppiyyk
+14 kkyhpihbyck
+13 kiyyghhbygk
+12 kigbgcyybgk
+11 kybbgkbgggk
+10 kygbbkkkyyk
+10 kyygkfskggk
+10 kbgygkkbyyk
+11 kgbgggyygk
+12 kkkbyygbk
+15 kkkkk
+'''), (60,55), (6,12)),
+}

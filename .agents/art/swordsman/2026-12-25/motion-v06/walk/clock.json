@@ -1,0 +1,2993 @@
+{
+  "canvas_px": [
+    256,
+    192
+  ],
+  "ppu": 32,
+  "pivot": [
+    128,
+    192
+  ],
+  "ground_exclusive": 179.5,
+  "axis": "right/down; boot soles lower exclusive, weapon pixel centers",
+  "duration_ms": 1200,
+  "travel_per_cycle": 48,
+  "timeline": [
+    {
+      "frame": 0,
+      "start_ms": 0,
+      "duration_ms": 50,
+      "path": "frames/walk-00.png",
+      "travel_x": 0,
+      "anchors": {
+        "Grip_Main": [
+          118,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          122,
+          146
+        ],
+        "Tip": [
+          174,
+          173
+        ],
+        "Pommel": [
+          106,
+          138
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "hand_L": [
+          154,
+          142
+        ],
+        "shoulder_L": [
+          137,
+          125
+        ],
+        "elbow_L": [
+          145,
+          133
+        ],
+        "shoulder_R": [
+          122,
+          126
+        ],
+        "elbow_R": [
+          116,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              137,
+              180
+            ],
+            "ball": [
+              148,
+              177
+            ],
+            "hip": [
+              125,
+              147
+            ],
+            "knee": [
+              134,
+              159
+            ],
+            "contact": "heel"
+          },
+          "L": {
+            "heel": [
+              113,
+              176
+            ],
+            "ball": [
+              124,
+              179
+            ],
+            "hip": [
+              131,
+              147
+            ],
+            "knee": [
+              128,
+              157
+            ],
+            "contact": "toe"
+          }
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "start_ms": 50,
+      "duration_ms": 50,
+      "path": "frames/walk-01.png",
+      "travel_x": 2,
+      "anchors": {
+        "Grip_Main": [
+          118,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          122,
+          147
+        ],
+        "Tip": [
+          174,
+          174
+        ],
+        "Pommel": [
+          106,
+          139
+        ],
+        "face_center": [
+          148,
+          104
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          114
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "clip": [
+          125,
+          90
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "hand_L": [
+          154,
+          143
+        ],
+        "shoulder_L": [
+          137,
+          126
+        ],
+        "elbow_L": [
+          145,
+          134
+        ],
+        "shoulder_R": [
+          122,
+          127
+        ],
+        "elbow_R": [
+          116,
+          135
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              135,
+              180
+            ],
+            "ball": [
+              146,
+              179
+            ],
+            "hip": [
+              125,
+              148
+            ],
+            "knee": [
+              134,
+              160
+            ],
+            "contact": "heel"
+          },
+          "L": {
+            "heel": [
+              111,
+              175
+            ],
+            "ball": [
+              122,
+              179
+            ],
+            "hip": [
+              131,
+              148
+            ],
+            "knee": [
+              128,
+              157
+            ],
+            "contact": "toe"
+          }
+        }
+      }
+    },
+    {
+      "frame": 2,
+      "start_ms": 100,
+      "duration_ms": 50,
+      "path": "frames/walk-02.png",
+      "travel_x": 4,
+      "anchors": {
+        "Grip_Main": [
+          118,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          122,
+          147
+        ],
+        "Tip": [
+          174,
+          175
+        ],
+        "Pommel": [
+          107,
+          139
+        ],
+        "face_center": [
+          148,
+          105
+        ],
+        "near_eye": [
+          155,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          115
+        ],
+        "chin": [
+          148,
+          122
+        ],
+        "clip": [
+          125,
+          91
+        ],
+        "neck": [
+          136,
+          121
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "hand_L": [
+          154,
+          143
+        ],
+        "shoulder_L": [
+          137,
+          126
+        ],
+        "elbow_L": [
+          145,
+          134
+        ],
+        "shoulder_R": [
+          122,
+          127
+        ],
+        "elbow_R": [
+          116,
+          135
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              133,
+              180
+            ],
+            "ball": [
+              144,
+              180
+            ],
+            "hip": [
+              125,
+              148
+            ],
+            "knee": [
+              134,
+              160
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              109,
+              174
+            ],
+            "ball": [
+              120,
+              179
+            ],
+            "hip": [
+              131,
+              148
+            ],
+            "knee": [
+              128,
+              156
+            ],
+            "contact": "toe"
+          }
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "start_ms": 150,
+      "duration_ms": 50,
+      "path": "frames/walk-03.png",
+      "travel_x": 6,
+      "anchors": {
+        "Grip_Main": [
+          119,
+          146
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          123,
+          148
+        ],
+        "Tip": [
+          175,
+          176
+        ],
+        "Pommel": [
+          108,
+          140
+        ],
+        "face_center": [
+          148,
+          105
+        ],
+        "near_eye": [
+          155,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          115
+        ],
+        "chin": [
+          148,
+          122
+        ],
+        "clip": [
+          125,
+          91
+        ],
+        "neck": [
+          136,
+          121
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "hand_L": [
+          152,
+          144
+        ],
+        "shoulder_L": [
+          137,
+          126
+        ],
+        "elbow_L": [
+          144,
+          134
+        ],
+        "shoulder_R": [
+          122,
+          127
+        ],
+        "elbow_R": [
+          117,
+          135
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              131,
+              180
+            ],
+            "ball": [
+              142,
+              180
+            ],
+            "hip": [
+              125,
+              148
+            ],
+            "knee": [
+              134,
+              160
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              108,
+              172
+            ],
+            "ball": [
+              119,
+              177
+            ],
+            "hip": [
+              131,
+              148
+            ],
+            "knee": [
+              128,
+              156
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 4,
+      "start_ms": 200,
+      "duration_ms": 50,
+      "path": "frames/walk-04.png",
+      "travel_x": 8,
+      "anchors": {
+        "Grip_Main": [
+          120,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          124,
+          147
+        ],
+        "Tip": [
+          176,
+          174
+        ],
+        "Pommel": [
+          109,
+          139
+        ],
+        "face_center": [
+          148,
+          105
+        ],
+        "near_eye": [
+          155,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          115
+        ],
+        "chin": [
+          148,
+          122
+        ],
+        "clip": [
+          125,
+          91
+        ],
+        "neck": [
+          136,
+          121
+        ],
+        "waist": [
+          127,
+          143
+        ],
+        "buckle": [
+          135,
+          143
+        ],
+        "hand_L": [
+          150,
+          144
+        ],
+        "shoulder_L": [
+          136,
+          125
+        ],
+        "elbow_L": [
+          143,
+          134
+        ],
+        "shoulder_R": [
+          123,
+          126
+        ],
+        "elbow_R": [
+          117,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              129,
+              180
+            ],
+            "ball": [
+              140,
+              180
+            ],
+            "hip": [
+              124,
+              147
+            ],
+            "knee": [
+              133,
+              159
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              109,
+              170
+            ],
+            "ball": [
+              120,
+              175
+            ],
+            "hip": [
+              130,
+              147
+            ],
+            "knee": [
+              129,
+              154
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "start_ms": 250,
+      "duration_ms": 50,
+      "path": "frames/walk-05.png",
+      "travel_x": 10,
+      "anchors": {
+        "Grip_Main": [
+          122,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          126,
+          146
+        ],
+        "Tip": [
+          178,
+          173
+        ],
+        "Pommel": [
+          110,
+          138
+        ],
+        "face_center": [
+          148,
+          104
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          114
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "clip": [
+          125,
+          90
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "waist": [
+          127,
+          142
+        ],
+        "buckle": [
+          135,
+          142
+        ],
+        "hand_L": [
+          148,
+          144
+        ],
+        "shoulder_L": [
+          136,
+          124
+        ],
+        "elbow_L": [
+          142,
+          134
+        ],
+        "shoulder_R": [
+          123,
+          125
+        ],
+        "elbow_R": [
+          118,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              127,
+              180
+            ],
+            "ball": [
+              138,
+              180
+            ],
+            "hip": [
+              124,
+              146
+            ],
+            "knee": [
+              132,
+              158
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              113,
+              169
+            ],
+            "ball": [
+              124,
+              173
+            ],
+            "hip": [
+              130,
+              146
+            ],
+            "knee": [
+              132,
+              152
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 6,
+      "start_ms": 300,
+      "duration_ms": 50,
+      "path": "frames/walk-06.png",
+      "travel_x": 12,
+      "anchors": {
+        "Grip_Main": [
+          123,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          127,
+          147
+        ],
+        "Tip": [
+          179,
+          174
+        ],
+        "Pommel": [
+          111,
+          139
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          127,
+          142
+        ],
+        "buckle": [
+          135,
+          142
+        ],
+        "hand_L": [
+          144,
+          145
+        ],
+        "shoulder_L": [
+          136,
+          124
+        ],
+        "elbow_L": [
+          140,
+          134
+        ],
+        "shoulder_R": [
+          123,
+          125
+        ],
+        "elbow_R": [
+          120,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              125,
+              180
+            ],
+            "ball": [
+              136,
+              180
+            ],
+            "hip": [
+              124,
+              146
+            ],
+            "knee": [
+              130,
+              158
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              119,
+              170
+            ],
+            "ball": [
+              130,
+              172
+            ],
+            "hip": [
+              130,
+              146
+            ],
+            "knee": [
+              135,
+              152
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 7,
+      "start_ms": 350,
+      "duration_ms": 50,
+      "path": "frames/walk-07.png",
+      "travel_x": 14,
+      "anchors": {
+        "Grip_Main": [
+          125,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          129,
+          146
+        ],
+        "Tip": [
+          181,
+          173
+        ],
+        "Pommel": [
+          113,
+          138
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          127,
+          141
+        ],
+        "buckle": [
+          135,
+          141
+        ],
+        "hand_L": [
+          141,
+          144
+        ],
+        "shoulder_L": [
+          135,
+          123
+        ],
+        "elbow_L": [
+          138,
+          133
+        ],
+        "shoulder_R": [
+          124,
+          124
+        ],
+        "elbow_R": [
+          121,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              123,
+              180
+            ],
+            "ball": [
+              134,
+              180
+            ],
+            "hip": [
+              124,
+              145
+            ],
+            "knee": [
+              128,
+              158
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              125,
+              172
+            ],
+            "ball": [
+              136,
+              172
+            ],
+            "hip": [
+              130,
+              145
+            ],
+            "knee": [
+              137,
+              152
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 8,
+      "start_ms": 400,
+      "duration_ms": 50,
+      "path": "frames/walk-08.png",
+      "travel_x": 16,
+      "anchors": {
+        "Grip_Main": [
+          127,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          131,
+          146
+        ],
+        "Tip": [
+          183,
+          172
+        ],
+        "Pommel": [
+          115,
+          138
+        ],
+        "face_center": [
+          148,
+          102
+        ],
+        "near_eye": [
+          155,
+          103
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          100
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          112
+        ],
+        "chin": [
+          148,
+          119
+        ],
+        "clip": [
+          125,
+          88
+        ],
+        "neck": [
+          136,
+          118
+        ],
+        "waist": [
+          127,
+          141
+        ],
+        "buckle": [
+          135,
+          141
+        ],
+        "hand_L": [
+          138,
+          144
+        ],
+        "shoulder_L": [
+          134,
+          123
+        ],
+        "elbow_L": [
+          136,
+          133
+        ],
+        "shoulder_R": [
+          125,
+          124
+        ],
+        "elbow_R": [
+          122,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              121,
+              180
+            ],
+            "ball": [
+              132,
+              180
+            ],
+            "hip": [
+              124,
+              145
+            ],
+            "knee": [
+              127,
+              158
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              131,
+              174
+            ],
+            "ball": [
+              142,
+              173
+            ],
+            "hip": [
+              130,
+              145
+            ],
+            "knee": [
+              139,
+              154
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 9,
+      "start_ms": 450,
+      "duration_ms": 50,
+      "path": "frames/walk-09.png",
+      "travel_x": 18,
+      "anchors": {
+        "Grip_Main": [
+          128,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          132,
+          146
+        ],
+        "Tip": [
+          185,
+          172
+        ],
+        "Pommel": [
+          116,
+          138
+        ],
+        "face_center": [
+          148,
+          102
+        ],
+        "near_eye": [
+          155,
+          103
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          100
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          112
+        ],
+        "chin": [
+          148,
+          119
+        ],
+        "clip": [
+          125,
+          88
+        ],
+        "neck": [
+          136,
+          118
+        ],
+        "waist": [
+          127,
+          141
+        ],
+        "buckle": [
+          135,
+          141
+        ],
+        "hand_L": [
+          134,
+          144
+        ],
+        "shoulder_L": [
+          134,
+          123
+        ],
+        "elbow_L": [
+          134,
+          132
+        ],
+        "shoulder_R": [
+          125,
+          124
+        ],
+        "elbow_R": [
+          124,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              119,
+              180
+            ],
+            "ball": [
+              130,
+              180
+            ],
+            "hip": [
+              124,
+              145
+            ],
+            "knee": [
+              126,
+              158
+            ],
+            "contact": "flat"
+          },
+          "L": {
+            "heel": [
+              136,
+              176
+            ],
+            "ball": [
+              147,
+              173
+            ],
+            "hip": [
+              130,
+              145
+            ],
+            "knee": [
+              140,
+              155
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "start_ms": 500,
+      "duration_ms": 50,
+      "path": "frames/walk-10.png",
+      "travel_x": 20,
+      "anchors": {
+        "Grip_Main": [
+          130,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          135,
+          146
+        ],
+        "Tip": [
+          187,
+          171
+        ],
+        "Pommel": [
+          118,
+          138
+        ],
+        "face_center": [
+          148,
+          102
+        ],
+        "near_eye": [
+          155,
+          103
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          100
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          112
+        ],
+        "chin": [
+          148,
+          119
+        ],
+        "clip": [
+          125,
+          88
+        ],
+        "neck": [
+          136,
+          118
+        ],
+        "waist": [
+          127,
+          142
+        ],
+        "buckle": [
+          135,
+          142
+        ],
+        "hand_L": [
+          132,
+          144
+        ],
+        "shoulder_L": [
+          134,
+          124
+        ],
+        "elbow_L": [
+          133,
+          133
+        ],
+        "shoulder_R": [
+          125,
+          125
+        ],
+        "elbow_R": [
+          125,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              117,
+              179
+            ],
+            "ball": [
+              128,
+              180
+            ],
+            "hip": [
+              124,
+              146
+            ],
+            "knee": [
+              125,
+              158
+            ],
+            "contact": "toe"
+          },
+          "L": {
+            "heel": [
+              139,
+              177
+            ],
+            "ball": [
+              150,
+              174
+            ],
+            "hip": [
+              130,
+              146
+            ],
+            "knee": [
+              139,
+              156
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 11,
+      "start_ms": 550,
+      "duration_ms": 50,
+      "path": "frames/walk-11.png",
+      "travel_x": 22,
+      "anchors": {
+        "Grip_Main": [
+          131,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          136,
+          146
+        ],
+        "Tip": [
+          188,
+          171
+        ],
+        "Pommel": [
+          119,
+          139
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          128,
+          142
+        ],
+        "buckle": [
+          136,
+          142
+        ],
+        "hand_L": [
+          130,
+          144
+        ],
+        "shoulder_L": [
+          133,
+          124
+        ],
+        "elbow_L": [
+          132,
+          132
+        ],
+        "shoulder_R": [
+          126,
+          125
+        ],
+        "elbow_R": [
+          125,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              115,
+              178
+            ],
+            "ball": [
+              126,
+              180
+            ],
+            "hip": [
+              125,
+              146
+            ],
+            "knee": [
+              126,
+              158
+            ],
+            "contact": "toe"
+          },
+          "L": {
+            "heel": [
+              139,
+              178
+            ],
+            "ball": [
+              150,
+              175
+            ],
+            "hip": [
+              131,
+              146
+            ],
+            "knee": [
+              138,
+              157
+            ],
+            "contact": null
+          }
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "start_ms": 600,
+      "duration_ms": 50,
+      "path": "frames/walk-12.png",
+      "travel_x": 24,
+      "anchors": {
+        "Grip_Main": [
+          132,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          137,
+          146
+        ],
+        "Tip": [
+          189,
+          170
+        ],
+        "Pommel": [
+          120,
+          139
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "hand_L": [
+          128,
+          144
+        ],
+        "shoulder_L": [
+          133,
+          125
+        ],
+        "elbow_L": [
+          131,
+          133
+        ],
+        "shoulder_R": [
+          126,
+          126
+        ],
+        "elbow_R": [
+          126,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              113,
+              177
+            ],
+            "ball": [
+              124,
+              180
+            ],
+            "hip": [
+              125,
+              147
+            ],
+            "knee": [
+              124,
+              158
+            ],
+            "contact": "toe"
+          },
+          "L": {
+            "heel": [
+              137,
+              179
+            ],
+            "ball": [
+              148,
+              176
+            ],
+            "hip": [
+              131,
+              147
+            ],
+            "knee": [
+              138,
+              158
+            ],
+            "contact": "heel"
+          }
+        }
+      }
+    },
+    {
+      "frame": 13,
+      "start_ms": 650,
+      "duration_ms": 50,
+      "path": "frames/walk-13.png",
+      "travel_x": 26,
+      "anchors": {
+        "Grip_Main": [
+          132,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          137,
+          147
+        ],
+        "Tip": [
+          189,
+          171
+        ],
+        "Pommel": [
+          120,
+          140
+        ],
+        "face_center": [
+          148,
+          104
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          114
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "clip": [
+          125,
+          90
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "hand_L": [
+          128,
+          145
+        ],
+        "shoulder_L": [
+          133,
+          126
+        ],
+        "elbow_L": [
+          131,
+          134
+        ],
+        "shoulder_R": [
+          126,
+          127
+        ],
+        "elbow_R": [
+          126,
+          135
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              111,
+              176
+            ],
+            "ball": [
+              122,
+              180
+            ],
+            "hip": [
+              125,
+              148
+            ],
+            "knee": [
+              124,
+              158
+            ],
+            "contact": "toe"
+          },
+          "L": {
+            "heel": [
+              135,
+              179
+            ],
+            "ball": [
+              146,
+              178
+            ],
+            "hip": [
+              131,
+              148
+            ],
+            "knee": [
+              138,
+              159
+            ],
+            "contact": "heel"
+          }
+        }
+      }
+    },
+    {
+      "frame": 14,
+      "start_ms": 700,
+      "duration_ms": 50,
+      "path": "frames/walk-14.png",
+      "travel_x": 28,
+      "anchors": {
+        "Grip_Main": [
+          132,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          137,
+          147
+        ],
+        "Tip": [
+          190,
+          171
+        ],
+        "Pommel": [
+          120,
+          140
+        ],
+        "face_center": [
+          148,
+          105
+        ],
+        "near_eye": [
+          155,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          115
+        ],
+        "chin": [
+          148,
+          122
+        ],
+        "clip": [
+          125,
+          91
+        ],
+        "neck": [
+          136,
+          121
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "hand_L": [
+          128,
+          145
+        ],
+        "shoulder_L": [
+          133,
+          126
+        ],
+        "elbow_L": [
+          131,
+          134
+        ],
+        "shoulder_R": [
+          126,
+          127
+        ],
+        "elbow_R": [
+          126,
+          135
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              109,
+              175
+            ],
+            "ball": [
+              120,
+              180
+            ],
+            "hip": [
+              125,
+              148
+            ],
+            "knee": [
+              124,
+              157
+            ],
+            "contact": "toe"
+          },
+          "L": {
+            "heel": [
+              133,
+              179
+            ],
+            "ball": [
+              144,
+              179
+            ],
+            "hip": [
+              131,
+              148
+            ],
+            "knee": [
+              138,
+              159
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "start_ms": 750,
+      "duration_ms": 50,
+      "path": "frames/walk-15.png",
+      "travel_x": 30,
+      "anchors": {
+        "Grip_Main": [
+          131,
+          146
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          136,
+          148
+        ],
+        "Tip": [
+          189,
+          172
+        ],
+        "Pommel": [
+          119,
+          141
+        ],
+        "face_center": [
+          148,
+          105
+        ],
+        "near_eye": [
+          155,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          115
+        ],
+        "chin": [
+          148,
+          122
+        ],
+        "clip": [
+          125,
+          91
+        ],
+        "neck": [
+          136,
+          121
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "hand_L": [
+          130,
+          146
+        ],
+        "shoulder_L": [
+          133,
+          126
+        ],
+        "elbow_L": [
+          132,
+          134
+        ],
+        "shoulder_R": [
+          126,
+          127
+        ],
+        "elbow_R": [
+          125,
+          135
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              108,
+              173
+            ],
+            "ball": [
+              119,
+              178
+            ],
+            "hip": [
+              125,
+              148
+            ],
+            "knee": [
+              125,
+              156
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              131,
+              179
+            ],
+            "ball": [
+              142,
+              179
+            ],
+            "hip": [
+              131,
+              148
+            ],
+            "knee": [
+              138,
+              159
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 16,
+      "start_ms": 800,
+      "duration_ms": 50,
+      "path": "frames/walk-16.png",
+      "travel_x": 32,
+      "anchors": {
+        "Grip_Main": [
+          130,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          135,
+          147
+        ],
+        "Tip": [
+          188,
+          171
+        ],
+        "Pommel": [
+          118,
+          140
+        ],
+        "face_center": [
+          148,
+          105
+        ],
+        "near_eye": [
+          155,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          115
+        ],
+        "chin": [
+          148,
+          122
+        ],
+        "clip": [
+          125,
+          91
+        ],
+        "neck": [
+          136,
+          121
+        ],
+        "waist": [
+          129,
+          143
+        ],
+        "buckle": [
+          137,
+          143
+        ],
+        "hand_L": [
+          132,
+          145
+        ],
+        "shoulder_L": [
+          134,
+          125
+        ],
+        "elbow_L": [
+          133,
+          134
+        ],
+        "shoulder_R": [
+          125,
+          126
+        ],
+        "elbow_R": [
+          125,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              109,
+              171
+            ],
+            "ball": [
+              120,
+              176
+            ],
+            "hip": [
+              126,
+              147
+            ],
+            "knee": [
+              127,
+              154
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              129,
+              179
+            ],
+            "ball": [
+              140,
+              179
+            ],
+            "hip": [
+              132,
+              147
+            ],
+            "knee": [
+              137,
+              158
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 17,
+      "start_ms": 850,
+      "duration_ms": 50,
+      "path": "frames/walk-17.png",
+      "travel_x": 34,
+      "anchors": {
+        "Grip_Main": [
+          128,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          133,
+          146
+        ],
+        "Tip": [
+          185,
+          170
+        ],
+        "Pommel": [
+          116,
+          139
+        ],
+        "face_center": [
+          148,
+          104
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          114
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "clip": [
+          125,
+          90
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "waist": [
+          129,
+          142
+        ],
+        "buckle": [
+          137,
+          142
+        ],
+        "hand_L": [
+          134,
+          145
+        ],
+        "shoulder_L": [
+          134,
+          124
+        ],
+        "elbow_L": [
+          134,
+          134
+        ],
+        "shoulder_R": [
+          125,
+          125
+        ],
+        "elbow_R": [
+          124,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              113,
+              170
+            ],
+            "ball": [
+              124,
+              174
+            ],
+            "hip": [
+              126,
+              146
+            ],
+            "knee": [
+              130,
+              152
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              127,
+              179
+            ],
+            "ball": [
+              138,
+              179
+            ],
+            "hip": [
+              132,
+              146
+            ],
+            "knee": [
+              136,
+              158
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 18,
+      "start_ms": 900,
+      "duration_ms": 50,
+      "path": "frames/walk-18.png",
+      "travel_x": 36,
+      "anchors": {
+        "Grip_Main": [
+          127,
+          145
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          132,
+          147
+        ],
+        "Tip": [
+          184,
+          171
+        ],
+        "Pommel": [
+          115,
+          140
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          129,
+          142
+        ],
+        "buckle": [
+          137,
+          142
+        ],
+        "hand_L": [
+          138,
+          145
+        ],
+        "shoulder_L": [
+          134,
+          124
+        ],
+        "elbow_L": [
+          136,
+          134
+        ],
+        "shoulder_R": [
+          125,
+          125
+        ],
+        "elbow_R": [
+          122,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              119,
+              171
+            ],
+            "ball": [
+              130,
+              173
+            ],
+            "hip": [
+              126,
+              146
+            ],
+            "knee": [
+              133,
+              152
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              125,
+              179
+            ],
+            "ball": [
+              136,
+              179
+            ],
+            "hip": [
+              132,
+              146
+            ],
+            "knee": [
+              134,
+              158
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 19,
+      "start_ms": 950,
+      "duration_ms": 50,
+      "path": "frames/walk-19.png",
+      "travel_x": 38,
+      "anchors": {
+        "Grip_Main": [
+          125,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          130,
+          146
+        ],
+        "Tip": [
+          182,
+          171
+        ],
+        "Pommel": [
+          113,
+          138
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          129,
+          141
+        ],
+        "buckle": [
+          137,
+          141
+        ],
+        "hand_L": [
+          141,
+          144
+        ],
+        "shoulder_L": [
+          135,
+          123
+        ],
+        "elbow_L": [
+          138,
+          133
+        ],
+        "shoulder_R": [
+          124,
+          124
+        ],
+        "elbow_R": [
+          121,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              125,
+              173
+            ],
+            "ball": [
+              136,
+              173
+            ],
+            "hip": [
+              126,
+              145
+            ],
+            "knee": [
+              135,
+              153
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              123,
+              179
+            ],
+            "ball": [
+              134,
+              179
+            ],
+            "hip": [
+              132,
+              145
+            ],
+            "knee": [
+              132,
+              158
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 20,
+      "start_ms": 1000,
+      "duration_ms": 50,
+      "path": "frames/walk-20.png",
+      "travel_x": 40,
+      "anchors": {
+        "Grip_Main": [
+          123,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          128,
+          146
+        ],
+        "Tip": [
+          180,
+          171
+        ],
+        "Pommel": [
+          111,
+          138
+        ],
+        "face_center": [
+          148,
+          102
+        ],
+        "near_eye": [
+          155,
+          103
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          100
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          112
+        ],
+        "chin": [
+          148,
+          119
+        ],
+        "clip": [
+          125,
+          88
+        ],
+        "neck": [
+          136,
+          118
+        ],
+        "waist": [
+          129,
+          141
+        ],
+        "buckle": [
+          137,
+          141
+        ],
+        "hand_L": [
+          144,
+          144
+        ],
+        "shoulder_L": [
+          136,
+          123
+        ],
+        "elbow_L": [
+          140,
+          133
+        ],
+        "shoulder_R": [
+          123,
+          124
+        ],
+        "elbow_R": [
+          120,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              131,
+              175
+            ],
+            "ball": [
+              142,
+              174
+            ],
+            "hip": [
+              126,
+              145
+            ],
+            "knee": [
+              137,
+              154
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              121,
+              179
+            ],
+            "ball": [
+              132,
+              179
+            ],
+            "hip": [
+              132,
+              145
+            ],
+            "knee": [
+              131,
+              158
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 21,
+      "start_ms": 1050,
+      "duration_ms": 50,
+      "path": "frames/walk-21.png",
+      "travel_x": 42,
+      "anchors": {
+        "Grip_Main": [
+          122,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          126,
+          146
+        ],
+        "Tip": [
+          179,
+          172
+        ],
+        "Pommel": [
+          110,
+          138
+        ],
+        "face_center": [
+          148,
+          102
+        ],
+        "near_eye": [
+          155,
+          103
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          100
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          112
+        ],
+        "chin": [
+          148,
+          119
+        ],
+        "clip": [
+          125,
+          88
+        ],
+        "neck": [
+          136,
+          118
+        ],
+        "waist": [
+          129,
+          141
+        ],
+        "buckle": [
+          137,
+          141
+        ],
+        "hand_L": [
+          148,
+          143
+        ],
+        "shoulder_L": [
+          136,
+          123
+        ],
+        "elbow_L": [
+          142,
+          132
+        ],
+        "shoulder_R": [
+          123,
+          124
+        ],
+        "elbow_R": [
+          118,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              136,
+              177
+            ],
+            "ball": [
+              147,
+              174
+            ],
+            "hip": [
+              126,
+              145
+            ],
+            "knee": [
+              138,
+              155
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              119,
+              179
+            ],
+            "ball": [
+              130,
+              179
+            ],
+            "hip": [
+              132,
+              145
+            ],
+            "knee": [
+              130,
+              158
+            ],
+            "contact": "flat"
+          }
+        }
+      }
+    },
+    {
+      "frame": 22,
+      "start_ms": 1100,
+      "duration_ms": 50,
+      "path": "frames/walk-22.png",
+      "travel_x": 44,
+      "anchors": {
+        "Grip_Main": [
+          120,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          124,
+          146
+        ],
+        "Tip": [
+          176,
+          172
+        ],
+        "Pommel": [
+          108,
+          138
+        ],
+        "face_center": [
+          148,
+          102
+        ],
+        "near_eye": [
+          155,
+          103
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          100
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          112
+        ],
+        "chin": [
+          148,
+          119
+        ],
+        "clip": [
+          125,
+          88
+        ],
+        "neck": [
+          136,
+          118
+        ],
+        "waist": [
+          129,
+          142
+        ],
+        "buckle": [
+          137,
+          142
+        ],
+        "hand_L": [
+          150,
+          143
+        ],
+        "shoulder_L": [
+          136,
+          124
+        ],
+        "elbow_L": [
+          143,
+          133
+        ],
+        "shoulder_R": [
+          123,
+          125
+        ],
+        "elbow_R": [
+          117,
+          134
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              139,
+              178
+            ],
+            "ball": [
+              150,
+              175
+            ],
+            "hip": [
+              126,
+              146
+            ],
+            "knee": [
+              137,
+              157
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              117,
+              178
+            ],
+            "ball": [
+              128,
+              179
+            ],
+            "hip": [
+              132,
+              146
+            ],
+            "knee": [
+              129,
+              158
+            ],
+            "contact": "toe"
+          }
+        }
+      }
+    },
+    {
+      "frame": 23,
+      "start_ms": 1150,
+      "duration_ms": 50,
+      "path": "frames/walk-23.png",
+      "travel_x": 46,
+      "anchors": {
+        "Grip_Main": [
+          119,
+          144
+        ],
+        "Grip_Off": null,
+        "Guard": [
+          123,
+          146
+        ],
+        "Tip": [
+          175,
+          173
+        ],
+        "Pommel": [
+          107,
+          138
+        ],
+        "face_center": [
+          148,
+          103
+        ],
+        "near_eye": [
+          155,
+          104
+        ],
+        "far_eye": null,
+        "ear": [
+          123,
+          101
+        ],
+        "nose": null,
+        "mouth": [
+          159,
+          113
+        ],
+        "chin": [
+          148,
+          120
+        ],
+        "clip": [
+          125,
+          89
+        ],
+        "neck": [
+          136,
+          119
+        ],
+        "waist": [
+          129,
+          142
+        ],
+        "buckle": [
+          137,
+          142
+        ],
+        "hand_L": [
+          152,
+          142
+        ],
+        "shoulder_L": [
+          137,
+          124
+        ],
+        "elbow_L": [
+          144,
+          132
+        ],
+        "shoulder_R": [
+          122,
+          125
+        ],
+        "elbow_R": [
+          117,
+          133
+        ],
+        "feet": {
+          "R": {
+            "heel": [
+              139,
+              179
+            ],
+            "ball": [
+              150,
+              176
+            ],
+            "hip": [
+              126,
+              146
+            ],
+            "knee": [
+              136,
+              158
+            ],
+            "contact": null
+          },
+          "L": {
+            "heel": [
+              115,
+              177
+            ],
+            "ball": [
+              126,
+              179
+            ],
+            "hip": [
+              132,
+              146
+            ],
+            "knee": [
+              129,
+              157
+            ],
+            "contact": "toe"
+          }
+        }
+      }
+    }
+  ]
+}

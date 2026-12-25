@@ -1,0 +1,11 @@
+Tag,Kind,Trigger,Priority,MaxConcurrent,Suppresses,Notes
+blade.skill.windup.<SkillId>,sfx/vfx,ActionStarted,low,1,blade.skill.cancel.<SkillId>,起手反馈；取消或失败时清理
+blade.skill.release.<SkillId>,sfx/vfx,Swing,medium,1,blade.skill.windup.<SkillId>,同一技能同一段最多一次
+blade.skill.hit.<SkillId>,sfx/vfx,Hit,high,1,blade.skill.release.<SkillId>,多目标同 tick 合并音头，保留结果记录
+blade.skill.blocked.<SkillId>,sfx/vfx,Blocked,medium-high,1,blade.skill.hit.<SkillId>,不能当作成功命中
+blade.skill.perfect_guard.<SkillId>,sfx/vfx,PerfectBlocked,high,1,blade.skill.blocked.<SkillId>,精准格挡反馈
+blade.skill.break_success.<SkillId>,sfx/vfx,Interrupted,high,1,blade.skill.release.<SkillId>,破招成功
+blade.skill.break_fail.<SkillId>,sfx/vfx,BreakFailed,high,1,blade.skill.hit.<SkillId>,失败不得播放成功反馈
+blade.skill.hurt.<SkillId>,sfx/vfx,PlayerHurt,medium,1,,连击节流
+blade.skill.finish.<SkillId>,sfx/vfx,SkillEnded,low,1,blade.skill.cancel.<SkillId>,仅正常结束触发
+blade.skill.cancel.<SkillId>,control,SkillCancelled,high,1,,清理未消费的起手/尾音

@@ -1,0 +1,13 @@
+C1Route,Preset,Branches,DrawCombinations,SlotsWithoutDraw,MinSlots,MaxSlots,MaxDuplicates,MinSpares
+standard,chase,AAA,81,16,18,20,4,4
+standard,guard,BBB,81,15,18,19,3,5
+standard,flow,ABA,81,14,16,18,3,6
+standard,all,AAA,81,18,20,22,4,2
+bridge,chase,AAA,9,16,17,18,2,6
+bridge,guard,BBB,9,15,16,17,2,7
+bridge,flow,ABA,9,14,15,16,2,8
+bridge,all,AAA,9,18,19,20,2,4
+clock,chase,AAA,9,16,17,18,2,6
+clock,guard,BBB,9,15,16,17,2,7
+clock,flow,ABA,9,14,15,16,2,8
+clock,all,AAA,9,18,19,20,2,4

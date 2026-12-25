@@ -1,0 +1,56 @@
+using System;
+using System.IO;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class SceneCheckEditor
+{
+    const string RunKey="SceneCheck.Play";
+    static SceneCheckEditor(){
+        Application.logMessageReceived += (s,t,k)=>{
+            if(SessionState.GetBool(RunKey,false) && (k==LogType.Exception||k==LogType.Error||k==LogType.Assert))
+                SessionState.SetBool(RunKey+"Error",true);
+        };
+        EditorApplication.update+=Check;
+    }
+    public static void Run(){
+        SceneCheck.Safety();
+        EditorSceneManager.OpenScene("Assets/Scenes/DuskTown.unity",OpenSceneMode.Single);
+        var data=new StringBuilder("uid\tkey\tfile\tformat\tw\th\tppu\tpivotX\tpivotY\tmode\tfilter\twrap\tmips\tNPOT\tsRGB\talpha\tbleed\tcompression\tstandaloneOverride\n");
+        foreach(var f in SceneCheck.Frames()){
+            var s=f.Sprite;var tex=s.texture;
+            var i=(TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(s));
+            bool over=i.GetPlatformTextureSettings("Standalone").overridden;
+            data.AppendLine(string.Join("\t",f.uid,f.key,f.path,tex.format,tex.width,tex.height,s.pixelsPerUnit,
+                s.pivot.x,s.pivot.y,i.spriteImportMode,tex.filterMode,tex.wrapMode,tex.mipmapCount,i.npotScale,
+                i.sRGBTexture,i.alphaSource,i.alphaIsTransparency,i.textureCompression,over));
+            if(tex.width!=f.w||tex.height!=f.h||s.pixelsPerUnit!=32||
+                Vector2.Distance(s.pivot,new Vector2(f.ox,f.h-f.oy))>.001||
+                i.spriteImportMode!=SpriteImportMode.Single||tex.filterMode!=FilterMode.Point||tex.wrapMode!=TextureWrapMode.Clamp||
+                tex.mipmapCount!=1||i.mipmapEnabled||i.npotScale!=TextureImporterNPOTScale.None||!i.sRGBTexture||
+                i.alphaSource!=TextureImporterAlphaSource.FromInput||!i.alphaIsTransparency||
+                i.textureCompression!=TextureImporterCompression.Uncompressed||over)
+                throw new Exception("import "+f.path+" "+s.pivot+" "+tex.width+" "+tex.height);
+        }
+        File.WriteAllText(Path.Combine(SceneCheck.Folder,"imports.tsv"),data.ToString());
+        SessionState.SetBool(RunKey+"Error",false);
+        SessionState.SetBool(RunKey,true);
+        EditorApplication.EnterPlaymode();
+    }
+    static void Check(){
+        if(!SessionState.GetBool(RunKey,false)||!EditorApplication.isPlaying)return;
+        if(SessionState.GetBool(RunKey+"Error",false)||Time.frameCount>1000){
+            SessionState.SetBool(RunKey,false);EditorApplication.Exit(1);return;
+        }
+        if(Time.frameCount<7)return;
+        try{
+            SceneCheck.Run();
+            SessionState.SetBool(RunKey,false);
+            if(SessionState.GetBool(RunKey+"Error",false))throw new Exception("Unity error during probe");
+            Debug.Log("SCENE_CHECK_PASS");EditorApplication.Exit(0);
+        }catch(Exception ex){Debug.LogException(ex);SessionState.SetBool(RunKey,false);EditorApplication.Exit(1);}
+    }
+}

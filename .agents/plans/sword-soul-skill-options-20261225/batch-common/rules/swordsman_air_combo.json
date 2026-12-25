@@ -1,0 +1,94 @@
+{
+  "skillId": "swordsman_air_combo",
+  "name": "空中连斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "reach",
+      "anim": "lab_air_combo_reach",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "slash1",
+      "anim": "lab_air_combo_slash1",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "slash2",
+      "anim": "lab_air_combo_slash2",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "land",
+      "anim": "lab_air_combo_land",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.45,
+      "shape": "rect",
+      "offsetX": 27,
+      "offsetY": -27,
+      "sizeW": 54,
+      "sizeH": 42,
+      "damage": 0,
+      "hitstopMs": 15
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.52,
+      "shape": "rect",
+      "offsetX": 32,
+      "offsetY": -32,
+      "sizeW": 64,
+      "sizeH": 48,
+      "damage": 0,
+      "hitstopMs": 20
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "已在空中追按普攻",
+    "落地或中断清除后续空斩资格；二击需再次输入。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

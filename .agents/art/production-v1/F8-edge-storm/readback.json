@@ -1,0 +1,196 @@
+{
+  "folder": "F8-edge-storm",
+  "skillId": "swordsman_edge_storm",
+  "passed": false,
+  "errors": [
+    "atlas size differs from metadata",
+    "back size differs from atlas",
+    "front size differs from atlas",
+    "hit size differs from atlas"
+  ],
+  "configMatch": false,
+  "artFiles": {
+    "atlas": {
+      "size": [
+        1536,
+        768
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "5ee86a2d180331dd222f88d5ed2d48dbc09ff864c4a7d92a217be92bce5ead25"
+    },
+    "back": {
+      "size": [
+        1536,
+        768
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        253
+      ],
+      "sha256": "2d995b17c3449fc1e354d32540b7d0dbcd026ff8273cf23e19a6475e4cb60716"
+    },
+    "front": {
+      "size": [
+        1536,
+        768
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "707b7326f3185f2981a64faaba7c8b1d966fcbb9a44bf1572ed3a734d64d7835"
+    },
+    "hit": {
+      "size": [
+        1536,
+        768
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "5846844d47ee7087d50ee06db43520fc3bfc8522793538f439cc683d8a6a7efb"
+    }
+  },
+  "frameCount": 36,
+  "durationSumMs": 860.0,
+  "timing": {
+    "skillId": "swordsman_edge_storm",
+    "name": "刃风",
+    "frameSize": [
+      256,
+      128
+    ],
+    "pivot": [
+      17,
+      105
+    ],
+    "durationMs": 860,
+    "facing": "input",
+    "moveAllowed": false,
+    "interruptible": true,
+    "segments": [
+      {
+        "id": "windup",
+        "atMs": 0,
+        "duration": 220,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "wave",
+        "atMs": 220,
+        "duration": 400,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "recovery",
+        "atMs": 620,
+        "duration": 240,
+        "carrier": "actor",
+        "cancelWindow": 0
+      }
+    ],
+    "events": [
+      {
+        "at": 0.1,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          128,
+          52
+        ],
+        "offset": [
+          64,
+          -30
+        ],
+        "damage": 11,
+        "hitstopMs": 25,
+        "activeMs": 260,
+        "wallMsIfAllHit": 260
+      },
+      {
+        "at": 0.5,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          128,
+          52
+        ],
+        "offset": [
+          112,
+          -30
+        ],
+        "damage": 13,
+        "hitstopMs": 25,
+        "activeMs": 420,
+        "wallMsIfAllHit": 445
+      },
+      {
+        "at": 0.9,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          128,
+          52
+        ],
+        "offset": [
+          160,
+          -30
+        ],
+        "damage": 16,
+        "hitstopMs": 45,
+        "activeMs": 580,
+        "wallMsIfAllHit": 630
+      }
+    ],
+    "hitstopTimeline": [
+      {
+        "event": 1,
+        "activeMs": 260,
+        "hitstopMs": 25,
+        "freezeStartMs": 260,
+        "freezeEndMs": 285,
+        "allHitWallMs": 260
+      },
+      {
+        "event": 2,
+        "activeMs": 420,
+        "hitstopMs": 25,
+        "freezeStartMs": 420,
+        "freezeEndMs": 445,
+        "allHitWallMs": 445
+      },
+      {
+        "event": 3,
+        "activeMs": 580,
+        "hitstopMs": 45,
+        "freezeStartMs": 580,
+        "freezeEndMs": 625,
+        "allHitWallMs": 630
+      }
+    ],
+    "allHitMs": 955,
+    "effectOnly": true,
+    "role": "back/front/hit effect layers; actor supplied by runtime"
+  },
+  "sourceForbiddenTokens": [],
+  "sourceContainsActorLayer": false,
+  "notes": [
+    "Facing is applied by runtime mirror around actor foot root.",
+    "onInterrupted clears remaining layers/events.",
+    "onMiss omits hit.png.",
+    "hitstop values are absolute milliseconds."
+  ]
+}

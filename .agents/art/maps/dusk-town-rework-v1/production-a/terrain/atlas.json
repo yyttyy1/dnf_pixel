@@ -1,0 +1,536 @@
+{
+  "firstgid": 1,
+  "tilecount": 1376,
+  "nextgid": 1377,
+  "columns": 32,
+  "tileSize": 8,
+  "motifs": {
+    "soil0": {
+      "gid": 1,
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil1": {
+      "gid": 3,
+      "col": 2,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil2": {
+      "gid": 5,
+      "col": 4,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil3": {
+      "gid": 7,
+      "col": 6,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil4": {
+      "gid": 9,
+      "col": 8,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil5": {
+      "gid": 11,
+      "col": 10,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil6": {
+      "gid": 13,
+      "col": 12,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "soil7": {
+      "gid": 15,
+      "col": 14,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass0": {
+      "gid": 17,
+      "col": 16,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass1": {
+      "gid": 19,
+      "col": 18,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass2": {
+      "gid": 21,
+      "col": 20,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass3": {
+      "gid": 23,
+      "col": 22,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass4": {
+      "gid": 25,
+      "col": 24,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass5": {
+      "gid": 27,
+      "col": 26,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass6": {
+      "gid": 29,
+      "col": 28,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "grass7": {
+      "gid": 31,
+      "col": 30,
+      "row": 0,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe1": {
+      "gid": 65,
+      "col": 0,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe2": {
+      "gid": 67,
+      "col": 2,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe3": {
+      "gid": 69,
+      "col": 4,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe4": {
+      "gid": 71,
+      "col": 6,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe5": {
+      "gid": 73,
+      "col": 8,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe6": {
+      "gid": 75,
+      "col": 10,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe7": {
+      "gid": 77,
+      "col": 12,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe8": {
+      "gid": 79,
+      "col": 14,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe9": {
+      "gid": 81,
+      "col": 16,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe10": {
+      "gid": 83,
+      "col": 18,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe11": {
+      "gid": 85,
+      "col": 20,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe12": {
+      "gid": 87,
+      "col": 22,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe13": {
+      "gid": 89,
+      "col": 24,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe14": {
+      "gid": 91,
+      "col": 26,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "fringe15": {
+      "gid": 93,
+      "col": 28,
+      "row": 2,
+      "cols": 2,
+      "rows": 2
+    },
+    "blades0": {
+      "gid": 129,
+      "col": 0,
+      "row": 4,
+      "cols": 2,
+      "rows": 2
+    },
+    "blades1": {
+      "gid": 131,
+      "col": 2,
+      "row": 4,
+      "cols": 2,
+      "rows": 2
+    },
+    "blades2": {
+      "gid": 133,
+      "col": 4,
+      "row": 4,
+      "cols": 2,
+      "rows": 2
+    },
+    "blades3": {
+      "gid": 135,
+      "col": 6,
+      "row": 4,
+      "cols": 2,
+      "rows": 2
+    },
+    "blades4": {
+      "gid": 137,
+      "col": 8,
+      "row": 4,
+      "cols": 2,
+      "rows": 2
+    },
+    "blades5": {
+      "gid": 139,
+      "col": 10,
+      "row": 4,
+      "cols": 2,
+      "rows": 2
+    },
+    "paving0": {
+      "gid": 193,
+      "col": 0,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving1": {
+      "gid": 197,
+      "col": 4,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving2": {
+      "gid": 201,
+      "col": 8,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving3": {
+      "gid": 205,
+      "col": 12,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving4": {
+      "gid": 209,
+      "col": 16,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving5": {
+      "gid": 213,
+      "col": 20,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving6": {
+      "gid": 217,
+      "col": 24,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving7": {
+      "gid": 221,
+      "col": 28,
+      "row": 6,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving8": {
+      "gid": 289,
+      "col": 0,
+      "row": 9,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving9": {
+      "gid": 293,
+      "col": 4,
+      "row": 9,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving10": {
+      "gid": 297,
+      "col": 8,
+      "row": 9,
+      "cols": 4,
+      "rows": 3
+    },
+    "paving11": {
+      "gid": 301,
+      "col": 12,
+      "row": 9,
+      "cols": 4,
+      "rows": 3
+    },
+    "bellflower": {
+      "gid": 385,
+      "col": 0,
+      "row": 12,
+      "cols": 22,
+      "rows": 11
+    },
+    "step0": {
+      "gid": 737,
+      "col": 0,
+      "row": 23,
+      "cols": 6,
+      "rows": 1
+    },
+    "step1": {
+      "gid": 743,
+      "col": 6,
+      "row": 23,
+      "cols": 6,
+      "rows": 1
+    },
+    "step2": {
+      "gid": 749,
+      "col": 12,
+      "row": 23,
+      "cols": 6,
+      "rows": 1
+    },
+    "edging0": {
+      "gid": 755,
+      "col": 18,
+      "row": 23,
+      "cols": 2,
+      "rows": 1
+    },
+    "edging1": {
+      "gid": 757,
+      "col": 20,
+      "row": 23,
+      "cols": 2,
+      "rows": 1
+    },
+    "edging2": {
+      "gid": 759,
+      "col": 22,
+      "row": 23,
+      "cols": 2,
+      "rows": 1
+    },
+    "edging3": {
+      "gid": 761,
+      "col": 24,
+      "row": 23,
+      "cols": 2,
+      "rows": 1
+    },
+    "current0": {
+      "gid": 769,
+      "col": 0,
+      "row": 24,
+      "cols": 4,
+      "rows": 3
+    },
+    "current1": {
+      "gid": 773,
+      "col": 4,
+      "row": 24,
+      "cols": 4,
+      "rows": 3
+    },
+    "current2": {
+      "gid": 777,
+      "col": 8,
+      "row": 24,
+      "cols": 4,
+      "rows": 3
+    },
+    "current3": {
+      "gid": 781,
+      "col": 12,
+      "row": 24,
+      "cols": 4,
+      "rows": 3
+    },
+    "bank0": {
+      "gid": 785,
+      "col": 16,
+      "row": 24,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank1": {
+      "gid": 788,
+      "col": 19,
+      "row": 24,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank2": {
+      "gid": 791,
+      "col": 22,
+      "row": 24,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank3": {
+      "gid": 794,
+      "col": 25,
+      "row": 24,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank4": {
+      "gid": 797,
+      "col": 28,
+      "row": 24,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank5": {
+      "gid": 865,
+      "col": 0,
+      "row": 27,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank6": {
+      "gid": 868,
+      "col": 3,
+      "row": 27,
+      "cols": 3,
+      "rows": 2
+    },
+    "bank7": {
+      "gid": 871,
+      "col": 6,
+      "row": 27,
+      "cols": 3,
+      "rows": 2
+    },
+    "broken-bay": {
+      "gid": 929,
+      "col": 0,
+      "row": 29,
+      "cols": 15,
+      "rows": 14
+    },
+    "ledge-shadow0": {
+      "gid": 944,
+      "col": 15,
+      "row": 29,
+      "cols": 4,
+      "rows": 1
+    },
+    "ledge-shadow1": {
+      "gid": 948,
+      "col": 19,
+      "row": 29,
+      "cols": 4,
+      "rows": 1
+    },
+    "ledge-shadow2": {
+      "gid": 952,
+      "col": 23,
+      "row": 29,
+      "cols": 4,
+      "rows": 1
+    }
+  },
+  "used": {
+    "00_ground_base": 3600,
+    "01_ground_grass_detail": 1105,
+    "02_paths": 1725,
+    "03_plaza": 204,
+    "04_path_edging": 92,
+    "05_water": 384,
+    "06_ground_shadow": 24
+  },
+  "sha256": {
+    "tiles/terrain.png": "2a6115ca6f1f0dff9efa9c2cd0f7e9ab20d0d729c16c66481b44b5e3e2daa32f",
+    "tilesets/terrain.tsx": "f3e3ede5bddb69ee9c30491d5fac2388313d9acb71a8a5f272ce558e1aeaeecd",
+    "DuskTown-terrain.tmx": "9a3c84f859d0e65073112997cbb2d1fa152f43a1d5b8c565c429b85ac76f9271",
+    "preview.png": "071f60d9a39555adc2b90991c943410e8ba7eaea520ee7bb673b025534feedd6",
+    "preview-2x.png": "1ca8c87f66e1828125fa73cc0e839bb1e1c6a800495f03525ddc008116b3c145"
+  }
+}

@@ -1,0 +1,11 @@
+--- a/Assets/Scripts/Adventure/CombatSliceView.cs
++++ b/Assets/Scripts/Adventure/CombatSliceView.cs
+@@ -186,7 +186,7 @@
+             hero.flipX = battle.Facing < 0;
+             bool fallback = hero.sprite == actor;
+             heroRoot.position = Position(battle.X + reach * battle.Facing,
+-                battle.Y + (fallback ? 13 : 0) - lift);
++                fallback ? Mathf.Round(battle.Y - lift) + 12f : battle.Y - lift);
+             heroRoot.localRotation = Quaternion.Euler(0, 0, angle * battle.Facing);
+             heroRoot.localScale = new Vector3(scaleX, scaleY, 1);
+             hero.color = battle.HurtMs > 0 && (int)(battle.HurtMs / 80) % 2 == 0

@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using DnfPixel.Adventure;
+using DnfPixel.Combat;
+using UnityEngine;
+using Object=UnityEngine.Object;
+
+public static class SceneCheck {
+    static string Arg(string flag){var a=Environment.GetCommandLineArgs();return a[Array.IndexOf(a,flag)+1];}
+    public static string Folder=>Arg("-trial-folder");
+    public static void Safety(){
+        Require(Application.isBatchMode&&Application.isEditor&&Path.GetFullPath(Application.dataPath).EndsWith(@"\scene-trial\Project\Assets")&&
+            Arg("-input-settings-path")==Path.Combine(Folder,"input.json")&&Arg("-save-path")==Path.Combine(Folder,"save.json")&&
+            Path.GetDirectoryName(Folder)==Path.GetFullPath(Path.Combine(Application.dataPath,"../..")),"isolation");
+    }
+    static void Require(bool ok,string issue){if(!ok)throw new Exception(issue);}
+    [Serializable] public class Frame {
+        public string uid,key,path,thumb;
+        public int w,h,ox,oy,start,rx,ry;
+        public Sprite Sprite=>Resources.Load<Sprite>("SceneCheck/"+uid);
+    }
+    [Serializable] public class Index{public Frame[] frames;}
+    public static Frame[] Frames()=>JsonUtility.FromJson<Index>(Resources.Load<TextAsset>("SceneCheck/list").text).frames;
+    static ILookup<string,Frame> frames;
+    static Frame F(string key,float ms=0)=>frames[key].Last(f=>f.start<=ms);
+    static M3TownGame game;
+    static Camera cam;
+    static CombatSliceView view;
+    static BattleSimulation b=>game.Battle;
+    static CombatEnemy first=>b.Enemies[0];
+    static int I(float n)=>Mathf.RoundToInt(n);
+    static string name,stage;
+    static int tick;
+    static StringBuilder layers=new StringBuilder("id\towner\trole\tuid\tx\ty\tflip\torder\ttrim\n");
+    static StringBuilder eventsLog=new StringBuilder("scene\ttick\tevent\tsource\ttarget\tdamage\tx\ty\tdetail\n");
+    static StringBuilder snaps=new StringBuilder("id\tscene\tstage\ttick\tplayerX\tplayerY\thp\tjump\tenemy\tx\ty\tdir\tphase\tstate\tstateMs\tduration\tattack\ttargetX\ttargetY\tresolved\twall\tsequence\tbell\n");
+    static string scene;
+    const BindingFlags Priv=BindingFlags.NonPublic|BindingFlags.Instance;
+    static T Get<T>(object item,string field)=>(T)item.GetType().GetField(field,Priv).GetValue(item);
+    static void Save(string key,StringBuilder log)=>File.WriteAllText(Path.Combine(Folder,key+".tsv"),log.ToString());
+    static void Photo(string id){
+        const int w=1194,h=672;
+        var old=RenderTexture.active;
+        var target=RenderTexture.GetTemporary(w,h,24,RenderTextureFormat.ARGB32);
+        var photo=new Texture2D(w,h,TextureFormat.RGB24,false);
+        try{
+            cam.targetTexture=target;cam.aspect=w/(float)h;
+            typeof(M3TownGame).GetMethod("FitCamera",Priv).Invoke(game,null);
+            Require(cam.orthographic&&Mathf.Approximately(cam.orthographicSize,h/64f),"camera");
+            cam.Render();RenderTexture.active=target;
+            photo.ReadPixels(new Rect(0,0,w,h),0,0);photo.Apply();
+            File.WriteAllBytes(Path.Combine(Folder,id+".png"),photo.EncodeToPNG());
+        }finally{
+            cam.targetTexture=null;cam.ResetAspect();RenderTexture.active=old;
+            RenderTexture.ReleaseTemporary(target);Object.Destroy(photo);
+        }
+    }
+    static readonly List<SpriteRenderer> temp=new List<SpriteRenderer>();
+    static string owner;
+    static void Draw(string role,Frame f,float x,float y,int z,bool flip=false,int trim=0){
+        layers.AppendLine(string.Join("\t",name,owner,role,f.uid,I(x),I(y),flip,z,trim));
+        void Part(Sprite s){
+            var r=new GameObject(role).AddComponent<SpriteRenderer>();temp.Add(r);
+            r.sprite=s;r.flipX=flip;r.sortingOrder=z;
+            r.transform.position=CombatSliceView.Position(x,y);
+        }
+        if(trim==0){Part(f.Sprite);return;}
+        // Cut the middle of the rail. Anchor the intact 16px end + 6px gutter at the wall.
+        int seam=f.w-22-trim;
+        var t=f.Sprite.texture;
+        Part(Sprite.Create(t,new Rect(0,0,seam,f.h),new Vector2(f.ox/(float)seam,.5f),32,0,SpriteMeshType.FullRect));
+        Part(Sprite.Create(t,new Rect(f.w-22,0,22,f.h),new Vector2(.5f,.5f),32,0,SpriteMeshType.FullRect));
+        temp.Last().transform.position=CombatSliceView.Position(I(x)+(flip?-1:1)*(seam+11-f.ox),y);
+    }
+    static void Actor(CombatEnemy e,int i){
+        owner=e.InstanceId;
+        string kind=e.Definition.kind,attack=e.CurrentAttack?.id;
+        float ms=e.StateMs,x=e.X,y=e.Y;
+        int z=I(y)*10+1+4*i;
+        bool flip=e.Facing>0;
+        Draw("shadow",F(kind+"_shadow"),x,y,i);
+        if(e.IsWarning){
+            bool line=e.CurrentAttack.shape=="line";
+            int h=kind=="watcher"?134:kind=="thrower"?149:attack=="gate_charge"?175:attack=="gate_slam"?232:183;
+            int travel=line?I(e.CurrentAttack.speed*e.CurrentAttack.activeMs/1000):0;
+            int available=I((flip?1126-x:x-68)-e.Radius);
+            int trim=Math.Max(0,travel-available);
+            Draw("zone",F(attack,ms),line?x:e.TargetX,line?e.ChargeAxisY:e.TargetY,10+i,line&&!flip,trim);
+            if(e.CurrentAttack.wallStun&&available<=travel)Draw("wall",F("wall_target",ms),flip?1126:68,y,15,!flip);
+            Draw("glyph",F(e.IsInterruptible?"break_window":"armor"),x,y-h,8000+i);
+        }
+        if(kind=="watcher"){
+            string state=e.IsWarning?"warning":e.IsAttacking?"active":e.State==EnemyState.Recovering?"recover":e.State==EnemyState.Staggered?"stagger":"idle";
+            Draw("body",F("e1_"+state,ms),x,y,z,flip);
+        }else if(kind=="thrower"){
+            bool settle=e.State==EnemyState.Recovering;
+            var f=e.IsWarning||e.IsAttacking||settle?F("e2_attack",e.IsWarning?ms:e.IsAttacking?750:751+ms):F("e2_idle");
+            Draw("body",f,x,y,z,flip);
+            if(!string.IsNullOrEmpty(f.thumb)){
+                Draw("grip",F("rock"),x+(64-f.rx)*e.Facing,y+f.ry-116,z+1);
+                Draw("thumb",F(f.thumb),x,y,z+2,flip);
+            }else if(e.IsAttacking||(e.IsWarning&&ms>=450)){
+                float u=e.IsAttacking?1:(ms-450)/300;
+                float px=Mathf.Lerp(x+37*e.Facing,e.TargetX,u),py=Mathf.Lerp(y-73,e.TargetY-10,u)-280*u*(1-u);
+                if(e.IsWarning)Draw("trail",F("stone_flight",ms-450),px,py,7000+i*2,!flip);
+                Draw("stone",F("rock",(int)(8*u)%8),px,py,7001+i*2);
+            }else if(settle&&ms<300)Draw("dust",F("stone_dust",ms),e.TargetX,e.TargetY,6500+i);
+        }else{
+            string key="p"+e.Phase+"_";
+            if(e.IsWarning||e.IsAttacking)key+=attack+(e.IsWarning?"_warning":"_active");
+            else if(e.State==EnemyState.Staggered){
+                bool bell=e.StateDurationMs==1800;
+                key+=(e.ChargeHitWall?"wall_stun":bell?"bell":"phase")+"_stagger";
+                if(bell&&ms<600){
+                    Draw("ripple",F("bell_source",ms),597,202,6500);
+                    Draw("echo",F("bell_break",ms),x,y,6501);
+                }
+                if(e.ChargeHitWall&&ms<400)Draw("crash",F("wall_crash",ms),flip?1126:68,y,6500,!flip);
+            }else key+="idle_loop";
+            Draw("body",F(key,ms),x,y,z,flip);
+        }
+    }
+    static void Snap(string id,bool old=false){
+        name=id;
+        view.SetBackdrop(F(stage).Sprite);view.Draw(b,true);
+        var root=Get<Transform>(view,"root");
+        var hero=Get<SpriteRenderer>(view,"hero");
+        var shadow=Get<SpriteRenderer>(view,"heroShadow");
+        var bg=Get<SpriteRenderer>(view,"background");
+        var all=root.GetComponentsInChildren<Renderer>().Where(r=>r.enabled&&r!=hero&&r!=shadow&&r!=bg).ToArray();
+        if(old)Photo(id+"-stock");
+        foreach(var r in all)r.enabled=false;
+        Vector3 v=hero.transform.position;
+        Require(hero.sprite.name=="hero_idle_0"&&hero.transform.lossyScale==Vector3.one&&hero.transform.rotation==Quaternion.identity,"hero pose "+hero.sprite.name);
+        hero.sortingOrder=I(b.Y)*10+9;
+        layers.AppendLine(string.Join("\t",id,"hero","body",hero.sprite.name,I(v.x*32+597),I(336-v.y*32),hero.flipX,hero.sortingOrder,0));
+        Require(shadow.transform.position==CombatSliceView.Position(b.X,b.Y),"shadow");
+        for(int i=0;i<b.Enemies.Length;i++){
+            var e=b.Enemies[i];
+            snaps.AppendLine(string.Join("\t",id,scene,stage,tick,b.X,b.Y,b.Hp,b.JumpHeight,e.InstanceId,e.X,e.Y,e.Facing,e.Phase,e.State,e.StateMs,e.StateDurationMs,e.CurrentAttack?.id,e.TargetX,e.TargetY,e.AttackResolved,e.ChargeHitWall,e.AttackSequence,game.Session.BellAvailable));
+            Actor(e,i);
+        }
+        Photo(id);
+        if(temp.Any(r=>r.name=="zone")){
+            hero.enabled=shadow.enabled=false;
+            foreach(var r in temp)r.enabled=r.name=="zone";
+            Photo(id+"-zone");
+            hero.enabled=shadow.enabled=true;
+        }
+        foreach(var r in all)r.enabled=true;
+        foreach(var r in temp){r.enabled=false;Object.Destroy(r.gameObject);}
+        temp.Clear();Save("snapshots",snaps);Save("layers",layers);Save("events",eventsLog);
+    }
+    static void Reset(string label,int room,string map){
+        tick=0;scene=label;stage=map;b.StartRoom(room);
+    }
+    static void Events(){
+        while(b.TryDrainEvent(out var ev))eventsLog.AppendLine(string.Join("\t",scene,tick,ev.Type,ev.SourceId,ev.TargetId,ev.Damage,ev.X,ev.Y,ev.Detail));
+    }
+    static void Step(CombatCommand c=default){
+        b.Tick(c);tick++;Events();Require(tick<1500&&!b.Finished,"timeout "+scene);
+    }
+    static void Until(Func<bool> ready,CombatCommand c=default){while(!ready())Step(c);}
+    static void Advance(int count,CombatCommand c=default){while(count-->0)Step(c);}
+    static void Place(float x,float y){
+        typeof(BattleSimulation).GetProperty("X").SetValue(b,x);typeof(BattleSimulation).GetProperty("Y").SetValue(b,y);
+    }
+    static void Watch(){
+        Reset("spawn",0,"battle_mountain");Snap("01-spawn");
+        Until(()=>first.IsWarning);Advance(72);Snap("02-watch",true);
+        Until(()=>first.IsAttacking);Advance(60);Snap("03-watch-end");
+        foreach(int pos in new[]{566,563}){
+            Reset("edge-"+pos,0,"battle_mountain");first.X=pos+92*BattleSimulation.TickMs/1000;
+            Step();Require(first.IsWarning,"watch lock");
+            Until(()=>first.IsAttacking);Advance(59);
+            Snap(pos==566?"04-horn-miss":"05-horn-before");
+            Until(()=>first.State==EnemyState.Recovering);
+            Require((b.Hp<b.MaxHp)==(pos==563),"watch edge");
+            Snap(pos==566?"06-missed":"07-hit");
+        }
+        Reset("jump",0,"battle_mountain");Step(new CombatCommand(jump:true));Advance(33);Snap("08-jump");
+        Until(()=>!b.IsJumping);Snap("09-land");
+        Place(68,424);Snap("10-back");Place(1126,582);Snap("11-front");
+    }
+    static void Pair(){
+        const string map="battle_mountain_pair";
+        Reset("pair-spawn",1,map);Snap("12-pair");
+        Step();var other=b.Enemies[1];Require(other.IsWarning&&!first.IsWarning,"offset");
+        Advance(53);Snap("13-grip");Step();Snap("14-release-tick54");Step();Snap("15-release-tick55");
+        Advance(17);Snap("16-flight");Until(()=>first.IsWarning);Snap("17-two-zones",true);
+        Until(()=>other.IsAttacking);Snap("18-stone-land");Step();Snap("19-dust");
+        Require(other.AttackResolved&&other.State==EnemyState.Recovering,"stone resolution");
+        Until(()=>first.IsAttacking);Snap("20-second-land");Step();Snap("21-second-dust");
+        Reset("pair-stress",1,map);other=b.Enemies[1];first.X=700;other.X=720;first.Y=484;other.Y=504;
+        Step();Advance(52);Snap("22-overlap-grip");Advance(16);Snap("23-overlap-air");
+        Until(()=>first.IsAttacking);Snap("24-overlap-contact");Step();Snap("25-overlap-dust");
+        Reset("pair-mirror",1,map);Place(1090,500);
+        Step();Advance(53);Snap("26-mirror-grip");Advance(2);Snap("27-mirror-release");
+        Advance(17,new CombatCommand(depth:-1));Step();Snap("28-mirror-air");
+    }
+    static void Walls(bool right){
+        string id=right?"right":"left";
+        Reset("p2-"+id,2,right?"battle_mountain_sentry":"available");
+        if(right)Place(914,500);
+        first.X=right?840:354;
+        if(!right){
+            first.Health=121;Step(new CombatCommand(basicAttack:true));
+            Until(()=>first.Phase==2);Until(()=>first.StateMs>470);
+            Snap("32-phase");
+        }else{first.Phase=2;first.PhaseChanged=true;first.Health=100;}
+        Until(()=>first.IsWarning);
+        Require(first.CurrentAttack.id=="gate_wall_charge","phase2");
+        Advance(47,new CombatCommand(depth:1));Step();Snap("33-"+id+"-rail",true);
+        Until(()=>first.IsAttacking);Advance(47);Snap("34-"+id+"-before");
+        Until(()=>first.ChargeHitWall);Require(first.X==(right?1088:106)&&first.StateDurationMs==1400,"wall");
+        Snap("35-"+id+"-contact");Advance(13);Snap("36-"+id+"-crash");
+        Advance(48);Snap("37-"+id+"-stun");Until(()=>first.State!=EnemyState.Staggered);Snap("38-"+id+"-exit");
+    }
+    public static void Run(){
+        Safety();frames=Frames().ToLookup(f=>f.key);game=Object.FindObjectOfType<M3TownGame>();
+        cam=game.GetComponent<Camera>();view=Get<CombatSliceView>(game,"view");
+        Debug.Log($"SCENE_TRIAL {Application.unityVersion} {SystemInfo.graphicsDeviceType} {QualitySettings.activeColorSpace} {game.gameObject.scene.name}");
+        Require(game.OpenRoute("mountain_trial"),"first");Watch();Pair();game.LeaveDungeon();
+        game.Service.GrantRoomClear(1,411,"isolated-first");game.ConfirmRepair(game.World.Interactable("bridge"));
+        Require(game.OpenRoute("sentry_route")&&!game.Session.BellAvailable,"bridge");
+        Reset("sentry",2,"battle_mountain_sentry");Until(()=>first.IsWarning);Advance(62);Snap("29-gate",true);
+        Walls(true);game.LeaveDungeon();game.DeleteSave();
+        game.Service.GrantRoomClear(1,411,"isolated-second");game.ConfirmRepair(game.World.Interactable("clock"));
+        Require(game.OpenRoute("bell_gate")&&game.Session.BellAvailable,"clock");
+        Reset("bell",2,"available");Until(()=>first.IsWarning);Advance(62);Snap("30-gate",true);
+        Reset("slam-seeded",2,"available");first.X=392;first.AttackSequence=1;
+        Step();Advance(41);Require(first.CurrentAttack.id=="gate_slam"&&!first.IsInterruptible,"armor");Snap("31-slam",true);
+        Until(()=>first.IsAttacking);Step();Snap("31-slam-active");
+        Walls(false);
+        Reset("bell-slam-seeded",2,"available");first.X=392;first.AttackSequence=1;
+        Step();Advance(41);Require(game.Session.UseBell()&&!game.Session.UseBell(),"one bell");Events();
+        stage="used";Advance(13);Snap("39-bell");Advance(65);Snap("40-bell-stun");
+        Until(()=>first.State!=EnemyState.Staggered);Snap("41-bell-exit");
+        game.LeaveDungeon();Require(game.Mode==M3Mode.Town,"return");
+    }
+}

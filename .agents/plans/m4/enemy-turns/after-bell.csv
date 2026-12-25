@@ -1,0 +1,15 @@
+route,attempt,tick,event,source,detail,state,sequence,bellAvailable
+bell_gate,1,213,EnemyWarning,gatekeeper-1,gate_charge,Warning,1,True
+bell_gate,1,312,EnemyAttack,gatekeeper-1,gate_charge,Attacking,1,True
+bell_gate,1,519,EnemyWarning,gatekeeper-1,gate_slam,Warning,2,True
+bell_gate,1,520,Interrupted,world.bell,gate_slam,Staggered,2,False
+bell_gate,1,750,EnemyWarning,gatekeeper-1,gate_charge,Warning,3,False
+bell_gate,2,213,EnemyWarning,gatekeeper-1,gate_charge,Warning,1,True
+bell_gate,2,312,EnemyAttack,gatekeeper-1,gate_charge,Attacking,1,True
+bell_gate,2,313,Interrupted,world.bell,gate_charge,Staggered,1,False
+bell_gate,2,543,EnemyWarning,gatekeeper-1,gate_charge,Warning,2,False
+sentry_route,1,213,EnemyWarning,gatekeeper-1,gate_charge,Warning,1,False
+sentry_route,1,312,EnemyAttack,gatekeeper-1,gate_charge,Attacking,1,False
+sentry_route,1,519,EnemyWarning,gatekeeper-1,gate_slam,Warning,2,False
+sentry_route,2,213,EnemyWarning,gatekeeper-1,gate_charge,Warning,1,False
+sentry_route,2,312,EnemyAttack,gatekeeper-1,gate_charge,Attacking,1,False

@@ -1,0 +1,1124 @@
+{
+  "options": {
+    "requireQuests": true
+  },
+  "exportsEqual": true,
+  "originalM3": {
+    "referencesChecked": true,
+    "errors": 19,
+    "warnings": 0,
+    "codes": {
+      "TABLE_MISSING": 2,
+      "FRAME_MISSING": 16,
+      "NO_SOURCE": 1
+    },
+    "issues": [
+      {
+        "severity": "error",
+        "code": "TABLE_MISSING",
+        "file": "Quest.csv",
+        "line": 0,
+        "field": "",
+        "message": "缺少必需表"
+      },
+      {
+        "severity": "error",
+        "code": "TABLE_MISSING",
+        "file": "Reward.csv",
+        "line": 0,
+        "field": "",
+        "message": "缺少必需表"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_0.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_1.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_2.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_3.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 4,
+        "field": "Frames",
+        "message": "swordsman_atk_windup.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 5,
+        "field": "Frames",
+        "message": "swordsman_atk_strike.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 6,
+        "field": "Frames",
+        "message": "swordsman_atk_recovery.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 7,
+        "field": "Frames",
+        "message": "swordsman_chase_dash.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 8,
+        "field": "Frames",
+        "message": "swordsman_chase_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 9,
+        "field": "Frames",
+        "message": "swordsman_chase_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 10,
+        "field": "Frames",
+        "message": "swordsman_break_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 11,
+        "field": "Frames",
+        "message": "swordsman_break_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 12,
+        "field": "Frames",
+        "message": "swordsman_break_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 13,
+        "field": "Frames",
+        "message": "swordsman_guard_perfect.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 14,
+        "field": "Frames",
+        "message": "swordsman_guard_hold.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 15,
+        "field": "Frames",
+        "message": "swordsman_guard_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 5,
+        "field": "Id",
+        "message": "gatebreaker_edge 无新档、有效掉落、可用配方或任务来源"
+      }
+    ]
+  },
+  "originalCheckerOnM4": {
+    "referencesChecked": true,
+    "errors": 62,
+    "warnings": 4,
+    "codes": {
+      "UNHANDLED": 4,
+      "FRAME_MISSING": 28,
+      "UNLOCK": 8,
+      "UNKNOWN": 9,
+      "INSUFFICIENT_SOURCE": 1,
+      "NO_SOURCE": 16
+    },
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "UNHANDLED",
+        "file": "Ascension.csv",
+        "line": 0,
+        "field": "",
+        "message": "未定义检查规则"
+      },
+      {
+        "severity": "warning",
+        "code": "UNHANDLED",
+        "file": "FirstClear.csv",
+        "line": 0,
+        "field": "",
+        "message": "未定义检查规则"
+      },
+      {
+        "severity": "warning",
+        "code": "UNHANDLED",
+        "file": "Preset.csv",
+        "line": 0,
+        "field": "",
+        "message": "未定义检查规则"
+      },
+      {
+        "severity": "warning",
+        "code": "UNHANDLED",
+        "file": "Slot.csv",
+        "line": 0,
+        "field": "",
+        "message": "未定义检查规则"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_0.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_1.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_2.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_3.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 4,
+        "field": "Frames",
+        "message": "swordsman_atk_windup.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 5,
+        "field": "Frames",
+        "message": "swordsman_atk_strike.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 6,
+        "field": "Frames",
+        "message": "swordsman_atk_recovery.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 7,
+        "field": "Frames",
+        "message": "swordsman_chase_dash.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 8,
+        "field": "Frames",
+        "message": "swordsman_chase_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 9,
+        "field": "Frames",
+        "message": "swordsman_chase_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 10,
+        "field": "Frames",
+        "message": "swordsman_break_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 11,
+        "field": "Frames",
+        "message": "swordsman_break_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 12,
+        "field": "Frames",
+        "message": "swordsman_break_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 13,
+        "field": "Frames",
+        "message": "swordsman_guard_perfect.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 14,
+        "field": "Frames",
+        "message": "swordsman_guard_hold.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 15,
+        "field": "Frames",
+        "message": "swordsman_guard_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 16,
+        "field": "Frames",
+        "message": "swordsman_whirlwind_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 17,
+        "field": "Frames",
+        "message": "swordsman_whirlwind_sweep.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 18,
+        "field": "Frames",
+        "message": "swordsman_whirlwind_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 19,
+        "field": "Frames",
+        "message": "swordsman_parry_draw.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 20,
+        "field": "Frames",
+        "message": "swordsman_parry_riposte.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 21,
+        "field": "Frames",
+        "message": "swordsman_parry_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 22,
+        "field": "Frames",
+        "message": "swordsman_skyfall_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 23,
+        "field": "Frames",
+        "message": "swordsman_skyfall_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 24,
+        "field": "Frames",
+        "message": "swordsman_skyfall_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 25,
+        "field": "Frames",
+        "message": "swordsman_edge_storm_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 26,
+        "field": "Frames",
+        "message": "swordsman_edge_storm_wave.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 27,
+        "field": "Frames",
+        "message": "swordsman_edge_storm_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 11,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.head"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 11,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.bottom"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 21,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.belt"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 31,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.bracelet"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 51,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.ring"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 71,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.sub_equipment"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 71,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.magic_stone"
+      },
+      {
+        "severity": "error",
+        "code": "UNLOCK",
+        "file": "CharacterProgression.csv",
+        "line": 81,
+        "field": "Unlocks",
+        "message": "未知解锁词 equipment.earring"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 6,
+        "field": "UnlockFlag",
+        "message": "“recipe.echo_charm” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 7,
+        "field": "UnlockFlag",
+        "message": "“recipe.duelist_charm” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 8,
+        "field": "UnlockFlag",
+        "message": "“recipe.rail_trousers” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 9,
+        "field": "UnlockFlag",
+        "message": "“recipe.signal_belt” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 10,
+        "field": "UnlockFlag",
+        "message": "“recipe.pulley_bracelet” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 12,
+        "field": "UnlockFlag",
+        "message": "“recipe.tide_ring” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 13,
+        "field": "UnlockFlag",
+        "message": "“recipe.dial_compass” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 14,
+        "field": "UnlockFlag",
+        "message": "“recipe.reflection_stone” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "UNKNOWN",
+        "file": "Recipe.csv",
+        "line": 15,
+        "field": "UnlockFlag",
+        "message": "“recipe.moon_earring” 未定义于 CharacterProgression.csv"
+      },
+      {
+        "severity": "error",
+        "code": "INSUFFICIENT_SOURCE",
+        "file": "Recipe.csv",
+        "line": 11,
+        "field": "MaterialCosts",
+        "message": "rail_copper 需求 3，最多 0"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 17,
+        "field": "Id",
+        "message": "pit_shoulders 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 18,
+        "field": "Id",
+        "message": "rail_shoulders 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 19,
+        "field": "Id",
+        "message": "rail_trousers 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 20,
+        "field": "Id",
+        "message": "signal_belt 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 21,
+        "field": "Id",
+        "message": "pulley_bracelet 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 22,
+        "field": "Id",
+        "message": "tide_ring 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 23,
+        "field": "Id",
+        "message": "dial_compass 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 24,
+        "field": "Id",
+        "message": "reflection_stone 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 25,
+        "field": "Id",
+        "message": "moon_earring 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 26,
+        "field": "Id",
+        "message": "tower_seal 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 27,
+        "field": "Id",
+        "message": "rail_copper 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 28,
+        "field": "Id",
+        "message": "rail_core 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 29,
+        "field": "Id",
+        "message": "rift_salt 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 30,
+        "field": "Id",
+        "message": "tide_core 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 31,
+        "field": "Id",
+        "message": "moon_quartz 无新档、有效掉落、可用配方或任务来源"
+      },
+      {
+        "severity": "error",
+        "code": "NO_SOURCE",
+        "file": "Item.csv",
+        "line": 32,
+        "field": "Id",
+        "message": "dial_core 无新档、有效掉落、可用配方或任务来源"
+      }
+    ]
+  },
+  "candidate": {
+    "referencesChecked": true,
+    "errors": 28,
+    "warnings": 0,
+    "codes": {
+      "FRAME_MISSING": 28
+    },
+    "extensionsValidatedByExporter": [
+      "Ascension",
+      "FirstClear",
+      "Preset",
+      "Slot"
+    ],
+    "tables": {
+      "Animation": 26,
+      "Skill": 8,
+      "SkillSegment": 24,
+      "SkillEvent": 10,
+      "Enemy": 3,
+      "EnemyAttack": 5,
+      "CharacterProgression": 90,
+      "Item": 31,
+      "Modifier": 12,
+      "Recipe": 14,
+      "Enhancement": 3,
+      "DungeonRoom": 3,
+      "DropTable": 16,
+      "WorldArea": 3,
+      "WorldInteractable": 9,
+      "WorldRoute": 3,
+      "Quest": 40,
+      "Reward": 40
+    },
+    "issues": [
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_0.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_1.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_2.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 3,
+        "field": "Frames",
+        "message": "swordsman_walk_3.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 4,
+        "field": "Frames",
+        "message": "swordsman_atk_windup.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 5,
+        "field": "Frames",
+        "message": "swordsman_atk_strike.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 6,
+        "field": "Frames",
+        "message": "swordsman_atk_recovery.png 缺失"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 7,
+        "field": "Frames",
+        "message": "swordsman_chase_dash.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 8,
+        "field": "Frames",
+        "message": "swordsman_chase_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 9,
+        "field": "Frames",
+        "message": "swordsman_chase_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 10,
+        "field": "Frames",
+        "message": "swordsman_break_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 11,
+        "field": "Frames",
+        "message": "swordsman_break_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 12,
+        "field": "Frames",
+        "message": "swordsman_break_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 13,
+        "field": "Frames",
+        "message": "swordsman_guard_perfect.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 14,
+        "field": "Frames",
+        "message": "swordsman_guard_hold.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 15,
+        "field": "Frames",
+        "message": "swordsman_guard_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 16,
+        "field": "Frames",
+        "message": "swordsman_whirlwind_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 17,
+        "field": "Frames",
+        "message": "swordsman_whirlwind_sweep.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 18,
+        "field": "Frames",
+        "message": "swordsman_whirlwind_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 19,
+        "field": "Frames",
+        "message": "swordsman_parry_draw.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 20,
+        "field": "Frames",
+        "message": "swordsman_parry_riposte.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 21,
+        "field": "Frames",
+        "message": "swordsman_parry_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 22,
+        "field": "Frames",
+        "message": "swordsman_skyfall_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 23,
+        "field": "Frames",
+        "message": "swordsman_skyfall_strike.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 24,
+        "field": "Frames",
+        "message": "swordsman_skyfall_recovery.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 25,
+        "field": "Frames",
+        "message": "swordsman_edge_storm_windup.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 26,
+        "field": "Frames",
+        "message": "swordsman_edge_storm_wave.png 缺失（显式占位）"
+      },
+      {
+        "severity": "error",
+        "code": "FRAME_MISSING",
+        "file": "Animation.csv",
+        "line": 27,
+        "field": "Frames",
+        "message": "swordsman_edge_storm_recovery.png 缺失（显式占位）"
+      }
+    ],
+    "sources": {
+      "worn_sword": [
+        "NewProfile"
+      ],
+      "iron_ore": [
+        "firstClear:C1-01",
+        "firstClear:C1-03",
+        "firstClear:C2-04"
+      ],
+      "ash_wood": [
+        "firstClear:C1-01",
+        "firstClear:C1-02",
+        "firstClear:C1-03",
+        "firstClear:C2-04"
+      ],
+      "bell_cord": [
+        "firstClear:C1-01"
+      ],
+      "watchman_blade": [
+        "roll:C1-01:floor_1_random_blade",
+        "roll:C1-03:floor_1_random_blade",
+        "firstClear:C1-04"
+      ],
+      "windstep_boots": [
+        "roll:C1-01:floor_1_random_boots",
+        "roll:C1-03:floor_1_random_boots",
+        "firstClear:C1-04"
+      ],
+      "watch_charm": [
+        "roll:C1-01:floor_1_random_charm",
+        "roll:C1-03:floor_1_random_charm"
+      ],
+      "scout_jacket": [
+        "roll:C1-02:floor_2_random_jacket"
+      ],
+      "reckless_boots": [
+        "roll:C1-02:floor_2_random_boots",
+        "recipe:reckless_boots"
+      ],
+      "echo_charm": [
+        "roll:C1-02:floor_2_random_charm",
+        "recipe:echo_charm"
+      ],
+      "gate_shard": [
+        "firstClear:C1-04",
+        "roll:C1-04:floor_3_random_shard",
+        "firstClear:C2-04"
+      ],
+      "tower_seal": [
+        "firstClear:C1-04"
+      ],
+      "duelist_charm": [
+        "roll:C1-04:floor_3_random_charm",
+        "recipe:duelist_charm"
+      ],
+      "ashguard_mail": [
+        "roll:C1-04:floor_3_random_mail",
+        "recipe:ashguard_mail"
+      ],
+      "pit_shoulders": [
+        "firstClear:C2-01"
+      ],
+      "rail_copper": [
+        "firstClear:C2-01",
+        "firstClear:C2-02",
+        "firstClear:C2-03"
+      ],
+      "rail_core": [
+        "firstClear:C2-04"
+      ],
+      "rift_salt": [
+        "firstClear:C3-01",
+        "firstClear:C3-02",
+        "firstClear:C3-03"
+      ],
+      "tide_core": [
+        "firstClear:C3-04"
+      ],
+      "moon_quartz": [
+        "firstClear:C4-01",
+        "firstClear:C4-02",
+        "firstClear:C4-03"
+      ],
+      "dial_core": [
+        "firstClear:C4-04"
+      ],
+      "tempered_blade": [
+        "recipe:tempered_blade"
+      ],
+      "gatebreaker_edge": [
+        "recipe:gatebreaker_edge"
+      ],
+      "rail_trousers": [
+        "recipe:rail_trousers"
+      ],
+      "signal_belt": [
+        "recipe:signal_belt"
+      ],
+      "pulley_bracelet": [
+        "recipe:pulley_bracelet"
+      ],
+      "rail_shoulders": [
+        "recipe:forge_steel"
+      ],
+      "tide_ring": [
+        "recipe:tide_ring"
+      ],
+      "dial_compass": [
+        "recipe:dial_compass"
+      ],
+      "reflection_stone": [
+        "recipe:reflection_stone"
+      ],
+      "moon_earring": [
+        "recipe:moon_earring"
+      ]
+    },
+    "frames": {
+      "total": 32,
+      "placeholders": 21,
+      "unmatched": [
+        "swordsman_walk_0",
+        "swordsman_walk_1",
+        "swordsman_walk_2",
+        "swordsman_walk_3",
+        "swordsman_atk_windup",
+        "swordsman_atk_strike",
+        "swordsman_atk_recovery",
+        "swordsman_chase_dash",
+        "swordsman_chase_strike",
+        "swordsman_chase_recovery",
+        "swordsman_break_windup",
+        "swordsman_break_strike",
+        "swordsman_break_recovery",
+        "swordsman_guard_perfect",
+        "swordsman_guard_hold",
+        "swordsman_guard_recovery",
+        "swordsman_whirlwind_windup",
+        "swordsman_whirlwind_sweep",
+        "swordsman_whirlwind_recovery",
+        "swordsman_parry_draw",
+        "swordsman_parry_riposte",
+        "swordsman_parry_recovery",
+        "swordsman_skyfall_windup",
+        "swordsman_skyfall_strike",
+        "swordsman_skyfall_recovery",
+        "swordsman_edge_storm_windup",
+        "swordsman_edge_storm_wave",
+        "swordsman_edge_storm_recovery"
+      ]
+    }
+  }
+}

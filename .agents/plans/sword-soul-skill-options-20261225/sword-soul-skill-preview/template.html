@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剑魂 · 招式对照册</title>
+<style>
+:root{color-scheme:dark;--bg:#10171e;--panel:#16212c;--line:#32414d;--ink:#edf1eb;--muted:#abbbc6;--gold:#f2ca83;--jade:#86dfd6;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1500px;margin:auto;padding:22px clamp(14px,3vw,46px)}
+header,.toolbar,.cap,.row,.title,.note{display:flex;align-items:center;gap:12px}.space{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 18px}.seal{width:46px;height:46px;color:var(--gold);flex-shrink:0}
+h1,h2,p,dl,dd{margin:0}h1{font:700 26px/1.3 "SimSun",serif;letter-spacing:.1em}h2{font-size:24px;line-height:1.45}small,.quiet,dt,footer{color:var(--muted);font-size:13px}summary{cursor:pointer}summary:hover{color:var(--jade)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:#192633;padding:7px 12px;max-width:100%}button,select{cursor:pointer}button:hover{background:#253644}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+button[aria-pressed=true]{color:var(--gold);background:#332f28;border-color:#8b7148}.toolbar{flex-wrap:wrap;margin:18px 0}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font-size:14px}.tabs span{margin-left:8px;color:var(--muted);font-family:var(--mono)}
+.toolbar input{width:clamp(185px,23vw,300px);border-color:#405362;background:#101820}.toolbar label{display:flex;align-items:center;gap:10px;font-size:14px;min-width:0}.toolbar select{max-width:min(46vw,250px)}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px}.library,.card{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}.library{align-self:start;position:sticky;top:12px}.cap{padding:12px 14px;font-size:13px;color:var(--muted);background:#1b2936}.list{max-height:calc(100dvh - 245px);min-height:185px;overflow:auto;scrollbar-color:#495e6f var(--panel)}
+.row{position:relative;border:0;border-radius:0;width:100%;text-align:left;background:transparent;line-height:1.5;font-size:14px;padding:12px 14px;border-top:1px solid #2a3843}.row[aria-current=true]{background:#253b40;color:var(--jade);box-shadow:inset 3px 0 var(--jade)}
+.code{color:var(--jade);font:14px var(--mono);letter-spacing:.05em}.row .code{font-size:12px;color:var(--muted)}.row[aria-current=true] .code{color:var(--jade)}.tag{font:13px/1.2 system-ui;color:var(--gold)}
+#cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;min-width:0}#cards.dual{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:clamp(16px,2vw,28px);min-width:0}.title{flex-wrap:wrap;gap:6px 14px}.title p{font-size:13px}.state{color:var(--gold);font-size:13px}.subtitle{margin:5px 0 15px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.stage{min-width:0;max-width:100%;margin-bottom:14px}.stage canvas{max-width:100%;image-rendering:pixelated}.stage button{font-size:13px}.stage:empty{display:none}
+.rail{display:flex;gap:3px;margin-top:9px}.slice{min-height:10px;background:#477382;border-radius:2px;position:relative}.slice:nth-child(2n){background:#689ea2}.strike{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--gold);border-radius:1px}
+.steps{display:flex;gap:6px 18px;flex-wrap:wrap;margin:12px 0;color:#d2dde2;font-size:13px}.steps b{font:13px var(--mono);color:var(--jade);margin-left:5px}.clock{color:var(--jade);font:15px var(--mono)}.timeline{margin:10px 0 18px}.timeline .quiet{font-size:13px}.firing{padding:16px;background:#11212b;border-left:2px solid var(--jade);margin:14px 0}.firing strong{color:var(--jade)}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14px;align-items:baseline}.card dt,.card dd{border-top:1px solid var(--line);padding:10px 0;align-self:stretch;overflow-wrap:anywhere}.card dt{padding-right:24px}.card .actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}.actions button{font-size:13px;color:var(--jade)}.empty{padding:26px 16px;color:var(--muted)}
+footer{padding:18px 0;margin-top:20px;border-top:1px solid var(--line)}footer p{margin-top:5px}.gold{color:var(--gold)}.mobile{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:212px minmax(0,1fr);gap:12px}#cards.dual{grid-template-columns:1fr}.toolbar{gap:10px}.card dt{padding-right:14px}}
+@media(max-width:760px){header{align-items:flex-start;flex-wrap:wrap;gap:8px}h1{font-size:23px}.layout{grid-template-columns:minmax(0,1fr)}.library{position:static}.list{max-height:148px;min-height:44px}.cap{padding:7px 12px}.row{padding:8px 12px}main{padding-top:14px}.toolbar input{width:100%}.toolbar{margin:12px 0}.toolbar label{width:100%;justify-content:space-between}.toolbar select{max-width:70vw;flex:1}.tabs button{padding:5px 8px;font-size:13px}.tabs span{margin-left:5px}.seal{width:38px;height:38px}.desktop{display:none}.mobile{display:inline}.card .title{gap:5px 10px}.card dt{padding-right:12px}.card h2{font-size:20px}}
+.jump{border:0;padding:1px 5px;color:var(--gold);font:14px/1.5 var(--mono);margin:2px}.jump:hover{background:#384439}.cue{margin:4px 0}.timeline .detail{margin-top:8px;color:var(--muted);font-size:13px}#both button{color:var(--jade)}#both[hidden]{display:none}.note{min-width:0}.card h2{overflow-wrap:anywhere}
+</style></head><body>
+<main>
+<header class="space"><div class="note"><svg aria-hidden="true" class="seal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".5" d="M24 2 46 24 24 46 2 24Z"/><path fill="currentColor" d="M18 27 31 10 39 7 36 15 20 29Z"/><path stroke-width="3" d="M10 37 19 28 M11 22 25 36"/><path d="M30 31h9M28 36h6M10 13h10"/></svg><div><h1>剑魂 · 招式对照册</h1><small id="counts"></small></div></div><p class="quiet">动作示意 · 不含实战碰撞与命中顿帧<br>默认静音，点击时点可停在对应画面。</p></header>
+<div class="toolbar space"><input type="search" id="search" placeholder="搜索招式、别名或编号" aria-label="搜索招式、别名或编号"><div id="tabs" class="tabs" aria-label="类别"></div><label>并排对照 <select id="pair" aria-label="并排对照"></select></label></div>
+<div class="toolbar" id="both" hidden><button id="restart">两招同时重播</button><button id="pause">同时暂停</button><small>各自保留播放速度</small></div>
+<section class="layout"><aside class="library"><div class="cap space"><span>招式目录</span><span id="result" aria-live="polite"></span></div><nav id="list" class="list" aria-label="招式目录"></nav></aside><section id="cards" aria-label="招式详情"></section></section>
+<footer><p>已排除三次觉醒大招：<span id="excluded"></span>。</p><p>动作时长仅供比较。参考等级不代表已开放的成长等级，当前试玩仍使用原有技能。</p></footer>
+</main>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script type="application/json" id="probe">@@PROBE@@</script>
+<script>@@FX@@</script>
+<script>@@MOTION@@</script>
+<script>
+(()=>{
+const $=s=>document.getElementById(s), data=JSON.parse($('payload').textContent), entries=data.candidates;
+const probe=JSON.parse($('probe').textContent);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bands={all:'全部',A:'基础',B:'剑术',C:'高阶',D:'状态'};
+const types={action:'主动',state:'状态',reaction:'反应',mastery:'精通',passive:'被动',stance:'架势',chain:'连段'};
+const verbs={aim:'瞄准',align:'对准',arc:'弧斩',brace:'稳身',brake:'急停',break_slash:'破空',burst:'爆发',cast:'施放',charge:'蓄势',check:'试探',coil:'蓄力',counter:'反击',cross:'交错',crouch:'压低',dash:'突进',dash1:'一冲',dash2:'二冲',descend:'下落',dip:'沉身',draw:'拔刀',drop:'落剑',enter:'入式',exit:'退式',fall:'下落',finish:'终结',flurry:'连斩',focus:'聚神',gather:'聚力',hold:'保持',horizontal:'横斩',impact:'冲击',land:'落地',landing:'落地',launch:'发出',leap:'跃起',lift:'上挑',lower:'下压',lunge:'前冲',mark:'标记',pierce:'穿刺',plant:'定身',prepare:'准备',pulse:'脉冲',rain:'剑雨',raise:'举剑',reach:'探身',ready:'预备',recoil:'后撤',recover:'收招',recovery:'收招',release:'释放',rise:'升起',rising_slash:'升斩',rotate:'回旋',rush:'前冲',seal:'封势',settle:'收势',sheath:'收刀',side:'侧挥',slam:'重劈',slash1:'一斩',slash2:'二斩',slash3:'三斩',spring:'腾空',stance:'架势',step1:'一段',step2:'二段',step3:'三段',thrust:'突刺',tuck:'屈身',vertical:'竖切',withdraw:'撤回'};
+const eventText={hitbox:'接触判定',projectile:'飞行物释放',sfx:'音效',vfx:'特效',lunge:'位移'};
+const byId=new Map(entries.map(x=>[x.id,x]));
+const filters=Object.keys(bands);
+const query=new URLSearchParams(location.search);
+let band='all', current=byId.get(query.get('skill'))||entries[0], pair=byId.get(query.get('pair')),players=[];
+const count=k=>entries.filter(x=>k==='all'||k===x.batch).length;
+$('counts').textContent=`${entries.length-count('D')} 条动作与架势　/　${count('D')} 条状态与被动`;
+$('excluded').textContent=data.excluded.map(x=>x.name).join('、');
+$('tabs').innerHTML=filters.map(k=>`<button data-filter="${k}">${bands[k]}<span>${count(k)}</span></button>`).join('');
+function timeline(x){
+ if(!x.phases)return `<div class="firing"><strong>${esc(x.input)}</strong><p>${esc(x.rules)}</p></div>`;
+ const slices=x.phases.map((p,i)=>{
+   const strikes=x.events.filter(e=>e.segmentIndex===i+1&&e.active!==false&&['hitbox','projectile'].includes(e.type));
+   const marks=strikes.map(e=>`<i class="strike" title="${Math.round(p.startMs+p.durationMs*e.at)} ms" style="left:${100*e.at}%"></i>`).join('');
+   return `<span class="slice" style="flex:${p.durationMs}" title="${esc(verbs[p.id]||p.id)} · ${p.durationMs} ms">${marks}</span>`;
+ }).join('');
+ const steps=x.phases.map(p=>`<span>${esc(verbs[p.id]||p.id)}<b>${p.durationMs}</b></span>`).join('');
+ const record=probe[x.id];
+ const cues=['hitbox','projectile'].map(kind=>{
+   const times=[...new Set(x.events.filter(e=>e.active!==false&&e.type===kind).map(e=>{
+     const p=x.phases[e.segmentIndex-1];return +(p.startMs+p.durationMs*e.at).toFixed(5);
+   }))].sort((a,b)=>a-b);
+   const jumps=times.map(t=>`<button class="jump" data-seek="${t}" title="停在 ${t} ms">${+t.toFixed(2)}</button>`).join('');
+   return times.length?`<p class="quiet cue">${eventText[kind]}　${jumps} ms</p>`:'';
+ }).join('');
+ const windowText=record.cancelWindowMs?`末段最后 ${record.cancelWindowMs} ms 可取消`:'无提前取消窗口';
+ const hit=record.hitMs.length?`全中模拟顿帧合计 ${record.hitstopMs} ms`:'无本体接触判定';
+ return `<div class="timeline"><div class="space title"><span>动作节奏</span><span class="clock">${x.totalMs} ms</span></div><div class="rail">${slices}</div><div class="steps">${steps}</div>${cues}<p class="detail">${windowText} · ${hit}</p></div>`;
+}
+function card(x,second){
+ const alias=x.alias?.length?'　别名：'+x.alias.join('、'):'';
+ const params=[[x.batch==='A'?'触发方式':'招式定位',x.input],['判定与反馈',x.rules.split('|').map(s=>eventText[s]||s).join('、')],[x.batch==='D'?'前置条件':'表现需求',x.resources],['限制',x.limits]];
+ const fields=x.batch==='D'?params.slice(2):params;
+ const stat=`${x.status==='待联验'?(x.phases?'计时已核':'条件说明'):x.status} · ${x.referenceLevel===null?'等级待定':'参考 Lv.'+x.referenceLevel}`;
+ return `<article class="card" data-skill="${x.id}"><div class="title space"><div class="title"><span class="code">${esc(x.number)}</span><h2>${esc(x.name)}</h2></div><span class="state">${esc(stat)}</span></div>
+ <p class="subtitle">${esc(bands[x.batch])} / ${esc(types[x.type]||x.type)}${esc(alias)}</p>
+ <div class="stage" id="stage${second?1:0}"></div>${timeline(x)}<dl>${fields.map(([title,value])=>`<dt>${title}</dt><dd>${esc(value)}</dd>`).join('')}</dl>
+ <div class="actions">${second?'<button data-clear>取消对照</button>':`<button data-pin>${pair?'改用此招对照':'固定此招对照'}</button>`}</div></article>`;
+}
+function render(){
+ players.forEach(x=>x?.destroy?.());players=[];
+ if(pair===current)pair=null;
+ const visible=[current,pair].filter(Boolean);
+ $('cards').classList.toggle('dual',visible.length>1);
+ $('cards').innerHTML=visible.length?visible.map((x,i)=>card(x,i===1)).join(''):'<div class="empty">没有匹配的招式，试试更换关键词或类别。</div>';
+ $('pair').innerHTML='<option value="">单条查看</option>'+entries.filter(x=>x!==current).map(x=>`<option value="${x.id}">${x.number}　${esc(x.name)}</option>`).join('');
+ $('pair').value=pair?.id||'';$('pair').disabled=!current;
+ visible.forEach((skill,i)=>{
+   if(!skill.phases)return;
+   const stage=$('stage'+i), player=window.SwordPreview.mount(stage,{id:skill.id,skill});
+   players[i]=player;
+   player.ready.then(()=>{if(stage.isConnected)stage.dataset.ready='true';});
+ });
+ $('both').hidden=!(current?.phases&&pair?.phases);
+}
+$('restart').onclick=()=>players.forEach(p=>p.replay());
+$('pause').onclick=()=>players.forEach(p=>p.pause());
+function results(){
+ const term=$('search').value.toLowerCase().trim();
+ return entries.filter(x=>(band==='all'||x.batch===band)&&[x.name,x.number,x.id,...x.alias].join(' ').toLowerCase().includes(term));
+}
+function browse(){
+ const items=results();
+ if(!items.includes(current)){current=items[0];if(!current)pair=null;}
+ $('result').textContent=`${items.length} 条`;
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===band)));
+ $('list').innerHTML=items.map(x=>`<button class="row" aria-current="${x===current}" data-id="${x.id}"><span class="code">${x.number}</span>${esc(x.name)}</button>`).join('')||'<div class="empty">未找到招式</div>';
+ $('list').scrollTop=0;
+ render();
+}
+function openSkill(x){
+ if(x===pair)pair=current;
+ current=x;
+ for(const b of $('list').children)b.setAttribute('aria-current',String(b.dataset.id===current.id));
+ render();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){band=b.dataset.filter;browse()}};
+$('search').oninput=browse;
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)openSkill(byId.get(b.dataset.id))};
+$('pair').onchange=e=>{pair=byId.get(e.target.value);render()};
+$('cards').addEventListener('click',e=>{
+ if(e.target.hasAttribute('data-seek')){
+   const stage=e.target.closest('article').querySelector('.stage');
+   players[stage.id==='stage0'?0:1].seek(Number(e.target.dataset.seek));
+ }else if(e.target.hasAttribute('data-clear')){pair=null;render()}
+ else if(e.target.hasAttribute('data-pin')){
+   const items=results();
+   if(items.length<2){$('pair').focus();return;}
+   const next=items[(items.indexOf(current)+1)%items.length];
+   pair=current;openSkill(next);
+ }
+});
+browse();
+})();
+</script></body></html>

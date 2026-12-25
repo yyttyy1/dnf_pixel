@@ -1,0 +1,70 @@
+{
+  "real.gif": {
+    "nominal_ms": 360,
+    "decoded_ms": 360,
+    "stored_frames": 10,
+    "delays_ms": [
+      20,
+      30,
+      30,
+      30,
+      40,
+      40,
+      40,
+      60,
+      40,
+      30
+    ]
+  },
+  "real.apng": {
+    "nominal_ms": 360.0,
+    "decoded_ms": 360.0,
+    "stored_frames": 10,
+    "delays_ms": [
+      20.0,
+      30.0,
+      30.0,
+      30.0,
+      40.0,
+      40.0,
+      40.0,
+      60.0,
+      40.0,
+      30.0
+    ]
+  },
+  "slow.gif": {
+    "nominal_ms": 1440,
+    "decoded_ms": 1440,
+    "stored_frames": 10,
+    "delays_ms": [
+      80,
+      120,
+      120,
+      120,
+      160,
+      160,
+      160,
+      240,
+      160,
+      120
+    ]
+  },
+  "slow.apng": {
+    "nominal_ms": 1440.0,
+    "decoded_ms": 1440.0,
+    "stored_frames": 10,
+    "delays_ms": [
+      80.0,
+      120.0,
+      120.0,
+      120.0,
+      160.0,
+      160.0,
+      160.0,
+      240.0,
+      160.0,
+      120.0
+    ]
+  }
+}

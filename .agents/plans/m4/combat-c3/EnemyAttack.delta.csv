@@ -1,0 +1,6 @@
+EnemyId,Id,Name,Shape,WarningMs,ActiveMs,RecoveryMs,Damage,RangeX,RangeDepth,Speed,Interruptible,Phase,WallStun,Note
+rift_siphon,rift_ebb,浅滩汲能,circle,1350,80,1100,35,320,224,0,1,1,0,以桩脚为中心的固定椭圆；只命中一次
+rift_siphon,rift_flood,深滩汲能,circle,1350,80,1100,44,560,224,0,1,1,0,远桩大环后发
+rift_warden,rift_hammer,截潮突槌,line,800,300,930,82,228,42,760,1,1,0,沿预警轴前冲；正面格挡或侧移
+rift_lockmaster,rift_flash,拍浪试手,circle,370,70,240,48,240,76,0,0,1,0,短青闪只打近身；霸体破势失败自动退款
+rift_lockmaster,rift_reflux,回流闭闸,circle,1460,100,1800,116,2400,448,0,1,1,0,压场单次汲能；长预警可打断或上干岸

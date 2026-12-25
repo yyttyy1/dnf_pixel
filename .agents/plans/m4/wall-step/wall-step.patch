@@ -1,0 +1,56 @@
+--- a/Assets/Scripts/Combat/CombatActor.cs
++++ b/Assets/Scripts/Combat/CombatActor.cs
+@@ -36,6 +36,8 @@
+         internal bool ChargeHitWall = false;
+         internal int ChargeDirection = 1;
+         internal float ChargeAxisY = 0;
++        internal float WallChargeStartX;
++        internal double WallChargeTicks;
+ 
+         internal CombatEnemy(EnemyDefinition definition, EnemyAttackDefinition[] attacks, string instanceId, float x, float y)
+         {
+@@ -79,7 +81,8 @@
+     // 输入层只提交原始时长；封顶后转成固定 tick，防止切回窗口时一次追完。
+     public sealed class CombatFrameClock
+     {
+-        public const float TickMs = 1000f / 120f;
++        internal const int TicksPerSecond = 120;
++        public const float TickMs = 1000f / TicksPerSecond;
+         public const float MaxFrameMs = 100f;
+         private float pendingMs;
+ 
+--- a/Assets/Scripts/Combat/EnemyBrain.cs
++++ b/Assets/Scripts/Combat/EnemyBrain.cs
+@@ -164,6 +164,8 @@
+             enemy.StateMs = 0;
+             enemy.StateDurationMs = enemy.CurrentAttack.activeMs;
+             enemy.AttackResolved = false;
++            enemy.WallChargeStartX = enemy.X;
++            enemy.WallChargeTicks = 0;
+             onAttack?.Invoke(enemy, enemy.CurrentAttack);
+         }
+ 
+@@ -176,11 +178,20 @@
+             {
+                 float oldX = enemy.X;
+                 float direction = enemy.ChargeDirection == 0 ? -1 : enemy.ChargeDirection;
+-                float nextX = enemy.X + direction * attack.speed * step / 1000f;
++                double projectedX;
++                if (attack.wallStun)
++                {
++                    // 整步按固定频率，顿帧剩余按实际时长。从起点计算，撞墙比较前不舍入到 float。
++                    const double hz = CombatFrameClock.TicksPerSecond;
++                    enemy.WallChargeTicks += deltaMs == BattleSimulation.TickMs ? 1 : deltaMs * hz / 1000;
++                    double ticks = Math.Min(enemy.WallChargeTicks, enemy.StateDurationMs * hz / 1000);
++                    projectedX = enemy.WallChargeStartX + direction * attack.speed * ticks / hz;
++                }
++                else projectedX = enemy.X + direction * attack.speed * step / 1000f;
+                 float minX = BattleSimulation.Left + enemy.Radius;
+                 float maxX = BattleSimulation.Right - enemy.Radius;
+-                bool hitWall = nextX <= minX || nextX >= maxX;
+-                nextX = Math.Max(minX, Math.Min(maxX, nextX));
++                bool hitWall = projectedX <= minX || projectedX >= maxX;
++                float nextX = Math.Max(minX, Math.Min(maxX, (float)projectedX));
+                 enemy.X = nextX;
+ 
+                 if (!enemy.AttackResolved && resolveCharge != null &&

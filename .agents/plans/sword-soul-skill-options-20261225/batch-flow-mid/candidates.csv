@@ -1,0 +1,9 @@
+GroupId,SkillId,Name,Role,Segments,PrimaryEvents,MoveMode,Status
+B,swordsman_li_gui,里·鬼剑术,普攻替换,ready|slash1|slash2|slash3|recovery,近身多段,小幅原地修正,CANDIDATE
+B,swordsman_flow_stance,流心起式,姿态准备,enter|stance|exit,姿态事件,可选移动,CANDIDATE
+B,swordsman_flow_stab,流心·刺,直线突刺,enter|thrust|recovery,单段窄长命中,规则突刺,CANDIDATE
+B,swordsman_flow_leap,流心·跃,斜向跳斩,crouch|leap|descend|recovery,空中命中+落点,规则跳跃,CANDIDATE
+B,swordsman_flow_rise,流心·升,上挑升空,charge|rising_slash|fall|recovery,上挑命中,短距上升,CANDIDATE
+B,swordsman_breaker_rising,破军升龙击,突进升龙,dash|lift|slam|recovery,近身+落点,规则突进,CANDIDATE
+B,swordsman_draw_slash,拔刀斩,横向大范围,sheath|draw|arc|recovery,主斩击命中,原地/短前移,CANDIDATE
+B,swordsman_dragon_dash,猛龙断空斩,多段突进,charge|dash1|dash2|brake|recovery,分段命中去重,规则多段突进,CANDIDATE

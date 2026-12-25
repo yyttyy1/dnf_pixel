@@ -1,0 +1,1734 @@
+{
+  "ppu": 32,
+  "source": "./warnings.mjs",
+  "status": "original, unapproved v01",
+  "attacks": {
+    "watcher_charge": {
+      "name": "巡山冲撞",
+      "enemy": "watcher_guard",
+      "phase": 1,
+      "warning": 900,
+      "active": 500,
+      "recovery": 1100,
+      "breakable": true,
+      "wallStun": false,
+      "radius": 24,
+      "travel": 260,
+      "shape": "sweep",
+      "bounds": [
+        -24,
+        -38,
+        284,
+        38
+      ],
+      "origin": "X, ChargeAxisY"
+    },
+    "thrower_stone": {
+      "name": "抛石落点",
+      "enemy": "stone_thrower",
+      "phase": 1,
+      "warning": 750,
+      "active": 1,
+      "recovery": 350,
+      "breakable": true,
+      "wallStun": false,
+      "radius": 22,
+      "travel": 0,
+      "shape": "rect",
+      "bounds": [
+        -53,
+        -40,
+        53,
+        40
+      ],
+      "origin": "TargetX, TargetY"
+    },
+    "gate_charge": {
+      "name": "守门冲撞",
+      "enemy": "gatekeeper",
+      "phase": 1,
+      "warning": 820,
+      "active": 500,
+      "recovery": 950,
+      "breakable": true,
+      "wallStun": false,
+      "radius": 38,
+      "travel": 280,
+      "shape": "sweep",
+      "bounds": [
+        -38,
+        -41,
+        318,
+        41
+      ],
+      "origin": "X, ChargeAxisY"
+    },
+    "gate_slam": {
+      "name": "短距砸击",
+      "enemy": "gatekeeper",
+      "phase": 1,
+      "warning": 520,
+      "active": 130,
+      "recovery": 880,
+      "breakable": false,
+      "wallStun": false,
+      "radius": 38,
+      "travel": 0,
+      "shape": "ellipse",
+      "bounds": [
+        -87,
+        -47,
+        87,
+        47
+      ],
+      "origin": "TargetX, TargetY"
+    },
+    "gate_wall_charge": {
+      "name": "撞墙冲锋",
+      "enemy": "gatekeeper",
+      "phase": 2,
+      "warning": 720,
+      "active": 500,
+      "recovery": 720,
+      "breakable": true,
+      "wallStun": true,
+      "radius": 38,
+      "travel": 310,
+      "shape": "sweep",
+      "bounds": [
+        -38,
+        -43,
+        348,
+        43
+      ],
+      "origin": "X, ChargeAxisY"
+    }
+  },
+  "clips": {
+    "watcher_charge": {
+      "image": "atlas/watcher_charge.png",
+      "size": [
+        320,
+        88
+      ],
+      "origin": [
+        30,
+        44
+      ],
+      "anchor": "X, ChargeAxisY",
+      "ms": 900,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 88
+          },
+          "start": 0,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 320,
+            "y": 0,
+            "w": 320,
+            "h": 88
+          },
+          "start": 75,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 640,
+            "y": 0,
+            "w": 320,
+            "h": 88
+          },
+          "start": 150,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 960,
+            "y": 0,
+            "w": 320,
+            "h": 88
+          },
+          "start": 225,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 88,
+            "w": 320,
+            "h": 88
+          },
+          "start": 300,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 320,
+            "y": 88,
+            "w": 320,
+            "h": 88
+          },
+          "start": 375,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 640,
+            "y": 88,
+            "w": 320,
+            "h": 88
+          },
+          "start": 450,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 960,
+            "y": 88,
+            "w": 320,
+            "h": 88
+          },
+          "start": 525,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 176,
+            "w": 320,
+            "h": 88
+          },
+          "start": 600,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 320,
+            "y": 176,
+            "w": 320,
+            "h": 88
+          },
+          "start": 675,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 640,
+            "y": 176,
+            "w": 320,
+            "h": 88
+          },
+          "start": 750,
+          "duration": 75
+        },
+        {
+          "frame": {
+            "x": 960,
+            "y": 176,
+            "w": 320,
+            "h": 88
+          },
+          "start": 825,
+          "duration": 75
+        }
+      ]
+    },
+    "thrower_stone": {
+      "image": "atlas/thrower_stone.png",
+      "size": [
+        118,
+        92
+      ],
+      "origin": [
+        59,
+        46
+      ],
+      "anchor": "TargetX, TargetY",
+      "ms": 750,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 118,
+            "h": 92
+          },
+          "start": 0,
+          "duration": 63
+        },
+        {
+          "frame": {
+            "x": 118,
+            "y": 0,
+            "w": 118,
+            "h": 92
+          },
+          "start": 63,
+          "duration": 62
+        },
+        {
+          "frame": {
+            "x": 236,
+            "y": 0,
+            "w": 118,
+            "h": 92
+          },
+          "start": 125,
+          "duration": 63
+        },
+        {
+          "frame": {
+            "x": 354,
+            "y": 0,
+            "w": 118,
+            "h": 92
+          },
+          "start": 188,
+          "duration": 62
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 92,
+            "w": 118,
+            "h": 92
+          },
+          "start": 250,
+          "duration": 63
+        },
+        {
+          "frame": {
+            "x": 118,
+            "y": 92,
+            "w": 118,
+            "h": 92
+          },
+          "start": 313,
+          "duration": 62
+        },
+        {
+          "frame": {
+            "x": 236,
+            "y": 92,
+            "w": 118,
+            "h": 92
+          },
+          "start": 375,
+          "duration": 63
+        },
+        {
+          "frame": {
+            "x": 354,
+            "y": 92,
+            "w": 118,
+            "h": 92
+          },
+          "start": 438,
+          "duration": 62
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 184,
+            "w": 118,
+            "h": 92
+          },
+          "start": 500,
+          "duration": 63
+        },
+        {
+          "frame": {
+            "x": 118,
+            "y": 184,
+            "w": 118,
+            "h": 92
+          },
+          "start": 563,
+          "duration": 62
+        },
+        {
+          "frame": {
+            "x": 236,
+            "y": 184,
+            "w": 118,
+            "h": 92
+          },
+          "start": 625,
+          "duration": 63
+        },
+        {
+          "frame": {
+            "x": 354,
+            "y": 184,
+            "w": 118,
+            "h": 92
+          },
+          "start": 688,
+          "duration": 62
+        }
+      ]
+    },
+    "gate_charge": {
+      "image": "atlas/gate_charge.png",
+      "size": [
+        368,
+        94
+      ],
+      "origin": [
+        44,
+        47
+      ],
+      "anchor": "X, ChargeAxisY",
+      "ms": 820,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 368,
+            "h": 94
+          },
+          "start": 0,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 368,
+            "y": 0,
+            "w": 368,
+            "h": 94
+          },
+          "start": 68,
+          "duration": 69
+        },
+        {
+          "frame": {
+            "x": 736,
+            "y": 0,
+            "w": 368,
+            "h": 94
+          },
+          "start": 137,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 1104,
+            "y": 0,
+            "w": 368,
+            "h": 94
+          },
+          "start": 205,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 94,
+            "w": 368,
+            "h": 94
+          },
+          "start": 273,
+          "duration": 69
+        },
+        {
+          "frame": {
+            "x": 368,
+            "y": 94,
+            "w": 368,
+            "h": 94
+          },
+          "start": 342,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 736,
+            "y": 94,
+            "w": 368,
+            "h": 94
+          },
+          "start": 410,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 1104,
+            "y": 94,
+            "w": 368,
+            "h": 94
+          },
+          "start": 478,
+          "duration": 69
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 188,
+            "w": 368,
+            "h": 94
+          },
+          "start": 547,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 368,
+            "y": 188,
+            "w": 368,
+            "h": 94
+          },
+          "start": 615,
+          "duration": 68
+        },
+        {
+          "frame": {
+            "x": 736,
+            "y": 188,
+            "w": 368,
+            "h": 94
+          },
+          "start": 683,
+          "duration": 69
+        },
+        {
+          "frame": {
+            "x": 1104,
+            "y": 188,
+            "w": 368,
+            "h": 94
+          },
+          "start": 752,
+          "duration": 68
+        }
+      ]
+    },
+    "gate_slam": {
+      "image": "atlas/gate_slam.png",
+      "size": [
+        186,
+        106
+      ],
+      "origin": [
+        93,
+        53
+      ],
+      "anchor": "TargetX, TargetY",
+      "ms": 520,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 186,
+            "h": 106
+          },
+          "start": 0,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 186,
+            "y": 0,
+            "w": 186,
+            "h": 106
+          },
+          "start": 43,
+          "duration": 44
+        },
+        {
+          "frame": {
+            "x": 372,
+            "y": 0,
+            "w": 186,
+            "h": 106
+          },
+          "start": 87,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 558,
+            "y": 0,
+            "w": 186,
+            "h": 106
+          },
+          "start": 130,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 106,
+            "w": 186,
+            "h": 106
+          },
+          "start": 173,
+          "duration": 44
+        },
+        {
+          "frame": {
+            "x": 186,
+            "y": 106,
+            "w": 186,
+            "h": 106
+          },
+          "start": 217,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 372,
+            "y": 106,
+            "w": 186,
+            "h": 106
+          },
+          "start": 260,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 558,
+            "y": 106,
+            "w": 186,
+            "h": 106
+          },
+          "start": 303,
+          "duration": 44
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 212,
+            "w": 186,
+            "h": 106
+          },
+          "start": 347,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 186,
+            "y": 212,
+            "w": 186,
+            "h": 106
+          },
+          "start": 390,
+          "duration": 43
+        },
+        {
+          "frame": {
+            "x": 372,
+            "y": 212,
+            "w": 186,
+            "h": 106
+          },
+          "start": 433,
+          "duration": 44
+        },
+        {
+          "frame": {
+            "x": 558,
+            "y": 212,
+            "w": 186,
+            "h": 106
+          },
+          "start": 477,
+          "duration": 43
+        }
+      ]
+    },
+    "gate_wall_charge": {
+      "image": "atlas/gate_wall_charge.png",
+      "size": [
+        398,
+        98
+      ],
+      "origin": [
+        44,
+        49
+      ],
+      "anchor": "X, ChargeAxisY",
+      "ms": 720,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 398,
+            "h": 98
+          },
+          "start": 0,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 398,
+            "y": 0,
+            "w": 398,
+            "h": 98
+          },
+          "start": 60,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 796,
+            "y": 0,
+            "w": 398,
+            "h": 98
+          },
+          "start": 120,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 1194,
+            "y": 0,
+            "w": 398,
+            "h": 98
+          },
+          "start": 180,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 98,
+            "w": 398,
+            "h": 98
+          },
+          "start": 240,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 398,
+            "y": 98,
+            "w": 398,
+            "h": 98
+          },
+          "start": 300,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 796,
+            "y": 98,
+            "w": 398,
+            "h": 98
+          },
+          "start": 360,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 1194,
+            "y": 98,
+            "w": 398,
+            "h": 98
+          },
+          "start": 420,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 196,
+            "w": 398,
+            "h": 98
+          },
+          "start": 480,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 398,
+            "y": 196,
+            "w": 398,
+            "h": 98
+          },
+          "start": 540,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 796,
+            "y": 196,
+            "w": 398,
+            "h": 98
+          },
+          "start": 600,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 1194,
+            "y": 196,
+            "w": 398,
+            "h": 98
+          },
+          "start": 660,
+          "duration": 60
+        }
+      ]
+    },
+    "break_window": {
+      "image": "atlas/break_window.png",
+      "size": [
+        48,
+        48
+      ],
+      "origin": [
+        24,
+        24
+      ],
+      "anchor": "crest",
+      "ms": null,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 48
+          },
+          "start": null,
+          "duration": null
+        }
+      ]
+    },
+    "armor": {
+      "image": "atlas/armor.png",
+      "size": [
+        48,
+        48
+      ],
+      "origin": [
+        24,
+        24
+      ],
+      "anchor": "crest",
+      "ms": null,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 48
+          },
+          "start": null,
+          "duration": null
+        }
+      ]
+    },
+    "wall_target": {
+      "image": "atlas/wall_target.png",
+      "size": [
+        64,
+        92
+      ],
+      "origin": [
+        42,
+        46
+      ],
+      "anchor": "wall, ChargeAxisY",
+      "ms": 720,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 92
+          },
+          "start": 0,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 64,
+            "y": 0,
+            "w": 64,
+            "h": 92
+          },
+          "start": 60,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 128,
+            "y": 0,
+            "w": 64,
+            "h": 92
+          },
+          "start": 120,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 0,
+            "w": 64,
+            "h": 92
+          },
+          "start": 180,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 92,
+            "w": 64,
+            "h": 92
+          },
+          "start": 240,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 64,
+            "y": 92,
+            "w": 64,
+            "h": 92
+          },
+          "start": 300,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 128,
+            "y": 92,
+            "w": 64,
+            "h": 92
+          },
+          "start": 360,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 92,
+            "w": 64,
+            "h": 92
+          },
+          "start": 420,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 184,
+            "w": 64,
+            "h": 92
+          },
+          "start": 480,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 64,
+            "y": 184,
+            "w": 64,
+            "h": 92
+          },
+          "start": 540,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 128,
+            "y": 184,
+            "w": 64,
+            "h": 92
+          },
+          "start": 600,
+          "duration": 60
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 184,
+            "w": 64,
+            "h": 92
+          },
+          "start": 660,
+          "duration": 60
+        }
+      ]
+    },
+    "wall_crash": {
+      "image": "atlas/wall_crash.png",
+      "size": [
+        112,
+        136
+      ],
+      "origin": [
+        88,
+        110
+      ],
+      "anchor": "wall, event.Y",
+      "ms": 400,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 112,
+            "h": 136
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 112,
+            "y": 0,
+            "w": 112,
+            "h": 136
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 224,
+            "y": 0,
+            "w": 112,
+            "h": 136
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 336,
+            "y": 0,
+            "w": 112,
+            "h": 136
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 136,
+            "w": 112,
+            "h": 136
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 112,
+            "y": 136,
+            "w": 112,
+            "h": 136
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 224,
+            "y": 136,
+            "w": 112,
+            "h": 136
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 336,
+            "y": 136,
+            "w": 112,
+            "h": 136
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 272,
+            "w": 112,
+            "h": 136
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 112,
+            "y": 272,
+            "w": 112,
+            "h": 136
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 224,
+            "y": 272,
+            "w": 112,
+            "h": 136
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 336,
+            "y": 272,
+            "w": 112,
+            "h": 136
+          },
+          "start": 367,
+          "duration": 33
+        }
+      ]
+    },
+    "stone_dust": {
+      "image": "atlas/stone_dust.png",
+      "size": [
+        152,
+        104
+      ],
+      "origin": [
+        76,
+        74
+      ],
+      "anchor": "TargetX, TargetY",
+      "ms": 300,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 104
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 152,
+            "y": 0,
+            "w": 152,
+            "h": 104
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 304,
+            "y": 0,
+            "w": 152,
+            "h": 104
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 456,
+            "y": 0,
+            "w": 152,
+            "h": 104
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 104,
+            "w": 152,
+            "h": 104
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 152,
+            "y": 104,
+            "w": 152,
+            "h": 104
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 304,
+            "y": 104,
+            "w": 152,
+            "h": 104
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 456,
+            "y": 104,
+            "w": 152,
+            "h": 104
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 208,
+            "w": 152,
+            "h": 104
+          },
+          "start": 267,
+          "duration": 33
+        }
+      ]
+    },
+    "stone_flight": {
+      "image": "atlas/stone_flight.png",
+      "size": [
+        62,
+        80
+      ],
+      "origin": [
+        44,
+        40
+      ],
+      "anchor": "E2 airborne stone center",
+      "ms": 300,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 80
+          },
+          "start": 0,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 62,
+            "y": 0,
+            "w": 62,
+            "h": 80
+          },
+          "start": 25,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 124,
+            "y": 0,
+            "w": 62,
+            "h": 80
+          },
+          "start": 50,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 186,
+            "y": 0,
+            "w": 62,
+            "h": 80
+          },
+          "start": 75,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 80,
+            "w": 62,
+            "h": 80
+          },
+          "start": 100,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 62,
+            "y": 80,
+            "w": 62,
+            "h": 80
+          },
+          "start": 125,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 124,
+            "y": 80,
+            "w": 62,
+            "h": 80
+          },
+          "start": 150,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 186,
+            "y": 80,
+            "w": 62,
+            "h": 80
+          },
+          "start": 175,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 160,
+            "w": 62,
+            "h": 80
+          },
+          "start": 200,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 62,
+            "y": 160,
+            "w": 62,
+            "h": 80
+          },
+          "start": 225,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 124,
+            "y": 160,
+            "w": 62,
+            "h": 80
+          },
+          "start": 250,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 186,
+            "y": 160,
+            "w": 62,
+            "h": 80
+          },
+          "start": 275,
+          "duration": 25
+        }
+      ]
+    },
+    "bell_source": {
+      "image": "atlas/bell_source.png",
+      "size": [
+        272,
+        208
+      ],
+      "origin": [
+        136,
+        104
+      ],
+      "anchor": "597, 202 · S2",
+      "ms": 600,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 272,
+            "h": 208
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 272,
+            "y": 0,
+            "w": 272,
+            "h": 208
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 544,
+            "y": 0,
+            "w": 272,
+            "h": 208
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 816,
+            "y": 0,
+            "w": 272,
+            "h": 208
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 208,
+            "w": 272,
+            "h": 208
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 272,
+            "y": 208,
+            "w": 272,
+            "h": 208
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 544,
+            "y": 208,
+            "w": 272,
+            "h": 208
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 816,
+            "y": 208,
+            "w": 272,
+            "h": 208
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 272,
+            "h": 208
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 272,
+            "y": 416,
+            "w": 272,
+            "h": 208
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 544,
+            "y": 416,
+            "w": 272,
+            "h": 208
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 816,
+            "y": 416,
+            "w": 272,
+            "h": 208
+          },
+          "start": 367,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 624,
+            "w": 272,
+            "h": 208
+          },
+          "start": 400,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 272,
+            "y": 624,
+            "w": 272,
+            "h": 208
+          },
+          "start": 433,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 544,
+            "y": 624,
+            "w": 272,
+            "h": 208
+          },
+          "start": 467,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 816,
+            "y": 624,
+            "w": 272,
+            "h": 208
+          },
+          "start": 500,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 272,
+            "h": 208
+          },
+          "start": 533,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 272,
+            "y": 832,
+            "w": 272,
+            "h": 208
+          },
+          "start": 567,
+          "duration": 33
+        }
+      ]
+    },
+    "bell_break": {
+      "image": "atlas/bell_break.png",
+      "size": [
+        248,
+        112
+      ],
+      "origin": [
+        124,
+        56
+      ],
+      "anchor": "event.X, event.Y",
+      "ms": 600,
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 248,
+            "h": 112
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 248,
+            "y": 0,
+            "w": 248,
+            "h": 112
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 496,
+            "y": 0,
+            "w": 248,
+            "h": 112
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 744,
+            "y": 0,
+            "w": 248,
+            "h": 112
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 112,
+            "w": 248,
+            "h": 112
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 248,
+            "y": 112,
+            "w": 248,
+            "h": 112
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 496,
+            "y": 112,
+            "w": 248,
+            "h": 112
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 744,
+            "y": 112,
+            "w": 248,
+            "h": 112
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 224,
+            "w": 248,
+            "h": 112
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 248,
+            "y": 224,
+            "w": 248,
+            "h": 112
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 496,
+            "y": 224,
+            "w": 248,
+            "h": 112
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 744,
+            "y": 224,
+            "w": 248,
+            "h": 112
+          },
+          "start": 367,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 336,
+            "w": 248,
+            "h": 112
+          },
+          "start": 400,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 248,
+            "y": 336,
+            "w": 248,
+            "h": 112
+          },
+          "start": 433,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 496,
+            "y": 336,
+            "w": 248,
+            "h": 112
+          },
+          "start": 467,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 744,
+            "y": 336,
+            "w": 248,
+            "h": 112
+          },
+          "start": 500,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 448,
+            "w": 248,
+            "h": 112
+          },
+          "start": 533,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 248,
+            "y": 448,
+            "w": 248,
+            "h": 112
+          },
+          "start": 567,
+          "duration": 33
+        }
+      ]
+    }
+  }
+}

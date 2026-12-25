@@ -1,0 +1,105 @@
+{
+  "skillId": "swordsman_breaker_rising",
+  "name": "破军升龙击",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "dash",
+      "anim": "breaker_rising_dash",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 2,
+      "id": "lift",
+      "anim": "breaker_rising_lift",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 3,
+      "id": "slam",
+      "anim": "breaker_rising_slam",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 4,
+      "id": "recovery",
+      "anim": "breaker_rising_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 90
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "lunge",
+      "ref": "breaker_rising_dash"
+    },
+    {
+      "segmentIndex": 1,
+      "index": 2,
+      "active": true,
+      "at": 0,
+      "type": "sfx",
+      "ref": "blade.skill.windup.swordsman_breaker_rising"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "at": 0.5,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_breaker_rising"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "at": 0.5,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_breaker_rising"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "active": true,
+      "at": 0.5,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 70,
+      "sizeH": 78,
+      "offsetX": 35,
+      "offsetY": -39,
+      "damage": 0,
+      "hitstopMs": 70
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "batch-flow-mid/candidates.csv",
+    "batch-flow-mid/timelines.csv",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "节奏占位；伤害为零，未定消耗和冷却。",
+    "动作名仅表示时长，位移与声光仅为候选钩子。"
+  ]
+}

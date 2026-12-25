@@ -1,0 +1,151 @@
+{
+  "parts": 17,
+  "placements": 28,
+  "sha256": {
+    "placement.json": "cb0aa65d60999617bca1ae744159908fca41c79a8da3ba4d090c6521e793fe92",
+    "parts/lamp-shadow.png": "c74a7b08ac8ce9dcafbbf573941c6ce56285edeaf0ca72eef8e0c45b20601dda",
+    "parts/seat-shadow.png": "2ef9d6750f7d36eb1b708f5b44a15ac40e3528bbb63ff765629608ee3f165c69",
+    "parts/leaf-shadow.png": "deeaca9bb1ab3e701ede1b3c6455afe3fef24a70e6fd014d348087d99200d707",
+    "parts/split-oak-rail.png": "b431d5adf2ad5d6d362f99dd310725a533a97079f1275b63acae621d9b552818",
+    "parts/river-seat.png": "700200b819bda0a451101d594ffe36f433cbeef68264415752e3432150d88af2",
+    "parts/north-grove.png": "829864323c1cae4df860d21d74b91c06a68d6a955135c7b8c40bb44ab417932d",
+    "parts/western-bank.png": "1b4fe57f2af1d09fedd6a2721850976c3589d52ac92305fadc325abb56c6ee61",
+    "parts/dojo-garden.png": "3ce6ae1de1d90d05bc92ef5376d8c7c737057336869f5db5fe4a8642aabc8207",
+    "parts/forge-garden.png": "689d3d26750d10aa5600809df59eb9bbc3539ed410c8589d9cdd0599564ac9d3",
+    "parts/west-bank-bloom.png": "b2cdc68631b762e26bcc8f4d5381a7ae47de7b475d8c232d3e12727af2b9843c",
+    "parts/southwest-bloom.png": "64cb8e58ed64d23a8d12cb54ef6837edd937712849c92da03ac3f857e057c488",
+    "parts/southeast-bloom.png": "3445bd6021f5312322607b000d88b3afe26f6ddbc8c431850756473ca9c64974",
+    "parts/waterside-herbs.png": "4abe963464546b7ed8d92dbfef94eeee8a06c452582310d032cb4d98e3c71ba5",
+    "parts/bell-lamp.png": "c9fc518fbc41fa9592629dd197d798501ce8413dc4018426bd2de531c14c94f7",
+    "parts/east-canopy.png": "552932cd7919c85818f411e06ec2fe18745868686b40fbcc5583b148cfbc9ed9",
+    "parts/southwest-canopy.png": "974997d6ebe8529be11110543605d321faee8484d9415d875a33d79cd912b747",
+    "parts/southeast-canopy.png": "e925fd44f3b81201007a3f8aaf89b077b30469291ddeb4192cb6a63cbb628e70"
+  },
+  "lampCenters": [
+    [
+      82,
+      112
+    ],
+    [
+      177,
+      117
+    ],
+    [
+      200,
+      154
+    ],
+    [
+      458,
+      144
+    ],
+    [
+      478,
+      206
+    ],
+    [
+      606,
+      124
+    ]
+  ],
+  "walk": {
+    "broken": {
+      "reached": 71862,
+      "near": {
+        "gate": [
+          318,
+          286
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "bridge": [
+          124,
+          248
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ],
+        "dojo": [
+          118,
+          149
+        ],
+        "clock": [
+          586,
+          164
+        ]
+      },
+      "hardOnWalk": 0,
+      "treeOnWalk": 0,
+      "groundCoverOnWalk": 12049,
+      "shadowOnlyOnWalk": 620
+    },
+    "repaired": {
+      "reached": 74894,
+      "near": {
+        "gate": [
+          318,
+          286
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "bridge": [
+          108,
+          248
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ],
+        "dojo": [
+          118,
+          149
+        ],
+        "clock": [
+          586,
+          164
+        ]
+      },
+      "hardOnWalk": 0,
+      "treeOnWalk": 0,
+      "groundCoverOnWalk": 12049,
+      "shadowOnlyOnWalk": 620
+    }
+  },
+  "context": {
+    "buildings": "bb105da24e458bf8c0e86d13ed35c23d50ebc79903455006110b158abca547b1",
+    "workshop": "c8794af5d4769e8b537625cac0092fd11630be5bf7151b8efe63da30a9adad6b",
+    "shops": "1eb055c7dab87a22ffb9143d7505d617a16b6f1c3af4feed3723e5d696bde831",
+    "landmarks": "dd7f0681cdb1fc3a1a2bd1e91d20e0e004a4298112e41ba7319716e5b5edc1c8",
+    "bridge": "c05e2dfc1f9935e02b51e8c1549917b267bf3839b40e5c8f9927d26245a6bac9",
+    "props": "cb0aa65d60999617bca1ae744159908fca41c79a8da3ba4d090c6521e793fe92",
+    "terrain": "93bf1dffd3fbcb20c8fd56a132ad4ac10e13ad2e746d5a1532ff1757d9314ff2"
+  }
+}

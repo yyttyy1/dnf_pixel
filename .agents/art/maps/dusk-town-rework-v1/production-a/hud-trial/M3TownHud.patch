@@ -1,0 +1,22 @@
+diff --git a/Assets/Scripts/Adventure/M3TownHud.cs b/Assets/Scripts/Adventure/M3TownHud.cs
+--- a/Assets/Scripts/Adventure/M3TownHud.cs
++++ b/Assets/Scripts/Adventure/M3TownHud.cs
+@@ -121,8 +121,16 @@ namespace DnfPixel.Adventure
+             Label(new Rect(774, 684, 486, 28), Game.Message ?? "", footer);
+             if (!HasModal && !string.IsNullOrEmpty(Game.InteractionPrompt))
+             {
+-                Box(new Rect(386, 616, 508, 46), panelStyle);
+-                Label(new Rect(402, 624, 476, 30), Game.InteractionPrompt, body);
++                // Town coordinates start at bottom left. The default panel begins at
++                // map y=308 (world y=52); the upper slot ends at 245, clear of a 56.32 px hero.
++                const float halfHero = 128f * .44f * .5f;
++                bool raise = Game.PlayerY <= 52f && Game.PlayerX + halfHero > 193f &&
++                             Game.PlayerX - halfHero < 447f;
++                if (!raise)
++                    Box(new Rect(386, 616, 508, 46), panelStyle);
++                else
++                    Box(new Rect(386, 444, 508, 46), panelStyle);
++                Label(new Rect(402, raise ? 452 : 624, 476, 30), Game.InteractionPrompt, body);
+             }
+         }
+ 

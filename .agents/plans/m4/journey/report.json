@@ -1,0 +1,3687 @@
+{
+  "scope": "Isolated candidates; scripted inputs; no user saves or Unity; trial victory signal only",
+  "ok": true,
+  "verified": 3,
+  "lowerVerified": 3,
+  "seed": 20261224,
+  "ticksPerSecond": 120,
+  "runs": [
+    {
+      "template": "chase",
+      "preset": "build_a",
+      "branches": "AAA",
+      "node": "ENDGAME_TRIAL",
+      "ticks": 20120,
+      "enteredTrial": true,
+      "cleared": true,
+      "status": "verified",
+      "failure": null,
+      "identicalRepeat": true,
+      "operations": [
+        "C1-02:craft:tempered_blade",
+        "C1-02:equip:tempered_blade:item_0003",
+        "C1-02:craft:reckless_boots",
+        "C1-02:equip:reckless_boots:item_0004",
+        "C1-03:craft:ashguard_mail",
+        "C1-03:equip:ashguard_mail:item_0006",
+        "C2-01:craft:echo_charm",
+        "C2-01:equip:echo_charm:item_0011",
+        "C2-02:equip:pit_shoulders:item_0012",
+        "C2-02:craft:rail_trousers",
+        "C2-02:equip:rail_trousers:item_0013",
+        "C2-03:craft:signal_belt",
+        "C2-03:equip:signal_belt:item_0014",
+        "C2-03:SkillSlotF:swordsman_whirlwind",
+        "C2-04:craft:pulley_bracelet",
+        "C2-04:equip:pulley_bracelet:item_0015",
+        "C2-04:craft:forge_steel",
+        "C2-04:equip:rail_shoulders:item_0016",
+        "C3-02:SkillSlotG:swordsman_parry",
+        "C3-03:craft:tide_ring",
+        "C3-03:equip:tide_ring:item_0017",
+        "C3-04:ascend:rift_temper",
+        "C4-01:SkillSlotH:swordsman_skyfall",
+        "C4-02:craft:dial_compass",
+        "C4-02:equip:dial_compass:item_0018",
+        "C4-03:craft:reflection_stone",
+        "C4-03:equip:reflection_stone:item_0019",
+        "C4-03:SkillSlotG:swordsman_edge_storm",
+        "C4-04:ascend:moon_temper",
+        "ENDGAME_TRIAL:craft:moon_earring",
+        "ENDGAME_TRIAL:equip:moon_earring:item_0020"
+      ],
+      "checkpoints": [
+        {
+          "trigger": "clear:C1-01",
+          "key": "c1_c01_clear",
+          "level": 2,
+          "xp": 60,
+          "profile": "DD087E3E367809F78F9326235FB38D26047B1A81C75B7A3DA79CB6EAA94160F8"
+        },
+        {
+          "trigger": "claim:patrol_report",
+          "key": "c1_q01_patrol_report",
+          "level": 3,
+          "xp": 150,
+          "profile": "7428B379183703FC9AEA17C027A7B070207AD659CA3948FF9DC06B6D63E57AEE"
+        },
+        {
+          "trigger": "clear:C1-02",
+          "key": "c1_c02_clear",
+          "level": 4,
+          "xp": 270,
+          "profile": "AFB3CD9C0EF233B5BE7CB0223192A1D8EB49B55ABC095C289817FB5A16D119BA"
+        },
+        {
+          "trigger": "claim:slope_survey",
+          "key": "c1_q02_slope_survey",
+          "level": 5,
+          "xp": 420,
+          "profile": "F026D2B3E935D8EB2817B5DF2B28B66E69E476C2FA3F51D560FC03AE516217AB"
+        },
+        {
+          "trigger": "clear:C1-03",
+          "key": "c1_c03_clear",
+          "level": 6,
+          "xp": 610,
+          "profile": "03F0AA3A405440951566BABE090EA0563A261FD533683366FB2DC948C517A5E1"
+        },
+        {
+          "trigger": "claim:tower_route",
+          "key": "c1_q03_tower_route",
+          "level": 7,
+          "xp": 840,
+          "profile": "1B3D3F40A508AD571E96186B5E6D254518D39F91C4678EF7B55097C6533CA5F5"
+        },
+        {
+          "trigger": "claim:tower_briefing",
+          "key": "c1_q04_tower_briefing",
+          "level": 8,
+          "xp": 1180,
+          "profile": "53DED7B230AEB78233939D573969D9BD2587F64628DD43F860B0D5861C069636"
+        },
+        {
+          "trigger": "clear:C1-04",
+          "key": "c1_c04_boss",
+          "level": 9,
+          "xp": 1460,
+          "profile": "236496229084BBDE718BC95F1BA76D61F737FC5EFC9311D0E1DE47F8EB3F9249"
+        },
+        {
+          "trigger": "claim:chapter_close",
+          "key": "c1_q05_chapter_close",
+          "level": 10,
+          "xp": 1880,
+          "profile": "CD836A4505DEE5904DAE69E2264F382AA6902DCE08EB55B81425A4CAFD933F20"
+        },
+        {
+          "trigger": "clear:C2-01",
+          "key": "c2_c01_clear",
+          "level": 13,
+          "xp": 3404,
+          "profile": "173A2A6DEA7557C6F769621651F952A7FC66F76717053CFC87B3C2EBAD1E4130"
+        },
+        {
+          "trigger": "claim:mine_signal",
+          "key": "c2_q01_signal",
+          "level": 15,
+          "xp": 4460,
+          "profile": "B5D23A9E769C32DCC7CDFECB885E67290E5B4471AE63E025D1F0697C6080B1F2"
+        },
+        {
+          "trigger": "clear:C2-02",
+          "key": "c2_c02_clear",
+          "level": 17,
+          "xp": 6090,
+          "profile": "73A34BF109C69B22F41B03EA4F3A5DD70EA6C5FB3F46B48A5C4055DC9C892AE2"
+        },
+        {
+          "trigger": "claim:mine_dispatch",
+          "key": "c2_q02_dispatch",
+          "level": 20,
+          "xp": 7252,
+          "profile": "D435DE623F0A039FC1E4EE33026C312E2FB7BC9E4CC577581BDA8A1BD3F4E7A5"
+        },
+        {
+          "trigger": "claim:mine_switch",
+          "key": "c2_q03_switch",
+          "level": 23,
+          "xp": 9035,
+          "profile": "13F03324E3F69B657FD92E81FCF44CA218291F947619887B2D639170217EB957"
+        },
+        {
+          "trigger": "clear:C2-03",
+          "key": "c2_c03_clear",
+          "level": 26,
+          "xp": 11275,
+          "profile": "9C11C5D53C3013DD8E8C93E56D6D1421489FDD1A2A9CF962A2D65F83BCB5A122"
+        },
+        {
+          "trigger": "claim:mine_bell",
+          "key": "c2_q04_bell",
+          "level": 30,
+          "xp": 13530,
+          "profile": "AAE28101777743F2B8E2CF5500A8117EDD4644B6049E694587418697E07A25A6"
+        },
+        {
+          "trigger": "clear:C2-04",
+          "key": "c2_c04_boss",
+          "level": 34,
+          "xp": 16630,
+          "profile": "579999242DECA09FBC5ECF5C1A924E2D9E7DDFFCF911B0F145226E6FC05FD6AF"
+        },
+        {
+          "trigger": "claim:mine_close",
+          "key": "c2_q05_close",
+          "level": 35,
+          "xp": 17043,
+          "profile": "940BA8BF5FDF6C24270605886E44010EA8386652C869DF44F2543EC4C3E96F52"
+        },
+        {
+          "trigger": "clear:C3-01",
+          "key": "c3_c01_clear",
+          "level": 38,
+          "xp": 19623,
+          "profile": "3CE365D936F1682F9FF85095156BA542B11EDF9B0F356B234CE4F03DA6486AB8"
+        },
+        {
+          "trigger": "claim:rift_tide",
+          "key": "c3_q01_tide",
+          "level": 40,
+          "xp": 20823,
+          "profile": "548A4921368E77873F1384036CC3AC78DBFF2D75C468E6A6E83D19AEA3267C86"
+        },
+        {
+          "trigger": "clear:C3-02",
+          "key": "c3_c02_clear",
+          "level": 43,
+          "xp": 23833,
+          "profile": "F67755E39CAA0D800ACAC29F72B8EF764F5B35E86DEAE1EC9BE1E293E081D287"
+        },
+        {
+          "trigger": "claim:rift_sluice",
+          "key": "c3_q02_sluice",
+          "level": 46,
+          "xp": 25734,
+          "profile": "040B85591B041F313ACB5E532345AFA4859F4E5007FBF8C13F570076359B3257"
+        },
+        {
+          "trigger": "claim:rift_gate",
+          "key": "c3_q03_gate",
+          "level": 50,
+          "xp": 29246,
+          "profile": "EC2AD82922255D1977FA193E17F130EF51752E97029D6A730FF75A8B95108FF6"
+        },
+        {
+          "trigger": "clear:C3-03",
+          "key": "c3_c03_clear",
+          "level": 54,
+          "xp": 33346,
+          "profile": "70E67B0287F34DF5C13D5F740AEF4E07962C5164512D44087718D134724F3EED"
+        },
+        {
+          "trigger": "claim:rift_record",
+          "key": "c3_q04_record",
+          "level": 58,
+          "xp": 36869,
+          "profile": "FCA50BA0B2DCCCED955548049364180ADB1F879A7E6FB42A3D7754592F452247"
+        },
+        {
+          "trigger": "clear:C3-04",
+          "key": "c3_c04_boss",
+          "level": 63,
+          "xp": 42769,
+          "profile": "6C01E0074919AAB2EFA0D4B8C4B4A5C01125D4A1F34E0A2886282D1719CF0ECD"
+        },
+        {
+          "trigger": "claim:rift_close",
+          "key": "c3_q05_close",
+          "level": 65,
+          "xp": 44236,
+          "profile": "AC854EADF9B30B4AEEF40D07D88B457CE89722466E3805BBD0DDB672124EAB14"
+        },
+        {
+          "trigger": "clear:C4-01",
+          "key": "c4_c01_clear",
+          "level": 67,
+          "xp": 47336,
+          "profile": "2EC3418EFE69A119D2C1ABF8BFF3D114712ABB0052F441A7F444B023C282469F"
+        },
+        {
+          "trigger": "claim:court_dial",
+          "key": "c4_q01_dial",
+          "level": 70,
+          "xp": 49917,
+          "profile": "41BF7459DD57F08EF28C154A40883020DE8414D94A9A07E4A581FD174DDFE454"
+        },
+        {
+          "trigger": "clear:C4-02",
+          "key": "c4_c02_clear",
+          "level": 72,
+          "xp": 53417,
+          "profile": "0F512DFB1D3355845D4E82A04A765C6277FC9418F15809B6BE58864B323D3F92"
+        },
+        {
+          "trigger": "claim:court_prism",
+          "key": "c4_q02_prism",
+          "level": 76,
+          "xp": 57217,
+          "profile": "C5F12BFF40BCBCB4F7A3C130B27D0964E2D90CB19D73145A6464F0B5BC4AB992"
+        },
+        {
+          "trigger": "claim:court_beam",
+          "key": "c4_q03_beam",
+          "level": 80,
+          "xp": 62388,
+          "profile": "2B4C31696755DBB84D36F66D504A3F17AF1453DB66FFB9C2985482C5F0A0BD30"
+        },
+        {
+          "trigger": "clear:C4-03",
+          "key": "c4_c03_clear",
+          "level": 83,
+          "xp": 66888,
+          "profile": "E7FFA5B6391D49F106043016DED7C32B4EDEB516F45D12E4C5FCD57A494A1FA6"
+        },
+        {
+          "trigger": "claim:court_map",
+          "key": "c4_q04_map",
+          "level": 84,
+          "xp": 67812,
+          "profile": "6774A141E72FD04CEF2DE732ED91F511F7082DC1EEF1619825ED7132CEA41F08"
+        },
+        {
+          "trigger": "clear:C4-04",
+          "key": "c4_c04_boss",
+          "level": 88,
+          "xp": 74892,
+          "profile": "A6D01F3C4E26A6BD01CCD86A1FF14D4FFD72851A2A5BBE0AF012E098DE0DBFC6"
+        },
+        {
+          "trigger": "claim:court_close",
+          "key": "c4_q05_close",
+          "level": 90,
+          "xp": 76433,
+          "profile": "B5A4A1D8AC2029976EDBE3504F5A7E00F7D03CD001C6EC2F9E9A5162091D6BAA"
+        }
+      ],
+      "rooms": [
+        {
+          "node": "C1-01",
+          "branch": "",
+          "level": 1,
+          "startXp": 0,
+          "enemies": [
+            "watcher_guard"
+          ],
+          "AttackScale": 1.2,
+          "ticks": 500,
+          "Hp": 76,
+          "MaxHp": 100,
+          "Mp": 100,
+          "MaxMp": 100,
+          "endXp": 60,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 459,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 42
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 3
+            },
+            "hits": {
+              "BasicAttack": 5
+            },
+            "inputSha256": "AD6591E56AC3375E4893AEEE9FBA04AB3A4CBE9A666C91993BA25AB241ACA167",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 1,
+              "ActionStarted": 5,
+              "Swing": 2,
+              "PlayerHurt": 1,
+              "Hit": 5,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "43DECBD820EF4D89A2F3B7927C350AE5CB50371AC53BA17CED2A10043979DFC6"
+          }
+        },
+        {
+          "node": "C1-02",
+          "branch": "",
+          "level": 3,
+          "startXp": 150,
+          "enemies": [
+            "stone_thrower",
+            "stone_thrower"
+          ],
+          "AttackScale": 1.9,
+          "ticks": 820,
+          "Hp": 105,
+          "MaxHp": 105,
+          "Mp": 110,
+          "MaxMp": 110,
+          "endXp": 270,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 726,
+            "depthTicks": 377,
+            "buttonTicks": {
+              "X": 30
+            },
+            "casts": {
+              "BasicAttack": 6,
+              "basic": 1
+            },
+            "hits": {
+              "BasicAttack": 6
+            },
+            "inputSha256": "56ACB87252B93F161866EF2BE7B04C6A0EC3606BA8977D17FAE56BA03E4919B0",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 2,
+              "ActionStarted": 7,
+              "Swing": 6,
+              "Hit": 6,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "E91BB945EE84C5AFF908B8CCDC587105BE38A5A277CF635F4BAFC4C986B12BE1"
+          }
+        },
+        {
+          "node": "C1-03",
+          "branch": "",
+          "level": 5,
+          "startXp": 420,
+          "enemies": [
+            "watcher_guard",
+            "stone_thrower"
+          ],
+          "AttackScale": 2.3,
+          "ticks": 597,
+          "Hp": 133.504,
+          "MaxHp": 160,
+          "Mp": 120,
+          "MaxMp": 120,
+          "endXp": 610,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 556,
+            "depthTicks": 89,
+            "buttonTicks": {
+              "X": 39
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 1
+            },
+            "hits": {
+              "BasicAttack": 5
+            },
+            "inputSha256": "3AD25D296E2CC1CF05718F860D0D722E0B65AD22CAD81171EA6EC26CF7269C2F",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "EnemyAttack": 4,
+              "ActionStarted": 5,
+              "Swing": 4,
+              "PlayerHurt": 1,
+              "Hit": 5,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "4EAA5CDC65F9F27A53376490FEEB636EB067D8637A257F8882E495F8D46FC162"
+          }
+        },
+        {
+          "node": "C1-04",
+          "branch": "",
+          "level": 8,
+          "startXp": 1180,
+          "enemies": [
+            "gatekeeper"
+          ],
+          "AttackScale": 3,
+          "ticks": 656,
+          "Hp": 181.296,
+          "MaxHp": 210,
+          "Mp": 150,
+          "MaxMp": 150,
+          "endXp": 1460,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 615,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 59
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 6
+            },
+            "hits": {
+              "BasicAttack": 7
+            },
+            "inputSha256": "A8741EB79C2B4B3283C0B523C7D96214507E4077649D8E48E6FC39568DF1113D",
+            "eventCounts": {
+              "EnemyWarning": 3,
+              "EnemyAttack": 1,
+              "ActionStarted": 8,
+              "Swing": 2,
+              "PlayerHurt": 1,
+              "Hit": 7,
+              "EnteredPhase": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "CFC9583E06C326CEDB2C3A0DA334115A0181A2D3F4D3893B21125068829134FC"
+          }
+        },
+        {
+          "node": "C2-01",
+          "branch": "",
+          "level": 10,
+          "startXp": 1880,
+          "enemies": [
+            "mine_shield"
+          ],
+          "AttackScale": 3.7,
+          "ticks": 876,
+          "Hp": 148.432,
+          "MaxHp": 250,
+          "Mp": 200,
+          "MaxMp": 200,
+          "endXp": 3404,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 835,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "S": 1,
+              "X": 99,
+              "D": 46
+            },
+            "casts": {
+              "Break": 1,
+              "BasicAttack": 3,
+              "basic": 9
+            },
+            "hits": {
+              "Break": 1,
+              "BasicAttack": 5
+            },
+            "inputSha256": "A4C19712853411ACAEC4454CA6BDB329318B827204D3EE04E4AE243C58B24F29",
+            "eventCounts": {
+              "EnemyWarning": 3,
+              "ActionStarted": 13,
+              "Interrupted": 1,
+              "Hit": 6,
+              "Swing": 3,
+              "Blocked": 7,
+              "EnemyAttack": 2,
+              "PlayerHurt": 2,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "DFA58A45C11394863082509044582743C82F042AD836D62AAE938717F1058E00"
+          }
+        },
+        {
+          "node": "C2-02",
+          "branch": "",
+          "level": 15,
+          "startXp": 4460,
+          "enemies": [
+            "mine_shield",
+            "mine_slinger"
+          ],
+          "AttackScale": 4.3,
+          "ticks": 1142,
+          "Hp": 170.92801,
+          "MaxHp": 315,
+          "Mp": 210,
+          "MaxMp": 210,
+          "endXp": 6090,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1101,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 96,
+              "S": 1,
+              "D": 36
+            },
+            "casts": {
+              "BasicAttack": 3,
+              "basic": 9,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 8,
+              "Break": 1
+            },
+            "inputSha256": "34B4B5A1C0FEA4CB4A2AC2B55B45D38BE758B43B6B901D2E8F8DED69671886BA",
+            "eventCounts": {
+              "EnemyWarning": 5,
+              "EnemyAttack": 4,
+              "PlayerHurt": 3,
+              "ActionStarted": 13,
+              "Swing": 3,
+              "Hit": 9,
+              "EnemyDied": 2,
+              "Interrupted": 1,
+              "Blocked": 4,
+              "RoomCleared": 1
+            },
+            "eventSha256": "C7B2D6639EA6E400DE12E10297F3FF232E738A9518E36FA3EF773BB0A88A13E2"
+          }
+        },
+        {
+          "node": "C2-03",
+          "branch": "C2-A",
+          "level": 23,
+          "startXp": 9035,
+          "enemies": [
+            "mine_shield",
+            "mine_slinger",
+            "mine_shield"
+          ],
+          "AttackScale": 5.2,
+          "ticks": 2241,
+          "Hp": 38.832016,
+          "MaxHp": 375,
+          "Mp": 248,
+          "MaxMp": 248,
+          "endXp": 11275,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 2200,
+            "depthTicks": 45,
+            "buttonTicks": {
+              "X": 186,
+              "S": 1,
+              "D": 36
+            },
+            "casts": {
+              "BasicAttack": 10,
+              "basic": 15,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 11,
+              "Break": 1
+            },
+            "inputSha256": "2562FA9295EAA1A9368CBE609685E16EDA43E484D86922BB606936D3F675FEAD",
+            "eventCounts": {
+              "EnemyWarning": 10,
+              "EnemyAttack": 9,
+              "ActionStarted": 26,
+              "Swing": 10,
+              "Hit": 12,
+              "PlayerHurt": 7,
+              "EnemyDied": 3,
+              "Blocked": 15,
+              "RoomCleared": 1
+            },
+            "eventSha256": "03F1826BD2FD6C9AB07BEB152703ED6DABB2518E371623F11977BC2CA1F0B999"
+          }
+        },
+        {
+          "node": "C2-04",
+          "branch": "C2-A",
+          "level": 30,
+          "startXp": 13530,
+          "enemies": [
+            "mine_overseer",
+            "mine_slinger"
+          ],
+          "AttackScale": 7.1,
+          "ticks": 1742,
+          "Hp": 299.664,
+          "MaxHp": 450,
+          "Mp": 266,
+          "MaxMp": 266,
+          "endXp": 16630,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1701,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 201
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 21
+            },
+            "hits": {
+              "BasicAttack": 25
+            },
+            "inputSha256": "056AB7CFF9984B98FB5A797C38047DE3B01EE7A9771FABB0478CF7C1828A45C0",
+            "eventCounts": {
+              "EnemyWarning": 6,
+              "ActionStarted": 25,
+              "Swing": 4,
+              "EnemyAttack": 4,
+              "Hit": 25,
+              "EnemyDied": 2,
+              "PlayerHurt": 2,
+              "EnteredPhase": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "47B4D90CA1BC6935599035B7BD045E4437240B620B1E8CF9D3BD5B7224BF71C9"
+          }
+        },
+        {
+          "node": "C3-01",
+          "branch": "",
+          "level": 35,
+          "startXp": 17043,
+          "enemies": [
+            "rift_siphon"
+          ],
+          "AttackScale": 7.7,
+          "ticks": 301,
+          "Hp": 490,
+          "MaxHp": 490,
+          "Mp": 262,
+          "MaxMp": 279,
+          "endXp": 19623,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 259,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 42,
+              "A": 1,
+              "S": 1
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "Chase": 1,
+              "Break": 1,
+              "basic": 1
+            },
+            "hits": {
+              "BasicAttack": 3,
+              "Chase": 1,
+              "Break": 1
+            },
+            "inputSha256": "FDAB52B0BF72EBE28F864712E1A96B09B91D40C6CB9BDB201F4EEDAD9076B7CD",
+            "eventCounts": {
+              "ActionStarted": 5,
+              "Swing": 2,
+              "Hit": 5,
+              "EnemyWarning": 1,
+              "Interrupted": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "C788048266FC044A5E8627E5FE18B6EE4E971FC7822650E7A1652EC93A11745A"
+          }
+        },
+        {
+          "node": "C3-02",
+          "branch": "",
+          "level": 40,
+          "startXp": 20823,
+          "enemies": [
+            "rift_siphon",
+            "rift_warden"
+          ],
+          "AttackScale": 8.3,
+          "ticks": 837,
+          "Hp": 360.784,
+          "MaxHp": 532,
+          "Mp": 293,
+          "MaxMp": 293,
+          "endXp": 23833,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 796,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 96,
+              "S": 1
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 7,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 10,
+              "Break": 1
+            },
+            "inputSha256": "8BD4ED37775834DA7B7C9463B587C98AF05D1994AC0B08FB7FE540030BD6739D",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "ActionStarted": 12,
+              "Swing": 4,
+              "Hit": 11,
+              "EnemyAttack": 2,
+              "PlayerHurt": 2,
+              "Interrupted": 1,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "F3B572A2AD232B8112D57FE0C4E9C9DCC5BFD8A227FC73F2423CB9D79773CF45"
+          }
+        },
+        {
+          "node": "C3-03",
+          "branch": "C3-A",
+          "level": 50,
+          "startXp": 29246,
+          "enemies": [
+            "rift_siphon",
+            "rift_warden",
+            "rift_siphon"
+          ],
+          "AttackScale": 9.4,
+          "ticks": 1138,
+          "Hp": 442.51996,
+          "MaxHp": 620,
+          "Mp": 339,
+          "MaxMp": 339,
+          "endXp": 33346,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1097,
+            "depthTicks": 48,
+            "buttonTicks": {
+              "swordsman_whirlwind": 1,
+              "X": 126,
+              "S": 1
+            },
+            "casts": {
+              "swordsman_whirlwind": 1,
+              "Break": 1,
+              "BasicAttack": 4,
+              "basic": 10
+            },
+            "hits": {
+              "swordsman_whirlwind": 2,
+              "Break": 1,
+              "BasicAttack": 13
+            },
+            "inputSha256": "58CF16A6C17ECECCF88F44BDBF270EEA569CC4EF0A54709ED54DFAFC88160EAE",
+            "eventCounts": {
+              "ActionStarted": 16,
+              "EnemyWarning": 6,
+              "Hit": 16,
+              "Interrupted": 1,
+              "Swing": 4,
+              "EnemyDied": 3,
+              "EnemyAttack": 3,
+              "PlayerHurt": 3,
+              "MpDrained": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "7C592FD9B067BE363267ABE27E45E39F60C99D8509D7340BE8EEA3362CD436B2"
+          }
+        },
+        {
+          "node": "C3-04",
+          "branch": "C3-A",
+          "level": 58,
+          "startXp": 36869,
+          "enemies": [
+            "rift_lockmaster"
+          ],
+          "AttackScale": 12.3,
+          "ticks": 1503,
+          "Hp": 400.68,
+          "MaxHp": 693,
+          "Mp": 345,
+          "MaxMp": 365,
+          "endXp": 42769,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1462,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 191
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 20
+            },
+            "hits": {
+              "BasicAttack": 23
+            },
+            "inputSha256": "18748CF02360FD8B2D759ECAA510279D8F46E125A58AA5C844CAECB0E9CAA8A4",
+            "eventCounts": {
+              "ActionStarted": 24,
+              "Swing": 4,
+              "Hit": 23,
+              "EnemyWarning": 4,
+              "EnemyAttack": 3,
+              "PlayerHurt": 3,
+              "MpDrained": 2,
+              "EnteredPhase": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "993CB221014942751079D48A2058A7FE525E736EE48F0D99D656E35F5D2F336F"
+          }
+        },
+        {
+          "node": "C4-01",
+          "branch": "",
+          "level": 65,
+          "startXp": 44236,
+          "enemies": [
+            "court_mirror"
+          ],
+          "AttackScale": 13.1,
+          "ticks": 558,
+          "Hp": 689.008,
+          "MaxHp": 760,
+          "Mp": 390,
+          "MaxMp": 390,
+          "endXp": 47336,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 517,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 56
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 5
+            },
+            "hits": {
+              "BasicAttack": 6
+            },
+            "inputSha256": "0EDFE81B5723A0A689B0ADFFB2C8C27EBD8F2932232A562979820A355F2E826E",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 2,
+              "ActionStarted": 7,
+              "Swing": 2,
+              "Hit": 6,
+              "PlayerHurt": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "50EB197C9DE2B982188C9C922B8F8DB82203335100B8EBAF9420CCB8B273D586"
+          }
+        },
+        {
+          "node": "C4-02",
+          "branch": "",
+          "level": 70,
+          "startXp": 49917,
+          "enemies": [
+            "court_scribe",
+            "court_mirror"
+          ],
+          "AttackScale": 13.7,
+          "ticks": 862,
+          "Hp": 718.016,
+          "MaxHp": 860,
+          "Mp": 408,
+          "MaxMp": 408,
+          "endXp": 53417,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 818,
+            "depthTicks": 278,
+            "buttonTicks": {
+              "swordsman_skyfall": 1,
+              "X": 79
+            },
+            "casts": {
+              "swordsman_skyfall": 1,
+              "BasicAttack": 4,
+              "basic": 5
+            },
+            "hits": {
+              "swordsman_skyfall": 1,
+              "BasicAttack": 8
+            },
+            "inputSha256": "0B316CFF71C997AB5019F5AA802A7E7FE88EAE991FD354D868FA51C934313174",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "ActionStarted": 10,
+              "EnemyAttack": 4,
+              "Hit": 9,
+              "Swing": 4,
+              "EnemyDied": 2,
+              "PlayerHurt": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "BFA26E9A879A77AF174890F5EDED8EEB4D961F01DB89333341F261AE75BC82B4"
+          }
+        },
+        {
+          "node": "C4-03",
+          "branch": "C4-A",
+          "level": 80,
+          "startXp": 62388,
+          "enemies": [
+            "court_mirror",
+            "court_scribe",
+            "court_mirror"
+          ],
+          "AttackScale": 14.8,
+          "ticks": 1898,
+          "Hp": 465.05597,
+          "MaxHp": 962,
+          "Mp": 483,
+          "MaxMp": 483,
+          "endXp": 66888,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1857,
+            "depthTicks": 163,
+            "buttonTicks": {
+              "swordsman_edge_storm": 1,
+              "X": 157
+            },
+            "casts": {
+              "swordsman_edge_storm": 1,
+              "BasicAttack": 10,
+              "basic": 9
+            },
+            "hits": {
+              "swordsman_edge_storm": 3,
+              "BasicAttack": 14
+            },
+            "inputSha256": "653B8E6B890F41B5DF5DF72931BC4FE4AFEDCBE2A0D21CA3CD290E219C2E14DF",
+            "eventCounts": {
+              "EnemyWarning": 11,
+              "EnemyAttack": 10,
+              "ActionStarted": 20,
+              "Hit": 17,
+              "Swing": 10,
+              "PlayerHurt": 7,
+              "EnemyDied": 3,
+              "RoomCleared": 1
+            },
+            "eventSha256": "651C4096B5F94E2025FB01C8F45EF2CE9EC66C35F4CF913647E5141F82FCC832"
+          }
+        },
+        {
+          "node": "C4-04",
+          "branch": "C4-A",
+          "level": 84,
+          "startXp": 67812,
+          "enemies": [
+            "court_keeper",
+            "court_scribe"
+          ],
+          "AttackScale": 18.2,
+          "ticks": 2496,
+          "Hp": 586.3999,
+          "MaxHp": 1004,
+          "Mp": 500,
+          "MaxMp": 500,
+          "endXp": 74892,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 2455,
+            "depthTicks": 1569,
+            "buttonTicks": {
+              "S": 1,
+              "X": 304
+            },
+            "casts": {
+              "Break": 1,
+              "BasicAttack": 6,
+              "basic": 31
+            },
+            "hits": {
+              "Break": 1,
+              "BasicAttack": 37
+            },
+            "inputSha256": "208E26DFE92E1DC54FA45B249D40E1F8A087386F33936E6FDC32F1E279FD21C1",
+            "eventCounts": {
+              "EnemyWarning": 8,
+              "ActionStarted": 38,
+              "Interrupted": 1,
+              "Hit": 38,
+              "Swing": 6,
+              "EnemyAttack": 6,
+              "PlayerHurt": 4,
+              "EnemyDied": 2,
+              "EnteredPhase": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "1CD01EC59171F5F3BCAF7C5663A670C39418BBEC95CBC8EE8B7487161D662E97"
+          }
+        },
+        {
+          "node": "ENDGAME_TRIAL",
+          "PresetId": "build_a",
+          "EquippedSkills": [
+            "swordsman_whirlwind",
+            "swordsman_edge_storm",
+            "swordsman_skyfall"
+          ],
+          "gear": {
+            "weapon": "tempered_blade",
+            "top": "ashguard_mail",
+            "shoulder": "rail_shoulders",
+            "bottom": "rail_trousers",
+            "belt": "signal_belt",
+            "boots": "reckless_boots",
+            "bracelet": "pulley_bracelet",
+            "necklace": "echo_charm",
+            "ring": "tide_ring",
+            "sub_equipment": "dial_compass",
+            "magic_stone": "reflection_stone",
+            "earring": "moon_earring"
+          },
+          "ticks": 1953,
+          "Hp": 59.199997,
+          "Mp": 91,
+          "BossHp": 0,
+          "result": "Cleared",
+          "ending": "PendingReview",
+          "trace": {
+            "moveTicks": 52,
+            "depthTicks": 156,
+            "buttonTicks": {
+              "X": 15,
+              "A": 2,
+              "S": 1
+            },
+            "casts": {},
+            "hits": {},
+            "inputSha256": "BDD2C668EA1AB72C45820E09B5E0D99ECF3DAF996B4DB778EC7B281B16D81805",
+            "eventCounts": {
+              "Cue": 6,
+              "Open": 6,
+              "Beat": 4,
+              "Hurt": 1,
+              "Interrupt": 1,
+              "Fold": 4,
+              "Victory": 1
+            },
+            "eventSha256": "B9AC2F2BF829B21442FB34AF817C058148C11728B71C9FE651C465BB33EEDFC8"
+          }
+        }
+      ],
+      "balance": [
+        {
+          "boss": "C1-04",
+          "recommended": {
+            "attackScale": 3,
+            "firstX": 36,
+            "ticks": 656,
+            "hp": 181.296,
+            "item": "tempered_blade",
+            "rank": 0,
+            "common": "ashguard_mail,reckless_boots"
+          },
+          "lower": {
+            "attackScale": 2.5,
+            "firstX": 30,
+            "ticks": 713,
+            "hp": 181.296,
+            "item": "worn_sword",
+            "rank": 0,
+            "common": "ashguard_mail,reckless_boots"
+          },
+          "firstXGainPercent": 20,
+          "inSuggestedRange": true,
+          "savedTicks": 57
+        },
+        {
+          "boss": "C2-04",
+          "recommended": {
+            "attackScale": 7.1,
+            "firstX": 85.2,
+            "ticks": 1742,
+            "hp": 299.664,
+            "item": "rail_shoulders",
+            "rank": 0,
+            "common": "tempered_blade,ashguard_mail,rail_trousers,signal_belt,reckless_boots,pulley_bracelet,echo_charm"
+          },
+          "lower": {
+            "attackScale": 5.9,
+            "firstX": 70.8,
+            "ticks": 2178,
+            "hp": 149.328,
+            "item": "pit_shoulders",
+            "rank": 0,
+            "common": "tempered_blade,ashguard_mail,rail_trousers,signal_belt,reckless_boots,pulley_bracelet,echo_charm"
+          },
+          "firstXGainPercent": 20.34,
+          "inSuggestedRange": true,
+          "savedTicks": 436
+        },
+        {
+          "boss": "C3-04",
+          "recommended": {
+            "attackScale": 12.3,
+            "firstX": 147.6,
+            "ticks": 1503,
+            "hp": 400.68,
+            "item": "rail_shoulders",
+            "rank": 1,
+            "common": "tempered_blade,ashguard_mail,rail_trousers,signal_belt,reckless_boots,pulley_bracelet,echo_charm,tide_ring"
+          },
+          "lower": {
+            "attackScale": 10.3,
+            "firstX": 123.600006,
+            "ticks": 1924,
+            "hp": 300.456,
+            "item": "rail_shoulders",
+            "rank": 0,
+            "common": "tempered_blade,ashguard_mail,rail_trousers,signal_belt,reckless_boots,pulley_bracelet,echo_charm,tide_ring"
+          },
+          "firstXGainPercent": 19.42,
+          "inSuggestedRange": true,
+          "savedTicks": 421
+        },
+        {
+          "boss": "C4-04",
+          "recommended": {
+            "attackScale": 18.2,
+            "firstX": 218.40001,
+            "ticks": 2496,
+            "hp": 586.3999,
+            "item": "rail_shoulders",
+            "rank": 2,
+            "common": "tempered_blade,ashguard_mail,rail_trousers,signal_belt,reckless_boots,pulley_bracelet,echo_charm,tide_ring,dial_compass,reflection_stone"
+          },
+          "lower": {
+            "attackScale": 15.2,
+            "firstX": 182.4,
+            "ticks": 3053,
+            "hp": 463.2079,
+            "item": "rail_shoulders",
+            "rank": 1,
+            "common": "tempered_blade,ashguard_mail,rail_trousers,signal_belt,reckless_boots,pulley_bracelet,echo_charm,tide_ring,dial_compass,reflection_stone"
+          },
+          "firstXGainPercent": 19.74,
+          "inSuggestedRange": true,
+          "savedTicks": 557
+        }
+      ],
+      "retryProbes": [
+        {
+          "node": "C2-03",
+          "input": "idle",
+          "ticks": 1223,
+          "defeat": {
+            "moveTicks": 0,
+            "depthTicks": 0,
+            "buttonTicks": {},
+            "casts": {},
+            "hits": {},
+            "inputSha256": "CB9E5206B47FE080417CC26A223A7E4FE72F54A5640D787F91635BE35B51D7C0",
+            "eventCounts": {
+              "EnemyWarning": 9,
+              "EnemyAttack": 9,
+              "PlayerHurt": 9,
+              "Defeated": 1
+            },
+            "eventSha256": "50AE3D00FA755E0D9CD039384844E428495FDADB9C4D9BD3118E29A8360505D3"
+          },
+          "saveUnchanged": true,
+          "fullReset": true
+        }
+      ],
+      "lowerRun": {
+        "node": "ENDGAME_TRIAL",
+        "failure": null,
+        "ticks": 21591,
+        "cleared": true
+      }
+    },
+    {
+      "template": "guard",
+      "preset": "build_b",
+      "branches": "BBB",
+      "node": "ENDGAME_TRIAL",
+      "ticks": 19207,
+      "enteredTrial": true,
+      "cleared": true,
+      "status": "verified",
+      "failure": null,
+      "identicalRepeat": true,
+      "operations": [
+        "C1-03:craft:ashguard_mail",
+        "C1-03:equip:ashguard_mail:item_0004",
+        "C2-01:craft:gatebreaker_edge",
+        "C2-01:equip:gatebreaker_edge:item_0009",
+        "C2-01:equip:windstep_boots:item_0002",
+        "C2-01:craft:duelist_charm",
+        "C2-01:equip:duelist_charm:item_0010",
+        "C2-02:equip:pit_shoulders:item_0011",
+        "C2-02:craft:rail_trousers",
+        "C2-02:equip:rail_trousers:item_0012",
+        "C2-03:craft:signal_belt",
+        "C2-03:equip:signal_belt:item_0013",
+        "C2-03:SkillSlotF:swordsman_whirlwind",
+        "C2-04:craft:pulley_bracelet",
+        "C2-04:equip:pulley_bracelet:item_0014",
+        "C2-04:craft:forge_steel",
+        "C2-04:equip:rail_shoulders:item_0015",
+        "C3-02:SkillSlotG:swordsman_parry",
+        "C3-03:craft:tide_ring",
+        "C3-03:equip:tide_ring:item_0016",
+        "C3-04:ascend:rift_temper",
+        "C4-01:SkillSlotH:swordsman_skyfall",
+        "C4-02:craft:dial_compass",
+        "C4-02:equip:dial_compass:item_0017",
+        "C4-03:craft:reflection_stone",
+        "C4-03:equip:reflection_stone:item_0018",
+        "C4-04:ascend:moon_temper",
+        "ENDGAME_TRIAL:craft:moon_earring",
+        "ENDGAME_TRIAL:equip:moon_earring:item_0019"
+      ],
+      "checkpoints": [
+        {
+          "trigger": "clear:C1-01",
+          "key": "c1_c01_clear",
+          "level": 2,
+          "xp": 60,
+          "profile": "B693657CF445993282379DC3E5CC57746A365EDDA87C361972CE648014F6CC42"
+        },
+        {
+          "trigger": "claim:patrol_report",
+          "key": "c1_q01_patrol_report",
+          "level": 3,
+          "xp": 150,
+          "profile": "100D5364C89C586E1EBBFDA292FC678BC8675EBBD7B4700907169D4C4BEA5FF3"
+        },
+        {
+          "trigger": "clear:C1-02",
+          "key": "c1_c02_clear",
+          "level": 4,
+          "xp": 270,
+          "profile": "F2A95E98E7C5DB83945FD894615B3C39D6EE29FB9A97FB9B385B472A7D26AB85"
+        },
+        {
+          "trigger": "claim:slope_survey",
+          "key": "c1_q02_slope_survey",
+          "level": 5,
+          "xp": 420,
+          "profile": "618AEA04F37ADBEB9BE5AB9794B7DFD358DE4B54CB78786F141E361082D508ED"
+        },
+        {
+          "trigger": "clear:C1-03",
+          "key": "c1_c03_clear",
+          "level": 6,
+          "xp": 610,
+          "profile": "E87FC9C2187A83B2FB94FDCC9D22A1FC47B524EEB3E6B90C7ADF1B53883EF689"
+        },
+        {
+          "trigger": "claim:tower_route",
+          "key": "c1_q03_tower_route",
+          "level": 7,
+          "xp": 840,
+          "profile": "DF6A977A611B7D79C5E3D78432AE80364052A9F362D5047B69FA8F7AD715936A"
+        },
+        {
+          "trigger": "claim:tower_briefing",
+          "key": "c1_q04_tower_briefing",
+          "level": 8,
+          "xp": 1180,
+          "profile": "7B40F4FC960495592CD7FC69B6421026495964BA27EE08373DDCE36FC2F1A633"
+        },
+        {
+          "trigger": "clear:C1-04",
+          "key": "c1_c04_boss",
+          "level": 9,
+          "xp": 1460,
+          "profile": "0CA12F45B7D3DD0FC9058E61CB1629A7B97B81D600BA285F5F08FC83F56DC2B7"
+        },
+        {
+          "trigger": "claim:chapter_close",
+          "key": "c1_q05_chapter_close",
+          "level": 10,
+          "xp": 1880,
+          "profile": "E700B27EFD19CDBFF958951481AA6655DA5E77C52F65460F4881EADDACFF3E08"
+        },
+        {
+          "trigger": "clear:C2-01",
+          "key": "c2_c01_clear",
+          "level": 13,
+          "xp": 3404,
+          "profile": "007ED7F3FAC94ACF65F122BA2AFFA8FBCEC61FF58A583463FEA29478A712D3C2"
+        },
+        {
+          "trigger": "claim:mine_signal",
+          "key": "c2_q01_signal",
+          "level": 15,
+          "xp": 4460,
+          "profile": "B0D0A25CFBF0347E58C7922723B0819FD343C7E74B89EBEC350C59F3C589B091"
+        },
+        {
+          "trigger": "clear:C2-02",
+          "key": "c2_c02_clear",
+          "level": 17,
+          "xp": 6090,
+          "profile": "1E96FBABA987F0B2094C05000B646CBEDB053CD026A9B4DA83D235FDB4715B24"
+        },
+        {
+          "trigger": "claim:mine_dispatch",
+          "key": "c2_q02_dispatch",
+          "level": 20,
+          "xp": 7252,
+          "profile": "D8EE4AF48F824D276E93106F68DFA4B7132A623CB52FB0719FE40E07FFA149C8"
+        },
+        {
+          "trigger": "claim:mine_switch",
+          "key": "c2_q03_switch",
+          "level": 23,
+          "xp": 9035,
+          "profile": "81CE4628B5C46B9CEDF2946BBF772FE365FD02F3E51D45C726BB7CC008FFE6AA"
+        },
+        {
+          "trigger": "clear:C2-03",
+          "key": "c2_c03_clear",
+          "level": 26,
+          "xp": 11275,
+          "profile": "F14CB42DCF76FED2753FCD2F7B86F56BE5E830ACFAF9DCB7D153744E42F7E227"
+        },
+        {
+          "trigger": "claim:mine_bell",
+          "key": "c2_q04_bell",
+          "level": 30,
+          "xp": 13530,
+          "profile": "D22317FA50082949593AF7264776B4E85029BAA3173025E317B6C62CB5E9430D"
+        },
+        {
+          "trigger": "clear:C2-04",
+          "key": "c2_c04_boss",
+          "level": 34,
+          "xp": 16630,
+          "profile": "5F825FED5442F4DFA13C1D4174F688A005E045ED2136A3F18D89D99C836C3F0D"
+        },
+        {
+          "trigger": "claim:mine_close",
+          "key": "c2_q05_close",
+          "level": 35,
+          "xp": 17043,
+          "profile": "84C40062B746A95920CEA83FF9BBDD5A2E368B34A3F281F715DEB88B59691AB4"
+        },
+        {
+          "trigger": "clear:C3-01",
+          "key": "c3_c01_clear",
+          "level": 38,
+          "xp": 19623,
+          "profile": "2546E96658C0349FD019F9E451D3A8A37CF474BF38CFFB7162034E0E53FE899D"
+        },
+        {
+          "trigger": "claim:rift_tide",
+          "key": "c3_q01_tide",
+          "level": 40,
+          "xp": 20823,
+          "profile": "7A752C89D1364D2AC2FFA81CF9FEEE9E25CE3A5637D0186E744B57F2428DC463"
+        },
+        {
+          "trigger": "clear:C3-02",
+          "key": "c3_c02_clear",
+          "level": 43,
+          "xp": 23833,
+          "profile": "7729A6F956FA3F92E18D77B80B3C7C2039E35936973F01B8E51A0848BFB7FE77"
+        },
+        {
+          "trigger": "claim:rift_sluice",
+          "key": "c3_q02_sluice",
+          "level": 46,
+          "xp": 25734,
+          "profile": "F8B22B6D706A1655705D685414AB7FCFF3AD5D492268F3DAF28BD36D2FC8B27F"
+        },
+        {
+          "trigger": "claim:rift_gate",
+          "key": "c3_q03_gate",
+          "level": 50,
+          "xp": 29246,
+          "profile": "12CB1070BE4A79D9404B08EB6DA505E8FB8EE962C01A41CB1DC65EA45B0FBC4F"
+        },
+        {
+          "trigger": "clear:C3-03",
+          "key": "c3_c03_clear",
+          "level": 54,
+          "xp": 33346,
+          "profile": "DEA290E4231486D77D3C2B1AEF0B92AE089B81435ECAD02A4B030D7E391C36CF"
+        },
+        {
+          "trigger": "claim:rift_record",
+          "key": "c3_q04_record",
+          "level": 58,
+          "xp": 36869,
+          "profile": "A10E6AF330F2974A4B48674E94A73C0B826E5B16DDF4CA233DEDB3163A5D42E2"
+        },
+        {
+          "trigger": "clear:C3-04",
+          "key": "c3_c04_boss",
+          "level": 63,
+          "xp": 42769,
+          "profile": "3DDFB446B719A626568C8F216CCFBC32AF9375D88CC412607A33402179F7096A"
+        },
+        {
+          "trigger": "claim:rift_close",
+          "key": "c3_q05_close",
+          "level": 65,
+          "xp": 44236,
+          "profile": "2EA0A2D5E9DF767E33226F8AD9A00D69F1D3371243B5CB5962E9AF4D47D1A1B5"
+        },
+        {
+          "trigger": "clear:C4-01",
+          "key": "c4_c01_clear",
+          "level": 67,
+          "xp": 47336,
+          "profile": "5F435551E8CA26853419A262EF9D95997E87D387D6EBC420A7453EE007A1235B"
+        },
+        {
+          "trigger": "claim:court_dial",
+          "key": "c4_q01_dial",
+          "level": 70,
+          "xp": 49917,
+          "profile": "76607A37C1E63FE392F7C9DC04B3EB093680104E64F7E0A0ECA5719D863C24A2"
+        },
+        {
+          "trigger": "clear:C4-02",
+          "key": "c4_c02_clear",
+          "level": 72,
+          "xp": 53417,
+          "profile": "6A96C008E47CECA6D8BF01EA9B12F4761C36D5934916A94C5EEBBBAB120F0710"
+        },
+        {
+          "trigger": "claim:court_prism",
+          "key": "c4_q02_prism",
+          "level": 76,
+          "xp": 57217,
+          "profile": "7DE35B347687FD2A3421B1676231FA9D39A41887285E42A922FF2816A9111DB3"
+        },
+        {
+          "trigger": "claim:court_beam",
+          "key": "c4_q03_beam",
+          "level": 80,
+          "xp": 62388,
+          "profile": "86B6677A4ED6323DC40322633BE15E5C09D0792A588AFD0B569C83208D3AF5C9"
+        },
+        {
+          "trigger": "clear:C4-03",
+          "key": "c4_c03_clear",
+          "level": 83,
+          "xp": 66888,
+          "profile": "BEDB02C992BBE436684C4A4A4F92B3C76FEB2FD8261009346033693B1D00A7AC"
+        },
+        {
+          "trigger": "claim:court_map",
+          "key": "c4_q04_map",
+          "level": 84,
+          "xp": 67812,
+          "profile": "78193C585DE8172740A5B6B1DDA4D4B5EB447CC4926918B037B960886537A4DA"
+        },
+        {
+          "trigger": "clear:C4-04",
+          "key": "c4_c04_boss",
+          "level": 88,
+          "xp": 74892,
+          "profile": "343D9183D13DA3F46F4D5262818F9A3E937B88E0B7D436F3CF8E9DA5B524F3F1"
+        },
+        {
+          "trigger": "claim:court_close",
+          "key": "c4_q05_close",
+          "level": 90,
+          "xp": 76433,
+          "profile": "A2BFDBCEFE482A9596EAD5879E259B163CC7218F747775143782B63A3E37866E"
+        }
+      ],
+      "rooms": [
+        {
+          "node": "C1-01",
+          "branch": "",
+          "level": 1,
+          "startXp": 0,
+          "enemies": [
+            "watcher_guard"
+          ],
+          "AttackScale": 1.2,
+          "ticks": 500,
+          "Hp": 76,
+          "MaxHp": 100,
+          "Mp": 100,
+          "MaxMp": 100,
+          "endXp": 60,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 459,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 42
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 3
+            },
+            "hits": {
+              "BasicAttack": 5
+            },
+            "inputSha256": "AD6591E56AC3375E4893AEEE9FBA04AB3A4CBE9A666C91993BA25AB241ACA167",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 1,
+              "ActionStarted": 5,
+              "Swing": 2,
+              "PlayerHurt": 1,
+              "Hit": 5,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "43DECBD820EF4D89A2F3B7927C350AE5CB50371AC53BA17CED2A10043979DFC6"
+          }
+        },
+        {
+          "node": "C1-02",
+          "branch": "",
+          "level": 3,
+          "startXp": 150,
+          "enemies": [
+            "stone_thrower",
+            "stone_thrower"
+          ],
+          "AttackScale": 1.4,
+          "ticks": 935,
+          "Hp": 120,
+          "MaxHp": 120,
+          "Mp": 110,
+          "MaxMp": 110,
+          "endXp": 270,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 873,
+            "depthTicks": 402,
+            "buttonTicks": {
+              "X": 49
+            },
+            "casts": {
+              "BasicAttack": 6,
+              "basic": 3
+            },
+            "hits": {
+              "BasicAttack": 8
+            },
+            "inputSha256": "E0BFFCDAC1CE4C586B89F707792B81D6653CF36BC5B64D996168E2F22C05A867",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 2,
+              "ActionStarted": 9,
+              "Swing": 6,
+              "Hit": 8,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "9F284EB5EFE6CD2787EA278D7D1376E7694C84B6D91CACDA7E8CA7EBD8CE0E65"
+          }
+        },
+        {
+          "node": "C1-03",
+          "branch": "",
+          "level": 5,
+          "startXp": 420,
+          "enemies": [
+            "watcher_guard",
+            "stone_thrower"
+          ],
+          "AttackScale": 1.8,
+          "ticks": 1135,
+          "Hp": 152.92,
+          "MaxHp": 175,
+          "Mp": 120,
+          "MaxMp": 120,
+          "endXp": 610,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1094,
+            "depthTicks": 389,
+            "buttonTicks": {
+              "X": 49
+            },
+            "casts": {
+              "BasicAttack": 10,
+              "basic": 1
+            },
+            "hits": {
+              "BasicAttack": 7
+            },
+            "inputSha256": "4445EF68DB3271EEAACC0E6F166F71FAFE1F0F015419950252A478B54BB0B8ED",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "EnemyAttack": 4,
+              "ActionStarted": 11,
+              "Swing": 10,
+              "PlayerHurt": 1,
+              "Hit": 7,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "7133AEB3F6894389E0D59368802B0D7EC9F66E6A1B1E5415B10D56B3574A147E"
+          }
+        },
+        {
+          "node": "C1-04",
+          "branch": "",
+          "level": 8,
+          "startXp": 1180,
+          "enemies": [
+            "gatekeeper"
+          ],
+          "AttackScale": 2.5,
+          "ticks": 713,
+          "Hp": 201.08,
+          "MaxHp": 225,
+          "Mp": 150,
+          "MaxMp": 150,
+          "endXp": 1460,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 672,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 67
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 7
+            },
+            "hits": {
+              "BasicAttack": 8
+            },
+            "inputSha256": "E2FEBE99DC497F2A7CFCB0330C6F3638B4C4867168CB66124DC477DCA48830C6",
+            "eventCounts": {
+              "EnemyWarning": 3,
+              "EnemyAttack": 2,
+              "ActionStarted": 9,
+              "Swing": 2,
+              "PlayerHurt": 1,
+              "Hit": 8,
+              "EnteredPhase": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "2E6B1CC0761AAB0DD5EDC500A1B04585C2AA82C4B3FCA2C22170B8B887F40B0C"
+          }
+        },
+        {
+          "node": "C2-01",
+          "branch": "",
+          "level": 10,
+          "startXp": 1880,
+          "enemies": [
+            "mine_shield"
+          ],
+          "AttackScale": 4.4,
+          "ticks": 610,
+          "Hp": 222.68,
+          "MaxHp": 265,
+          "Mp": 185,
+          "MaxMp": 185,
+          "endXp": 3404,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 569,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "S": 1,
+              "X": 63,
+              "D": 28
+            },
+            "casts": {
+              "Break": 1,
+              "BasicAttack": 3,
+              "basic": 4
+            },
+            "hits": {
+              "Break": 1,
+              "BasicAttack": 4
+            },
+            "inputSha256": "6ED496C85B7035D5F5D7439C563F9B0F989096C195B8042F104FED2FD09B778E",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "ActionStarted": 8,
+              "Interrupted": 1,
+              "Hit": 5,
+              "Swing": 3,
+              "Blocked": 3,
+              "EnemyAttack": 1,
+              "PlayerHurt": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "008EA371CA28CED24BF75B6AC620AA9496BCA0363864580AEBEFCEAFB1A53A79"
+          }
+        },
+        {
+          "node": "C2-02",
+          "branch": "",
+          "level": 15,
+          "startXp": 4460,
+          "enemies": [
+            "mine_shield",
+            "mine_slinger"
+          ],
+          "AttackScale": 5,
+          "ticks": 974,
+          "Hp": 209.94,
+          "MaxHp": 330,
+          "Mp": 194,
+          "MaxMp": 195,
+          "endXp": 6090,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 933,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 85,
+              "S": 1,
+              "D": 36
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 8,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 6,
+              "Break": 1
+            },
+            "inputSha256": "AD211023ACD737EF5730DB258286B77A44ADD7A9C95C0ECCEF7378AD353E9AF4",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "EnemyAttack": 4,
+              "PlayerHurt": 3,
+              "ActionStarted": 11,
+              "Swing": 2,
+              "Hit": 7,
+              "EnemyDied": 2,
+              "Interrupted": 1,
+              "Blocked": 4,
+              "RoomCleared": 1
+            },
+            "eventSha256": "FD8C3A6BFA115EFDC85ABFDD1D4D6DB65F617D50B94C84B689146CFC61B00BB1"
+          }
+        },
+        {
+          "node": "C2-03",
+          "branch": "C2-B",
+          "level": 23,
+          "startXp": 9035,
+          "enemies": [
+            "mine_shield",
+            "mine_slinger",
+            "mine_shield"
+          ],
+          "AttackScale": 5.9,
+          "ticks": 1359,
+          "Hp": 229.92003,
+          "MaxHp": 390,
+          "Mp": 233,
+          "MaxMp": 233,
+          "endXp": 11275,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1318,
+            "depthTicks": 45,
+            "buttonTicks": {
+              "X": 143,
+              "S": 1,
+              "D": 36
+            },
+            "casts": {
+              "BasicAttack": 6,
+              "basic": 10,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 10,
+              "Break": 1
+            },
+            "inputSha256": "ED97277ADF0C1B705E9A1CEF2C32C59201DE2E744F2D3D90E113AA979D17DC3A",
+            "eventCounts": {
+              "EnemyWarning": 7,
+              "EnemyAttack": 6,
+              "ActionStarted": 17,
+              "Swing": 6,
+              "Hit": 11,
+              "PlayerHurt": 4,
+              "Blocked": 10,
+              "EnemyDied": 3,
+              "Interrupted": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "E630DBA32FC2B9A298AC2C96943599EA31F4CE4B24151CF08F08712D028ADAB6"
+          }
+        },
+        {
+          "node": "C2-04",
+          "branch": "C2-B",
+          "level": 30,
+          "startXp": 13530,
+          "enemies": [
+            "mine_overseer",
+            "mine_slinger"
+          ],
+          "AttackScale": 7.8,
+          "ticks": 1587,
+          "Hp": 339.71997,
+          "MaxHp": 465,
+          "Mp": 251,
+          "MaxMp": 251,
+          "endXp": 16630,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1546,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 178
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 19
+            },
+            "hits": {
+              "BasicAttack": 22
+            },
+            "inputSha256": "524192C2D23DCCD370B624F5DF796AC245F0B869604DEC6676B5FD45FD6B039B",
+            "eventCounts": {
+              "EnemyWarning": 5,
+              "ActionStarted": 23,
+              "Swing": 4,
+              "EnemyAttack": 4,
+              "Hit": 22,
+              "EnemyDied": 2,
+              "PlayerHurt": 2,
+              "EnteredPhase": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "5995821261A943D1CB81130C7040CAACE139B1CE1808DA641FECF9CE9CF2E6DB"
+          }
+        },
+        {
+          "node": "C3-01",
+          "branch": "",
+          "level": 35,
+          "startXp": 17043,
+          "enemies": [
+            "rift_siphon"
+          ],
+          "AttackScale": 8.4,
+          "ticks": 422,
+          "Hp": 474.55,
+          "MaxHp": 505,
+          "Mp": 244,
+          "MaxMp": 264,
+          "endXp": 19623,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 381,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 52
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 4
+            },
+            "hits": {
+              "BasicAttack": 6
+            },
+            "inputSha256": "C7020952C411F57037C41E952D78BD6742DC00AC72998F1666ACE37FEC3700E7",
+            "eventCounts": {
+              "ActionStarted": 6,
+              "Swing": 2,
+              "Hit": 6,
+              "EnemyWarning": 1,
+              "EnemyAttack": 1,
+              "PlayerHurt": 1,
+              "MpDrained": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "09921386650AFE06D4ECFBA282BBFC1F799FA8E4B7BA86493A4D8B0914177CE9"
+          }
+        },
+        {
+          "node": "C3-02",
+          "branch": "",
+          "level": 40,
+          "startXp": 20823,
+          "enemies": [
+            "rift_siphon",
+            "rift_warden"
+          ],
+          "AttackScale": 9,
+          "ticks": 1002,
+          "Hp": 373.87,
+          "MaxHp": 547,
+          "Mp": 278,
+          "MaxMp": 278,
+          "endXp": 23833,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 822,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "D": 1,
+              "swordsman_parry": 1,
+              "X": 100
+            },
+            "casts": {
+              "Guard": 1,
+              "swordsman_parry": 1,
+              "BasicAttack": 5,
+              "basic": 7
+            },
+            "hits": {
+              "swordsman_parry": 1,
+              "BasicAttack": 11
+            },
+            "inputSha256": "02F44642AB1EF376DBEC36F2E33147F174D888D0F5863A742F358EECB47BA2C1",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "EnemyAttack": 4,
+              "ActionStarted": 14,
+              "PerfectBlocked": 1,
+              "Hit": 12,
+              "Swing": 5,
+              "PlayerHurt": 3,
+              "MpDrained": 1,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "0FEBB2666E53FF52BD693FCB2E66D3FB642FA9C548C9CEFD2C09565406D1279D"
+          }
+        },
+        {
+          "node": "C3-03",
+          "branch": "C3-B",
+          "level": 50,
+          "startXp": 29246,
+          "enemies": [
+            "rift_siphon",
+            "rift_warden",
+            "rift_siphon"
+          ],
+          "AttackScale": 10.1,
+          "ticks": 1124,
+          "Hp": 487.1,
+          "MaxHp": 635,
+          "Mp": 291,
+          "MaxMp": 324,
+          "endXp": 33346,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1083,
+            "depthTicks": 48,
+            "buttonTicks": {
+              "swordsman_whirlwind": 1,
+              "X": 125,
+              "S": 1
+            },
+            "casts": {
+              "swordsman_whirlwind": 1,
+              "Break": 1,
+              "BasicAttack": 5,
+              "basic": 8
+            },
+            "hits": {
+              "swordsman_whirlwind": 2,
+              "Break": 1,
+              "BasicAttack": 12
+            },
+            "inputSha256": "FBD498E0DA46F1F9D012626C02FA0C284D9857FE5CAC027BF4E64C6E13F27D31",
+            "eventCounts": {
+              "ActionStarted": 15,
+              "EnemyWarning": 6,
+              "Hit": 15,
+              "Interrupted": 1,
+              "Swing": 5,
+              "EnemyDied": 3,
+              "EnemyAttack": 3,
+              "PlayerHurt": 3,
+              "MpDrained": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "1B96513A8D0E03B35EBD7112977BB24B390D9AB0287089318F5C45603C92E184"
+          }
+        },
+        {
+          "node": "C3-04",
+          "branch": "C3-B",
+          "level": 58,
+          "startXp": 36869,
+          "enemies": [
+            "rift_lockmaster"
+          ],
+          "AttackScale": 13,
+          "ticks": 1501,
+          "Hp": 422.64,
+          "MaxHp": 708,
+          "Mp": 310,
+          "MaxMp": 350,
+          "endXp": 42769,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1460,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 180
+            },
+            "casts": {
+              "BasicAttack": 5,
+              "basic": 19
+            },
+            "hits": {
+              "BasicAttack": 21
+            },
+            "inputSha256": "1B4CC3429816F1A12AB37D1C5D799939D22FEE1692C55ED7489D934DAEDDC2FB",
+            "eventCounts": {
+              "ActionStarted": 24,
+              "Swing": 5,
+              "Hit": 21,
+              "EnemyWarning": 4,
+              "EnemyAttack": 4,
+              "PlayerHurt": 4,
+              "MpDrained": 2,
+              "EnteredPhase": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "3F180AD9F31D1A4CD1670FC95DB15CDE71D0A40EB22C8193D5388C2AE7978529"
+          }
+        },
+        {
+          "node": "C4-01",
+          "branch": "",
+          "level": 65,
+          "startXp": 44236,
+          "enemies": [
+            "court_mirror"
+          ],
+          "AttackScale": 13.8,
+          "ticks": 558,
+          "Hp": 715.84,
+          "MaxHp": 775,
+          "Mp": 375,
+          "MaxMp": 375,
+          "endXp": 47336,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 517,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 56
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 5
+            },
+            "hits": {
+              "BasicAttack": 6
+            },
+            "inputSha256": "0EDFE81B5723A0A689B0ADFFB2C8C27EBD8F2932232A562979820A355F2E826E",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 2,
+              "ActionStarted": 7,
+              "Swing": 2,
+              "Hit": 6,
+              "PlayerHurt": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "A646AD76A650AF082B68641E9DD07E6B7C4FF305BD0902D35DFD0DF774AD4F00"
+          }
+        },
+        {
+          "node": "C4-02",
+          "branch": "",
+          "level": 70,
+          "startXp": 49917,
+          "enemies": [
+            "court_scribe",
+            "court_mirror"
+          ],
+          "AttackScale": 14.4,
+          "ticks": 722,
+          "Hp": 815.84,
+          "MaxHp": 875,
+          "Mp": 393,
+          "MaxMp": 393,
+          "endXp": 53417,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 678,
+            "depthTicks": 349,
+            "buttonTicks": {
+              "swordsman_skyfall": 1,
+              "X": 61
+            },
+            "casts": {
+              "swordsman_skyfall": 1,
+              "BasicAttack": 3,
+              "basic": 5
+            },
+            "hits": {
+              "swordsman_skyfall": 1,
+              "BasicAttack": 7
+            },
+            "inputSha256": "170025A02DBA7E2DC3AA3989C2D81F9443EEA496384A98569C7D862B3DFF3551",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "ActionStarted": 9,
+              "EnemyAttack": 3,
+              "Hit": 8,
+              "Swing": 3,
+              "EnemyDied": 2,
+              "PlayerHurt": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "AD30AC4269CED6AE14930BCBE12B66EC671EFD9E0E17B9FE2339D2B8487D6494"
+          }
+        },
+        {
+          "node": "C4-03",
+          "branch": "C4-B",
+          "level": 80,
+          "startXp": 62388,
+          "enemies": [
+            "court_mirror",
+            "court_scribe",
+            "court_mirror"
+          ],
+          "AttackScale": 15.5,
+          "ticks": 1667,
+          "Hp": 562.8802,
+          "MaxHp": 977,
+          "Mp": 468,
+          "MaxMp": 468,
+          "endXp": 66888,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1626,
+            "depthTicks": 253,
+            "buttonTicks": {
+              "X": 134
+            },
+            "casts": {
+              "BasicAttack": 8,
+              "basic": 12
+            },
+            "hits": {
+              "BasicAttack": 15
+            },
+            "inputSha256": "19C56A2AE7953981F687DE0A3D1521210301243E2B731C7D3B5C4596C3057058",
+            "eventCounts": {
+              "EnemyWarning": 10,
+              "EnemyAttack": 9,
+              "ActionStarted": 20,
+              "Swing": 8,
+              "Hit": 15,
+              "PlayerHurt": 7,
+              "EnemyDied": 3,
+              "RoomCleared": 1
+            },
+            "eventSha256": "AC13A4A7C667C1FD15A83C1B0A088B8C5D3ACCADC9BA0D6C1EB6BDD2335C5D90"
+          }
+        },
+        {
+          "node": "C4-04",
+          "branch": "C4-B",
+          "level": 84,
+          "startXp": 67812,
+          "enemies": [
+            "court_keeper",
+            "court_scribe"
+          ],
+          "AttackScale": 18.9,
+          "ticks": 2447,
+          "Hp": 670.9999,
+          "MaxHp": 1019,
+          "Mp": 485,
+          "MaxMp": 485,
+          "endXp": 74892,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 2406,
+            "depthTicks": 1575,
+            "buttonTicks": {
+              "S": 1,
+              "X": 297
+            },
+            "casts": {
+              "Break": 1,
+              "BasicAttack": 6,
+              "basic": 30
+            },
+            "hits": {
+              "Break": 1,
+              "BasicAttack": 36
+            },
+            "inputSha256": "1E51209468B4E7AD8BDF365804B0FEF57EB1A4A9F7F3E359DB3D12E5A979DF90",
+            "eventCounts": {
+              "EnemyWarning": 8,
+              "ActionStarted": 37,
+              "Interrupted": 1,
+              "Hit": 37,
+              "Swing": 6,
+              "EnemyAttack": 6,
+              "PlayerHurt": 4,
+              "EnemyDied": 2,
+              "EnteredPhase": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "B40343B9DB1F59DCD4CB6B0420EC1B6032BA7868343B69E9F06B9A6A44D6F7B4"
+          }
+        },
+        {
+          "node": "ENDGAME_TRIAL",
+          "PresetId": "build_b",
+          "EquippedSkills": [
+            "swordsman_whirlwind",
+            "swordsman_parry",
+            "swordsman_skyfall"
+          ],
+          "gear": {
+            "weapon": "gatebreaker_edge",
+            "top": "ashguard_mail",
+            "shoulder": "rail_shoulders",
+            "bottom": "rail_trousers",
+            "belt": "signal_belt",
+            "boots": "windstep_boots",
+            "bracelet": "pulley_bracelet",
+            "necklace": "duelist_charm",
+            "ring": "tide_ring",
+            "sub_equipment": "dial_compass",
+            "magic_stone": "reflection_stone",
+            "earring": "moon_earring"
+          },
+          "ticks": 1951,
+          "Hp": 100,
+          "Mp": 100,
+          "BossHp": 0,
+          "result": "Cleared",
+          "ending": "PendingReview",
+          "trace": {
+            "moveTicks": 123,
+            "depthTicks": 156,
+            "buttonTicks": {
+              "X": 13,
+              "D": 1,
+              "S": 1
+            },
+            "casts": {},
+            "hits": {},
+            "inputSha256": "97359702871E61309451FC00A4D0C5D1C10E55D040CF61F6F6E534C6FCE393DF",
+            "eventCounts": {
+              "Cue": 6,
+              "Open": 6,
+              "Beat": 4,
+              "PerfectBlock": 1,
+              "Interrupt": 1,
+              "Fold": 4,
+              "Victory": 1
+            },
+            "eventSha256": "443BF90EA1A1E1B7C98F8E2E0E1C0FF670587CE8E3DD855C9F667F0DF64DE80C"
+          }
+        }
+      ],
+      "balance": [
+        {
+          "boss": "C2-04",
+          "recommended": {
+            "attackScale": 7.8,
+            "firstX": 93.600006,
+            "ticks": 1587,
+            "hp": 339.71997,
+            "item": "rail_shoulders",
+            "rank": 0,
+            "common": "gatebreaker_edge,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,duelist_charm"
+          },
+          "lower": {
+            "attackScale": 6.6,
+            "firstX": 79.2,
+            "ticks": 1932,
+            "hp": 277.07996,
+            "item": "pit_shoulders",
+            "rank": 0,
+            "common": "gatebreaker_edge,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,duelist_charm"
+          },
+          "firstXGainPercent": 18.18,
+          "inSuggestedRange": true,
+          "savedTicks": 345
+        },
+        {
+          "boss": "C3-04",
+          "recommended": {
+            "attackScale": 13,
+            "firstX": 156,
+            "ticks": 1501,
+            "hp": 422.64,
+            "item": "rail_shoulders",
+            "rank": 1,
+            "common": "gatebreaker_edge,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,duelist_charm,tide_ring"
+          },
+          "lower": {
+            "attackScale": 11,
+            "firstX": 132,
+            "ticks": 1693,
+            "hp": 422.64,
+            "item": "rail_shoulders",
+            "rank": 0,
+            "common": "gatebreaker_edge,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,duelist_charm,tide_ring"
+          },
+          "firstXGainPercent": 18.18,
+          "inSuggestedRange": true,
+          "savedTicks": 192
+        },
+        {
+          "boss": "C4-04",
+          "recommended": {
+            "attackScale": 18.9,
+            "firstX": 226.79999,
+            "ticks": 2447,
+            "hp": 670.9999,
+            "item": "rail_shoulders",
+            "rank": 2,
+            "common": "gatebreaker_edge,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,duelist_charm,tide_ring,dial_compass,reflection_stone"
+          },
+          "lower": {
+            "attackScale": 15.9,
+            "firstX": 190.79999,
+            "ticks": 2883,
+            "hp": 568.33997,
+            "item": "rail_shoulders",
+            "rank": 1,
+            "common": "gatebreaker_edge,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,duelist_charm,tide_ring,dial_compass,reflection_stone"
+          },
+          "firstXGainPercent": 18.87,
+          "inSuggestedRange": true,
+          "savedTicks": 436
+        }
+      ],
+      "retryProbes": [
+        {
+          "node": "C2-03",
+          "input": "idle",
+          "ticks": 1543,
+          "defeat": {
+            "moveTicks": 0,
+            "depthTicks": 0,
+            "buttonTicks": {},
+            "casts": {},
+            "hits": {},
+            "inputSha256": "F805507DF0E68674C10495BE92E1B7828B4C3DDA605CC24F450A81668D213F00",
+            "eventCounts": {
+              "EnemyWarning": 12,
+              "EnemyAttack": 11,
+              "PlayerHurt": 11,
+              "Defeated": 1
+            },
+            "eventSha256": "8BED1642387EB578A6AD38ADB2FD26F09A3F7393628AE1AE8F25ACE64E9048F0"
+          },
+          "saveUnchanged": true,
+          "fullReset": true
+        }
+      ],
+      "lowerRun": {
+        "node": "ENDGAME_TRIAL",
+        "failure": null,
+        "ticks": 20180,
+        "cleared": true
+      }
+    },
+    {
+      "template": "flow",
+      "preset": "build_c",
+      "branches": "ABA",
+      "node": "ENDGAME_TRIAL",
+      "ticks": 21555,
+      "enteredTrial": true,
+      "cleared": true,
+      "status": "verified",
+      "failure": null,
+      "identicalRepeat": true,
+      "operations": [
+        "C1-01:equip:worn_sword:item_0001",
+        "C1-03:craft:ashguard_mail",
+        "C1-03:equip:ashguard_mail:item_0004",
+        "C2-01:equip:watchman_blade:item_0007",
+        "C2-01:equip:windstep_boots:item_0002",
+        "C2-01:craft:echo_charm",
+        "C2-01:equip:echo_charm:item_0009",
+        "C2-02:equip:pit_shoulders:item_0010",
+        "C2-02:craft:rail_trousers",
+        "C2-02:equip:rail_trousers:item_0011",
+        "C2-03:craft:signal_belt",
+        "C2-03:equip:signal_belt:item_0012",
+        "C2-03:SkillSlotF:swordsman_whirlwind",
+        "C2-04:craft:pulley_bracelet",
+        "C2-04:equip:pulley_bracelet:item_0013",
+        "C2-04:craft:forge_steel",
+        "C2-04:equip:rail_shoulders:item_0014",
+        "C3-02:SkillSlotG:swordsman_parry",
+        "C3-03:craft:tide_ring",
+        "C3-03:equip:tide_ring:item_0015",
+        "C3-04:ascend:rift_temper",
+        "C4-01:SkillSlotH:swordsman_skyfall",
+        "C4-02:craft:dial_compass",
+        "C4-02:equip:dial_compass:item_0016",
+        "C4-03:craft:reflection_stone",
+        "C4-03:equip:reflection_stone:item_0017",
+        "C4-03:SkillSlotG:swordsman_edge_storm",
+        "C4-04:ascend:moon_temper",
+        "ENDGAME_TRIAL:craft:moon_earring",
+        "ENDGAME_TRIAL:equip:moon_earring:item_0018"
+      ],
+      "checkpoints": [
+        {
+          "trigger": "clear:C1-01",
+          "key": "c1_c01_clear",
+          "level": 2,
+          "xp": 60,
+          "profile": "C7F316C16F51C4A1D42B7F420A5209A31A51D937C2FFE539DAE5AC4A86F7FEC4"
+        },
+        {
+          "trigger": "claim:patrol_report",
+          "key": "c1_q01_patrol_report",
+          "level": 3,
+          "xp": 150,
+          "profile": "55D85365FD083ABE6A59ADC3C7BEBE70B3AD7BD870D35C68BBBCDCFF5706A5FC"
+        },
+        {
+          "trigger": "clear:C1-02",
+          "key": "c1_c02_clear",
+          "level": 4,
+          "xp": 270,
+          "profile": "516D9AA4F4857BC557D3AB670ADC05E805B2FEAE1BF8589D4F2342DE82DB7FFA"
+        },
+        {
+          "trigger": "claim:slope_survey",
+          "key": "c1_q02_slope_survey",
+          "level": 5,
+          "xp": 420,
+          "profile": "251F2EC03B543765B5BF73783BDD9A8DDD67C6D84FE52343C98AE3635579BEED"
+        },
+        {
+          "trigger": "clear:C1-03",
+          "key": "c1_c03_clear",
+          "level": 6,
+          "xp": 610,
+          "profile": "20BC822CE58E572F33C214970D01EDDCE113B1FEDA456C71FE40CB62653FA75C"
+        },
+        {
+          "trigger": "claim:tower_route",
+          "key": "c1_q03_tower_route",
+          "level": 7,
+          "xp": 840,
+          "profile": "5566BD72607062E290E63BE3EA571CFC1BCD1FF05F217AE6ECB091C4BCE2461C"
+        },
+        {
+          "trigger": "claim:tower_briefing",
+          "key": "c1_q04_tower_briefing",
+          "level": 8,
+          "xp": 1180,
+          "profile": "27715E14A113A4CF57617F1EB954E5DA29A15F0CBA91CF2DA05A19B34F195F1C"
+        },
+        {
+          "trigger": "clear:C1-04",
+          "key": "c1_c04_boss",
+          "level": 9,
+          "xp": 1460,
+          "profile": "8D9019286695C4AE9912D801E464C130139F095ADCD1D1CE11A215B0EF902323"
+        },
+        {
+          "trigger": "claim:chapter_close",
+          "key": "c1_q05_chapter_close",
+          "level": 10,
+          "xp": 1880,
+          "profile": "A74EC3046F4D2AE0BC3FB18B39FDD79E541DB559283CB78B81918D271D49144D"
+        },
+        {
+          "trigger": "clear:C2-01",
+          "key": "c2_c01_clear",
+          "level": 13,
+          "xp": 3404,
+          "profile": "DAFA8EF840F5072E32E9B35C059D945F6DE6211B8637FE8663063A044B37AB16"
+        },
+        {
+          "trigger": "claim:mine_signal",
+          "key": "c2_q01_signal",
+          "level": 15,
+          "xp": 4460,
+          "profile": "AC872FD7440CA7E127F4F909C6D6D1B7030DF304D2EB7B1A781C29CBE199CE02"
+        },
+        {
+          "trigger": "clear:C2-02",
+          "key": "c2_c02_clear",
+          "level": 17,
+          "xp": 6090,
+          "profile": "36CD6FF27D15629FEDFB66281BA475427BE6B4869FFFDBD21A5B21AA14A42D75"
+        },
+        {
+          "trigger": "claim:mine_dispatch",
+          "key": "c2_q02_dispatch",
+          "level": 20,
+          "xp": 7252,
+          "profile": "83271236BA2BD8DF7D9EABEA0C446CC9C8CC8E0BC1FC55E88CCC558061DAF10F"
+        },
+        {
+          "trigger": "claim:mine_switch",
+          "key": "c2_q03_switch",
+          "level": 23,
+          "xp": 9035,
+          "profile": "1DFB002720B40AFE1FE735E04DA3268017B30D8DEDF83BB2928CC09261E890EC"
+        },
+        {
+          "trigger": "clear:C2-03",
+          "key": "c2_c03_clear",
+          "level": 26,
+          "xp": 11275,
+          "profile": "65027CC0E280AB88285FA0884075C24EAD6BAC33790B4962CEABACEC93990B50"
+        },
+        {
+          "trigger": "claim:mine_bell",
+          "key": "c2_q04_bell",
+          "level": 30,
+          "xp": 13530,
+          "profile": "45DB068F12C935394746CEF7DD6024870BA68C55FD08FBAA7BFB992CE04C1213"
+        },
+        {
+          "trigger": "clear:C2-04",
+          "key": "c2_c04_boss",
+          "level": 34,
+          "xp": 16630,
+          "profile": "155A6CC7D7FB96DBF80A48A5AC9A35D6D5CBFC03DE5BD512A88F2488831CFB00"
+        },
+        {
+          "trigger": "claim:mine_close",
+          "key": "c2_q05_close",
+          "level": 35,
+          "xp": 17043,
+          "profile": "69C6317CCA255AF9C500C7BF680EA78063C0D0A3A81FA047E4B5E8DFC5B2BCA7"
+        },
+        {
+          "trigger": "clear:C3-01",
+          "key": "c3_c01_clear",
+          "level": 38,
+          "xp": 19623,
+          "profile": "6643ED6C37392CCCA66ED104167C8D2FAFC9C3346F79F716455EBEC6F95DFEEE"
+        },
+        {
+          "trigger": "claim:rift_tide",
+          "key": "c3_q01_tide",
+          "level": 40,
+          "xp": 20823,
+          "profile": "6033D5F4BF94DDC51646EE0F68EEC8659FB3B1EB75EF566BA31D69AF2FA16EAF"
+        },
+        {
+          "trigger": "clear:C3-02",
+          "key": "c3_c02_clear",
+          "level": 43,
+          "xp": 23833,
+          "profile": "2738652C5DA371019B2194862A54951E77B516844452533FB28ABD87DEF7C21E"
+        },
+        {
+          "trigger": "claim:rift_sluice",
+          "key": "c3_q02_sluice",
+          "level": 46,
+          "xp": 25734,
+          "profile": "DE7F1D814138889BB428C44955ADC4B7FC13C26519157366FDCC510D88021929"
+        },
+        {
+          "trigger": "claim:rift_gate",
+          "key": "c3_q03_gate",
+          "level": 50,
+          "xp": 29246,
+          "profile": "288FAE6B63B437E7608C304E9A6F2414D26D02A5235F7E8BD19305D2D51496EA"
+        },
+        {
+          "trigger": "clear:C3-03",
+          "key": "c3_c03_clear",
+          "level": 54,
+          "xp": 33346,
+          "profile": "DBE87DA478346730BB05E66CC6BEED43AFFCC108F033B49AF94913B9B4F494DB"
+        },
+        {
+          "trigger": "claim:rift_record",
+          "key": "c3_q04_record",
+          "level": 58,
+          "xp": 36869,
+          "profile": "B232209B04BA13E977A9476050C4FE592B77EB49E14D24E9AA8096050566DE27"
+        },
+        {
+          "trigger": "clear:C3-04",
+          "key": "c3_c04_boss",
+          "level": 63,
+          "xp": 42769,
+          "profile": "C2111EA9D429D1408A7481AB16810DB8C356757C7FA2A4079514F59428045261"
+        },
+        {
+          "trigger": "claim:rift_close",
+          "key": "c3_q05_close",
+          "level": 65,
+          "xp": 44236,
+          "profile": "4ABA6F5D20DF064AF27D0BE6504B2C26E94D28B63087A37E0C615C053FDC4E2E"
+        },
+        {
+          "trigger": "clear:C4-01",
+          "key": "c4_c01_clear",
+          "level": 67,
+          "xp": 47336,
+          "profile": "BFFFA4A21E7B2CBBB33FB98CAC7F0869EE7ABC03E40B1FE54D3C835E63FC91F3"
+        },
+        {
+          "trigger": "claim:court_dial",
+          "key": "c4_q01_dial",
+          "level": 70,
+          "xp": 49917,
+          "profile": "037226AE30FC87DF92AE4C2112DF13EEA5406CBEA13D2AFDF497F066327BD2E9"
+        },
+        {
+          "trigger": "clear:C4-02",
+          "key": "c4_c02_clear",
+          "level": 72,
+          "xp": 53417,
+          "profile": "E7850DD272249587654EAA71BBEFF2E1A03B2C5D8434E772461B5C2B22E75FBD"
+        },
+        {
+          "trigger": "claim:court_prism",
+          "key": "c4_q02_prism",
+          "level": 76,
+          "xp": 57217,
+          "profile": "4C7A27F7EB2BF9E219846AF61528E94D5CFFC058C9B8752F750B351C4994373D"
+        },
+        {
+          "trigger": "claim:court_beam",
+          "key": "c4_q03_beam",
+          "level": 80,
+          "xp": 62388,
+          "profile": "1FEAE195C924C2ED78A4E2E02304640BBCA75541044F0F99B3A014AB7EEFF650"
+        },
+        {
+          "trigger": "clear:C4-03",
+          "key": "c4_c03_clear",
+          "level": 83,
+          "xp": 66888,
+          "profile": "445378E4F7D0C10451DAE8E4FDE128F9666FC6BA9E2A62B60517136B29FC006C"
+        },
+        {
+          "trigger": "claim:court_map",
+          "key": "c4_q04_map",
+          "level": 84,
+          "xp": 67812,
+          "profile": "90F05646F960D9ABD52DDCC01073B2CAA9522F480D32702EE17E1A56F6DEA035"
+        },
+        {
+          "trigger": "clear:C4-04",
+          "key": "c4_c04_boss",
+          "level": 88,
+          "xp": 74892,
+          "profile": "DC75B9D3192A549092FCE683E572F30927406587AFD259AA163426937D4AD42D"
+        },
+        {
+          "trigger": "claim:court_close",
+          "key": "c4_q05_close",
+          "level": 90,
+          "xp": 76433,
+          "profile": "716DA3AEABBB5451EB1DA081A824265606CA118FA0A30A0BF2D597A3753C7884"
+        }
+      ],
+      "rooms": [
+        {
+          "node": "C1-01",
+          "branch": "",
+          "level": 1,
+          "startXp": 0,
+          "enemies": [
+            "watcher_guard"
+          ],
+          "AttackScale": 1.2,
+          "ticks": 500,
+          "Hp": 76,
+          "MaxHp": 100,
+          "Mp": 100,
+          "MaxMp": 100,
+          "endXp": 60,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 459,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 42
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 3
+            },
+            "hits": {
+              "BasicAttack": 5
+            },
+            "inputSha256": "AD6591E56AC3375E4893AEEE9FBA04AB3A4CBE9A666C91993BA25AB241ACA167",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 1,
+              "ActionStarted": 5,
+              "Swing": 2,
+              "PlayerHurt": 1,
+              "Hit": 5,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "43DECBD820EF4D89A2F3B7927C350AE5CB50371AC53BA17CED2A10043979DFC6"
+          }
+        },
+        {
+          "node": "C1-02",
+          "branch": "",
+          "level": 3,
+          "startXp": 150,
+          "enemies": [
+            "stone_thrower",
+            "stone_thrower"
+          ],
+          "AttackScale": 1.4,
+          "ticks": 935,
+          "Hp": 120,
+          "MaxHp": 120,
+          "Mp": 110,
+          "MaxMp": 110,
+          "endXp": 270,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 873,
+            "depthTicks": 402,
+            "buttonTicks": {
+              "X": 49
+            },
+            "casts": {
+              "BasicAttack": 6,
+              "basic": 3
+            },
+            "hits": {
+              "BasicAttack": 8
+            },
+            "inputSha256": "E0BFFCDAC1CE4C586B89F707792B81D6653CF36BC5B64D996168E2F22C05A867",
+            "eventCounts": {
+              "EnemyWarning": 2,
+              "EnemyAttack": 2,
+              "ActionStarted": 9,
+              "Swing": 6,
+              "Hit": 8,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "9F284EB5EFE6CD2787EA278D7D1376E7694C84B6D91CACDA7E8CA7EBD8CE0E65"
+          }
+        },
+        {
+          "node": "C1-03",
+          "branch": "",
+          "level": 5,
+          "startXp": 420,
+          "enemies": [
+            "watcher_guard",
+            "stone_thrower"
+          ],
+          "AttackScale": 1.8,
+          "ticks": 1135,
+          "Hp": 152.92,
+          "MaxHp": 175,
+          "Mp": 120,
+          "MaxMp": 120,
+          "endXp": 610,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1094,
+            "depthTicks": 389,
+            "buttonTicks": {
+              "X": 49
+            },
+            "casts": {
+              "BasicAttack": 10,
+              "basic": 1
+            },
+            "hits": {
+              "BasicAttack": 7
+            },
+            "inputSha256": "4445EF68DB3271EEAACC0E6F166F71FAFE1F0F015419950252A478B54BB0B8ED",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "EnemyAttack": 4,
+              "ActionStarted": 11,
+              "Swing": 10,
+              "PlayerHurt": 1,
+              "Hit": 7,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "7133AEB3F6894389E0D59368802B0D7EC9F66E6A1B1E5415B10D56B3574A147E"
+          }
+        },
+        {
+          "node": "C1-04",
+          "branch": "",
+          "level": 8,
+          "startXp": 1180,
+          "enemies": [
+            "gatekeeper"
+          ],
+          "AttackScale": 2.5,
+          "ticks": 713,
+          "Hp": 201.08,
+          "MaxHp": 225,
+          "Mp": 150,
+          "MaxMp": 150,
+          "endXp": 1460,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 672,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 67
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 7
+            },
+            "hits": {
+              "BasicAttack": 8
+            },
+            "inputSha256": "E2FEBE99DC497F2A7CFCB0330C6F3638B4C4867168CB66124DC477DCA48830C6",
+            "eventCounts": {
+              "EnemyWarning": 3,
+              "EnemyAttack": 2,
+              "ActionStarted": 9,
+              "Swing": 2,
+              "PlayerHurt": 1,
+              "Hit": 8,
+              "EnteredPhase": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "2E6B1CC0761AAB0DD5EDC500A1B04585C2AA82C4B3FCA2C22170B8B887F40B0C"
+          }
+        },
+        {
+          "node": "C2-01",
+          "branch": "",
+          "level": 10,
+          "startXp": 1880,
+          "enemies": [
+            "mine_shield"
+          ],
+          "AttackScale": 3.3,
+          "ticks": 876,
+          "Hp": 180.35999,
+          "MaxHp": 265,
+          "Mp": 210,
+          "MaxMp": 210,
+          "endXp": 3404,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 835,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "S": 1,
+              "X": 99,
+              "D": 46
+            },
+            "casts": {
+              "Break": 1,
+              "BasicAttack": 3,
+              "basic": 9
+            },
+            "hits": {
+              "Break": 1,
+              "BasicAttack": 5
+            },
+            "inputSha256": "A4C19712853411ACAEC4454CA6BDB329318B827204D3EE04E4AE243C58B24F29",
+            "eventCounts": {
+              "EnemyWarning": 3,
+              "ActionStarted": 13,
+              "Interrupted": 1,
+              "Hit": 6,
+              "Swing": 3,
+              "Blocked": 7,
+              "EnemyAttack": 2,
+              "PlayerHurt": 2,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "54468EFA83DE5B7C8E4757C6C3CE2B2A0499FBB78315B37172C92E44C70E9186"
+          }
+        },
+        {
+          "node": "C2-02",
+          "branch": "",
+          "level": 15,
+          "startXp": 4460,
+          "enemies": [
+            "mine_shield",
+            "mine_slinger"
+          ],
+          "AttackScale": 3.9,
+          "ticks": 1142,
+          "Hp": 209.94,
+          "MaxHp": 330,
+          "Mp": 220,
+          "MaxMp": 220,
+          "endXp": 6090,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1101,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 96,
+              "S": 1,
+              "D": 36
+            },
+            "casts": {
+              "BasicAttack": 3,
+              "basic": 9,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 8,
+              "Break": 1
+            },
+            "inputSha256": "34B4B5A1C0FEA4CB4A2AC2B55B45D38BE758B43B6B901D2E8F8DED69671886BA",
+            "eventCounts": {
+              "EnemyWarning": 5,
+              "EnemyAttack": 4,
+              "PlayerHurt": 3,
+              "ActionStarted": 13,
+              "Swing": 3,
+              "Hit": 9,
+              "EnemyDied": 2,
+              "Interrupted": 1,
+              "Blocked": 4,
+              "RoomCleared": 1
+            },
+            "eventSha256": "C9421C16720169931D6A84F8445B42D5A8E0F2357708DDD9EE8F777585F80DAD"
+          }
+        },
+        {
+          "node": "C2-03",
+          "branch": "C2-A",
+          "level": 23,
+          "startXp": 9035,
+          "enemies": [
+            "mine_shield",
+            "mine_slinger",
+            "mine_shield"
+          ],
+          "AttackScale": 4.8,
+          "ticks": 2241,
+          "Hp": 109.860016,
+          "MaxHp": 390,
+          "Mp": 258,
+          "MaxMp": 258,
+          "endXp": 11275,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 2200,
+            "depthTicks": 45,
+            "buttonTicks": {
+              "X": 186,
+              "S": 1,
+              "D": 36
+            },
+            "casts": {
+              "BasicAttack": 10,
+              "basic": 15,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 11,
+              "Break": 1
+            },
+            "inputSha256": "2562FA9295EAA1A9368CBE609685E16EDA43E484D86922BB606936D3F675FEAD",
+            "eventCounts": {
+              "EnemyWarning": 10,
+              "EnemyAttack": 9,
+              "ActionStarted": 26,
+              "Swing": 10,
+              "Hit": 12,
+              "PlayerHurt": 7,
+              "EnemyDied": 3,
+              "Blocked": 15,
+              "RoomCleared": 1
+            },
+            "eventSha256": "E2B78F3CA430E2E7764627467A352057F284B7DE4942C3229C765B6C06218EC8"
+          }
+        },
+        {
+          "node": "C2-04",
+          "branch": "C2-A",
+          "level": 30,
+          "startXp": 13530,
+          "enemies": [
+            "mine_overseer",
+            "mine_slinger"
+          ],
+          "AttackScale": 6.7,
+          "ticks": 1932,
+          "Hp": 277.07996,
+          "MaxHp": 465,
+          "Mp": 276,
+          "MaxMp": 276,
+          "endXp": 16630,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1891,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 219
+            },
+            "casts": {
+              "BasicAttack": 5,
+              "basic": 23
+            },
+            "hits": {
+              "BasicAttack": 27
+            },
+            "inputSha256": "B7F961824BEB97BA98F8FE121E9F1DACFA392D8549B6035E4141DF0607B8503C",
+            "eventCounts": {
+              "EnemyWarning": 6,
+              "ActionStarted": 28,
+              "Swing": 5,
+              "EnemyAttack": 5,
+              "Hit": 27,
+              "EnemyDied": 2,
+              "PlayerHurt": 3,
+              "EnteredPhase": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "F9B2E129303F3CFC0F12EBBB2F66980FB2ECF5D25E93D0B55CA823A58105B28F"
+          }
+        },
+        {
+          "node": "C3-01",
+          "branch": "",
+          "level": 35,
+          "startXp": 17043,
+          "enemies": [
+            "rift_siphon"
+          ],
+          "AttackScale": 7.3,
+          "ticks": 422,
+          "Hp": 474.55,
+          "MaxHp": 505,
+          "Mp": 289,
+          "MaxMp": 289,
+          "endXp": 19623,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 381,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 52
+            },
+            "casts": {
+              "BasicAttack": 2,
+              "basic": 4
+            },
+            "hits": {
+              "BasicAttack": 6
+            },
+            "inputSha256": "C7020952C411F57037C41E952D78BD6742DC00AC72998F1666ACE37FEC3700E7",
+            "eventCounts": {
+              "ActionStarted": 6,
+              "Swing": 2,
+              "Hit": 6,
+              "EnemyWarning": 1,
+              "EnemyAttack": 1,
+              "PlayerHurt": 1,
+              "MpDrained": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "9FAC85BCBDCF4F8CE46A1A2A9C0B8607E60BC4853981200FB9219647F213BD79"
+          }
+        },
+        {
+          "node": "C3-02",
+          "branch": "",
+          "level": 40,
+          "startXp": 20823,
+          "enemies": [
+            "rift_siphon",
+            "rift_warden"
+          ],
+          "AttackScale": 7.9,
+          "ticks": 837,
+          "Hp": 404.32,
+          "MaxHp": 547,
+          "Mp": 303,
+          "MaxMp": 303,
+          "endXp": 23833,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 796,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 96,
+              "S": 1
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 7,
+              "Break": 1
+            },
+            "hits": {
+              "BasicAttack": 10,
+              "Break": 1
+            },
+            "inputSha256": "8BD4ED37775834DA7B7C9463B587C98AF05D1994AC0B08FB7FE540030BD6739D",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "ActionStarted": 12,
+              "Swing": 4,
+              "Hit": 11,
+              "EnemyAttack": 2,
+              "PlayerHurt": 2,
+              "Interrupted": 1,
+              "EnemyDied": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "0852A284CCA5017A65716FB12B8B16268F821D0EDFDA2D75336F8C8AB9E224C1"
+          }
+        },
+        {
+          "node": "C3-03",
+          "branch": "C3-B",
+          "level": 50,
+          "startXp": 29246,
+          "enemies": [
+            "rift_siphon",
+            "rift_warden",
+            "rift_siphon"
+          ],
+          "AttackScale": 9,
+          "ticks": 1195,
+          "Hp": 487.1,
+          "MaxHp": 635,
+          "Mp": 349,
+          "MaxMp": 349,
+          "endXp": 33346,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1154,
+            "depthTicks": 48,
+            "buttonTicks": {
+              "swordsman_whirlwind": 1,
+              "X": 134,
+              "S": 1
+            },
+            "casts": {
+              "swordsman_whirlwind": 1,
+              "Break": 1,
+              "BasicAttack": 4,
+              "basic": 11
+            },
+            "hits": {
+              "swordsman_whirlwind": 2,
+              "Break": 1,
+              "BasicAttack": 14
+            },
+            "inputSha256": "43F2A3E0F054C97AF101F285B70532B9BC9F9DDA2EB2BC82119DBD241AC878B5",
+            "eventCounts": {
+              "ActionStarted": 17,
+              "EnemyWarning": 6,
+              "Hit": 17,
+              "Interrupted": 1,
+              "Swing": 4,
+              "EnemyDied": 3,
+              "EnemyAttack": 3,
+              "PlayerHurt": 3,
+              "MpDrained": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "2DF983CD32AE2D83A2580F8E13393BFFB1658615B89B0FD70BFC175C5834CE44"
+          }
+        },
+        {
+          "node": "C3-04",
+          "branch": "C3-B",
+          "level": 58,
+          "startXp": 36869,
+          "enemies": [
+            "rift_lockmaster"
+          ],
+          "AttackScale": 11.9,
+          "ticks": 1503,
+          "Hp": 464.40002,
+          "MaxHp": 708,
+          "Mp": 375,
+          "MaxMp": 375,
+          "endXp": 42769,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1462,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 191
+            },
+            "casts": {
+              "BasicAttack": 4,
+              "basic": 20
+            },
+            "hits": {
+              "BasicAttack": 23
+            },
+            "inputSha256": "18748CF02360FD8B2D759ECAA510279D8F46E125A58AA5C844CAECB0E9CAA8A4",
+            "eventCounts": {
+              "ActionStarted": 24,
+              "Swing": 4,
+              "Hit": 23,
+              "EnemyWarning": 4,
+              "EnemyAttack": 3,
+              "PlayerHurt": 3,
+              "MpDrained": 2,
+              "EnteredPhase": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "A83C8EFEE35587320A6B824614820FD19C74C3B6F5BC8B43957635131997D5F1"
+          }
+        },
+        {
+          "node": "C4-01",
+          "branch": "",
+          "level": 65,
+          "startXp": 44236,
+          "enemies": [
+            "court_mirror"
+          ],
+          "AttackScale": 12.7,
+          "ticks": 694,
+          "Hp": 715.84,
+          "MaxHp": 775,
+          "Mp": 400,
+          "MaxMp": 400,
+          "endXp": 47336,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 653,
+            "depthTicks": 0,
+            "buttonTicks": {
+              "X": 69
+            },
+            "casts": {
+              "BasicAttack": 3,
+              "basic": 6
+            },
+            "hits": {
+              "BasicAttack": 7
+            },
+            "inputSha256": "9243DFC1B5303ED3A5DEF4E238E42086ACFC011FEA98D8ADA5FDE7BF8C1A0369",
+            "eventCounts": {
+              "EnemyWarning": 3,
+              "EnemyAttack": 2,
+              "ActionStarted": 9,
+              "Swing": 3,
+              "Hit": 7,
+              "PlayerHurt": 1,
+              "EnemyDied": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "4853A4F3BB801D0605245CB5DC1D82D1974B86FA18E0EC395CDAB615746D3F4E"
+          }
+        },
+        {
+          "node": "C4-02",
+          "branch": "",
+          "level": 70,
+          "startXp": 49917,
+          "enemies": [
+            "court_scribe",
+            "court_mirror"
+          ],
+          "AttackScale": 13.3,
+          "ticks": 862,
+          "Hp": 756.68005,
+          "MaxHp": 875,
+          "Mp": 418,
+          "MaxMp": 418,
+          "endXp": 53417,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 818,
+            "depthTicks": 278,
+            "buttonTicks": {
+              "swordsman_skyfall": 1,
+              "X": 79
+            },
+            "casts": {
+              "swordsman_skyfall": 1,
+              "BasicAttack": 4,
+              "basic": 5
+            },
+            "hits": {
+              "swordsman_skyfall": 1,
+              "BasicAttack": 8
+            },
+            "inputSha256": "0B316CFF71C997AB5019F5AA802A7E7FE88EAE991FD354D868FA51C934313174",
+            "eventCounts": {
+              "EnemyWarning": 4,
+              "ActionStarted": 10,
+              "EnemyAttack": 4,
+              "Hit": 9,
+              "Swing": 4,
+              "EnemyDied": 2,
+              "PlayerHurt": 2,
+              "RoomCleared": 1
+            },
+            "eventSha256": "AA60B471D55EA2D0357231F9523924752351170BF431BD1A381D1A1217E1D9FF"
+          }
+        },
+        {
+          "node": "C4-03",
+          "branch": "C4-A",
+          "level": 80,
+          "startXp": 62388,
+          "enemies": [
+            "court_mirror",
+            "court_scribe",
+            "court_mirror"
+          ],
+          "AttackScale": 14.4,
+          "ticks": 1898,
+          "Hp": 562.8802,
+          "MaxHp": 977,
+          "Mp": 493,
+          "MaxMp": 493,
+          "endXp": 66888,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 1857,
+            "depthTicks": 163,
+            "buttonTicks": {
+              "swordsman_edge_storm": 1,
+              "X": 157
+            },
+            "casts": {
+              "swordsman_edge_storm": 1,
+              "BasicAttack": 10,
+              "basic": 9
+            },
+            "hits": {
+              "swordsman_edge_storm": 3,
+              "BasicAttack": 14
+            },
+            "inputSha256": "653B8E6B890F41B5DF5DF72931BC4FE4AFEDCBE2A0D21CA3CD290E219C2E14DF",
+            "eventCounts": {
+              "EnemyWarning": 11,
+              "EnemyAttack": 10,
+              "ActionStarted": 20,
+              "Hit": 17,
+              "Swing": 10,
+              "PlayerHurt": 7,
+              "EnemyDied": 3,
+              "RoomCleared": 1
+            },
+            "eventSha256": "FA988576D068D84FF4FE59B20B7FC8801F1E5CC50B32375A7502D619721A8727"
+          }
+        },
+        {
+          "node": "C4-04",
+          "branch": "C4-A",
+          "level": 84,
+          "startXp": 67812,
+          "enemies": [
+            "court_keeper",
+            "court_scribe"
+          ],
+          "AttackScale": 17.8,
+          "ticks": 2559,
+          "Hp": 670.9999,
+          "MaxHp": 1019,
+          "Mp": 510,
+          "MaxMp": 510,
+          "endXp": 74892,
+          "result": "RoomCleared",
+          "won": true,
+          "trace": {
+            "moveTicks": 2518,
+            "depthTicks": 1626,
+            "buttonTicks": {
+              "S": 1,
+              "X": 313
+            },
+            "casts": {
+              "Break": 1,
+              "BasicAttack": 6,
+              "basic": 32
+            },
+            "hits": {
+              "Break": 1,
+              "BasicAttack": 38
+            },
+            "inputSha256": "ED0A5F0BF978D0662436510B519A00523A5BAB07F6E0985C57B56491D2E8C352",
+            "eventCounts": {
+              "EnemyWarning": 8,
+              "ActionStarted": 39,
+              "Interrupted": 1,
+              "Hit": 39,
+              "Swing": 6,
+              "EnemyAttack": 6,
+              "PlayerHurt": 4,
+              "EnemyDied": 2,
+              "EnteredPhase": 1,
+              "RoomCleared": 1
+            },
+            "eventSha256": "1EF0CA5FA0145B154CB600E6631E2556CD0DF1751F180B9E907886CEA804895C"
+          }
+        },
+        {
+          "node": "ENDGAME_TRIAL",
+          "PresetId": "build_c",
+          "EquippedSkills": [
+            "swordsman_whirlwind",
+            "swordsman_edge_storm",
+            "swordsman_skyfall"
+          ],
+          "gear": {
+            "weapon": "watchman_blade",
+            "top": "ashguard_mail",
+            "shoulder": "rail_shoulders",
+            "bottom": "rail_trousers",
+            "belt": "signal_belt",
+            "boots": "windstep_boots",
+            "bracelet": "pulley_bracelet",
+            "necklace": "echo_charm",
+            "ring": "tide_ring",
+            "sub_equipment": "dial_compass",
+            "magic_stone": "reflection_stone",
+            "earring": "moon_earring"
+          },
+          "ticks": 2111,
+          "Hp": 66,
+          "Mp": 100,
+          "BossHp": 0,
+          "result": "Cleared",
+          "ending": "PendingReview",
+          "trace": {
+            "moveTicks": 127,
+            "depthTicks": 156,
+            "buttonTicks": {
+              "X": 17,
+              "S": 1
+            },
+            "casts": {},
+            "hits": {},
+            "inputSha256": "E4941C4A21BB9CFE46697083F97121FDE451CC4D53704ECB421B617BEA4BC60C",
+            "eventCounts": {
+              "Cue": 6,
+              "Open": 6,
+              "Beat": 4,
+              "Hurt": 1,
+              "Interrupt": 1,
+              "Fold": 4,
+              "Victory": 1
+            },
+            "eventSha256": "A8747247160EC8542760F3BB5E53F262234239DBD57B83004BC31BBBC6E21DD4"
+          }
+        }
+      ],
+      "balance": [
+        {
+          "boss": "C2-04",
+          "recommended": {
+            "attackScale": 6.7,
+            "firstX": 80.399994,
+            "ticks": 1932,
+            "hp": 277.07996,
+            "item": "rail_shoulders",
+            "rank": 0,
+            "common": "watchman_blade,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,echo_charm"
+          },
+          "lower": {
+            "attackScale": 5.5,
+            "firstX": 66,
+            "ticks": 2291,
+            "hp": 214.43996,
+            "item": "pit_shoulders",
+            "rank": 0,
+            "common": "watchman_blade,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,echo_charm"
+          },
+          "firstXGainPercent": 21.82,
+          "inSuggestedRange": true,
+          "savedTicks": 359
+        },
+        {
+          "boss": "C3-04",
+          "recommended": {
+            "attackScale": 11.9,
+            "firstX": 142.79999,
+            "ticks": 1503,
+            "hp": 464.40002,
+            "item": "rail_shoulders",
+            "rank": 1,
+            "common": "watchman_blade,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,echo_charm,tide_ring"
+          },
+          "lower": {
+            "attackScale": 9.9,
+            "firstX": 118.799995,
+            "ticks": 2031,
+            "hp": 339.12,
+            "item": "rail_shoulders",
+            "rank": 0,
+            "common": "watchman_blade,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,echo_charm,tide_ring"
+          },
+          "firstXGainPercent": 20.2,
+          "inSuggestedRange": true,
+          "savedTicks": 528
+        },
+        {
+          "boss": "C4-04",
+          "recommended": {
+            "attackScale": 17.8,
+            "firstX": 213.59999,
+            "ticks": 2559,
+            "hp": 670.9999,
+            "item": "rail_shoulders",
+            "rank": 2,
+            "common": "watchman_blade,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,echo_charm,tide_ring,dial_compass,reflection_stone"
+          },
+          "lower": {
+            "attackScale": 14.8,
+            "firstX": 177.6,
+            "ticks": 3109,
+            "hp": 568.33997,
+            "item": "rail_shoulders",
+            "rank": 1,
+            "common": "watchman_blade,ashguard_mail,rail_trousers,signal_belt,windstep_boots,pulley_bracelet,echo_charm,tide_ring,dial_compass,reflection_stone"
+          },
+          "firstXGainPercent": 20.27,
+          "inSuggestedRange": true,
+          "savedTicks": 550
+        }
+      ],
+      "retryProbes": [
+        {
+          "node": "C2-03",
+          "input": "idle",
+          "ticks": 1543,
+          "defeat": {
+            "moveTicks": 0,
+            "depthTicks": 0,
+            "buttonTicks": {},
+            "casts": {},
+            "hits": {},
+            "inputSha256": "F805507DF0E68674C10495BE92E1B7828B4C3DDA605CC24F450A81668D213F00",
+            "eventCounts": {
+              "EnemyWarning": 12,
+              "EnemyAttack": 11,
+              "PlayerHurt": 11,
+              "Defeated": 1
+            },
+            "eventSha256": "E2523667462F3F76606D8A6BE74F98F8DC3D2FBFDE7E4CCDD7143C596D6063E3"
+          },
+          "saveUnchanged": true,
+          "fullReset": true
+        }
+      ],
+      "lowerRun": {
+        "node": "ENDGAME_TRIAL",
+        "failure": null,
+        "ticks": 22992,
+        "cleared": true
+      }
+    }
+  ],
+  "inputsSha256": "809dfd031744d61f545a8150659f0d1813f8ae5749bdd69d20ffcaad12cef9d9"
+}

@@ -1,0 +1,67 @@
+{
+  "version": "v01",
+  "status": "candidate",
+  "size": [
+    1194,
+    672
+  ],
+  "art_grid": [
+    597,
+    336
+  ],
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filter": "Point",
+  "order": "back-to-front, behind actors",
+  "variants": {
+    "battle_mountain": {
+      "layers": [
+        "00_sunset",
+        "01_peaks",
+        "02_switchback",
+        "04_sandstone",
+        "05_copse",
+        "06_ribbon_tree",
+        "07a_drill",
+        "08_moss",
+        "09_ledge",
+        "10_wall"
+      ],
+      "sha256": "b6bd6ed3f11792403b0d5b1e4fc41aa00b905b60aa599aa77862bdb01431a3f4"
+    },
+    "battle_mountain_pair": {
+      "layers": [
+        "00_sunset",
+        "01_peaks",
+        "02_switchback",
+        "04_sandstone",
+        "05_copse",
+        "06_ribbon_tree",
+        "07b_sling",
+        "08_moss",
+        "09_ledge",
+        "10_wall"
+      ],
+      "sha256": "c15abff8df95d4815d68ef50597deee378530b3e9e35b3151286dd126a715e8b"
+    },
+    "battle_mountain_sentry": {
+      "layers": [
+        "00_sunset",
+        "01_peaks",
+        "02_switchback",
+        "03_sentry_bridge",
+        "04_sandstone",
+        "05_copse",
+        "06_ribbon_tree",
+        "07c_standards",
+        "08_moss",
+        "09_ledge",
+        "10_wall"
+      ],
+      "sha256": "5d8d9781ea40f6f0fd0e2e6d5eabe00e3710cdbf6046132890c4efb0f6fdc0bb"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+priority,skill_id,name,kind,segments,event_types,notes
+P1,swordsman_uppercut,上挑,active,3,hitbox,近身抬升；候选动作
+P1,swordsman_triple_slash,三段斩,active,4,lunge|hitbox,三次连续斩击
+P1,swordsman_silver_airdrop,银光落刃,active,3,hitbox|vfx,落点圆形判定
+P1,swordsman_block,格挡,active,3,sfx,防御仅由正面持守段处理；与回风守分开
+P2,swordsman_air_combo,空中连斩,active,4,hitbox,空之连刃；空中门槛和落地收招
+P2,swordsman_backstep_slash,后跳斩,active,3,lunge|hitbox,后跳后反打
+P1,swordsman_thrust,连突刺,active,3,hitbox,窄直线多段
+P1,swordsman_ghost_slash,鬼斩,active,3,hitbox|vfx,蓄力横斩
+P1,swordsman_moon_slash,月光斩,active,4,hitbox|vfx,横扫接月形上弧
+P2,swordsman_wave_grab,裂波斩,active,4,hitbox,试探命中且可控才附带旋转；免疫不抓取
+P2,swordsman_ground_wave,地裂·波动剑,active,3,projectile,脱手波独立碰撞；本体不重复命中
+P2,swordsman_crash_strike,崩山击,active,4,lunge|hitbox|vfx,跳起下砸
+P2,swordsman_kazan_field,刀魂之卡赞,buff,3,vfx,落地领域仅给占位状态；退出或重置清除
+P2,swordsman_cross_cut,十字刃,active,4,hitbox|vfx,十字斩；水平接竖切
+P2,swordsman_soul_grip,嗜魂之手,active,4,hitbox|vfx,跨职候选；未取得资格或不可抓取时不触发喷发

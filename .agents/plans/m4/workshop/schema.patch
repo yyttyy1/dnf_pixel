@@ -1,0 +1,36 @@
+diff --git a/Assets/Scripts/Combat/CombatConfig.cs b/Assets/Scripts/Combat/CombatConfig.cs
+--- a/Assets/Scripts/Combat/CombatConfig.cs
++++ b/Assets/Scripts/Combat/CombatConfig.cs
+@@ -15,6 +15,8 @@
+         public ItemDefinition[] items;
+         public RecipeDefinition[] recipes;
+         public ModifierDefinition[] modifiers;
++        public FirstClearDefinition[] firstClears;
++        public AscensionDefinition[] ascensions;
+         public DropTableEntry[] dropTable;
+         public DungeonRoomDefinition[] dungeons;
+         public EnhancementDefinition[] enhancements;
+@@ -154,6 +156,23 @@
+     }
+ 
+     [Serializable]
++    public sealed class FirstClearDefinition
++    {
++        public string nodeId, rewardId;
++        public MaterialCostData[] grants;
++        public string[] blueprints;
++        public int optionalPool;
++    }
++
++    [Serializable]
++    public sealed class AscensionDefinition
++    {
++        public string id, item, name, unlockFlag;
++        public int fromRank, toRank, requiredLevel, attackDelta;
++        public MaterialCostData[] materialCosts;
++    }
++
++    [Serializable]
+     public sealed class ModifierDefinition
+     {
+         public string id, trigger, condition, operation;

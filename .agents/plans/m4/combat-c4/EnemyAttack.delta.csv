@@ -1,0 +1,6 @@
+EnemyId,Id,Name,Shape,WarningMs,ActiveMs,RecoveryMs,Damage,RangeX,RangeDepth,Speed,Interruptible,Phase,WallStun,Note
+court_mirror,court_glint,映月,circle,830,75,960,68,156,70,0,0,1,0,锁定玩家落点；倒影无投影且一触即灭
+court_scribe,court_script,双列复写,court_wall,1200,75,1150,62,24,56,0,1,1,0,亮边间是缺口；落墙时命中一次
+court_keeper,court_arc,分昼弧,arc,1050,75,720,118,224,104,0,0,1,0,锁定朝向的前半椭圆；背后或纵深可避
+court_keeper,court_drain,漏刻汲能,circle,1350,75,960,82,254,102,0,1,1,0,锁定脚下；破势可断；正挡或离圈均不扣蓝
+court_keeper,court_seal,封时镜,court_wall,1050,75,1920,94,24,56,0,0,1,0,RangeDepth 表示亮边宽度；RecoveryMs 为每三招的核心暴露时长

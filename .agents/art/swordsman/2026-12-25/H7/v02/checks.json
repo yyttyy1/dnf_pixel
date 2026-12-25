@@ -1,0 +1,108 @@
+{
+  "python": "3.13.2",
+  "Pillow": "13.0.0",
+  "files": {
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    ".agents/art/swordsman/2026-12-25/H7/pixel/315.png": "11342de17b5e12b5cb55f5e83521aaa4f1fa5794817cc8ada842ddce519b2cb4",
+    ".agents/art/swordsman/2026-12-25/H7/poses/anchors.json": "650b6975d77889cca9b641cc84d87dcda98544e1ef85bd9c0880c66275f39fa4",
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/timing.csv": "2192f0a466f8ad8011fc5ce96f81ddb859ba85cee19f9855f3390be5b2ecef94",
+    ".agents/art/swordsman/2026-12-25/H1/palette.csv": "6ab94616d19d16cee65faf3bfb53eb7b2064906e3054edb7dfa616ce9eabb8cb",
+    ".agents/art/swordsman/2026-12-25/H1/measurements.json": "c462f7ab2cf69ced4225345f5161616c694eb3d8789105b9d9cb5eb94f3127e9",
+    ".agents/art/swordsman/2026-12-25/basic-v1/identity/head.png": "1c41ce8dfa82221f97d33443572342f364b94e2d60f97748797af81d47b19c0d",
+    ".agents/art/swordsman/2026-12-25/basic-v1/identity/face-base.png": "183c99b24ef4c2f44d6c258cd0f441f597ff78f20f4f79b56671ab47b0407c10",
+    ".agents/art/swordsman/2026-12-25/basic-v1/identity/expression.png": "0a3fc8ead522dc85c1671b00ab197621fbdcb114a73fb91ef5c31932a12436a6",
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/model/v03/calibration.json": "6f06bf5dc3f808ea655b30561df2fe855d1d618ba7e6fa8f45fc448213436a16",
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/pose.py": "31c4e0936b263702a215db3e0fc42231a52d3ea71471e7eff1fe4ef4e61a540b",
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/rig-check.json": "88edec6ce70da14f2b9a560a5f8b5d5b2b10d550bf092681868dbeb452463da9",
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/checks.json": "9d517dfa7cac86c313423a18210f7922e46dfb9dae063784df08572868a68950",
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/315.png": "39f12d0b2189def15c9aa9208c6a260a852f5bd63d535118ea5a682221ebbe2a"
+  },
+  "parts": {
+    "Head": {
+      "full_px": 2298,
+      "visible_px": 2177,
+      "hidden_px": 121,
+      "bbox_exclusive": [
+        108,
+        67,
+        165,
+        122
+      ]
+    },
+    "Expression": {
+      "full_px": 121,
+      "visible_px": 121,
+      "hidden_px": 0,
+      "bbox_exclusive": [
+        146,
+        100,
+        158,
+        118
+      ]
+    },
+    "UpperBody": {
+      "full_px": 831,
+      "visible_px": 659,
+      "hidden_px": 172,
+      "bbox_exclusive": [
+        118,
+        116,
+        161,
+        143
+      ]
+    },
+    "LowerBody": {
+      "full_px": 1036,
+      "visible_px": 1036,
+      "hidden_px": 0,
+      "bbox_exclusive": [
+        112,
+        140,
+        156,
+        180
+      ]
+    },
+    "Weapon": {
+      "full_px": 250,
+      "visible_px": 197,
+      "hidden_px": 53,
+      "bbox_exclusive": [
+        137,
+        131,
+        194,
+        139
+      ]
+    }
+  },
+  "whole_bbox_exclusive": [
+    108,
+    67,
+    194,
+    180
+  ],
+  "combined_opaque_px": 4190,
+  "alpha_levels": [
+    0,
+    255
+  ],
+  "holes_px": 0,
+  "native_colors": 52,
+  "recomposite_delta_px": 0,
+  "weapon_continuous_y135": [
+    139,
+    193
+  ],
+  "saved_pngs": {
+    "pixel/315.png": "882f890bbac5075bdf965629db8a831a834c9dfa4f7d5869ca68de2602cbeb2a",
+    "pixel/Expression.png": "d42b6be85fd391560eba5dd2689b55b3786069ae6660ff48a7c6941e2644255f",
+    "pixel/Head.png": "5a8a99fae676ca0487d5d4563c857843759b2f352564b761c4d847bf8626f453",
+    "pixel/LowerBody.png": "4b8f40e9e217055b1e2f780febba9703905ec93818004cfb4a4cfae61d1235e9",
+    "pixel/masks/Expression.png": "f418f5c23ed7035dd9ff42f992ffaa4a3af62ccbf3b6cc37ed86f0015881ae2a",
+    "pixel/masks/Head.png": "35867569968a51303d0b4c989905c66ac5914e9a9b5fc267b3d5f8e2fe23d2eb",
+    "pixel/masks/LowerBody.png": "4e6cbd79580667aaad834b3a9ecb4941b9e1a98d767a5aef38d257cdf21578ec",
+    "pixel/masks/UpperBody.png": "8fad53f6dfb406e8b334c8c2afc7188189bc299125a7ff6bd31593181d86986f",
+    "pixel/masks/Weapon.png": "5ee13dfb1a1b99e77a57fca30a1445d173bf4757c5a8c91353a861164e520a54",
+    "pixel/UpperBody.png": "a65851a5a98c556fa7586d75ee780970635460731a71758ae7ab941faf477691",
+    "pixel/Weapon.png": "e599e8bb8df8023fb96864f71502aa7c7f75a345fecc13657b9ae0603d017919"
+  }
+}

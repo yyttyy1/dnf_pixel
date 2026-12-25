@@ -1,0 +1,184 @@
+namespace DnfPixel.Adventure
+{
+    using System.Collections.Generic;
+
+    public sealed partial class M4Game
+    {
+        string gearSlot = "weapon";
+        int gearIndex;
+
+        void GearOverview()
+        {
+            var p = game.P;
+            var current = CombatBuildFactory.ActivePreset(p);
+            var catalog = game.Service.Catalog;
+            Panel(48,120,1180,480);
+            if (Button(66,133,110,"返回")) { tab = page = 0; return; }
+            int count = config.equipmentSlots.Count(s => !string.IsNullOrEmpty(current.Get(s.slot)));
+            Label(194,136,205,$"装备  {count}/{config.equipmentSlots.Length}",title);
+            Label(410,136,225,$"背包  {p.inventory.Count}/{p.inventoryCapacity}");
+            int x = 1214 - p.presets.Count * 190;
+            foreach (var preset in p.presets)
+            {
+                bool active = preset.id == current.id;
+                if (Button(x,133,180,preset.name,active) && !active)
+                {
+                    var result = game.Service.SwitchPreset(preset.id);
+                    game.Message = result.Message;
+                    if (result.Ok) gearIndex = 0;
+                    return;
+                }
+                x += 190;
+            }
+
+            // Each column holds six buttons and two group headings in table order.
+            int Group(int left, int y, string group, string name)
+            {
+                Label(left+4,y,258,name,small,30);
+                y += 32;
+                foreach (var row in config.equipmentSlots.Where(s => s.group == group))
+                {
+                    var worn = CombatBuildFactory.Find(p,current.Get(row.slot));
+                    string state = worn != null ? catalog.Item(worn.itemId).name : GearEmpty(p,row);
+                    bool selected = row.slot == gearSlot;
+                    if (Button(left,y,266,row.name + "   " + state,selected) && !selected)
+                    { gearSlot = row.slot; gearIndex = 0; }
+                    y += 56;
+                }
+                return y;
+            }
+            Group(66,Group(66,189,"weapon","武器"),"armor","防具");
+            Group(344,Group(344,189,"jewelry","首饰"),"special","特殊装备");
+
+            var slot = config.equipmentSlots.First(s => s.slot == gearSlot);
+            var equipped = CombatBuildFactory.Find(p,current.Get(gearSlot));
+            var candidates = p.inventory.Where(i => i != equipped &&
+                EquipmentPreset.Canonical(catalog.Item(i.itemId).slot) == gearSlot).ToArray();
+            gearIndex = Math.Min(gearIndex,Math.Max(0,candidates.Length-1));
+            string position = candidates.Length == 0 ? "无候选" : $"候选  {gearIndex+1}/{candidates.Length}";
+            Label(640,198,300,slot.name + "   /   " + position);
+            if (candidates.Length > 1)
+            {
+                if (Button(958,194,118,"上一件")) { gearIndex = (gearIndex+candidates.Length-1)%candidates.Length; return; }
+                if (Button(1086,194,118,"下一件")) { gearIndex = (gearIndex+1)%candidates.Length; return; }
+            }
+            var candidate = candidates.Length == 0 ? null : candidates[gearIndex];
+            GearCard(640,"当前",equipped,GearEmpty(p,slot));
+            GearCard(928,"候选",candidate,"暂无同槽装备");
+            if (equipped != null && Button(640,533,270,"卸下当前"))
+            {
+                var result = game.Service.Unequip(gearSlot);
+                game.Message = result.Message;
+                if (result.Ok) gearIndex = p.inventory.TakeWhile(i => i != equipped)
+                    .Count(i => EquipmentPreset.Canonical(catalog.Item(i.itemId).slot) == gearSlot);
+                return;
+            }
+            if (candidate == null)
+            {
+                Label(640,437,560,"选择左侧槽位，查看背包中的同槽装备。",small,82);
+                return;
+            }
+            if (catalog.CheckEquipment(p,catalog.Item(candidate.itemId),gearSlot,out string reason) != ProgressionCode.Ok)
+            {
+                Label(640,437,560,"暂不能装备：" + reason,small,82);
+                return;
+            }
+            Label(640,437,564,"预设变化   " + GearChange(candidate),small,82);
+            if (Button(928,533,276,"装备候选",true))
+            {
+                var result = game.Service.Equip(candidate.instanceId,gearSlot);
+                game.Message = result.Message;
+                if (result.Ok) gearIndex = 0;
+            }
+        }
+
+        static string GearEmpty(GameProfile p, EquipmentSlotData row)
+        {
+            if (p.level < row.level) return $"Lv.{row.level} 开放";
+            if (!string.IsNullOrEmpty(row.unlock) && !p.unlockedFeatures.Contains(row.unlock) &&
+                !(row.slot == "necklace" && p.unlockedFeatures.Contains("equipment.necklace"))) return "未解锁";
+            return "空位";
+        }
+
+        static string GearSigned(float value) => value.ToString("+0.##;-0.##;0");
+
+        void GearCard(int x, string kind, ItemInstance item, string empty)
+        {
+            if (item == null) { Label(x,255,276,kind + "   " + empty,small,34); return; }
+            var p = game.P;
+            var catalog = game.Service.Catalog;
+            var def = catalog.Item(item.itemId);
+            string enhanced = item.enhancement > 0 ? $"   强化 +{item.enhancement}" : "";
+            Label(x,255,276,$"{kind}  #{p.inventory.IndexOf(item)+1}  {def.name}",small,34);
+            Label(x,293,276,$"需求 Lv.{def.requiredLevel}   {item.rank} 阶" + enhanced,small,32);
+            float attack = catalog.AscensionAttack(p,item);
+            if (def.slot == "weapon")
+                for (int i = 0; i < item.enhancement; i++) attack += catalog.Enhancement(i).attackBonus;
+            var stats = new List<string>();
+            foreach (var stat in def.baseStats ?? Array.Empty<StatModifierData>())
+            {
+                if (stat.stat == "Attack") attack += stat.value;
+                else if (stat.stat == "MaxHp") stats.Add("生命 " + GearSigned(stat.value));
+                else if (stat.stat == "MaxMp") stats.Add("蓝量 " + GearSigned(stat.value));
+                else if (stat.stat == "Defense") stats.Add("减伤 " + GearSigned(stat.value) + "%");
+            }
+            if (attack != 0) stats.Insert(0,"攻击 " + GearSigned(attack));
+            Label(x,331,276,stats.Count > 0 ? string.Join("   ",stats) : "无基础属性",body,36);
+            var effects = def.effectIds ?? Array.Empty<string>();
+            Label(x,371,276,effects.Length == 0 ? "无附加效果" :
+                string.Join("\n",effects.Select(id => GearEffect(catalog.Modifier(id)))),small,62);
+        }
+
+        static string GearEffect(ModifierDefinition m)
+        {
+            string n = Math.Min(Math.Max(0,m.value),Math.Max(0,m.cap)).ToString("0.##");
+            switch (m.operation)
+            {
+                case "RestoreMp":
+                    string condition = string.IsNullOrEmpty(m.condition) ? "" :
+                        "生命 ≥ " + m.condition.Substring("HpAbove:".Length) + "% 时\n";
+                    return condition + "普攻命中回蓝 +" + n;
+                case "RefundCooldownMs": return "追斩命中减冷却 " + n + "ms";
+                case "EmpowerNextBreakPercent": return "精挡后下次破势 +" + n + "%";
+                case "DamageTakenPercent": return "受到伤害 +" + n + "%";
+                case "CooldownReductionPercent": return "技能冷却 -" + n + "%";
+                default: return m.id;
+            }
+        }
+
+        // Commits replace GameProfile. Reuse the same read-only comparison across IMGUI passes.
+        GameProfile gearProfile;
+        string gearPreviewId, gearSummary;
+        string GearChange(ItemInstance candidate)
+        {
+            var p = game.P;
+            if (gearProfile == p && gearPreviewId == candidate.instanceId) return gearSummary;
+            var preview = p.Clone();
+            CombatBuildFactory.ActivePreset(preview).Set(gearSlot,candidate.instanceId);
+            var before = game.Service.CreateBuild();
+            var after = new CombatBuildFactory(game.Service.Catalog).Create(preview);
+            var stats = new List<string>();
+            var effects = new List<string>();
+            void Add(List<string> line, string label, float delta, string unit = "")
+            {
+                if (Math.Abs(delta) > .001f) line.Add(label + " " + GearSigned(delta) + unit);
+            }
+            Add(stats,"攻击",(after.attackScale-before.attackScale)*Math.Max(1,config.progression[0].baseAttack));
+            Add(stats,"生命",after.maxHp-before.maxHp);
+            Add(stats,"蓝量",after.maxMp-before.maxMp);
+            Add(stats,"减伤",after.damageReductionPercent-before.damageReductionPercent,"百分点");
+            Add(effects,"受到伤害",after.damageTakenPercent-before.damageTakenPercent,"百分点");
+            Add(effects,"技能冷却",(after.cooldownScale-before.cooldownScale)*100,"百分点");
+            Add(effects,"普攻回蓝",after.basicHitMpBonus-before.basicHitMpBonus);
+            float hp = Math.Max(before.highHpThresholdPercent,after.highHpThresholdPercent);
+            Add(effects,$"生命≥{hp:0.##}% 普攻回蓝",after.basicHitHighHpBonus-before.basicHitHighHpBonus);
+            Add(effects,"追斩返还",after.chaseHitCooldownRefundMs-before.chaseHitCooldownRefundMs,"ms");
+            Add(effects,"精挡后破势",after.perfectBlockBreakBonusPercent-before.perfectBlockBreakBonusPercent,"百分点");
+            gearSummary = stats.Count > 0 ? string.Join("   ",stats) : "属性不变";
+            gearSummary += "\n" + (effects.Count > 0 ? string.Join("   ",effects) : "效果不变");
+            gearProfile = p;
+            gearPreviewId = candidate.instanceId;
+            return gearSummary;
+        }
+    }
+}

@@ -1,0 +1,196 @@
+diff --git a/Assets/Scripts/Progression/ProgressionCatalog.cs b/Assets/Scripts/Progression/ProgressionCatalog.cs
+--- a/Assets/Scripts/Progression/ProgressionCatalog.cs
++++ b/Assets/Scripts/Progression/ProgressionCatalog.cs
+@@ -101,10 +101,47 @@
+ 
+         public void ValidateProgress(GameProfile profile)
+         {
++            foreach (var item in profile.inventory)
++                if (item.rank != 0) AscensionAttack(profile, item);
+             int threshold = Level(profile.level).expToNext;
+             if (profile.experience < 0 || (threshold == 0 ? profile.experience != 0 : profile.experience >= threshold))
+                 throw new ArgumentException($"Invalid experience at level {profile.level}");
+             foreach (var preset in profile.presets) ValidatePreset(profile, preset);
++        }
++
++        // 勘察补领的 RewardId 只说明已领经验。实战图纸只由对应节点的 clear 标志证明。
++        public bool HasBlueprint(GameProfile profile, string flag)
++        {
++            if (string.IsNullOrEmpty(flag)) return true;
++            foreach (var row in Config.firstClears ?? Array.Empty<FirstClearDefinition>())
++                if (Array.IndexOf(row.blueprints ?? Array.Empty<string>(), flag) >= 0)
++                    return profile.world.worldFlags.Contains("clear:" + row.nodeId);
++            foreach (var level in Config.progression)
++                if (Array.IndexOf(level.unlocks ?? Array.Empty<string>(), flag) >= 0)
++                    return profile.level >= level.level && profile.unlockedFeatures.Contains(flag);
++            return false;
++        }
++
++        public AscensionDefinition Ascension(string id)
++        {
++            foreach (var row in Config.ascensions ?? Array.Empty<AscensionDefinition>())
++                if (row.id == id) return row;
++            throw new ArgumentException("未知升阶工艺：" + id);
++        }
++
++        internal int AscensionAttack(GameProfile profile, ItemInstance item)
++        {
++            int bonus = 0;
++            for (int rank = 0; rank < item.rank; rank++)
++            {
++                var step = Array.Find(Config.ascensions ?? Array.Empty<AscensionDefinition>(),
++                    row => row.item == item.itemId && row.fromRank == rank);
++                if (step == null || step.toRank != rank + 1 || profile.level < step.requiredLevel ||
++                    !HasBlueprint(profile, step.unlockFlag))
++                    throw new ArgumentException("装备阶数与进度不符：" + item.instanceId);
++                bonus = checked(bonus + step.attackDelta);
++            }
++            return bonus;
+         }
+ 
+         public ItemDefinition Item(string id)
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -135,20 +135,14 @@
+ 
+         public ProgressionResult Craft(string recipeId, string requestId)
+         {
+-            if (string.IsNullOrEmpty(requestId)) return Result(ProgressionCode.InvalidSlot, "制作请求缺少请求号");
+-            if (Processed(Profile, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复制作请求已忽略");
+-            RecipeDefinition recipe;
+-            try { recipe = catalog.Recipe(recipeId); }
+-            catch { return Result(ProgressionCode.NotFound, "配方不存在"); }
+-            if (catalog.Config == null) return Result(ProgressionCode.NotFound, "配置缺失");
+-            if (!recipe.repeatable && RecipeCrafted(Profile, recipeId))
+-                return Result(ProgressionCode.AlreadyCrafted, "该图纸已经制作过");
++            if (string.IsNullOrWhiteSpace(requestId)) return Result(ProgressionCode.InvalidSlot, "制作请求缺少请求号");
+             return Commit(candidate => {
++                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复制作请求已忽略");
++                var recipe = catalog.Recipe(recipeId);
+                 if (!recipe.repeatable && RecipeCrafted(candidate, recipeId))
+                     return Result(ProgressionCode.AlreadyCrafted, "该图纸已经制作过");
+-                if (!string.IsNullOrEmpty(recipe.unlockFlag) &&
+-                    !candidate.unlockedFeatures.Contains(recipe.unlockFlag))
+-                    return Result(ProgressionCode.Locked, "等级尚未解锁该配方");
++                if (!catalog.HasBlueprint(candidate, recipe.unlockFlag))
++                    return Result(ProgressionCode.Locked, "尚未解锁该配方");
+                 if (!HasMaterials(candidate, recipe.materialCosts) || candidate.gold < recipe.goldCost)
+                     return Result(ProgressionCode.MaterialsInsufficient, "材料不足，未扣除任何资源");
+                 if (candidate.inventory.Count >= candidate.inventoryCapacity)
+@@ -156,6 +150,9 @@
+                 var definition = catalog.Item(recipe.outputItem);
+                 if (candidate.level < definition.requiredLevel)
+                     return Result(ProgressionCode.LevelTooLow, $"需要 Lv.{definition.requiredLevel}");
++                if ((recipe.repeatable || candidate.inventory.Exists(i => i.itemId == recipe.outputItem)) &&
++                    !CanSpendSurplus(candidate, recipe.materialCosts))
++                    return Result(ProgressionCode.MaterialsInsufficient, "剩余材料已为其他工坊配方预留");
+                 Consume(candidate, recipe.materialCosts, recipe.goldCost);
+                 var item = CreateInstance(candidate, recipe.outputItem);
+                 candidate.recipes.Add(new RecipeMark { recipeId = recipe.id, outputInstanceId = item.instanceId });
+@@ -167,11 +164,69 @@
+             });
+         }
+ 
++        public ProgressionResult Ascend(string instanceId, string stepId, string requestId)
++        {
++            if (string.IsNullOrWhiteSpace(requestId)) return Result(ProgressionCode.InvalidSlot, "升阶请求缺少请求号");
++            return Commit(candidate => {
++                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复升阶请求已忽略");
++                var item = CombatBuildFactory.Find(candidate, instanceId);
++                if (item == null) return Result(ProgressionCode.NotFound, "背包里没有这件装备");
++                var step = catalog.Ascension(stepId);
++                if (step.item != item.itemId) return Result(ProgressionCode.InvalidSlot, "装备与升阶工艺不符");
++                if (step.fromRank != item.rank || step.toRank != item.rank + 1)
++                    return Result(ProgressionCode.Locked, "前置阶数不符");
++                if (candidate.level < step.requiredLevel)
++                    return Result(ProgressionCode.LevelTooLow, $"需要 Lv.{step.requiredLevel}");
++                if (!catalog.HasBlueprint(candidate, step.unlockFlag))
++                    return Result(ProgressionCode.Locked, "尚未获得升阶图纸");
++                if (!HasMaterials(candidate, step.materialCosts))
++                    return Result(ProgressionCode.MaterialsInsufficient, "升阶材料不足");
++                Consume(candidate, step.materialCosts, 0);
++                item.rank = step.toRank;
++                MarkRequest(candidate, requestId);
++                return new ProgressionResult {
++                    Ok = true, Code = ProgressionCode.Ok, Item = item, Message = $"升阶完成：{step.name}"
++                };
++            });
++        }
++
++        public void MaterialBudget(string itemId, out int reserved, out int available)
++        {
++            lock (this)
++            {
++                available = AvailableSurplus(Profile, itemId);
++                reserved = MaterialCount(Profile, itemId) - available;
++            }
++        }
++
++        // 仅章节模式预留强化共用的材料。旧楼层仍需强化 +1 才能进入第三层。
++        private int AvailableSurplus(GameProfile profile, string itemId)
++        {
++            int stock = MaterialCount(profile, itemId);
++            if (!ChapterActive || stock == 0 || !Array.Exists(catalog.Config.enhancements,
++                row => Array.Exists(row.materialCosts, cost => cost.itemId == itemId))) return stock;
++            foreach (var recipe in catalog.Config.recipes)
++            {
++                if (recipe.repeatable || RecipeCrafted(profile, recipe.id) ||
++                    profile.inventory.Exists(item => item.itemId == recipe.outputItem)) continue;
++                foreach (var cost in recipe.materialCosts)
++                    if (cost.itemId == itemId) stock = Math.Max(0, stock - cost.quantity);
++            }
++            return stock;
++        }
++
++        private bool CanSpendSurplus(GameProfile profile, MaterialCostData[] costs)
++        {
++            foreach (var cost in costs)
++                if (cost.quantity > AvailableSurplus(profile, cost.itemId)) return false;
++            return true;
++        }
++
+         public ProgressionResult Enhance(string instanceId, long seed, string requestId)
+         {
+-            if (string.IsNullOrEmpty(requestId)) return Result(ProgressionCode.InvalidSlot, "强化请求缺少请求号");
+-            if (Processed(Profile, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复强化请求已忽略");
++            if (string.IsNullOrWhiteSpace(requestId)) return Result(ProgressionCode.InvalidSlot, "强化请求缺少请求号");
+             return Commit(candidate => {
++                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复强化请求已忽略");
+                 var item = CombatBuildFactory.Find(candidate, instanceId);
+                 if (item == null) return Result(ProgressionCode.NotFound, "装备不存在");
+                 var definition = catalog.Item(item.itemId);
+@@ -181,6 +236,8 @@
+                 EnhancementDefinition rule = catalog.Enhancement(item.enhancement);
+                 if (!HasMaterials(candidate, rule.materialCosts) || candidate.gold < rule.goldCost)
+                     return Result(ProgressionCode.MaterialsInsufficient, "强化材料不足，装备与材料均未变化");
++                if (!CanSpendSurplus(candidate, rule.materialCosts))
++                    return Result(ProgressionCode.MaterialsInsufficient, "剩余材料已为工坊配方预留");
+                 Consume(candidate, rule.materialCosts, rule.goldCost);
+                 bool success = DeterministicRng.Chance(seed, rule.successChance);
+                 if (success)
+@@ -503,8 +560,11 @@
+ 
+         private bool HasMaterials(GameProfile profile, MaterialCostData[] costs)
+         {
+-            foreach (var cost in costs ?? Array.Empty<MaterialCostData>())
+-                if (MaterialCount(profile, cost.itemId) < cost.quantity) return false;
++            if (costs == null || costs.Length == 0) return false;
++            var seen = new HashSet<string>(StringComparer.Ordinal);
++            foreach (var cost in costs)
++                if (cost.itemId == "bell_cord" || cost.quantity <= 0 || !seen.Add(cost.itemId) ||
++                    MaterialCount(profile, cost.itemId) < cost.quantity) return false;
+             return true;
+         }
+ 
+diff --git a/Assets/Scripts/Progression/CombatBuildFactory.cs b/Assets/Scripts/Progression/CombatBuildFactory.cs
+--- a/Assets/Scripts/Progression/CombatBuildFactory.cs
++++ b/Assets/Scripts/Progression/CombatBuildFactory.cs
+@@ -26,6 +26,7 @@
+                 if (string.IsNullOrEmpty(instanceId)) continue;
+                 var instance = Find(profile, instanceId);
+                 var item = catalog.Item(instance.itemId);
++                attack += catalog.AscensionAttack(profile, instance);
+                 foreach (var stat in item.baseStats ?? Array.Empty<StatModifierData>())
+                 {
+                     if (stat.stat == "MaxHp") hp += stat.value;

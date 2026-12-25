@@ -1,0 +1,548 @@
+{
+  "scope": "Active-ms geometry only. No damage, hitstop, skills or entity registration.",
+  "bridge": {
+    "skills": 30,
+    "runs": 180,
+    "counts": {
+      "vfx": 40,
+      "hitbox": 47,
+      "sfx": 45,
+      "lunge": 13,
+      "projectile": 2
+    }
+  },
+  "summary": {
+    "profiles": 12,
+    "lunge": 13,
+    "projectile": 2,
+    "observedNativeBoxes": 16,
+    "externalDistances": 5,
+    "mirroredPairs": 48,
+    "stepComparisons": 288,
+    "interruptions": 45,
+    "retries": 45,
+    "legacyCComparisons": 1350,
+    "waveBoundaryCases": 40
+  },
+  "unbound": {
+    "externalDistances": [
+      "ss_crash_strike/1/1",
+      "ss_triple_slash/1/1",
+      "ss_triple_slash/2/1",
+      "ss_triple_slash/3/1",
+      "ss_backstep_slash/1/1"
+    ],
+    "externalWave": [
+      "ss_ground_wave/2/1"
+    ],
+    "visualFootDifferences": [
+      {
+        "id": "ss_crash_strike",
+        "geometryPx": 48,
+        "visualPx": 44,
+        "source": "EXTERNAL_TEST_ONLY"
+      },
+      {
+        "id": "ss_triple_slash",
+        "geometryPx": 96,
+        "visualPx": 112,
+        "source": "EXTERNAL_TEST_ONLY"
+      },
+      {
+        "id": "ss_backstep_slash",
+        "geometryPx": -24,
+        "visualPx": -30,
+        "source": "EXTERNAL_TEST_ONLY"
+      },
+      {
+        "id": "ss_flow_stab",
+        "geometryPx": 24,
+        "visualPx": 53,
+        "source": "ForwardPx"
+      },
+      {
+        "id": "ss_flow_leap",
+        "geometryPx": 54,
+        "visualPx": 90,
+        "source": "ForwardPx"
+      },
+      {
+        "id": "ss_breaker_rising",
+        "geometryPx": 76,
+        "visualPx": 72,
+        "source": "ForwardPx"
+      },
+      {
+        "id": "ss_flow_rise",
+        "geometryPx": 12,
+        "visualPx": 28,
+        "source": "ForwardPx"
+      },
+      {
+        "id": "ss_dragon_dash",
+        "geometryPx": 160,
+        "visualPx": 156,
+        "source": "ForwardPx"
+      }
+    ],
+    "common": [
+      "production movement curves, hit volumes, wall and depth policy",
+      "detached wave entity, wall clipping and lifetime policy in game",
+      "input branches, landing or immunity gates and actual result routing"
+    ]
+  },
+  "samples": {
+    "ss_crash_strike": {
+      "name": "崩山击",
+      "native": 1,
+      "total": 48,
+      "requests": [
+        {
+          "slot": "1/1",
+          "kind": "lunge",
+          "ms": 34,
+          "ref": "forward_44",
+          "endMs": 170,
+          "dx": 48,
+          "source": "EXTERNAL_TEST_ONLY"
+        }
+      ],
+      "bodyProbeFeet": [
+        48
+      ]
+    },
+    "ss_triple_slash": {
+      "name": "三段斩",
+      "native": 3,
+      "total": 96,
+      "requests": [
+        {
+          "slot": "1/1",
+          "kind": "lunge",
+          "ms": 30.600000381469727,
+          "ref": "forward_38",
+          "endMs": 180,
+          "dx": 28,
+          "source": "EXTERNAL_TEST_ONLY"
+        },
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 199.19999885559082,
+          "ref": "forward_34",
+          "endMs": 340,
+          "dx": 32,
+          "source": "EXTERNAL_TEST_ONLY"
+        },
+        {
+          "slot": "3/1",
+          "kind": "lunge",
+          "ms": 371.50000190734863,
+          "ref": "forward_40",
+          "endMs": 550,
+          "dx": 36,
+          "source": "EXTERNAL_TEST_ONLY"
+        }
+      ],
+      "bodyProbeFeet": [
+        13.8313,
+        44.7273,
+        76.9412
+      ]
+    },
+    "ss_ground_wave": {
+      "name": "地裂·波动剑",
+      "native": 0,
+      "total": 0,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "projectile",
+          "ms": 178,
+          "ref": "wave_runner",
+          "source": "EXTERNAL_TEST_ONLY",
+          "originPx": 0,
+          "speedPxPerMs": 0.375,
+          "lifetimeMs": 520
+        }
+      ],
+      "bodyProbeFeet": []
+    },
+    "ss_backstep_slash": {
+      "name": "后跳斩",
+      "native": 1,
+      "total": -24,
+      "requests": [
+        {
+          "slot": "1/1",
+          "kind": "lunge",
+          "ms": 12,
+          "ref": "back_30",
+          "endMs": 120,
+          "dx": -24,
+          "source": "EXTERNAL_TEST_ONLY"
+        }
+      ],
+      "bodyProbeFeet": [
+        -24
+      ]
+    },
+    "ss_flow_stab": {
+      "name": "流心·刺",
+      "native": 1,
+      "total": 24,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 100,
+          "ref": "flow_stab_thrust",
+          "endMs": 230,
+          "dx": 24,
+          "source": "ForwardPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        12
+      ]
+    },
+    "ss_flow_leap": {
+      "name": "流心·跃",
+      "native": 1,
+      "total": 54,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 100,
+          "ref": "flow_leap_leap",
+          "endMs": 280,
+          "dx": 54,
+          "source": "ForwardPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        43.2
+      ]
+    },
+    "ss_breaker_rising": {
+      "name": "破军升龙击",
+      "native": 1,
+      "total": 76,
+      "requests": [
+        {
+          "slot": "1/1",
+          "kind": "lunge",
+          "ms": 0,
+          "ref": "breaker_rising_dash",
+          "endMs": 120,
+          "dx": 76,
+          "source": "ForwardPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        76
+      ]
+    },
+    "ss_flow_rise": {
+      "name": "流心·升",
+      "native": 1,
+      "total": 12,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 150,
+          "ref": "flow_rise_rising_slash",
+          "endMs": 310,
+          "dx": 12,
+          "source": "ForwardPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        6
+      ]
+    },
+    "ss_dragon_dash": {
+      "name": "猛龙断空斩",
+      "native": 2,
+      "total": 160,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 140,
+          "ref": "dragon_dash_dash1",
+          "endMs": 290,
+          "dx": 88,
+          "source": "ForwardPx"
+        },
+        {
+          "slot": "3/1",
+          "kind": "lunge",
+          "ms": 290,
+          "ref": "dragon_dash_dash2",
+          "endMs": 440,
+          "dx": 72,
+          "source": "ForwardPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        70.4,
+        145.6
+      ]
+    },
+    "ss_dragon_breaker": {
+      "name": "破军斩龙击",
+      "native": 3,
+      "total": 84,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 180,
+          "ref": "rush_84",
+          "endMs": 300,
+          "dx": 84,
+          "source": "DeltaXPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        42,
+        84,
+        84
+      ]
+    },
+    "ss_air_break_draw": {
+      "name": "破空拔刀斩",
+      "native": 1,
+      "total": 0,
+      "requests": [
+        {
+          "slot": "4/1",
+          "kind": "projectile",
+          "ms": 829,
+          "ref": "single_wave",
+          "source": "batch-high/replay.js",
+          "originPx": 88,
+          "speedPxPerMs": 0.5,
+          "lifetimeMs": 360,
+          "sharedWith": "4/2"
+        }
+      ],
+      "bodyProbeFeet": [
+        0
+      ]
+    },
+    "ss_instant_slash": {
+      "name": "极·神剑术（瞬斩）",
+      "native": 1,
+      "total": 112,
+      "requests": [
+        {
+          "slot": "2/1",
+          "kind": "lunge",
+          "ms": 110,
+          "ref": "dash_112",
+          "endMs": 210,
+          "dx": 112,
+          "source": "DeltaXPx"
+        }
+      ],
+      "bodyProbeFeet": [
+        56
+      ]
+    }
+  },
+  "waveCases": [
+    [
+      "air_break_draw",
+      -1,
+      {},
+      []
+    ],
+    [
+      "air_break_draw",
+      0,
+      {},
+      [
+        [
+          "4/2",
+          829
+        ]
+      ]
+    ],
+    [
+      "air_break_draw",
+      88,
+      {},
+      [
+        [
+          "4/2",
+          829
+        ]
+      ]
+    ],
+    [
+      "air_break_draw",
+      89,
+      {},
+      [
+        [
+          "4/1",
+          831
+        ]
+      ]
+    ],
+    [
+      "air_break_draw",
+      268,
+      {
+        "depth": 18
+      },
+      [
+        [
+          "4/1",
+          1189
+        ]
+      ]
+    ],
+    [
+      "air_break_draw",
+      269,
+      {},
+      []
+    ],
+    [
+      "air_break_draw",
+      210,
+      {
+        "depth": -19
+      },
+      []
+    ],
+    [
+      "air_break_draw",
+      210,
+      {
+        "cut": 829
+      },
+      []
+    ],
+    [
+      "air_break_draw",
+      210,
+      {
+        "cut": 830
+      },
+      [
+        [
+          "4/1",
+          1073
+        ]
+      ]
+    ],
+    [
+      "air_break_draw",
+      210,
+      {
+        "wall": 209
+      },
+      []
+    ],
+    [
+      "air_break_draw",
+      210,
+      {
+        "wall": 210
+      },
+      [
+        [
+          "4/1",
+          1073
+        ]
+      ]
+    ],
+    [
+      "air_break_draw",
+      89,
+      {
+        "wall": 72
+      },
+      []
+    ],
+    [
+      "ground_wave",
+      0,
+      {},
+      []
+    ],
+    [
+      "ground_wave",
+      3,
+      {
+        "cut": 178
+      },
+      []
+    ],
+    [
+      "ground_wave",
+      3,
+      {
+        "cut": 179
+      },
+      [
+        [
+          "2/1",
+          186
+        ]
+      ]
+    ],
+    [
+      "ground_wave",
+      195,
+      {},
+      [
+        [
+          "2/1",
+          698
+        ]
+      ]
+    ],
+    [
+      "ground_wave",
+      196,
+      {},
+      []
+    ],
+    [
+      "ground_wave",
+      24,
+      {
+        "wall": 23
+      },
+      []
+    ],
+    [
+      "ground_wave",
+      24,
+      {
+        "wall": 24
+      },
+      [
+        [
+          "2/1",
+          242
+        ]
+      ]
+    ],
+    [
+      "ground_wave",
+      24,
+      {
+        "depth": 19
+      },
+      []
+    ]
+  ]
+}

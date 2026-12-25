@@ -1,0 +1,660 @@
+{
+  "passed": false,
+  "packs": [
+    {
+      "folder": "F5-whirlwind",
+      "skillId": "swordsman_whirlwind",
+      "passed": false,
+      "errors": [
+        "atlas size differs from metadata",
+        "back size differs from atlas",
+        "front size differs from atlas",
+        "hit size differs from atlas"
+      ],
+      "configMatch": false,
+      "artFiles": {
+        "atlas": {
+          "size": [
+            1344,
+            640
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "c59738c896240c94d6fbd61720efc9f5e3ad33f56b813cc8a7a16a46b4877eb9"
+        },
+        "back": {
+          "size": [
+            1344,
+            640
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "a16fc4ac3c595695b5ce6e28d9ac695901bad990490b0f552f4f5b3a13db8463"
+        },
+        "front": {
+          "size": [
+            1344,
+            640
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "bfa4b3d5a1d4f9ae350c253027362e7350bbc9eb444f410de2afc0d624e0e129"
+        },
+        "hit": {
+          "size": [
+            1344,
+            640
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "67678f134eabb4db32474e50978a75f1eea38727f26d03e1b878a9fc95697f15"
+        }
+      },
+      "frameCount": 25,
+      "durationSumMs": 620.0,
+      "timing": {
+        "skillId": "swordsman_whirlwind",
+        "name": "旋风",
+        "frameSize": [
+          224,
+          128
+        ],
+        "pivot": [
+          112,
+          103
+        ],
+        "durationMs": 620,
+        "facing": "input",
+        "moveAllowed": false,
+        "interruptible": true,
+        "segments": [
+          {
+            "id": "windup",
+            "atMs": 0,
+            "duration": 150,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "sweep",
+            "atMs": 150,
+            "duration": 300,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "recovery",
+            "atMs": 450,
+            "duration": 170,
+            "carrier": "actor",
+            "cancelWindow": 0
+          }
+        ],
+        "events": [
+          {
+            "at": 0.2,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              152,
+              52
+            ],
+            "offset": [
+              0,
+              -30
+            ],
+            "damage": 10,
+            "hitstopMs": 30,
+            "activeMs": 210,
+            "wallMsIfAllHit": 210
+          },
+          {
+            "at": 0.8,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              152,
+              52
+            ],
+            "offset": [
+              0,
+              -30
+            ],
+            "damage": 12,
+            "hitstopMs": 40,
+            "activeMs": 390,
+            "wallMsIfAllHit": 420
+          }
+        ],
+        "hitstopTimeline": [
+          {
+            "event": 1,
+            "activeMs": 210,
+            "hitstopMs": 30,
+            "freezeStartMs": 210,
+            "freezeEndMs": 240,
+            "allHitWallMs": 210
+          },
+          {
+            "event": 2,
+            "activeMs": 390,
+            "hitstopMs": 40,
+            "freezeStartMs": 390,
+            "freezeEndMs": 430,
+            "allHitWallMs": 420
+          }
+        ],
+        "allHitMs": 690,
+        "effectOnly": true,
+        "role": "back/front/hit effect layers; actor supplied by runtime"
+      },
+      "sourceForbiddenTokens": [],
+      "sourceContainsActorLayer": false,
+      "notes": [
+        "Facing is applied by runtime mirror around actor foot root.",
+        "onInterrupted clears remaining layers/events.",
+        "onMiss omits hit.png.",
+        "hitstop values are absolute milliseconds."
+      ]
+    },
+    {
+      "folder": "F6-parry",
+      "skillId": "swordsman_parry",
+      "passed": false,
+      "errors": [
+        "atlas size differs from metadata",
+        "back size differs from atlas",
+        "front size differs from atlas",
+        "hit size differs from atlas"
+      ],
+      "configMatch": false,
+      "artFiles": {
+        "atlas": {
+          "size": [
+            960,
+            384
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "b2d495fe5f68aa19f983bce3f0f5c83d6fb00b09c9babd4b6cb0cd8d075487e9"
+        },
+        "back": {
+          "size": [
+            960,
+            384
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "03b6a5094cf1c87038366c5b3b8a5a0dfd6ab1852147f0bde471e7231f35e923"
+        },
+        "front": {
+          "size": [
+            960,
+            384
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "636bc10ecda94fb6b3eb6de78407ac964ef4eeb800cdd6bdfbb94eb7ffaed4d8"
+        },
+        "hit": {
+          "size": [
+            960,
+            384
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "37ce2954fd439ae4824fa36637ff2889a5b42ee07b8bccf067f26f35ca45c8c9"
+        }
+      },
+      "frameCount": 16,
+      "durationSumMs": 300.0,
+      "timing": {
+        "skillId": "swordsman_parry",
+        "name": "招架",
+        "frameSize": [
+          160,
+          128
+        ],
+        "pivot": [
+          42,
+          105
+        ],
+        "durationMs": 300,
+        "facing": "input",
+        "moveAllowed": false,
+        "interruptible": true,
+        "segments": [
+          {
+            "id": "draw",
+            "atMs": 0,
+            "duration": 70,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "riposte",
+            "atMs": 70,
+            "duration": 100,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "recovery",
+            "atMs": 170,
+            "duration": 130,
+            "carrier": "actor",
+            "cancelWindow": 0
+          }
+        ],
+        "events": [
+          {
+            "at": 0.3,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              84,
+              52
+            ],
+            "offset": [
+              38,
+              -29
+            ],
+            "damage": 16,
+            "hitstopMs": 45,
+            "activeMs": 100,
+            "wallMsIfAllHit": 100
+          }
+        ],
+        "hitstopTimeline": [
+          {
+            "event": 1,
+            "activeMs": 100,
+            "hitstopMs": 45,
+            "freezeStartMs": 100,
+            "freezeEndMs": 145,
+            "allHitWallMs": 100
+          }
+        ],
+        "allHitMs": 345,
+        "effectOnly": true,
+        "role": "back/front/hit effect layers; actor supplied by runtime"
+      },
+      "sourceForbiddenTokens": [],
+      "sourceContainsActorLayer": false,
+      "notes": [
+        "Facing is applied by runtime mirror around actor foot root.",
+        "onInterrupted clears remaining layers/events.",
+        "onMiss omits hit.png.",
+        "hitstop values are absolute milliseconds."
+      ]
+    },
+    {
+      "folder": "F7-skyfall",
+      "skillId": "swordsman_skyfall",
+      "passed": false,
+      "errors": [
+        "atlas size differs from metadata",
+        "back size differs from atlas",
+        "front size differs from atlas",
+        "hit size differs from atlas"
+      ],
+      "configMatch": false,
+      "artFiles": {
+        "atlas": {
+          "size": [
+            1344,
+            960
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "3943b8ccdb279218b04fdb8dfe75f6eae029dbc2c5155645d8e50e796915aa29"
+        },
+        "back": {
+          "size": [
+            1344,
+            960
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "62e8c91eb8f304115cabd27669dcda04cb8ed8d6b15f64fa1f6085742eec87ca"
+        },
+        "front": {
+          "size": [
+            1344,
+            960
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "1f10e4f4cb4bb15897f1d33ed94d948e5080183b4601a820b042b14c10808728"
+        },
+        "hit": {
+          "size": [
+            1344,
+            960
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "cfefcd9e4a4f105db55a5809131c9c912d4a72bebd021fed3261c9d24dbc4163"
+        }
+      },
+      "frameCount": 26,
+      "durationSumMs": 760.0,
+      "timing": {
+        "skillId": "swordsman_skyfall",
+        "name": "天落",
+        "frameSize": [
+          224,
+          192
+        ],
+        "pivot": [
+          27,
+          165
+        ],
+        "durationMs": 760,
+        "facing": "input",
+        "moveAllowed": false,
+        "interruptible": true,
+        "segments": [
+          {
+            "id": "windup",
+            "atMs": 0,
+            "duration": 360,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "strike",
+            "atMs": 360,
+            "duration": 160,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "recovery",
+            "atMs": 520,
+            "duration": 240,
+            "carrier": "actor",
+            "cancelWindow": 0
+          }
+        ],
+        "events": [
+          {
+            "at": 0.5,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              92,
+              58
+            ],
+            "offset": [
+              116,
+              -30
+            ],
+            "damage": 34,
+            "hitstopMs": 85,
+            "activeMs": 440,
+            "wallMsIfAllHit": 440
+          }
+        ],
+        "hitstopTimeline": [
+          {
+            "event": 1,
+            "activeMs": 440,
+            "hitstopMs": 85,
+            "freezeStartMs": 440,
+            "freezeEndMs": 525,
+            "allHitWallMs": 440
+          }
+        ],
+        "allHitMs": 845,
+        "effectOnly": true,
+        "role": "back/front/hit effect layers; actor supplied by runtime"
+      },
+      "sourceForbiddenTokens": [],
+      "sourceContainsActorLayer": false,
+      "notes": [
+        "Facing is applied by runtime mirror around actor foot root.",
+        "onInterrupted clears remaining layers/events.",
+        "onMiss omits hit.png.",
+        "hitstop values are absolute milliseconds."
+      ]
+    },
+    {
+      "folder": "F8-edge-storm",
+      "skillId": "swordsman_edge_storm",
+      "passed": false,
+      "errors": [
+        "atlas size differs from metadata",
+        "back size differs from atlas",
+        "front size differs from atlas",
+        "hit size differs from atlas"
+      ],
+      "configMatch": false,
+      "artFiles": {
+        "atlas": {
+          "size": [
+            1536,
+            768
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "5ee86a2d180331dd222f88d5ed2d48dbc09ff864c4a7d92a217be92bce5ead25"
+        },
+        "back": {
+          "size": [
+            1536,
+            768
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            253
+          ],
+          "sha256": "2d995b17c3449fc1e354d32540b7d0dbcd026ff8273cf23e19a6475e4cb60716"
+        },
+        "front": {
+          "size": [
+            1536,
+            768
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "707b7326f3185f2981a64faaba7c8b1d966fcbb9a44bf1572ed3a734d64d7835"
+        },
+        "hit": {
+          "size": [
+            1536,
+            768
+          ],
+          "mode": "RGBA",
+          "alphaExtrema": [
+            0,
+            255
+          ],
+          "sha256": "5846844d47ee7087d50ee06db43520fc3bfc8522793538f439cc683d8a6a7efb"
+        }
+      },
+      "frameCount": 36,
+      "durationSumMs": 860.0,
+      "timing": {
+        "skillId": "swordsman_edge_storm",
+        "name": "刃风",
+        "frameSize": [
+          256,
+          128
+        ],
+        "pivot": [
+          17,
+          105
+        ],
+        "durationMs": 860,
+        "facing": "input",
+        "moveAllowed": false,
+        "interruptible": true,
+        "segments": [
+          {
+            "id": "windup",
+            "atMs": 0,
+            "duration": 220,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "wave",
+            "atMs": 220,
+            "duration": 400,
+            "carrier": "actor",
+            "cancelWindow": 0
+          },
+          {
+            "id": "recovery",
+            "atMs": 620,
+            "duration": 240,
+            "carrier": "actor",
+            "cancelWindow": 0
+          }
+        ],
+        "events": [
+          {
+            "at": 0.1,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              128,
+              52
+            ],
+            "offset": [
+              64,
+              -30
+            ],
+            "damage": 11,
+            "hitstopMs": 25,
+            "activeMs": 260,
+            "wallMsIfAllHit": 260
+          },
+          {
+            "at": 0.5,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              128,
+              52
+            ],
+            "offset": [
+              112,
+              -30
+            ],
+            "damage": 13,
+            "hitstopMs": 25,
+            "activeMs": 420,
+            "wallMsIfAllHit": 445
+          },
+          {
+            "at": 0.9,
+            "type": "hitbox",
+            "active": true,
+            "shape": "rect",
+            "size": [
+              128,
+              52
+            ],
+            "offset": [
+              160,
+              -30
+            ],
+            "damage": 16,
+            "hitstopMs": 45,
+            "activeMs": 580,
+            "wallMsIfAllHit": 630
+          }
+        ],
+        "hitstopTimeline": [
+          {
+            "event": 1,
+            "activeMs": 260,
+            "hitstopMs": 25,
+            "freezeStartMs": 260,
+            "freezeEndMs": 285,
+            "allHitWallMs": 260
+          },
+          {
+            "event": 2,
+            "activeMs": 420,
+            "hitstopMs": 25,
+            "freezeStartMs": 420,
+            "freezeEndMs": 445,
+            "allHitWallMs": 445
+          },
+          {
+            "event": 3,
+            "activeMs": 580,
+            "hitstopMs": 45,
+            "freezeStartMs": 580,
+            "freezeEndMs": 625,
+            "allHitWallMs": 630
+          }
+        ],
+        "allHitMs": 955,
+        "effectOnly": true,
+        "role": "back/front/hit effect layers; actor supplied by runtime"
+      },
+      "sourceForbiddenTokens": [],
+      "sourceContainsActorLayer": false,
+      "notes": [
+        "Facing is applied by runtime mirror around actor foot root.",
+        "onInterrupted clears remaining layers/events.",
+        "onMiss omits hit.png.",
+        "hitstop values are absolute milliseconds."
+      ]
+    }
+  ],
+  "generatedBy": "fx-four-recovery/readback.py"
+}

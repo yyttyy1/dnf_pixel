@@ -1,0 +1,259 @@
+{
+  "states": {
+    "broken": {
+      "passable": 315821,
+      "reachable": 315821,
+      "unreachable": 0,
+      "overlapOutsideDeck": 0,
+      "blockedProbes": 23,
+      "tourSamples": 2785,
+      "interactions": {
+        "dojo": {
+          "steps": 828,
+          "triggerPixels": 3057
+        },
+        "notice_board": {
+          "steps": 449,
+          "triggerPixels": 2074
+        },
+        "workshop": {
+          "steps": 644,
+          "triggerPixels": 2950
+        },
+        "storage": {
+          "steps": 826,
+          "triggerPixels": 2966
+        },
+        "inn": {
+          "steps": 504,
+          "triggerPixels": 3136
+        },
+        "gate": {
+          "steps": 20,
+          "triggerPixels": 5013
+        },
+        "bridge": {
+          "steps": 730,
+          "triggerPixels": 1698
+        },
+        "clock": {
+          "steps": 988,
+          "triggerPixels": 3047
+        },
+        "cracked_wall": {
+          "steps": 868,
+          "triggerPixels": 294
+        }
+      }
+    },
+    "repaired": {
+      "passable": 319778,
+      "reachable": 319778,
+      "unreachable": 0,
+      "overlapOutsideDeck": 0,
+      "blockedProbes": 23,
+      "tourSamples": 2785,
+      "interactions": {
+        "dojo": {
+          "steps": 828,
+          "triggerPixels": 3057
+        },
+        "notice_board": {
+          "steps": 449,
+          "triggerPixels": 2074
+        },
+        "workshop": {
+          "steps": 644,
+          "triggerPixels": 2950
+        },
+        "storage": {
+          "steps": 826,
+          "triggerPixels": 2966
+        },
+        "inn": {
+          "steps": 504,
+          "triggerPixels": 3136
+        },
+        "gate": {
+          "steps": 20,
+          "triggerPixels": 5013
+        },
+        "bridge": {
+          "steps": 730,
+          "triggerPixels": 2248
+        },
+        "clock": {
+          "steps": 988,
+          "triggerPixels": 3047
+        },
+        "cracked_wall": {
+          "steps": 868,
+          "triggerPixels": 294
+        }
+      }
+    }
+  },
+  "blocked": {
+    "dojo": [
+      405,
+      176
+    ],
+    "board": [
+      632,
+      317
+    ],
+    "forge": [
+      843,
+      155
+    ],
+    "freight": [
+      1064,
+      177
+    ],
+    "inn": [
+      1098,
+      535
+    ],
+    "tower": [
+      1304,
+      256
+    ],
+    "wall": [
+      1395,
+      563
+    ],
+    "bench": [
+      1397,
+      600
+    ],
+    "awning": [
+      455,
+      365
+    ],
+    "gateW": [
+      648,
+      750
+    ],
+    "gateE": [
+      792,
+      750
+    ],
+    "lamp": [
+      658,
+      707
+    ],
+    "cart": [
+      816,
+      548
+    ],
+    "grove": [
+      1045,
+      320
+    ],
+    "cottage": [
+      381,
+      372
+    ],
+    "well": [
+      1320,
+      473
+    ],
+    "pond": [
+      1254,
+      744
+    ],
+    "river": [
+      125,
+      260
+    ],
+    "bollard": [
+      150,
+      453
+    ],
+    "southRail": [
+      152,
+      480
+    ],
+    "shoreSeat": [
+      94,
+      473
+    ],
+    "eastForest": [
+      1500,
+      218
+    ],
+    "southEdge": [
+      720,
+      831
+    ]
+  },
+  "testPaths": {
+    "wall": [
+      [
+        1250,
+        497
+      ],
+      [
+        1308,
+        497
+      ],
+      [
+        1308,
+        530
+      ],
+      [
+        1344,
+        530
+      ],
+      [
+        1344,
+        559
+      ],
+      [
+        1353,
+        559
+      ]
+    ],
+    "repairedWest": [
+      [
+        252,
+        466
+      ],
+      [
+        118,
+        466
+      ],
+      [
+        118,
+        487
+      ],
+      [
+        72,
+        487
+      ],
+      [
+        72,
+        482
+      ],
+      [
+        66,
+        482
+      ],
+      [
+        66,
+        466
+      ],
+      [
+        42,
+        466
+      ]
+    ]
+  },
+  "sha256": {
+    "nav.json": "7a9e88e8e0cb33d568c8a7aaf6f6a9b45ecbea8331f4e9ac823ab6a80b5097f6",
+    "walk-broken.png": "821460c9538f6ceac6653f844e74866e89b8ce794fc888aa509b4446397e4a98",
+    "walk-repaired.png": "22558eee199444db66baf55f50d9c59ad9a7b4f5b24864156406b6179d5ea21f",
+    "diagnostic.png": "f63b9aefa1456e67f056a170f55cc07cfa7b5f1f175e04ced9f9b282d6942a9e",
+    "passages.png": "231623e99abe3b40df3e79ef9582781bb4c571e5d17f16aa268efc62d5794ccf"
+  }
+}

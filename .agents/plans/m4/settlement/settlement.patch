@@ -1,0 +1,639 @@
+diff --git a/Assets/Scripts/Progression/AdventureSession.cs b/Assets/Scripts/Progression/AdventureSession.cs
+--- a/Assets/Scripts/Progression/AdventureSession.cs
++++ b/Assets/Scripts/Progression/AdventureSession.cs
+@@ -6,7 +6,7 @@
+ namespace DnfPixel.Progression
+ {
+     // Unity 无关的地下城会话：只包装现有 BattleSimulation，在房间结算事件上推进长期档案。
+-    public sealed class AdventureSession
++    public sealed partial class AdventureSession
+     {
+         private readonly CombatConfig combatConfig;
+         private readonly ProgressionService progression;
+@@ -44,6 +44,7 @@
+ 
+         public bool Enter(int layer, out string message)
+         {
++            if (progression.ChapterActive || chapter != null) { message = "请从章节节点进入"; return false; }
+             if (!progression.CanEnterLayer(layer, out message)) return false;
+             encounterSeed = progression.NextEncounterSeed(layer);
+             Battle = new BattleSimulation(combatConfig, enableEnemyAi, progression.CreateBuild());
+@@ -67,6 +68,7 @@
+ 
+         public bool EnterWorldRoute(WorldRouteDefinition route, out string message)
+         {
++            if (progression.ChapterActive || chapter != null) { message = "请从章节节点进入"; return false; }
+             if (world == null) { message = "世界规则未接入"; return false; }
+             if (!world.CanUseRoute(route, out message)) return false;
+             encounterSeed = progression.NextEncounterSeed(route.layer);
+@@ -91,7 +93,7 @@
+ 
+         public bool UseBell()
+         {
+-            if (!Active || Completed || GateReached || !WorldBoss || !BellAvailable || Battle == null) return false;
++            if (!Active || Completed || GateReached || RewardBlocked || !WorldBoss || !BellAvailable || Battle == null) return false;
+             if (!Battle.RingBell()) return false;
+             BellAvailable = false;
+             LastMessage = "钟声穿过旧门：守门人的招式被打断并露出破绽";
+@@ -101,6 +103,8 @@
+         public void Tick(CombatCommand command)
+         {
+             if (!Active || Completed || GateReached || roomRewardBlocked || Battle == null) return;
++            if (chapter != null) { TickChapter(command); return; }
++            if (progression.ChapterActive) { GateReached = true; LastMessage = "已切换章节，请回镇"; return; }
+             Battle.Tick(command);
+             if (Battle.Room != observedRoom)
+             {
+@@ -145,6 +149,9 @@
+                 message = "没有待重试的结算";
+                 return false;
+             }
++            if (!Active) { message = "已离开本场"; return false; }
++            if (chapter != null) return SettleChapterEvent(out message);
++            if (progression.ChapterActive) { message = "已切换章节，请回镇"; return false; }
+             var result = progression.GrantRoomClear(pendingRoom + 1, RoomSeed(pendingRoom), pendingRequestId);
+             if (result.Code == ProgressionCode.SaveFailed || result.Code == ProgressionCode.InventoryFull)
+             {
+@@ -160,6 +167,15 @@
+         public bool RetryRoom()
+         {
+             if (!Active || Battle == null || Completed) return false;
++            if (chapter != null)
++            {
++                if (RewardBlocked || GateReached) return false;
++                Battle.RetryRoom();
++                BellAvailable = WorldBoss && chapterRoute == "clock";
++                combatEvents.Clear();
++                LastMessage = "重练 " + ChapterNode;
++                return true;
++            }
+             Battle.RetryRoom();
+             roomRewardHandled = roomRewardBlocked = false;
+             observedRoom = Battle.Room;
+@@ -180,7 +196,14 @@
+                 message = "当前不在战斗中";
+                 return false;
+             }
+-            if (!progression.SaveNow(out message)) return false;
++            if (chapter != null)
++            {
++                // Every committed receipt was persisted before notification. Never rotate .bak on exit.
++                message = RewardBlocked ? "未提交的结算已放弃，需重打本房" : "已返回暮铃镇，已提交的进度保留";
++                roomRewardBlocked = false;
++                pendingRequestId = null;
++            }
++            else if (!progression.SaveNow(out message)) return false;
+             Active = false;
+             LastMessage = message;
+             return true;
+diff --git a/Assets/Scripts/Progression/ChapterClaims.cs b/Assets/Scripts/Progression/ChapterClaims.cs
+--- a/Assets/Scripts/Progression/ChapterClaims.cs
++++ b/Assets/Scripts/Progression/ChapterClaims.cs
+@@ -11,37 +11,44 @@
+     {
+         public string RewardId, Trigger, Kind, RepeatPolicy;
+         public int XP, Required;
++        internal RewardRow Copy() => (RewardRow)MemberwiseClone();
+     }
+ 
+     public sealed class RouteRow
+     {
+         public string Route, WorldRouteId, Trigger, RewardId, GrantMode;
+         public int Step;
++        internal RouteRow Copy() => (RouteRow)MemberwiseClone();
+     }
+ 
+     // 只消费已确认的游戏事件；客户端没有自报 XP、物品或已跳过节点清单的入口。
+-    public sealed class ChapterClaims
++    internal sealed class ChapterClaims
+     {
+         private readonly ProgressionService progression;
+         private readonly WorldService world;
+         private readonly Dictionary<string, RewardRow> ledger;
+         private readonly Dictionary<string, RouteRow[]> plans;
+-        private readonly Dictionary<string, string[]> drops;
++        private readonly ItemDefinition[] mixedItems;
+         private readonly RewardRow rescue;
+         private const string Survey = "claim:route_survey";
+ 
+         public ChapterClaims(ProgressionService progression, RewardRow[] rewards, RouteRow[] routes,
+-            Dictionary<string, string[]> encounterDrops)
++            string[] mixedRoomItems)
+         {
+             this.progression = progression;
+             world = new WorldService(progression);
+-            drops = encounterDrops;
++            mixedItems = mixedRoomItems.Select(progression.Catalog.Item).ToArray();
++            if (mixedItems.Length == 0) throw new ArgumentException("缺少哨塔混合房物品表");
+             ledger = rewards.ToDictionary(r => r.RewardId);
+             rescue = rewards.Single(r => r.Required == 0 && r.Trigger == "resolve:C1-H1");
+             plans = routes.GroupBy(r => r.Route).ToDictionary(g => g.Key, g => g.OrderBy(r => r.Step).ToArray());
+             if (rewards.Any(r => r.RepeatPolicy != "once" || r.XP <= 0) || rewards.Length != 10 ||
+                 plans.Count != 3 || plans["standard"].Select(r => r.RewardId).Distinct().Count() != 9)
+                 throw new ArgumentException("首章台账、奖励策略或标准线数据不完整");
++            string[] triggers = { "clear:C1-01", "claim:patrol_report", "clear:C1-02", "claim:slope_survey",
++                "clear:C1-03", "claim:tower_route", "claim:tower_briefing", "clear:C1-04", "claim:chapter_close" };
++            if (!plans["standard"].Select(r => r.Trigger).SequenceEqual(triggers))
++                throw new ArgumentException("首章标准线触发顺序错误");
+             foreach (string route in new[] { "standard", "bridge", "clock" })
+             {
+                 var plan = plans[route];
+@@ -61,6 +68,32 @@
+             }
+         }
+ 
++        public string WorldRouteId(string route) => plans[route][0].WorldRouteId;
++
++        public bool CanEnter(string route, string node, out string reason)
++        {
++            reason = "无效章节节点或路线";
++            if (route == null || !plans.TryGetValue(route, out var plan) ||
++                (node == "C1-01" && route != "standard")) return false;
++            int index = Array.FindIndex(plan, row => row.Trigger == "clear:" + node);
++            if (index < 0) return false;
++            reason = CheckAccess(progression.Profile, route, plan, index);
++            return reason == null;
++        }
++
++        private string CheckAccess(GameProfile p, string route, RouteRow[] plan, int index)
++        {
++            if (!p.world.worldFlags.Contains(ProgressionService.ChapterFlag)) return "请先进入章节";
++            var path = world.Route(plan[index].WorldRouteId);
++            if (index >= 2 && route != "standard" &&
++                (!p.world.openedRoutes.Contains(path.id) || !world.CanUseRoute(path, out _)))
++                return "需先确认并修通对应路线";
++            if (plan.Take(index).Any(r => !p.claimedRewards.Contains(r.RewardId))) return "前置奖励尚未完成";
++            if (plan.Take(index).Any(r => r.Trigger.StartsWith("clear:", StringComparison.Ordinal) &&
++                !p.world.worldFlags.Contains(r.Trigger))) return "须先实际通关前一节点";
++            return null;
++        }
++
+         public ProgressionResult Claim(string route, string trigger, string requestId)
+         {
+             if (trigger == null || !trigger.StartsWith("claim:", StringComparison.Ordinal))
+@@ -90,30 +123,38 @@
+                 string Fail(ProgressionCode code, string reason) { failure = code; return reason; }
+                 if (p.processedRequestIds.Contains(requestId)) return Fail(ProgressionCode.DuplicateRequest, "请求已处理");
+                 var path = world.Route(plan[index].WorldRouteId);
+-                if (index >= 2 && route != "standard" &&
+-                    (!p.world.openedRoutes.Contains(path.id) || !world.CanUseRoute(path, out _)))
+-                    return Fail(ProgressionCode.Locked, "需先确认并修通对应路线");
+-                if (plan.Take(index).Any(r => !p.claimedRewards.Contains(r.RewardId)))
+-                    return Fail(ProgressionCode.Locked, "前置奖励尚未完成");
++                string blocked = CheckAccess(p, route, plan, index);
++                if (blocked != null) return Fail(ProgressionCode.Locked, blocked);
+ 
+                 // 可回头补打。勘察给过经验不代表实际打过，也不替代普通节点的首次掉落。
+                 bool clear = trigger.StartsWith("clear:", StringComparison.Ordinal);
+                 bool firstClear = clear && !p.world.worldFlags.Contains(trigger);
+                 var pending = targets.Where(r => !p.claimedRewards.Contains(r.RewardId)).ToArray();
+-                if (pending.Length == 0 && !firstClear) return Fail(ProgressionCode.AlreadyClaimed, "没有未领权益");
+-                if (route == "standard" && ((index >= 4 && !p.world.worldFlags.Contains("clear:C1-02")) ||
+-                    (index >= 6 && !p.world.worldFlags.Contains("clear:C1-03"))))
+-                    return Fail(ProgressionCode.Locked, "标准线须先实际通关前一节点");
++                bool newRoute = trigger == "clear:C1-04" && !p.world.claimedWorldRewards.Contains("route:" + path.id);
++                if (pending.Length == 0 && !firstClear && !newRoute)
++                    return Fail(ProgressionCode.AlreadyClaimed, "没有未领权益");
+                 if (firstClear)
+                 {
+-                    var items = drops[trigger].Select(progression.Catalog.Item).ToArray();
+-                    if (p.inventory.Count + items.Count(i => i.kind == "equipment") > ProgressionService.InventoryCapacity)
+-                        return Fail(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+-                    foreach (var item in items) GrantItem(p, item, summary);
++                    if (trigger == "clear:C1-03")
++                    {
++                        int added = mixedItems.Count(i => i.kind == "equipment");
++                        if (added > 0 && added > ProgressionService.InventoryCapacity - p.inventory.Count)
++                            return Fail(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
++                        foreach (var item in mixedItems) GrantItem(p, item, summary);
++                    }
++                    else
++                    {
++                        // C1-02 may already have survey XP. C1-01/04 are never backfilled.
++                        if (pending.Length == 0 && trigger != "clear:C1-02")
++                            return Fail(ProgressionCode.Locked, "首通权益存在，但实战记录缺失，请核对存档");
++                        int layer = trigger == "clear:C1-01" ? 1 : trigger == "clear:C1-02" ? 2 : 3;
++                        summary = progression.ChapterItems(p, layer);
++                        if (summary == null) return Fail(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
++                    }
+                     p.world.worldFlags.Add(trigger);
+                     p.encounterCounter++;
+-                    if (trigger == "clear:C1-04") CompleteRoute(p.world, path);
+                 }
++                if (newRoute) CompleteRoute(p.world, path);
+                 if (hidden) Rescue(p.world);
+                 summary.levelBefore = p.level;
+                 summary.experience = progression.AddExperience(p, pending.Sum(r => r.XP));
+diff --git a/Assets/Scripts/Progression/ChapterSession.cs b/Assets/Scripts/Progression/ChapterSession.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Scripts/Progression/ChapterSession.cs
+@@ -0,0 +1,128 @@
++using System;
++using System.Linq;
++using DnfPixel.Combat;
++using DnfPixel.World;
++using M4.ClaimPrototype;
++using M4.Integration;
++
++namespace DnfPixel.Progression
++{
++    // The combat adapter owns room construction and identity, never entitlement data.
++    public interface IChapterRooms
++    {
++        bool CanEnter(ProgressionService service, string route, string nodeId, out string reason);
++        string Area(CombatConfig config, string nodeId);
++        void Start(BattleSimulation battle, string nodeId);
++        bool IsCurrent(BattleSimulation battle, string nodeId);
++    }
++
++    public sealed partial class AdventureSession
++    {
++        private ChapterClaims chapter;
++        private IChapterRooms chapterRooms;
++        private string chapterRoute;
++        private CombatEvent pendingEvent;
++        public string ChapterNode { get; private set; }
++
++        // Explicit switch at the town gate. No rewards, room entry or old fallback on failure.
++        public bool OpenChapter(RewardRow[] ledger, RouteRow[] routes, IChapterRooms rooms,
++            string[] mixedItems, out string message)
++        {
++            if (Active || rooms == null) { message = "请先回镇并加载章节房间"; return false; }
++            lock (progression)
++            {
++                var rewards = ledger.Select(r => r.Copy()).ToArray();
++                var candidate = new ChapterClaims(progression, rewards, routes.Select(r => r.Copy()).ToArray(), mixedItems);
++                progression.RequireChapter();
++                if (!LegacyBridge.Prepare(progression, rewards, out message)) return false;
++                chapter = candidate;
++                chapterRooms = rooms;
++                message = "首章已开放";
++                return true;
++            }
++        }
++
++        public ProgressionResult ClaimChapter(string route, string trigger, string requestId)
++        {
++            if (Active || chapter == null)
++                return new ProgressionResult { Code = ProgressionCode.Locked, Message = "请先在镇上进入章节" };
++            return chapter.Claim(route, trigger, requestId);
++        }
++
++        public bool EnterChapter(string route, string nodeId, out string message)
++        {
++            if (Active || chapter == null) { message = "请先在镇上进入章节"; return false; }
++            if (!chapter.CanEnter(route, nodeId, out message) ||
++                !chapterRooms.CanEnter(progression, route, nodeId, out message)) return false;
++            var battle = new BattleSimulation(combatConfig, enableEnemyAi, progression.CreateBuild());
++            chapterRooms.Start(battle, nodeId);
++            if (!chapterRooms.IsCurrent(battle, nodeId)) { message = "房间与节点不符"; return false; }
++            Battle = battle;
++            ChapterNode = nodeId;
++            chapterRoute = route;
++            Active = true;
++            Completed = GateReached = roomRewardHandled = roomRewardBlocked = false;
++            LastReward = null;
++            UnlockedNextLayer = null;
++            pendingRequestId = null;
++            WorldRouteId = chapter.WorldRouteId(route);
++            var town = new WorldService(progression);
++            WorldAreaId = chapterRooms.Area(combatConfig, nodeId);
++            WorldBoss = nodeId == "C1-04";
++            BellAvailable = WorldBoss && route == "clock";
++            HiddenEventResolved = town.HasEvent(WorldService.HiddenEventId);
++            combatEvents.Clear();
++            message = LastMessage = "进入 " + nodeId;
++            return true;
++        }
++
++        private void TickChapter(CombatCommand command)
++        {
++            if (!chapterRooms.IsCurrent(Battle, ChapterNode))
++            {
++                GateReached = true;
++                LastMessage = "房间已改变，请回镇重新进入";
++                return;
++            }
++            Battle.Tick(command);
++            while (Battle.TryDrainEvent(out var signal))
++            {
++                bool rescue = WorldBoss && !HiddenEventResolved && signal.Type == CombatEventType.WallStunned &&
++                    signal.Detail == "gate_wall_charge";
++                if (signal.Type == CombatEventType.RoomCleared || rescue)
++                {
++                    pendingEvent = signal;
++                    pendingRequestId = "chapter:" + ChapterNode + ":" + Guid.NewGuid().ToString("N");
++                    if (!SettleChapterEvent(out _) || GateReached || Completed) return;
++                }
++                else combatEvents.Enqueue(signal);
++            }
++        }
++
++        private bool SettleChapterEvent(out string message)
++        {
++            roomRewardBlocked = true;
++            if (!chapterRooms.IsCurrent(Battle, ChapterNode))
++            {
++                message = LastMessage = "房间与待结算记录不符";
++                return false;
++            }
++            var result = chapter.OnCombat(chapterRoute, ChapterNode, pendingEvent, pendingRequestId);
++            message = LastMessage = result.Message;
++            if (!result.Ok && result.Code != ProgressionCode.AlreadyClaimed) return false;
++            roomRewardBlocked = false;
++            pendingRequestId = null;
++            LastReward = result.Reward;
++            combatEvents.Enqueue(pendingEvent);
++            if (pendingEvent.Type == CombatEventType.WallStunned) HiddenEventResolved = true;
++            else
++            {
++                // Freeze before BattleSimulation's old automatic transition can start another room.
++                roomRewardHandled = true;
++                Completed = WorldBoss;
++                GateReached = !WorldBoss;
++            }
++            return true;
++        }
++    }
++}
+diff --git a/Assets/Scripts/Progression/LegacyBridge.cs b/Assets/Scripts/Progression/LegacyBridge.cs
+--- a/Assets/Scripts/Progression/LegacyBridge.cs
++++ b/Assets/Scripts/Progression/LegacyBridge.cs
+@@ -13,8 +13,11 @@
+     {
+         public static bool Prepare(ProgressionService service, RewardRow[] ledger, out string error)
+         {
+-            if (!Pending(service.Profile)) { error = null; return true; }
++            if (service.Profile.world.worldFlags.Contains(ProgressionService.ChapterFlag) &&
++                !Pending(service.Profile)) { error = null; return true; }
+             return service.TryCommitAtomic(p => {
++                if (!p.world.worldFlags.Contains(ProgressionService.ChapterFlag))
++                    p.world.worldFlags.Add(ProgressionService.ChapterFlag);
+                 p.itemSequence = LastItem(p);
+                 void Credit(string trigger, int paid)
+                 {
+diff --git a/Assets/Scripts/Progression/ProfileStorage.cs b/Assets/Scripts/Progression/ProfileStorage.cs
+--- a/Assets/Scripts/Progression/ProfileStorage.cs
++++ b/Assets/Scripts/Progression/ProfileStorage.cs
+@@ -30,6 +30,10 @@
+         public string TempPath => SavePath + ".tmp";
+         public string Description => SavePath;
+         private ProgressionCatalog catalog;
++        // Services opened on the same file must not overwrite a newer grant on save/quit.
++        private string observed;
++        private bool unreadable;
++        private string CurrentFile() => File.Exists(SavePath) ? File.ReadAllText(SavePath, Utf8) : null;
+ 
+         // 正式档、备份和临时档必须使用同一张经验表校验，才能安全回退。
+         internal ProfileStorage WithCatalog(ProgressionCatalog levels) =>
+@@ -50,6 +54,16 @@
+         }
+ 
+         public ProfileLoad Load()
++        {
++            if (catalog == null) return ReadCurrent();
++            observed = CurrentFile();
++            var loaded = ReadCurrent();
++            if (observed != CurrentFile()) throw new IOException("存档正在变化，请重新载入");
++            unreadable = loaded.Status == ProfileLoadStatus.New && (observed != null || File.Exists(BackupPath));
++            return loaded;
++        }
++
++        private ProfileLoad ReadCurrent()
+         {
+             int version;
+             string payload, error;
+@@ -84,12 +98,34 @@
+ 
+         public void Save(GameProfile profile)
+         {
++            if (unreadable) throw new IOException("原档与备份均无效，已保留原件，请先恢复或显式新建");
++            using (AcquireWriter()) SaveCurrent(profile);
++        }
++
++        private IDisposable AcquireWriter()
++        {
++            Directory.CreateDirectory(Path.GetDirectoryName(SavePath));
++            var writer = new FileStream(SavePath + ".writer", FileMode.OpenOrCreate, FileAccess.ReadWrite,
++                FileShare.None, 1, FileOptions.DeleteOnClose);
++            try
++            {
++                if (catalog != null && observed != CurrentFile())
++                    throw new IOException("进度已在其他会话改变，请重新载入");
++                return writer;
++            }
++            catch { writer.Dispose(); throw; }
++        }
++
++        private void SaveCurrent(GameProfile profile)
++        {
+             ProfileCodec.Validate(profile);
+             catalog?.ValidateProgress(profile);
+             string payload = ProfileCodec.Encode(profile);
+             string envelope = SaveEnvelope.Create(payload, SaveEnvelope.CurrentVersion);
+-            string directory = Path.GetDirectoryName(SavePath);
+-            Directory.CreateDirectory(directory);
++            bool formalValid = TryRead(SavePath, out _, out int oldVersion, out _, out _);
++            bool backupValid = TryRead(BackupPath, out _, out int backupVersion, out _, out _);
++            if (oldVersion > SaveEnvelope.CurrentVersion || backupVersion > SaveEnvelope.CurrentVersion)
++                throw new IOException("主档或备份来自较新版本，禁止覆盖");
+             WriteComplete(TempPath, Utf8.GetBytes(envelope));
+ 
+             int version;
+@@ -101,34 +137,29 @@
+             if (!File.Exists(SavePath))
+             {
+                 File.Move(TempPath, SavePath);
++                observed = envelope;
+                 return;
+             }
+ 
+-            GameProfile oldProfile;
+-            int oldVersion;
+-            string oldPayload, oldError;
+-            bool formalValid = TryRead(SavePath, out oldProfile, out oldVersion, out oldPayload, out oldError);
+-            GameProfile backupProfile;
+-            int backupVersion;
+-            string backupPayload, backupError;
+-            bool backupValid = TryRead(BackupPath, out backupProfile, out backupVersion, out backupPayload, out backupError);
+             string rejected = SavePath + ".rejected-" + Guid.NewGuid().ToString("N");
+-            if (formalValid || !backupValid)
+-            {
+-                // 正式档有效时 File.Replace 原子保留它为上一份；正式档损坏且没有备份时，
+-                // 用新档替换并把损坏档留在 rejected 便于诊断。
+-                File.Replace(TempPath, SavePath, formalValid ? BackupPath : rejected, true);
+-                if (!formalValid) File.Delete(rejected);
+-            }
+-            else
+-            {
+-                // 正式档损坏但有可用备份：File.Replace 不会覆盖 BackupPath。
+-                File.Replace(TempPath, SavePath, rejected, true);
+-                File.Delete(rejected);
+-            }
++            // A damaged backup would otherwise be overwritten by the valid formal file.
++            if (formalValid && !backupValid && File.Exists(BackupPath)) File.Copy(BackupPath, rejected);
++            File.Replace(TempPath, SavePath, formalValid ? BackupPath : rejected, true);
++            // File.Replace committed. Retain malformed originals; no fallible cleanup after commit.
++            observed = envelope;
+         }
+ 
+         public void MoveToTrash()
++        {
++            using (AcquireWriter())
++            {
++                RetireFiles();
++                observed = null;
++                unreadable = false;
++            }
++        }
++
++        private void RetireFiles()
+         {
+             string suffix = ".deleted-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + "-" + Guid.NewGuid().ToString("N");
+             if (File.Exists(SavePath)) File.Move(SavePath, SavePath + suffix);
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -52,6 +52,12 @@
+     public sealed class ProgressionService
+     {
+         public const int InventoryCapacity = 20;
++        internal const string ChapterFlag = "chapter:C1:active";
++        // A failed migration must not fall back to a legacy grant during the same session.
++        internal bool ChapterRequested { get; private set; }
++        internal void RequireChapter() => ChapterRequested = true;
++        internal bool ChapterActive => ChapterRequested || Profile.world.worldFlags.Contains(ChapterFlag) ||
++            Profile.claimedRewards.Exists(key => key.StartsWith("c1_", StringComparison.Ordinal));
+         private readonly ProgressionCatalog catalog;
+         private readonly IProfileStore store;
+         private readonly CombatBuildFactory buildFactory;
+@@ -201,12 +207,14 @@
+ 
+         public ProgressionResult GrantRoomClear(int layer, long seed, string requestId)
+         {
++            if (ChapterActive) return Result(ProgressionCode.Locked, "已进入首章，请按章节节点结算");
+             if (string.IsNullOrEmpty(requestId)) return Result(ProgressionCode.InvalidSlot, "首通结算缺少请求号");
+             if (Processed(Profile, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复结算已幂等忽略");
+             string claimId = "floor:" + layer;
+             if (Profile.claimedRewards.Contains(claimId) && !HasRepeatableDrops(layer))
+                 return Result(ProgressionCode.AlreadyClaimed, "该层首通奖励已经领取");
+             return Commit(candidate => {
++                if (ChapterActive) return Result(ProgressionCode.Locked, "已进入首章，请按章节节点结算");
+                 if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复结算已幂等忽略");
+                 if (candidate.claimedRewards.Contains(claimId) && !HasRepeatableDrops(layer))
+                     return Result(ProgressionCode.AlreadyClaimed, "该层首通奖励已经领取");
+@@ -249,6 +257,11 @@
+ 
+         public bool SaveNow(out string message)
+         {
++            lock (this) return SaveCurrent(out message);
++        }
++
++        private bool SaveCurrent(out string message)
++        {
+             try
+             {
+                 store.Save(Profile.Clone());
+@@ -263,6 +276,11 @@
+         }
+ 
+         public ProgressionResult DeleteSave()
++        {
++            lock (this) return ResetProfile();
++        }
++
++        private ProgressionResult ResetProfile()
+         {
+             try
+             {
+@@ -270,6 +288,7 @@
+                 var fresh = NewProfile();
+                 store.Save(fresh);
+                 Profile = fresh;
++                ChapterRequested = false;
+                 LoadMessage = "已删除旧档并创建新角色；旧文件保留在 deleted 后缀中";
+                 return Result(ProgressionCode.Ok, LoadMessage);
+             }
+@@ -314,6 +333,11 @@
+ 
+         private ProgressionResult Commit(Func<GameProfile, ProgressionResult> action)
+         {
++            lock (this) return CommitLocked(action);
++        }
++
++        private ProgressionResult CommitLocked(Func<GameProfile, ProgressionResult> action)
++        {
+             var candidate = Profile.Clone();
+             ProgressionResult result;
+             try { result = action(candidate); }
+@@ -334,13 +358,21 @@
+             }
+         }
+ 
+-        private RewardSummary ResolveDrops(GameProfile candidate, int layer, long seed, bool firstClear)
++        internal RewardSummary ChapterItems(GameProfile candidate, int layer)
++        {
++            long seed = unchecked(NextEncounterSeed(layer) + layer * 7919L);
++            return ResolveDrops(candidate, layer, seed, true, itemsOnly: true);
++        }
++
++        private RewardSummary ResolveDrops(GameProfile candidate, int layer, long seed, bool firstClear,
++            bool itemsOnly = false)
+         {
+             var guaranteed = new List<DropTableEntry>();
+             var random = new List<DropTableEntry>();
+             foreach (var row in catalog.Config.dropTable ?? Array.Empty<DropTableEntry>())
+             {
+-                if (row.room != layer || (row.firstClearOnly && !firstClear)) continue;
++                if (row.room != layer || (row.firstClearOnly && !firstClear) ||
++                    (itemsOnly && row.entryKind != "item")) continue;
+                 if (row.guarantee) guaranteed.Add(row);
+                 else if (!random.Contains(row)) random.Add(row);
+             }
+@@ -357,10 +389,11 @@
+                     roll -= row.weight;
+                 }
+             }
+-            int newEquipment = 0;
++            long newEquipment = 0;
+             foreach (var row in selected)
+-                if (row.entryKind == "item" && catalog.Item(row.entry).kind == "equipment") newEquipment++;
+-            if (candidate.inventory.Count + newEquipment > InventoryCapacity) return null;
++                if (row.entryKind == "item" && catalog.Item(row.entry).kind == "equipment")
++                    newEquipment += row.quantity;
++            if (newEquipment > 0 && newEquipment > InventoryCapacity - candidate.inventory.Count) return null;
+ 
+             var summary = new RewardSummary { levelBefore = candidate.level };
+             foreach (var row in selected)
+diff --git a/Assets/Scripts/World/WorldService.cs b/Assets/Scripts/World/WorldService.cs
+--- a/Assets/Scripts/World/WorldService.cs
++++ b/Assets/Scripts/World/WorldService.cs
+@@ -219,6 +219,13 @@
+ 
+         public WorldResult DiscoverHiddenEvent(string requestId)
+         {
++            lock (progression)
++                return progression.ChapterActive ? Result(WorldCode.RouteLocked, "救援须由章节战斗确认") :
++                    DiscoverLegacyEvent(requestId);
++        }
++
++        private WorldResult DiscoverLegacyEvent(string requestId)
++        {
+             if (string.IsNullOrEmpty(requestId)) return Result(WorldCode.NotFound, "事件请求缺少请求号");
+             if (State.landmarkChoice == "unselected")
+                 return Result(WorldCode.RouteLocked, "尚未进入可发现该事件的守门人路线");
+@@ -249,6 +256,13 @@
+         }
+ 
+         public WorldResult CompleteRoute(string routeId, string requestId, bool rescued)
++        {
++            lock (progression)
++                return progression.ChapterActive ? Result(WorldCode.RouteLocked, "路线须由章节战斗确认") :
++                    CompleteLegacyRoute(routeId, requestId, rescued);
++        }
++
++        private WorldResult CompleteLegacyRoute(string routeId, string requestId, bool rescued)
+         {
+             if (string.IsNullOrEmpty(requestId)) return Result(WorldCode.NotFound, "路线结算缺少请求号");
+             if (Processed(requestId)) return Result(WorldCode.DuplicateRequest, "重复路线结算已忽略");

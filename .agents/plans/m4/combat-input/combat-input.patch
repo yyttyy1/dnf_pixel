@@ -1,0 +1,104 @@
+diff --git a/Assets/Scripts/Combat/BattleSimulation.cs b/Assets/Scripts/Combat/BattleSimulation.cs
+--- a/Assets/Scripts/Combat/BattleSimulation.cs
++++ b/Assets/Scripts/Combat/BattleSimulation.cs
+@@ -67,6 +67,10 @@
+         public bool RoomActive => Phase == BattlePhase.Fighting;
+         public float BasicCooldownMs => basic.CooldownMs;
+         public float ChaseCooldownMs => chase == null ? 0 : chase.CooldownMs;
++        public bool CanChase => RoomActive && Hp > 0 && hurtMs <= 0 && !IsJumping &&
++            (action == CombatAction.None || action == CombatAction.BasicAttack) &&
++            chaseWindowMs > 0 && chase != null && Mp >= chase.MpCost &&
++            chase.CooldownMs <= 0 && EnemiesRemaining() > 0;
+         public float BreakCooldownMs => @break == null ? 0 : @break.CooldownMs;
+         public float GuardCooldownMs => guard == null ? 0 : guard.CooldownMs;
+         public float MaxHp => build.maxHp;
+@@ -255,11 +259,16 @@
+             }
+             if (Phase != BattlePhase.Fighting) return;
+ 
+-            // 当前版本只有左右朝向；方向一接触就转向，攻击与防守始终读取这个值。
+-            if (command.Horizontal != 0) Facing = command.Horizontal;
+-            Buffer(command);
+-            TryStartBufferedJump();
+-            TryStartBufferedAction();
++            // 末敌倒地后继续推进顿帧和收招，但不能再消费短按或接下一段普攻。
++            bool hasTargets = EnemiesRemaining() > 0;
++            if (hasTargets)
++            {
++                // 当前版本只有左右朝向；方向一接触就转向，攻击与防守始终读取这个值。
++                if (command.Horizontal != 0) Facing = command.Horizontal;
++                Buffer(command);
++                TryStartBufferedJump();
++                TryStartBufferedAction();
++            }
+             float activeMs = AdvancePlayer(TickMs);
+             if (jumpRemainingMs > 0)
+                 jumpRemainingMs = Math.Max(0, jumpRemainingMs - activeMs);
+@@ -274,7 +283,7 @@
+             }
+ 
+             bool canMove = action == CombatAction.None || ActiveTimeline.MoveAllowed;
+-            Walking = canMove && (command.Horizontal != 0 || command.Depth != 0);
++            Walking = hasTargets && canMove && (command.Horizontal != 0 || command.Depth != 0);
+             if (Walking)
+             {
+                 if (command.Horizontal != 0) Facing = command.Horizontal;
+@@ -374,11 +383,17 @@
+         private void TryStartBufferedAction()
+         {
+             if (hurtMs > 0 || IsJumping) return;
++            // 空闲和普攻衔接共用同一入口；确认启动成功后才能取消普攻和扣蓝。
++            if (actionBufferMs[(int)CombatAction.Chase] > 0 && CanChase && TryStart(chase))
++            {
++                if (action == CombatAction.BasicAttack) basic.CancelCurrent();
++                StartAction(CombatAction.Chase, chase.MpCost);
++                chaseWindowMs = 0;
++                return;
++            }
+             if (action == CombatAction.None)
+             {
+-                if (actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0 &&
+-                    chase != null) StartChase();
+-                else if (actionBufferMs[(int)CombatAction.Break] > 0 && Mp >= 25 &&
++                if (actionBufferMs[(int)CombatAction.Break] > 0 && Mp >= 25 &&
+-                         @break != null && TryStart(@break))
++                    @break != null && TryStart(@break))
+                     StartAction(CombatAction.Break, 25);
+                 else if (actionBufferMs[(int)CombatAction.Guard] > 0 &&
+@@ -388,9 +403,6 @@
+                     StartAction(CombatAction.BasicAttack, 0);
+                 if (action == CombatAction.None) TryStartEquippedSkill();
+             }
+-            else if (action == CombatAction.BasicAttack &&
+-                     actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0)
+-                StartChase();
+             else if (action == CombatAction.BasicAttack && actionBufferMs[(int)CombatAction.BasicAttack] > 0 &&
+                      basic.TryStart(build.cooldownScale))
+             {
+@@ -430,15 +442,6 @@
+             Mp = Math.Max(0, Mp - mpCost);
+             Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, EquippedSkillId ?? next.ToString());
+             if (next == CombatAction.BasicAttack) Emit(CombatEventType.Swing, "player");
+-        }
+-
+-        private void StartChase()
+-        {
+-            if (chase == null) return;
+-            if (action == CombatAction.BasicAttack) basic.CancelCurrent();
+-            if (!chase.TryStart(build.cooldownScale)) return;
+-            StartAction(CombatAction.Chase, 20);
+-            chaseWindowMs = 0;
+         }
+ 
+         private float AdvancePlayer(float deltaMs)
+diff --git a/Assets/Scripts/Combat/SkillTimeline.cs b/Assets/Scripts/Combat/SkillTimeline.cs
+--- a/Assets/Scripts/Combat/SkillTimeline.cs
++++ b/Assets/Scripts/Combat/SkillTimeline.cs
+@@ -42,6 +42,7 @@
+         public string FrameName => IsCasting
+             ? Current.Animation.FrameAt((float)(elapsedMs / Current.Data.durationScale)) : null;
+         public float CooldownMs => (float)cooldownMs;
++        internal float MpCost => skill.mp;
+         public float ElapsedMs => IsCasting ? (float)elapsedMs : 0;
+         public float DurationMs => IsCasting ? Current.DurationMs : 0;
+ 

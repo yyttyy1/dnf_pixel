@@ -1,0 +1,265 @@
+namespace DnfPixel.Adventure
+{
+    using System.Collections.Generic;
+
+    public sealed partial class M4Game
+    {
+        sealed class CraftCost
+        {
+            internal string Caption, Hint, Payment;
+            internal int Missing;
+            internal readonly List<string> Sources = new List<string>();
+        }
+
+        CraftCost CraftMaterial(MaterialCostData cost, bool surplusOnly)
+        {
+            var service = game.Service;
+            var p = game.P;
+            int stock = service.MaterialCount(cost.itemId), reserved = 0, available = stock;
+            if (surplusOnly) service.MaterialBudget(cost.itemId, out reserved, out available);
+            string name = service.Catalog.Item(cost.itemId).name;
+            int missing = Math.Max(0, cost.quantity - available);
+            var line = new CraftCost {
+                Missing = missing,
+                Payment = $"{name} ×{cost.quantity}",
+                Caption = $"{name}   {(reserved > 0 ? "可用" : "")}{available}/{cost.quantity}   " +
+                    (missing > 0 ? $"还差 {missing}" : "已齐")
+            };
+            int guaranteed = 0, possible = 0;
+            foreach (var win in config.firstClears)
+            {
+                var fixedItem = Array.Find(win.grants, g => g.itemId == cost.itemId);
+                // Only the non-guaranteed entries of the linked pool get rolled by ChapterClaims.
+                var lottery = win.optionalPool == 0 ? null : Array.Find(config.dropTable, d =>
+                    d.room == win.optionalPool && !d.guarantee && d.entryKind == "item" && d.entry == cost.itemId);
+                if (fixedItem == null && lottery == null) continue;
+                string room = Array.Find(config.chapterRooms, r => r.nodeId == win.nodeId).name;
+                bool cleared = p.world.worldFlags.Contains("clear:" + win.nodeId);
+                bool credited = p.claimedRewards.Contains(win.rewardId);
+                bool backfill = credited && !cleared && CampaignTables.Routes.Any(r =>
+                    r.RewardId == win.rewardId && r.GrantMode == "backfill");
+                bool open = !cleared && (!credited || backfill);
+                string state = cleared ? "已领 · 不再可得" : backfill ? "经验已领 · 补打可得" :
+                    credited ? "记录异常 · 无法再领" : "首通未领";
+                string prefix = $"{win.nodeId}  {room}    ";
+                if (fixedItem != null)
+                {
+                    line.Sources.Add(prefix + $"首通保底 ×{fixedItem.quantity}    {state}");
+                    if (open) guaranteed += fixedItem.quantity;
+                }
+                if (lottery != null)
+                {
+                    // A clear proves the draw was spent, never which item it produced.
+                    string chance = cleared ? "机会已用" : !open ? "无法再抽" : backfill ? "补打抽选" : "未抽选";
+                    line.Sources.Add(prefix + $"首通随机 ×{lottery.quantity}    {chance} · 非必得");
+                    if (open) possible += lottery.quantity;
+                }
+            }
+            string stockHint = reserved > 0 ? $"库存 {stock} · 其他配方预留 {reserved}    " : "";
+            string budget = guaranteed + possible == 0 ? "当前战役已无可得来源" :
+                $"剩余首通保底 {guaranteed}" + (possible > 0 ? " · 随机另计" : "");
+            if (missing > guaranteed + possible && guaranteed + possible > 0) budget += " · 全领仍不足";
+            line.Hint = stockHint + budget;
+            return line;
+        }
+
+        string CraftBlueprint(string flag)
+        {
+            if (string.IsNullOrEmpty(flag)) return "无需图纸";
+            bool known = game.Service.Catalog.HasBlueprint(game.P, flag);
+            var win = Array.Find(config.firstClears, w => Array.IndexOf(w.blueprints ?? Array.Empty<string>(), flag) >= 0);
+            if (win != null) return $"{win.nodeId} 首通图纸 · " + (known ? "已领" : "未领");
+            var row = Array.Find(config.progression, r => Array.IndexOf(r.unlocks ?? Array.Empty<string>(), flag) >= 0);
+            if (row == null) return "暂无图纸来源";
+            return $"Lv.{row.level} 图纸 · " + (known ? "已解锁" : "未解锁");
+        }
+
+        // Successful service transactions replace the profile. Never silently transfer a
+        // selection or a retry ticket to an item at the same position in a newer profile.
+        sealed class CraftOrder
+        {
+            internal GameProfile Profile;
+            internal int Index, CostIndex, SourcePage, TargetPage;
+            internal RecipeDefinition Recipe;
+            internal AscensionDefinition Step;
+            internal CraftCost[] Costs;
+            internal ItemInstance[] Targets;
+            internal ItemInstance Selected;
+            internal string Name, Requirement, Blocked, Request;
+            internal bool Picking, Retry;
+            internal string Verb => Step == null ? "制作" : "升阶";
+        }
+        CraftOrder craft;
+
+        void CraftOpen(int index)
+        {
+            var p = game.P;
+            var catalog = game.Service.Catalog;
+            var recipe = index < config.recipes.Length ? config.recipes[index] : null;
+            var step = recipe == null ? config.ascensions[index - config.recipes.Length] : null;
+            var gear = catalog.Item(step == null ? recipe.outputItem : step.item);
+            string flag = step == null ? recipe.unlockFlag : step.unlockFlag;
+            int level = step == null ? gear.requiredLevel : step.requiredLevel;
+            bool surplus = recipe != null && (recipe.repeatable || p.inventory.Exists(i => i.itemId == gear.id));
+            var costs = (step == null ? recipe.materialCosts : step.materialCosts)
+                .Select(c => CraftMaterial(c, surplus)).ToArray();
+            craft = new CraftOrder {
+                Profile = p, Index = index, Step = step, Recipe = recipe, Costs = costs,
+                CostIndex = Math.Max(0, Array.FindIndex(costs, c => c.Missing > 0)),
+                Name = step == null ? gear.name : $"{step.name} · {gear.name}   {step.fromRank} → {step.toRank} 阶",
+                Requirement = $"需要 Lv.{level}    {CraftBlueprint(flag)}    " +
+                    (step == null ? $"金币 {recipe.goldCost}" : $"攻击 +{step.attackDelta}"),
+                Targets = step == null ? Array.Empty<ItemInstance>() : p.inventory
+                    .Where(i => i.itemId == step.item && i.rank == step.fromRank).ToArray()
+            };
+            if (recipe != null && !recipe.repeatable && p.recipes.Exists(r => r.recipeId == recipe.id))
+                craft.Blocked = "已制作 · 此图纸仅能制作一次";
+            else if (step != null && craft.Targets.Length == 0)
+            {
+                var prev = Array.Find(config.ascensions, a => a.item == gear.id && a.toRank == step.fromRank);
+                bool advanced = p.inventory.Any(i => i.itemId == step.item && i.rank >= step.toRank);
+                craft.Blocked = advanced ? $"已升过此阶 · 没有其他 {step.fromRank} 阶{gear.name}" :
+                    prev != null ? $"需要 {step.fromRank} 阶{gear.name} · 先完成「{prev.name}」" : $"请先制作 {gear.name}";
+            }
+            else if (!catalog.HasBlueprint(p, flag) || p.level < level) craft.Blocked = "尚未满足等级或图纸要求";
+            else if (costs.Any(c => c.Missing > 0)) craft.Blocked = "材料不足 · 点选材料查看来源";
+            else if (recipe != null && p.gold < recipe.goldCost) craft.Blocked = $"还差 {recipe.goldCost - p.gold} 金币";
+            else if (recipe != null && p.inventory.Count >= p.inventoryCapacity) craft.Blocked = "背包已满 · 制作需要一个空位";
+        }
+
+        void CraftGuide()
+        {
+            // The existing Escape handler resets page to zero even if the profile is unchanged.
+            if (page != -2 || craft == null || craft.Profile != game.P)
+            {
+                if (page == -2 && craft?.Request != null) game.Message = "档案有变，请重新选择。";
+                CraftOpen(0);
+                page = -2;
+            }
+            Panel(48,120,1180,480);
+            if (craft.Request != null) { CraftReview(); return; }
+            if (craft.Picking) { CraftTargets(); return; }
+            if (Button(72,138,94,"返回")) { tab = page = 0; craft = null; return; }
+            int split = config.recipes.Length;
+            bool making = craft.Step == null;
+            if (Button(177,138,94,"制作",making)) { CraftOpen(0); return; }
+            if (Button(282,138,94,"升阶",!making)) { CraftOpen(split); return; }
+            int count = making ? split : config.ascensions.Length;
+            int offset = making ? 0 : split;
+            int first = (craft.Index - offset) / 6 * 6;
+            for (int i = first; i < Math.Min(first + 6, count); i++)
+            {
+                string text;
+                if (making)
+                {
+                    var r = config.recipes[i];
+                    var item = game.Service.Catalog.Item(r.outputItem);
+                    bool done = !r.repeatable && game.P.recipes.Exists(m => m.recipeId == r.id);
+                    text = item.name + (done ? "    已制作" : $"    Lv.{item.requiredLevel}");
+                }
+                else text = $"{config.ascensions[i].name}    Lv.{config.ascensions[i].requiredLevel}";
+                if (Button(72,201 + 55*(i-first),304,text,craft.Index == offset+i)) { CraftOpen(offset+i); return; }
+            }
+            if (first > 0 && Button(72,537,100,"上一页")) { CraftOpen(offset+first-6); return; }
+            Label(207,540,64,$"{first/6+1}/{(count+5)/6}");
+            if (first+6 < count && Button(276,537,100,"下一页")) { CraftOpen(offset+first+6); return; }
+
+            Label(412,138,590,craft.Name,title);
+            Label(1010,138,198,$"背包 {game.P.inventory.Count}/{game.P.inventoryCapacity}",small);
+            Label(412,181,794,craft.Requirement,small);
+            for (int i = 0; i < craft.Costs.Length; ++i)
+                if (Button(412 + i*400,230,388,craft.Costs[i].Caption,craft.CostIndex == i))
+                { craft.CostIndex = i; craft.SourcePage = 0; return; }
+            var cost = craft.Costs[craft.CostIndex];
+            Label(412,286,cost.Sources.Count > 4 ? 615 : 788,cost.Hint,small);
+            for (int i = 0; i < 4 && craft.SourcePage*4+i < cost.Sources.Count; ++i)
+                Label(412,330 + i*40,788,cost.Sources[craft.SourcePage*4+i],body,38);
+            if (cost.Sources.Count > 4 && Button(1046,280,150,"更多来源"))
+                craft.SourcePage = (craft.SourcePage + 1) % ((cost.Sources.Count + 3) / 4);
+            string foot = making ? "点选材料查看来源 · 制作后自动保存" : $"可选 {craft.Targets.Length} 件 · 原件升阶，不占新格";
+            Label(412,528,560,craft.Blocked ?? foot,body,58);
+            if (craft.Blocked == null && Button(990,533,210,making ? "核对制作" : "选择装备",true))
+            {
+                if (making) craft.Request = Guid.NewGuid().ToString("N");
+                else craft.Picking = true;
+            }
+        }
+
+        string CraftNumber(ItemInstance item) => "#" + (game.P.inventory.IndexOf(item)+1);
+
+        string CraftOccupancy(ItemInstance item)
+        {
+            var current = CombatBuildFactory.ActivePreset(game.P);
+            string use = current.Contains(item.instanceId) ? "当前已装备" : "当前未装备";
+            var others = game.P.presets.Where(p => p.id != current.id && p.Contains(item.instanceId)).Select(p => p.name);
+            return use + (others.Any() ? "    另用于 " + string.Join("、",others) : "");
+        }
+
+        void CraftTargets()
+        {
+            if (Button(76,143,125,"返回")) { craft.Picking = false; return; }
+            Label(232,143,540,craft.Name,title);
+            Label(796,143,406,"当前：" + CombatBuildFactory.ActivePreset(game.P).name,small);
+            Label(76,202,1120,"请按背包编号选一件。共用这件装备的所有预设都会生效。",small);
+            int first = craft.TargetPage * 4;
+            for (int i = first; i < Math.Min(first+4,craft.Targets.Length); i++)
+            {
+                var item = craft.Targets[i];
+                int y = 258 + 65*(i-first);
+                Label(76,y,346,$"{CraftNumber(item)}    {item.rank} 阶    强化 +{item.enhancement}");
+                Label(426,y,566,CraftOccupancy(item),small,52);
+                if (Button(1000,y,196,"选择 " + CraftNumber(item)))
+                {
+                    craft.Selected = item;
+                    craft.Request = Guid.NewGuid().ToString("N");
+                    return;
+                }
+            }
+            if (first > 0 && Button(76,533,150,"上一页")) craft.TargetPage--;
+            Label(600,534,110,$"{craft.TargetPage+1}/{(craft.Targets.Length+3)/4}");
+            if (first+4 < craft.Targets.Length && Button(1046,533,150,"下一页")) craft.TargetPage++;
+        }
+
+        void CraftReview()
+        {
+            var target = craft.Selected;
+            string number = target == null ? "" : CraftNumber(target) + "    ";
+            Label(94,157,1090,"核对" + craft.Verb + "    /    " + number + craft.Name,title);
+            Label(94,231,1090,craft.Requirement);
+            Label(94,290,1090,"将消耗    " + string.Join("    ", craft.Costs.Select(c => c.Payment)) +
+                (target == null ? $"    金币 ×{craft.Recipe.goldCost}" : ""));
+            if (target != null)
+            {
+                Label(94,348,1090,$"强化 +{target.enhancement}    {CombatBuildFactory.ActivePreset(game.P).name}    " + CraftOccupancy(target));
+                Label(94,406,1090,"只提升这件装备的阶数，所有使用它的预设一起生效。",small);
+            }
+            else Label(94,350,1090,craft.Recipe.repeatable ? "制作后占用一格背包。" : "这张图纸只能制作一次，成品占用一格背包。",small);
+            if (craft.Retry) Label(94,461,1090,"上次操作未完成，可重试或取消。",small);
+            if (Button(94,522,220,"取消"))
+            {
+                craft.Request = null;
+                craft.Selected = null;
+                craft.Retry = false;
+                game.Message = "已取消" + craft.Verb;
+                return;
+            }
+            // This is the only submit point. A failed save keeps exactly the same target and request.
+            if (!Button(621,522,342,(craft.Retry ? "重试" : "确认") + craft.Verb +
+                (target == null ? "" : "   " + CraftNumber(target)),true)) return;
+            if (game.InRoom || game.Pending || game.P != craft.Profile ||
+                (craft.Step != null && (target == null || !game.P.inventory.Contains(target) ||
+                 target.itemId != craft.Step.item || target.rank != craft.Step.fromRank)))
+            {
+                game.Message = "目标或进度有变，请回镇后重新选择。";
+                CraftOpen(craft.Index);
+                return;
+            }
+            var result = craft.Step == null ? game.Service.Craft(craft.Recipe.id,craft.Request) :
+                game.Service.Ascend(target.instanceId,craft.Step.id,craft.Request);
+            game.Message = result.Code == ProgressionCode.SaveFailed ? "保存失败，材料未扣除。请检查存档后重试。" :
+                result.Message + (result.Ok && target != null ? "    " + number : "");
+            if (result.Ok) CraftOpen(craft.Index);
+            else craft.Retry = true;
+        }
+    }
+}

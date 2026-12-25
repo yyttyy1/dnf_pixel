@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>铃庭环街 A · 城镇界面对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px;max-width:1410px;background:#121829;color:#eee9de;font:16px/1.6 'Microsoft YaHei',sans-serif}h1{font-size:26px;margin:0;color:#ffda99}p{color:#b8c2d6}a{color:#87e2d2}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:20px}select,button{font:inherit;color:#ffda99;background:#222d46;border:1px solid #475472;padding:7px 14px;border-radius:5px;cursor:pointer}button:hover,select:hover{border-color:#ffda99}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}img{width:100%;display:block;margin-top:6px}aside{margin:20px 0;border-left:3px solid #ebbb6a;padding:8px 14px;background:#1b2338}small{color:#aab7cc}@media(max-width:960px){main{grid-template-columns:1fr}body{padding:12px}}
+</style>
+<h1>铃庭环街 A　/　城镇界面</h1>
+<p>两档各 29 张 Unity 独立播放器帧末截图。点击截图查看原尺寸，检查文字请以原图为准。</p>
+<nav><select aria-label="场景" id="scene"></select><button id="prev">上一组</button><button id="next">下一组</button><a href="gate.png">南门四位置对照</a><a href="progress.md">检查记录</a></nav>
+<main><a target="_blank" rel="noopener">640 × 360<img alt="小屏原图"></a><a target="_blank" rel="noopener">1280 × 720<img alt="高清原图"></a></main>
+<aside id="note" aria-live="polite"></aside>
+<small>原批次 1798187291732337700　·　置位、按键注入和点击测试，通关使用结算夹具。截图保留播放器标记。</small>
+<script>
+const scenes = [
+['gate53','南门 · Y 53','提示在脚下。净距 5 / 9 px。'],['gate52','南门 · Y 52','框顶上移到 222 / 444 px，离头顶还有 10 / 20 px。'],['gate36','南门 · Y 36','保持在头顶，净距 26 / 52 px。'],['gate34','南门 · Y 34','离开交互范围，提示消失。'],
+['long-key','改键 · 右 Shift','键帽和底栏均已更新。高清顶栏经验与材料文本间距至少 46 px。'],['workshop','工坊 · 制作与强化','名称与右侧状态至少相隔 42 / 122 px。高清档成功率说明的「级。」独占一行，建议成功率单行，另起一行写「失败只耗材料，不碎装、不掉级。」'],
+['dojo','道场 · 训练','小屏「次。」靠近按钮。建议改成「手动战斗，可重练本房。四槽装备与强化生效，首通只奖励一次。」'],['clue','塔下裂墙','小屏「后。」独占一行。建议小屏在分号后换行。'],['keys','按键设置','小屏按键说明偏细。设置页自身文字未接入城镇字体探针。'],
+['town','初入城镇'],['storage','仓库与装备架'],['inn-before','旅店 · 休整前'],['inn-open','旅店 · 休整后'],['routes-unselected','山门 · 未选择'],['routes-bridge','山门 · 哨塔侧路'],['routes-clock','山门 · 钟楼旧门'],
+['bridge-short','断桥 · 材料不足'],['bridge-confirm','断桥 · 确认'],['bridge-confirm-again','断桥 · 取消后重开'],['bridge-done','断桥 · 已修复'],['bridge-locked','断桥 · 已锁定'],['clock-confirm','钟楼 · 确认'],['clock-locked','钟楼 · 已锁定'],
+['ordinary','普通通关'],['hidden','隐藏救援'],['no-clue','救援后 · 裂墙提示消失'],['board-new','公告栏 · 初始'],['board-ordinary','公告栏 · 普通结局'],['board-hidden','公告栏 · 隐藏救援']];
+const picker=document.querySelector('#scene');
+scenes.forEach(([id,title],i)=>picker.add(new Option(`${i+1} / 29　${title}`,id)));
+function show(i){
+  picker.selectedIndex=(i+scenes.length)%scenes.length;
+  const [id,title,note]=scenes[picker.selectedIndex];
+  document.querySelectorAll('main a').forEach((a,k)=>{const size=k?'1280x720':'640x360';const im=a.querySelector('img');im.alt=title+' '+size;im.src=a.href=`../hud-visible/captures/${size}/${id}.png`;});
+  document.querySelector('#note').textContent=note||`${title}　·　${id}.png`;
+}
+picker.onchange=()=>show(picker.selectedIndex);
+document.querySelector('#prev').onclick=()=>show(picker.selectedIndex-1);
+document.querySelector('#next').onclick=()=>show(picker.selectedIndex+1);
+show(Math.max(0,scenes.findIndex(([id])=>id===location.hash.slice(1))));
+</script></html>

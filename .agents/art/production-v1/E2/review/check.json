@@ -1,0 +1,34 @@
+{
+  "result": "pass",
+  "png_count": 72,
+  "min_transparent_border": 3,
+  "body_poses": 55,
+  "durations_ms": {
+    "idle": 1200,
+    "move": 640,
+    "attack": 1101,
+    "hurt": 320,
+    "stagger": 900,
+    "death": 480
+  },
+  "phases_ms": {
+    "Warning": 750,
+    "Attacking": 1,
+    "Recovering": 350
+  },
+  "held_frame_count": 8,
+  "min_thumb_rock_overlap_px": 81,
+  "release_center_left": [
+    27,
+    43
+  ],
+  "apng_decoded_duration_ms": {
+    "throw.png": 1101,
+    "throw-slow.png": 4404
+  },
+  "review_contact_px": [
+    74,
+    181
+  ],
+  "checks": "RGBA, borders, file hashes, ground, source config, H7, contiguous timing, grip overlap, APNG exact landing pixels and 1ms. Offline only."
+}

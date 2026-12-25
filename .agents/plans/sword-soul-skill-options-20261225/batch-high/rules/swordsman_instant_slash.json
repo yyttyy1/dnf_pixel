@@ -1,0 +1,113 @@
+{
+  "skillId": "swordsman_instant_slash",
+  "name": "极·神剑术（瞬斩）",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "ready",
+      "anim": "opt_c_instant_slash_ready",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "lunge",
+      "anim": "opt_c_instant_slash_lunge",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "brake",
+      "anim": "opt_c_instant_slash_brake",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "recovery",
+      "anim": "opt_c_instant_slash_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 60
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "at": 0.0,
+      "active": true,
+      "type": "sfx",
+      "ref": "instant_slash_prepare"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "at": 0.0,
+      "active": true,
+      "type": "lunge",
+      "ref": "dash_112"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "at": 0.5,
+      "active": true,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 150,
+      "sizeH": 58,
+      "offsetX": 10,
+      "offsetY": -29,
+      "damage": 0,
+      "hitstopMs": 46
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "at": 0.5,
+      "active": true,
+      "type": "vfx",
+      "ref": "instant_slash_arc_2_50"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 4,
+      "at": 0.5,
+      "active": true,
+      "type": "sfx",
+      "ref": "instant_slash_swing"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "at": 0.0,
+      "active": true,
+      "type": "vfx",
+      "ref": "echo"
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "https://seicing.com/html/dnfclass/剑魂.html"
+  ],
+  "limitations": [
+    "隔离节奏稿；无正式伤害、MP、冷却、完整动画、音效或无敌。"
+  ]
+}

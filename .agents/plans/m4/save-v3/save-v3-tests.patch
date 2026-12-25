@@ -1,0 +1,27 @@
+diff --git a/Tools/Tests/ProgressionM2Tests.cs b/Tools/Tests/ProgressionM2Tests.cs
+--- a/Tools/Tests/ProgressionM2Tests.cs
++++ b/Tools/Tests/ProgressionM2Tests.cs
+@@ -36,5 +36,5 @@
+     }
+ 
+-    private static GameProfile Copy(GameProfile profile) => ProfileCodec.Decode(ProfileCodec.Encode(profile), 1);
++    private static GameProfile Copy(GameProfile profile) => ProfileCodec.Decode(ProfileCodec.Encode(profile), SaveEnvelope.CurrentVersion);
+ 
+     private static ItemInstance FindItem(ProgressionService service, string itemId)
+diff --git a/Tools/Tests/WorldM3Tests.cs b/Tools/Tests/WorldM3Tests.cs
+--- a/Tools/Tests/WorldM3Tests.cs
++++ b/Tools/Tests/WorldM3Tests.cs
+@@ -196,5 +196,5 @@
+             "M2 v1 migration did not apply safe world defaults");
+         migrated.Profile.world.worldFlags.Add("future.season.4.unknown");
+-        Check(migrated.SaveNow(out _), "Migrated profile could not write v2");
++        Check(migrated.SaveNow(out _), "Migrated profile could not write the current version");
+         var reloaded = NewService(config, legacyPath);
+         Check(reloaded.Profile.world.worldFlags.Contains("future.season.4.unknown"),
+@@ -218,5 +218,5 @@
+         corruptStore.Save(first);
+         corruptStore.Save(second);
+-        string payload = ProfileCodec.Encode(second);
++        string payload = ProfileCodec.EncodeLegacyV2(second);
+         string needle = "\"worldFlags\":[]";
+         Check(payload.Contains(needle), "World flag fixture was unexpectedly non-empty");

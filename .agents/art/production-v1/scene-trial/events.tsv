@@ -1,0 +1,22 @@
+scene	tick	event	source	target	damage	x	y	detail
+spawn	279	EnemyAttack	watcher-1		24	629.6674	500	watcher_charge
+edge-566	110	EnemyAttack	watcher-1		24	566	500	watcher_charge
+edge-563	110	EnemyAttack	watcher-1		24	563	500	watcher_charge
+edge-563	170	PlayerHurt	watcher-1	player	24	246	500	watcher_charge
+pair-spawn	92	EnemyAttack	thrower-2		22	760	560.1625	thrower_stone
+pair-spawn	93	PlayerHurt	thrower-2	player	22	246	500	thrower_stone
+pair-spawn	211	EnemyAttack	thrower-1		22	799.9481	460.513	thrower_stone
+pair-spawn	212	PlayerHurt	thrower-1	player	22	212	500	thrower_stone
+pair-stress	92	EnemyAttack	thrower-1		22	700	484.1625	thrower_stone
+pair-stress	92	EnemyAttack	thrower-2		22	720	504.1625	thrower_stone
+pair-stress	93	PlayerHurt	thrower-1	player	22	246	500	thrower_stone
+p2-right	88	EnemyAttack	gatekeeper-1		32	840	500	gate_wall_charge
+p2-right	136	WallStunned	gatekeeper-1		0	1088	500	gate_wall_charge
+slam-seeded	64	EnemyAttack	gatekeeper-1		24	392	500	gate_slam
+p2-left	1	ActionStarted	player		0	280	500	BasicAttack
+p2-left	1	Swing	player		0	0	0	
+p2-left	30	EnteredPhase	gatekeeper-1	player	0	354	500	2
+p2-left	30	Hit	player		15.6	280	500	BasicAttack
+p2-left	248	EnemyAttack	gatekeeper-1		32	354	500	gate_wall_charge
+p2-left	297	WallStunned	gatekeeper-1		0	106	500	gate_wall_charge
+bell-slam-seeded	42	Interrupted	world.bell	gatekeeper-1	0	392	500	gate_slam

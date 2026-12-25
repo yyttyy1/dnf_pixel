@@ -1,0 +1,106 @@
+{
+  "python": "3.13.2",
+  "Pillow": "13.0.0",
+  "files": {
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/rig-check.json": "88edec6ce70da14f2b9a560a5f8b5d5b2b10d550bf092681868dbeb452463da9",
+    ".agents/art/swordsman/2026-12-25/H7/v02/poses/anchors.json": "c3a7fe7ad4253e8866f3c9d6cd83489c45905a33be5783b044f15522afe62f9c",
+    ".agents/art/swordsman/2026-12-25/H7/v02/pixel/315.png": "882f890bbac5075bdf965629db8a831a834c9dfa4f7d5869ca68de2602cbeb2a",
+    ".agents/art/swordsman/2026-12-25/H7/v02/source/art.py": "b4768973701e9a41aefa40147b595356c194d391a765467d184e71a3166f94d7",
+    ".agents/art/swordsman/2026-12-25/H7/v02/palette.csv": "a1c16b6523c8f0ecd7187e37fccebb66f132e06c2edad433822cc5a6b17dfed1",
+    ".agents/art/swordsman/2026-12-25/H1/palette.csv": "6ab94616d19d16cee65faf3bfb53eb7b2064906e3054edb7dfa616ce9eabb8cb",
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B/source/build.py": "a576bfd64dd05cb450f3eb6479aa0ce1dd4a8c66c99d5ffbcf7913c965e21c04",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B/source/check.py": "3ea4debc44c937e29c3108177fa5fe8e657f2f954b18f700739b0fb8c2d44364",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B/source/compare.py": "62ae7e7cb8b49234d11ef651b6cbae31580a248ddb59b7f789442274bb75781d",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B/source/draw.py": "031fb8445f198ebbcd44812a7a0f39d063fd4638993ae2847c2b0d54dcef2360"
+  },
+  "parts": {
+    "Head": {
+      "full_px": 4275,
+      "visible_px": 4195,
+      "hidden_px": 80,
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        122
+      ]
+    },
+    "Expression": {
+      "full_px": 80,
+      "visible_px": 80,
+      "hidden_px": 0,
+      "bbox_exclusive": [
+        150,
+        95,
+        161,
+        115
+      ]
+    },
+    "UpperBody": {
+      "full_px": 840,
+      "visible_px": 635,
+      "hidden_px": 205,
+      "bbox_exclusive": [
+        118,
+        116,
+        161,
+        143
+      ]
+    },
+    "LowerBody": {
+      "full_px": 1148,
+      "visible_px": 1148,
+      "hidden_px": 0,
+      "bbox_exclusive": [
+        111,
+        140,
+        156,
+        180
+      ]
+    },
+    "Weapon": {
+      "full_px": 250,
+      "visible_px": 198,
+      "hidden_px": 52,
+      "bbox_exclusive": [
+        137,
+        131,
+        194,
+        139
+      ]
+    }
+  },
+  "whole_bbox_exclusive": [
+    94,
+    50,
+    194,
+    180
+  ],
+  "combined_opaque_px": 6256,
+  "alpha_levels": [
+    0,
+    255
+  ],
+  "holes_px": 0,
+  "native_colors": 46,
+  "recomposite_delta_px": 0,
+  "weapon_continuous_y135": [
+    139,
+    193
+  ],
+  "saved_pngs": {
+    "pixel/315.png": "69547c0276eb3b011aca4321345f95c8c45eb08afae62f2e543c94cbb218f90f",
+    "pixel/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/Head.png": "9f6ee880bcfc73f33f19ce341f5e9098699140f685d0428c1738f021d225a502",
+    "pixel/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/masks/LowerBody.png": "34ff76ca5f2fc8795451f01f28b73a82a7aa1eefc1f6612295876f3a8ff1b832",
+    "pixel/masks/UpperBody.png": "bb37834de3987387c42df767586ea67765d71d3a316740f45bf945eccfbbc80e",
+    "pixel/masks/Weapon.png": "f24bff43857bd45a6e309edd03ca6ef2416687ef1f819dd32bda8d9eb9f2b698",
+    "pixel/UpperBody.png": "6ad0df25cdfbf3c6947a4dc3b42f3f93b10664dd563a7ad9921d9feee6b255da",
+    "pixel/Weapon.png": "e599e8bb8df8023fb96864f71502aa7c7f75a345fecc13657b9ae0603d017919"
+  },
+  "anchors_sha256": "dcba5478ed6374221fae7fa8c68d8668dd95bad0242b2ef817ac4f290d8c12dc"
+}

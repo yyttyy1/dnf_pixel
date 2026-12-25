@@ -1,0 +1,274 @@
+{
+ "screens": 58,
+ "pillow": "13.0.0",
+ "contract": "U1.1",
+ "windows": {
+  "gate52-1024x768.png": {
+   "viewport": [
+    0,
+    96,
+    1024,
+    576
+   ],
+   "scale": 0.8,
+   "bodyPx": 14.4
+  },
+  "board-hidden-1920x1200.png": {
+   "viewport": [
+    0,
+    60,
+    1920,
+    1080
+   ],
+   "scale": 1.5,
+   "bodyPx": 27.0
+  },
+  "open-clock-1680x720.png": {
+   "viewport": [
+    200,
+    0,
+    1280,
+    720
+   ],
+   "scale": 1.0,
+   "bodyPx": 18.0
+  },
+  "bridge-confirm-1024x768.png": {
+   "viewport": [
+    0,
+    96,
+    1024,
+    576
+   ],
+   "scale": 0.8,
+   "bodyPx": 14.4
+  },
+  "routes-clock-640x360.png": {
+   "viewport": [
+    0,
+    0,
+    640,
+    360
+   ],
+   "scale": 0.5,
+   "bodyPx": 9.0
+  }
+ },
+ "longCopy": [
+  {
+   "text": "原 HUD 长文 · 设计宽与窄栏换行",
+   "box": [
+    36,
+    22,
+    482,
+    44
+   ],
+   "style": "title",
+   "free": 710
+  },
+  {
+   "text": "486 px",
+   "box": [
+    36,
+    90,
+    77,
+    32
+   ],
+   "style": "heading",
+   "free": 103
+  },
+  {
+   "text": "确认后将原子完成：检查、扣除、写标记、开放路线与保存。",
+   "box": [
+    260,
+    90,
+    486,
+    28
+   ],
+   "style": "body",
+   "free": 174
+  },
+  {
+   "text": "742 px",
+   "box": [
+    36,
+    190,
+    77,
+    32
+   ],
+   "style": "heading",
+   "free": 103
+  },
+  {
+   "text": "沿用 M1/M2 的手动战斗、房间重练、首通幂等与装备构筑；不提供自动讨伐、托",
+   "box": [
+    260,
+    190,
+    652,
+    28
+   ],
+   "style": "body",
+   "free": 8
+  },
+  {
+   "text": "管或扫荡。",
+   "box": [
+    260,
+    218,
+    90,
+    28
+   ],
+   "style": "body",
+   "free": 570
+  },
+  {
+   "text": "785 px",
+   "box": [
+    36,
+    290,
+    77,
+    32
+   ],
+   "style": "heading",
+   "free": 103
+  },
+  {
+   "text": "只列出当前实际可进入的路线。普通试炼遵守 M2 等级/装备门槛；修通路线改变进",
+   "box": [
+    260,
+    290,
+    659,
+    28
+   ],
+   "style": "body",
+   "free": 1
+  },
+  {
+   "text": "入或处理方式。",
+   "box": [
+    260,
+    318,
+    126,
+    28
+   ],
+   "style": "body",
+   "free": 534
+  },
+  {
+   "text": "576 px",
+   "box": [
+    36,
+    390,
+    77,
+    32
+   ],
+   "style": "heading",
+   "free": 103
+  },
+  {
+   "text": "主线：从山门进入山道，完成第一趟巡山偶战斗；首通必得暮铃铜丝绳。",
+   "box": [
+    260,
+    390,
+    576,
+    28
+   ],
+   "style": "body",
+   "free": 84
+  },
+  {
+   "text": "705 px",
+   "box": [
+    36,
+    490,
+    77,
+    32
+   ],
+   "style": "heading",
+   "free": 103
+  },
+  {
+   "text": "药炉与客房正在营业；休整会把生命与 MP 恢复到安全满值，下一次战斗从满状态",
+   "box": [
+    260,
+    490,
+    651,
+    28
+   ],
+   "style": "body",
+   "free": 9
+  },
+  {
+   "text": "开始。",
+   "box": [
+    260,
+    518,
+    54,
+    28
+   ],
+   "style": "body",
+   "free": 606
+  },
+  {
+   "text": "504 px",
+   "box": [
+    36,
+    590,
+    77,
+    32
+   ],
+   "style": "heading",
+   "free": 103
+  },
+  {
+   "text": "只重练当前首领房，不清除修复选择、材料、装备或城镇变化。",
+   "box": [
+    260,
+    590,
+    504,
+    28
+   ],
+   "style": "body",
+   "free": 156
+  }
+ ],
+ "textLines": 1004,
+ "characters": 372,
+ "fonts": [
+  {
+   "face": "Microsoft YaHei Regular",
+   "file": "msyh.ttc",
+   "index": 0,
+   "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+   "missing": ""
+  },
+  {
+   "face": "Microsoft YaHei Bold",
+   "file": "msyhbd.ttc",
+   "index": 0,
+   "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6",
+   "missing": ""
+  }
+ ],
+ "inputs": {
+  "Config\\WorldArea.csv": "bdd6e50dc2c5163f4c14581508f9a5ec93a406de7cb0053a4a62a6b551386b25",
+  "Config\\WorldInteractable.csv": "2352256056da49bb66cce0373efbbcbdeda99ae910b8c153e9f4f8c292b9055a",
+  "Config\\WorldRoute.csv": "e196fc71481fdd0fb2d84b870db25080205cdcaaf8c684a9ea4ca5482e8d00cd",
+  "Assets\\Scripts\\Adventure\\M3TownHud.cs": "8a2f2645c20689616e579e482aca3d8de6dab21483dc302b07b6b4e68d907a1c",
+  "Assets\\Art\\Characters\\Swordsman\\IdleV2\\hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+  ".agents\\art\\production-v1\\U1\\ui.json": "833806fb46cbaf4fd69d011010b8ddee0799ddf14c647b0c9ba397e4be968d18",
+  ".agents\\art\\production-v1\\U1\\png\\selected.png": "36e31089ac60fcc39a040e61a6524377d11802e469811987f02b49e1c720004e",
+  ".agents\\art\\production-v1\\U3\\preview\\workshop.png": "1de383c638d048d04f5afe33cb99e577f13de5b127ed82be52643356f6c05a00",
+  ".agents\\art\\production-v1\\U3\\preview\\storage.png": "924018e84454aa9baa0c4a2372bbf06626e06588e767c7b82c33f36966249fec",
+  ".agents\\art\\production-v1\\I2\\png\\mountain_trial.png": "5a2de7db8da19f92924f0f1a76c2ee099064fe886dee27b972c7af52fd93d2ef",
+  ".agents\\art\\production-v1\\I2\\png\\sentry_route.png": "63a1755c08299d4173044a1d595fa3fe3161f5e761a65323c51d268e6ce67a76",
+  ".agents\\art\\production-v1\\I2\\png\\bell_gate.png": "e946e82c813dd740a4e8bd6f91a17a2cdc1f84e63f5195403bc55831715ad139",
+  ".agents\\art\\production-v1\\I2\\png\\experience.png": "dffc7a6de74279a262c3c4883a99dd6ce77d8a5e85c2ed443c2ab395d37f1540",
+  ".agents\\art\\production-v1\\I2\\png\\hp.png": "dfe55efbb743ec6a532a4da2d00ddacc4d01636e6bf16d34fd092502f7c873db",
+  ".agents\\art\\production-v1\\I2\\png\\mp.png": "21d1e5db3f9d6db1a69a52444e17f4149dfac1045e2cf66fd18033eb443675cb",
+  ".agents\\art\\maps\\dusk-town-rework-v1\\production-a\\assembly\\runtime-manifest.json": "2516b7cbf7b7e6dc4331a261e3dfbbaa1bfab2e7c52f58be0186007c95c37f87",
+  ".agents\\art\\maps\\dusk-town-rework-v1\\production-a\\hud-trial\\results.json": "f4623204130991277a68f6dbee6920d89313a87f8ba474f5a3822415bf95b728",
+  ".agents\\art\\maps\\dusk-town-rework-v1\\production-a\\unity-trial\\walk.tsv": "32465a8556a7b1adf0002cd8c546a3ebaa0951599eadaa83151f41262a3a53ea",
+  ".agents\\art\\maps\\dusk-town-rework-v1\\production-a\\unity-trial\\hud.tsv": "3776c1ab3a107d3fa4dcf7df68ca226da00efff977b3c20e44ad66dcfe82b578"
+ }
+}

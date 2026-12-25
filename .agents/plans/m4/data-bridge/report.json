@@ -1,0 +1,276 @@
+{
+  "baseCheck": "✓ 校验通过：动画 14 条 / 技能 4 条 / 段 12 条 / 事件 3 条 / 敌人 3 条 / 招式 5 条 / 等级 10 条 / 装备 11 件 / 配方 3 条 / 强化 3 段 / 区域 3 个 / 交互 9 个 / 路线 3 条",
+  "candidateCheck": "✓ 校验通过：动画 26 条 / 技能 8 条 / 段 24 条 / 事件 10 条 / 敌人 3 条 / 招式 5 条 / 等级 90 条 / 装备 20 件 / 配方 14 条 / 强化 3 段 / 区域 3 个 / 交互 9 个 / 路线 3 条",
+  "export": "✓ 导表完成：动画 26 条 / 技能 8 条 / 段 24 条 / 事件 10 条 / 敌人 3 条 / 招式 5 条 / 等级 90 条 / 装备 20 件 / 配方 14 条 / 强化 3 段 / 区域 3 个 / 交互 9 个 / 路线 3 条\n→ prototype/data/config.json（工具/服务端用）\n→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）\n→ Assets/Data/CombatConfig.json（Unity TextAsset）",
+  "exportsEqual": true,
+  "xp": {
+    "routes": 384,
+    "noHidden": 24,
+    "requiredXP": 76433,
+    "optionalXP": 7120,
+    "preC3BossXP": [
+      36869,
+      36949,
+      38319,
+      38399
+    ],
+    "skyfallThreshold": 38906,
+    "emptyMilestones": [
+      90
+    ],
+    "chapters": {
+      "C1": 1880,
+      "C2": 15163,
+      "C3": 27193,
+      "C4": 32197
+    }
+  },
+  "skillCrossings": {
+    "swordsman_whirlwind": {
+      "level": 20,
+      "xp": 7252,
+      "standardAAA_16HiddenMasks": {
+        "c2_q02_dispatch": 16
+      }
+    },
+    "swordsman_parry": {
+      "level": 40,
+      "xp": 20823,
+      "standardAAA_16HiddenMasks": {
+        "c3_q01_tide": 8,
+        "c3_c01_clear": 8
+      }
+    },
+    "swordsman_skyfall": {
+      "level": 60,
+      "xp": 38906,
+      "standardAAA_16HiddenMasks": {
+        "c3_c04_boss": 16
+      }
+    },
+    "swordsman_edge_storm": {
+      "level": 80,
+      "xp": 62388,
+      "standardAAA_16HiddenMasks": {
+        "c4_q03_beam": 16
+      }
+    }
+  },
+  "unlockActions": {
+    "pending_feature": 8,
+    "enable": 11,
+    "add_from_slot": 2,
+    "legacy_alias_only": 1
+  },
+  "economy": {
+    "routes": 24,
+    "presets": 3,
+    "guaranteedInstances": 18,
+    "capacityCurrent": 20,
+    "capacityTest": 24,
+    "peakBag": 22,
+    "crafted": {
+      "reckless_boots": "c1_c01_clear",
+      "tempered_blade": "c1_q01_patrol_report",
+      "ashguard_mail": "c1_q02_slope_survey",
+      "gatebreaker_edge": "c1_c04_boss",
+      "echo_charm": "c1_c04_boss",
+      "duelist_charm": "c1_c04_boss",
+      "rail_trousers": "c2_c01_clear",
+      "signal_belt": "c2_q02_dispatch",
+      "pulley_bracelet": "c2_q04_bell",
+      "rail_shoulders": "c2_q04_bell",
+      "tide_ring": "c3_q03_gate",
+      "rift_temper": "c3_c03_clear",
+      "dial_compass": "c4_q01_dial",
+      "reflection_stone": "c4_c02_clear",
+      "moon_temper": "c4_c03_clear",
+      "moon_earring": "c4_c04_boss"
+    },
+    "firstBoss": {
+      "after": "C1-04",
+      "level": 9,
+      "earned": {
+        "iron_ore": 7,
+        "ash_wood": 8,
+        "bell_cord": 1,
+        "gate_shard": 1,
+        "tower_seal": 2
+      },
+      "spent": {
+        "iron_ore": 6,
+        "ash_wood": 5,
+        "gate_shard": 1,
+        "tower_seal": 2
+      },
+      "remaining": {
+        "iron_ore": 1,
+        "ash_wood": 3,
+        "bell_cord": 1
+      },
+      "instances": 9,
+      "maxOptional": 4,
+      "rank": 0
+    }
+  },
+  "content": {
+    "originalM3": {
+      "TABLE_MISSING": 2,
+      "FRAME_MISSING": 16,
+      "NO_SOURCE": 1
+    },
+    "originalCheckerOnM4": {
+      "TABLE_MISSING": 2,
+      "UNHANDLED": 4,
+      "FRAME_MISSING": 28,
+      "UNLOCK": 8,
+      "UNKNOWN": 9,
+      "INSUFFICIENT_SOURCE": 1,
+      "NO_SOURCE": 16
+    },
+    "candidate": {
+      "TABLE_MISSING": 2,
+      "FRAME_MISSING": 28
+    }
+  },
+  "strictExit": 1,
+  "negativeTests": [
+    {
+      "table": "Config/CharacterProgression",
+      "before": "10,500,",
+      "after": "10,0,",
+      "error": "✗ 导表失败：\n  Config/CharacterProgression.csv 第 11 行：未满级时 ExpToNext 必须 > 0"
+    },
+    {
+      "table": "Config/CharacterProgression",
+      "before": "equipment.bracelet|",
+      "after": "equipment.necklace|equipment.bracelet|",
+      "error": "✗ 导表失败：\n  CharacterProgression 含未知解锁词 \"equipment.necklace\""
+    },
+    {
+      "table": "Config/CharacterProgression",
+      "before": "equipment.belt",
+      "after": "equipment.missing",
+      "error": "✗ 导表失败：\n  Config/Slot.csv 第 6 行：equipment.belt 缺失、重复或等级错误"
+    },
+    {
+      "table": "Config/CharacterProgression",
+      "before": "equipment.earring",
+      "after": "feature.endgame_trial",
+      "error": "✗ 导表失败：\n  Config/Slot.csv 第 13 行：equipment.earring 缺失、重复或等级错误"
+    },
+    {
+      "table": "Config/CharacterProgression",
+      "before": "skill.swordsman_parry",
+      "after": "skill.unknown",
+      "error": "✗ 导表失败：\n  M4: 技能解锁等级错误 swordsman_parry"
+    },
+    {
+      "table": "Config/CharacterProgression",
+      "before": "recipe.forge_steel",
+      "after": "recipe.forge_steel|feature.typo",
+      "error": "✗ 导表失败：\n  CharacterProgression 含未知解锁词 \"feature.typo\""
+    },
+    {
+      "table": "Config/Recipe",
+      "before": "forge_steel,rail_shoulders,",
+      "after": "forge_steel,gatebreaker_edge,",
+      "error": "✗ 导表失败：\n  M4: 物品配方反向引用不符 forge_steel"
+    },
+    {
+      "table": "Config/Recipe",
+      "before": "rail_copper:3,0,recipe.forge_steel",
+      "after": "rail_copper:2,0,recipe.forge_steel",
+      "error": "✗ 导表失败：\n  M4: forge_steel 产物/等级/成本或开关不符"
+    },
+    {
+      "table": "Config/Recipe",
+      "before": "gate_shard:1",
+      "after": "gate_shard:2",
+      "error": "✗ 导表失败：\n  M4: gatebreaker_edge 产物/等级/成本或开关不符"
+    },
+    {
+      "table": "Config/FirstClear",
+      "before": "gate_shard:1|tower_seal",
+      "after": "gate_shard:2|tower_seal",
+      "error": "✗ 导表失败：\n  M4: 断门锋需要 C1-04 实际首胜残片"
+    },
+    {
+      "table": "Config/FirstClear",
+      "before": "recipe.signal_belt",
+      "after": "recipe.forge_steel",
+      "error": "✗ 导表失败：\n  M4: recipe.forge_steel 等级或图纸重复发放"
+    },
+    {
+      "table": "Config/FirstClear",
+      "before": "recipe.signal_belt",
+      "after": "",
+      "error": "✗ 导表失败：\n  M4: 配方解锁无来源或错配 signal_belt"
+    },
+    {
+      "table": "Config/FirstClear",
+      "before": "c1_c04_boss",
+      "after": "c1_q04_tower_briefing",
+      "error": "✗ 导表失败：\n  M4: 首胜与台账不符 C1-04/c1_q04_tower_briefing"
+    },
+    {
+      "table": "Config/Preset",
+      "before": "chase,追斩游击,tempered_blade",
+      "after": "chase,追斩游击,watch_charm",
+      "error": "✗ 导表失败：\n  Config/Preset.csv 第 2 行：chase/weapon 必须引用该槽位的装备定义，实际 watch_charm"
+    },
+    {
+      "table": "Planning/Node",
+      "before": "C2-02,,c2_c01_clear",
+      "after": "C2-99,,c2_c01_clear",
+      "error": "✗ 导表失败：\n  M4: C2-01 无效出口 C2-99"
+    },
+    {
+      "table": "Planning/RouteC1",
+      "before": "bridge,sentry_route,3,claim:route_survey,c1_c02_clear,backfill",
+      "after": "bridge,sentry_route,3,claim:route_survey,c1_c02_clear,direct",
+      "error": "✗ 导表失败：\n  M4: 补领策略错误 bridge/3"
+    }
+  ],
+  "hashes": {
+    "Assets/Data/CombatConfig.json": "80e43c76916ce6530f4f0d0a4d16adf24a7426ed376437143a510f591ebf9d93",
+    "Config/Animation.csv": "f80de5347b3784b935c7a2ee8c7fe92a8908e09df6acee34f5c4dbe359463dd7",
+    "Config/Ascension.csv": "4a55d90b0de1d1340a76d517a4576675cf151985e4d5b7f734523aa28737298b",
+    "Config/CharacterProgression.csv": "3fbdf635a1ce910e8e80c204be8f5a6fe3cc23fba0c178e9880f37756dea4bfd",
+    "Config/DropTable.csv": "42042e2ea4d3514bc1ebea3ceeff0592adb6b49d152e89f9299f578288764d6f",
+    "Config/DungeonRoom.csv": "1e4b4f416077802bd82b9ba56d9b9066ad973896840b21ed534a1cb182a5fe1e",
+    "Config/Enemy.csv": "825e8a5a9d29912de627226459bd0a634dc0bca7006325ac07f62f7cb90269cd",
+    "Config/EnemyAttack.csv": "d06c828f7b5f75de0ab8f590765c7d1c8811bd490f0da80c4f81e38a69ee0d1b",
+    "Config/Enhancement.csv": "58b1223dea6183fa55e2b4cc2070249f298fdc59474b1fb7533005b92293f6da",
+    "Config/FirstClear.csv": "a5b1330d15ab6659eba9875b6ef47c31b9d5f3ee81afe7cdecd7eb2b9d1ed8db",
+    "Config/Item.csv": "62a750bd48701043d5dd22918bbb74f1f26d0fd2dd2b7b76dc9c9c71ffedb9bc",
+    "Config/Modifier.csv": "0dbef4d0d57722ee8d29daf8e1638ae8ce56b10d7d930202004f6f6d62ad8ab6",
+    "Config/Preset.csv": "68e3edc570e77ac19c4a080bfb9ead5a546f1ae6ac51102d68df908b967f2cf8",
+    "Config/Recipe.csv": "2142e5d7860c744b8cdbe3ce79917d2b026a3c882afff71f266c613db20aff43",
+    "Config/Skill.csv": "0b6ec137858b3821c01d37e48aa39d950e408c7e1bbe3f16dabac57ec3da89b3",
+    "Config/SkillEvent.csv": "56fdd6d39abf5e1482b75c46eeb90348f0c288a6cf2c9a78235146cd161d3481",
+    "Config/SkillSegment.csv": "86bf5cf36565fff1d0e9e7e0e847d342c6c0e3806372f5e7f2057bfd9ec0066f",
+    "Config/Slot.csv": "e4bb4e696c0664c1f16e6d0adfc548af1e40db1cce12996196d20c7698f9ef8f",
+    "Config/WorldArea.csv": "bdd6e50dc2c5163f4c14581508f9a5ec93a406de7cb0053a4a62a6b551386b25",
+    "Config/WorldInteractable.csv": "2f5bae54a07eb8b810a9aa11c9c13152557a030d11795518534ba54d2dad40a8",
+    "Config/WorldRoute.csv": "e196fc71481fdd0fb2d84b870db25080205cdcaaf8c684a9ea4ca5482e8d00cd",
+    "Planning/CharacterProgression.draft.csv": "91d9fade88af6cadb29349cd48cec6e348299ae5767f4813b6da2a995642a7a1",
+    "Planning/Comparison.csv": "312101f64cf539e5c6040a9c919b922cbfa2a720f6409e5e4a591c2c723dbffd",
+    "Planning/EncounterC1.csv": "b8dad539032869164a494aadab1d30b767091ef62b0c13ebbd8eac3b7cc5627f",
+    "Planning/EnemyPlan.csv": "5afc910d985e2c01f4145d7377120045966b91de11069859eb43c344f50d5bc2",
+    "Planning/ExperienceLedger.csv": "cce1ad939fe5abce9e20a9a5f19f1c5c46988e74cd3630d8bd6b75dd4705135b",
+    "Planning/Node.csv": "dd3625000747785db9401e7cd80e73d1130ff6e48836af7e8d27281cbac9203e",
+    "Planning/Overrides.csv": "6e95236f4b55556e56ca372d25cdd7f01c427d8e5e4fb83e1a80aadbc03aebec",
+    "Planning/Region.csv": "1f3ba558c2ae2576b1881788f5cb23758d9e8f1994a786459b8c418a3b8cd521",
+    "Planning/RouteC1.csv": "35f3031d69b126b33ef30eaeddceff25c90b086f1bb48dd74ceb5d0dac59d051",
+    "Planning/SkillPlan.csv": "cbd1df2894b239566a6b15489dd8ec00b4d9e10db87b4b00bffc45aeb690c707",
+    "Planning/UnlockReview.csv": "407e3c6a584d4a670c61853bf99b43d40e0a4cbf9e01c05304b3d064b522c721",
+    "prototype/data/config.js": "ab0e42a6f164c4622a013c236746be18b3c09c0a34f6b13fbfd92a389da8fa40",
+    "prototype/data/config.json": "5f670098ede92ae7df0c81e19278a6188012de385286074a66baac758203c1cb",
+    "Tools/campaign.mjs": "d24abc465c7e00979a5e0188469bb4ff9ac894994fdef79ce92ed26fc954aaa3",
+    "Tools/content.mjs": "9a8cc037201d5d90759f1f3a9cf6e07d6a076e23dd8b39243cb70e3aa5d57d48",
+    "Tools/export-config.mjs": "24430d63c0b92007069d7d26af996a1bbdaeb91199e4ed22bab401be2b916e3b",
+    "Tools/slot-schema.mjs": "11bb5bee0e08351f2dba46127b510fca3900908a90078cd0dd415e08b477ccc9",
+    "Tools/tables.mjs": "1a1106cd8b3f571c9b3985d1455febfe55c02a23c9c7c99299137289b4ad918f"
+  }
+}

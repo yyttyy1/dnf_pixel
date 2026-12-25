@@ -1,0 +1,9 @@
+Category,ResourceIdPattern,Required,Layer,SourceStatus,Validation
+角色动作,skill-<id>-body,每组至少一套,角色本体,待制作,无剑光/剑气/残影；脚底锚点一致
+武器轨迹,skill-<id>-trail,按技能需要,独立特效,占位可用,只跟随刀路并自动清理
+命中特效,skill-<id>-hit,每个命中类型一套,独立特效,占位可用,只由 Hit/Blocked 结果事件触发
+破招反馈,skill-<id>-break-success/fail,成功失败各一套,状态反馈,待制作,成功失败图形和声音不可混用
+起手音,skill-<id>-windup,按技能需要,SFX,待制作,取消时清理
+出刀音,skill-<id>-release,每个技能一套,SFX,待制作,与 Swing 一一对应
+命中音,skill-<id>-hit,按命中类型,SFX,待制作,多目标同 tick 去重
+失败/取消音,skill-<id>-fail/cancel,按需,SFX,待制作,不得误播成功音

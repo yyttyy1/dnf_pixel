@@ -1,0 +1,131 @@
+namespace DnfPixel.Adventure
+{
+    internal sealed partial class Campaign
+    {
+        internal TideDrill Practice { get; private set; }
+
+        bool PracticeOpen(ChapterOptions options) => !InRoom && !Pending && !First.Active &&
+            route.Phase == ChapterPhase.Town && P.level >= 51 && P.level <= 60 &&
+            options.Main.Any(s => s.NodeId == "C3-04" && s.Action == ChapterAction.Fight) &&
+            P.claimedRewards.Contains("c3_c03_clear") && P.claimedRewards.Contains("c3_q04_record") &&
+            !P.claimedRewards.Contains("c3_c04_boss") && TideDrill.Learned(Service.CreateBuild());
+
+        void OfferPractice(ChapterOptions options)
+        {
+            if (!PracticeOpen(options)) return;
+            Options.Add(("舟册练习  ·  旋风双扫", "1.00 秒出招，前后各扫中一次。无消耗、无奖励。", () => BeginPractice(false)));
+            Options.Add(("舟册练习  ·  精挡反击", "1.18 秒挡，1.70 秒反击。无消耗、无奖励。", () => BeginPractice(true)));
+        }
+
+        void BeginPractice(bool counter)
+        {
+            if (!PracticeOpen(route.Options)) return; // recheck any retained menu callback
+            StartDrill(counter);
+            Service.SetBattleActive(true);
+        }
+
+        void StartDrill(bool counter)
+        {
+            Practice = new TideDrill(config, counter);
+            Battle = Practice.Arena;
+        }
+
+        void EndPractice()
+        {
+            Message = Practice.Done ? Practice.Summary : "已结束练习，随时可以再试。";
+            Practice = null;
+            Battle = null;
+            Service.SetBattleActive(false);
+            Refresh();
+        }
+    }
+
+    // Frame-driven form of growth-choice/TidePractice.Round. The arena has no profile,
+    // reward, route, storage or hardware input references. The normal simulation owns MP and cooldowns.
+    internal sealed class TideDrill
+    {
+        const string Spin = "swordsman_whirlwind", Counter = "swordsman_parry";
+        static readonly string[] Required = { Spin, Counter, "swordsman_guard" };
+        internal static bool Learned(CombatBuild build) => Required.All(build.HasUnlockedSkill);
+        internal const int Duration = 300;
+        internal readonly BattleSimulation Arena;
+        internal readonly bool CounterMode;
+        internal readonly InputActionId Slot;
+        internal readonly string Skill;
+        readonly CombatEnemy target;
+        readonly float cost;
+        internal int Time { get; private set; }
+        internal int Hits { get; private set; }
+        internal int Perfect { get; private set; }
+        internal int Hurt { get; private set; }
+        internal int Casts { get; private set; }
+        internal float Spent => Casts * cost;
+        internal bool Done => Time == Duration;
+        internal bool Passed => Done && Casts > 0 && (CounterMode ? Perfect == 1 && Hits == 1 && Hurt == 0 : Hits == 2);
+        internal string Name => CounterMode ? "精挡反击" : "旋风双扫";
+        internal string Summary => $"{Name} · {(Passed ? "达成" : "未达成")}    命中 {Hits}    精挡 {Perfect}    受击 {Hurt}    技能耗蓝 {Spent:0}";
+
+        internal TideDrill(CombatConfig config, bool counter)
+        {
+            CounterMode = counter;
+            Slot = counter ? InputActionId.SkillSlotG : InputActionId.SkillSlotF;
+            var build = new CombatBuild(Required);
+            var error = SkillLoadout.Empty.Change(Slot, null, counter ? Counter : Spin, build, out var trial);
+            if (error != null) throw new InvalidOperationException(error);
+            Skill = trial.Resolve(Slot, build);
+            cost = config.Skill(Skill).mp;
+            Arena = new BattleSimulation(config, counter, build, trial.Snapshot(build));
+            Arena.StartRoom(1);
+            target = Arena.Enemies[0];
+            foreach (var other in Arena.Enemies.Skip(1))
+            {
+                other.Health = 0;
+                other.State = EnemyState.Dead;
+                other.Y = -500; // the shared view draws a name even for dead enemies
+            }
+            target.Health = 1000;
+            target.X = Arena.X + (counter ? 48 : 200);
+            target.Y = Arena.Y;
+            if (!counter) return; // stationary AI; no incoming telegraph for the crossing dummy
+            target.CurrentAttack = config.EnemyAttack("thrower_stone");
+            target.TargetX = Arena.X;
+            target.TargetY = Arena.Y;
+            target.State = EnemyState.Warning;
+            target.StateDurationMs = 150 * CombatFrameClock.TickMs;
+        }
+
+        internal CombatCommand Command(Func<InputActionId, bool> pressed) => new CombatCommand(
+            guard: CounterMode && pressed(InputActionId.Guard), equippedSkillId: pressed(Slot) ? Skill : null);
+
+        internal void Tick(CombatCommand input, Action<CombatEvent> signal)
+        {
+            if (Done) return;
+            int t = ++Time;
+            target.X = Arena.X + (CounterMode ? 48 : t < 135 || t > 200 ? 200 : t < 167 ? 48 : -48);
+            if (CounterMode && t == 150)
+            {
+                target.State = EnemyState.Attacking;
+                target.StateMs = 0;
+                target.StateDurationMs = target.CurrentAttack.activeMs;
+                target.AttackResolved = false;
+            }
+            // Ignore movement held through a menu or carried over on the second tick of a render frame.
+            Arena.Tick(new CombatCommand(guard: CounterMode && input.Guard,
+                equippedSkillId: input.EquippedSkillId == Skill ? Skill : null));
+            while (Arena.TryDrainEvent(out var e))
+            {
+                if (e.Type == CombatEventType.PerfectBlocked) ++Perfect;
+                if (e.Type == CombatEventType.PlayerHurt) ++Hurt;
+                if (e.Type == CombatEventType.ActionStarted && e.Detail == Skill) ++Casts;
+                if (e.Type == CombatEventType.Hit && e.Detail == Skill) ++Hits;
+                signal?.Invoke(e);
+            }
+            if (CounterMode && t == 150)
+            {
+                target.State = EnemyState.Recovering;
+                target.StateMs = 0;
+                target.StateDurationMs = Duration * CombatFrameClock.TickMs;
+            }
+        }
+    }
+}

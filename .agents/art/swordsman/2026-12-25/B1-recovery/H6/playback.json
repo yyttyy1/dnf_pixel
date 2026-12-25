@@ -1,0 +1,1407 @@
+{
+  "canvas": [
+    256,
+    192
+  ],
+  "ppu": 32,
+  "pivot": [
+    128,
+    192
+  ],
+  "visual_ground": [
+    128,
+    179.5
+  ],
+  "notes": "Image addresses are zero-based. Contacts are lower exclusive; H6/rig local visual ground is distinct from frame pivot. Hurt advances on simulation time only.",
+  "hurt": [
+    {
+      "pose_id": "H6-clean-b-000",
+      "source_ms": 0,
+      "hold_ms": 20,
+      "stage": "触发",
+      "image": "pixel/000/frame.png",
+      "group": "pixel/000",
+      "points": {
+        "face_center": [
+          140,
+          104
+        ],
+        "near_eye": [
+          141,
+          105
+        ],
+        "far_eye": [
+          153,
+          102
+        ],
+        "ear": [
+          115,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          148,
+          114
+        ],
+        "chin": [
+          140,
+          121
+        ],
+        "clip": [
+          117,
+          90
+        ],
+        "neck": [
+          128,
+          120
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          145
+        ],
+        "shoulder.R": [
+          119,
+          125
+        ],
+        "elbow.R": [
+          111,
+          136
+        ],
+        "wrist.R": [
+          111,
+          142
+        ],
+        "hand.R": [
+          111,
+          149
+        ],
+        "elbow.L": [
+          146,
+          136
+        ],
+        "hand.L": [
+          147,
+          149
+        ],
+        "knee.R": [
+          118,
+          160
+        ],
+        "knee.L": [
+          139,
+          159
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          111,
+          149
+        ],
+        "Guard": [
+          112,
+          152
+        ],
+        "Tip": [
+          137,
+          183
+        ],
+        "Pommel": [
+          105,
+          142
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-020",
+      "source_ms": 20,
+      "hold_ms": 30,
+      "stage": "惊缩",
+      "image": "pixel/020/frame.png",
+      "group": "pixel/020",
+      "points": {
+        "face_center": [
+          133,
+          106
+        ],
+        "near_eye": [
+          140,
+          106
+        ],
+        "far_eye": null,
+        "ear": [
+          108,
+          104
+        ],
+        "nose": null,
+        "mouth": [
+          144,
+          115
+        ],
+        "chin": [
+          133,
+          123
+        ],
+        "clip": [
+          108,
+          92
+        ],
+        "neck": [
+          121,
+          122
+        ],
+        "waist": [
+          127,
+          145
+        ],
+        "buckle": [
+          135,
+          146
+        ],
+        "shoulder.R": [
+          112,
+          127
+        ],
+        "elbow.R": [
+          104,
+          133
+        ],
+        "wrist.R": [
+          109,
+          141
+        ],
+        "hand.R": [
+          109,
+          148
+        ],
+        "elbow.L": [
+          146,
+          138
+        ],
+        "hand.L": [
+          144,
+          145
+        ],
+        "knee.R": [
+          117,
+          160
+        ],
+        "knee.L": [
+          139,
+          159
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          109,
+          148
+        ],
+        "Guard": [
+          111,
+          151
+        ],
+        "Tip": [
+          140,
+          179
+        ],
+        "Pommel": [
+          102,
+          142
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-050",
+      "source_ms": 50,
+      "hold_ms": 30,
+      "stage": "反折",
+      "image": "pixel/050/frame.png",
+      "group": "pixel/050",
+      "points": {
+        "face_center": [
+          121,
+          109
+        ],
+        "near_eye": [
+          128,
+          108
+        ],
+        "far_eye": null,
+        "ear": [
+          96,
+          113
+        ],
+        "nose": null,
+        "mouth": [
+          134,
+          116
+        ],
+        "chin": [
+          125,
+          125
+        ],
+        "clip": [
+          95,
+          101
+        ],
+        "neck": [
+          113,
+          127
+        ],
+        "waist": [
+          124,
+          148
+        ],
+        "buckle": [
+          132,
+          149
+        ],
+        "shoulder.R": [
+          104,
+          132
+        ],
+        "elbow.R": [
+          95,
+          131
+        ],
+        "wrist.R": [
+          102,
+          143
+        ],
+        "hand.R": [
+          102,
+          150
+        ],
+        "elbow.L": [
+          141,
+          142
+        ],
+        "hand.L": [
+          140,
+          141
+        ],
+        "knee.R": [
+          115,
+          161
+        ],
+        "knee.L": [
+          139,
+          160
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          102,
+          150
+        ],
+        "Guard": [
+          106,
+          152
+        ],
+        "Tip": [
+          145,
+          173
+        ],
+        "Pommel": [
+          93,
+          145
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-080",
+      "source_ms": 80,
+      "hold_ms": 30,
+      "stage": "后仰",
+      "image": "pixel/080/frame.png",
+      "group": "pixel/080",
+      "points": {
+        "face_center": [
+          121,
+          108
+        ],
+        "near_eye": [
+          128,
+          107
+        ],
+        "far_eye": null,
+        "ear": [
+          96,
+          114
+        ],
+        "nose": null,
+        "mouth": [
+          134,
+          115
+        ],
+        "chin": [
+          126,
+          124
+        ],
+        "clip": [
+          95,
+          101
+        ],
+        "neck": [
+          114,
+          127
+        ],
+        "waist": [
+          122,
+          150
+        ],
+        "buckle": [
+          130,
+          151
+        ],
+        "shoulder.R": [
+          105,
+          132
+        ],
+        "elbow.R": [
+          94,
+          130
+        ],
+        "wrist.R": [
+          100,
+          141
+        ],
+        "hand.R": [
+          100,
+          148
+        ],
+        "elbow.L": [
+          142,
+          142
+        ],
+        "hand.L": [
+          137,
+          134
+        ],
+        "knee.R": [
+          114,
+          162
+        ],
+        "knee.L": [
+          140,
+          161
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          100,
+          148
+        ],
+        "Guard": [
+          104,
+          149
+        ],
+        "Tip": [
+          150,
+          162
+        ],
+        "Pommel": [
+          90,
+          145
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-110",
+      "source_ms": 110,
+      "hold_ms": 40,
+      "stage": "转折",
+      "image": "pixel/110/frame.png",
+      "group": "pixel/110",
+      "points": {
+        "face_center": [
+          128,
+          109
+        ],
+        "near_eye": [
+          135,
+          109
+        ],
+        "far_eye": null,
+        "ear": [
+          103,
+          111
+        ],
+        "nose": null,
+        "mouth": [
+          140,
+          117
+        ],
+        "chin": [
+          130,
+          126
+        ],
+        "clip": [
+          103,
+          99
+        ],
+        "neck": [
+          118,
+          127
+        ],
+        "waist": [
+          122,
+          151
+        ],
+        "buckle": [
+          130,
+          152
+        ],
+        "shoulder.R": [
+          109,
+          132
+        ],
+        "elbow.R": [
+          96,
+          129
+        ],
+        "wrist.R": [
+          97,
+          140
+        ],
+        "hand.R": [
+          97,
+          147
+        ],
+        "elbow.L": [
+          144,
+          142
+        ],
+        "hand.L": [
+          138,
+          134
+        ],
+        "knee.R": [
+          113,
+          162
+        ],
+        "knee.L": [
+          140,
+          161
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          97,
+          147
+        ],
+        "Guard": [
+          101,
+          148
+        ],
+        "Tip": [
+          146,
+          159
+        ],
+        "Pommel": [
+          87,
+          145
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-150",
+      "source_ms": 150,
+      "hold_ms": 40,
+      "stage": "收腹",
+      "image": "pixel/150/frame.png",
+      "group": "pixel/150",
+      "points": {
+        "face_center": [
+          140,
+          114
+        ],
+        "near_eye": [
+          146,
+          115
+        ],
+        "far_eye": null,
+        "ear": [
+          115,
+          110
+        ],
+        "nose": null,
+        "mouth": [
+          149,
+          125
+        ],
+        "chin": [
+          138,
+          131
+        ],
+        "clip": [
+          117,
+          98
+        ],
+        "neck": [
+          126,
+          129
+        ],
+        "waist": [
+          123,
+          152
+        ],
+        "buckle": [
+          131,
+          153
+        ],
+        "shoulder.R": [
+          118,
+          134
+        ],
+        "elbow.R": [
+          103,
+          131
+        ],
+        "wrist.R": [
+          101,
+          143
+        ],
+        "hand.R": [
+          101,
+          150
+        ],
+        "elbow.L": [
+          146,
+          143
+        ],
+        "hand.L": [
+          141,
+          143
+        ],
+        "knee.R": [
+          114,
+          162
+        ],
+        "knee.L": [
+          140,
+          161
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          101,
+          150
+        ],
+        "Guard": [
+          104,
+          151
+        ],
+        "Tip": [
+          139,
+          167
+        ],
+        "Pommel": [
+          93,
+          146
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-190",
+      "source_ms": 190,
+      "hold_ms": 40,
+      "stage": "压低",
+      "image": "pixel/190/frame.png",
+      "group": "pixel/190",
+      "points": {
+        "face_center": [
+          146,
+          117
+        ],
+        "near_eye": [
+          153,
+          119
+        ],
+        "far_eye": null,
+        "ear": [
+          122,
+          110
+        ],
+        "nose": null,
+        "mouth": [
+          155,
+          129
+        ],
+        "chin": [
+          143,
+          133
+        ],
+        "clip": [
+          126,
+          98
+        ],
+        "neck": [
+          131,
+          130
+        ],
+        "waist": [
+          124,
+          153
+        ],
+        "buckle": [
+          132,
+          154
+        ],
+        "shoulder.R": [
+          123,
+          135
+        ],
+        "elbow.R": [
+          108,
+          136
+        ],
+        "wrist.R": [
+          106,
+          149
+        ],
+        "hand.R": [
+          106,
+          156
+        ],
+        "elbow.L": [
+          148,
+          145
+        ],
+        "hand.L": [
+          141,
+          149
+        ],
+        "knee.R": [
+          115,
+          162
+        ],
+        "knee.L": [
+          140,
+          161
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          106,
+          156
+        ],
+        "Guard": [
+          109,
+          158
+        ],
+        "Tip": [
+          134,
+          178
+        ],
+        "Pommel": [
+          101,
+          151
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-230",
+      "source_ms": 230,
+      "hold_ms": 60,
+      "stage": "稳住",
+      "image": "pixel/230/frame.png",
+      "group": "pixel/230",
+      "points": {
+        "face_center": [
+          145,
+          114
+        ],
+        "near_eye": [
+          152,
+          116
+        ],
+        "far_eye": null,
+        "ear": [
+          122,
+          108
+        ],
+        "nose": null,
+        "mouth": [
+          155,
+          126
+        ],
+        "chin": [
+          143,
+          131
+        ],
+        "clip": [
+          126,
+          97
+        ],
+        "neck": [
+          131,
+          128
+        ],
+        "waist": [
+          125,
+          151
+        ],
+        "buckle": [
+          133,
+          152
+        ],
+        "shoulder.R": [
+          123,
+          133
+        ],
+        "elbow.R": [
+          108,
+          135
+        ],
+        "wrist.R": [
+          109,
+          148
+        ],
+        "hand.R": [
+          109,
+          155
+        ],
+        "elbow.L": [
+          148,
+          145
+        ],
+        "hand.L": [
+          141,
+          150
+        ],
+        "knee.R": [
+          116,
+          162
+        ],
+        "knee.L": [
+          140,
+          161
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          109,
+          155
+        ],
+        "Guard": [
+          110,
+          156
+        ],
+        "Tip": [
+          129,
+          179
+        ],
+        "Pommel": [
+          104,
+          150
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-290",
+      "source_ms": 290,
+      "hold_ms": 40,
+      "stage": "起身",
+      "image": "pixel/290/frame.png",
+      "group": "pixel/290",
+      "points": {
+        "face_center": [
+          143,
+          107
+        ],
+        "near_eye": [
+          149,
+          108
+        ],
+        "far_eye": null,
+        "ear": [
+          118,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          152,
+          118
+        ],
+        "chin": [
+          141,
+          124
+        ],
+        "clip": [
+          120,
+          91
+        ],
+        "neck": [
+          129,
+          122
+        ],
+        "waist": [
+          127,
+          146
+        ],
+        "buckle": [
+          135,
+          147
+        ],
+        "shoulder.R": [
+          120,
+          127
+        ],
+        "elbow.R": [
+          109,
+          134
+        ],
+        "wrist.R": [
+          111,
+          143
+        ],
+        "hand.R": [
+          111,
+          150
+        ],
+        "elbow.L": [
+          148,
+          139
+        ],
+        "hand.L": [
+          144,
+          149
+        ],
+        "knee.R": [
+          118,
+          161
+        ],
+        "knee.L": [
+          139,
+          160
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          111,
+          150
+        ],
+        "Guard": [
+          112,
+          153
+        ],
+        "Tip": [
+          133,
+          182
+        ],
+        "Pommel": [
+          106,
+          144
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "pose_id": "H6-clean-b-330",
+      "source_ms": 330,
+      "hold_ms": 30,
+      "stage": "回正",
+      "image": "pixel/330/frame.png",
+      "group": "pixel/330",
+      "points": {
+        "face_center": [
+          140,
+          104
+        ],
+        "near_eye": [
+          141,
+          105
+        ],
+        "far_eye": [
+          153,
+          102
+        ],
+        "ear": [
+          115,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          148,
+          114
+        ],
+        "chin": [
+          140,
+          121
+        ],
+        "clip": [
+          117,
+          90
+        ],
+        "neck": [
+          128,
+          120
+        ],
+        "waist": [
+          128,
+          144
+        ],
+        "buckle": [
+          136,
+          145
+        ],
+        "shoulder.R": [
+          119,
+          125
+        ],
+        "elbow.R": [
+          112,
+          136
+        ],
+        "wrist.R": [
+          111,
+          143
+        ],
+        "hand.R": [
+          111,
+          150
+        ],
+        "elbow.L": [
+          147,
+          136
+        ],
+        "hand.L": [
+          146,
+          149
+        ],
+        "knee.R": [
+          118,
+          160
+        ],
+        "knee.L": [
+          139,
+          159
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "Grip_Off": null,
+        "Grip_Main": [
+          111,
+          150
+        ],
+        "Guard": [
+          113,
+          152
+        ],
+        "Tip": [
+          136,
+          184
+        ],
+        "Pommel": [
+          105,
+          142
+        ]
+      },
+      "contacts": [
+        "heel.R",
+        "ball.R",
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ]
+    }
+  ],
+  "idle_endpoint": {
+    "pose_id": "H6-clean-b-360",
+    "source_ms": 360,
+    "hold_ms": 0,
+    "stage": "待机",
+    "image": "pixel/360/frame.png",
+    "group": "pixel/360",
+    "points": {
+      "face_center": [
+        140,
+        104
+      ],
+      "near_eye": [
+        141,
+        105
+      ],
+      "far_eye": [
+        153,
+        102
+      ],
+      "ear": [
+        115,
+        102
+      ],
+      "nose": null,
+      "mouth": [
+        148,
+        114
+      ],
+      "chin": [
+        140,
+        121
+      ],
+      "clip": [
+        117,
+        90
+      ],
+      "neck": [
+        128,
+        120
+      ],
+      "waist": [
+        128,
+        144
+      ],
+      "buckle": [
+        136,
+        145
+      ],
+      "shoulder.R": [
+        119,
+        125
+      ],
+      "elbow.R": [
+        111,
+        136
+      ],
+      "wrist.R": [
+        111,
+        142
+      ],
+      "hand.R": [
+        111,
+        149
+      ],
+      "elbow.L": [
+        146,
+        136
+      ],
+      "hand.L": [
+        147,
+        149
+      ],
+      "knee.R": [
+        118,
+        160
+      ],
+      "knee.L": [
+        139,
+        159
+      ],
+      "ball.R": [
+        120,
+        180
+      ],
+      "ball.L": [
+        144,
+        179
+      ],
+      "Grip_Off": null,
+      "Grip_Main": [
+        111,
+        149
+      ],
+      "Guard": [
+        112,
+        152
+      ],
+      "Tip": [
+        137,
+        183
+      ],
+      "Pommel": [
+        105,
+        142
+      ]
+    },
+    "contacts": [
+      "heel.R",
+      "ball.R",
+      "heel.L",
+      "ball.L"
+    ],
+    "root_offset": [
+      0,
+      0
+    ]
+  },
+  "defeat": {
+    "pose_id": "H6-clean-b-defeat",
+    "source_ms": null,
+    "hold_ms": "until_retry",
+    "stage": "战败定格",
+    "image": "pixel/defeat/frame.png",
+    "group": "pixel/defeat",
+    "points": {
+      "face_center": [
+        149,
+        124
+      ],
+      "near_eye": [
+        155,
+        128
+      ],
+      "far_eye": null,
+      "ear": [
+        128,
+        112
+      ],
+      "nose": null,
+      "mouth": [
+        155,
+        138
+      ],
+      "chin": [
+        143,
+        140
+      ],
+      "clip": [
+        134,
+        102
+      ],
+      "neck": [
+        132,
+        134
+      ],
+      "waist": [
+        122,
+        155
+      ],
+      "buckle": [
+        130,
+        156
+      ],
+      "shoulder.R": [
+        124,
+        139
+      ],
+      "elbow.R": [
+        108,
+        138
+      ],
+      "wrist.R": [
+        110,
+        152
+      ],
+      "hand.R": [
+        110,
+        159
+      ],
+      "elbow.L": [
+        148,
+        150
+      ],
+      "hand.L": [
+        139,
+        154
+      ],
+      "knee.R": [
+        112,
+        163
+      ],
+      "knee.L": [
+        140,
+        162
+      ],
+      "ball.R": [
+        120,
+        180
+      ],
+      "ball.L": [
+        144,
+        179
+      ],
+      "Grip_Off": null,
+      "Grip_Main": [
+        110,
+        159
+      ],
+      "Guard": [
+        111,
+        161
+      ],
+      "Tip": [
+        130,
+        178
+      ],
+      "Pommel": [
+        105,
+        155
+      ]
+    },
+    "contacts": [
+      "heel.R",
+      "ball.R",
+      "heel.L",
+      "ball.L"
+    ],
+    "root_offset": [
+      0,
+      0
+    ]
+  }
+}

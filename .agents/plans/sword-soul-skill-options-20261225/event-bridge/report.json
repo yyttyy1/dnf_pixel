@@ -1,0 +1,1516 @@
+{
+  "schema": 1,
+  "scope": "Callback timing only. No collision, movement, projectile, audio or visual execution.",
+  "summary": {
+    "skills": 30,
+    "counts": {
+      "hitbox": 47,
+      "lunge": 13,
+      "projectile": 2,
+      "sfx": 45,
+      "vfx": 40
+    },
+    "fullRuns": 180,
+    "stateComparisons": 43525,
+    "lifecycleRuns": 60,
+    "cancelledFrozen": 22
+  },
+  "missingBindings": {
+    "sfx": "audio clip, playback routing",
+    "vfx": "effect resource, anchor, lifetime",
+    "lunge": "motion curve and boundary policy; null motionHint means no structured distance",
+    "projectile": "entity definition, travel, despawn and collision policy"
+  },
+  "skills": {
+    "ss_ghost_slash": {
+      "sourceId": "swordsman_ghost_slash",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "dusk_crescent",
+          "activeMs": 253.20000076293945,
+          "contactMs": 253.20000076293945
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 272.39999771118164,
+          "contactMs": 272.39999771118164
+        }
+      ],
+      "dispatched": {
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_uppercut": {
+      "sourceId": "swordsman_uppercut",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 164.0,
+          "contactMs": 164.0
+        }
+      ],
+      "dispatched": {},
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_block": {
+      "sourceId": "swordsman_block",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "sfx",
+          "ref": "steel_ready",
+          "activeMs": 60.0,
+          "contactMs": 60.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_thrust": {
+      "sourceId": "swordsman_thrust",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 136.20000076293945,
+          "contactMs": 136.20000076293945
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 253.79998779296875,
+          "contactMs": 265.79998779296875
+        }
+      ],
+      "dispatched": {},
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_silver_airdrop": {
+      "sourceId": "swordsman_silver_airdrop",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "impact_ring",
+          "activeMs": 290.3999938964844,
+          "contactMs": 290.3999938964844
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 290.3999938964844,
+          "contactMs": 290.3999938964844
+        }
+      ],
+      "dispatched": {
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_air_combo": {
+      "sourceId": "swordsman_air_combo",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 105.0,
+          "contactMs": 105.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 222.39999771118164,
+          "contactMs": 237.39999771118164
+        }
+      ],
+      "dispatched": {},
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_kazan_field": {
+      "sourceId": "swordsman_kazan_field",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "field_boundary",
+          "activeMs": 208.0,
+          "contactMs": 208.0
+        }
+      ],
+      "dispatched": {
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_wave_grab": {
+      "sourceId": "swordsman_wave_grab",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 154.10000228881836,
+          "contactMs": 154.10000228881836
+        }
+      ],
+      "dispatched": {},
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_crash_strike": {
+      "sourceId": "swordsman_crash_strike",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_44",
+          "activeMs": 34.0,
+          "contactMs": 34.0,
+          "motionHint": null
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "stone_dust",
+          "activeMs": 303.19999980926514,
+          "contactMs": 303.19999980926514
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 303.19999980926514,
+          "contactMs": 303.19999980926514
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_triple_slash": {
+      "sourceId": "swordsman_triple_slash",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_38",
+          "activeMs": 30.600000381469727,
+          "contactMs": 30.600000381469727,
+          "motionHint": null
+        },
+        {
+          "segmentIndex": 1,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 104.39999389648438,
+          "contactMs": 104.39999389648438
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_34",
+          "activeMs": 199.19999885559082,
+          "contactMs": 216.19999885559082,
+          "motionHint": null
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 272.7999954223633,
+          "contactMs": 289.7999954223633
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_40",
+          "activeMs": 371.50000190734863,
+          "contactMs": 405.50000190734863,
+          "motionHint": null
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 455.5,
+          "contactMs": 489.5
+        }
+      ],
+      "dispatched": {
+        "lunge": 3
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_ground_wave": {
+      "sourceId": "swordsman_ground_wave",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "projectile",
+          "ref": "wave_runner",
+          "activeMs": 178.0,
+          "contactMs": 178.0
+        }
+      ],
+      "dispatched": {
+        "projectile": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_backstep_slash": {
+      "sourceId": "swordsman_backstep_slash",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "back_30",
+          "activeMs": 12.0,
+          "contactMs": 12.0,
+          "motionHint": null
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 166.1999969482422,
+          "contactMs": 166.1999969482422
+        }
+      ],
+      "dispatched": {
+        "lunge": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_cross_cut": {
+      "sourceId": "swordsman_cross_cut",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 157.1999969482422,
+          "contactMs": 157.1999969482422
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 273.0,
+          "contactMs": 293.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "cross_joint",
+          "activeMs": 285.6000061035156,
+          "contactMs": 334.6000061035156
+        }
+      ],
+      "dispatched": {
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_li_gui": {
+      "sourceId": "swordsman_li_gui",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_li_gui",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "activeMs": 178.0,
+          "contactMs": 178.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "activeMs": 178.0,
+          "contactMs": 178.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 178.0,
+          "contactMs": 178.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "activeMs": 260.0,
+          "contactMs": 295.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "activeMs": 260.0,
+          "contactMs": 295.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 260.0,
+          "contactMs": 295.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "activeMs": 398.0,
+          "contactMs": 473.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "activeMs": 398.0,
+          "contactMs": 473.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 398.0,
+          "contactMs": 473.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 4,
+        "vfx": 3
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_moon_slash": {
+      "sourceId": "swordsman_moon_slash",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 128.0,
+          "contactMs": 128.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "silver_arc",
+          "activeMs": 244.79999923706055,
+          "contactMs": 263.79999923706055
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 281.5999984741211,
+          "contactMs": 300.5999984741211
+        }
+      ],
+      "dispatched": {
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_flow_stance": {
+      "sourceId": "swordsman_flow_stance",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_stance",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_flow_stab": {
+      "sourceId": "swordsman_flow_stab",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_stab",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "flow_stab_thrust",
+          "activeMs": 100.0,
+          "contactMs": 100.0,
+          "motionHint": {
+            "ForwardPx": 24
+          }
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_flow_stab",
+          "activeMs": 165.0,
+          "contactMs": 165.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_flow_stab",
+          "activeMs": 165.0,
+          "contactMs": 165.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 165.0,
+          "contactMs": 165.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_soul_grip": {
+      "sourceId": "swordsman_soul_grip",
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 142.89999771118164,
+          "contactMs": 142.89999771118164
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "grip_release",
+          "activeMs": 291.5999984741211,
+          "contactMs": 309.5999984741211
+        }
+      ],
+      "dispatched": {
+        "vfx": 1
+      },
+      "resourceStatus": "NO_HOOK"
+    },
+    "ss_flow_leap": {
+      "sourceId": "swordsman_flow_leap",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_leap",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "flow_leap_leap",
+          "activeMs": 100.0,
+          "contactMs": 100.0,
+          "motionHint": {
+            "ForwardPx": 54
+          }
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_flow_leap",
+          "activeMs": 244.0,
+          "contactMs": 244.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_flow_leap",
+          "activeMs": 244.0,
+          "contactMs": 244.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 244.0,
+          "contactMs": 244.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_breaker_rising": {
+      "sourceId": "swordsman_breaker_rising",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "breaker_rising_dash",
+          "activeMs": 0.0,
+          "contactMs": 0.0,
+          "motionHint": {
+            "ForwardPx": 76
+          }
+        },
+        {
+          "segmentIndex": 1,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_breaker_rising",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_breaker_rising",
+          "activeMs": 200.0,
+          "contactMs": 200.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_breaker_rising",
+          "activeMs": 200.0,
+          "contactMs": 200.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 200.0,
+          "contactMs": 200.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_flow_rise": {
+      "sourceId": "swordsman_flow_rise",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_rise",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "flow_rise_rising_slash",
+          "activeMs": 150.0,
+          "contactMs": 150.0,
+          "motionHint": {
+            "ForwardPx": 12
+          }
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_flow_rise",
+          "activeMs": 230.0,
+          "contactMs": 230.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_flow_rise",
+          "activeMs": 230.0,
+          "contactMs": 230.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 230.0,
+          "contactMs": 230.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_draw_slash": {
+      "sourceId": "swordsman_draw_slash",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_draw_slash",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_draw_slash",
+          "activeMs": 249.0,
+          "contactMs": 249.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_draw_slash",
+          "activeMs": 249.0,
+          "contactMs": 249.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 249.0,
+          "contactMs": 249.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_dragon_dash": {
+      "sourceId": "swordsman_dragon_dash",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_dragon_dash",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "dragon_dash_dash1",
+          "activeMs": 140.0,
+          "contactMs": 140.0,
+          "motionHint": {
+            "ForwardPx": 88
+          }
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "activeMs": 260.0,
+          "contactMs": 260.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "activeMs": 260.0,
+          "contactMs": 260.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 260.0,
+          "contactMs": 260.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "lunge",
+          "ref": "dragon_dash_dash2",
+          "activeMs": 290.0,
+          "contactMs": 335.0,
+          "motionHint": {
+            "ForwardPx": 72
+          }
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "activeMs": 410.0,
+          "contactMs": 455.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "activeMs": 410.0,
+          "contactMs": 455.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 410.0,
+          "contactMs": 455.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 2,
+        "sfx": 3,
+        "vfx": 2
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_dragon_breaker": {
+      "sourceId": "swordsman_dragon_breaker",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "dragon_breaker_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "rush_84",
+          "activeMs": 180.0,
+          "contactMs": 180.0,
+          "motionHint": {
+            "DeltaXPx": 84
+          }
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "dragon_breaker_arc_2_60",
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "dragon_breaker_swing",
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 372.0,
+          "contactMs": 390.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "dragon_breaker_arc_3_72",
+          "activeMs": 372.0,
+          "contactMs": 390.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "dragon_breaker_swing",
+          "activeMs": 372.0,
+          "contactMs": 390.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 642.0,
+          "contactMs": 696.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 2,
+          "type": "vfx",
+          "ref": "dragon_breaker_arc_4_162",
+          "activeMs": 642.0,
+          "contactMs": 696.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 3,
+          "type": "sfx",
+          "ref": "dragon_breaker_swing",
+          "activeMs": 642.0,
+          "contactMs": 696.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "sfx": 4,
+        "vfx": 3
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_phantom_sword_dance": {
+      "sourceId": "swordsman_phantom_sword_dance",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_60",
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 360.0,
+          "contactMs": 370.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 5,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_180",
+          "activeMs": 360.0,
+          "contactMs": 370.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 6,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "activeMs": 360.0,
+          "contactMs": 370.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 7,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 480.0,
+          "contactMs": 500.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 8,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_300",
+          "activeMs": 480.0,
+          "contactMs": 500.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 9,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "activeMs": 480.0,
+          "contactMs": 500.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 10,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 600.0,
+          "contactMs": 630.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 11,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_420",
+          "activeMs": 600.0,
+          "contactMs": 630.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 12,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "activeMs": 600.0,
+          "contactMs": 630.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 13,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 720.0,
+          "contactMs": 760.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 14,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_540",
+          "activeMs": 720.0,
+          "contactMs": 760.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 15,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "activeMs": 720.0,
+          "contactMs": 760.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 880.0,
+          "contactMs": 930.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_3_100",
+          "activeMs": 880.0,
+          "contactMs": 930.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "activeMs": 880.0,
+          "contactMs": 930.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 7,
+        "vfx": 6
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_meteor_fall": {
+      "sourceId": "swordsman_meteor_fall",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "meteor_fall_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "rain_marks",
+          "activeMs": 160.0,
+          "contactMs": 160.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_2_80",
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "activeMs": 240.0,
+          "contactMs": 240.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 5,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 400.0,
+          "contactMs": 400.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 6,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_2_240",
+          "activeMs": 400.0,
+          "contactMs": 400.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 7,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "activeMs": 400.0,
+          "contactMs": 400.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 8,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 560.0,
+          "contactMs": 560.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 9,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_2_400",
+          "activeMs": 560.0,
+          "contactMs": 560.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 10,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "activeMs": 560.0,
+          "contactMs": 560.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 830.0,
+          "contactMs": 830.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_3_190",
+          "activeMs": 830.0,
+          "contactMs": 830.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "activeMs": 830.0,
+          "contactMs": 830.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 5,
+        "vfx": 5
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_air_break_draw": {
+      "sourceId": "swordsman_air_break_draw",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "air_break_draw_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 1,
+          "type": "projectile",
+          "ref": "single_wave",
+          "activeMs": 829.0,
+          "contactMs": 829.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 829.0,
+          "contactMs": 829.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 3,
+          "type": "vfx",
+          "ref": "air_break_draw_arc_4_129",
+          "activeMs": 829.0,
+          "contactMs": 829.0
+        },
+        {
+          "segmentIndex": 4,
+          "index": 4,
+          "type": "sfx",
+          "ref": "air_break_draw_swing",
+          "activeMs": 829.0,
+          "contactMs": 829.0
+        }
+      ],
+      "dispatched": {
+        "projectile": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_extreme_break_slash": {
+      "sourceId": "swordsman_extreme_break_slash",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "extreme_break_slash_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "converge",
+          "activeMs": 280.0,
+          "contactMs": 280.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 454.00000381469727,
+          "contactMs": 454.00000381469727
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "extreme_break_slash_arc_3_54",
+          "activeMs": 454.00000381469727,
+          "contactMs": 454.00000381469727
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "extreme_break_slash_swing",
+          "activeMs": 454.00000381469727,
+          "contactMs": 454.00000381469727
+        }
+      ],
+      "dispatched": {
+        "sfx": 2,
+        "vfx": 2
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_instant_slash": {
+      "sourceId": "swordsman_instant_slash",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "instant_slash_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "dash_112",
+          "activeMs": 110.0,
+          "contactMs": 110.0,
+          "motionHint": {
+            "DeltaXPx": 112
+          }
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 160.0,
+          "contactMs": 160.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "instant_slash_arc_2_50",
+          "activeMs": 160.0,
+          "contactMs": 160.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "instant_slash_swing",
+          "activeMs": 160.0,
+          "contactMs": 160.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "echo",
+          "activeMs": 210.0,
+          "contactMs": 256.0
+        }
+      ],
+      "dispatched": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 2
+      },
+      "resourceStatus": "UNBOUND"
+    },
+    "ss_formless_cut": {
+      "sourceId": "swordsman_formless_cut",
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "formless_cut_prepare",
+          "activeMs": 0.0,
+          "contactMs": 0.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "cross_mark",
+          "activeMs": 150.0,
+          "contactMs": 150.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 210.0,
+          "contactMs": 210.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "formless_cut_arc_2_60",
+          "activeMs": 210.0,
+          "contactMs": 210.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "formless_cut_swing",
+          "activeMs": 210.0,
+          "contactMs": 210.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 5,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 330.0,
+          "contactMs": 345.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 6,
+          "type": "vfx",
+          "ref": "formless_cut_arc_2_180",
+          "activeMs": 330.0,
+          "contactMs": 345.0
+        },
+        {
+          "segmentIndex": 2,
+          "index": 7,
+          "type": "sfx",
+          "ref": "formless_cut_swing",
+          "activeMs": 330.0,
+          "contactMs": 345.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "activeMs": 594.0,
+          "contactMs": 624.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "formless_cut_arc_3_144",
+          "activeMs": 594.0,
+          "contactMs": 624.0
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "formless_cut_swing",
+          "activeMs": 594.0,
+          "contactMs": 624.0
+        }
+      ],
+      "dispatched": {
+        "sfx": 4,
+        "vfx": 4
+      },
+      "resourceStatus": "UNBOUND"
+    }
+  }
+}

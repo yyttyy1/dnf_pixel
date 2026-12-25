@@ -1,0 +1,180 @@
+{
+  "status": "read-only projection for one unapproved sample, not an animation or a runtime pivot override",
+  "sample_ms": 315,
+  "source": "../../horizontal-draw-v2/action/v05/rig-check.json#samples/315",
+  "canvas": [
+    256,
+    192
+  ],
+  "ppu": 32,
+  "coord": "top left, y down; bottom edges exclusive",
+  "canvas_anchor": [
+    128,
+    192
+  ],
+  "idle_origin": [
+    64,
+    64
+  ],
+  "idle_canvas": [
+    128,
+    128
+  ],
+  "idle_bbox_exclusive": [
+    35,
+    8,
+    92,
+    120
+  ],
+  "idle_boot_bottom_exclusive": {
+    "R": 116,
+    "L": 115
+  },
+  "target_boot_bottom_exclusive": {
+    "R": 180,
+    "L": 179
+  },
+  "target_contact_R": [
+    125,
+    180
+  ],
+  "target_contact_L": [
+    150,
+    179
+  ],
+  "grip_main": [
+    148,
+    135
+  ],
+  "grip_off": [
+    143,
+    135
+  ],
+  "guard": [
+    152,
+    135
+  ],
+  "tip": [
+    193,
+    135
+  ],
+  "pommel": [
+    139,
+    135
+  ],
+  "screen_3d": {
+    "Pelvis": [
+      130.87109,
+      144.69945
+    ],
+    "Chest": [
+      135.65622,
+      123.47495
+    ],
+    "Grip_Main": [
+      148.3916,
+      135.02325
+    ],
+    "Grip_Off": [
+      142.93163,
+      135.02326
+    ],
+    "Guard": [
+      151.80409,
+      135.02325
+    ],
+    "Tip": [
+      193.43646,
+      135.02326
+    ],
+    "Pommel": [
+      138.83664,
+      135.02326
+    ],
+    "Sword_CTRL": [
+      145.66162,
+      135.02326
+    ],
+    "shoulder.R": [
+      127.1889,
+      123.92554
+    ],
+    "elbow.R": [
+      130.28261,
+      127.75896
+    ],
+    "wrist.R": [
+      147.84763,
+      131.47983
+    ],
+    "hip.R": [
+      126.1522,
+      145.0133
+    ],
+    "knee.R": [
+      121.10529,
+      160.64316
+    ],
+    "ankle.R": [
+      117.99699,
+      173.94642
+    ],
+    "toe.R": [
+      125.36288,
+      177.08487
+    ],
+    "heel.R": [
+      114.56416,
+      178.43892
+    ],
+    "ball.R": [
+      125.01298,
+      180.04283
+    ],
+    "hand.R": [
+      148.39348,
+      135.02384
+    ],
+    "shoulder.L": [
+      144.12354,
+      123.02436
+    ],
+    "elbow.L": [
+      156.82387,
+      135.0804
+    ],
+    "wrist.L": [
+      145.32835,
+      136.60219
+    ],
+    "hip.L": [
+      135.58998,
+      144.3856
+    ],
+    "knee.L": [
+      146.41953,
+      158.54703
+    ],
+    "ankle.L": [
+      142.47136,
+      174.26989
+    ],
+    "toe.L": [
+      150.12756,
+      176.45919
+    ],
+    "heel.L": [
+      139.60028,
+      179.17824
+    ],
+    "ball.L": [
+      150.12756,
+      179.44842
+    ],
+    "hand.L": [
+      142.93065,
+      135.0248
+    ]
+  },
+  "color_source": "../../H1/palette.csv"
+}

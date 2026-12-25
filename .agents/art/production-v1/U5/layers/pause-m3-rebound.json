@@ -1,0 +1,282 @@
+{
+  "controls": [
+    {
+      "id": "settings",
+      "rect": [
+        858,
+        28,
+        986,
+        72
+      ],
+      "focus": true
+    },
+    {
+      "id": "town",
+      "rect": [
+        1000,
+        28,
+        1254,
+        72
+      ],
+      "focus": false
+    },
+    {
+      "id": "retry",
+      "rect": [
+        388,
+        416,
+        676,
+        460
+      ],
+      "focus": false
+    },
+    {
+      "id": "leave",
+      "rect": [
+        692,
+        416,
+        892,
+        460
+      ],
+      "focus": false
+    }
+  ],
+  "parts": [
+    [
+      "button-focus",
+      858,
+      28,
+      128,
+      44
+    ],
+    [
+      "focus",
+      854,
+      24,
+      136,
+      52
+    ],
+    [
+      "button-normal",
+      1000,
+      28,
+      254,
+      44
+    ],
+    [
+      "panel",
+      356,
+      202,
+      568,
+      316
+    ],
+    [
+      "pause",
+      538,
+      246,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      514,
+      344,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      388,
+      416,
+      288,
+      44
+    ],
+    [
+      "cap-normal",
+      532,
+      422,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      692,
+      416,
+      200,
+      44
+    ]
+  ],
+  "text": [
+    {
+      "text": "按键设置",
+      "box": [
+        878,
+        28,
+        966,
+        72
+      ],
+      "ink": [
+        886,
+        41,
+        958,
+        59
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "保存并返回暮铃镇",
+      "box": [
+        1020,
+        28,
+        1234,
+        72
+      ],
+      "ink": [
+        1055,
+        41,
+        1199,
+        59
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "战斗暂停",
+      "box": [
+        580,
+        240,
+        780,
+        284
+      ],
+      "ink": [
+        580,
+        245,
+        708,
+        278
+      ],
+      "role": "title",
+      "color": "brass",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "text": "按",
+      "box": [
+        482,
+        344,
+        508,
+        376
+      ],
+      "ink": [
+        482,
+        351,
+        500,
+        369
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "右Ctrl",
+      "box": [
+        524,
+        342,
+        632,
+        374
+      ],
+      "ink": [
+        555,
+        350,
+        601,
+        367
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "继续当前房间",
+      "box": [
+        658,
+        344,
+        818,
+        376
+      ],
+      "ink": [
+        658,
+        351,
+        766,
+        369
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "只重练当前房",
+      "box": [
+        408,
+        416,
+        524,
+        460
+      ],
+      "ink": [
+        408,
+        429,
+        516,
+        447
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "左Ctrl",
+      "box": [
+        542,
+        420,
+        650,
+        452
+      ],
+      "ink": [
+        573,
+        428,
+        619,
+        445
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "保存并返回城镇",
+      "box": [
+        712,
+        416,
+        872,
+        460
+      ],
+      "ink": [
+        729,
+        429,
+        855,
+        447
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    }
+  ]
+}

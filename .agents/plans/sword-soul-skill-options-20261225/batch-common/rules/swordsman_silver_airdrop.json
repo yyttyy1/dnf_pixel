@@ -1,0 +1,79 @@
+{
+  "skillId": "swordsman_silver_airdrop",
+  "name": "银光落刃",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "tuck",
+      "anim": "lab_silver_airdrop_tuck",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "drop",
+      "anim": "lab_silver_airdrop_drop",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "land",
+      "anim": "lab_silver_airdrop_land",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "vfx",
+      "at": 0.96,
+      "ref": "impact_ring"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.96,
+      "shape": "circle",
+      "offsetX": 0,
+      "offsetY": -8,
+      "sizeW": 106,
+      "sizeH": 106,
+      "damage": 0,
+      "hitstopMs": 35
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "已在空中再按",
+    "俯冲触地才发冲击；提前中断不生成落地波。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

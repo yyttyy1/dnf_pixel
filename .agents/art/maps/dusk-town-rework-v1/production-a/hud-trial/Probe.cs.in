@@ -1,0 +1,61 @@
+// The runner inserts the actual candidate branch here. Only GUI drawing is intercepted.
+using System;
+using System.IO;
+using UnityEngine;
+
+class Probe
+{
+    class Game
+    {
+        public static float PlayerX, PlayerY;
+        public static string InteractionPrompt;
+    }
+
+    const string LongText = " [右Shift] 查看当前可进入的地区与路线";
+    const int panelStyle = 1, body = 2;
+    static bool HasModal;
+    static Rect panel, label;
+    static int draws;
+
+    static void Box(Rect r, int style)
+    {
+        if (++draws != 1 || style != panelStyle) throw new Exception("Box");
+        panel = r;
+    }
+
+    static void Label(Rect r, string text, int style)
+    {
+        if (++draws != 2 || style != body || text != LongText) throw new Exception("Label");
+        label = r;
+    }
+
+    static byte Measure(float x, float y, bool modal = false, string prompt = LongText)
+    {
+        Game.PlayerX = x;
+        Game.PlayerY = 360f - y;
+        HasModal = modal;
+        Game.InteractionPrompt = prompt;
+        draws = 0;
+        // INSERT_BRANCH
+        if (draws == 0) return 0;
+        if (draws != 2 || panel.x != 386 || panel.width != 508 || panel.height != 46 ||
+            label.x != 402 || label.y != panel.y + 8 || label.width != 476 || label.height != 30)
+            throw new Exception("Dimensions or insets changed");
+        if (panel.y == 616) return 1;
+        if (panel.y == 444) return 2;
+        throw new Exception("Unexpected slot");
+    }
+
+    static void Main()
+    {
+        if (Measure(318, 308, true) != 0 || Measure(318, 308, false, "") != 0 ||
+            Measure(318, 324, false, null) != 0 || Measure(318, 307.999f) != 1 ||
+            Measure(318, 308) != 2 || Measure(318, 308.001f) != 2 ||
+            Measure(318, 325.999f) != 2 || Measure(562, 313.999f) != 1)
+            throw new Exception("Visibility or fractional boundary");
+        var slots = new byte[640 * 360];
+        for (int y = 0; y < 360; ++y)
+            for (int x = 0; x < 640; ++x) slots[y * 640 + x] = Measure(x, y);
+        File.WriteAllBytes("slots.bin", slots);
+    }
+}

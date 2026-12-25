@@ -1,0 +1,2681 @@
+{
+  "ppu": 32,
+  "origin": "top left, +Y down; mirror W-x when facing left",
+  "facing": 1,
+  "blend": "straight RGBA, nearest, no mip",
+  "clips": {
+    "flint": {
+      "title": "扣盔 · 擦火",
+      "ms": 360,
+      "size": [
+        100,
+        100
+      ],
+      "origin": [
+        50,
+        50
+      ],
+      "layer": "front",
+      "anchor": "brow_tip",
+      "image": "atlas/flint.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 100,
+            "y": 0,
+            "w": 100,
+            "h": 100
+          },
+          "start": 33,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 200,
+            "y": 0,
+            "w": 100,
+            "h": 100
+          },
+          "start": 65,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 300,
+            "y": 0,
+            "w": 100,
+            "h": 100
+          },
+          "start": 98,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 100,
+            "w": 100,
+            "h": 100
+          },
+          "start": 131,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 100,
+            "y": 100,
+            "w": 100,
+            "h": 100
+          },
+          "start": 164,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 200,
+            "y": 100,
+            "w": 100,
+            "h": 100
+          },
+          "start": 196,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 300,
+            "y": 100,
+            "w": 100,
+            "h": 100
+          },
+          "start": 229,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 200,
+            "w": 100,
+            "h": 100
+          },
+          "start": 262,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 100,
+            "y": 200,
+            "w": 100,
+            "h": 100
+          },
+          "start": 295,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 200,
+            "y": 200,
+            "w": 100,
+            "h": 100
+          },
+          "start": 327,
+          "duration": 33
+        }
+      ]
+    },
+    "quartz": {
+      "title": "取石 · 翠晶合拢",
+      "ms": 360,
+      "size": [
+        96,
+        96
+      ],
+      "origin": [
+        48,
+        48
+      ],
+      "layer": "front",
+      "anchor": "stone center",
+      "image": "atlas/quartz.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 96,
+            "h": 96
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 96,
+            "y": 0,
+            "w": 96,
+            "h": 96
+          },
+          "start": 33,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 0,
+            "w": 96,
+            "h": 96
+          },
+          "start": 65,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 288,
+            "y": 0,
+            "w": 96,
+            "h": 96
+          },
+          "start": 98,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 96,
+            "w": 96,
+            "h": 96
+          },
+          "start": 131,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 96,
+            "y": 96,
+            "w": 96,
+            "h": 96
+          },
+          "start": 164,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 96,
+            "w": 96,
+            "h": 96
+          },
+          "start": 196,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 288,
+            "y": 96,
+            "w": 96,
+            "h": 96
+          },
+          "start": 229,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 192,
+            "w": 96,
+            "h": 96
+          },
+          "start": 262,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 96,
+            "y": 192,
+            "w": 96,
+            "h": 96
+          },
+          "start": 295,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 192,
+            "w": 96,
+            "h": 96
+          },
+          "start": 327,
+          "duration": 33
+        }
+      ]
+    },
+    "cast": {
+      "title": "抛腕 · 瓷片飞离",
+      "ms": 190,
+      "size": [
+        112,
+        108
+      ],
+      "origin": [
+        77,
+        54
+      ],
+      "layer": "front",
+      "anchor": "fixed release S",
+      "image": "atlas/cast.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 112,
+            "h": 108
+          },
+          "start": 0,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 112,
+            "y": 0,
+            "w": 112,
+            "h": 108
+          },
+          "start": 27,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 224,
+            "y": 0,
+            "w": 112,
+            "h": 108
+          },
+          "start": 54,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 336,
+            "y": 0,
+            "w": 112,
+            "h": 108
+          },
+          "start": 81,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 108,
+            "w": 112,
+            "h": 108
+          },
+          "start": 109,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 112,
+            "y": 108,
+            "w": 112,
+            "h": 108
+          },
+          "start": 136,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 224,
+            "y": 108,
+            "w": 112,
+            "h": 108
+          },
+          "start": 163,
+          "duration": 27
+        }
+      ]
+    },
+    "pennant": {
+      "title": "巡山 · 跃火短尾",
+      "ms": 500,
+      "size": [
+        208,
+        152
+      ],
+      "origin": [
+        188,
+        142
+      ],
+      "layer": "back",
+      "anchor": "enemy feet",
+      "image": "atlas/pennant.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 367,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 400,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 433,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 467,
+          "duration": 33
+        }
+      ]
+    },
+    "braid": {
+      "title": "竖盾 · 双股铜流",
+      "ms": 500,
+      "size": [
+        208,
+        152
+      ],
+      "origin": [
+        188,
+        142
+      ],
+      "layer": "back",
+      "anchor": "enemy feet",
+      "image": "atlas/braid.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 367,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 400,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 433,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 467,
+          "duration": 33
+        }
+      ]
+    },
+    "shred": {
+      "title": "横盾 · 裂帛三道",
+      "ms": 500,
+      "size": [
+        208,
+        152
+      ],
+      "origin": [
+        188,
+        142
+      ],
+      "layer": "back",
+      "anchor": "enemy feet",
+      "image": "atlas/shred.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 0,
+            "w": 208,
+            "h": 152
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 152,
+            "w": 208,
+            "h": 152
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 624,
+            "y": 304,
+            "w": 208,
+            "h": 152
+          },
+          "start": 367,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 400,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 433,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 416,
+            "y": 456,
+            "w": 208,
+            "h": 152
+          },
+          "start": 467,
+          "duration": 33
+        }
+      ]
+    },
+    "latch": {
+      "title": "竖盾 · 铜闩合扣",
+      "ms": 480,
+      "size": [
+        132,
+        132
+      ],
+      "origin": [
+        66,
+        66
+      ],
+      "layer": "front",
+      "anchor": "shield grip",
+      "image": "atlas/latch.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 0,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 32,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 64,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 96,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 128,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 160,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 192,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 224,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 256,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 288,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 320,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 352,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 396,
+            "w": 132,
+            "h": 132
+          },
+          "start": 384,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 396,
+            "w": 132,
+            "h": 132
+          },
+          "start": 416,
+          "duration": 32
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 396,
+            "w": 132,
+            "h": 132
+          },
+          "start": 448,
+          "duration": 32
+        }
+      ]
+    },
+    "crown": {
+      "title": "抬盾 · 方印蓄落",
+      "ms": 330,
+      "size": [
+        132,
+        132
+      ],
+      "origin": [
+        66,
+        66
+      ],
+      "layer": "front",
+      "anchor": "shield grip",
+      "image": "atlas/crown.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 33,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 66,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 99,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 132,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 165,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 198,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 231,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 264,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 297,
+          "duration": 33
+        }
+      ]
+    },
+    "split": {
+      "title": "横盾 · 赤锁破缝",
+      "ms": 400,
+      "size": [
+        132,
+        132
+      ],
+      "origin": [
+        66,
+        66
+      ],
+      "layer": "front",
+      "anchor": "shield grip",
+      "image": "atlas/split.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 33,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 67,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 0,
+            "w": 132,
+            "h": 132
+          },
+          "start": 100,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 133,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 167,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 200,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 132,
+            "w": 132,
+            "h": 132
+          },
+          "start": 233,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 267,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 132,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 300,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 264,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 333,
+          "duration": 34
+        },
+        {
+          "frame": {
+            "x": 396,
+            "y": 264,
+            "w": 132,
+            "h": 132
+          },
+          "start": 367,
+          "duration": 33
+        }
+      ]
+    },
+    "drop": {
+      "title": "落盾 · 坠金",
+      "ms": 90,
+      "size": [
+        128,
+        160
+      ],
+      "origin": [
+        64,
+        134
+      ],
+      "layer": "back",
+      "anchor": "shield grip",
+      "image": "atlas/drop.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 160
+          },
+          "start": 0,
+          "duration": 23
+        },
+        {
+          "frame": {
+            "x": 128,
+            "y": 0,
+            "w": 128,
+            "h": 160
+          },
+          "start": 23,
+          "duration": 22
+        },
+        {
+          "frame": {
+            "x": 256,
+            "y": 0,
+            "w": 128,
+            "h": 160
+          },
+          "start": 45,
+          "duration": 23
+        },
+        {
+          "frame": {
+            "x": 384,
+            "y": 0,
+            "w": 128,
+            "h": 160
+          },
+          "start": 68,
+          "duration": 22
+        }
+      ]
+    },
+    "brake": {
+      "title": "收步 · 铲尘",
+      "ms": 330,
+      "size": [
+        144,
+        76
+      ],
+      "origin": [
+        94,
+        66
+      ],
+      "layer": "back",
+      "anchor": "end feet",
+      "image": "atlas/brake.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 144,
+            "h": 76
+          },
+          "start": 0,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 144,
+            "y": 0,
+            "w": 144,
+            "h": 76
+          },
+          "start": 33,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 288,
+            "y": 0,
+            "w": 144,
+            "h": 76
+          },
+          "start": 66,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 432,
+            "y": 0,
+            "w": 144,
+            "h": 76
+          },
+          "start": 99,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 76,
+            "w": 144,
+            "h": 76
+          },
+          "start": 132,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 144,
+            "y": 76,
+            "w": 144,
+            "h": 76
+          },
+          "start": 165,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 288,
+            "y": 76,
+            "w": 144,
+            "h": 76
+          },
+          "start": 198,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 432,
+            "y": 76,
+            "w": 144,
+            "h": 76
+          },
+          "start": 231,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 152,
+            "w": 144,
+            "h": 76
+          },
+          "start": 264,
+          "duration": 33
+        },
+        {
+          "frame": {
+            "x": 144,
+            "y": 152,
+            "w": 144,
+            "h": 76
+          },
+          "start": 297,
+          "duration": 33
+        }
+      ]
+    },
+    "geode": {
+      "title": "落石 · 矿脉崩开",
+      "ms": 300,
+      "size": [
+        152,
+        102
+      ],
+      "origin": [
+        76,
+        88
+      ],
+      "layer": "front",
+      "anchor": "locked Target",
+      "image": "atlas/geode.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 102
+          },
+          "start": 0,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 152,
+            "y": 0,
+            "w": 152,
+            "h": 102
+          },
+          "start": 30,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 304,
+            "y": 0,
+            "w": 152,
+            "h": 102
+          },
+          "start": 60,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 456,
+            "y": 0,
+            "w": 152,
+            "h": 102
+          },
+          "start": 90,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 102,
+            "w": 152,
+            "h": 102
+          },
+          "start": 120,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 152,
+            "y": 102,
+            "w": 152,
+            "h": 102
+          },
+          "start": 150,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 304,
+            "y": 102,
+            "w": 152,
+            "h": 102
+          },
+          "start": 180,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 456,
+            "y": 102,
+            "w": 152,
+            "h": 102
+          },
+          "start": 210,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 204,
+            "w": 152,
+            "h": 102
+          },
+          "start": 240,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 152,
+            "y": 204,
+            "w": 152,
+            "h": 102
+          },
+          "start": 270,
+          "duration": 30
+        }
+      ]
+    },
+    "fault": {
+      "title": "镇门 · 熔金裂隙",
+      "ms": 420,
+      "size": [
+        192,
+        112
+      ],
+      "origin": [
+        96,
+        56
+      ],
+      "layer": "ground",
+      "anchor": "locked Target",
+      "image": "atlas/fault.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 192,
+            "h": 112
+          },
+          "start": 0,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 0,
+            "w": 192,
+            "h": 112
+          },
+          "start": 30,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 384,
+            "y": 0,
+            "w": 192,
+            "h": 112
+          },
+          "start": 60,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 576,
+            "y": 0,
+            "w": 192,
+            "h": 112
+          },
+          "start": 90,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 112,
+            "w": 192,
+            "h": 112
+          },
+          "start": 120,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 112,
+            "w": 192,
+            "h": 112
+          },
+          "start": 150,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 384,
+            "y": 112,
+            "w": 192,
+            "h": 112
+          },
+          "start": 180,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 576,
+            "y": 112,
+            "w": 192,
+            "h": 112
+          },
+          "start": 210,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 224,
+            "w": 192,
+            "h": 112
+          },
+          "start": 240,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 224,
+            "w": 192,
+            "h": 112
+          },
+          "start": 270,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 384,
+            "y": 224,
+            "w": 192,
+            "h": 112
+          },
+          "start": 300,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 576,
+            "y": 224,
+            "w": 192,
+            "h": 112
+          },
+          "start": 330,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 336,
+            "w": 192,
+            "h": 112
+          },
+          "start": 360,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 192,
+            "y": 336,
+            "w": 192,
+            "h": 112
+          },
+          "start": 390,
+          "duration": 30
+        }
+      ]
+    },
+    "anvil": {
+      "title": "镇门 · 石笋迸落",
+      "ms": 340,
+      "size": [
+        206,
+        138
+      ],
+      "origin": [
+        103,
+        126
+      ],
+      "layer": "front",
+      "anchor": "locked Target",
+      "image": "atlas/anvil.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 206,
+            "h": 138
+          },
+          "start": 0,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 206,
+            "y": 0,
+            "w": 206,
+            "h": 138
+          },
+          "start": 28,
+          "duration": 29
+        },
+        {
+          "frame": {
+            "x": 412,
+            "y": 0,
+            "w": 206,
+            "h": 138
+          },
+          "start": 57,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 618,
+            "y": 0,
+            "w": 206,
+            "h": 138
+          },
+          "start": 85,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 138,
+            "w": 206,
+            "h": 138
+          },
+          "start": 113,
+          "duration": 29
+        },
+        {
+          "frame": {
+            "x": 206,
+            "y": 138,
+            "w": 206,
+            "h": 138
+          },
+          "start": 142,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 412,
+            "y": 138,
+            "w": 206,
+            "h": 138
+          },
+          "start": 170,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 618,
+            "y": 138,
+            "w": 206,
+            "h": 138
+          },
+          "start": 198,
+          "duration": 29
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 276,
+            "w": 206,
+            "h": 138
+          },
+          "start": 227,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 206,
+            "y": 276,
+            "w": 206,
+            "h": 138
+          },
+          "start": 255,
+          "duration": 28
+        },
+        {
+          "frame": {
+            "x": 412,
+            "y": 276,
+            "w": 206,
+            "h": 138
+          },
+          "start": 283,
+          "duration": 29
+        },
+        {
+          "frame": {
+            "x": 618,
+            "y": 276,
+            "w": 206,
+            "h": 138
+          },
+          "start": 312,
+          "duration": 28
+        }
+      ]
+    },
+    "recoil": {
+      "title": "撞墙 · 赤铜倒飞",
+      "ms": 430,
+      "size": [
+        158,
+        162
+      ],
+      "origin": [
+        132,
+        96
+      ],
+      "layer": "front",
+      "anchor": "wall -52y",
+      "image": "atlas/recoil.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 162
+          },
+          "start": 0,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 158,
+            "y": 0,
+            "w": 158,
+            "h": 162
+          },
+          "start": 31,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 316,
+            "y": 0,
+            "w": 158,
+            "h": 162
+          },
+          "start": 61,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 474,
+            "y": 0,
+            "w": 158,
+            "h": 162
+          },
+          "start": 92,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 162,
+            "w": 158,
+            "h": 162
+          },
+          "start": 123,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 158,
+            "y": 162,
+            "w": 158,
+            "h": 162
+          },
+          "start": 154,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 316,
+            "y": 162,
+            "w": 158,
+            "h": 162
+          },
+          "start": 184,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 474,
+            "y": 162,
+            "w": 158,
+            "h": 162
+          },
+          "start": 215,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 324,
+            "w": 158,
+            "h": 162
+          },
+          "start": 246,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 158,
+            "y": 324,
+            "w": 158,
+            "h": 162
+          },
+          "start": 276,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 316,
+            "y": 324,
+            "w": 158,
+            "h": 162
+          },
+          "start": 307,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 474,
+            "y": 324,
+            "w": 158,
+            "h": 162
+          },
+          "start": 338,
+          "duration": 31
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 486,
+            "w": 158,
+            "h": 162
+          },
+          "start": 369,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 158,
+            "y": 486,
+            "w": 158,
+            "h": 162
+          },
+          "start": 399,
+          "duration": 31
+        }
+      ]
+    },
+    "giddy": {
+      "title": "撞晕 · 散铃",
+      "ms": 1400,
+      "size": [
+        120,
+        64
+      ],
+      "origin": [
+        60,
+        32
+      ],
+      "layer": "front",
+      "anchor": "boss feet -142y",
+      "image": "atlas/giddy.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 120,
+            "h": 64
+          },
+          "start": 0,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 0,
+            "w": 120,
+            "h": 64
+          },
+          "start": 41,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 0,
+            "w": 120,
+            "h": 64
+          },
+          "start": 82,
+          "duration": 42
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 0,
+            "w": 120,
+            "h": 64
+          },
+          "start": 124,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 64,
+            "w": 120,
+            "h": 64
+          },
+          "start": 165,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 64,
+            "w": 120,
+            "h": 64
+          },
+          "start": 206,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 64,
+            "w": 120,
+            "h": 64
+          },
+          "start": 247,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 64,
+            "w": 120,
+            "h": 64
+          },
+          "start": 288,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 128,
+            "w": 120,
+            "h": 64
+          },
+          "start": 329,
+          "duration": 42
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 128,
+            "w": 120,
+            "h": 64
+          },
+          "start": 371,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 128,
+            "w": 120,
+            "h": 64
+          },
+          "start": 412,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 128,
+            "w": 120,
+            "h": 64
+          },
+          "start": 453,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 192,
+            "w": 120,
+            "h": 64
+          },
+          "start": 494,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 192,
+            "w": 120,
+            "h": 64
+          },
+          "start": 535,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 192,
+            "w": 120,
+            "h": 64
+          },
+          "start": 576,
+          "duration": 42
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 192,
+            "w": 120,
+            "h": 64
+          },
+          "start": 618,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 256,
+            "w": 120,
+            "h": 64
+          },
+          "start": 659,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 256,
+            "w": 120,
+            "h": 64
+          },
+          "start": 700,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 256,
+            "w": 120,
+            "h": 64
+          },
+          "start": 741,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 256,
+            "w": 120,
+            "h": 64
+          },
+          "start": 782,
+          "duration": 42
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 320,
+            "w": 120,
+            "h": 64
+          },
+          "start": 824,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 320,
+            "w": 120,
+            "h": 64
+          },
+          "start": 865,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 320,
+            "w": 120,
+            "h": 64
+          },
+          "start": 906,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 320,
+            "w": 120,
+            "h": 64
+          },
+          "start": 947,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 384,
+            "w": 120,
+            "h": 64
+          },
+          "start": 988,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 384,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1029,
+          "duration": 42
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 384,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1071,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 384,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1112,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 448,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1153,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 448,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1194,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 240,
+            "y": 448,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1235,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 360,
+            "y": 448,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1276,
+          "duration": 42
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 512,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1318,
+          "duration": 41
+        },
+        {
+          "frame": {
+            "x": 120,
+            "y": 512,
+            "w": 120,
+            "h": 64
+          },
+          "start": 1359,
+          "duration": 41
+        }
+      ]
+    },
+    "strike": {
+      "title": "受击 · 热铆星",
+      "ms": 180,
+      "size": [
+        110,
+        106
+      ],
+      "origin": [
+        55,
+        53
+      ],
+      "layer": "front",
+      "anchor": "hurt position -56y",
+      "image": "atlas/strike.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 106
+          },
+          "start": 0,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 110,
+            "y": 0,
+            "w": 110,
+            "h": 106
+          },
+          "start": 26,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 220,
+            "y": 0,
+            "w": 110,
+            "h": 106
+          },
+          "start": 51,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 330,
+            "y": 0,
+            "w": 110,
+            "h": 106
+          },
+          "start": 77,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 106,
+            "w": 110,
+            "h": 106
+          },
+          "start": 103,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 110,
+            "y": 106,
+            "w": 110,
+            "h": 106
+          },
+          "start": 129,
+          "duration": 25
+        },
+        {
+          "frame": {
+            "x": 220,
+            "y": 106,
+            "w": 110,
+            "h": 106
+          },
+          "start": 154,
+          "duration": 26
+        }
+      ]
+    },
+    "guard": {
+      "title": "正挡 · 返青弧",
+      "ms": 210,
+      "size": [
+        104,
+        126
+      ],
+      "origin": [
+        52,
+        63
+      ],
+      "layer": "front",
+      "anchor": "guard position -56y",
+      "image": "atlas/guard.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 104,
+            "h": 126
+          },
+          "start": 0,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 104,
+            "y": 0,
+            "w": 104,
+            "h": 126
+          },
+          "start": 26,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 0,
+            "w": 104,
+            "h": 126
+          },
+          "start": 53,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 312,
+            "y": 0,
+            "w": 104,
+            "h": 126
+          },
+          "start": 79,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 126,
+            "w": 104,
+            "h": 126
+          },
+          "start": 105,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 104,
+            "y": 126,
+            "w": 104,
+            "h": 126
+          },
+          "start": 131,
+          "duration": 27
+        },
+        {
+          "frame": {
+            "x": 208,
+            "y": 126,
+            "w": 104,
+            "h": 126
+          },
+          "start": 158,
+          "duration": 26
+        },
+        {
+          "frame": {
+            "x": 312,
+            "y": 126,
+            "w": 104,
+            "h": 126
+          },
+          "start": 184,
+          "duration": 26
+        }
+      ]
+    },
+    "broken": {
+      "title": "破势 · 断扣",
+      "ms": 330,
+      "size": [
+        154,
+        124
+      ],
+      "origin": [
+        77,
+        66
+      ],
+      "layer": "front",
+      "anchor": "enemy chest",
+      "image": "atlas/broken.png",
+      "frames": [
+        {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 124
+          },
+          "start": 0,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 154,
+            "y": 0,
+            "w": 154,
+            "h": 124
+          },
+          "start": 30,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 308,
+            "y": 0,
+            "w": 154,
+            "h": 124
+          },
+          "start": 60,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 462,
+            "y": 0,
+            "w": 154,
+            "h": 124
+          },
+          "start": 90,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 124,
+            "w": 154,
+            "h": 124
+          },
+          "start": 120,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 154,
+            "y": 124,
+            "w": 154,
+            "h": 124
+          },
+          "start": 150,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 308,
+            "y": 124,
+            "w": 154,
+            "h": 124
+          },
+          "start": 180,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 462,
+            "y": 124,
+            "w": 154,
+            "h": 124
+          },
+          "start": 210,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 0,
+            "y": 248,
+            "w": 154,
+            "h": 124
+          },
+          "start": 240,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 154,
+            "y": 248,
+            "w": 154,
+            "h": 124
+          },
+          "start": 270,
+          "duration": 30
+        },
+        {
+          "frame": {
+            "x": 308,
+            "y": 248,
+            "w": 154,
+            "h": 124
+          },
+          "start": 300,
+          "duration": 30
+        }
+      ]
+    }
+  }
+}

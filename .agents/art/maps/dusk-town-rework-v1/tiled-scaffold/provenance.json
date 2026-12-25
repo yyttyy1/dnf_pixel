@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-25",
+  "layout": "A-ring-street (inherited test geometry only)",
+  "selectedConcept": null,
+  "conceptApproved": false,
+  "authoring": "Codex scaffold agent",
+  "status": "editable layout scaffold; placeholders only",
+  "sourceBoundaries": [
+    "docs/暮铃镇地图美术重制计划书-v1.md",
+    "docs/暮铃镇地图接入契约-v1.md",
+    ".agents/art/maps/dusk-town-rework-v1/production-blueprint.md"
+  ],
+  "references": [
+    ".agents/art/maps/dusk-town-rework-v1/studies/a.png",
+    ".agents/tmp/map-art-reference/pixel-warriors-town-reference.png"
+  ],
+  "copiedReferencePixels": false,
+  "tilesetGrid": "8x8 px tiles, 64 tiles per sheet",
+  "files": [
+    {
+      "path": "check_scaffold.py",
+      "bytes": 21823,
+      "sha256": "3d27774cfb4ea4bd0e3e82a3f92ee7c62f58e5cbb47649982ba89904bb13023c"
+    },
+    {
+      "path": "layout-report.md",
+      "bytes": 4624,
+      "sha256": "36da2f57d98cbacb71bee7ff4a998f7738a141dc1e1371c2c0ba583d64c45340"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3489,
+      "sha256": "e8f2a779b3333a5e934d6eaa7e84b0197a3f8b8d30f833c6e084aeb336348e3e"
+    },
+    {
+      "path": "layout-guide.png",
+      "bytes": 33973,
+      "sha256": "4f0c3618878d54b04ca3b9071d12f927744f594d3f6657ba3d11e1dafe7871f9"
+    },
+    {
+      "path": "reference-notes.md",
+      "bytes": 1767,
+      "sha256": "4d91556d8a2fda37b2c5ce6964b7beffcd8a3940046afe72b6e7b1393b41fb2c"
+    },
+    {
+      "path": "tiled/DuskTown.tmx",
+      "bytes": 178728,
+      "sha256": "d8ccc3754e54f73b173c55b8b6c71b97acf1cadb6fdb19ac5e4147b46f6c0bdb"
+    },
+    {
+      "path": "tiled/tiles/landmarks.png",
+      "bytes": 578,
+      "sha256": "4e9a94712cb1806d75d1236c7b2849ee7b91f5c6d8e2143e2f266106e0547d68"
+    },
+    {
+      "path": "tiled/tiles/props.png",
+      "bytes": 602,
+      "sha256": "56a6372f3c393f60d6afb08ba1b80b83f858cfd298b0699dc198eaa9127ba86c"
+    },
+    {
+      "path": "tiled/tiles/states.png",
+      "bytes": 596,
+      "sha256": "c99d4b8db7f8d80e7073e74dfa3b2bb38d4ea9eb81678126c1a7a9431031ab38"
+    },
+    {
+      "path": "tiled/tiles/terrain.png",
+      "bytes": 553,
+      "sha256": "e6e253db954b63f0dc7164570e490d820d2c518404c80a2abf6f7036afa248b3"
+    },
+    {
+      "path": "tiled/tilesets/buildings.tsx",
+      "bytes": 363,
+      "sha256": "f1cd87d0220b81daa60ca64a24fcace730d482cb37decfd017eb6dd764e7d5e4"
+    },
+    {
+      "path": "tiled/tilesets/props.tsx",
+      "bytes": 354,
+      "sha256": "d121852f081a7025b87fe85c380a5b08c65389504f0d078c0182082802f70d58"
+    },
+    {
+      "path": "tiled/tilesets/states.tsx",
+      "bytes": 356,
+      "sha256": "3d043eeb42f1429cd3b05d090930a951c71e51734cb09ec4037eaabef6d70e22"
+    },
+    {
+      "path": "tiled/tilesets/terrain.tsx",
+      "bytes": 358,
+      "sha256": "d68475f81bf8fa0409a40a3952e211e461d8cc5317a82b99204317ae35453d4f"
+    }
+  ]
+}

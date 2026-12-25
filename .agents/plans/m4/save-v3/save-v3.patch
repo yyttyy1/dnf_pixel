@@ -1,0 +1,276 @@
+diff --git a/Assets/Scripts/Progression/ProfileModels.cs b/Assets/Scripts/Progression/ProfileModels.cs
+--- a/Assets/Scripts/Progression/ProfileModels.cs
++++ b/Assets/Scripts/Progression/ProfileModels.cs
+@@ -27,7 +27,8 @@
+         public string itemId;
+         public int enhancement;
++        public int rank;
+ 
+         public ItemInstance Clone() => new ItemInstance {
+-            instanceId = instanceId, itemId = itemId, enhancement = enhancement
++            instanceId = instanceId, itemId = itemId, enhancement = enhancement, rank = rank
+         };
+     }
+@@ -154,4 +155,6 @@
+         public int level = 1;
+         public int experience;
++        public const int DefaultCapacity = 24;
++        public int inventoryCapacity = DefaultCapacity;
+         public long gold;
+         public long seed = 20261224;
+@@ -172,4 +175,5 @@
+         {
+             var copy = new GameProfile {
++                inventoryCapacity = inventoryCapacity,
+                 classId = classId, level = level, experience = experience, gold = gold,
+                 seed = seed, encounterCounter = encounterCounter, itemSequence = itemSequence,
+diff --git a/Assets/Scripts/Progression/ProfileCodec.cs b/Assets/Scripts/Progression/ProfileCodec.cs
+--- a/Assets/Scripts/Progression/ProfileCodec.cs
++++ b/Assets/Scripts/Progression/ProfileCodec.cs
+@@ -16,4 +16,5 @@
+                 + ",\"level\":" + SaveJson.Number(profile.level)
+                 + ",\"experience\":" + SaveJson.Number(profile.experience)
++                + ",\"inventoryCapacity\":" + SaveJson.Number(profile.inventoryCapacity)
+                 + ",\"gold\":" + SaveJson.Number(profile.gold)
+                 + ",\"seed\":" + SaveJson.Number(profile.seed)
+@@ -25,8 +26,8 @@
+                 + ",\"claimedRewards\":" + Strings(profile.claimedRewards)
+                 + ",\"processedRequests\":" + Strings(profile.processedRequestIds)
+-                + ",\"inventory\":" + Instances(profile.inventory)
++                + ",\"inventory\":" + Instances(profile.inventory, true)
+                 + ",\"materials\":" + Materials(profile.materials)
+                 + ",\"recipes\":" + Recipes(profile.recipes)
+-                + ",\"presets\":" + Presets(profile.presets)
++                + ",\"presets\":" + Presets(profile.presets, EquipmentPreset.Slots)
+                 + ",\"world\":" + World(profile.world)
+                 + "}";
+@@ -44,5 +45,9 @@
+         }
+ 
+-        public static string EncodeLegacyV1(GameProfile profile)
++        public static string EncodeLegacyV1(GameProfile profile) => EncodeLegacy(profile, false);
++        public static string EncodeLegacyV2(GameProfile profile) => EncodeLegacy(profile, true);
++
++        // Fixture writers only. ProfileStorage emits the current version exclusively.
++        private static string EncodeLegacy(GameProfile profile, bool includeWorld)
+         {
+             if (profile == null) throw new ArgumentNullException(nameof(profile));
+@@ -63,5 +68,6 @@
+                 + ",\"materials\":" + Materials(profile.materials)
+                 + ",\"recipes\":" + Recipes(profile.recipes)
+-                + ",\"presets\":" + Presets(profile.presets)
++                + ",\"presets\":" + Presets(profile.presets, LegacySlots)
++                + (includeWorld ? ",\"world\":" + World(profile.world) : "")
+                 + "}";
+         }
+@@ -69,5 +75,5 @@
+         public static GameProfile Decode(string payload, int version)
+         {
+-            if (version != 0 && version != 1 && version != 2)
++            if (version < 0 || version > SaveEnvelope.CurrentVersion)
+                 throw new ArgumentException($"Unsupported save version: {version}");
+             var root = SaveJson.Parse(payload) as Dictionary<string, object>;
+@@ -89,11 +95,21 @@
+             profile.claimedRewards = RequiredStrings(root, "claimedRewards");
+             profile.processedRequestIds = RequiredStrings(root, "processedRequests");
+-            profile.inventory = RequiredItems(root, "inventory");
++            profile.inventory = RequiredItems(root, "inventory", version > 2);
++            profile.inventoryCapacity = version <= 2 ? MigratedCapacity(root, profile.inventory.Count)
++                : RequiredInt(root, "inventoryCapacity");
+             profile.materials = RequiredMaterials(root, "materials");
+             profile.recipes = RequiredRecipes(root, "recipes");
+-            profile.presets = RequiredPresets(root, "presets");
++            profile.presets = RequiredPresets(root, "presets", version <= 2 ? LegacySlots : EquipmentPreset.Slots);
+             if (version >= 2) profile.world = RequiredWorld(root, "world");
+             Validate(profile);
+             return profile;
++        }
++
++        private static int MigratedCapacity(Dictionary<string, object> root, int count)
++        {
++            // Released v0-v2 had a fixed limit of 20. Preserve a larger explicit test limit if present.
++            int previous = root.ContainsKey("inventoryCapacity") ? RequiredInt(root, "inventoryCapacity") : 20;
++            if (previous < 0) throw new ArgumentException("Invalid legacy capacity");
++            return Math.Max(GameProfile.DefaultCapacity, Math.Max(previous, checked(count + 22)));
+         }
+ 
+@@ -107,11 +123,17 @@
+             profile.unlockedSkills = RequiredStrings(root, "skills");
+             profile.inventory = RequiredItems(root, "backpack");
++            profile.inventoryCapacity = MigratedCapacity(root, profile.inventory.Count);
+             profile.materials = RequiredMaterials(root, "materials");
++            var reserved = new HashSet<string>(StringComparer.Ordinal);
++            foreach (var item in profile.inventory)
++                if (!string.IsNullOrEmpty(item.instanceId)) reserved.Add(item.instanceId);
+             int sequence = 0;
+             foreach (var item in profile.inventory)
+             {
+-                if (string.IsNullOrEmpty(item.instanceId)) item.instanceId = "migrated_" + (++sequence);
+-                if (sequence > 0) profile.itemSequence = Math.Max(profile.itemSequence, sequence);
+-            }
++                if (!string.IsNullOrEmpty(item.instanceId)) continue;
++                do { item.instanceId = "migrated_" + (++sequence).ToString(CultureInfo.InvariantCulture); }
++                while (!reserved.Add(item.instanceId));
++            }
++            profile.itemSequence = sequence;
+             string weapon = null;
+             foreach (var item in profile.inventory)
+@@ -132,4 +154,6 @@
+             if (profile.level == ProgressionCatalog.MaxLevel && profile.experience != 0)
+                 throw new ArgumentException("Experience must be zero at max level");
++            if (profile.inventoryCapacity < GameProfile.DefaultCapacity)
++                throw new ArgumentException("Invalid inventory capacity");
+             if (profile.gold < 0 || profile.itemSequence < 0 || profile.encounterCounter < 0)
+                 throw new ArgumentException("Negative profile counter");
+@@ -149,4 +173,5 @@
+                     throw new ArgumentException("Invalid item instance");
+                 if (!itemIds.Add(item.instanceId)) throw new ArgumentException("Duplicate item instance");
++                if (item.rank < 0 || item.rank > 2) throw new ArgumentException("Rank out of range");
+                 if (item.enhancement < 0 || item.enhancement > 3) throw new ArgumentException("Enhancement out of range");
+             }
+@@ -216,5 +241,5 @@
+         }
+ 
+-        private static string Instances(List<ItemInstance> items)
++        private static string Instances(List<ItemInstance> items, bool includeRank = false)
+         {
+             var parts = new List<string>();
+@@ -222,5 +247,6 @@
+                 parts.Add("{\"instanceId\":" + SaveJson.Quote(item.instanceId)
+                     + ",\"itemId\":" + SaveJson.Quote(item.itemId)
+-                    + ",\"enhancement\":" + SaveJson.Number(item.enhancement) + "}");
++                    + ",\"enhancement\":" + SaveJson.Number(item.enhancement)
++                    + (includeRank ? ",\"rank\":" + SaveJson.Number(item.rank) : "") + "}");
+             return "[" + string.Join(",", parts) + "]";
+         }
+@@ -244,14 +270,17 @@
+         }
+ 
+-        private static string Presets(List<EquipmentPreset> presets)
++        private static readonly string[] LegacySlots = { "weapon", "top", "boots", "accessory" };
++
++        private static string Presets(List<EquipmentPreset> presets, IReadOnlyList<string> slots)
+         {
+             var parts = new List<string>();
+             foreach (var item in presets)
+-                parts.Add("{\"id\":" + SaveJson.Quote(item.id)
+-                    + ",\"name\":" + SaveJson.Quote(item.name)
+-                    + ",\"weapon\":" + SaveJson.Quote(item.weapon)
+-                    + ",\"top\":" + SaveJson.Quote(item.top)
+-                    + ",\"boots\":" + SaveJson.Quote(item.boots)
+-                    + ",\"accessory\":" + SaveJson.Quote(item.accessory) + "}");
++            {
++                var fields = new List<string> {
++                    "\"id\":" + SaveJson.Quote(item.id), "\"name\":" + SaveJson.Quote(item.name)
++                };
++                foreach (string slot in slots) fields.Add(SaveJson.Quote(slot) + ":" + SaveJson.Quote(item.Get(slot)));
++                parts.Add("{" + string.Join(",", fields) + "}");
++            }
+             return "[" + string.Join(",", parts) + "]";
+         }
+@@ -308,7 +337,7 @@
+         {
+             object value = Required(root, name);
+-            if (!(value is double) || Math.Floor((double)value) != (double)value)
++            if (!(value is long))
+                 throw new ArgumentException($"Field {name} must be an integer");
+-            return checked((long)(double)value);
++            return (long)value;
+         }
+ 
+@@ -322,5 +351,6 @@
+         }
+ 
+-        private static List<ItemInstance> RequiredItems(Dictionary<string, object> root, string name)
++        private static List<ItemInstance> RequiredItems(Dictionary<string, object> root, string name,
++            bool requireRank = false)
+         {
+             var result = new List<ItemInstance>();
+@@ -334,4 +364,5 @@
+                     itemId = RequiredString(row, "itemId"),
+                     enhancement = RequiredInt(row, "enhancement"),
++                    rank = requireRank || row.ContainsKey("rank") ? RequiredInt(row, "rank") : 0,
+                 });
+             }
+@@ -367,5 +398,6 @@
+         }
+ 
+-        private static List<EquipmentPreset> RequiredPresets(Dictionary<string, object> root, string name)
++        private static List<EquipmentPreset> RequiredPresets(Dictionary<string, object> root, string name,
++            IReadOnlyList<string> slots)
+         {
+             var result = new List<EquipmentPreset>();
+@@ -373,9 +405,8 @@
+             {
+                 var row = Object(value, name);
+-                result.Add(new EquipmentPreset {
+-                    id = RequiredString(row, "id"), name = RequiredString(row, "name"),
+-                    weapon = RequiredString(row, "weapon"), top = RequiredString(row, "top"),
+-                    boots = RequiredString(row, "boots"), accessory = RequiredString(row, "accessory"),
+-                });
++                if (row.Count != slots.Count + 2) throw new ArgumentException("Unexpected preset fields");
++                var preset = new EquipmentPreset { id = RequiredString(row, "id"), name = RequiredString(row, "name") };
++                foreach (string slot in slots) preset.Set(slot, RequiredString(row, slot));
++                result.Add(preset);
+             }
+             return result;
+@@ -408,5 +439,5 @@
+     public static class SaveEnvelope
+     {
+-        public const int CurrentVersion = 2;
++        public const int CurrentVersion = 3;
+         public const string Format = "dnf_pixel_save";
+ 
+@@ -427,17 +458,16 @@
+             if (!root.TryGetValue("format", out format) || !(format is string) || (string)format != Format)
+                 throw new ArgumentException("Unknown save format");
+-            if (!root.TryGetValue("version", out versionValue) || !(versionValue is double) ||
+-                Math.Floor((double)versionValue) != (double)versionValue)
++            if (!root.TryGetValue("version", out versionValue) || !(versionValue is long))
+                 throw new ArgumentException("Missing save version");
++            version = (long)versionValue > int.MaxValue ? int.MaxValue : checked((int)(long)versionValue);
++            if (version > CurrentVersion) throw new ArgumentException("Save version is newer than this build");
+             if (!root.TryGetValue("checksum", out checksumValue) || !(checksumValue is string))
+                 throw new ArgumentException("Missing save checksum");
+             if (!root.TryGetValue("payload", out payloadValue) || !(payloadValue is string))
+                 throw new ArgumentException("Missing save payload");
+-            version = checked((int)(double)versionValue);
+             payload = (string)payloadValue;
+             string expected = Checksum(payload);
+             if (!string.Equals(expected, (string)checksumValue, StringComparison.OrdinalIgnoreCase))
+                 throw new ArgumentException("Save checksum does not match payload");
+-            if (version > CurrentVersion) throw new ArgumentException("Save version is newer than this build");
+             return ProfileCodec.Decode(payload, version);
+         }
+diff --git a/Assets/Scripts/Progression/ProfileStorage.cs b/Assets/Scripts/Progression/ProfileStorage.cs
+--- a/Assets/Scripts/Progression/ProfileStorage.cs
++++ b/Assets/Scripts/Progression/ProfileStorage.cs
+@@ -158,4 +158,5 @@
+                 string text = Utf8.GetString(File.ReadAllBytes(path));
+                 profile = SaveEnvelope.Decode(text, out version, out payload);
++                if (version < SaveEnvelope.CurrentVersion) catalog?.BackfillLegacySlots(profile);
+                 catalog?.ValidateProgress(profile);
+                 return true;
+diff --git a/Assets/Scripts/Progression/SaveJson.cs b/Assets/Scripts/Progression/SaveJson.cs
+--- a/Assets/Scripts/Progression/SaveJson.cs
++++ b/Assets/Scripts/Progression/SaveJson.cs
+@@ -129,10 +129,17 @@
+         }
+ 
+-        private static double ReadNumber(string text, ref int index)
++        private static object ReadNumber(string text, ref int index)
+         {
+             int start = index;
+             while (index < text.Length && "-+0123456789.eE".IndexOf(text[index]) >= 0) index++;
++            // Integer save fields include 64-bit seeds and gold. Never round these through double.
++            string token = text.Substring(start, index - start);
++            int first = token[0] == '-' ? 1 : 0;
++            if (token.Length > first + 1 && token[first] == '0' && char.IsDigit(token[first + 1]))
++                throw new ArgumentException($"Invalid JSON number at {start}");
++            if (long.TryParse(token, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out long exact))
++                return exact;
+             double value;
+-            if (!double.TryParse(text.Substring(start, index - start), NumberStyles.Float,
++            if (!double.TryParse(token, NumberStyles.Float,
+                 CultureInfo.InvariantCulture, out value) || double.IsNaN(value) || double.IsInfinity(value))
+                 throw new ArgumentException($"Invalid JSON number at {start}");

@@ -1,0 +1,180 @@
+{
+  "boundsExclusive": {
+    "west": [
+      239,
+      272,
+      286,
+      308
+    ],
+    "east": [
+      351,
+      272,
+      398,
+      308
+    ],
+    "tower": [
+      552,
+      34,
+      615,
+      155
+    ],
+    "wall": [
+      530,
+      239,
+      595,
+      265
+    ]
+  },
+  "attachments": {
+    "bell": [
+      583,
+      68
+    ],
+    "dial": [
+      583,
+      103
+    ],
+    "westLamp": [
+      271,
+      295
+    ],
+    "eastLamp": [
+      365,
+      295
+    ],
+    "sconce": [
+      548,
+      243
+    ],
+    "cordLeft": [
+      555,
+      248
+    ],
+    "cordRight": [
+      568,
+      248
+    ]
+  },
+  "paths": {
+    "broken": {
+      "reachable": 71862,
+      "landmarkOverlaps": 0,
+      "nearest": {
+        "gate": [
+          318,
+          286
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "bridge": [
+          124,
+          248
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ],
+        "dojo": [
+          118,
+          149
+        ],
+        "clock": [
+          586,
+          164
+        ]
+      }
+    },
+    "repaired": {
+      "reachable": 74894,
+      "landmarkOverlaps": 0,
+      "nearest": {
+        "gate": [
+          318,
+          286
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "bridge": [
+          108,
+          248
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ],
+        "dojo": [
+          118,
+          149
+        ],
+        "clock": [
+          586,
+          164
+        ]
+      }
+    }
+  },
+  "sourceSha256": {
+    "placement.json": "dd7f0681cdb1fc3a1a2bd1e91d20e0e004a4298112e41ba7319716e5b5edc1c8",
+    "paint.py": "6f2a8914fc2c72957f6ffe9c39cab1fdf299e4756188266f599a6a6370babe57",
+    "verify.py": "c84be45fddfdc98c215498c32779522688fd5d7e3b40aecaacc4bf282b13eec9",
+    "tower-shadow.png": "52cfff13ff7f839bd087e7fdd460f3c0d6e4a45b6e4d08dbd8b81dc200fb1040",
+    "west-shadow.png": "a1d99d3fde363647cd5b3b4cd707af2630d468d70f86f310bc400a5f6139da4a",
+    "east-shadow.png": "a1d99d3fde363647cd5b3b4cd707af2630d468d70f86f310bc400a5f6139da4a",
+    "wall-shadow.png": "7ef3c9d2549aab32e26d6c57710b7e17e1b6c684241be469d015ef53db5781c7",
+    "tower-belfry.png": "d027f0460af52fd726f708525720dfcc91783dc55d27d037772b18ab0db06081",
+    "west-pier.png": "711f45d6b982fba060aea3b78cfb8cafbb978f7a804af4929d7cf6f7197aadbd",
+    "east-pier.png": "e55ae6e599f8aeac553c21ce392a18118f5a713bd55b58a2d20ede258f2742a1",
+    "wall-recess.png": "315f5e457d7bede6b23dfd5abb625e310fafd5412f3b76b645b3d5f102420dec",
+    "tower-arcade.png": "e0750ceb791bb7d5706e1316af2b486dbfad66c12f9d9ce4d9c31fa77df928cc",
+    "tower-spire.png": "7a0fe5af8046840879fe66359addcc572d5bb27a8ea08c5911494ed0990b957e",
+    "tower-arch.png": "8cd93c4a260e478c3dffe9179339a3db9a41f8c74cab43e7e6fff5bb64fd5b3a",
+    "west-eaves.png": "0a1914d61cb76ffebff34a1b8027c650cc2a5f7c5565bc99e815f90bf1b387d2",
+    "east-eaves.png": "66dd8c092d02f39add87eff64d969fc750b4241bf97459a70013adb1946df018",
+    "wall-blocks.png": "97631b582f1232fdafdfdf14fc27a6d65c089cfc56e13c6e06b12479cadf115e",
+    "tower-steps.png": "be20df41a6f7c73424494943ac1b211eb09bf2ff060d86fcfc3a33caa25baab3",
+    "tower-dial.png": "ab335b44dd7964474727b4f710fc1d5fae4530f9aa349c73312c4683e2be3c68",
+    "west-pennant.png": "be7d0b61a801ba2fdcc1dea136c69c5b8597ed07b3e630b61a1fff941b389dcc",
+    "east-pennant.png": "2d3bfac262450b4040c9fe3eab92adf5741fda5295577d5ed10174ddab8751ea",
+    "wall-fissure.png": "4fcd1c2e6fea974f55de34f543a6c962fa77961c3b8093559b99712b2aa4ac19",
+    "west-unlit.png": "034d60b648c7bf3df840dafdc460f402b32254f1a75959462260c916cb33d92f",
+    "east-unlit.png": "1a450589aabfc42726c369400f838c985b6ef21367e67660da0099e56b47877c"
+  },
+  "previewSources": {
+    "terrain/preview.png": "716f8130749e8b29cea51413022f2db5a7bb436147a13a6471d916df7fbac85b",
+    "buildings/placement.json": "bb105da24e458bf8c0e86d13ed35c23d50ebc79903455006110b158abca547b1",
+    "workshop/placement.json": "c8794af5d4769e8b537625cac0092fd11630be5bf7151b8efe63da30a9adad6b",
+    "bridge/placement.json": "c05e2dfc1f9935e02b51e8c1549917b267bf3839b40e5c8f9927d26245a6bac9",
+    "landmarks/placement.json": "dd7f0681cdb1fc3a1a2bd1e91d20e0e004a4298112e41ba7319716e5b5edc1c8",
+    "props/placement.json": "f2f6fbfd7145349028717b4fee3655a982aaf9d367d42d86f57b0abc52bab4ab"
+  },
+  "solidPixels": 8979,
+  "rgbaSha256": "fb294adb8902a88490a9184d7cd8766126b482edd4fa3e9437527c6bb75388e9"
+}

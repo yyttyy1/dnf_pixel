@@ -1,0 +1,159 @@
+// Probe only: replace IMGUI, hardware, sound card and monitor. Exercise the production controller and adapters.
+using System;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Collections.Generic;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using DnfPixel.Progression;
+using UnityEngine;
+using static DnfPixel.Input.InputActionId;
+
+namespace UnityEngine
+{
+    public static class Time { public static float unscaledDeltaTime=>CombatFrameClock.TickMs/1000f; public static double realtimeSinceStartupAsDouble; }
+    public static class Input { public static bool GetMouseButton(int i)=>false; }
+    public static class Application { public static void Quit()=>throw new Exception("quit leaked"); }
+    public enum FullScreenMode { Windowed,FullScreenWindow }
+    public static class Screen
+    {
+        public static bool fullScreen; public static int width=1280,height=720;
+        public static (int width,int height) currentResolution => (1920,1080);
+        public static void SetResolution(int w,int h,FullScreenMode m) { width=w;height=h;fullScreen=m==FullScreenMode.FullScreenWindow; }
+    }
+    public struct Rect { public Rect(float x,float y,float w,float h) {} }
+    public static class GUI { public static float HorizontalSlider(Rect r,float v,float min,float max)=>v; }
+    public class GameObject { public T AddComponent<T>() where T:new() => new T(); }
+    public class AudioClip
+    {
+        public string name; public int frequency=48000,samples;
+        public static implicit operator bool(AudioClip v)=>v!=null;
+    }
+    public static class Debug { public static void LogWarning(string text)=>throw new Exception(text); }
+    public static class AudioSettings
+    {
+        public static int outputSampleRate=48000;
+        public static Action<bool> OnAudioConfigurationChanged;
+    }
+    public static class Resources
+    {
+        internal static string Folder;
+        public static T Load<T>(string id) where T:class
+        {
+            using var reader=new BinaryReader(File.OpenRead(Path.Combine(Folder,id+".wav")));
+            reader.BaseStream.Position=22; int channels=reader.ReadUInt16();
+            reader.BaseStream.Position=40;
+            return new AudioClip { name=Path.GetFileName(id),samples=reader.ReadInt32()/2/channels } as T;
+        }
+    }
+    public class AudioSource
+    {
+        public static readonly List<string> Starts=new List<string>();
+        public AudioClip clip; public bool playOnAwake,loop; public int timeSamples; public float spatialBlend,volume;
+        public static implicit operator bool(AudioSource v)=>v!=null;
+        public void Stop() {}
+        public void Play() { if (clip.samples<=0) throw new Exception("empty clip"); Starts.Add(clip.name); }
+    }
+}
+
+namespace DnfPixel.Input
+{
+    public sealed partial class KeyBindingOverlay
+    {
+        InputActionId captureAction,conflictAction,pendingConflict;
+        InputKey pendingKey;
+        string message;
+        internal InputRouter Router;
+        internal bool IsOpen;
+        internal void OpenSettings() { IsOpen=true; releaseKey=true; }
+        void CloseSettings() => IsOpen=false;
+        internal void Capture(InputKey key) => HandleCapturedKey(key);
+        // CAPTURE
+        // CONFLICT
+    }
+}
+
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        string error,click,DataFolder;
+        bool focused=true;
+        Campaign game;
+        CampaignControls controls;
+        InputRouter keys;
+        WorldDriver world;
+        KeyBindingOverlay bindings;
+        CampaignSounds sounds;
+        const int small=20,body=23,title=31;
+        void SyncPanel() {}
+        void DrawStage()=>world.Sync();
+        string Key(InputActionId action)=>keys.KeyLabel(action);
+        void Panel(int x,int y,int w,int h) {}
+        void Label(int x,int y,int w,string text,int style=body,int h=42) {}
+        bool Button(int x,int y,int width,string text,bool selected=false)
+        {
+            if (click!=text) return false;
+            click=null; return true;
+        }
+        // UPDATE
+        // FOCUS
+        void Check(bool ok,string what) { if (!ok) throw new Exception("HUD: "+what); }
+        void Click(string button)
+        {
+            click=button; if (settingsOpen) SettingsHud(); else PauseHud();
+            Check(click==null,"missing "+button);
+        }
+        void Frame(InputKey key=InputKey.None,int held=0,double elapsed=.017)
+        {
+            UnityKeyboardAdapter.Down=key; UnityKeyboardAdapter.X=held; UnityKeyboardAdapter.Y=0;
+            Time.realtimeSinceStartupAsDouble+=elapsed; Update();
+        }
+        public static void Run(string assets,string folder) => new M4Game().Execute(assets,folder);
+        void Execute(string assets,string folder)
+        {
+            DataFolder=folder;
+            Resources.Folder=Path.Combine(assets,"Resources");
+            var config=JsonSerializer.Deserialize<CombatConfig>(File.ReadAllText(Path.Combine(assets,"Data/CombatConfig.json")),new JsonSerializerOptions{IncludeFields=true});
+            game=new Campaign(config,Path.Combine(folder,"save.json"));
+            keys=new InputRouter(new InputSettingsStore(Path.Combine(folder,"input.json")));
+            controls=new CampaignControls(game,keys);
+            byte[] Map(string id)=>File.ReadAllBytes(Path.Combine(Resources.Folder,"TownV02",id+".bytes"));
+            world=controls.OpenWorld(Map("broken"),Map("repaired"));
+            bindings=new KeyBindingOverlay{ Router=keys };
+            sounds=new CampaignSounds(new GameObject()); game.AudioCue=sounds.Queue;
+            controls.ToggleSound=ToggleSfx; InitPreferences(); Frame();
+            var initial=world.Nav.X; var profile=ProfileCodec.Encode(game.P);
+            OpenPreferences(); Frame(InputKey.Z,1); Frame(); Frame(InputKey.DownArrow); Frame(InputKey.LeftArrow);
+            Check(prefs.Mix.Master==75 && world.Nav.X==initial && game.Walking,"navigation leaked");
+            Click("试听音效"); Click("显示"); Click("显示模式     ‹   窗口   ›"); Click("试用显示  ·  15 秒后自动还原"); Frame();
+            Check(prefs.Testing && Screen.fullScreen,"display trial");
+            OnApplicationFocus(false); OnApplicationFocus(true); Frame();
+            Check(!Screen.fullScreen && !prefs.Testing && prefs.Mix.Master==75,"focus rollback");
+            Click("按键"); Click("调整按键与恢复默认"); Frame(); Frame();
+            for(int i=0;i<12;i++) Frame(InputKey.DownArrow);
+            Frame(InputKey.Z); Frame(); bindings.Capture(InputKey.X); Frame(); Frame(InputKey.Z);
+            Check(keys.Profile.GetKey(Mute)==InputKey.M,"conflict cancellation");
+            Frame(InputKey.Z); Frame(); bindings.Capture(InputKey.Q); Frame(); Frame(InputKey.Escape); Frame(); Frame();
+            Check(settingsOpen && !bindings.IsOpen && keys.Profile.GetKey(Mute)==InputKey.Q,"immediate rebind");
+            Click("取消"); Frame(InputKey.X,1); Frame();
+            Check(!settingsOpen && prefs.Mix.Master==80 && keys.Profile.GetKey(Mute)==InputKey.Q && ProfileCodec.Encode(game.P)==profile,"independent cancel");
+            Frame(InputKey.M); Check(!prefs.Mix.SfxMuted,"old M"); Frame(InputKey.Q); Check(prefs.Mix.SfxMuted,"Q"); Frame(InputKey.Q);
+            Frame(InputKey.Z); Frame(InputKey.Z); Check(game.Running,"gate"); Frame(elapsed:.22);
+            Frame(InputKey.Escape); Frame(); Frame(InputKey.DownArrow); Frame(InputKey.Z); Frame();
+            float before=game.Battle.ElapsedMs;
+            Check(settingsOpen && controls.Paused,"paused settings");
+            Frame(InputKey.X); Click("+"); Click("保存并返回"); Frame();
+            Check(!settingsOpen && prefs.Mix.Master==85 && controls.Paused && game.Battle.ElapsedMs==before,"pause save");
+            Frame(InputKey.Escape); Frame(InputKey.X,1); Frame();
+            Check(!controls.Paused && game.Battle.ElapsedMs==before,"held barrier"); Frame(InputKey.X);
+            Check(game.Battle.ElapsedMs>before && game.Battle.Action==CombatAction.BasicAttack,"fresh attack");
+            AudioSettings.outputSampleRate=0; AudioSettings.OnAudioConfigurationChanged(true); Frame();
+            AudioSettings.outputSampleRate=48000; AudioSettings.OnAudioConfigurationChanged(true); Frame();
+            Check(AudioSource.Starts.Contains("town") && AudioSource.Starts.Contains("field") && AudioSource.Starts.Count(s=>s=="UiPreview")==1 && AudioSource.Starts.Count(s=>s=="Swing")==1,"clip starts");
+            sounds.Dispose(); Check(AudioSettings.OnAudioConfigurationChanged==null,"unregister device listener");
+            Console.WriteLine("PASS HUD Update: held barrier, preview, focus rollback, conflict cancel, rebind Q, pause/save, fresh attack, device reconnect; simulated starts: "+string.Join(",",AudioSource.Starts));
+        }
+    }
+}

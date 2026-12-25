@@ -1,0 +1,8 @@
+id,item,icon,trigger,condition,operation,value,cap,apply,clear
+basic_mp_4,watchman_blade,restore_mp,BasicHit,,RestoreMp,4,8,普攻命中额外回蓝,命中即时结清且不超 MaxMp
+basic_high_hp_6,echo_charm,restore_mp,BasicHit,HpAbove:70,RestoreMp,6,12,命中时生命占比 ≥ 70% 再额外回蓝,本次结清；下次命中重新判定
+chase_refund_800,tempered_blade,refund_cooldown,ChaseHit,,RefundCooldownMs,800,1200,追斩命中返本招剩余冷却毫秒,命中即时减至最低零；不结转
+perfect_break_75,gatebreaker_edge,empower_break,PerfectBlock,,EmpowerNextBreakPercent,75,100,精准段正面成功挡住攻击后强化下一次破势,破势启动消耗；进房或重试清空
+perfect_break_50,duelist_charm,empower_break,PerfectBlock,,EmpowerNextBreakPercent,50,100,精准段正面成功挡住攻击后强化下一次破势,共用同一份准备；破势启动或房间重置清空
+reckless_guard,reckless_boots,damage_taken,Build,,DamageTakenPercent,20,35,装备构筑生效时提高承伤比例,切换到不含此装备的构筑时解除
+reckless_cooldown,reckless_boots,cooldown_reduction,Build,,CooldownReductionPercent,25,40,装备构筑生效时降低施放冷却时长,切换到不含此装备的构筑时解除

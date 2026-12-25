@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暮铃镇 · 局域网合作</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="sky">
+      <svg viewBox="0 0 320 48" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" shape-rendering="crispEdges">
+        <defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#213257"/><stop offset=".62" stop-color="#845988"/><stop offset="1" stop-color="#eb9467"/></linearGradient></defs>
+        <path fill="url(#dusk)" d="M0 0h320v48H0z"/>
+        <path fill="#ffe3a5" d="M235 7h8v2h3v3h2v9h-2v3h-3v2h-8v-2h-3v-3h-2v-9h2V9h3zM213 11h1v1h-1zM286 6h1v1h-1zM302 16h1v1h-1zM253 5h1v1h-1zM268 17h1v1h-1z"/>
+        <path fill="#ffd493" opacity=".64" d="M214 19h20v1h-20zM247 14h14v1h-14zM246 21h22v1h-22zM225 23h13v1h-13z"/>
+        <path fill="#514570" d="M0 28h180v-5h21v6h10v-2h8v-2h8v4h8v2h8v3h9v-3h10v-4h12v-2h12v-2h16v4h18v21H0z"/>
+        <path fill="#282c50" d="M0 32h198v-4h9v4h8v3h9v3h9v3h17v-3h5v-3h7v-2h4v-4h4v-9h1v-5h1v5h1v8h6v-3h7v-4h8v-4h10v4h16v27H0z"/>
+        <path fill="#111c31" d="M188 48v-7h10v-3h18v4h8v2h31v-5h8v-3h6v-3h9V18h-6v-2h6v-2h4v-2h3v-2h1V6h1v4h1v2h3v2h4v2h6v2h-6v15h6v-3h5v-4h7v-2h7v24z"/>
+        <path fill="#bc7682" d="M281 19h11v13h-11z"/><path fill="#ffc871" d="M286 19h1v2h2v2h1v4h1v1h-9v-1h1v-4h1v-2h2zM286 29h1v1h-1zM268 35h2v2h-2zM303 32h2v2h-2zM311 30h2v2h-2z"/>
+      </svg>
+      <div class="title"><small>暮 铃 镇　/　双 人 小 队</small><h1>局域网合作</h1></div>
+      <span class="badge">离线演示</span>
+    </header>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section data-view="room-list">
+      <div class="head"><h2>房间列表 <small id="count"></small></h2><div class="buttons"><button id="refreshRooms">刷新列表</button><button id="openCreate" class="primary">＋ 创建房间</button></div></div>
+      <div id="roomList" role="list"></div>
+      <details><summary>演示选项</summary><div class="buttons"><button id="stale">模拟房间已关闭</button><button id="fail">下次连接失败</button></div></details>
+    </section>
+    <section data-view="create-form" hidden>
+      <h2 id="formTitle">创建房间</h2>
+      <form id="createForm" novalidate autocomplete="off">
+        <label>房间名<input id="roomName" maxlength="16" placeholder="最多 16 字，例如：暮铃镇小队"></label>
+        <label>房间密码（可选）<input type="password" id="roomPassword" maxlength="12" placeholder="留空时所有人可加入" autocomplete="new-password"></label>
+        <label>模式与章节<input readonly value="局域网合作 · 第一章 01"></label><label>人数上限<input readonly value="2 人"></label>
+        <p id="editHint" hidden>修改会清除双方准备。密码留空则保留原设置。<label><input id="unlock" type="checkbox"> 移除旧密码</label></p>
+        <div class="buttons"><button id="cancelCreate" type="button">取消</button><button id="submitCreate" class="primary">确认创建</button></div>
+      </form>
+    </section>
+    <section data-view="join-password" hidden>
+      <h2>加入房间</h2><p id="passwordRoomLabel"></p>
+      <form id="passwordForm" novalidate autocomplete="off"><label>房间密码<input type="password" id="joinPassword" maxlength="12" autocomplete="off"></label>
+      <div class="buttons"><button type="button" id="cancelPassword">取消</button><button class="primary">加入房间</button></div></form>
+    </section>
+    <section data-view="lobby" hidden>
+      <div class="head"><div><h2 id="lobbyTitle">房间大厅</h2><p id="lobbyMeta"></p></div><div class="buttons"><button id="edit">房间设置</button><button id="leaveRoom" class="danger">退出房间</button></div></div>
+      <div id="seats"></div>
+      <div class="head"><p id="waiting"></p><div class="buttons"><button id="toggleReady" class="primary">准备</button><button class="primary" id="startRoom">确认开始</button></div></div>
+      <div class="buttons demo"><small>演示</small><button id="peer"></button><button id="peerReady">队友准备</button></div>
+    </section>
+    <section data-view="error" hidden>
+      <h2 id="errorMessage" role="alert"></h2><p id="reason"></p>
+      <div class="buttons"><button id="errorRetry" class="primary">重试</button><button id="errorBack">返回房间列表</button></div>
+    </section>
+    <section data-view="started" hidden>
+      <h2>小队集结完毕</h2><p>双人演示到此结束，未进入战斗。</p><button id="startedBack">返回房间列表</button>
+    </section>
+    <footer><span>Tab 切换　Enter 确认　Esc 返回</span><span>刷新页面重置演示房间</span></footer>
+  </main>
+  <script src="room.js"></script><script src="app.js"></script>
+</body>
+</html>

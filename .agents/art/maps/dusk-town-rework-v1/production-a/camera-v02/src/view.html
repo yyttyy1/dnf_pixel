@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮铃镇 · 铃庭环街游览</title>
+<style>
+  :root{color-scheme:dark;--gold:#f4c782;--ink:#19252b;--line:#40504e;--muted:#acbdb8}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 35% 0,#26373c,#121a20 85%) fixed;color:#f4ead4;
+    font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;min-height:100vh;padding:clamp(14px,5vh,54px) 14px 28px}
+  button,input{cursor:pointer;accent-color:var(--gold)}
+  button{display:flex;align-items:center;justify-content:center;gap:8px;color:inherit;background:transparent;
+    font:inherit;padding:6px 11px;border:1px solid var(--line);border-radius:5px;white-space:nowrap}
+  button:hover{background:#334647;color:white}
+  [hidden]{display:none}
+  :focus-visible{outline:2px solid #f8d580;outline-offset:2px}
+  main{--view:640px;width:min(calc(var(--view) + 252px),100%);margin:auto}
+  main.zoom{--view:1280px}
+  header,.row,.bar,.caption,nav button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header{margin-bottom:18px;align-items:flex-end;flex-wrap:wrap}
+  .eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px}
+  h1{margin:4px 0 0;font:700 31px/1.15 SimSun,"Songti SC",serif;letter-spacing:3px}
+  .meta,.caption,small,footer{font-size:13px;color:var(--muted)}
+  .meta{text-align:right;letter-spacing:.5px}
+  b,output,small,.meta,button{font-variant-numeric:tabular-nums}
+  .layout{display:grid;grid-template-columns:minmax(0,var(--view)) 228px;gap:24px;align-items:start}
+  figure{margin:0;min-width:0}
+  .screen{position:relative;box-shadow:0 0 0 1px #b8945e,0 12px 30px #050b1144}
+  canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  .caption{min-height:42px;gap:8px;flex-wrap:wrap;font-size:12px}
+  #location{color:var(--gold);font-size:14px;font-weight:bold}
+  .bar{padding:13px 0;border-top:1px solid var(--line)}
+  #play{background:var(--gold);color:#25281e;border-color:#fcd691;font-weight:600;min-width:111px}
+  #play:hover{background:#ffe0a0}
+  #play:before{content:"";border:6px solid transparent;border-left:9px solid;transform:translateX(3px)}
+  #play.playing:before{width:4px;height:12px;border-width:0 3px;transform:none;border-color:currentColor}
+  #track{flex:1;margin:0;min-width:0;height:22px}
+  #distance{color:#e0d7c5;font-size:13px;white-space:nowrap;min-width:101px;text-align:right}
+  #speed,#zoom{min-width:55px;font-size:13px}
+  .tools{justify-content:flex-end;gap:14px}
+  label{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:13px}
+  aside{background:#1e2c31;border:1px solid var(--line);border-radius:7px;padding:13px;min-height:100%}
+  h2{font-size:15px;margin:0;letter-spacing:1px}
+  aside>.row{margin:0 6px 10px}
+  nav{display:grid;gap:5px}
+  nav button{text-align:left;width:100%;border-color:transparent;justify-content:flex-start;min-height:39px;padding:7px 10px}
+  nav b{font-size:12px;font-weight:normal;color:#aebfba}
+  nav button[aria-current=true]{color:var(--gold);background:#3e3d33;border-color:#796846}
+  nav button[aria-current=true] b{color:inherit}
+  nav button[aria-current=true]:after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold);margin-left:auto}
+  footer{padding-top:14px;border-top:1px solid var(--line);margin-top:12px;display:flex;gap:22px;flex-wrap:wrap}
+  kbd{font:inherit;color:#e8decf;border:1px solid #596768;border-radius:4px;padding:1px 5px;margin-right:5px}
+  @media(max-width:920px){main:not(.zoom){max-width:640px}}
+  @media(max-width:1560px){main.zoom{max-width:1280px}}
+  main.stack .layout{display:block}
+  main.stack aside{min-height:0}
+  main.stack nav{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:610px){
+    header{gap:10px;margin-bottom:13px}.meta{font-size:12px}h1{font-size:26px}
+    .caption{padding:7px 0;font-size:11px;justify-content:flex-start;gap:3px 12px}
+    .bar{gap:8px;flex-wrap:wrap}#track{flex-basis:100%;order:-1}#distance{margin-left:auto}
+    #play{min-width:0;font-size:13px}.tools{gap:7px}footer{gap:9px 16px;font-size:12px}
+    main.stack nav{grid-template-columns:repeat(2,1fr)}nav button{padding:6px;gap:7px}
+  }
+</style>
+<main>
+  <header>
+    <div><div class="eyebrow">暮铃镇 · 扩镇候选 02</div><h1>铃庭环街</h1></div>
+    <div class="meta" id="scale"></div>
+    <div class="row tools"><label><input type="checkbox" id="pin" checked>显示脚点</label><button id="zoom">放大 2×</button></div>
+  </header>
+  <div class="layout">
+    <figure>
+      <div class="screen"><canvas width="640" height="360" aria-label="按方向键或拖动查看街区"></canvas></div>
+      <figcaption class="caption"><span id="location"></span><output id="coords"></output></figcaption>
+      <div class="bar">
+        <button id="play">自动游览</button>
+        <input type="range" id="track" value="0" min="0" step="any" aria-label="拖动查看路线">
+        <output id="distance"></output><button id="speed" title="切换游览速度">1×</button>
+      </div>
+    </figure>
+    <aside><div class="row"><h2>沿途站点</h2><small>点击定位</small></div><nav aria-label="站点"></nav></aside>
+  </div>
+  <footer><span><kbd>方向键</kbd> 或拖动地图自由查看</span><span><kbd>空格</kbd> 游览 / 暂停</span><span><kbd>Esc</kbd> 暂停</span></footer>
+  <noscript>请允许浏览器执行本地脚本以浏览街区。</noscript>
+</main>
+<script>
+const town = __TOWN__;
+const world = new Image();
+__LENS__
+__UI__
+world.src = 'data:image/png;base64,__PNG__';
+</script>
+</html>

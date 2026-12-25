@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮铃道场 · 高阶七式判定演练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191c;color:#efe8d5;font:15px/1.5 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2{margin:0;letter-spacing:.05em}small,output{color:#9fdbd2}p{margin:.5rem 0 1rem;color:#c0c5b9}nav,section{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:22px 0}button,select{background:#192c31;border:1px solid #40575a;color:inherit;border-radius:5px;font:inherit;padding:7px 12px;cursor:pointer}button[aria-pressed=true],#play{background:#edd49c;color:#1b2425;border-color:#edd49c;font-weight:700}button:hover{border-color:#edd49c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffe0b2;outline-offset:3px}canvas{width:100%;background:#152629;border:1px solid #334847;border-radius:8px}input{accent-color:#e9c381;vertical-align:middle}#seek{margin:14px 0;width:100%}label{white-space:nowrap}section{margin:12px 0}aside{border-left:3px solid #577970;padding-left:12px}#history{min-height:3.5em;color:#ebd196;font-variant-numeric:tabular-nums}#stats{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+</style><main>
+<small>暮铃道场　／　C 组 · 规则演练</small><h1>高阶七式</h1>
+<nav id="choices" aria-label="切换技能"></nav>
+<h2 id="name"></h2><p id="desc"></p>
+<canvas width="864" height="262" id="stage" aria-label="青色为出招者，金色为木桩。矩形为判定采样后短暂保留的区域。"></canvas>
+<div id="stats"><output id="time"></output><output id="state"></output><output id="hits"></output></div>
+<input id="seek" type="range" min="0" value="0" aria-label="时间轴（毫秒）">
+<section><button id="play">演练</button><button id="restart">重放</button><button id="stop">模拟受击</button><button id="mirror">朝向：右</button><label>速度 <select id="rate"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一</option></select></label></section>
+<section><label>木桩距离 <input id="target" type="range" min="0" max="280" value="70"><output id="distance"></output></label><label><input type="checkbox" id="depth"> 纵深错位</label><label><input type="checkbox" id="wall"> 限制前移至 38 px</label></section>
+<aside><small>命中记录 · 单木桩</small><div id="history"></div></aside>
+<p>拖动时间轴可逐段查看。青色框表示触及，灰色框表示空挥。框保留 68 毫秒方便观察，实际每个事件只判一次。演练按名义动作时间展示，不计顿帧、伤害和资源，也不含正式角色帧或声音。</p>
+</main><script src="options.js"></script><script src="replay.js"></script><script>
+const $=id=>document.getElementById(id), c=$('stage').getContext('2d');
+let skill, t=0, cut=Infinity, dir=1, running=false, last=0;
+const labels={stance:'立架',flurry:'连斩',finish:'终斩',recovery:'收招',spring:'跃起',rain:'落刃',landing:'着地',brace:'压身',rush:'肩撞',rise:'上挑',land:'落击',ready:'入架',coil:'拧腰',hold:'静候',draw:'出刀',settle:'回稳',focus:'凝势',pulse:'聚拢',break_slash:'破空',lunge:'突进',brake:'制动',aim:'定线',cross:'交斩',seal:'合击'};
+function play(flag){running=flag;last=performance.now();$('play').textContent=flag?'暂停':t>0&&t<skill.duration?'继续':'演练'}
+function reset(){t=0;cut=Infinity;play(false);paint()}
+function select(i){skill=options[i];$('name').textContent=skill.rule.name;$('desc').textContent=skill.note+(skill.rule.skillId.endsWith('formless_cut')?' · 跨版本候选（95）':'');$('seek').max=skill.duration;[...$('choices').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));reset()}
+function paint(){
+ const distance=+$('target').value,depth=$('depth').checked?42:0, limit=$('wall').checked?38:150;
+ const {actor:a,boxes,events,wave,contacts,status}=inspect(skill,t,{target:distance,depth,limit,cut});
+ $('seek').value=t;$('distance').textContent=distance+' px';$('time').textContent=Math.floor(t)+' / '+skill.duration+' ms';$('state').textContent=status;$('hits').textContent='命中 '+contacts+' 次';$('history').textContent=events.map(e=>e.at+' ms '+e.label).join('　')||'尚无判定';
+ $('state').textContent=status.replace(/^[a-z_]+/,key=>labels[key]);
+ c.clearRect(0,0,864,262);c.save();c.translate(dir>0?174:690,184);c.scale(dir*2,1.48);
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ for(let i=-80;i<=340;i+=20)rect(i,-125,.45,141,'#263c40');rect(-86,0,432,1,'#557370');
+ if(limit===38)rect(limit,-68,1,75,'#995f5c');
+ rect(distance-5,-46+depth,10,46,'#be8c4b');rect(distance-12,-34+depth,24,4,'#e9c494');rect(distance-7,-54+depth,14,11,'#f0ce93');
+ for(const b of boxes){c.globalAlpha=.42*(1-b.age/90);rect(b.x,-b.h,b.w,b.h,b.hit?'#74f3ca':'#8e9eac');c.globalAlpha=1}
+ if(wave!==null)rect(wave,-58,3,58,'#89ffee');
+ c.translate(a.x,-a.y);rect(-9,-39,18,19,'#559993');rect(-6,-52,12,12,'#9fdbd2');rect(-10,-20,7,20,'#467875');rect(4,-20,7,20,'#8dd5cb');
+ c.translate(6,-30);c.rotate(t>=cut?1:boxes.length?-.1:-1.65+a.progress);rect(0,-1,33,2,'#c7eddf');rect(4,-5,2,10,'#e8b762');c.restore();
+ for(const [i,p] of skill.timing.entries()){const x=16+832*p.start/skill.duration;const w=832*p.ms/skill.duration;c.fillStyle=i===a.phase?'#87c8bc':'#385356';c.fillRect(x,224,w-2,7);c.fillStyle='#c4d8cd';c.font='13px system-ui';c.fillText(labels[skill.rule.segments[i].id],x,249,w-2)}
+ c.fillStyle='#f9d883';c.fillRect(15+832*t/skill.duration,216,2,20);
+}
+options.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.rule.name.replace('极·神剑术（','').replace('）','');b.onclick=()=>select(i);$('choices').append(b)});
+$('play').onclick=()=>{if(t>=skill.duration)reset();play(!running)};$('restart').onclick=()=>{reset();play(true)};$('stop').onclick=()=>{if(t<skill.duration)cut=Math.min(t,cut);paint()};$('mirror').onclick=()=>{dir*=-1;$('mirror').textContent=dir>0?'朝向：右':'朝向：左';paint()};
+$('seek').oninput=()=>{t=+$('seek').value;play(false);paint()};for(const id of ['target','wall','depth'])$(id).oninput=paint;
+function frame(now){if(running){t=Math.min(skill.duration,t+Math.max(0,now-last)*+$('rate').value);last=now;if(t>=skill.duration)play(false);paint()}requestAnimationFrame(frame)}
+select(0);requestAnimationFrame(frame);
+</script></html>

@@ -1,0 +1,56 @@
+clip,state,pose_id,source_frame,action,start_ms,end_ms,hold_ms,hand_x,hand_y,rock_x,rock_y,thumb,rock,contacts,root_x,root_y,root_offset
+idle,idle,idle_00,frames/idle_00.png,watch,0,240,240,70,98,,,,,far near,64,116,0 0
+idle,idle,idle_01,frames/idle_01.png,inhale,240,400,160,70,98,,,,,far near,64,116,0 0
+idle,idle,idle_02,frames/idle_02.png,peak,400,610,210,69,96,,,,,far near,64,116,0 0
+idle,idle,idle_03,frames/idle_03.png,exhale,610,790,180,69,97,,,,,far near,64,116,0 0
+idle,idle,idle_04,frames/idle_04.png,blink,790,870,80,70,98,,,,,far near,64,116,0 0
+idle,idle,idle_05,frames/idle_05.png,low,870,1035,165,70,99,,,,,far near,64,116,0 0
+idle,idle,idle_06,frames/idle_06.png,settle,1035,1200,165,70,98,,,,,far near,64,116,0 0
+move,move,move_00,frames/move_00.png,plant0,0,80,80,58,95,,,,,far near,64,116,0 0
+move,move,move_01,frames/move_01.png,weight0,80,160,80,62,97,,,,,far,64,116,0 0
+move,move,move_02,frames/move_02.png,pass0,160,240,80,70,97,,,,,far,64,116,0 0
+move,move,move_03,frames/move_03.png,rise0,240,320,80,78,93,,,,,far,64,116,0 0
+move,move,move_04,frames/move_04.png,plant1,320,400,80,82,95,,,,,far near,64,116,0 0
+move,move,move_05,frames/move_05.png,weight1,400,480,80,78,97,,,,,near,64,116,0 0
+move,move,move_06,frames/move_06.png,pass1,480,560,80,70,97,,,,,near,64,116,0 0
+move,move,move_07,frames/move_07.png,rise1,560,640,80,62,93,,,,,near,64,116,0 0
+attack,Warning,attack_00,frames/attack_00.png,lock,0,45,45,80,99,,,,,far near,64,116,0 0
+attack,Warning,attack_01,frames/attack_01.png,reach,45,90,45,98,82,,,,,far near,64,116,0 0
+attack,Warning,attack_02,frames/attack_02.png,grip,90,135,45,100,74,94,67,thumb/attack_02.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_03,frames/attack_03.png,draw,135,180,45,103,63,97,56,thumb/attack_03.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_04,frames/attack_04.png,lift,180,230,50,100,49,94,42,thumb/attack_04.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_05,frames/attack_05.png,cock,230,285,55,89,36,83,29,thumb/attack_05.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_06,frames/attack_06.png,hold,285,340,55,83,33,77,26,thumb/attack_06.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_07,frames/attack_07.png,drive,340,380,40,65,33,59,26,thumb/attack_07.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_08,frames/attack_08.png,snap,380,420,40,45,40,39,33,thumb/attack_08.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_09,frames/attack_09.png,last grip,420,450,30,33,50,27,43,thumb/attack_09.png,in_hand,far near,64,116,0 0
+attack,Warning,attack_10,frames/attack_10.png,release,450,490,40,33,50,27,43,,release,far near,64,116,0 0
+attack,Warning,attack_11,frames/attack_11.png,follow,490,540,50,27,65,,,,air,far near,64,116,0 0
+attack,Warning,attack_12,frames/attack_12.png,through,540,605,65,26,82,,,,air,far near,64,116,0 0
+attack,Warning,attack_13,frames/attack_13.png,brace,605,675,70,31,95,,,,air,far near,64,116,0 0
+attack,Warning,attack_14,frames/attack_14.png,track,675,750,75,35,99,,,,air,far near,64,116,0 0
+attack,Attacking,attack_15,frames/attack_15.png,contact,750,751,1,35,99,,,,land,far near,64,116,0 0
+attack,Recovering,attack_16,frames/attack_16.png,low,751,806,55,35,99,,,,,far near,64,116,0 0
+attack,Recovering,attack_17,frames/attack_17.png,rise,806,871,65,40,100,,,,,far near,64,116,0 0
+attack,Recovering,attack_18,frames/attack_18.png,retract,871,946,75,49,101,,,,,far near,64,116,0 0
+attack,Recovering,attack_19,frames/attack_19.png,lift chin,946,1026,80,63,98,,,,,far near,64,116,0 0
+attack,Recovering,attack_20,frames/attack_20.png,ready,1026,1101,75,70,98,,,,,far near,64,116,0 0
+hurt,hurt,hurt_00,frames/hurt_00.png,recoil,0,50,50,79,98,,,,,far near,64,116,0 0
+hurt,hurt,hurt_01,frames/hurt_01.png,rock,50,130,80,95,96,,,,,far near,64,116,0 0
+hurt,hurt,hurt_02,frames/hurt_02.png,dip,130,210,80,79,99,,,,,far near,64,116,0 0
+hurt,hurt,hurt_03,frames/hurt_03.png,restore,210,275,65,75,99,,,,,far near,64,116,0 0
+hurt,hurt,hurt_04,frames/hurt_04.png,ready,275,320,45,70,98,,,,,far near,64,116,0 0
+stagger,stagger,stagger_00,frames/stagger_00.png,broken,0,75,75,97,57,,,,,far near,64,116,0 0
+stagger,stagger,stagger_01,frames/stagger_01.png,fall,75,170,95,84,106,,,,,far near,64,116,0 0
+stagger,stagger,stagger_02,frames/stagger_02.png,fold,170,330,160,68,109,,,,,far near,64,116,0 0
+stagger,stagger,stagger_03,frames/stagger_03.png,lurch,330,490,160,66,108,,,,,far near,64,116,0 0
+stagger,stagger,stagger_04,frames/stagger_04.png,hang,490,650,160,69,109,,,,,far near,64,116,0 0
+stagger,stagger,stagger_05,frames/stagger_05.png,shake,650,760,110,74,108,,,,,far near,64,116,0 0
+stagger,stagger,stagger_06,frames/stagger_06.png,rise,760,840,80,72,104,,,,,far near,64,116,0 0
+stagger,stagger,stagger_07,frames/stagger_07.png,ready,840,900,60,70,98,,,,,far near,64,116,0 0
+death,death,death_00,frames/death_00.png,last recoil,0,60,60,86,98,,,,,far near,64,116,0 0
+death,death,death_01,frames/death_01.png,slump,60,130,70,77,106,,,,,far near,64,116,0 0
+death,death,death_02,frames/death_02.png,go dark,130,215,85,69,109,,,,,far near,64,116,0 0
+death,death,death_03,frames/death_03.png,collapse,215,320,105,66,109,,,,,far near,64,116,0 0
+death,death,death_04,frames/death_04.png,disassemble,320,410,90,65,109,,,,,far near,64,116,0 0
+death,death,death_05,frames/death_05.png,vanish,410,480,70,65,109,,,,,far near,64,116,0 0

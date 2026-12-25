@@ -1,0 +1,239 @@
+{
+  "id": "blocked",
+  "title": "满包 · 未提交",
+  "preview": "preview/blocked.png",
+  "layers": {
+    "base": "layers/base-cee439679e0c.png",
+    "border": "layers/border-168394cbad7c.png",
+    "state": "layers/state-962a700773d6.png",
+    "icons": "layers/icons-fa21bbec79ef.png"
+  },
+  "nineSlice": [
+    [
+      "panel",
+      228,
+      136,
+      824,
+      448
+    ],
+    [
+      "well",
+      256,
+      252,
+      768,
+      164
+    ]
+  ],
+  "icons": [],
+  "targets": {
+    "retryReward": {
+      "hit": [
+        256,
+        512,
+        632,
+        556
+      ],
+      "units": [
+        256,
+        512,
+        376,
+        44
+      ],
+      "state": "focus",
+      "enabled": true
+    },
+    "abandon": {
+      "hit": [
+        648,
+        512,
+        1024,
+        556
+      ],
+      "units": [
+        648,
+        512,
+        376,
+        44
+      ],
+      "state": "danger",
+      "enabled": true
+    }
+  },
+  "type": [
+    {
+      "text": "奖励尚未提交",
+      "box": [
+        320,
+        164,
+        656,
+        208
+      ],
+      "ink": [
+        320,
+        170,
+        512,
+        202
+      ],
+      "units": [
+        320,
+        164,
+        336,
+        44
+      ],
+      "type": "title",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "第 2 层    /    抛石偶组合",
+      "box": [
+        660,
+        164,
+        1024,
+        208
+      ],
+      "ink": [
+        829,
+        176,
+        1024,
+        195
+      ],
+      "units": [
+        660,
+        164,
+        364,
+        44
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "背包已满；整次结算未写档，请留出装备位",
+      "box": [
+        280,
+        276,
+        1000,
+        316
+      ],
+      "ink": [
+        431,
+        284,
+        849,
+        308
+      ],
+      "units": [
+        280,
+        276,
+        720,
+        40
+      ],
+      "type": "heading",
+      "fill": "danger",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "重试同一次结算不会重复领取奖励。",
+      "box": [
+        280,
+        340,
+        1000,
+        372
+      ],
+      "ink": [
+        496,
+        346,
+        784,
+        365
+      ],
+      "units": [
+        280,
+        340,
+        720,
+        32
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "选择放弃后，本次奖励不会入账。",
+      "box": [
+        256,
+        438,
+        1024,
+        470
+      ],
+      "ink": [
+        505,
+        445,
+        775,
+        463
+      ],
+      "units": [
+        256,
+        438,
+        768,
+        32
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "重试本次结算  [右Shift]",
+      "box": [
+        276,
+        512,
+        612,
+        556
+      ],
+      "ink": [
+        350,
+        524,
+        537,
+        543
+      ],
+      "units": [
+        276,
+        512,
+        336,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "放弃本次奖励并回镇",
+      "box": [
+        668,
+        512,
+        1004,
+        556
+      ],
+      "ink": [
+        755,
+        525,
+        917,
+        543
+      ],
+      "units": [
+        668,
+        512,
+        336,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    }
+  ]
+}

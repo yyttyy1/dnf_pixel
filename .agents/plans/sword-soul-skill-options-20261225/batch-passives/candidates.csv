@@ -1,0 +1,12 @@
+Id,Name,Kind,RequiredLevel,Dependency,UiSlot,Status
+swordsman_weapon_lore,武器奥义,passive,1,职业=swordsman,passive,CANDIDATE
+swordsman_mastery_light,光剑精通,weapon_mastery,1,weaponType=light,mastery,CANDIDATE
+swordsman_mastery_blade,太刀精通,weapon_mastery,1,weaponType=blade,mastery,CANDIDATE
+swordsman_mastery_short,短剑精通,weapon_mastery,1,weaponType=short,mastery,CANDIDATE
+swordsman_mastery_great,巨剑精通,weapon_mastery,1,weaponType=great,mastery,CANDIDATE
+swordsman_mastery_blunt,钝器精通,weapon_mastery,1,weaponType=blunt,mastery,CANDIDATE
+swordsman_flow_rage,流心·狂,buff,30,flow_stance+flow_stab+flow_leap+flow_rise,passive,CANDIDATE
+swordsman_iron_sword,斩铁式,passive,50,职业=swordsman,passive,CANDIDATE
+swordsman_god_sword_passive,极神剑术（被动）,passive,75,高阶主动节点,passive,CANDIDATE
+swordsman_combo_mastery,连段熟练,project_passive,1,li_gui或basic_attack,passive,CANDIDATE
+swordsman_guard_lore,剑术防守训练,project_passive,1,guard或basic_block,passive,CANDIDATE

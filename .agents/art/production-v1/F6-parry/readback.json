@@ -1,0 +1,144 @@
+{
+  "folder": "F6-parry",
+  "skillId": "swordsman_parry",
+  "passed": false,
+  "errors": [
+    "atlas size differs from metadata",
+    "back size differs from atlas",
+    "front size differs from atlas",
+    "hit size differs from atlas"
+  ],
+  "configMatch": false,
+  "artFiles": {
+    "atlas": {
+      "size": [
+        960,
+        384
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "b2d495fe5f68aa19f983bce3f0f5c83d6fb00b09c9babd4b6cb0cd8d075487e9"
+    },
+    "back": {
+      "size": [
+        960,
+        384
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "03b6a5094cf1c87038366c5b3b8a5a0dfd6ab1852147f0bde471e7231f35e923"
+    },
+    "front": {
+      "size": [
+        960,
+        384
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "636bc10ecda94fb6b3eb6de78407ac964ef4eeb800cdd6bdfbb94eb7ffaed4d8"
+    },
+    "hit": {
+      "size": [
+        960,
+        384
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "37ce2954fd439ae4824fa36637ff2889a5b42ee07b8bccf067f26f35ca45c8c9"
+    }
+  },
+  "frameCount": 16,
+  "durationSumMs": 300.0,
+  "timing": {
+    "skillId": "swordsman_parry",
+    "name": "招架",
+    "frameSize": [
+      160,
+      128
+    ],
+    "pivot": [
+      42,
+      105
+    ],
+    "durationMs": 300,
+    "facing": "input",
+    "moveAllowed": false,
+    "interruptible": true,
+    "segments": [
+      {
+        "id": "draw",
+        "atMs": 0,
+        "duration": 70,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "riposte",
+        "atMs": 70,
+        "duration": 100,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "recovery",
+        "atMs": 170,
+        "duration": 130,
+        "carrier": "actor",
+        "cancelWindow": 0
+      }
+    ],
+    "events": [
+      {
+        "at": 0.3,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          84,
+          52
+        ],
+        "offset": [
+          38,
+          -29
+        ],
+        "damage": 16,
+        "hitstopMs": 45,
+        "activeMs": 100,
+        "wallMsIfAllHit": 100
+      }
+    ],
+    "hitstopTimeline": [
+      {
+        "event": 1,
+        "activeMs": 100,
+        "hitstopMs": 45,
+        "freezeStartMs": 100,
+        "freezeEndMs": 145,
+        "allHitWallMs": 100
+      }
+    ],
+    "allHitMs": 345,
+    "effectOnly": true,
+    "role": "back/front/hit effect layers; actor supplied by runtime"
+  },
+  "sourceForbiddenTokens": [],
+  "sourceContainsActorLayer": false,
+  "notes": [
+    "Facing is applied by runtime mirror around actor foot root.",
+    "onInterrupted clears remaining layers/events.",
+    "onMiss omits hit.png.",
+    "hitstop values are absolute milliseconds."
+  ]
+}

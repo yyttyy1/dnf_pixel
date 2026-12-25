@@ -1,0 +1,2083 @@
+{
+  "canvas": [
+    256,
+    192
+  ],
+  "pivot": [
+    128,
+    192
+  ],
+  "ground": [
+    128,
+    179.5
+  ],
+  "ppu": 32,
+  "period_ms": 420,
+  "preview_crop": [
+    28,
+    32,
+    220,
+    192
+  ],
+  "preview_scale": 3,
+  "hand": "R",
+  "loop": true,
+  "convention": "x right, y down; contact edges are lower exclusive, blade anchors are pixel indices",
+  "illustrative_dx_per_frame_px": 10,
+  "frames": [
+    {
+      "t_ms": 0,
+      "hold_ms": 30,
+      "frame": "frames/000.png",
+      "phase": "touch",
+      "plant": "R",
+      "contacts": [
+        "heel.R"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 168,
+        "R": 180
+      },
+      "anchors": {
+        "waist": [
+          128,
+          146
+        ],
+        "buckle": [
+          136,
+          146
+        ],
+        "hip.L": [
+          126,
+          149
+        ],
+        "knee.L": [
+          113,
+          155
+        ],
+        "ankle.L": [
+          92,
+          156
+        ],
+        "heel.L": [
+          86,
+          154
+        ],
+        "ball.L": [
+          89,
+          165
+        ],
+        "hip.R": [
+          130,
+          150
+        ],
+        "knee.R": [
+          147,
+          158
+        ],
+        "ankle.R": [
+          147,
+          173
+        ],
+        "heel.R": [
+          143,
+          180
+        ],
+        "ball.R": [
+          156,
+          176
+        ],
+        "shoulder.L": [
+          146,
+          132
+        ],
+        "elbow.L": [
+          162,
+          143
+        ],
+        "wrist.L": [
+          174,
+          135
+        ],
+        "hand.L": [
+          180,
+          130
+        ],
+        "shoulder.R": [
+          137,
+          129
+        ],
+        "elbow.R": [
+          117,
+          129
+        ],
+        "wrist.R": [
+          111,
+          130
+        ],
+        "hand.R": [
+          103,
+          132
+        ],
+        "Guard": [
+          98,
+          133
+        ],
+        "Tip": [
+          42,
+          146
+        ],
+        "Grip_Main": [
+          103,
+          132
+        ],
+        "Pommel": [
+          116,
+          129
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          166,
+          111
+        ],
+        "near_eye": [
+          173,
+          112
+        ],
+        "far_eye": null,
+        "ear": [
+          141,
+          106
+        ],
+        "nose": null,
+        "mouth": [
+          176,
+          122
+        ],
+        "chin": [
+          164,
+          127
+        ],
+        "clip": [
+          145,
+          94
+        ],
+        "neck": [
+          152,
+          125
+        ]
+      }
+    },
+    {
+      "t_ms": 30,
+      "hold_ms": 30,
+      "frame": "frames/030.png",
+      "phase": "compress",
+      "plant": "R",
+      "contacts": [
+        "heel.R",
+        "ball.R"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 167,
+        "R": 180
+      },
+      "anchors": {
+        "waist": [
+          128,
+          151
+        ],
+        "buckle": [
+          136,
+          151
+        ],
+        "hip.L": [
+          126,
+          154
+        ],
+        "knee.L": [
+          121,
+          158
+        ],
+        "ankle.L": [
+          97,
+          155
+        ],
+        "heel.L": [
+          92,
+          152
+        ],
+        "ball.L": [
+          93,
+          163
+        ],
+        "hip.R": [
+          130,
+          155
+        ],
+        "knee.R": [
+          146,
+          163
+        ],
+        "ankle.R": [
+          138,
+          175
+        ],
+        "heel.R": [
+          133,
+          180
+        ],
+        "ball.R": [
+          148,
+          180
+        ],
+        "shoulder.L": [
+          146,
+          137
+        ],
+        "elbow.L": [
+          162,
+          148
+        ],
+        "wrist.L": [
+          174,
+          141
+        ],
+        "hand.L": [
+          181,
+          137
+        ],
+        "shoulder.R": [
+          137,
+          134
+        ],
+        "elbow.R": [
+          117,
+          134
+        ],
+        "wrist.R": [
+          112,
+          136
+        ],
+        "hand.R": [
+          104,
+          138
+        ],
+        "Guard": [
+          99,
+          139
+        ],
+        "Tip": [
+          42,
+          147
+        ],
+        "Grip_Main": [
+          104,
+          138
+        ],
+        "Pommel": [
+          117,
+          136
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          167,
+          115
+        ],
+        "near_eye": [
+          174,
+          116
+        ],
+        "far_eye": null,
+        "ear": [
+          142,
+          110
+        ],
+        "nose": null,
+        "mouth": [
+          177,
+          126
+        ],
+        "chin": [
+          165,
+          131
+        ],
+        "clip": [
+          146,
+          98
+        ],
+        "neck": [
+          153,
+          129
+        ]
+      }
+    },
+    {
+      "t_ms": 60,
+      "hold_ms": 30,
+      "frame": "frames/060.png",
+      "phase": "pass",
+      "plant": "R",
+      "contacts": [
+        "heel.R",
+        "ball.R"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 166,
+        "R": 180
+      },
+      "anchors": {
+        "waist": [
+          128,
+          150
+        ],
+        "buckle": [
+          136,
+          150
+        ],
+        "hip.L": [
+          127,
+          153
+        ],
+        "knee.L": [
+          130,
+          158
+        ],
+        "ankle.L": [
+          109,
+          153
+        ],
+        "heel.L": [
+          104,
+          151
+        ],
+        "ball.L": [
+          105,
+          162
+        ],
+        "hip.R": [
+          129,
+          154
+        ],
+        "knee.R": [
+          140,
+          165
+        ],
+        "ankle.R": [
+          128,
+          175
+        ],
+        "heel.R": [
+          123,
+          180
+        ],
+        "ball.R": [
+          138,
+          180
+        ],
+        "shoulder.L": [
+          146,
+          136
+        ],
+        "elbow.L": [
+          159,
+          148
+        ],
+        "wrist.L": [
+          171,
+          144
+        ],
+        "hand.L": [
+          179,
+          142
+        ],
+        "shoulder.R": [
+          137,
+          133
+        ],
+        "elbow.R": [
+          118,
+          134
+        ],
+        "wrist.R": [
+          114,
+          135
+        ],
+        "hand.R": [
+          106,
+          138
+        ],
+        "Guard": [
+          101,
+          138
+        ],
+        "Tip": [
+          43,
+          143
+        ],
+        "Grip_Main": [
+          106,
+          138
+        ],
+        "Pommel": [
+          119,
+          137
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          168,
+          117
+        ],
+        "near_eye": [
+          175,
+          118
+        ],
+        "far_eye": null,
+        "ear": [
+          143,
+          112
+        ],
+        "nose": null,
+        "mouth": [
+          178,
+          128
+        ],
+        "chin": [
+          166,
+          133
+        ],
+        "clip": [
+          147,
+          100
+        ],
+        "neck": [
+          154,
+          131
+        ]
+      }
+    },
+    {
+      "t_ms": 90,
+      "hold_ms": 30,
+      "frame": "frames/090.png",
+      "phase": "drive",
+      "plant": "R",
+      "contacts": [
+        "ball.R"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 164,
+        "R": 180
+      },
+      "anchors": {
+        "waist": [
+          128,
+          147
+        ],
+        "buckle": [
+          136,
+          147
+        ],
+        "hip.L": [
+          128,
+          150
+        ],
+        "knee.L": [
+          141,
+          153
+        ],
+        "ankle.L": [
+          125,
+          152
+        ],
+        "heel.L": [
+          119,
+          152
+        ],
+        "ball.L": [
+          124,
+          162
+        ],
+        "hip.R": [
+          128,
+          151
+        ],
+        "knee.R": [
+          130,
+          166
+        ],
+        "ankle.R": [
+          119,
+          173
+        ],
+        "heel.R": [
+          115,
+          177
+        ],
+        "ball.R": [
+          128,
+          180
+        ],
+        "shoulder.L": [
+          146,
+          133
+        ],
+        "elbow.L": [
+          153,
+          146
+        ],
+        "wrist.L": [
+          166,
+          146
+        ],
+        "hand.L": [
+          174,
+          146
+        ],
+        "shoulder.R": [
+          137,
+          130
+        ],
+        "elbow.R": [
+          120,
+          133
+        ],
+        "wrist.R": [
+          116,
+          135
+        ],
+        "hand.R": [
+          109,
+          139
+        ],
+        "Guard": [
+          104,
+          140
+        ],
+        "Tip": [
+          46,
+          146
+        ],
+        "Grip_Main": [
+          109,
+          139
+        ],
+        "Pommel": [
+          122,
+          138
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          167,
+          115
+        ],
+        "near_eye": [
+          174,
+          116
+        ],
+        "far_eye": null,
+        "ear": [
+          142,
+          110
+        ],
+        "nose": null,
+        "mouth": [
+          177,
+          126
+        ],
+        "chin": [
+          165,
+          131
+        ],
+        "clip": [
+          146,
+          98
+        ],
+        "neck": [
+          153,
+          129
+        ]
+      }
+    },
+    {
+      "t_ms": 120,
+      "hold_ms": 30,
+      "frame": "frames/120.png",
+      "phase": "toe-off",
+      "plant": "R",
+      "contacts": [
+        "ball.R"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 163,
+        "R": 180
+      },
+      "anchors": {
+        "waist": [
+          128,
+          143
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "hip.L": [
+          128,
+          146
+        ],
+        "knee.L": [
+          147,
+          146
+        ],
+        "ankle.L": [
+          137,
+          154
+        ],
+        "heel.L": [
+          132,
+          157
+        ],
+        "ball.L": [
+          142,
+          162
+        ],
+        "hip.R": [
+          128,
+          147
+        ],
+        "knee.R": [
+          117,
+          162
+        ],
+        "ankle.R": [
+          111,
+          171
+        ],
+        "heel.R": [
+          106,
+          174
+        ],
+        "ball.R": [
+          118,
+          180
+        ],
+        "shoulder.L": [
+          146,
+          129
+        ],
+        "elbow.L": [
+          146,
+          143
+        ],
+        "wrist.L": [
+          159,
+          146
+        ],
+        "hand.L": [
+          167,
+          148
+        ],
+        "shoulder.R": [
+          137,
+          126
+        ],
+        "elbow.R": [
+          121,
+          130
+        ],
+        "wrist.R": [
+          118,
+          133
+        ],
+        "hand.R": [
+          112,
+          138
+        ],
+        "Guard": [
+          107,
+          139
+        ],
+        "Tip": [
+          50,
+          149
+        ],
+        "Grip_Main": [
+          112,
+          138
+        ],
+        "Pommel": [
+          125,
+          136
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          166,
+          111
+        ],
+        "near_eye": [
+          173,
+          112
+        ],
+        "far_eye": null,
+        "ear": [
+          141,
+          106
+        ],
+        "nose": null,
+        "mouth": [
+          176,
+          122
+        ],
+        "chin": [
+          164,
+          127
+        ],
+        "clip": [
+          145,
+          94
+        ],
+        "neck": [
+          152,
+          125
+        ]
+      }
+    },
+    {
+      "t_ms": 150,
+      "hold_ms": 30,
+      "frame": "frames/150.png",
+      "phase": "flight",
+      "plant": "air",
+      "contacts": [],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 166,
+        "R": 175
+      },
+      "anchors": {
+        "waist": [
+          128,
+          140
+        ],
+        "buckle": [
+          136,
+          140
+        ],
+        "hip.L": [
+          129,
+          143
+        ],
+        "knee.L": [
+          148,
+          143
+        ],
+        "ankle.L": [
+          149,
+          161
+        ],
+        "heel.L": [
+          146,
+          166
+        ],
+        "ball.L": [
+          157,
+          166
+        ],
+        "hip.R": [
+          127,
+          144
+        ],
+        "knee.R": [
+          111,
+          155
+        ],
+        "ankle.R": [
+          102,
+          164
+        ],
+        "heel.R": [
+          96,
+          165
+        ],
+        "ball.R": [
+          104,
+          173
+        ],
+        "shoulder.L": [
+          146,
+          126
+        ],
+        "elbow.L": [
+          139,
+          139
+        ],
+        "wrist.L": [
+          153,
+          145
+        ],
+        "hand.L": [
+          160,
+          148
+        ],
+        "shoulder.R": [
+          137,
+          123
+        ],
+        "elbow.R": [
+          123,
+          128
+        ],
+        "wrist.R": [
+          121,
+          130
+        ],
+        "hand.R": [
+          115,
+          136
+        ],
+        "Guard": [
+          110,
+          137
+        ],
+        "Tip": [
+          53,
+          148
+        ],
+        "Grip_Main": [
+          115,
+          136
+        ],
+        "Pommel": [
+          128,
+          134
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          165,
+          107
+        ],
+        "near_eye": [
+          172,
+          108
+        ],
+        "far_eye": null,
+        "ear": [
+          140,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          175,
+          118
+        ],
+        "chin": [
+          163,
+          123
+        ],
+        "clip": [
+          144,
+          90
+        ],
+        "neck": [
+          151,
+          121
+        ]
+      }
+    },
+    {
+      "t_ms": 180,
+      "hold_ms": 30,
+      "frame": "frames/180.png",
+      "phase": "reach",
+      "plant": "air",
+      "contacts": [],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 172,
+        "R": 170
+      },
+      "anchors": {
+        "waist": [
+          128,
+          142
+        ],
+        "buckle": [
+          136,
+          142
+        ],
+        "hip.L": [
+          130,
+          145
+        ],
+        "knee.L": [
+          148,
+          149
+        ],
+        "ankle.L": [
+          154,
+          165
+        ],
+        "heel.L": [
+          153,
+          171
+        ],
+        "ball.L": [
+          163,
+          167
+        ],
+        "hip.R": [
+          126,
+          146
+        ],
+        "knee.R": [
+          110,
+          153
+        ],
+        "ankle.R": [
+          94,
+          158
+        ],
+        "heel.R": [
+          88,
+          158
+        ],
+        "ball.R": [
+          94,
+          168
+        ],
+        "shoulder.L": [
+          146,
+          128
+        ],
+        "elbow.L": [
+          132,
+          139
+        ],
+        "wrist.L": [
+          144,
+          147
+        ],
+        "hand.L": [
+          151,
+          152
+        ],
+        "shoulder.R": [
+          137,
+          125
+        ],
+        "elbow.R": [
+          124,
+          129
+        ],
+        "wrist.R": [
+          123,
+          130
+        ],
+        "hand.R": [
+          117,
+          136
+        ],
+        "Guard": [
+          112,
+          137
+        ],
+        "Tip": [
+          55,
+          145
+        ],
+        "Grip_Main": [
+          117,
+          136
+        ],
+        "Pommel": [
+          130,
+          134
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          165,
+          108
+        ],
+        "near_eye": [
+          172,
+          109
+        ],
+        "far_eye": null,
+        "ear": [
+          140,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          175,
+          119
+        ],
+        "chin": [
+          163,
+          124
+        ],
+        "clip": [
+          144,
+          91
+        ],
+        "neck": [
+          151,
+          122
+        ]
+      }
+    },
+    {
+      "t_ms": 210,
+      "hold_ms": 30,
+      "frame": "frames/210.png",
+      "phase": "touch",
+      "plant": "L",
+      "contacts": [
+        "heel.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 179,
+        "R": 169
+      },
+      "anchors": {
+        "waist": [
+          128,
+          146
+        ],
+        "buckle": [
+          136,
+          146
+        ],
+        "hip.L": [
+          130,
+          149
+        ],
+        "knee.L": [
+          147,
+          157
+        ],
+        "ankle.L": [
+          147,
+          172
+        ],
+        "heel.L": [
+          143,
+          179
+        ],
+        "ball.L": [
+          156,
+          175
+        ],
+        "hip.R": [
+          126,
+          150
+        ],
+        "knee.R": [
+          113,
+          156
+        ],
+        "ankle.R": [
+          92,
+          157
+        ],
+        "heel.R": [
+          86,
+          155
+        ],
+        "ball.R": [
+          89,
+          166
+        ],
+        "shoulder.L": [
+          146,
+          132
+        ],
+        "elbow.L": [
+          126,
+          141
+        ],
+        "wrist.L": [
+          136,
+          148
+        ],
+        "hand.L": [
+          143,
+          153
+        ],
+        "shoulder.R": [
+          137,
+          129
+        ],
+        "elbow.R": [
+          124,
+          131
+        ],
+        "wrist.R": [
+          124,
+          131
+        ],
+        "hand.R": [
+          118,
+          137
+        ],
+        "Guard": [
+          113,
+          137
+        ],
+        "Tip": [
+          55,
+          139
+        ],
+        "Grip_Main": [
+          118,
+          137
+        ],
+        "Pommel": [
+          131,
+          137
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          166,
+          111
+        ],
+        "near_eye": [
+          173,
+          112
+        ],
+        "far_eye": null,
+        "ear": [
+          141,
+          106
+        ],
+        "nose": null,
+        "mouth": [
+          176,
+          122
+        ],
+        "chin": [
+          164,
+          127
+        ],
+        "clip": [
+          145,
+          94
+        ],
+        "neck": [
+          152,
+          125
+        ]
+      }
+    },
+    {
+      "t_ms": 240,
+      "hold_ms": 30,
+      "frame": "frames/240.png",
+      "phase": "compress",
+      "plant": "L",
+      "contacts": [
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 179,
+        "R": 168
+      },
+      "anchors": {
+        "waist": [
+          128,
+          151
+        ],
+        "buckle": [
+          136,
+          151
+        ],
+        "hip.L": [
+          130,
+          154
+        ],
+        "knee.L": [
+          146,
+          162
+        ],
+        "ankle.L": [
+          138,
+          174
+        ],
+        "heel.L": [
+          133,
+          179
+        ],
+        "ball.L": [
+          148,
+          179
+        ],
+        "hip.R": [
+          126,
+          155
+        ],
+        "knee.R": [
+          121,
+          159
+        ],
+        "ankle.R": [
+          97,
+          156
+        ],
+        "heel.R": [
+          92,
+          153
+        ],
+        "ball.R": [
+          93,
+          164
+        ],
+        "shoulder.L": [
+          146,
+          137
+        ],
+        "elbow.L": [
+          125,
+          145
+        ],
+        "wrist.L": [
+          134,
+          151
+        ],
+        "hand.L": [
+          141,
+          156
+        ],
+        "shoulder.R": [
+          137,
+          134
+        ],
+        "elbow.R": [
+          124,
+          135
+        ],
+        "wrist.R": [
+          124,
+          135
+        ],
+        "hand.R": [
+          118,
+          140
+        ],
+        "Guard": [
+          113,
+          140
+        ],
+        "Tip": [
+          55,
+          136
+        ],
+        "Grip_Main": [
+          118,
+          140
+        ],
+        "Pommel": [
+          131,
+          141
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          167,
+          115
+        ],
+        "near_eye": [
+          174,
+          116
+        ],
+        "far_eye": null,
+        "ear": [
+          142,
+          110
+        ],
+        "nose": null,
+        "mouth": [
+          177,
+          126
+        ],
+        "chin": [
+          165,
+          131
+        ],
+        "clip": [
+          146,
+          98
+        ],
+        "neck": [
+          153,
+          129
+        ]
+      }
+    },
+    {
+      "t_ms": 270,
+      "hold_ms": 30,
+      "frame": "frames/270.png",
+      "phase": "pass",
+      "plant": "L",
+      "contacts": [
+        "heel.L",
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 179,
+        "R": 167
+      },
+      "anchors": {
+        "waist": [
+          128,
+          150
+        ],
+        "buckle": [
+          136,
+          150
+        ],
+        "hip.L": [
+          129,
+          153
+        ],
+        "knee.L": [
+          140,
+          164
+        ],
+        "ankle.L": [
+          128,
+          174
+        ],
+        "heel.L": [
+          123,
+          179
+        ],
+        "ball.L": [
+          138,
+          179
+        ],
+        "hip.R": [
+          127,
+          154
+        ],
+        "knee.R": [
+          130,
+          159
+        ],
+        "ankle.R": [
+          109,
+          154
+        ],
+        "heel.R": [
+          104,
+          152
+        ],
+        "ball.R": [
+          105,
+          163
+        ],
+        "shoulder.L": [
+          146,
+          136
+        ],
+        "elbow.L": [
+          127,
+          145
+        ],
+        "wrist.L": [
+          137,
+          152
+        ],
+        "hand.L": [
+          144,
+          157
+        ],
+        "shoulder.R": [
+          137,
+          133
+        ],
+        "elbow.R": [
+          123,
+          134
+        ],
+        "wrist.R": [
+          123,
+          134
+        ],
+        "hand.R": [
+          116,
+          138
+        ],
+        "Guard": [
+          111,
+          137
+        ],
+        "Tip": [
+          53,
+          131
+        ],
+        "Grip_Main": [
+          116,
+          138
+        ],
+        "Pommel": [
+          129,
+          139
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          168,
+          117
+        ],
+        "near_eye": [
+          175,
+          118
+        ],
+        "far_eye": null,
+        "ear": [
+          143,
+          112
+        ],
+        "nose": null,
+        "mouth": [
+          178,
+          128
+        ],
+        "chin": [
+          166,
+          133
+        ],
+        "clip": [
+          147,
+          100
+        ],
+        "neck": [
+          154,
+          131
+        ]
+      }
+    },
+    {
+      "t_ms": 300,
+      "hold_ms": 30,
+      "frame": "frames/300.png",
+      "phase": "drive",
+      "plant": "L",
+      "contacts": [
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 179,
+        "R": 165
+      },
+      "anchors": {
+        "waist": [
+          128,
+          147
+        ],
+        "buckle": [
+          136,
+          147
+        ],
+        "hip.L": [
+          128,
+          150
+        ],
+        "knee.L": [
+          130,
+          165
+        ],
+        "ankle.L": [
+          119,
+          172
+        ],
+        "heel.L": [
+          115,
+          176
+        ],
+        "ball.L": [
+          128,
+          179
+        ],
+        "hip.R": [
+          128,
+          151
+        ],
+        "knee.R": [
+          141,
+          154
+        ],
+        "ankle.R": [
+          125,
+          153
+        ],
+        "heel.R": [
+          119,
+          153
+        ],
+        "ball.R": [
+          124,
+          163
+        ],
+        "shoulder.L": [
+          146,
+          133
+        ],
+        "elbow.L": [
+          135,
+          145
+        ],
+        "wrist.L": [
+          147,
+          151
+        ],
+        "hand.L": [
+          154,
+          155
+        ],
+        "shoulder.R": [
+          137,
+          130
+        ],
+        "elbow.R": [
+          122,
+          131
+        ],
+        "wrist.R": [
+          120,
+          132
+        ],
+        "hand.R": [
+          113,
+          135
+        ],
+        "Guard": [
+          108,
+          135
+        ],
+        "Tip": [
+          50,
+          132
+        ],
+        "Grip_Main": [
+          113,
+          135
+        ],
+        "Pommel": [
+          126,
+          136
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          167,
+          115
+        ],
+        "near_eye": [
+          174,
+          116
+        ],
+        "far_eye": null,
+        "ear": [
+          142,
+          110
+        ],
+        "nose": null,
+        "mouth": [
+          177,
+          126
+        ],
+        "chin": [
+          165,
+          131
+        ],
+        "clip": [
+          146,
+          98
+        ],
+        "neck": [
+          153,
+          129
+        ]
+      }
+    },
+    {
+      "t_ms": 330,
+      "hold_ms": 30,
+      "frame": "frames/330.png",
+      "phase": "toe-off",
+      "plant": "L",
+      "contacts": [
+        "ball.L"
+      ],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 179,
+        "R": 164
+      },
+      "anchors": {
+        "waist": [
+          128,
+          143
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "hip.L": [
+          128,
+          146
+        ],
+        "knee.L": [
+          117,
+          161
+        ],
+        "ankle.L": [
+          111,
+          170
+        ],
+        "heel.L": [
+          106,
+          173
+        ],
+        "ball.L": [
+          118,
+          179
+        ],
+        "hip.R": [
+          128,
+          147
+        ],
+        "knee.R": [
+          147,
+          147
+        ],
+        "ankle.R": [
+          137,
+          155
+        ],
+        "heel.R": [
+          132,
+          158
+        ],
+        "ball.R": [
+          142,
+          164
+        ],
+        "shoulder.L": [
+          146,
+          129
+        ],
+        "elbow.L": [
+          144,
+          143
+        ],
+        "wrist.L": [
+          156,
+          145
+        ],
+        "hand.L": [
+          164,
+          147
+        ],
+        "shoulder.R": [
+          137,
+          126
+        ],
+        "elbow.R": [
+          120,
+          127
+        ],
+        "wrist.R": [
+          117,
+          128
+        ],
+        "hand.R": [
+          110,
+          131
+        ],
+        "Guard": [
+          105,
+          131
+        ],
+        "Tip": [
+          47,
+          135
+        ],
+        "Grip_Main": [
+          110,
+          131
+        ],
+        "Pommel": [
+          123,
+          130
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          166,
+          111
+        ],
+        "near_eye": [
+          173,
+          112
+        ],
+        "far_eye": null,
+        "ear": [
+          141,
+          106
+        ],
+        "nose": null,
+        "mouth": [
+          176,
+          122
+        ],
+        "chin": [
+          164,
+          127
+        ],
+        "clip": [
+          145,
+          94
+        ],
+        "neck": [
+          152,
+          125
+        ]
+      }
+    },
+    {
+      "t_ms": 360,
+      "hold_ms": 30,
+      "frame": "frames/360.png",
+      "phase": "flight",
+      "plant": "air",
+      "contacts": [],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 174,
+        "R": 167
+      },
+      "anchors": {
+        "waist": [
+          128,
+          140
+        ],
+        "buckle": [
+          136,
+          140
+        ],
+        "hip.L": [
+          127,
+          143
+        ],
+        "knee.L": [
+          111,
+          154
+        ],
+        "ankle.L": [
+          102,
+          163
+        ],
+        "heel.L": [
+          96,
+          164
+        ],
+        "ball.L": [
+          104,
+          172
+        ],
+        "hip.R": [
+          129,
+          144
+        ],
+        "knee.R": [
+          148,
+          144
+        ],
+        "ankle.R": [
+          149,
+          162
+        ],
+        "heel.R": [
+          146,
+          167
+        ],
+        "ball.R": [
+          157,
+          167
+        ],
+        "shoulder.L": [
+          146,
+          126
+        ],
+        "elbow.L": [
+          153,
+          139
+        ],
+        "wrist.L": [
+          166,
+          138
+        ],
+        "hand.L": [
+          174,
+          137
+        ],
+        "shoulder.R": [
+          137,
+          123
+        ],
+        "elbow.R": [
+          119,
+          123
+        ],
+        "wrist.R": [
+          115,
+          124
+        ],
+        "hand.R": [
+          107,
+          127
+        ],
+        "Guard": [
+          102,
+          128
+        ],
+        "Tip": [
+          45,
+          139
+        ],
+        "Grip_Main": [
+          107,
+          127
+        ],
+        "Pommel": [
+          120,
+          125
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          165,
+          107
+        ],
+        "near_eye": [
+          172,
+          108
+        ],
+        "far_eye": null,
+        "ear": [
+          140,
+          102
+        ],
+        "nose": null,
+        "mouth": [
+          175,
+          118
+        ],
+        "chin": [
+          163,
+          123
+        ],
+        "clip": [
+          144,
+          90
+        ],
+        "neck": [
+          151,
+          121
+        ]
+      }
+    },
+    {
+      "t_ms": 390,
+      "hold_ms": 30,
+      "frame": "frames/390.png",
+      "phase": "reach",
+      "plant": "air",
+      "contacts": [],
+      "root_offset": [
+        0,
+        0
+      ],
+      "sole_bottom_exclusive": {
+        "L": 169,
+        "R": 173
+      },
+      "anchors": {
+        "waist": [
+          128,
+          142
+        ],
+        "buckle": [
+          136,
+          142
+        ],
+        "hip.L": [
+          126,
+          145
+        ],
+        "knee.L": [
+          110,
+          152
+        ],
+        "ankle.L": [
+          94,
+          157
+        ],
+        "heel.L": [
+          88,
+          157
+        ],
+        "ball.L": [
+          94,
+          167
+        ],
+        "hip.R": [
+          130,
+          146
+        ],
+        "knee.R": [
+          148,
+          150
+        ],
+        "ankle.R": [
+          154,
+          166
+        ],
+        "heel.R": [
+          153,
+          172
+        ],
+        "ball.R": [
+          163,
+          168
+        ],
+        "shoulder.L": [
+          146,
+          128
+        ],
+        "elbow.L": [
+          159,
+          139
+        ],
+        "wrist.L": [
+          171,
+          135
+        ],
+        "hand.L": [
+          179,
+          132
+        ],
+        "shoulder.R": [
+          137,
+          125
+        ],
+        "elbow.R": [
+          117,
+          125
+        ],
+        "wrist.R": [
+          112,
+          126
+        ],
+        "hand.R": [
+          104,
+          128
+        ],
+        "Guard": [
+          99,
+          129
+        ],
+        "Tip": [
+          43,
+          144
+        ],
+        "Grip_Main": [
+          104,
+          128
+        ],
+        "Pommel": [
+          117,
+          125
+        ],
+        "Grip_Off": null,
+        "face_center": [
+          165,
+          108
+        ],
+        "near_eye": [
+          172,
+          109
+        ],
+        "far_eye": null,
+        "ear": [
+          140,
+          103
+        ],
+        "nose": null,
+        "mouth": [
+          175,
+          119
+        ],
+        "chin": [
+          163,
+          124
+        ],
+        "clip": [
+          144,
+          91
+        ],
+        "neck": [
+          151,
+          122
+        ]
+      }
+    }
+  ]
+}

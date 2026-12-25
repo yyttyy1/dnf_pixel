@@ -1,0 +1,1304 @@
+{
+  "scope": "只读预检。白名单不等于已支持；无装备/存档冻结、数值提案或游戏接入。",
+  "sha256Lf": {
+    "Config": {
+      "Animation": "aa4584b3c9551d97608fb18667a67ff2e69a791b5ffaed511e9bdb6111a39561",
+      "Skill": "28e6a33938563492c560ea634c8f58ef76be959eb0c711e538f9129ba9bbee3a",
+      "SkillSegment": "f740e55a20caa05aa5483e01fa4af611b7c4e2bc25581e694eab716b44aa3a34",
+      "SkillEvent": "94482b32fed4452590d65544cf6d09e14ebf483216fb0fb9cb2237d813b627ca",
+      "Modifier": "fe4a749b4a513c26bbfbc993e88eac782c49782d171272e78b196b7bc04afbb7",
+      "Item": "8ae90561a10ae25a77848b94b4a6287e89079c869b200352c225e2ffc9d829e8"
+    },
+    "m4/candidate/Config": {
+      "Animation": "f80de5347b3784b935c7a2ee8c7fe92a8908e09df6acee34f5c4dbe359463dd7",
+      "Skill": "0b6ec137858b3821c01d37e48aa39d950e408c7e1bbe3f16dabac57ec3da89b3",
+      "SkillSegment": "86bf5cf36565fff1d0e9e7e0e847d342c6c0e3806372f5e7f2057bfd9ec0066f",
+      "SkillEvent": "56fdd6d39abf5e1482b75c46eeb90348f0c288a6cf2c9a78235146cd161d3481",
+      "Modifier": "0dbef4d0d57722ee8d29daf8e1638ae8ce56b10d7d930202004f6f6d62ad8ab6",
+      "Item": "62a750bd48701043d5dd22918bbb74f1f26d0fd2dd2b7b76dc9c9c71ffedb9bc"
+    },
+    "SkillTimeline.cs": "5953c52e2f017cce2afc2e6c5efb9a6b0513327a48add00d5bd27f621c854165"
+  },
+  "official": {
+    "counts": {
+      "skills": 4,
+      "segments": 12,
+      "events": 3,
+      "multiHitSegments": 0,
+      "equipment": 11,
+      "modifiers": 7,
+      "declaredTargets": {
+        "segments[].carrier": 12,
+        "segments[].durationScale": 12,
+        "segments[].events[].active": 3
+      }
+    },
+    "skills": [
+      {
+        "id": "swordsman_basic_attack",
+        "name": "普通攻击",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 520.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            249.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 590.0,
+          "freezeMs": 70.0,
+          "callbackMs": [
+            249.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 200,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 140,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.35,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  72,
+                  52
+                ],
+                "offset": [
+                  40,
+                  -30
+                ],
+                "damage": 12,
+                "hitstopMs": 70
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 180,
+            "carrier": "actor",
+            "cancelMs": 120.0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_chase",
+        "name": "追斩",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 380.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            128.5
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 435.0,
+          "freezeMs": 55.0,
+          "callbackMs": [
+            128.5
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "dash",
+            "durationMs": 90,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 110,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.35,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  80,
+                  52
+                ],
+                "offset": [
+                  44,
+                  -29
+                ],
+                "damage": 18,
+                "hitstopMs": 55
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 180,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_break",
+        "name": "破势",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 600.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            343.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 690.0,
+          "freezeMs": 90.0,
+          "callbackMs": [
+            343.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 280,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 140,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.45,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  84,
+                  58
+                ],
+                "offset": [
+                  42,
+                  -30
+                ],
+                "damage": 20,
+                "hitstopMs": 90
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 180,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_guard",
+        "name": "回风守",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 410.0,
+          "freezeMs": 0.0,
+          "callbackMs": [],
+          "burstOrder": []
+        },
+        "allHit": {
+          "wallMs": 410.0,
+          "freezeMs": 0.0,
+          "callbackMs": [],
+          "burstOrder": []
+        },
+        "segments": [
+          {
+            "id": "perfect",
+            "durationMs": 150,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "guard",
+            "durationMs": 160,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "recovery",
+            "durationMs": 100,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 0
+        }
+      }
+    ],
+    "equipmentEffects": [
+      {
+        "id": "basic_mp_4",
+        "trigger": "BasicHit",
+        "condition": "",
+        "operation": "RestoreMp",
+        "value": 4,
+        "cap": 8,
+        "equipment": [
+          "watchman_blade"
+        ]
+      },
+      {
+        "id": "basic_high_hp_6",
+        "trigger": "BasicHit",
+        "condition": "HpAbove:70",
+        "operation": "RestoreMp",
+        "value": 6,
+        "cap": 12,
+        "equipment": [
+          "echo_charm"
+        ]
+      },
+      {
+        "id": "chase_refund_800",
+        "trigger": "ChaseHit",
+        "condition": "",
+        "operation": "RefundCooldownMs",
+        "value": 800,
+        "cap": 1200,
+        "equipment": [
+          "tempered_blade"
+        ]
+      },
+      {
+        "id": "perfect_break_75",
+        "trigger": "PerfectBlock",
+        "condition": "",
+        "operation": "EmpowerNextBreakPercent",
+        "value": 75,
+        "cap": 100,
+        "equipment": [
+          "gatebreaker_edge"
+        ]
+      },
+      {
+        "id": "perfect_break_50",
+        "trigger": "PerfectBlock",
+        "condition": "",
+        "operation": "EmpowerNextBreakPercent",
+        "value": 50,
+        "cap": 100,
+        "equipment": [
+          "duelist_charm"
+        ]
+      },
+      {
+        "id": "reckless_guard",
+        "trigger": "Build",
+        "condition": "",
+        "operation": "DamageTakenPercent",
+        "value": 20,
+        "cap": 35,
+        "equipment": [
+          "reckless_boots"
+        ]
+      },
+      {
+        "id": "reckless_cooldown",
+        "trigger": "Build",
+        "condition": "",
+        "operation": "CooldownReductionPercent",
+        "value": 25,
+        "cap": 40,
+        "equipment": [
+          "reckless_boots"
+        ]
+      }
+    ],
+    "conflicts": []
+  },
+  "m4Candidate": {
+    "counts": {
+      "skills": 8,
+      "segments": 24,
+      "events": 10,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 24,
+        "segments[].durationScale": 24,
+        "segments[].events[].active": 10
+      }
+    },
+    "skills": [
+      {
+        "id": "swordsman_basic_attack",
+        "name": "普通攻击",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 520.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            249.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 590.0,
+          "freezeMs": 70.0,
+          "callbackMs": [
+            249.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 200,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 140,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.35,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  72,
+                  52
+                ],
+                "offset": [
+                  40,
+                  -30
+                ],
+                "damage": 12,
+                "hitstopMs": 70
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 180,
+            "carrier": "actor",
+            "cancelMs": 120.0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_chase",
+        "name": "追斩",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 380.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            128.5
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 435.0,
+          "freezeMs": 55.0,
+          "callbackMs": [
+            128.5
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "dash",
+            "durationMs": 90,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 110,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.35,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  80,
+                  52
+                ],
+                "offset": [
+                  44,
+                  -29
+                ],
+                "damage": 18,
+                "hitstopMs": 55
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 180,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_break",
+        "name": "破势",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 600.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            343.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 690.0,
+          "freezeMs": 90.0,
+          "callbackMs": [
+            343.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 280,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 140,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.45,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  84,
+                  58
+                ],
+                "offset": [
+                  42,
+                  -30
+                ],
+                "damage": 20,
+                "hitstopMs": 90
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 180,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_guard",
+        "name": "回风守",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 410.0,
+          "freezeMs": 0.0,
+          "callbackMs": [],
+          "burstOrder": []
+        },
+        "allHit": {
+          "wallMs": 410.0,
+          "freezeMs": 0.0,
+          "callbackMs": [],
+          "burstOrder": []
+        },
+        "segments": [
+          {
+            "id": "perfect",
+            "durationMs": 150,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "guard",
+            "durationMs": 160,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "recovery",
+            "durationMs": 100,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 0
+        }
+      },
+      {
+        "id": "swordsman_whirlwind",
+        "name": "旋风",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 620.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            210.0,
+            390.0
+          ],
+          "burstOrder": [
+            "sweep:1",
+            "sweep:2"
+          ]
+        },
+        "allHit": {
+          "wallMs": 690.0,
+          "freezeMs": 70.0,
+          "callbackMs": [
+            210.0,
+            420.0
+          ],
+          "burstOrder": [
+            "sweep:1",
+            "sweep:2"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 150,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "sweep",
+            "durationMs": 300,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.2,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  152,
+                  52
+                ],
+                "offset": [
+                  0,
+                  -30
+                ],
+                "damage": 10,
+                "hitstopMs": 30
+              },
+              {
+                "at": 0.8,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  152,
+                  52
+                ],
+                "offset": [
+                  0,
+                  -30
+                ],
+                "damage": 12,
+                "hitstopMs": 40
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 170,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 2
+        }
+      },
+      {
+        "id": "swordsman_parry",
+        "name": "招架",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 300.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            100.125
+          ],
+          "burstOrder": [
+            "riposte:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 345.0,
+          "freezeMs": 45.0,
+          "callbackMs": [
+            100.125
+          ],
+          "burstOrder": [
+            "riposte:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "draw",
+            "durationMs": 70,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "riposte",
+            "durationMs": 100,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.3,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  84,
+                  52
+                ],
+                "offset": [
+                  38,
+                  -29
+                ],
+                "damage": 16,
+                "hitstopMs": 45
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 130,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_skyfall",
+        "name": "天落",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 760.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            440.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "allHit": {
+          "wallMs": 845.0,
+          "freezeMs": 85.0,
+          "callbackMs": [
+            440.0
+          ],
+          "burstOrder": [
+            "strike:1"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 360,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "strike",
+            "durationMs": 160,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.5,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  92,
+                  58
+                ],
+                "offset": [
+                  116,
+                  -30
+                ],
+                "damage": 34,
+                "hitstopMs": 85
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 240,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 1
+        }
+      },
+      {
+        "id": "swordsman_edge_storm",
+        "name": "刃风",
+        "overrideSlots": [
+          "segments[].durationScale",
+          "segments[].carrier",
+          "segments[].events[].active"
+        ],
+        "allMiss": {
+          "wallMs": 860.0,
+          "freezeMs": 0.0,
+          "callbackMs": [
+            260.0,
+            420.0,
+            580.0
+          ],
+          "burstOrder": [
+            "wave:1",
+            "wave:2",
+            "wave:3"
+          ]
+        },
+        "allHit": {
+          "wallMs": 955.0,
+          "freezeMs": 95.0,
+          "callbackMs": [
+            260.0,
+            445.0,
+            630.0
+          ],
+          "burstOrder": [
+            "wave:1",
+            "wave:2",
+            "wave:3"
+          ]
+        },
+        "segments": [
+          {
+            "id": "windup",
+            "durationMs": 220,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          },
+          {
+            "id": "wave",
+            "durationMs": 400,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": [
+              {
+                "at": 0.1,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  128,
+                  52
+                ],
+                "offset": [
+                  64,
+                  -30
+                ],
+                "damage": 11,
+                "hitstopMs": 25
+              },
+              {
+                "at": 0.5,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  128,
+                  52
+                ],
+                "offset": [
+                  112,
+                  -30
+                ],
+                "damage": 13,
+                "hitstopMs": 25
+              },
+              {
+                "at": 0.9,
+                "type": "hitbox",
+                "active": true,
+                "shape": "rect",
+                "size": [
+                  128,
+                  52
+                ],
+                "offset": [
+                  160,
+                  -30
+                ],
+                "damage": 16,
+                "hitstopMs": 45
+              }
+            ]
+          },
+          {
+            "id": "recovery",
+            "durationMs": 240,
+            "carrier": "actor",
+            "cancelMs": 0,
+            "events": []
+          }
+        ],
+        "declaredTargets": {
+          "segments[].durationScale": 3,
+          "segments[].carrier": 3,
+          "segments[].events[].active": 3
+        }
+      }
+    ],
+    "equipmentEffects": [
+      {
+        "id": "basic_mp_4",
+        "trigger": "BasicHit",
+        "condition": "",
+        "operation": "RestoreMp",
+        "value": 4,
+        "cap": 8,
+        "equipment": [
+          "watchman_blade"
+        ]
+      },
+      {
+        "id": "basic_high_hp_6",
+        "trigger": "BasicHit",
+        "condition": "HpAbove:70",
+        "operation": "RestoreMp",
+        "value": 6,
+        "cap": 12,
+        "equipment": [
+          "echo_charm"
+        ]
+      },
+      {
+        "id": "chase_refund_800",
+        "trigger": "ChaseHit",
+        "condition": "",
+        "operation": "RefundCooldownMs",
+        "value": 800,
+        "cap": 1200,
+        "equipment": [
+          "tempered_blade"
+        ]
+      },
+      {
+        "id": "perfect_break_75",
+        "trigger": "PerfectBlock",
+        "condition": "",
+        "operation": "EmpowerNextBreakPercent",
+        "value": 75,
+        "cap": 100,
+        "equipment": [
+          "gatebreaker_edge"
+        ]
+      },
+      {
+        "id": "perfect_break_50",
+        "trigger": "PerfectBlock",
+        "condition": "",
+        "operation": "EmpowerNextBreakPercent",
+        "value": 50,
+        "cap": 100,
+        "equipment": [
+          "duelist_charm"
+        ]
+      },
+      {
+        "id": "reckless_guard",
+        "trigger": "Build",
+        "condition": "",
+        "operation": "DamageTakenPercent",
+        "value": 20,
+        "cap": 35,
+        "equipment": [
+          "reckless_boots"
+        ]
+      },
+      {
+        "id": "reckless_cooldown",
+        "trigger": "Build",
+        "condition": "",
+        "operation": "CooldownReductionPercent",
+        "value": 25,
+        "cap": 40,
+        "equipment": [
+          "reckless_boots"
+        ]
+      },
+      {
+        "id": "chase_refund_200",
+        "trigger": "ChaseHit",
+        "condition": "",
+        "operation": "RefundCooldownMs",
+        "value": 200,
+        "cap": 1200,
+        "equipment": [
+          "pulley_bracelet"
+        ]
+      },
+      {
+        "id": "basic_mp_2",
+        "trigger": "BasicHit",
+        "condition": "",
+        "operation": "RestoreMp",
+        "value": 2,
+        "cap": 8,
+        "equipment": [
+          "tide_ring"
+        ]
+      },
+      {
+        "id": "dial_cdr_5",
+        "trigger": "Build",
+        "condition": "",
+        "operation": "CooldownReductionPercent",
+        "value": 5,
+        "cap": 40,
+        "equipment": [
+          "dial_compass"
+        ]
+      },
+      {
+        "id": "basic_high_hp_2",
+        "trigger": "BasicHit",
+        "condition": "HpAbove:70",
+        "operation": "RestoreMp",
+        "value": 2,
+        "cap": 12,
+        "equipment": [
+          "reflection_stone"
+        ]
+      },
+      {
+        "id": "perfect_break_10",
+        "trigger": "PerfectBlock",
+        "condition": "",
+        "operation": "EmpowerNextBreakPercent",
+        "value": 10,
+        "cap": 100,
+        "equipment": [
+          "moon_earring"
+        ]
+      }
+    ],
+    "conflicts": []
+  },
+  "fixture": {
+    "source": "m4Candidate",
+    "skill": "swordsman_edge_storm",
+    "segment": "wave",
+    "slot": "segments[].durationScale",
+    "testFactor": 0.5,
+    "after": {
+      "id": "swordsman_edge_storm",
+      "name": "刃风",
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ],
+      "allMiss": {
+        "wallMs": 660.0,
+        "freezeMs": 0.0,
+        "callbackMs": [
+          240.0,
+          320.0,
+          400.0
+        ],
+        "burstOrder": [
+          "wave:1",
+          "wave:2",
+          "wave:3"
+        ]
+      },
+      "allHit": {
+        "wallMs": 755.0,
+        "freezeMs": 95.0,
+        "callbackMs": [
+          240.0,
+          345.0,
+          450.0
+        ],
+        "burstOrder": [
+          "wave:1",
+          "wave:2",
+          "wave:3"
+        ]
+      },
+      "segments": [
+        {
+          "id": "windup",
+          "durationMs": 220,
+          "carrier": "actor",
+          "cancelMs": 0,
+          "events": []
+        },
+        {
+          "id": "wave",
+          "durationMs": 200.0,
+          "carrier": "actor",
+          "cancelMs": 0,
+          "events": [
+            {
+              "at": 0.1,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                128,
+                52
+              ],
+              "offset": [
+                64,
+                -30
+              ],
+              "damage": 11,
+              "hitstopMs": 25
+            },
+            {
+              "at": 0.5,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                128,
+                52
+              ],
+              "offset": [
+                112,
+                -30
+              ],
+              "damage": 13,
+              "hitstopMs": 25
+            },
+            {
+              "at": 0.9,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                128,
+                52
+              ],
+              "offset": [
+                160,
+                -30
+              ],
+              "damage": 16,
+              "hitstopMs": 45
+            }
+          ]
+        },
+        {
+          "id": "recovery",
+          "durationMs": 240,
+          "carrier": "actor",
+          "cancelMs": 0,
+          "events": []
+        }
+      ],
+      "declaredTargets": {
+        "segments[].durationScale": 3,
+        "segments[].carrier": 3,
+        "segments[].events[].active": 3
+      }
+    }
+  },
+  "rejections": {
+    "改伤害": "NOT_WHITELISTED: segments[].events[].damage",
+    "缺目标技能授权": "NOT_WHITELISTED: segments[].durationScale",
+    "段时长清零": "SCALE: 0",
+    "用护石返还冷却": "EQUIPMENT_CONFLICT: RefundCooldownMs",
+    "白名单越权放行回蓝": "EQUIPMENT_CONFLICT: swordsman_basic_attack:RestoreMp",
+    "装备直接改段时长": "MODIFIER_SHAPE_CONFLICT: basic_mp_4",
+    "未审新效果": "UNKNOWN_EFFECT: basic_mp_4:NewUnknownOperation",
+    "删除第二击": "EVENT_LOST: wave",
+    "仅加速却改写 active": "EVENT_ACTIVE: wave#2",
+    "仅加速却改写 at": "EVENT_AT: wave#2",
+    "仅加速却改写 hitstopMs": "EVENT_HITSTOPMS: wave#2",
+    "仅加速却改写 damage": "UNAUTHORIZED_CHANGE: swordsman_edge_storm"
+  }
+}

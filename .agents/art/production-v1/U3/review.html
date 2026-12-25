@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暮铃镇 · 装备与工坊图稿</title>
+<style>
+body{background:#1a2036;color:#fff3e1;font:16px 'Microsoft YaHei',sans-serif;margin:0}
+main{max-width:1280px;margin:auto}header,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px}
+h1{font-size:22px;margin:0 auto 0 0;color:#f0d599}button,select{font:inherit;background:#36466d;color:inherit;border:2px solid #859abd;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#71dad0}button:focus-visible,select:focus-visible{outline:2px solid #ffda75}a{color:#71dad0}img{display:block;width:100%;height:auto}nav{justify-content:center;color:#cdced9}
+</style>
+<main>
+<header><h1>暮铃镇 · 装备与工坊</h1><select aria-label="画面"></select><button id="prev">上一张</button><button id="next">下一张</button></header>
+<img width="1280" height="720" alt="仓库与装备架" src="preview/storage.png">
+<nav><span aria-live="polite"></span><a id="image">打开原图</a> · <a id="layout">图层与文本位置</a> · <a href="README.md">说明</a></nav>
+</main>
+<script>
+const ids='storage starter empty locked full-1 full-2 full-3 full-4 trade charm workshop craft upgrade upgraded failed cap risk short no-weapon first gate clear double repeat blocked retry'.split(' ');
+const titles='换装对比,初始装备,空背包,等级不足,背包一,背包二,背包三,背包四,战靴利弊,饰品对比,工坊,制剑完成,必成强化,强化成功,强化失败,数量极值,强化至三级,材料不足,未穿戴武器,第一层首通,第二层石门,第三层首通,双份残片,重复通关,背包满未入账,保存失败'.split(',');
+const sel=document.querySelector('select'), img=document.querySelector('img');
+ids.forEach((id,i)=>sel.add(new Option(titles[i],id)));
+function show(n){
+  const i=(n+ids.length)%ids.length;
+  sel.selectedIndex=i;
+  document.querySelector('span').textContent=`${i+1} / ${ids.length}　`;
+  document.querySelector('#image').href=img.src=`preview/${ids[i]}.png`;
+  document.querySelector('#layout').href=`layout/${ids[i]}.json`;
+  img.alt=titles[i];
+}
+sel.onchange=()=>show(sel.selectedIndex);
+document.querySelector('#prev').onclick=()=>show(sel.selectedIndex-1);
+document.querySelector('#next').onclick=()=>show(sel.selectedIndex+1);
+document.onkeydown=e=>{if(e.target!==sel && ['ArrowLeft','ArrowRight'].includes(e.key))show(sel.selectedIndex+(e.key==='ArrowRight'?1:-1))};
+show(Math.max(0,ids.indexOf(location.hash.slice(1))));
+</script>
+</html>

@@ -1,0 +1,65 @@
+{
+  "skillId": "swordsman_kazan_field",
+  "name": "刀魂之卡赞",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "buff",
+  "target": "ground",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "plant",
+      "anim": "lab_kazan_field_plant",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "mark",
+      "anim": "lab_kazan_field_mark",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "release",
+      "anim": "lab_kazan_field_release",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "vfx",
+      "at": 0.4,
+      "ref": "field_boundary"
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面定点施放",
+    "单个领域；进入附状态，退出、替换、超时、重试均清除，不叠层。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

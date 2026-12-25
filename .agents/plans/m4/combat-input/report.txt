@@ -1,0 +1,75 @@
+[original]
+REPRO FAIL boss held X death=1308 extra starts=12 clear=0 victory=0 (released X: 1349/1452)
+REPRO FAIL boss all keys death=1308 extra starts=1 clear=1354 victory=1457 (released X: 1349/1452)
+REPRO FAIL BasicAttack + A MP=0 cost=20 => Chase MP=0 CD=3991.7
+REPRO FAIL BasicAttack + A MP=19 cost=20 => Chase MP=0 CD=3991.7
+PASS BasicAttack + A MP=20 cost=20 => Chase MP=0 CD=3991.7
+REPRO FAIL None + A MP=0 cost=20 => Chase MP=0 CD=3991.7
+REPRO FAIL None + A MP=19 cost=20 => Chase MP=0 CD=3991.7
+PASS None + A MP=20 cost=20 => Chase MP=0 CD=3991.7
+REPRO FAIL BasicAttack + A MP=26 cost=27 => Chase MP=6 CD=3991.7
+REPRO FAIL None + A MP=31 cost=27 => Chase MP=11 CD=3991.7
+REPRO FAIL CD rejection vs no key: first differing tick=1 (0=identical)
+REPRO FAIL idle A on CD + guard => None
+REPRO FAIL idle low MP A + X => Chase
+REPRO FAIL A buffered before lethal hit; released after hit: MP=80, starts=2
+PASS early buffer expires; late buffer casts once; closed window rejects
+PASS first of two enemies down: X still chains; AI defeat and buffered/CD retry reset
+
+[fixed]
+PASS boss held X death=1308 extra starts=0 clear=1349 victory=1452 (released X: 1349/1452)
+PASS boss all keys death=1308 extra starts=0 clear=1349 victory=1452 (released X: 1349/1452)
+PASS BasicAttack + A MP=0 cost=20 => BasicAttack MP=0 CD=0.0
+PASS BasicAttack + A MP=19 cost=20 => BasicAttack MP=19 CD=0.0
+PASS BasicAttack + A MP=20 cost=20 => Chase MP=0 CD=3991.7
+PASS None + A MP=0 cost=20 => None MP=0 CD=0.0
+PASS None + A MP=19 cost=20 => None MP=19 CD=0.0
+PASS None + A MP=20 cost=20 => Chase MP=0 CD=3991.7
+PASS BasicAttack + A MP=26 cost=27 => BasicAttack MP=26 CD=0.0
+PASS None + A MP=31 cost=27 => Chase MP=4 CD=3991.7
+PASS CD rejection vs no key: first differing tick=0 (0=identical)
+PASS idle A on CD + guard => Guard
+PASS idle low MP A + X => BasicAttack
+PASS A buffered before lethal hit; released after hit: MP=100, starts=1
+PASS early buffer expires; late buffer casts once; closed window rejects
+PASS first of two enemies down: X still chains; AI defeat and buffered/CD retry reset
+PASS CombatCoreTests + InputMappingTests
+
+[stack]
+PASS boss held X death=1308 extra starts=0 clear=1349 victory=1452 (released X: 1349/1452)
+PASS boss all keys death=1308 extra starts=0 clear=1349 victory=1452 (released X: 1349/1452)
+PASS BasicAttack + A MP=0 cost=20 => BasicAttack MP=0 CD=0.0
+PASS BasicAttack + A MP=19 cost=20 => BasicAttack MP=19 CD=0.0
+PASS BasicAttack + A MP=20 cost=20 => Chase MP=0 CD=3991.7
+PASS None + A MP=0 cost=20 => None MP=0 CD=0.0
+PASS None + A MP=19 cost=20 => None MP=19 CD=0.0
+PASS None + A MP=20 cost=20 => Chase MP=0 CD=3991.7
+PASS BasicAttack + A MP=26 cost=27 => BasicAttack MP=26 CD=0.0
+PASS None + A MP=31 cost=27 => Chase MP=4 CD=3991.7
+PASS CD rejection vs no key: first differing tick=0 (0=identical)
+PASS idle A on CD + guard => Guard
+PASS idle low MP A + X => BasicAttack
+PASS A buffered before lethal hit; released after hit: MP=100, starts=1
+PASS early buffer expires; late buffer casts once; closed window rejects
+PASS first of two enemies down: X still chains; AI defeat and buffered/CD retry reset
+PASS C1-01: X->A->X->A(CD)+two slots->wind x2->X; one clear and victory, clean retry
+PASS v1 -> empty v2; unlearned skills blocked at loadout and battle
+PASS c2_q02_dispatch Lv20 -> swordsman_whirlwind
+PASS c3_q01_tide Lv40 -> swordsman_parry
+PASS c3_c04_boss Lv63 -> swordsman_skyfall
+PASS SkillSlotF -> swordsman_parry MP 323->311
+PASS SkillSlotG -> swordsman_skyfall MP 323->277
+PASS SkillSlotH -> swordsman_whirlwind MP 323->291
+PASS c4_q03_beam Lv80 -> swordsman_edge_storm
+PASS SkillSlotG -> swordsman_edge_storm MP 388->328
+PASS watcher charge cancelled storm; paid MP and cooldown retained
+PASS SkillSlotG -> swordsman_edge_storm MP 388->328
+PASS retry cleared pending session events; recast hit; loadout persisted
+PASS route 0 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 1 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 2 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 3 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 4 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 5 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 6 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents
+PASS route 7 => ENDGAME_TRIAL: 12 single-room wins, 30 unique intents

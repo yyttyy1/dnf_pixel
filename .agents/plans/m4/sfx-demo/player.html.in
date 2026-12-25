@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暮铃镇 · 声音手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#203432;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main,header>div,.deck{max-width:1140px;margin:auto;padding:0 26px}header{background:#173838;color:#fff9e8;border-bottom:4px solid #ecb45e;padding:32px 0 28px}
+h1,h2,p{margin:0}h1{font:700 clamp(28px,4vw,43px)/1.5 serif;letter-spacing:2px;margin:3px 0 7px}header small{color:#ffcd7e;font:600 13px monospace;letter-spacing:2px}header p{color:#d3e4db}
+h2{font-size:21px;margin:26px 0 12px}.mix,.tiles,.tools,.deck,nav,.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mix,.tiles{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+button,input{font:inherit;color:inherit}button,input[type=search]{background:#fffdf7;border:1px solid #c5d1c5;border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#187369;background:#ecf7ef}button[aria-pressed=true]{background:#246555;border-color:#246555;color:white}
+.item{width:100%;height:100%;padding:14px;display:flex;flex-direction:column;gap:7px;align-items:stretch;text-align:left;overflow-wrap:anywhere}
+.mix .item{background:#e4ece2;border-color:#b9cbbd}.item.live{border-color:#226550;box-shadow:inset 0 0 0 2px #226550;background:#e1f4e9}
+.line b{font-size:16px}.pill{font:bold 13px monospace;padding:4px 6px;color:#fff;background:#597278;border-radius:4px}.A{background:#b43d20}.B{background:#775695}.C{background:#256952}
+.item small{font-size:13px;color:#516764}.meta,.id{font:12px/1.55 monospace;color:#375853}.meta{margin-top:auto}.go{color:#196353;margin-left:auto}svg{width:100%;height:31px;color:#376e65}.live svg{color:#c34d17}
+aside{position:sticky;top:0;z-index:1;background:#fffdf7;border-bottom:1px solid #c5d1c5;box-shadow:0 4px 13px #16392e0a}
+.deck{padding-top:10px;padding-bottom:10px}#status{flex:1;min-width:130px;font-weight:600}.deck label{display:flex;align-items:center;gap:8px}input[type=range]{width:112px;accent-color:#246555}output{width:42px}
+.tools{justify-content:space-between}.tools input{width:min(100%,280px);cursor:text}nav{margin-bottom:12px;gap:6px}nav button{padding:5px 13px}footer{padding:20px 0 36px;color:#47615b}a{color:#18604e}
+@media(max-width:900px){.mix,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.tiles{grid-template-columns:minmax(0,1fr)}main,header>div,.deck{padding-left:14px;padding-right:14px}.item{padding:11px}.mix .line b{font-size:14px}.mix .go{display:none}.deck{gap:5px}.deck label{width:100%;gap:10px}.deck input{flex:1}nav{margin-top:13px}header{padding:22px 0}.tools{gap:0}.deck{font-size:14px}}
+</style>
+<header><div><small>M4　/　SFX　01</small><h1>暮铃镇 · 声音手册</h1><p>44 个原创短音，4 段场景试听。先听「连击中的双警」，再对照各个预警。</p></div></header>
+<aside><div class="deck"><div id="status" role="status">点卡片试听</div><button id="stop">■ 停止</button><label>音量 <input id="volume" type="range" min="0" max="100" value="65"><output id="percent">65%</output></label></div></aside>
+<main>
+<h2>场景试听</h2><div class="mix" id="mix"></div>
+<div class="tools"><h2>单音 <small id="count"></small></h2><input type="search" id="find" aria-label="搜索音效" placeholder="查中文名、事件或攻击 ID"></div>
+<nav id="tabs" aria-label="音效类别"></nav><div class="tiles" id="tiles"></div>
+<footer>A 预警　B 关键结果　C 接触　D 动作与导航<br>按 Esc 停止。波形按各条峰值绘制，响度请对照数值和实听。<br>48 kHz · 单声道 · PCM 16 bit　<a href="bank.json">查看事件映射</a></footer>
+</main>
+<script id="bank" type="application/json">__BANK_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('bank').textContent);
+const labels=['全部',...new Set(data.cues.map(c=>c.group))];
+let selected='全部',current=null;
+function stop(message='已停止'){
+  if(current){current.audio.pause();current.button.classList.remove('live');current=null;}
+  $('status').textContent=message;
+}
+function play(c,button){
+  if(+$('volume').value===0)return stop('已静音，请调高音量');
+  stop('正在播放 · '+c.name);
+  const audio=new Audio(c.file);
+  audio.volume=+$('volume').value/100;
+  current={audio,button};button.classList.add('live');
+  const finish=msg=>{if(current?.audio===audio)stop(msg)};
+  audio.onended=()=>finish('已播放 · '+c.name);
+  audio.play().catch(()=>finish('无法播放，请检查文件：'+c.file));
+}
+function card(c){
+  const b=document.createElement('button');b.className='item';b.dataset.id=c.id;
+  b.setAttribute('aria-label','播放 '+c.name);
+  b.innerHTML=`<span class="line">${c.priority?`<span class="pill ${c.priority}">${c.priority}</span>`:''}<b>${c.name}</b><span class="go">▶</span></span>
+    <svg viewBox="0 0 256 50" preserveAspectRatio="none" aria-hidden="true">${c.shape.map((a,i)=>`<rect x="${4*i}" width="2.6" y="${24.5-.24*a}" height="${1+.48*a}" fill="currentColor"/>`).join('')}</svg>
+    <small></small><span class="meta">${c.ms} ms　${c.peakDb.toFixed(2)} dBFS</span>`;
+  b.querySelector('small').textContent=c.rule;
+  if(c.priority){const ref=document.createElement('span');ref.className='id';ref.textContent=c.id+(c.id===c.source?'':' · '+c.source);b.append(ref);}
+  b.onclick=()=>play(c,b);
+  return b;
+}
+function refresh(){
+  const q=$('find').value.toLowerCase().trim();
+  const items=data.cues.filter(c=>{
+    const aliases=Object.keys(data.join).filter(k=>data.join[k]===c.id);
+    return (selected==='全部'||c.group===selected)&&[...aliases,c.name,c.group,c.id,c.source,c.rule].join(' ').toLowerCase().includes(q);
+  });
+  $('count').textContent=items.length+' / '+data.cues.length;
+  $('tiles').replaceChildren(...items.map(card));
+  if(!items.length)$('tiles').textContent='这个类别没有匹配项。可切换到「全部」或清空搜索。';
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.textContent===selected);
+}
+for(const group of labels){
+  const b=document.createElement('button');b.textContent=group;
+  b.onclick=()=>{selected=group;refresh()};$('tabs').append(b);
+}
+$('mix').append(...data.examples.map(card));refresh();
+$('find').oninput=refresh;
+$('stop').onclick=()=>stop();
+$('volume').oninput=e=>{
+  const v=e.target.value;$('percent').textContent=v+'%';
+  if(current)current.audio.volume=v/100;
+  if(+v===0)stop('已静音');
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+window.addEventListener('blur',()=>stop());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+</script>
+</html>

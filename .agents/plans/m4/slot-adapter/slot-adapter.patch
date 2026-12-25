@@ -1,0 +1,396 @@
+diff --git a/Assets/Scripts/Combat/CombatConfig.cs b/Assets/Scripts/Combat/CombatConfig.cs
+--- a/Assets/Scripts/Combat/CombatConfig.cs
++++ b/Assets/Scripts/Combat/CombatConfig.cs
+@@ -12,6 +12,7 @@
+         public EnemyDefinition[] enemies;
+         public EnemyAttackDefinition[] enemyAttacks;
+         public CharacterLevelData[] progression;
++        public EquipmentSlotData[] equipmentSlots;
+         public ItemDefinition[] items;
+         public RecipeDefinition[] recipes;
+         public ModifierDefinition[] modifiers;
+@@ -122,6 +123,13 @@
+     }
+ 
+     [Serializable]
++    public sealed class EquipmentSlotData
++    {
++        public string slot, name, group, unlock, legacySlot;
++        public int level;
++    }
++
++    [Serializable]
+     public sealed class StatModifierData
+     {
+         public string stat;
+diff --git a/Assets/Scripts/Progression/ProfileModels.cs b/Assets/Scripts/Progression/ProfileModels.cs
+--- a/Assets/Scripts/Progression/ProfileModels.cs
++++ b/Assets/Scripts/Progression/ProfileModels.cs
+@@ -3,21 +3,21 @@
+ 
+ namespace DnfPixel.Progression
+ {
+-    // 正式十二槽先保留数据语义；M2 UI 与校验只开放前四个槽。
++    // 保留旧的数字值；旧 Accessory (3) 只在字符串接口映射到 Necklace。
+     public enum EquipmentSlot
+     {
+         Weapon,
+         Top,
+         Boots,
+-        Accessory,
+-        Head,
++        Shoulder = 4,
+         Bottom,
+         Bracelet,
+         Necklace,
+         Ring,
+         SubEquipment,
+         MagicStone,
+-        Earring
++        Earring,
++        Belt
+     }
+ 
+     [Serializable]
+@@ -49,29 +49,65 @@
+     [Serializable]
+     public sealed class EquipmentPreset
+     {
+-        public string id, name, weapon, top, boots, accessory;
++        public static readonly IReadOnlyList<string> Slots = Array.AsReadOnly(new[] {
++            "weapon", "top", "shoulder", "bottom", "belt", "boots", "bracelet", "necklace",
++            "ring", "sub_equipment", "magic_stone", "earring"
++        });
++        public string id, name, weapon, top, shoulder, bottom, belt, boots, bracelet, necklace,
++            ring, sub_equipment, magic_stone, earring;
++
++        // 老 HUD、旧定义、旧档共用同一个实例引用，不另设第十三个槽。
++        public string accessory { get => necklace; set => necklace = value; }
++        public static string Canonical(string slot) => slot == "accessory" ? "necklace" : slot;
++
++        public bool Contains(string instanceId)
++        {
++            if (string.IsNullOrEmpty(instanceId)) return false;
++            foreach (string slot in Slots) if (Get(slot) == instanceId) return true;
++            return false;
++        }
+ 
+         public string Get(string slot)
+         {
+-            if (slot == "weapon") return weapon;
+-            if (slot == "top") return top;
+-            if (slot == "boots") return boots;
+-            if (slot == "accessory") return accessory;
+-            throw new ArgumentException($"M2 未开放装备槽: {slot}", nameof(slot));
++            switch (Canonical(slot))
++            {
++                case "weapon": return weapon;
++                case "top": return top;
++                case "shoulder": return shoulder;
++                case "bottom": return bottom;
++                case "belt": return belt;
++                case "boots": return boots;
++                case "bracelet": return bracelet;
++                case "necklace": return necklace;
++                case "ring": return ring;
++                case "sub_equipment": return sub_equipment;
++                case "magic_stone": return magic_stone;
++                case "earring": return earring;
++                default: throw new ArgumentException($"未知装备槽: {slot}", nameof(slot));
++            }
+         }
+ 
+         public void Set(string slot, string instanceId)
+         {
+-            if (slot == "weapon") weapon = instanceId;
+-            else if (slot == "top") top = instanceId;
+-            else if (slot == "boots") boots = instanceId;
+-            else if (slot == "accessory") accessory = instanceId;
+-            else throw new ArgumentException($"M2 未开放装备槽: {slot}", nameof(slot));
++            switch (Canonical(slot))
++            {
++                case "weapon": weapon = instanceId; break;
++                case "top": top = instanceId; break;
++                case "shoulder": shoulder = instanceId; break;
++                case "bottom": bottom = instanceId; break;
++                case "belt": belt = instanceId; break;
++                case "boots": boots = instanceId; break;
++                case "bracelet": bracelet = instanceId; break;
++                case "necklace": necklace = instanceId; break;
++                case "ring": ring = instanceId; break;
++                case "sub_equipment": sub_equipment = instanceId; break;
++                case "magic_stone": magic_stone = instanceId; break;
++                case "earring": earring = instanceId; break;
++                default: throw new ArgumentException($"未知装备槽: {slot}", nameof(slot));
++            }
+         }
+ 
+-        public EquipmentPreset Clone() => new EquipmentPreset {
+-            id = id, name = name, weapon = weapon, top = top, boots = boots, accessory = accessory
+-        };
++        public EquipmentPreset Clone() => (EquipmentPreset)MemberwiseClone(); // 仅字符串字段
+     }
+ 
+     [Serializable]
+diff --git a/Assets/Scripts/Progression/ProfileCodec.cs b/Assets/Scripts/Progression/ProfileCodec.cs
+--- a/Assets/Scripts/Progression/ProfileCodec.cs
++++ b/Assets/Scripts/Progression/ProfileCodec.cs
+@@ -162,8 +162,18 @@
+                     throw new ArgumentException("Invalid recipe mark");
+             var presetIds = new HashSet<string>(StringComparer.Ordinal);
+             foreach (var preset in profile.presets)
++            {
+                 if (preset == null || string.IsNullOrEmpty(preset.id) || !presetIds.Add(preset.id))
+                     throw new ArgumentException("Invalid equipment preset");
++                var equipped = new HashSet<string>(StringComparer.Ordinal);
++                foreach (string slot in EquipmentPreset.Slots)
++                {
++                    string id = preset.Get(slot);
++                    if (string.IsNullOrEmpty(id)) continue;
++                    if (!itemIds.Contains(id)) throw new ArgumentException("Unknown preset instance: " + id);
++                    if (!equipped.Add(id)) throw new ArgumentException("Duplicate instance in preset: " + preset.id);
++                }
++            }
+             if (!presetIds.Contains(profile.activePresetId)) throw new ArgumentException("Active preset is missing");
+             ValidateWorld(profile.world);
+         }
+diff --git a/Assets/Scripts/Progression/ProgressionCatalog.cs b/Assets/Scripts/Progression/ProgressionCatalog.cs
+--- a/Assets/Scripts/Progression/ProgressionCatalog.cs
++++ b/Assets/Scripts/Progression/ProgressionCatalog.cs
+@@ -1,4 +1,5 @@
+ using System;
++using System.Collections.Generic;
+ using DnfPixel.Combat;
+ 
+ namespace DnfPixel.Progression
+@@ -7,6 +8,8 @@
+     {
+         public const int MaxLevel = 90;
+         public readonly CombatConfig Config;
++        private readonly Dictionary<string, EquipmentSlotData> slots =
++            new Dictionary<string, EquipmentSlotData>(StringComparer.Ordinal);
+ 
+         public ProgressionCatalog(CombatConfig config)
+         {
+@@ -23,6 +26,71 @@
+                 total += row.expToNext;
+             }
+             if (total > int.MaxValue) throw new ArgumentException("Total XP exceeds Int32", nameof(config));
++            foreach (var row in config.equipmentSlots ?? Array.Empty<EquipmentSlotData>())
++            {
++                if (row == null || string.IsNullOrEmpty(row.slot) || slots.ContainsKey(row.slot) ||
++                    row.level < 1 || row.level > MaxLevel || (row.level > 1 && string.IsNullOrEmpty(row.unlock)))
++                    throw new ArgumentException("Invalid equipment slot", nameof(config));
++                if (!string.IsNullOrEmpty(row.unlock) && !Array.Exists(Level(row.level).unlocks ?? Array.Empty<string>(),
++                    flag => flag == row.unlock)) throw new ArgumentException("Missing slot unlock: " + row.slot);
++                slots.Add(row.slot, row);
++            }
++            if (slots.Count != EquipmentPreset.Slots.Count) throw new ArgumentException("Expected twelve equipment slots");
++            foreach (string slot in EquipmentPreset.Slots)
++                if (!slots.ContainsKey(slot)) throw new ArgumentException("Missing slot: " + slot);
++        }
++
++        public bool TrySlot(string slot, out EquipmentSlotData row) =>
++            slots.TryGetValue(EquipmentPreset.Canonical(slot) ?? "", out row);
++
++        // 仅供 v0–2 迁移调用；按旧等级恢复槽位权限，不发装备或重放其他解锁。
++        public void BackfillLegacySlots(GameProfile profile)
++        {
++            foreach (string slot in EquipmentPreset.Slots)
++            {
++                var row = slots[slot];
++                if (profile.level >= row.level && !string.IsNullOrEmpty(row.unlock) &&
++                    !profile.unlockedFeatures.Contains(row.unlock)) profile.unlockedFeatures.Add(row.unlock);
++            }
++        }
++
++        public ProgressionCode CheckEquipment(GameProfile profile, ItemDefinition item, string slot, out string reason)
++        {
++            if (!TrySlot(slot, out var row) || item.kind != "equipment" ||
++                EquipmentPreset.Canonical(item.slot) != row.slot)
++            {
++                reason = "装备槽不匹配";
++                return ProgressionCode.InvalidSlot;
++            }
++            int required = Math.Max(item.requiredLevel, row.level);
++            if (profile.level < required)
++            {
++                reason = $"需要 Lv.{required}";
++                return ProgressionCode.LevelTooLow;
++            }
++            if (!string.IsNullOrEmpty(row.unlock) && !profile.unlockedFeatures.Contains(row.unlock) &&
++                !(row.slot == "necklace" && profile.unlockedFeatures.Contains("equipment.necklace")))
++            {
++                reason = row.name + "槽尚未解锁";
++                return ProgressionCode.Locked;
++            }
++            reason = "";
++            return ProgressionCode.Ok;
++        }
++
++        public void ValidatePreset(GameProfile profile, EquipmentPreset preset)
++        {
++            var seen = new HashSet<string>(StringComparer.Ordinal);
++            foreach (string slot in EquipmentPreset.Slots)
++            {
++                string id = preset.Get(slot);
++                if (string.IsNullOrEmpty(id)) continue;
++                if (!seen.Add(id)) throw new ArgumentException("Duplicate instance in preset: " + preset.id);
++                var instance = CombatBuildFactory.Find(profile, id);
++                if (instance == null) throw new ArgumentException("Missing preset instance: " + id);
++                if (CheckEquipment(profile, Item(instance.itemId), slot, out string reason) != ProgressionCode.Ok)
++                    throw new ArgumentException($"{preset.id}/{slot}: {reason}");
++            }
+         }
+ 
+         public CharacterLevelData Level(int level)
+@@ -36,6 +104,7 @@
+             int threshold = Level(profile.level).expToNext;
+             if (profile.experience < 0 || (threshold == 0 ? profile.experience != 0 : profile.experience >= threshold))
+                 throw new ArgumentException($"Invalid experience at level {profile.level}");
++            foreach (var preset in profile.presets) ValidatePreset(profile, preset);
+         }
+ 
+         public ItemDefinition Item(string id)
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -89,13 +89,12 @@
+                 var item = CombatBuildFactory.Find(candidate, instanceId);
+                 if (item == null) return Result(ProgressionCode.NotFound, "背包里没有这件装备");
+                 var definition = catalog.Item(item.itemId);
+-                if (definition.kind != "equipment") return Result(ProgressionCode.InvalidSlot, "材料不能装备");
+-                if (definition.slot != slot) return Result(ProgressionCode.InvalidSlot, "装备槽不匹配");
+-                if (candidate.level < definition.requiredLevel)
+-                    return Result(ProgressionCode.LevelTooLow, $"需要 Lv.{definition.requiredLevel}");
+-                if (slot == "accessory" && !candidate.unlockedFeatures.Contains("equipment.accessory"))
+-                    return Result(ProgressionCode.Locked, "Lv.2 解锁饰品槽");
+-                CombatBuildFactory.ActivePreset(candidate).Set(slot, instanceId);
++                var code = catalog.CheckEquipment(candidate, definition, slot, out string reason);
++                if (code != ProgressionCode.Ok) return Result(code, reason);
++                var preset = CombatBuildFactory.ActivePreset(candidate);
++                if (preset.Get(slot) != instanceId && preset.Contains(instanceId))
++                    return Result(ProgressionCode.InvalidSlot, "同一预设不能重复装备实例");
++                preset.Set(slot, instanceId);
+                 MarkRequest(candidate, requestId);
+                 return Result(ProgressionCode.Ok, $"已装备 {definition.name}");
+             });
+@@ -106,8 +105,7 @@
+             if (!string.IsNullOrEmpty(requestId) && Processed(Profile, requestId))
+                 return Result(ProgressionCode.DuplicateRequest, "重复卸装请求已忽略");
+             return Commit(candidate => {
+-                if (slot != "weapon" && slot != "top" && slot != "boots" && slot != "accessory")
+-                    return Result(ProgressionCode.InvalidSlot, "M2 只开放四个装备槽");
++                if (!catalog.TrySlot(slot, out _)) return Result(ProgressionCode.InvalidSlot, "未知装备槽");
+                 CombatBuildFactory.ActivePreset(candidate).Set(slot, null);
+                 MarkRequest(candidate, requestId);
+                 return Result(ProgressionCode.Ok, "已卸下并立即移除装备效果");
+@@ -120,6 +118,8 @@
+                 foreach (var preset in candidate.presets)
+                 {
+                     if (preset.id != presetId) continue;
++                    try { catalog.ValidatePreset(candidate, preset); }
++                    catch (ArgumentException ex) { return Result(ProgressionCode.InvalidSlot, ex.Message); }
+                     candidate.activePresetId = presetId;
+                     return Result(ProgressionCode.Ok, $"已切换 {preset.name}");
+                 }
+@@ -251,7 +251,7 @@
+         {
+             try
+             {
+-                store.Save(Profile.Clone());
++                SaveCandidate(Profile.Clone());
+                 message = "进度已保存";
+                 return true;
+             }
+@@ -268,7 +268,7 @@
+             {
+                 store.MoveToTrash();
+                 var fresh = NewProfile();
+-                store.Save(fresh);
++                SaveCandidate(fresh);
+                 Profile = fresh;
+                 LoadMessage = "已删除旧档并创建新角色；旧文件保留在 deleted 后缀中";
+                 return Result(ProgressionCode.Ok, LoadMessage);
+@@ -299,7 +299,7 @@
+                 }
+                 try
+                 {
+-                    store.Save(candidate);
++                    SaveCandidate(candidate);
+                     Profile = candidate;
+                     message = "";
+                     return true;
+@@ -310,6 +310,17 @@
+                     return false;
+                 }
+             }
++        }
++
++        private void SaveCandidate(GameProfile candidate)
++        {
++            // ProfileStorage 校验正式档/备份/临时档；其他 IProfileStore 也必须守住写入边界。
++            if (!(store is ProfileStorage))
++            {
++                ProfileCodec.Validate(candidate);
++                catalog.ValidateProgress(candidate);
++            }
++            store.Save(candidate);
+         }
+ 
+         private ProgressionResult Commit(Func<GameProfile, ProgressionResult> action)
+@@ -324,7 +335,7 @@
+             if (!result.Ok) return result;
+             try
+             {
+-                store.Save(candidate);
++                SaveCandidate(candidate);
+                 Profile = candidate;
+                 return result;
+             }
+diff --git a/Assets/Scripts/Progression/CombatBuildFactory.cs b/Assets/Scripts/Progression/CombatBuildFactory.cs
+--- a/Assets/Scripts/Progression/CombatBuildFactory.cs
++++ b/Assets/Scripts/Progression/CombatBuildFactory.cs
+@@ -17,14 +17,14 @@
+         {
+             var level = catalog.Level(profile.level);
+             var preset = ActivePreset(profile);
++            catalog.ValidatePreset(profile, preset);
+             float hp = level.baseHp, mp = level.baseMp, attack = level.baseAttack, defense = 0;
+             var effects = new List<ModifierDefinition>();
+-            foreach (var slot in new[] { "weapon", "top", "boots", "accessory" })
++            foreach (var slot in EquipmentPreset.Slots)
+             {
+                 string instanceId = preset.Get(slot);
+                 if (string.IsNullOrEmpty(instanceId)) continue;
+                 var instance = Find(profile, instanceId);
+-                if (instance == null) continue;
+                 var item = catalog.Item(instance.itemId);
+                 foreach (var stat in item.baseStats ?? Array.Empty<StatModifierData>())
+                 {
+diff --git a/Assets/Scripts/Adventure/M2AdventureGame.cs b/Assets/Scripts/Adventure/M2AdventureGame.cs
+--- a/Assets/Scripts/Adventure/M2AdventureGame.cs
++++ b/Assets/Scripts/Adventure/M2AdventureGame.cs
+@@ -291,8 +291,7 @@
+         public bool IsEquipped(string instanceId)
+         {
+             var preset = CombatBuildFactory.ActivePreset(Service.Profile);
+-            return preset.weapon == instanceId || preset.top == instanceId ||
+-                   preset.boots == instanceId || preset.accessory == instanceId;
++            return preset.Contains(instanceId);
+         }
+ 
+         private void RefreshTownPreview()
+diff --git a/Assets/Scripts/Adventure/M3TownGame.cs b/Assets/Scripts/Adventure/M3TownGame.cs
+--- a/Assets/Scripts/Adventure/M3TownGame.cs
++++ b/Assets/Scripts/Adventure/M3TownGame.cs
+@@ -453,8 +453,7 @@
+         public bool IsEquipped(string instanceId)
+         {
+             var preset = CombatBuildFactory.ActivePreset(Service.Profile);
+-            return preset.weapon == instanceId || preset.top == instanceId ||
+-                   preset.boots == instanceId || preset.accessory == instanceId;
++            return preset.Contains(instanceId);
+         }
+ 
+         public void DeleteSave()

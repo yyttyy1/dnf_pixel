@@ -1,0 +1,26 @@
+{
+  "version": "U1.1",
+  "view": [1280, 720], "origin": "top-left", "sourceToView": 2,
+  "spacing": [4, 8, 12, 16, 24, 32], "screenInset": 24,
+  "text": {"title":[32,44], "heading":[22,32], "body":[18,28], "button":[18,28], "small":[16,24], "caption":[14,20]},
+  "palette": {
+    "outline":"#0F153B", "ink":"#242333", "panel":"#2C3249", "well":"#1A2036",
+    "blue":"#25315B", "face":"#36466D", "raised":"#495A81", "rim":"#859ABD",
+    "text":"#FFF3E1", "muted":"#CDCED9", "disabled":"#B9B5CA", "highlight":"#FDFFFF",
+    "bronze":"#995034", "copper":"#D4B682", "brass":"#F0D599", "focus":"#FFDA75",
+    "alertBase":"#673738", "hp":"#E37C63", "danger":"#FFBB95", "mp":"#56A3FF",
+    "aqua":"#71DAD0", "success":"#B1DC83", "common":"#CDCED9", "rare":"#71DAD0", "epic":"#FFDA75"
+  },
+  "components": {
+    "panel":[25,25,12], "well":[11,11,5], "tooltip":[17,17,8],
+    "button-normal":[17,17,8], "button-hover":[17,17,8], "button-focus":[17,17,8],
+    "button-pressed":[17,17,8], "button-disabled":[17,17,8], "button-danger":[17,17,8],
+    "focus":[11,11,5], "keycap":[11,11,5], "scroll-track":[5,7,2], "scroll-thumb":[7,11,3],
+    "cursor":[16,16,0], "lock":[12,12,0], "caret":[8,8,0]
+  },
+  "icons": {
+    "item":[24,24], "skill":[24,24], "slotFrame":[32,32], "status":[16,16],
+    "resource":[16,16], "route":[16,16], "portrait":[40,40]
+  },
+  "town": {"top":[0,0,1280,68], "bottom":[0,674,1280,46], "prompt":[386,616,508,46], "raisedPrompt":[386,444,508,46]}
+}

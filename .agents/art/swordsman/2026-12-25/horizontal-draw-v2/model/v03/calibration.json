@@ -1,0 +1,2523 @@
+{
+  "blender": "5.3.1",
+  "source": "Assets\\Art\\Characters\\Swordsman\\IdleV2\\hero_idle_0.png",
+  "sha256": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+  "axis": "motion +X forward, +Y right, +Z up; Blender = (X,-Y,Z)",
+  "cameras": {
+    "game": {
+      "width": 256.0,
+      "world": [
+        [
+          0.9570266604423523,
+          -0.024561427533626556,
+          0.28895804286003113,
+          101.13530731201172
+        ],
+        [
+          0.2900000214576721,
+          0.08105495572090149,
+          -0.9535880088806152,
+          -333.75579833984375
+        ],
+        [
+          1.862645149230957e-09,
+          0.9964069724082947,
+          0.08469456434249878,
+          113.4442138671875
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "side": {
+      "width": 256.0,
+      "world": [
+        [
+          -4.371138828673793e-08,
+          4.371138828673793e-08,
+          1.0,
+          350.0
+        ],
+        [
+          1.0,
+          1.910685676922942e-15,
+          4.371138828673793e-08,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          -4.371138828673793e-08,
+          83.80110168457031
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "top": {
+      "width": 256.0,
+      "world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          350.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "bones": {
+    "ROOT": {
+      "parent": null,
+      "length": 10.0,
+      "deform": false,
+      "head": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        10.0
+      ]
+    },
+    "COG": {
+      "parent": "ROOT",
+      "length": 7.0,
+      "deform": false,
+      "head": [
+        0.0,
+        -0.0,
+        30.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        37.0
+      ]
+    },
+    "Pelvis": {
+      "parent": "COG",
+      "length": 6.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        30.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        36.0
+      ]
+    },
+    "Spine": {
+      "parent": "Pelvis",
+      "length": 22.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        30.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        52.0
+      ]
+    },
+    "Chest": {
+      "parent": "Spine",
+      "length": 3.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        52.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        55.0
+      ]
+    },
+    "Neck": {
+      "parent": "Chest",
+      "length": 4.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        55.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        59.0
+      ]
+    },
+    "Head": {
+      "parent": "Neck",
+      "length": 23.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        59.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        82.0
+      ]
+    },
+    "Hair": {
+      "parent": "Head",
+      "length": 18.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        82.0
+      ],
+      "tail": [
+        0.0,
+        -0.0,
+        100.0
+      ]
+    },
+    "Clavicle.R": {
+      "parent": "Chest",
+      "length": 10.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        52.0
+      ],
+      "tail": [
+        -7.77146,
+        6.2932,
+        52.0
+      ]
+    },
+    "UpperArm.R": {
+      "parent": "Clavicle.R",
+      "length": 18.0,
+      "deform": true,
+      "head": [
+        -7.77146,
+        6.2932,
+        52.0
+      ],
+      "tail": [
+        -9.71675,
+        21.59681,
+        42.72554
+      ]
+    },
+    "Forearm.R": {
+      "parent": "UpperArm.R",
+      "length": 18.0,
+      "deform": true,
+      "head": [
+        -9.71675,
+        21.59681,
+        42.72554
+      ],
+      "tail": [
+        -4.74131,
+        37.48188,
+        35.8765
+      ]
+    },
+    "Hand.R": {
+      "parent": "Forearm.R",
+      "length": 3.639629364013672,
+      "deform": true,
+      "head": [
+        -4.74131,
+        37.48188,
+        35.8765
+      ],
+      "tail": [
+        -6.94597,
+        37.4225,
+        32.98118
+      ]
+    },
+    "ElbowPole.R": {
+      "parent": "Chest",
+      "length": 2.0,
+      "deform": false,
+      "head": [
+        -22.41397,
+        10.7302,
+        43.72
+      ],
+      "tail": [
+        -22.41397,
+        10.7302,
+        45.72
+      ]
+    },
+    "Clavicle.L": {
+      "parent": "Chest",
+      "length": 10.0,
+      "deform": true,
+      "head": [
+        0.0,
+        -0.0,
+        52.0
+      ],
+      "tail": [
+        7.77146,
+        -6.2932,
+        52.0
+      ]
+    },
+    "UpperArm.L": {
+      "parent": "Clavicle.L",
+      "length": 18.0,
+      "deform": true,
+      "head": [
+        7.77146,
+        -6.2932,
+        52.0
+      ],
+      "tail": [
+        20.06588,
+        2.9028,
+        42.60422
+      ]
+    },
+    "Forearm.L": {
+      "parent": "UpperArm.L",
+      "length": 18.000001907348633,
+      "deform": true,
+      "head": [
+        20.06588,
+        2.9028,
+        42.60422
+      ],
+      "tail": [
+        25.09999,
+        19.03918,
+        36.41754
+      ]
+    },
+    "Hand.L": {
+      "parent": "Forearm.L",
+      "length": 3.640056610107422,
+      "deform": true,
+      "head": [
+        25.09999,
+        19.03918,
+        36.41754
+      ],
+      "tail": [
+        25.09999,
+        19.03918,
+        32.77748
+      ]
+    },
+    "ElbowPole.L": {
+      "parent": "Chest",
+      "length": 2.0,
+      "deform": false,
+      "head": [
+        22.41397,
+        -10.7302,
+        43.72
+      ],
+      "tail": [
+        22.41397,
+        -10.7302,
+        45.72
+      ]
+    },
+    "Thigh.R": {
+      "parent": "Pelvis",
+      "length": 18.0,
+      "deform": true,
+      "head": [
+        -4.72806,
+        3.69397,
+        30.0
+      ],
+      "tail": [
+        -3.54281,
+        17.51772,
+        18.5327
+      ]
+    },
+    "Shin.R": {
+      "parent": "Thigh.R",
+      "length": 17.000003814697266,
+      "deform": true,
+      "head": [
+        -3.54281,
+        17.51772,
+        18.5327
+      ],
+      "tail": [
+        -7.49675,
+        8.01865,
+        5.0
+      ]
+    },
+    "Foot.R": {
+      "parent": "Shin.R",
+      "length": 8.24621295928955,
+      "deform": true,
+      "head": [
+        -7.49675,
+        8.01865,
+        5.0
+      ],
+      "tail": [
+        -3.46297,
+        14.92723,
+        3.0
+      ]
+    },
+    "Toe.R": {
+      "parent": "Foot.R",
+      "length": 3.0000016689300537,
+      "deform": true,
+      "head": [
+        -3.46297,
+        14.92723,
+        3.0
+      ],
+      "tail": [
+        -1.9503,
+        17.51796,
+        3.0
+      ]
+    },
+    "Heel.R": {
+      "parent": "Foot.R",
+      "length": 2.0,
+      "deform": false,
+      "head": [
+        -9.00942,
+        5.42793,
+        0.0
+      ],
+      "tail": [
+        -9.00942,
+        5.42793,
+        2.0
+      ]
+    },
+    "Ball.R": {
+      "parent": "Foot.R",
+      "length": 2.0,
+      "deform": false,
+      "head": [
+        -3.46297,
+        14.92723,
+        0.0
+      ],
+      "tail": [
+        -3.46297,
+        14.92723,
+        2.0
+      ]
+    },
+    "KneePole.R": {
+      "parent": "Pelvis",
+      "length": 2.0,
+      "deform": false,
+      "head": [
+        -1.05845,
+        21.39025,
+        30.0
+      ],
+      "tail": [
+        -1.05845,
+        21.39025,
+        32.0
+      ]
+    },
+    "Thigh.L": {
+      "parent": "Pelvis",
+      "length": 18.0,
+      "deform": true,
+      "head": [
+        4.72806,
+        -3.69397,
+        30.0
+      ],
+      "tail": [
+        11.75617,
+        4.50585,
+        15.5997
+      ]
+    },
+    "Shin.L": {
+      "parent": "Thigh.L",
+      "length": 17.000001907348633,
+      "deform": true,
+      "head": [
+        11.75617,
+        4.50585,
+        15.5997
+      ],
+      "tail": [
+        9.2194,
+        -8.54065,
+        5.0
+      ]
+    },
+    "Foot.L": {
+      "parent": "Shin.L",
+      "length": 8.246211051940918,
+      "deform": true,
+      "head": [
+        9.2194,
+        -8.54065,
+        5.0
+      ],
+      "tail": [
+        15.76922,
+        -3.94719,
+        3.0
+      ]
+    },
+    "Toe.L": {
+      "parent": "Foot.L",
+      "length": 2.999999761581421,
+      "deform": true,
+      "head": [
+        15.76922,
+        -3.94719,
+        3.0
+      ],
+      "tail": [
+        18.2254,
+        -2.22464,
+        3.0
+      ]
+    },
+    "Heel.L": {
+      "parent": "Foot.L",
+      "length": 2.000000476837158,
+      "deform": false,
+      "head": [
+        6.76322,
+        -10.26319,
+        0.0
+      ],
+      "tail": [
+        6.76322,
+        -10.26319,
+        2.0
+      ]
+    },
+    "Ball.L": {
+      "parent": "Foot.L",
+      "length": 2.000000476837158,
+      "deform": false,
+      "head": [
+        15.76922,
+        -3.94719,
+        0.0
+      ],
+      "tail": [
+        15.76922,
+        -3.94719,
+        2.0
+      ]
+    },
+    "KneePole.L": {
+      "parent": "Pelvis",
+      "length": 2.0,
+      "deform": false,
+      "head": [
+        11.49845,
+        13.06271,
+        30.0
+      ],
+      "tail": [
+        11.49845,
+        13.06271,
+        32.0
+      ]
+    },
+    "Sword_CTRL": {
+      "parent": "ROOT",
+      "length": 70.0,
+      "deform": true,
+      "head": [
+        -9.38444,
+        34.80895,
+        34.7765
+      ],
+      "tail": [
+        33.2889,
+        80.54608,
+        3.35835
+      ]
+    },
+    "Grip_Main": {
+      "parent": "Sword_CTRL",
+      "length": 2.000002384185791,
+      "deform": false,
+      "head": [
+        -6.94597,
+        37.4225,
+        32.98118
+      ],
+      "tail": [
+        -6.94597,
+        37.4225,
+        34.98118
+      ]
+    },
+    "Grip_Off": {
+      "parent": "Sword_CTRL",
+      "length": 1.9999990463256836,
+      "deform": false,
+      "head": [
+        -11.82292,
+        32.1954,
+        36.57182
+      ],
+      "tail": [
+        -11.82292,
+        32.1954,
+        38.57182
+      ]
+    },
+    "Guard": {
+      "parent": "Sword_CTRL",
+      "length": 2.000000238418579,
+      "deform": false,
+      "head": [
+        -3.89787,
+        40.68944,
+        30.73702
+      ],
+      "tail": [
+        -3.89787,
+        40.68944,
+        32.73702
+      ]
+    },
+    "Pommel": {
+      "parent": "Sword_CTRL",
+      "length": 2.0000035762786865,
+      "deform": false,
+      "head": [
+        -15.48064,
+        28.27507,
+        39.26481
+      ],
+      "tail": [
+        -15.48064,
+        28.27507,
+        41.26481
+      ]
+    },
+    "Tip": {
+      "parent": "Sword_CTRL",
+      "length": 2.000000238418579,
+      "deform": false,
+      "head": [
+        33.2889,
+        80.54608,
+        3.35835
+      ],
+      "tail": [
+        33.2889,
+        80.54608,
+        5.35835
+      ]
+    },
+    "HandTarget.R": {
+      "parent": "Sword_CTRL",
+      "length": 3.639629364013672,
+      "deform": false,
+      "head": [
+        -4.74131,
+        37.48188,
+        35.8765
+      ],
+      "tail": [
+        -6.94597,
+        37.4225,
+        32.98118
+      ]
+    },
+    "FootTarget.R": {
+      "parent": "ROOT",
+      "length": 8.246212005615234,
+      "deform": false,
+      "head": [
+        -7.49675,
+        8.01865,
+        5.0
+      ],
+      "tail": [
+        -3.46297,
+        14.92723,
+        3.0
+      ]
+    },
+    "FootTarget.L": {
+      "parent": "ROOT",
+      "length": 8.246211051940918,
+      "deform": false,
+      "head": [
+        9.2194,
+        -8.54065,
+        5.0
+      ],
+      "tail": [
+        15.76922,
+        -3.94719,
+        3.0
+      ]
+    },
+    "HandTarget.L": {
+      "parent": "ROOT",
+      "length": 3.640056610107422,
+      "deform": false,
+      "head": [
+        25.09999,
+        19.03918,
+        36.41754
+      ],
+      "tail": [
+        25.09999,
+        19.03918,
+        32.77748
+      ]
+    }
+  },
+  "meshes": {
+    "Face | jaw": [
+      "Head",
+      "01 Head"
+    ],
+    "Ear": [
+      "Head",
+      "01 Head"
+    ],
+    "Ear | inner": [
+      "Head",
+      "01 Head"
+    ],
+    "Ear.001": [
+      "Head",
+      "01 Head"
+    ],
+    "Ear | inner.001": [
+      "Head",
+      "01 Head"
+    ],
+    "Cap | shadow": [
+      "Hair",
+      "01 Head"
+    ],
+    "Cap | crown": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 00": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 01": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 02": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 03": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 04": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 05": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 06": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 07": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 08": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 09": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 10": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 11": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 12": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 13": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 14": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 15": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 16": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 17": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 18": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 19": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 20": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 21": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 22": [
+      "Hair",
+      "01 Head"
+    ],
+    "Hair | 23": [
+      "Hair",
+      "01 Head"
+    ],
+    "Clip | bridge": [
+      "Hair",
+      "01 Head"
+    ],
+    "Clip | bezel": [
+      "Hair",
+      "01 Head"
+    ],
+    "Clip | pin": [
+      "Hair",
+      "01 Head"
+    ],
+    "Clip | inset": [
+      "Hair",
+      "01 Head"
+    ],
+    "Sclera0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Iris | deep0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Iris | blue0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Iris | lower0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Pupil0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Glint0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Lid.0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Lid.1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Lid.2": [
+      "Head",
+      "02 Expression"
+    ],
+    "Brow.0": [
+      "Head",
+      "02 Expression"
+    ],
+    "Brow.1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Sclera1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Iris | deep1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Iris | blue1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Iris | lower1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Pupil1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Glint1": [
+      "Head",
+      "02 Expression"
+    ],
+    "Lid.003": [
+      "Head",
+      "02 Expression"
+    ],
+    "Lid.004": [
+      "Head",
+      "02 Expression"
+    ],
+    "Lid.005": [
+      "Head",
+      "02 Expression"
+    ],
+    "Brow.002": [
+      "Head",
+      "02 Expression"
+    ],
+    "Brow.003": [
+      "Head",
+      "02 Expression"
+    ],
+    "Nose": [
+      "Head",
+      "02 Expression"
+    ],
+    "Mouth": [
+      "Head",
+      "02 Expression"
+    ],
+    "Neck": [
+      "Neck",
+      "03 Upper"
+    ],
+    "Shirt": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Collar | inner": [
+      "Chest",
+      "03 Upper"
+    ],
+    "Vest | panels.R": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Vest | piping.R": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Vest | facing.R": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Vest | panels.L": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Vest | piping.L": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Vest | facing.L": [
+      "Spine",
+      "03 Upper"
+    ],
+    "Shoulder.R": [
+      "UpperArm.R",
+      "03 Upper"
+    ],
+    "Upper arm.R": [
+      "UpperArm.R",
+      "03 Upper"
+    ],
+    "Elbow.R": [
+      "UpperArm.R",
+      "03 Upper"
+    ],
+    "Forearm.R": [
+      "Forearm.R",
+      "03 Upper"
+    ],
+    "Cuff | base.R": [
+      "Forearm.R",
+      "03 Upper"
+    ],
+    "Cuff | upper.R": [
+      "Forearm.R",
+      "03 Upper"
+    ],
+    "Cuff | seam.R": [
+      "Forearm.R",
+      "03 Upper"
+    ],
+    "Wrist.R": [
+      "Hand.R",
+      "03 Upper"
+    ],
+    "Palm.R": [
+      "Hand.R",
+      "03 Upper"
+    ],
+    "Fingers.R.0": [
+      "Hand.R",
+      "03 Upper"
+    ],
+    "Fingers.R.1": [
+      "Hand.R",
+      "03 Upper"
+    ],
+    "Fingers.R.2": [
+      "Hand.R",
+      "03 Upper"
+    ],
+    "Thumb.R": [
+      "Hand.R",
+      "03 Upper"
+    ],
+    "Shoulder.L": [
+      "UpperArm.L",
+      "03 Upper"
+    ],
+    "Upper arm.L": [
+      "UpperArm.L",
+      "03 Upper"
+    ],
+    "Elbow.L": [
+      "UpperArm.L",
+      "03 Upper"
+    ],
+    "Forearm.L": [
+      "Forearm.L",
+      "03 Upper"
+    ],
+    "Cuff | base.L": [
+      "Forearm.L",
+      "03 Upper"
+    ],
+    "Cuff | upper.L": [
+      "Forearm.L",
+      "03 Upper"
+    ],
+    "Cuff | seam.L": [
+      "Forearm.L",
+      "03 Upper"
+    ],
+    "Wrist.L": [
+      "Hand.L",
+      "03 Upper"
+    ],
+    "Palm.L": [
+      "Hand.L",
+      "03 Upper"
+    ],
+    "Fingers.L.0": [
+      "Hand.L",
+      "03 Upper"
+    ],
+    "Fingers.L.1": [
+      "Hand.L",
+      "03 Upper"
+    ],
+    "Fingers.L.2": [
+      "Hand.L",
+      "03 Upper"
+    ],
+    "Thumb.L": [
+      "Hand.L",
+      "03 Upper"
+    ],
+    "Shorts | seat": [
+      "Pelvis",
+      "04 Lower"
+    ],
+    "Belt": [
+      "Pelvis",
+      "04 Lower"
+    ],
+    "Clasp": [
+      "Pelvis",
+      "04 Lower"
+    ],
+    "Clasp | inset": [
+      "Pelvis",
+      "04 Lower"
+    ],
+    "Hip.R": [
+      "Pelvis",
+      "04 Lower"
+    ],
+    "Shorts.R": [
+      "Thigh.R",
+      "04 Lower"
+    ],
+    "Shorts | hem.R": [
+      "Thigh.R",
+      "04 Lower"
+    ],
+    "Knee.R": [
+      "Thigh.R",
+      "04 Lower"
+    ],
+    "Patella.R": [
+      "Thigh.R",
+      "04 Lower"
+    ],
+    "Calf.R": [
+      "Shin.R",
+      "04 Lower"
+    ],
+    "Boot | trim.R": [
+      "Shin.R",
+      "04 Lower"
+    ],
+    "Boot | shaft.R": [
+      "Shin.R",
+      "04 Lower"
+    ],
+    "Boot | shin.R": [
+      "Shin.R",
+      "04 Lower"
+    ],
+    "Ankle.R": [
+      "Shin.R",
+      "04 Lower"
+    ],
+    "Boot | outsole.R": [
+      "Foot.R",
+      "04 Lower"
+    ],
+    "Boot | vamp.R": [
+      "Foot.R",
+      "04 Lower"
+    ],
+    "Boot | seam.R": [
+      "Foot.R",
+      "04 Lower"
+    ],
+    "Boot | toe.R": [
+      "Toe.R",
+      "04 Lower"
+    ],
+    "Hip.L": [
+      "Pelvis",
+      "04 Lower"
+    ],
+    "Shorts.L": [
+      "Thigh.L",
+      "04 Lower"
+    ],
+    "Shorts | hem.L": [
+      "Thigh.L",
+      "04 Lower"
+    ],
+    "Knee.L": [
+      "Thigh.L",
+      "04 Lower"
+    ],
+    "Patella.L": [
+      "Thigh.L",
+      "04 Lower"
+    ],
+    "Calf.L": [
+      "Shin.L",
+      "04 Lower"
+    ],
+    "Boot | trim.L": [
+      "Shin.L",
+      "04 Lower"
+    ],
+    "Boot | shaft.L": [
+      "Shin.L",
+      "04 Lower"
+    ],
+    "Boot | shin.L": [
+      "Shin.L",
+      "04 Lower"
+    ],
+    "Ankle.L": [
+      "Shin.L",
+      "04 Lower"
+    ],
+    "Boot | outsole.L": [
+      "Foot.L",
+      "04 Lower"
+    ],
+    "Boot | vamp.L": [
+      "Foot.L",
+      "04 Lower"
+    ],
+    "Boot | seam.L": [
+      "Foot.L",
+      "04 Lower"
+    ],
+    "Boot | toe.L": [
+      "Toe.L",
+      "04 Lower"
+    ],
+    "Hilt | binding": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.001": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.002": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.003": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.004": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.005": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.006": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Hilt | wrap.007": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Pommel": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Guard | steel": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Guard | polished": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Guard | socket": [
+      "Sword_CTRL",
+      "05 Sword"
+    ],
+    "Blade | fullered steel": [
+      "Sword_CTRL",
+      "05 Sword"
+    ]
+  },
+  "ik": {
+    "Forearm.R": {
+      "target": "HandTarget.R",
+      "pole": "ElbowPole.R",
+      "pole_angle_rad": 2.4221818447113037,
+      "stretch": false
+    },
+    "Forearm.L": {
+      "target": "HandTarget.L",
+      "pole": "ElbowPole.L",
+      "pole_angle_rad": 2.303614377975464,
+      "stretch": false
+    },
+    "Shin.R": {
+      "target": "FootTarget.R",
+      "pole": "KneePole.R",
+      "pole_angle_rad": -1.1485910415649414,
+      "stretch": false
+    },
+    "Shin.L": {
+      "target": "FootTarget.L",
+      "pole": "KneePole.L",
+      "pole_angle_rad": -0.6950888633728027,
+      "stretch": false
+    }
+  },
+  "idle": {
+    "world": {
+      "Pelvis": [
+        0.0,
+        -0.0,
+        30.0
+      ],
+      "Chest": [
+        0.0,
+        -0.0,
+        52.0
+      ],
+      "Grip_Main": [
+        -6.94597,
+        37.4225,
+        32.98119
+      ],
+      "Grip_Off": [
+        -11.82292,
+        32.1954,
+        36.57183
+      ],
+      "Guard": [
+        -3.89788,
+        40.68944,
+        30.73703
+      ],
+      "Tip": [
+        33.28889,
+        80.54607,
+        3.35836
+      ],
+      "Pommel": [
+        -15.48063,
+        28.27508,
+        39.26481
+      ],
+      "Sword_CTRL": [
+        -9.38445,
+        34.80895,
+        34.7765
+      ],
+      "shoulder.R": [
+        -7.77146,
+        6.29321,
+        52.0
+      ],
+      "elbow.R": [
+        -9.71674,
+        21.59682,
+        42.72556
+      ],
+      "wrist.R": [
+        -4.74131,
+        37.48189,
+        35.87651
+      ],
+      "hip.R": [
+        -4.72806,
+        3.69397,
+        30.0
+      ],
+      "knee.R": [
+        -3.5429,
+        17.51774,
+        18.53271
+      ],
+      "ankle.R": [
+        -7.49675,
+        8.01864,
+        5.0
+      ],
+      "toe.R": [
+        -3.46297,
+        14.92723,
+        3.0
+      ],
+      "heel.R": [
+        -9.00942,
+        5.42793,
+        0.0
+      ],
+      "ball.R": [
+        -3.46297,
+        14.92723,
+        0.0
+      ],
+      "hand.R": [
+        -6.94597,
+        37.42251,
+        32.98119
+      ],
+      "shoulder.L": [
+        7.77146,
+        -6.2932,
+        52.0
+      ],
+      "elbow.L": [
+        20.0659,
+        2.9028,
+        42.60423
+      ],
+      "wrist.L": [
+        25.1,
+        19.03919,
+        36.41753
+      ],
+      "hip.L": [
+        4.72806,
+        -3.69397,
+        30.0
+      ],
+      "knee.L": [
+        11.7561,
+        4.50589,
+        15.59968
+      ],
+      "ankle.L": [
+        9.21941,
+        -8.54065,
+        5.0
+      ],
+      "toe.L": [
+        15.76923,
+        -3.94719,
+        3.0
+      ],
+      "heel.L": [
+        6.76322,
+        -10.2632,
+        -0.0
+      ],
+      "ball.L": [
+        15.76923,
+        -3.94719,
+        -0.0
+      ],
+      "hand.L": [
+        25.1,
+        19.03919,
+        32.77747
+      ]
+    },
+    "views": {
+      "game": {
+        "Pelvis": [
+          128.00002,
+          149.6078
+        ],
+        "Chest": [
+          128.00002,
+          127.68685
+        ],
+        "Grip_Main": [
+          110.50001,
+          149.5
+        ],
+        "Grip_Off": [
+          107.34849,
+          145.37879
+        ],
+        "Guard": [
+          112.4697,
+          152.07576
+        ],
+        "Tip": [
+          136.5,
+          183.49999
+        ],
+        "Pommel": [
+          104.98486,
+          142.28789
+        ],
+        "Sword_CTRL": [
+          108.92425,
+          147.4394
+        ],
+        "shoulder.R": [
+          118.73749,
+          128.00606
+        ],
+        "elbow.R": [
+          112.43775,
+          138.43983
+        ],
+        "wrist.R": [
+          112.5927,
+          146.67404
+        ],
+        "hip.R": [
+          122.40387,
+          149.79109
+        ],
+        "knee.R": [
+          119.52921,
+          162.36677
+        ],
+        "ankle.R": [
+          118.50001,
+          174.98379
+        ],
+        "toe.R": [
+          120.35696,
+          177.63565
+        ],
+        "heel.R": [
+          117.80365,
+          179.71868
+        ],
+        "ball.R": [
+          120.35696,
+          180.62487
+        ],
+        "hand.R": [
+          110.50001,
+          149.49999
+        ],
+        "shoulder.L": [
+          137.26253,
+          127.36763
+        ],
+        "elbow.L": [
+          146.36179,
+          137.77699
+        ],
+        "wrist.L": [
+          146.50002,
+          145.37304
+        ],
+        "hip.L": [
+          133.59615,
+          149.42451
+        ],
+        "knee.L": [
+          137.9442,
+          164.61035
+        ],
+        "ankle.L": [
+          139.30002,
+          174.05216
+        ],
+        "toe.L": [
+          144.23627,
+          176.57816
+        ],
+        "heel.L": [
+          137.44891,
+          178.83424
+        ],
+        "ball.L": [
+          144.23627,
+          179.56739
+        ],
+        "hand.L": [
+          146.50002,
+          149.00002
+        ]
+      },
+      "side": {
+        "Pelvis": [
+          128.00002,
+          149.80112
+        ],
+        "Chest": [
+          128.00002,
+          127.80112
+        ],
+        "Grip_Main": [
+          90.57751,
+          146.81993
+        ],
+        "Grip_Off": [
+          95.80462,
+          143.22929
+        ],
+        "Guard": [
+          87.31058,
+          149.06408
+        ],
+        "Tip": [
+          47.45394,
+          176.44276
+        ],
+        "Pommel": [
+          99.72494,
+          140.5363
+        ],
+        "Sword_CTRL": [
+          93.19107,
+          145.02461
+        ],
+        "shoulder.R": [
+          121.70681,
+          127.80112
+        ],
+        "elbow.R": [
+          106.4032,
+          137.07555
+        ],
+        "wrist.R": [
+          90.51813,
+          143.92461
+        ],
+        "hip.R": [
+          124.30605,
+          149.80112
+        ],
+        "knee.R": [
+          110.48228,
+          161.2684
+        ],
+        "ankle.R": [
+          119.98137,
+          174.80112
+        ],
+        "toe.R": [
+          113.07278,
+          176.80112
+        ],
+        "heel.R": [
+          122.57209,
+          179.80112
+        ],
+        "ball.R": [
+          113.07278,
+          179.80111
+        ],
+        "hand.R": [
+          90.57751,
+          146.81992
+        ],
+        "shoulder.L": [
+          134.29321,
+          127.80112
+        ],
+        "elbow.L": [
+          125.09721,
+          137.19689
+        ],
+        "wrist.L": [
+          108.96082,
+          143.38358
+        ],
+        "hip.L": [
+          131.69398,
+          149.80112
+        ],
+        "knee.L": [
+          123.49413,
+          164.20144
+        ],
+        "ankle.L": [
+          136.54066,
+          174.80112
+        ],
+        "toe.L": [
+          131.9472,
+          176.80112
+        ],
+        "heel.L": [
+          138.26321,
+          179.80112
+        ],
+        "ball.L": [
+          131.9472,
+          179.80112
+        ],
+        "hand.L": [
+          108.96082,
+          147.02364
+        ]
+      },
+      "top": {
+        "Pelvis": [
+          128.0,
+          96.0
+        ],
+        "Chest": [
+          128.0,
+          96.0
+        ],
+        "Grip_Main": [
+          121.05403,
+          133.4225
+        ],
+        "Grip_Off": [
+          116.17708,
+          128.19539
+        ],
+        "Guard": [
+          124.10213,
+          136.68944
+        ],
+        "Tip": [
+          161.28889,
+          176.54607
+        ],
+        "Pommel": [
+          112.51936,
+          124.27508
+        ],
+        "Sword_CTRL": [
+          118.61555,
+          130.80895
+        ],
+        "shoulder.R": [
+          120.22854,
+          102.2932
+        ],
+        "elbow.R": [
+          118.28326,
+          117.59682
+        ],
+        "wrist.R": [
+          123.25869,
+          133.48189
+        ],
+        "hip.R": [
+          123.27193,
+          99.69397
+        ],
+        "knee.R": [
+          124.4571,
+          113.51774
+        ],
+        "ankle.R": [
+          120.50324,
+          104.01865
+        ],
+        "toe.R": [
+          124.53703,
+          110.92723
+        ],
+        "heel.R": [
+          118.99058,
+          101.42793
+        ],
+        "ball.R": [
+          124.53703,
+          110.92723
+        ],
+        "hand.R": [
+          121.05403,
+          133.42251
+        ],
+        "shoulder.L": [
+          135.77145,
+          89.70679
+        ],
+        "elbow.L": [
+          148.0659,
+          98.9028
+        ],
+        "wrist.L": [
+          153.10001,
+          115.03919
+        ],
+        "hip.L": [
+          132.72806,
+          92.30603
+        ],
+        "knee.L": [
+          139.7561,
+          100.50588
+        ],
+        "ankle.L": [
+          137.21941,
+          87.45935
+        ],
+        "toe.L": [
+          143.76923,
+          92.05281
+        ],
+        "heel.L": [
+          134.76323,
+          85.7368
+        ],
+        "ball.L": [
+          143.76923,
+          92.05281
+        ],
+        "hand.L": [
+          153.10001,
+          115.03919
+        ]
+      }
+    },
+    "residuals": {
+      "Pelvis": 0.0,
+      "Chest": 0.0,
+      "Grip_Main": 8e-06,
+      "Grip_Off": 9e-06,
+      "Guard": 1.1e-05,
+      "Tip": 1.7e-05,
+      "Pommel": 6e-06,
+      "Sword_CTRL": 4e-06,
+      "shoulder.R": 2e-06,
+      "elbow.R": 2.9e-05,
+      "wrist.R": 1.7e-05,
+      "hip.R": 0.0,
+      "knee.R": 9.2e-05,
+      "ankle.R": 4e-06,
+      "toe.R": 6e-06,
+      "heel.R": 4e-06,
+      "ball.R": 6e-06,
+      "hand.R": 1.7e-05,
+      "shoulder.L": 0.0,
+      "elbow.L": 1.8e-05,
+      "wrist.L": 1.5e-05,
+      "hip.L": 0.0,
+      "knee.L": 8.1e-05,
+      "ankle.L": 6e-06,
+      "toe.L": 9e-06,
+      "heel.L": 5e-06,
+      "ball.L": 9e-06,
+      "hand.L": 1.7e-05
+    },
+    "errors_max": 9.2e-05,
+    "sole_min_z": {
+      "R": 6e-06,
+      "L": -6e-06
+    },
+    "sword_min_z": 3.3432276248931885,
+    "sword_mesh_length": 79.99999213218689,
+    "hand_contacts": [
+      [
+        "Hilt | binding",
+        "Palm.R"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.R.0"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.R.1"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.R.2"
+      ],
+      [
+        "Hilt | binding",
+        "Thumb.R"
+      ],
+      [
+        "Hilt | wrap.004",
+        "Palm.R"
+      ],
+      [
+        "Hilt | wrap.004",
+        "Fingers.R.0"
+      ],
+      [
+        "Hilt | wrap.005",
+        "Fingers.R.1"
+      ],
+      [
+        "Hilt | wrap.006",
+        "Fingers.R.2"
+      ],
+      [
+        "Hilt | wrap.006",
+        "Thumb.R"
+      ],
+      [
+        "Hilt | wrap.007",
+        "Palm.R"
+      ],
+      [
+        "Hilt | wrap.007",
+        "Thumb.R"
+      ]
+    ],
+    "other_intersections": []
+  },
+  "low": {
+    "world": {
+      "Pelvis": [
+        0.0,
+        -0.0,
+        29.0
+      ],
+      "Chest": [
+        3.0,
+        -0.0,
+        50.79449
+      ],
+      "Grip_Main": [
+        26.99878,
+        4.0,
+        35.89307
+      ],
+      "Grip_Off": [
+        19.0012,
+        4.0,
+        35.69594
+      ],
+      "Guard": [
+        31.99726,
+        4.0,
+        36.01628
+      ],
+      "Tip": [
+        92.97873,
+        3.99999,
+        37.51948
+      ],
+      "Pommel": [
+        13.00303,
+        4.0,
+        35.54808
+      ],
+      "Sword_CTRL": [
+        23.0,
+        4.0,
+        35.7945
+      ],
+      "shoulder.R": [
+        4.90809,
+        9.81627,
+        50.79449
+      ],
+      "elbow.R": [
+        14.57522,
+        18.33077,
+        38.22272
+      ],
+      "wrist.R": [
+        27.00023,
+        5.34937,
+        39.27257
+      ],
+      "hip.R": [
+        0.62717,
+        5.96713,
+        29.0
+      ],
+      "knee.R": [
+        2.07615,
+        12.19802,
+        12.17512
+      ],
+      "ankle.R": [
+        -13.0,
+        9.0,
+        5.0
+      ],
+      "toe.R": [
+        -5.00001,
+        9.0,
+        3.0
+      ],
+      "heel.R": [
+        -16.0,
+        9.0,
+        0.0
+      ],
+      "ball.R": [
+        -5.0,
+        9.0,
+        0.0
+      ],
+      "hand.R": [
+        27.00023,
+        3.99937,
+        35.89257
+      ],
+      "shoulder.L": [
+        1.09191,
+        -9.81627,
+        50.79449
+      ],
+      "elbow.L": [
+        11.51818,
+        -16.091,
+        37.53098
+      ],
+      "wrist.L": [
+        17.00218,
+        1.00114,
+        36.19518
+      ],
+      "hip.L": [
+        -0.62717,
+        -5.96713,
+        29.0
+      ],
+      "knee.L": [
+        14.26532,
+        -12.7388,
+        21.49279
+      ],
+      "ankle.L": [
+        16.0,
+        -9.0,
+        5.0
+      ],
+      "toe.L": [
+        24.0,
+        -9.0,
+        3.0
+      ],
+      "heel.L": [
+        13.0,
+        -9.0,
+        -0.0
+      ],
+      "ball.L": [
+        24.0,
+        -9.0,
+        -0.0
+      ],
+      "hand.L": [
+        19.00218,
+        4.00115,
+        35.69518
+      ]
+    },
+    "views": {
+      "game": {
+        "Pelvis": [
+          128.00002,
+          150.60421
+        ],
+        "Chest": [
+          130.87109,
+          128.96171
+        ],
+        "Grip_Main": [
+          152.67856,
+          144.72325
+        ],
+        "Grip_Off": [
+          145.02466,
+          144.72324
+        ],
+        "Guard": [
+          157.46223,
+          144.72325
+        ],
+        "Tip": [
+          215.82312,
+          144.72325
+        ],
+        "Pommel": [
+          139.28426,
+          144.72325
+        ],
+        "Sword_CTRL": [
+          148.85161,
+          144.72325
+        ],
+        "shoulder.R": [
+          129.85046,
+          129.80423
+        ],
+        "elbow.R": [
+          136.63297,
+          143.25842
+        ],
+        "wrist.R": [
+          152.28862,
+          141.46531
+        ],
+        "hip.R": [
+          126.86976,
+          151.10328
+        ],
+        "knee.R": [
+          126.44952,
+          168.40833
+        ],
+        "ankle.R": [
+          112.94866,
+          174.92817
+        ],
+        "toe.R": [
+          120.60487,
+          177.11748
+        ],
+        "heel.R": [
+          110.07758,
+          179.83652
+        ],
+        "ball.R": [
+          120.60487,
+          180.1067
+        ],
+        "hand.R": [
+          152.68013,
+          144.72374
+        ],
+        "shoulder.L": [
+          131.89171,
+          128.11919
+        ],
+        "elbow.L": [
+          143.68961,
+          141.08253
+        ],
+        "wrist.L": [
+          143.98122,
+          143.93363
+        ],
+        "hip.L": [
+          129.13025,
+          150.10514
+        ],
+        "knee.L": [
+          145.34656,
+          157.40228
+        ],
+        "ankle.L": [
+          145.92244,
+          174.18146
+        ],
+        "toe.L": [
+          153.57864,
+          176.37077
+        ],
+        "heel.L": [
+          143.05136,
+          179.08981
+        ],
+        "ball.L": [
+          153.57864,
+          179.35999
+        ],
+        "hand.L": [
+          145.02527,
+          144.72412
+        ]
+      },
+      "side": {
+        "Pelvis": [
+          128.00002,
+          150.80112
+        ],
+        "Chest": [
+          128.00002,
+          129.00662
+        ],
+        "Grip_Main": [
+          124.00001,
+          143.90804
+        ],
+        "Grip_Off": [
+          124.00002,
+          144.10518
+        ],
+        "Guard": [
+          124.00002,
+          143.78483
+        ],
+        "Tip": [
+          124.00002,
+          142.28164
+        ],
+        "Pommel": [
+          124.00001,
+          144.25304
+        ],
+        "Sword_CTRL": [
+          124.00002,
+          144.00661
+        ],
+        "shoulder.R": [
+          118.18374,
+          129.00662
+        ],
+        "elbow.R": [
+          109.66924,
+          141.5784
+        ],
+        "wrist.R": [
+          122.65064,
+          140.52855
+        ],
+        "hip.R": [
+          122.03288,
+          150.80112
+        ],
+        "knee.R": [
+          115.802,
+          167.62599
+        ],
+        "ankle.R": [
+          119.00002,
+          174.80112
+        ],
+        "toe.R": [
+          119.00002,
+          176.80112
+        ],
+        "heel.R": [
+          119.00002,
+          179.80112
+        ],
+        "ball.R": [
+          119.00002,
+          179.80112
+        ],
+        "hand.R": [
+          124.00065,
+          143.90855
+        ],
+        "shoulder.L": [
+          137.81628,
+          129.00662
+        ],
+        "elbow.L": [
+          144.091,
+          142.27013
+        ],
+        "wrist.L": [
+          126.99887,
+          143.60594
+        ],
+        "hip.L": [
+          133.96715,
+          150.80112
+        ],
+        "knee.L": [
+          140.73882,
+          158.30832
+        ],
+        "ankle.L": [
+          137.00002,
+          174.80112
+        ],
+        "toe.L": [
+          137.00002,
+          176.80112
+        ],
+        "heel.L": [
+          137.00002,
+          179.80112
+        ],
+        "ball.L": [
+          137.00002,
+          179.80112
+        ],
+        "hand.L": [
+          123.99887,
+          144.10594
+        ]
+      },
+      "top": {
+        "Pelvis": [
+          128.0,
+          96.0
+        ],
+        "Chest": [
+          131.0,
+          96.0
+        ],
+        "Grip_Main": [
+          154.99878,
+          100.00001
+        ],
+        "Grip_Off": [
+          147.00121,
+          100.0
+        ],
+        "Guard": [
+          159.99725,
+          100.0
+        ],
+        "Tip": [
+          220.97873,
+          99.99999
+        ],
+        "Pommel": [
+          141.00304,
+          100.0
+        ],
+        "Sword_CTRL": [
+          151.0,
+          100.0
+        ],
+        "shoulder.R": [
+          132.90808,
+          105.81627
+        ],
+        "elbow.R": [
+          142.57523,
+          114.33077
+        ],
+        "wrist.R": [
+          155.00023,
+          101.34937
+        ],
+        "hip.R": [
+          128.62717,
+          101.96713
+        ],
+        "knee.R": [
+          130.07616,
+          108.19802
+        ],
+        "ankle.R": [
+          115.0,
+          105.0
+        ],
+        "toe.R": [
+          122.99999,
+          105.0
+        ],
+        "heel.R": [
+          112.0,
+          105.0
+        ],
+        "ball.R": [
+          122.99999,
+          105.0
+        ],
+        "hand.R": [
+          155.00023,
+          99.99937
+        ],
+        "shoulder.L": [
+          129.09192,
+          86.18373
+        ],
+        "elbow.L": [
+          139.51819,
+          79.909
+        ],
+        "wrist.L": [
+          145.00218,
+          97.00115
+        ],
+        "hip.L": [
+          127.37283,
+          90.03287
+        ],
+        "knee.L": [
+          142.26532,
+          83.2612
+        ],
+        "ankle.L": [
+          144.0,
+          87.0
+        ],
+        "toe.L": [
+          152.0,
+          87.0
+        ],
+        "heel.L": [
+          141.0,
+          87.0
+        ],
+        "ball.L": [
+          152.0,
+          87.0
+        ],
+        "hand.L": [
+          147.00218,
+          100.00115
+        ]
+      }
+    },
+    "residuals": {
+      "Pelvis": 0.0,
+      "Chest": 0.0,
+      "Grip_Main": 1e-05,
+      "Grip_Off": 1.9e-05,
+      "Guard": 1.2e-05,
+      "Tip": 1.9e-05,
+      "Pommel": 1.2e-05,
+      "Sword_CTRL": 9e-06,
+      "shoulder.R": 3e-06,
+      "elbow.R": 0.001428,
+      "wrist.R": 0.00165,
+      "hip.R": 1e-06,
+      "knee.R": 8e-05,
+      "ankle.R": 3e-06,
+      "toe.R": 6e-06,
+      "heel.R": 4e-06,
+      "ball.R": 6e-06,
+      "hand.R": 0.001652,
+      "shoulder.L": 2e-06,
+      "elbow.L": 0.001448,
+      "wrist.L": 0.001674,
+      "hip.L": 1e-06,
+      "knee.L": 6.8e-05,
+      "ankle.L": 6e-06,
+      "toe.L": 6e-06,
+      "heel.L": 5e-06,
+      "ball.L": 6e-06,
+      "hand.L": 0.001676
+    },
+    "errors_max": 0.001676,
+    "sole_min_z": {
+      "R": 2e-06,
+      "L": -5e-06
+    },
+    "sword_min_z": 28.99439239501953,
+    "sword_mesh_length": 80.00000727176666,
+    "hand_contacts": [
+      [
+        "Hilt | binding",
+        "Palm.R"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.R.0"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.R.1"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.R.2"
+      ],
+      [
+        "Hilt | binding",
+        "Thumb.R"
+      ],
+      [
+        "Hilt | binding",
+        "Palm.L"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.L.0"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.L.1"
+      ],
+      [
+        "Hilt | binding",
+        "Fingers.L.2"
+      ],
+      [
+        "Hilt | binding",
+        "Thumb.L"
+      ],
+      [
+        "Hilt | wrap",
+        "Palm.L"
+      ],
+      [
+        "Hilt | wrap",
+        "Fingers.L.0"
+      ],
+      [
+        "Hilt | wrap",
+        "Thumb.L"
+      ],
+      [
+        "Hilt | wrap.001",
+        "Fingers.L.1"
+      ],
+      [
+        "Hilt | wrap.001",
+        "Thumb.L"
+      ],
+      [
+        "Hilt | wrap.002",
+        "Fingers.L.1"
+      ],
+      [
+        "Hilt | wrap.002",
+        "Fingers.L.2"
+      ],
+      [
+        "Hilt | wrap.003",
+        "Palm.L"
+      ],
+      [
+        "Hilt | wrap.003",
+        "Fingers.L.2"
+      ],
+      [
+        "Hilt | wrap.004",
+        "Palm.R"
+      ],
+      [
+        "Hilt | wrap.004",
+        "Fingers.R.0"
+      ],
+      [
+        "Hilt | wrap.005",
+        "Fingers.R.1"
+      ],
+      [
+        "Hilt | wrap.006",
+        "Fingers.R.2"
+      ],
+      [
+        "Hilt | wrap.006",
+        "Thumb.R"
+      ],
+      [
+        "Hilt | wrap.007",
+        "Palm.R"
+      ],
+      [
+        "Hilt | wrap.007",
+        "Thumb.R"
+      ]
+    ],
+    "other_intersections": []
+  }
+}

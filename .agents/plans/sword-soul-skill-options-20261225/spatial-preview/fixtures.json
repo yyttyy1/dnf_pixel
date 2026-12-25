@@ -1,0 +1,27 @@
+{
+  "scope": "EXTERNAL_TEST_ONLY",
+  "pointY": -24,
+  "depthTolerance": 18,
+  "deltaByEvent": {
+    "ss_triple_slash/1/1": 28,
+    "ss_triple_slash/2/1": 32,
+    "ss_triple_slash/3/1": 36,
+    "ss_backstep_slash/1/1": -24,
+    "ss_crash_strike/1/1": 48
+  },
+  "waves": {
+    "ss_ground_wave/2/1": {
+      "source": "EXTERNAL_TEST_ONLY",
+      "originPx": 0,
+      "speedPxPerMs": 0.375,
+      "lifetimeMs": 520
+    },
+    "ss_air_break_draw/4/1": {
+      "source": "batch-high/replay.js",
+      "originPx": 88,
+      "speedPxPerMs": 0.5,
+      "lifetimeMs": 360,
+      "sharedWith": "4/2"
+    }
+  }
+}

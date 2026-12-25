@@ -1,0 +1,17 @@
+python -B -u .agents/plans/m4/play-rift-cues/check.py
+PASS private install: one new file, no changed sources; duplicate/wrong/parent paths rejected
+Config SHA256 59cd4d94707ff303003ce3f4ff334c03d1a25834cb46e24016d16c52c6c3c8c2
+RiftCues SHA256 5e153b916c7ce097535115a47f75e451c3ff3a59d34f49729f6ed0492cba1994
+PASS Unity Roslyn: 11 Combat files + real CombatSliceView + RiftCues, 2022.3.62f3
+PASS 01/02 fixed mask, full hammer + independent water, block then HP/MP=65/64
+PASS 03 C3-A Y=437.7 MP=279 2 waters, meters ordered, pause stable
+PASS 03 C3-A Y=562.3 MP=243 2 waters, meters ordered, pause stable
+PASS 03 C3-B Y=437.7 MP=243 2 waters, meters ordered, pause stable
+PASS 03 C3-B Y=562.3 MP=279 2 waters, meters ordered, pause stable
+PASS 04 short flash S failed/refunded MP=305; long water S stagger MP=280; no stale tell
+PASS 04 C3-A Y=440.5 HP/MP=633/305
+PASS 04 C3-A Y=559.5 HP/MP=517/235
+PASS 04 C3-B Y=440.5 HP/MP=517/235
+PASS 04 C3-B Y=559.5 HP/MP=633/305
+PASS retry/defeat/C1/Clear/Dispose, 2841788 field pixel samples, 0 mask mismatches
+Private evidence: .agents\tmp\m4-play-rift-cues\run-20fd0l2g

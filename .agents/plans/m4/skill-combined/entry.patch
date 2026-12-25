@@ -1,0 +1,67 @@
+diff --git a/Assets/Scripts/Progression/AdventureSession.cs b/Assets/Scripts/Progression/AdventureSession.cs
+--- a/Assets/Scripts/Progression/AdventureSession.cs
++++ b/Assets/Scripts/Progression/AdventureSession.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using DnfPixel.Combat;
++using DnfPixel.Input;
+ using DnfPixel.World;
+ 
+ namespace DnfPixel.Progression
+@@ -52,12 +53,35 @@
+             this.world = world;
+         }
+ 
++        private CombatBuild entryBuild;
++        private SkillLoadout entryLoadout;
++
++        private void StartBattle(int room)
++        {
++            var build = progression.CreateBuild();
++            var skills = progression.Profile.skillLoadout;
++            var battle = new BattleSimulation(combatConfig, enableEnemyAi, build, skills.Snapshot(build));
++            battle.StartRoom(room);
++            entryBuild = build;
++            entryLoadout = skills;
++            Battle = battle;
++        }
++
++        // Pass pressed edges on the first fixed tick only; later ticks keep the movement axes.
++        public CombatCommand BuildCommand(int x, int y, Func<InputActionId, bool> pressed = null)
++        {
++            if (!Active || pressed == null) return new CombatCommand(x, y);
++            string Resolve(InputActionId action) => pressed(action) ? entryLoadout.Resolve(action, entryBuild) : null;
++            return new CombatCommand(x, y, pressed(InputActionId.BasicAttack), pressed(InputActionId.Chase),
++                pressed(InputActionId.Break), pressed(InputActionId.Guard), pressed(InputActionId.Jump),
++                Resolve(InputActionId.SkillSlotF), Resolve(InputActionId.SkillSlotG), Resolve(InputActionId.SkillSlotH));
++        }
++
+         public bool Enter(int layer, out string message)
+         {
+             if (!progression.CanEnterLayer(layer, out message)) return false;
+             encounterSeed = progression.NextEncounterSeed(layer);
+-            Battle = new BattleSimulation(combatConfig, enableEnemyAi, progression.CreateBuild());
+-            Battle.StartRoom(layer - 1);
++            StartBattle(layer - 1);
+             observedRoom = Battle.Room;
+             Active = true;
+             Completed = GateReached = roomRewardHandled = roomRewardBlocked = false;
+@@ -80,8 +104,7 @@
+             if (world == null) { message = "世界规则未接入"; return false; }
+             if (!world.CanUseRoute(route, out message)) return false;
+             encounterSeed = progression.NextEncounterSeed(route.layer);
+-            Battle = new BattleSimulation(combatConfig, enableEnemyAi, progression.CreateBuild());
+-            Battle.StartRoom(route.layer - 1);
++            StartBattle(route.layer - 1);
+             observedRoom = Battle.Room;
+             Active = true;
+             Completed = GateReached = roomRewardHandled = roomRewardBlocked = false;
+@@ -171,6 +194,7 @@
+         {
+             if (!Active || Battle == null || Completed) return false;
+             Battle.RetryRoom();
++            combatEvents.Clear();
+             roomRewardHandled = roomRewardBlocked = false;
+             observedRoom = Battle.Room;
+             pendingRequestId = null;

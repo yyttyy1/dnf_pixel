@@ -1,0 +1,2281 @@
+{
+  "schema": 1,
+  "scope": "Isolated input and outcome fixtures only; not a playable build or approved balance.",
+  "summary": {
+    "candidates": 30,
+    "trials": 719,
+    "bodyHitboxes": 47,
+    "releaseDeliveries": 147,
+    "windowCancel": 12,
+    "contactOutcomeTrials": 135,
+    "events": {
+      "ActionStarted": 643,
+      "Blocked": 51,
+      "BreakFailed": 48,
+      "Burst": 5,
+      "CancelDenied": 30,
+      "Delivery": 1799,
+      "DuplicateIgnored": 34,
+      "FacingLocked": 643,
+      "FieldCleared": 4,
+      "FieldPlaced": 9,
+      "FollowConsumed": 62,
+      "FollowQueued": 67,
+      "FollowRejected": 18,
+      "GrabImmune": 2,
+      "Grabbed": 12,
+      "Hit": 414,
+      "Interrupted": 48,
+      "Landed": 21,
+      "Launch": 7,
+      "LaunchResisted": 1,
+      "Miss": 51,
+      "Pause": 35,
+      "PerfectBlocked": 48,
+      "PlayerHurt": 86,
+      "Push": 4,
+      "PushResisted": 1,
+      "Recovery": 34,
+      "Rejected": 324,
+      "Released": 1,
+      "Resume": 35,
+      "Retry": 66,
+      "Rotate": 5,
+      "SampleFacing": 568,
+      "SkillCancelled": 255,
+      "SkillEnded": 364,
+      "StaleField": 10,
+      "StaleWave": 8,
+      "StanceTaken": 54,
+      "StatusAdded": 11,
+      "StatusRemoved": 1,
+      "Suppressed": 12,
+      "Unchanged": 6,
+      "WaveRequested": 24
+    }
+  },
+  "fixture": {
+    "mp": 25.0,
+    "seconds": 8.0,
+    "explicitZero": [
+      "B01",
+      "B02"
+    ],
+    "defaultVersionCap": 90,
+    "timing": "active ms; 1 ms wall steps",
+    "breakProbe": "external only",
+    "contact": "external only",
+    "input": "semantic; no physical bindings"
+  },
+  "inputsSHA256": {
+    "catalog.json": "4ede727c8407b85d96a0bf0e0577d632b9048d5dbe205ebefd3d49f27c1633e3",
+    "sword-soul-skill-preview/candidates.json": "8b46c80d11ddd1497ea7c28e716505de94a75713b9ff1bc4c9cc0f89e0c9ba77",
+    "cost-adapter/report.json": "2017b995230f54b5c0cb8477364d8d34569b6d0bbdfa883bbab46e55bd646de8",
+    "cost-adapter/CostAdapter.cs": "08a28df29686108e1794e3724c993bb9207f95a47ad630fd15b1430840e0cf96",
+    "cost-adapter/check.py": "9533b4ce0b07be16dfb8c5d8cc13c2b12e2db3bad9f1f18513e4448da7b91f99",
+    "skill-timeline-probe/check.py": "abf7ebb0d1cbd1b3e4d12ea81cf43276ac641e5bbc7c6386be166daf1e9ebc96",
+    "skill-timeline-probe/report.json": "0d967eb1b8ddd314d5c5f7cf86524977ac16d6df60d6197e827b3a74e22e43c8",
+    "event-bridge/EventBridge.cs": "56773341380e8a9489ffb420b8a8f77427fba5e4ff24aa70e994d3ed2fc3aec7",
+    "event-bridge/report.json": "956f64bc42a95c16e66e08614abff2553d89ea9aa6e6a530fb8817b6500768fc",
+    "../../../Assets/Scripts/Combat/SkillTimeline.cs": "5953c52e2f017cce2afc2e6c5efb9a6b0513327a48add00d5bd27f621c854165",
+    "preparedRows": "d52b33b86e5b8b24e57af7cb7a9a4867588ef6bf41f8518f9eeb1574ebee6a32"
+  },
+  "skills": {
+    "ss_ghost_slash": {
+      "number": "A01",
+      "sourceId": "swordsman_ghost_slash",
+      "name": "鬼斩",
+      "alias": [],
+      "input": "地面按下",
+      "start": {
+        "id": "ss_ghost_slash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "gather": 0,
+          "release": 210,
+          "recover": 370
+        },
+        "total": 570,
+        "cancel": 0,
+        "recovery": 200,
+        "follow": []
+      },
+      "release": [
+        "press A01 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 1,
+      "hitMs": [
+        272.4
+      ],
+      "noHitbox": false,
+      "deliveries": 2,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant"
+      ],
+      "status": "PASS"
+    },
+    "ss_uppercut": {
+      "number": "A02",
+      "sourceId": "swordsman_uppercut",
+      "name": "上挑",
+      "alias": [],
+      "input": "地面按下",
+      "start": {
+        "id": "ss_uppercut",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "dip": 0,
+          "lift": 100,
+          "recover": 260
+        },
+        "total": 400,
+        "cancel": 0,
+        "recovery": 140,
+        "follow": []
+      },
+      "release": [
+        "press A02 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 1,
+      "hitMs": [
+        164.0
+      ],
+      "noHitbox": false,
+      "deliveries": 1,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "resist"
+      ],
+      "status": "PASS"
+    },
+    "ss_block": {
+      "number": "A03",
+      "sourceId": "swordsman_block",
+      "name": "格挡",
+      "alias": [],
+      "input": "地面按住",
+      "start": {
+        "id": "ss_block",
+        "intent": "Cast",
+        "gesture": "hold",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "raise": 0,
+          "hold": 60,
+          "lower": 400
+        },
+        "total": 520,
+        "cancel": 0,
+        "recovery": 120,
+        "follow": []
+      },
+      "release": [
+        "press A03 hold",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 5,
+      "hitMs": [],
+      "noHitbox": true,
+      "deliveries": 1,
+      "notApplicable": {
+        "hit/miss/target-guard/break": "防御姿态，无攻击；只挡持守段正面来招，无精挡或回蓝。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "front",
+        "front-left",
+        "back",
+        "back-left",
+        "raise",
+        "lower",
+        "let-go",
+        "lost-hold",
+        "hold-end"
+      ],
+      "status": "PASS"
+    },
+    "ss_thrust": {
+      "number": "A04",
+      "sourceId": "swordsman_thrust",
+      "name": "连突刺",
+      "alias": [],
+      "input": "前冲中追按",
+      "start": {
+        "id": "ss_thrust",
+        "intent": "Cast",
+        "gesture": "dashAttack",
+        "movement": "dash",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "align": 0,
+          "pierce": 90,
+          "withdraw": 300
+        },
+        "total": 430,
+        "cancel": 0,
+        "recovery": 130,
+        "follow": []
+      },
+      "release": [
+        "move dash",
+        "press A04 dashAttack",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 5,
+      "hitMs": [
+        136.2,
+        253.8
+      ],
+      "noHitbox": false,
+      "deliveries": 2,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain"
+      ],
+      "status": "PASS"
+    },
+    "ss_silver_airdrop": {
+      "number": "A05",
+      "sourceId": "swordsman_silver_airdrop",
+      "name": "银光落刃",
+      "alias": [],
+      "input": "已在空中再按",
+      "start": {
+        "id": "ss_silver_airdrop",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "air",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "tuck": 0,
+          "drop": 60,
+          "land": 300
+        },
+        "total": 480,
+        "cancel": 0,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "move air",
+        "press A05 cast",
+        "at 290",
+        "land",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 5,
+      "hitMs": [
+        290.4
+      ],
+      "noHitbox": false,
+      "deliveries": 2,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "no-land",
+        "early-land",
+        "late-land",
+        "pre-impact-hurt"
+      ],
+      "status": "PASS"
+    },
+    "ss_air_combo": {
+      "number": "A06",
+      "sourceId": "swordsman_air_combo",
+      "name": "空中连斩",
+      "alias": [
+        "空之连刃"
+      ],
+      "input": "已在空中追按普攻",
+      "start": {
+        "id": "ss_air_combo",
+        "intent": "Cast",
+        "gesture": "attack",
+        "movement": "air",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "reach": 0,
+          "slash1": 60,
+          "slash2": 160,
+          "land": 280
+        },
+        "total": 420,
+        "cancel": 0,
+        "recovery": 140,
+        "follow": [
+          [
+            60,
+            160
+          ]
+        ]
+      },
+      "release": [
+        "move air",
+        "press A06 attack",
+        "at 159",
+        "follow A06 attack",
+        "at 280",
+        "land",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 5,
+      "hitMs": [
+        105.0,
+        222.4
+      ],
+      "noHitbox": false,
+      "deliveries": 2,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain",
+        "skip-2",
+        "repeat-press",
+        "clear-buffer",
+        "early-follow",
+        "land-first",
+        "land-between"
+      ],
+      "status": "PASS"
+    },
+    "ss_kazan_field": {
+      "number": "A07",
+      "sourceId": "swordsman_kazan_field",
+      "name": "刀魂之卡赞",
+      "alias": [
+        "卡赞"
+      ],
+      "input": "地面定点施放",
+      "start": {
+        "id": "ss_kazan_field",
+        "intent": "PlaceField",
+        "gesture": "plant",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "plant": 0,
+          "mark": 160,
+          "release": 280
+        },
+        "total": 440,
+        "cancel": 0,
+        "recovery": 160,
+        "follow": []
+      },
+      "release": [
+        "press A07 plant",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 5,
+      "hitMs": [],
+      "noHitbox": true,
+      "deliveries": 1,
+      "notApplicable": {
+        "hit/miss/target-guard/break": "领域只附加占位状态，无攻击、被格挡或破招判定。",
+        "self-guard": "没有防御段。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "membership",
+        "field-timeout",
+        "field-disabled",
+        "field-retry",
+        "replace",
+        "field-interrupted"
+      ],
+      "status": "PASS"
+    },
+    "ss_wave_grab": {
+      "number": "A08",
+      "sourceId": "swordsman_wave_grab",
+      "name": "裂波斩",
+      "alias": [],
+      "input": "地面近身按下",
+      "start": {
+        "id": "ss_wave_grab",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "reach": 0,
+          "check": 110,
+          "rotate": 200,
+          "recover": 460
+        },
+        "total": 610,
+        "cancel": 0,
+        "recovery": 150,
+        "follow": []
+      },
+      "release": [
+        "press A08 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 10,
+      "hitMs": [
+        154.1
+      ],
+      "noHitbox": false,
+      "deliveries": 1,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "immune",
+        "lost-grab"
+      ],
+      "status": "PASS"
+    },
+    "ss_crash_strike": {
+      "number": "A09",
+      "sourceId": "swordsman_crash_strike",
+      "name": "崩山击",
+      "alias": [],
+      "input": "地面按下起跳",
+      "start": {
+        "id": "ss_crash_strike",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "leap": 0,
+          "descend": 170,
+          "impact": 290,
+          "brace": 400
+        },
+        "total": 600,
+        "cancel": 0,
+        "recovery": 200,
+        "follow": []
+      },
+      "release": [
+        "press A09 cast",
+        "at 290",
+        "land",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 10,
+      "hitMs": [
+        303.2
+      ],
+      "noHitbox": false,
+      "deliveries": 3,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "resist",
+        "no-land",
+        "early-land",
+        "late-land",
+        "pre-impact-hurt"
+      ],
+      "status": "PASS"
+    },
+    "ss_triple_slash": {
+      "number": "A10",
+      "sourceId": "swordsman_triple_slash",
+      "name": "三段斩",
+      "alias": [
+        "三段刃"
+      ],
+      "input": "地面按下，后续两段分别追按",
+      "start": {
+        "id": "ss_triple_slash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "step1": 0,
+          "step2": 180,
+          "step3": 340,
+          "brake": 550
+        },
+        "total": 710,
+        "cancel": 0,
+        "recovery": 160,
+        "follow": [
+          [
+            0,
+            180
+          ],
+          [
+            180,
+            340
+          ]
+        ]
+      },
+      "release": [
+        "press A10 cast",
+        "at 179",
+        "follow A10 cast",
+        "at 339",
+        "follow A10 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 15,
+      "hitMs": [
+        104.4,
+        272.8,
+        455.5
+      ],
+      "noHitbox": false,
+      "deliveries": 6,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain",
+        "skip-2",
+        "skip-3",
+        "repeat-press",
+        "clear-buffer"
+      ],
+      "status": "PASS"
+    },
+    "ss_ground_wave": {
+      "number": "A11",
+      "sourceId": "swordsman_ground_wave",
+      "name": "地裂·波动剑",
+      "alias": [
+        "地裂波动剑"
+      ],
+      "input": "地面朝向施放",
+      "start": {
+        "id": "ss_ground_wave",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "cast": 0,
+          "launch": 150,
+          "recover": 230
+        },
+        "total": 410,
+        "cancel": 0,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "press A11 cast",
+        "finish",
+        "wave A11 1"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 15,
+      "hitMs": [],
+      "noHitbox": true,
+      "deliveries": 1,
+      "notApplicable": {
+        "body-hit": "本体只有 wave_runner 请求，接受独立波的演练回执。",
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "before-wave",
+        "remote",
+        "wave-retry",
+        "wrong-wave"
+      ],
+      "status": "PASS"
+    },
+    "ss_backstep_slash": {
+      "number": "A12",
+      "sourceId": "swordsman_backstep_slash",
+      "name": "后跳斩",
+      "alias": [],
+      "input": "后跳中向前反切",
+      "start": {
+        "id": "ss_backstep_slash",
+        "intent": "Cast",
+        "gesture": "counter",
+        "movement": "backstep",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "recoil": 0,
+          "counter": 120,
+          "land": 230
+        },
+        "total": 360,
+        "cancel": 0,
+        "recovery": 130,
+        "follow": []
+      },
+      "release": [
+        "move backstep",
+        "press A12 counter",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 15,
+      "hitMs": [
+        166.2
+      ],
+      "noHitbox": false,
+      "deliveries": 2,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "turn-after-start"
+      ],
+      "status": "PASS"
+    },
+    "ss_cross_cut": {
+      "number": "A13",
+      "sourceId": "swordsman_cross_cut",
+      "name": "十字刃",
+      "alias": [
+        "十字斩"
+      ],
+      "input": "地面按下",
+      "start": {
+        "id": "ss_cross_cut",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "prepare": 0,
+          "horizontal": 100,
+          "vertical": 210,
+          "recover": 350
+        },
+        "total": 510,
+        "cancel": 0,
+        "recovery": 160,
+        "follow": []
+      },
+      "release": [
+        "press A13 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 15,
+      "hitMs": [
+        157.2,
+        273.0
+      ],
+      "noHitbox": false,
+      "deliveries": 3,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain"
+      ],
+      "status": "PASS"
+    },
+    "ss_moon_slash": {
+      "number": "A14",
+      "sourceId": "swordsman_moon_slash",
+      "name": "月光斩",
+      "alias": [],
+      "input": "地面起手，追按上弧",
+      "start": {
+        "id": "ss_moon_slash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "draw": 0,
+          "side": 80,
+          "arc": 200,
+          "settle": 360
+        },
+        "total": 530,
+        "cancel": 0,
+        "recovery": 170,
+        "follow": [
+          [
+            80,
+            200
+          ]
+        ]
+      },
+      "release": [
+        "press A14 cast",
+        "at 199",
+        "follow A14 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 15,
+      "hitMs": [
+        128.0,
+        281.6
+      ],
+      "noHitbox": false,
+      "deliveries": 3,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain",
+        "skip-2",
+        "repeat-press",
+        "clear-buffer",
+        "early-follow"
+      ],
+      "status": "PASS"
+    },
+    "ss_soul_grip": {
+      "number": "A15",
+      "sourceId": "swordsman_soul_grip",
+      "name": "嗜魂之手",
+      "alias": [],
+      "input": "跨职资格通过，地面近身按下",
+      "start": {
+        "id": "ss_soul_grip",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": true,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "reach": 0,
+          "check": 100,
+          "burst": 210,
+          "settle": 380
+        },
+        "total": 560,
+        "cancel": 0,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "qualify",
+        "press A15 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 25,
+      "hitMs": [
+        142.9
+      ],
+      "noHitbox": false,
+      "deliveries": 2,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "qualification",
+        "immune",
+        "lost-grab"
+      ],
+      "status": "PASS"
+    },
+    "ss_li_gui": {
+      "number": "B01",
+      "sourceId": "swordsman_li_gui",
+      "name": "里·鬼剑术",
+      "alias": [
+        "里鬼剑术",
+        "里鬼"
+      ],
+      "input": "地面普攻语义进入独立剑术连段；第二、三刀各需一次新普攻。",
+      "start": {
+        "id": "ss_li_gui",
+        "intent": "AttackChain",
+        "gesture": "attack",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "ready": 0,
+          "slash1": 90,
+          "slash2": 200,
+          "slash3": 320,
+          "recovery": 450
+        },
+        "total": 610,
+        "cancel": 120,
+        "recovery": 160,
+        "follow": [
+          [
+            90,
+            200
+          ],
+          [
+            200,
+            320
+          ]
+        ]
+      },
+      "release": [
+        "press B01 attack",
+        "at 199",
+        "follow B01 attack",
+        "at 319",
+        "follow B01 attack",
+        "finish"
+      ],
+      "fixtureBinding": "explicit-zero",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 15,
+      "hitMs": [
+        178.0,
+        260.0,
+        398.0
+      ],
+      "noHitbox": false,
+      "deliveries": 10,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain",
+        "skip-2",
+        "skip-3",
+        "repeat-press",
+        "clear-buffer",
+        "early-follow",
+        "restart"
+      ],
+      "status": "PASS"
+    },
+    "ss_flow_stance": {
+      "number": "B02",
+      "sourceId": "swordsman_flow_stance",
+      "name": "流心起式",
+      "alias": [
+        "流心",
+        "流心架势"
+      ],
+      "input": "地面进入架势；仅 stance 段可换刺、跃、升，退出即失效。",
+      "start": {
+        "id": "ss_flow_stance",
+        "intent": "EnterStance",
+        "gesture": "stance",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "enter": 0,
+          "stance": 90,
+          "exit": 310
+        },
+        "total": 400,
+        "cancel": 80,
+        "recovery": 90,
+        "follow": []
+      },
+      "release": [
+        "press B02 stance",
+        "finish"
+      ],
+      "fixtureBinding": "explicit-zero",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 20,
+      "hitMs": [],
+      "noHitbox": true,
+      "deliveries": 1,
+      "notApplicable": {
+        "hit/miss/target-guard/break": "架势只授予派生资格；攻击结果归派生动作。",
+        "self-guard": "没有防御段。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "derive-B03",
+        "derive-B04",
+        "derive-B06"
+      ],
+      "status": "PASS"
+    },
+    "ss_flow_stab": {
+      "number": "B03",
+      "sourceId": "swordsman_flow_stab",
+      "name": "流心·刺",
+      "alias": [
+        "流心刺"
+      ],
+      "input": "流心架势内选择刺，朝起手方向突刺。",
+      "start": {
+        "id": "ss_flow_stab",
+        "intent": "Cast",
+        "gesture": "stab",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": true,
+        "phases": {
+          "enter": 0,
+          "thrust": 100,
+          "recovery": 230
+        },
+        "total": 380,
+        "cancel": 90,
+        "recovery": 150,
+        "follow": []
+      },
+      "release": [
+        "press B02 stance",
+        "at 90",
+        "press B03 stab",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 20,
+      "hitMs": [
+        165.0
+      ],
+      "noHitbox": false,
+      "deliveries": 5,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "direct",
+        "stance-89",
+        "stance-310",
+        "stance-309",
+        "lost-stance",
+        "after-reset",
+        "stance-cooldown",
+        "stance-recovery"
+      ],
+      "status": "PASS"
+    },
+    "ss_flow_leap": {
+      "number": "B04",
+      "sourceId": "swordsman_flow_leap",
+      "name": "流心·跃",
+      "alias": [
+        "流心跃"
+      ],
+      "input": "流心架势内选择跃；起跳、下落和收招连续执行，途中不重入。",
+      "start": {
+        "id": "ss_flow_leap",
+        "intent": "Cast",
+        "gesture": "leap",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": true,
+        "phases": {
+          "crouch": 0,
+          "leap": 100,
+          "descend": 280,
+          "recovery": 450
+        },
+        "total": 590,
+        "cancel": 100,
+        "recovery": 140,
+        "follow": []
+      },
+      "release": [
+        "press B02 stance",
+        "at 90",
+        "press B04 leap",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 25,
+      "hitMs": [
+        244.0
+      ],
+      "noHitbox": false,
+      "deliveries": 5,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "direct",
+        "stance-89",
+        "stance-310",
+        "stance-309",
+        "lost-stance",
+        "after-reset",
+        "stance-cooldown",
+        "stance-recovery"
+      ],
+      "status": "PASS"
+    },
+    "ss_breaker_rising": {
+      "number": "B05",
+      "sourceId": "swordsman_breaker_rising",
+      "name": "破军升龙击",
+      "alias": [
+        "小破军"
+      ],
+      "input": "地面按下突进升龙，连续执行冲、挑、落。",
+      "start": {
+        "id": "ss_breaker_rising",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "dash": 0,
+          "lift": 120,
+          "slam": 280,
+          "recovery": 430
+        },
+        "total": 610,
+        "cancel": 90,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "press B05 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 30,
+      "hitMs": [
+        200.0
+      ],
+      "noHitbox": false,
+      "deliveries": 5,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant"
+      ],
+      "status": "PASS"
+    },
+    "ss_flow_rise": {
+      "number": "B06",
+      "sourceId": "swordsman_flow_rise",
+      "name": "流心·升",
+      "alias": [
+        "流心升"
+      ],
+      "input": "流心架势内选择升，蓄力后上挑、落回。",
+      "start": {
+        "id": "ss_flow_rise",
+        "intent": "Cast",
+        "gesture": "rise",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": true,
+        "phases": {
+          "charge": 0,
+          "rising_slash": 150,
+          "fall": 310,
+          "recovery": 470
+        },
+        "total": 620,
+        "cancel": 80,
+        "recovery": 150,
+        "follow": []
+      },
+      "release": [
+        "press B02 stance",
+        "at 90",
+        "press B06 rise",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 30,
+      "hitMs": [
+        230.0
+      ],
+      "noHitbox": false,
+      "deliveries": 5,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "direct",
+        "stance-89",
+        "stance-310",
+        "stance-309",
+        "lost-stance",
+        "after-reset",
+        "stance-cooldown",
+        "stance-recovery"
+      ],
+      "status": "PASS"
+    },
+    "ss_draw_slash": {
+      "number": "B07",
+      "sourceId": "swordsman_draw_slash",
+      "name": "拔刀斩",
+      "alias": [
+        "小拔刀"
+      ],
+      "input": "地面按下拔刀，自动走完入鞘、出刀、弧斩。",
+      "start": {
+        "id": "ss_draw_slash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "sheath": 0,
+          "draw": 110,
+          "arc": 249,
+          "recovery": 409
+        },
+        "total": 579,
+        "cancel": 120,
+        "recovery": 170,
+        "follow": []
+      },
+      "release": [
+        "press B07 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 35,
+      "hitMs": [
+        249
+      ],
+      "noHitbox": false,
+      "deliveries": 4,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant"
+      ],
+      "status": "PASS"
+    },
+    "ss_dragon_dash": {
+      "number": "B08",
+      "sourceId": "swordsman_dragon_dash",
+      "name": "猛龙断空斩",
+      "alias": [
+        "猛龙"
+      ],
+      "input": "地面按下猛龙，两段突进连续执行，无追按。",
+      "start": {
+        "id": "ss_dragon_dash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "charge": 0,
+          "dash1": 140,
+          "dash2": 290,
+          "brake": 440,
+          "recovery": 560
+        },
+        "total": 740,
+        "cancel": 90,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "press B08 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 40,
+      "hitMs": [
+        260.0,
+        410.0
+      ],
+      "noHitbox": false,
+      "deliveries": 9,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain"
+      ],
+      "status": "PASS"
+    },
+    "ss_dragon_breaker": {
+      "number": "C01",
+      "sourceId": "swordsman_dragon_breaker",
+      "name": "破军斩龙击",
+      "alias": [
+        "大破军"
+      ],
+      "input": "地面按下斩龙，依序肩撞、挑起、落击。",
+      "start": {
+        "id": "ss_dragon_breaker",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "brace": 0,
+          "rush": 180,
+          "rise": 300,
+          "land": 480,
+          "recovery": 660
+        },
+        "total": 860,
+        "cancel": 80,
+        "recovery": 200,
+        "follow": []
+      },
+      "release": [
+        "press C01 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 40,
+      "hitMs": [
+        240.0,
+        372.0,
+        642.0
+      ],
+      "noHitbox": false,
+      "deliveries": 11,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain"
+      ],
+      "status": "PASS"
+    },
+    "ss_phantom_sword_dance": {
+      "number": "C02",
+      "sourceId": "swordsman_phantom_sword_dance",
+      "name": "幻影剑舞",
+      "alias": [
+        "剑舞"
+      ],
+      "input": "地面按下剑舞，五次连斩接终斩，不依赖连按。",
+      "start": {
+        "id": "ss_phantom_sword_dance",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "stance": 0,
+          "flurry": 180,
+          "finish": 780,
+          "recovery": 1000
+        },
+        "total": 1260,
+        "cancel": 60,
+        "recovery": 260,
+        "follow": []
+      },
+      "release": [
+        "press C02 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 45,
+      "hitMs": [
+        240.0,
+        360.0,
+        480.0,
+        600.0,
+        720.0,
+        880.0
+      ],
+      "noHitbox": false,
+      "deliveries": 19,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain"
+      ],
+      "status": "PASS"
+    },
+    "ss_meteor_fall": {
+      "number": "C03",
+      "sourceId": "swordsman_meteor_fall",
+      "name": "极·神剑术（流星落）",
+      "alias": [
+        "流星落"
+      ],
+      "input": "地面按下流星落，本体维持落刃与着地；腾空表现不免伤。",
+      "start": {
+        "id": "ss_meteor_fall",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "spring": 0,
+          "rain": 160,
+          "landing": 640,
+          "recovery": 840
+        },
+        "total": 1020,
+        "cancel": 0,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "press C03 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 60,
+      "hitMs": [
+        240.0,
+        400.0,
+        560.0,
+        830.0
+      ],
+      "noHitbox": false,
+      "deliveries": 14,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain"
+      ],
+      "status": "PASS"
+    },
+    "ss_air_break_draw": {
+      "number": "C04",
+      "sourceId": "swordsman_air_break_draw",
+      "name": "破空拔刀斩",
+      "alias": [
+        "大拔刀"
+      ],
+      "input": "地面按下大拔刀，静候段自动推进，同刻提交发波与近身判定。",
+      "start": {
+        "id": "ss_air_break_draw",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "ready": 0,
+          "coil": 200,
+          "hold": 480,
+          "draw": 700,
+          "settle": 980
+        },
+        "total": 1200,
+        "cancel": 0,
+        "recovery": 220,
+        "follow": []
+      },
+      "release": [
+        "press C04 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 70,
+      "hitMs": [
+        829.0
+      ],
+      "noHitbox": false,
+      "deliveries": 5,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "before-wave",
+        "remote",
+        "wave-retry",
+        "wrong-wave"
+      ],
+      "status": "PASS"
+    },
+    "ss_extreme_break_slash": {
+      "number": "C05",
+      "sourceId": "swordsman_extreme_break_slash",
+      "name": "极·神剑术（破空斩）",
+      "alias": [
+        "破空斩",
+        "心剑"
+      ],
+      "input": "地面按下破空斩，自动聚势单次释放，无吸附。",
+      "start": {
+        "id": "ss_extreme_break_slash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "focus": 0,
+          "pulse": 280,
+          "break_slash": 400,
+          "recovery": 580
+        },
+        "total": 820,
+        "cancel": 80,
+        "recovery": 240,
+        "follow": []
+      },
+      "release": [
+        "press C05 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 75,
+      "hitMs": [
+        454.0
+      ],
+      "noHitbox": false,
+      "deliveries": 5,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant"
+      ],
+      "status": "PASS"
+    },
+    "ss_instant_slash": {
+      "number": "C06",
+      "sourceId": "swordsman_instant_slash",
+      "name": "极·神剑术（瞬斩）",
+      "alias": [
+        "瞬斩"
+      ],
+      "input": "地面按下瞬斩，突进中单次判定，残影不补判。",
+      "start": {
+        "id": "ss_instant_slash",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": false,
+        "requiresStance": false,
+        "phases": {
+          "ready": 0,
+          "lunge": 110,
+          "brake": 210,
+          "recovery": 310
+        },
+        "total": 490,
+        "cancel": 60,
+        "recovery": 180,
+        "follow": []
+      },
+      "release": [
+        "press C06 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 80,
+      "hitMs": [
+        160.0
+      ],
+      "noHitbox": false,
+      "deliveries": 6,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant"
+      ],
+      "status": "PASS"
+    },
+    "ss_formless_cut": {
+      "number": "C07",
+      "sourceId": "swordsman_formless_cut",
+      "name": "极·神剑术（无形斩）",
+      "alias": [
+        "无形斩"
+      ],
+      "input": "仅显式跨版本演练允许，地面按下无形斩，交叉两斩再合击。",
+      "start": {
+        "id": "ss_formless_cut",
+        "intent": "Cast",
+        "gesture": "cast",
+        "movement": "ground",
+        "crossClass": false,
+        "aboveCap": true,
+        "requiresStance": false,
+        "phases": {
+          "aim": 0,
+          "cross": 150,
+          "seal": 450,
+          "recovery": 690
+        },
+        "total": 920,
+        "cancel": 0,
+        "recovery": 230,
+        "follow": []
+      },
+      "release": [
+        "version95",
+        "press C07 cast",
+        "finish"
+      ],
+      "fixtureBinding": "probe-control",
+      "bindingStatus": "UNBOUND",
+      "referenceLevel": 95,
+      "hitMs": [
+        210.0,
+        330.0,
+        594.0
+      ],
+      "noHitbox": false,
+      "deliveries": 11,
+      "notApplicable": {
+        "self-guard": "本动作没有持守段；被挡和精挡来自受击目标。",
+        "window-cancel": "原末段窗口为 0。受击、禁用或演练强制终止仍有效。",
+        "native-break": "未声明主动破招权；只测外部探针开启后目标可打断与抗打断的结果。"
+      },
+      "cases": [
+        "release",
+        "unequipped",
+        "wrong-action",
+        "wrong-state",
+        "already-hurt",
+        "unbound",
+        "low-mp",
+        "hurt",
+        "abort",
+        "disable",
+        "pause",
+        "retry",
+        "independent",
+        "switch",
+        "window",
+        "miss",
+        "block",
+        "perfect",
+        "windup",
+        "armored",
+        "no-break-grant",
+        "dedup",
+        "interrupt-chain",
+        "qualification"
+      ],
+      "status": "PASS"
+    }
+  }
+}

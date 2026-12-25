@@ -1,0 +1,165 @@
+{
+  "skillId": "swordsman_li_gui",
+  "name": "里·鬼剑术",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "ready",
+      "anim": "li_gui_ready",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 2,
+      "id": "slash1",
+      "anim": "li_gui_slash1",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 3,
+      "id": "slash2",
+      "anim": "li_gui_slash2",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 4,
+      "id": "slash3",
+      "anim": "li_gui_slash3",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 5,
+      "id": "recovery",
+      "anim": "li_gui_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 120
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "sfx",
+      "ref": "blade.skill.windup.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "at": 0.8,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "at": 0.8,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "active": true,
+      "at": 0.8,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 66,
+      "sizeH": 46,
+      "offsetX": 35,
+      "offsetY": -28,
+      "damage": 0,
+      "hitstopMs": 35
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "at": 0.5,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "active": true,
+      "at": 0.5,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 3,
+      "active": true,
+      "at": 0.5,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 72,
+      "sizeH": 50,
+      "offsetX": 38,
+      "offsetY": -31,
+      "damage": 0,
+      "hitstopMs": 40
+    },
+    {
+      "segmentIndex": 4,
+      "index": 1,
+      "active": true,
+      "at": 0.6,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 4,
+      "index": 2,
+      "active": true,
+      "at": 0.6,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+      "segmentIndex": 4,
+      "index": 3,
+      "active": true,
+      "at": 0.6,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 84,
+      "sizeH": 54,
+      "offsetX": 43,
+      "offsetY": -29,
+      "damage": 0,
+      "hitstopMs": 55
+    }
+  ],
+  "resourceHook": "none",
+  "sources": [
+    "batch-flow-mid/candidates.csv",
+    "batch-flow-mid/timelines.csv",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "节奏占位；伤害为零，未定消耗和冷却。",
+    "动作名仅表示时长，位移与声光仅为候选钩子。"
+  ]
+}

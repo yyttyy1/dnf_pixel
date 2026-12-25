@@ -1,0 +1,34 @@
+{
+  "blender": "5.3.1",
+  "input": "D:\\dnf\\Assets\\Art\\Characters\\Swordsman\\IdleV2\\hero_idle_0.png",
+  "input_sha256": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+  "world_units": "1 world unit is calibrated to approximately 1 source logical pixel in vertical projection",
+  "rig_object": "SwordsmanRig • editable controls",
+  "bones": 34,
+  "deforming_bones": 19,
+  "ik_constraints": 4,
+  "objects": 76,
+  "glb_export": "exported",
+  "main_camera": {
+    "name": "CAM_GAME • calibrated orthographic",
+    "orthographic": 256.0,
+    "resolution": [
+      256,
+      192
+    ],
+    "camera_target_z": 88,
+    "horizontal_mirror_postprocess": true
+  },
+  "static_idle_dimensions_units": {
+    "floor_z": 0,
+    "crown_z": 116,
+    "head_center_z": 80
+  },
+  "notes": [
+    "Default single-hand sword grip matches IdleV2.",
+    "Elbow poles are parented under Spine; knee poles under Pelvis.",
+    "Foot IK targets are parented to ROOT, independent of pelvis.",
+    "The horizontal mirroring is a camera compensation to put +X forward on screen-right; mesh/pose are not mirrored.",
+    "This is a model/rig calibration study, not pixel art or Unity-integrated asset."
+  ]
+}

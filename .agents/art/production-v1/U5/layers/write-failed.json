@@ -1,0 +1,1501 @@
+{
+  "controls": [
+    {
+      "id": "move.up",
+      "rect": [
+        152,
+        150,
+        628,
+        194
+      ],
+      "focus": false
+    },
+    {
+      "id": "move.down",
+      "rect": [
+        152,
+        204,
+        628,
+        248
+      ],
+      "focus": false
+    },
+    {
+      "id": "move.left",
+      "rect": [
+        152,
+        258,
+        628,
+        302
+      ],
+      "focus": false
+    },
+    {
+      "id": "move.right",
+      "rect": [
+        152,
+        312,
+        628,
+        356
+      ],
+      "focus": false
+    },
+    {
+      "id": "combat.basic",
+      "rect": [
+        152,
+        366,
+        628,
+        410
+      ],
+      "focus": false
+    },
+    {
+      "id": "combat.jump",
+      "rect": [
+        152,
+        420,
+        628,
+        464
+      ],
+      "focus": false
+    },
+    {
+      "id": "combat.chase",
+      "rect": [
+        152,
+        474,
+        628,
+        518
+      ],
+      "focus": false
+    },
+    {
+      "id": "combat.break",
+      "rect": [
+        652,
+        150,
+        1128,
+        194
+      ],
+      "focus": false
+    },
+    {
+      "id": "combat.guard",
+      "rect": [
+        652,
+        204,
+        1128,
+        248
+      ],
+      "focus": false
+    },
+    {
+      "id": "world.interact",
+      "rect": [
+        652,
+        258,
+        1128,
+        302
+      ],
+      "focus": false
+    },
+    {
+      "id": "system.pause",
+      "rect": [
+        652,
+        312,
+        1128,
+        356
+      ],
+      "focus": false
+    },
+    {
+      "id": "system.retry",
+      "rect": [
+        652,
+        366,
+        1128,
+        410
+      ],
+      "focus": true
+    },
+    {
+      "id": "system.mute",
+      "rect": [
+        652,
+        420,
+        1128,
+        464
+      ],
+      "focus": false
+    },
+    {
+      "id": "system.save",
+      "rect": [
+        652,
+        474,
+        1128,
+        518
+      ],
+      "focus": false
+    },
+    {
+      "id": "restore",
+      "rect": [
+        152,
+        604,
+        356,
+        648
+      ],
+      "focus": false
+    },
+    {
+      "id": "close",
+      "rect": [
+        948,
+        604,
+        1128,
+        648
+      ],
+      "focus": false
+    }
+  ],
+  "parts": [
+    [
+      "panel",
+      120,
+      44,
+      1040,
+      632
+    ],
+    [
+      "keyboard",
+      152,
+      76,
+      null,
+      null
+    ],
+    [
+      "lock",
+      818,
+      84,
+      null,
+      null
+    ],
+    [
+      "button-normal",
+      152,
+      150,
+      476,
+      44
+    ],
+    [
+      "move",
+      168,
+      156,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      156,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      152,
+      204,
+      476,
+      44
+    ],
+    [
+      "move",
+      168,
+      210,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      210,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      152,
+      258,
+      476,
+      44
+    ],
+    [
+      "move",
+      168,
+      264,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      264,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      152,
+      312,
+      476,
+      44
+    ],
+    [
+      "move",
+      168,
+      318,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      318,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      152,
+      366,
+      476,
+      44
+    ],
+    [
+      "combat",
+      168,
+      372,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      372,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      152,
+      420,
+      476,
+      44
+    ],
+    [
+      "combat",
+      168,
+      426,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      426,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      152,
+      474,
+      476,
+      44
+    ],
+    [
+      "combat",
+      168,
+      480,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      484,
+      480,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      652,
+      150,
+      476,
+      44
+    ],
+    [
+      "combat",
+      668,
+      156,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      984,
+      156,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      652,
+      204,
+      476,
+      44
+    ],
+    [
+      "combat",
+      668,
+      210,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      984,
+      210,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      652,
+      258,
+      476,
+      44
+    ],
+    [
+      "interact",
+      668,
+      264,
+      null,
+      null
+    ],
+    [
+      "cap-empty",
+      984,
+      264,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      652,
+      312,
+      476,
+      44
+    ],
+    [
+      "system",
+      668,
+      318,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      984,
+      318,
+      128,
+      32
+    ],
+    [
+      "button-focus",
+      652,
+      366,
+      476,
+      44
+    ],
+    [
+      "focus",
+      648,
+      362,
+      484,
+      52
+    ],
+    [
+      "system",
+      668,
+      372,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      984,
+      372,
+      128,
+      32
+    ],
+    [
+      "selected",
+      956,
+      380,
+      null,
+      null
+    ],
+    [
+      "button-normal",
+      652,
+      420,
+      476,
+      44
+    ],
+    [
+      "system",
+      668,
+      426,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      984,
+      426,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      652,
+      474,
+      476,
+      44
+    ],
+    [
+      "system",
+      668,
+      480,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      984,
+      480,
+      128,
+      32
+    ],
+    [
+      "well",
+      152,
+      530,
+      976,
+      60
+    ],
+    [
+      "alert",
+      168,
+      544,
+      null,
+      null
+    ],
+    [
+      "button-normal",
+      152,
+      604,
+      204,
+      44
+    ],
+    [
+      "cap-normal",
+      716,
+      610,
+      60,
+      32
+    ],
+    [
+      "button-normal",
+      948,
+      604,
+      180,
+      44
+    ]
+  ],
+  "text": [
+    {
+      "text": "按键设置 · DNF 键位",
+      "box": [
+        216,
+        70,
+        636,
+        114
+      ],
+      "ink": [
+        216,
+        76,
+        522,
+        108
+      ],
+      "role": "title",
+      "color": "brass",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "text": "F/G/H 与 1–6 为后续槽位保留。",
+      "box": [
+        852,
+        80,
+        1128,
+        112
+      ],
+      "ink": [
+        866,
+        87,
+        1128,
+        105
+      ],
+      "role": "body",
+      "color": "muted",
+      "align": "right",
+      "bold": false
+    },
+    {
+      "text": "点击动作后按新键。录入时按 Esc 只取消本次录入。",
+      "box": [
+        216,
+        112,
+        1076,
+        136
+      ],
+      "ink": [
+        216,
+        116,
+        586,
+        132
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "移动",
+      "box": [
+        208,
+        150,
+        256,
+        194
+      ],
+      "ink": [
+        208,
+        163,
+        240,
+        179
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "向上移动",
+      "box": [
+        282,
+        150,
+        460,
+        194
+      ],
+      "ink": [
+        282,
+        163,
+        354,
+        181
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "↑",
+      "box": [
+        494,
+        154,
+        602,
+        186
+      ],
+      "ink": [
+        544,
+        163,
+        552,
+        177
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "移动",
+      "box": [
+        208,
+        204,
+        256,
+        248
+      ],
+      "ink": [
+        208,
+        217,
+        240,
+        233
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "向下移动",
+      "box": [
+        282,
+        204,
+        460,
+        248
+      ],
+      "ink": [
+        282,
+        217,
+        354,
+        235
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "↓",
+      "box": [
+        494,
+        208,
+        602,
+        240
+      ],
+      "ink": [
+        544,
+        217,
+        552,
+        231
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "移动",
+      "box": [
+        208,
+        258,
+        256,
+        302
+      ],
+      "ink": [
+        208,
+        271,
+        240,
+        287
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "向左移动",
+      "box": [
+        282,
+        258,
+        460,
+        302
+      ],
+      "ink": [
+        282,
+        271,
+        354,
+        289
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "←",
+      "box": [
+        494,
+        262,
+        602,
+        294
+      ],
+      "ink": [
+        540,
+        275,
+        556,
+        284
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "移动",
+      "box": [
+        208,
+        312,
+        256,
+        356
+      ],
+      "ink": [
+        208,
+        325,
+        240,
+        341
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "向右移动",
+      "box": [
+        282,
+        312,
+        460,
+        356
+      ],
+      "ink": [
+        282,
+        325,
+        354,
+        343
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "→",
+      "box": [
+        494,
+        316,
+        602,
+        348
+      ],
+      "ink": [
+        540,
+        329,
+        556,
+        338
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "战斗",
+      "box": [
+        208,
+        366,
+        256,
+        410
+      ],
+      "ink": [
+        208,
+        380,
+        240,
+        395
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "普通攻击",
+      "box": [
+        282,
+        366,
+        460,
+        410
+      ],
+      "ink": [
+        282,
+        378,
+        354,
+        396
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "左Shift",
+      "box": [
+        494,
+        370,
+        602,
+        402
+      ],
+      "ink": [
+        521,
+        378,
+        575,
+        395
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "战斗",
+      "box": [
+        208,
+        420,
+        256,
+        464
+      ],
+      "ink": [
+        208,
+        434,
+        240,
+        449
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "跳跃",
+      "box": [
+        282,
+        420,
+        460,
+        464
+      ],
+      "ink": [
+        282,
+        433,
+        318,
+        450
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "空格",
+      "box": [
+        494,
+        424,
+        602,
+        456
+      ],
+      "ink": [
+        532,
+        432,
+        564,
+        449
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "战斗",
+      "box": [
+        208,
+        474,
+        256,
+        518
+      ],
+      "ink": [
+        208,
+        488,
+        240,
+        503
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "追斩",
+      "box": [
+        282,
+        474,
+        460,
+        518
+      ],
+      "ink": [
+        282,
+        487,
+        318,
+        504
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "左Alt",
+      "box": [
+        494,
+        478,
+        602,
+        510
+      ],
+      "ink": [
+        528,
+        486,
+        568,
+        503
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "战斗",
+      "box": [
+        708,
+        150,
+        756,
+        194
+      ],
+      "ink": [
+        708,
+        164,
+        740,
+        179
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "破势",
+      "box": [
+        782,
+        150,
+        960,
+        194
+      ],
+      "ink": [
+        782,
+        163,
+        818,
+        180
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "PgUp",
+      "box": [
+        994,
+        154,
+        1102,
+        186
+      ],
+      "ink": [
+        1025,
+        164,
+        1070,
+        180
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "战斗",
+      "box": [
+        708,
+        204,
+        756,
+        248
+      ],
+      "ink": [
+        708,
+        218,
+        740,
+        233
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "回风守",
+      "box": [
+        782,
+        204,
+        960,
+        248
+      ],
+      "ink": [
+        782,
+        217,
+        836,
+        235
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "PgDn",
+      "box": [
+        994,
+        208,
+        1102,
+        240
+      ],
+      "ink": [
+        1025,
+        218,
+        1070,
+        234
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "通用",
+      "box": [
+        708,
+        258,
+        756,
+        302
+      ],
+      "ink": [
+        708,
+        272,
+        740,
+        287
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "拾取 / 交互",
+      "box": [
+        782,
+        258,
+        960,
+        302
+      ],
+      "ink": [
+        782,
+        271,
+        872,
+        289
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "未绑定",
+      "box": [
+        994,
+        264,
+        1102,
+        296
+      ],
+      "ink": [
+        1024,
+        272,
+        1072,
+        290
+      ],
+      "role": "small",
+      "color": "danger",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "系统",
+      "box": [
+        708,
+        312,
+        756,
+        356
+      ],
+      "ink": [
+        708,
+        326,
+        740,
+        341
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "暂停",
+      "box": [
+        782,
+        312,
+        960,
+        356
+      ],
+      "ink": [
+        782,
+        324,
+        818,
+        343
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "右Ctrl",
+      "box": [
+        994,
+        316,
+        1102,
+        348
+      ],
+      "ink": [
+        1025,
+        324,
+        1071,
+        341
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "系统",
+      "box": [
+        708,
+        366,
+        756,
+        410
+      ],
+      "ink": [
+        708,
+        380,
+        740,
+        395
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "重练当前房",
+      "box": [
+        782,
+        366,
+        960,
+        410
+      ],
+      "ink": [
+        782,
+        379,
+        872,
+        398
+      ],
+      "role": "button",
+      "color": "focus",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "text": "右Shift",
+      "box": [
+        994,
+        370,
+        1102,
+        402
+      ],
+      "ink": [
+        1021,
+        378,
+        1075,
+        395
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "系统",
+      "box": [
+        708,
+        420,
+        756,
+        464
+      ],
+      "ink": [
+        708,
+        434,
+        740,
+        449
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "音效开关",
+      "box": [
+        782,
+        420,
+        960,
+        464
+      ],
+      "ink": [
+        782,
+        432,
+        854,
+        450
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "退格",
+      "box": [
+        994,
+        424,
+        1102,
+        456
+      ],
+      "ink": [
+        1032,
+        432,
+        1064,
+        449
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "系统",
+      "box": [
+        708,
+        474,
+        756,
+        518
+      ],
+      "ink": [
+        708,
+        488,
+        740,
+        503
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "快速保存",
+      "box": [
+        782,
+        474,
+        960,
+        518
+      ],
+      "ink": [
+        782,
+        487,
+        854,
+        505
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "Enter",
+      "box": [
+        994,
+        478,
+        1102,
+        510
+      ],
+      "ink": [
+        1027,
+        488,
+        1069,
+        500
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "「重练当前房」已改为 右Shift；已覆盖「拾取 / 交互」，旧动作变为未绑定。",
+      "box": [
+        216,
+        536,
+        1106,
+        560
+      ],
+      "ink": [
+        216,
+        539,
+        769,
+        556
+      ],
+      "role": "small",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "键位已在本局生效，但本机配置写入失败：UnauthorizedAccessException",
+      "box": [
+        216,
+        560,
+        1106,
+        584
+      ],
+      "ink": [
+        216,
+        564,
+        748,
+        581
+      ],
+      "role": "small",
+      "color": "danger",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "恢复 DNF 默认",
+      "box": [
+        172,
+        604,
+        336,
+        648
+      ],
+      "ink": [
+        193,
+        617,
+        314,
+        634
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "Esc",
+      "box": [
+        726,
+        608,
+        766,
+        640
+      ],
+      "ink": [
+        733,
+        618,
+        759,
+        630
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "关闭设置",
+      "box": [
+        788,
+        604,
+        928,
+        648
+      ],
+      "ink": [
+        788,
+        618,
+        852,
+        634
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "关闭设置",
+      "box": [
+        968,
+        604,
+        1108,
+        648
+      ],
+      "ink": [
+        1002,
+        617,
+        1074,
+        635
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    }
+  ]
+}

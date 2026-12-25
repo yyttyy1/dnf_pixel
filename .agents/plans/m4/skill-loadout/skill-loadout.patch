@@ -1,0 +1,106 @@
+diff --git a/Assets/Scripts/Progression/ProfileModels.cs b/Assets/Scripts/Progression/ProfileModels.cs
+--- a/Assets/Scripts/Progression/ProfileModels.cs
++++ b/Assets/Scripts/Progression/ProfileModels.cs
+@@ -97,6 +97,7 @@
+         public int itemSequence;
+         public string activePresetId = "build_a";
+         public List<string> unlockedSkills = new List<string>();
++        public SkillLoadout skillLoadout { get; internal set; } = SkillLoadout.Empty;
+         public List<string> unlockedFeatures = new List<string>();
+         public List<ItemInstance> inventory = new List<ItemInstance>();
+         public List<MaterialStack> materials = new List<MaterialStack>();
+@@ -112,6 +113,7 @@
+                 classId = classId, level = level, experience = experience, gold = gold,
+                 seed = seed, encounterCounter = encounterCounter, itemSequence = itemSequence,
+                 activePresetId = activePresetId,
++                skillLoadout = skillLoadout,
+             };
+             copy.unlockedSkills.AddRange(unlockedSkills ?? new List<string>());
+             copy.unlockedFeatures.AddRange(unlockedFeatures ?? new List<string>());
+diff --git a/Assets/Scripts/Progression/ProfileCodec.cs b/Assets/Scripts/Progression/ProfileCodec.cs
+--- a/Assets/Scripts/Progression/ProfileCodec.cs
++++ b/Assets/Scripts/Progression/ProfileCodec.cs
+@@ -22,6 +22,7 @@
+                 + ",\"itemSequence\":" + SaveJson.Number(profile.itemSequence)
+                 + ",\"activePresetId\":" + SaveJson.Quote(profile.activePresetId)
+                 + ",\"skills\":" + Strings(profile.unlockedSkills)
++                + profile.skillLoadout.EncodeField()
+                 + ",\"features\":" + Strings(profile.unlockedFeatures)
+                 + ",\"claimedRewards\":" + Strings(profile.claimedRewards)
+                 + ",\"processedRequests\":" + Strings(profile.processedRequestIds)
+@@ -86,6 +87,7 @@
+                 activePresetId = RequiredString(root, "activePresetId"),
+             };
+             profile.unlockedSkills = RequiredStrings(root, "skills");
++            if (version >= 2) profile.skillLoadout = SkillLoadout.Decode(root);
+             profile.unlockedFeatures = RequiredStrings(root, "features");
+             profile.claimedRewards = RequiredStrings(root, "claimedRewards");
+             profile.processedRequestIds = RequiredStrings(root, "processedRequests");
+@@ -139,6 +141,8 @@
+                 profile.world == null)
+                 throw new ArgumentException("Missing profile collection");
+             Unique(profile.unlockedSkills, "skill");
++            if (profile.skillLoadout == null) throw new ArgumentException("Missing skill loadout");
++            profile.skillLoadout.Validate(profile.unlockedSkills.Contains);
+             Unique(profile.unlockedFeatures, "feature");
+             Unique(profile.claimedRewards, "claimed reward");
+             Unique(profile.processedRequestIds, "request");
+diff --git a/Assets/Scripts/Progression/ProgressionCatalog.cs b/Assets/Scripts/Progression/ProgressionCatalog.cs
+--- a/Assets/Scripts/Progression/ProgressionCatalog.cs
++++ b/Assets/Scripts/Progression/ProgressionCatalog.cs
+@@ -36,6 +36,8 @@
+             int threshold = Level(profile.level).expToNext;
+             if (profile.experience < 0 || (threshold == 0 ? profile.experience != 0 : profile.experience >= threshold))
+                 throw new ArgumentException($"Invalid experience at level {profile.level}");
++            if (profile.skillLoadout != SkillLoadout.Empty)
++                profile.skillLoadout.Validate(new CombatBuildFactory(this).Create(profile).HasUnlockedSkill);
+         }
+ 
+         public ItemDefinition Item(string id)
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -74,6 +74,21 @@
+ 
+         public CharacterLevelData LevelData => catalog.Level(Profile.level);
+         public CombatBuild CreateBuild() => buildFactory.Create(Profile);
++
++        internal int ActiveAdventures { get; set; }
++
++        // Only the session lifecycle controls the lock; a caller cannot pass a false combat flag.
++        public bool TrySetSkill(DnfPixel.Input.InputActionId action, string expected, string next, out string message)
++        {
++            return TryCommitAtomic(candidate => {
++                if (ActiveAdventures != 0) return "请先离开战斗再整备技能";
++                string error = candidate.skillLoadout.Change(action, expected, next, buildFactory.Create(candidate),
++                    out var changed);
++                if (error == null) candidate.skillLoadout = changed;
++                return error;
++            }, out message);
++        }
++
+         public int MaterialCount(string itemId)
+         {
+             foreach (var stack in Profile.materials) if (stack.itemId == itemId) return stack.quantity;
+diff --git a/Assets/Scripts/Progression/AdventureSession.cs b/Assets/Scripts/Progression/AdventureSession.cs
+--- a/Assets/Scripts/Progression/AdventureSession.cs
++++ b/Assets/Scripts/Progression/AdventureSession.cs
+@@ -20,7 +20,17 @@
+         private int pendingRoom, observedRoom;
+ 
+         public BattleSimulation Battle { get; private set; }
+-        public bool Active { get; private set; }
++        private bool active;
++        public bool Active
++        {
++            get => active;
++            private set
++            {
++                if (active == value) return;
++                progression.ActiveAdventures += value ? 1 : -1;
++                active = value;
++            }
++        }
+         public bool Completed { get; private set; }
+         public bool GateReached { get; private set; }
+         public bool RewardBlocked => roomRewardBlocked;

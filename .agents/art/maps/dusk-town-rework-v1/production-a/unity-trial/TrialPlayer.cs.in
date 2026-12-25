@@ -1,0 +1,216 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using DnfPixel.Adventure;
+using DnfPixel.Progression;
+using DnfPixel.World;
+using DnfPixel.Combat;
+using UnityEngine;
+
+// Disposable probe. No editing of the scene, no Place(), no changes to inventory/flags by hand.
+public sealed class TrialPlayer : MonoBehaviour
+{
+    static readonly string[] Args = Environment.GetCommandLineArgs();
+    public static string Folder => Args[Array.IndexOf(Args,"-trial-folder")+1];
+    public static bool Done;
+    public static readonly string[] Names = { "town_base", "town_bridge_open", "town_clock_stopped", "town_clock_ringing",
+        "town_lamp_gate_on", "town_lamps_all_on", "town_inn_open", "town_lamplighter_rescued" };
+    static readonly int[] Order = { -200,-190,-185,-184,-180,-179,-178,-177 };
+    const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
+    M3TownGame game;
+    TownWalkController walk;
+    Transform hero;
+    SpriteRenderer[] layers;
+    Camera cam;
+    int steps;
+    static Rect? promptDraw, labelDraw;
+    static string label;
+    static int callCount;
+    public static bool Record;
+    public static bool Observe(Rect rect, string text=null)
+    {
+        if (!Record) return false;
+        callCount++;
+        if (rect.width == 508 && rect.height == 46) promptDraw = rect;
+        if (rect.width == 476 && rect.height == 30) { labelDraw = rect; label = text; }
+        return true;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Install()
+    {
+        if (!Args.Contains("TrialEditor.Run") && !Args.Contains("-trial-player")) return;
+        if (!Args.Contains("-trial-folder") || !Args.Contains("-save-path") || !Args.Contains("-input-settings-path") ||
+            Args[Array.IndexOf(Args, "-save-path")+1] != Path.Combine(Folder, "save.json") ||
+            !Folder.Contains("town-unity-trial")) throw new Exception("isolation");
+        if (!Application.isEditor) Application.runInBackground = true;
+        new GameObject("Isolated DuskTown trial").AddComponent<TrialPlayer>();
+    }
+
+    static void Require(bool ok, string what)
+    {
+        if (!ok) throw new Exception("town probe: " + what);
+    }
+    T Member<T>(string name) => (T)typeof(M3TownGame).GetField(name,Private).GetValue(game);
+    void EnterBoss(bool clock)
+    {
+        string route = clock ? "bell_gate" : "sentry_route";
+        Require(game.OpenRoute(route) && game.Battle.Room == 2 && game.Session.WorldBoss &&
+            game.Battle.CurrentRoomName == "双阶段守门人" && game.Session.BellAvailable == clock, route);
+        if (clock) {
+            for (int i=0; i<2400 && !game.Battle.Enemies[0].IsWarning; i++) game.Session.Tick(default);
+            Require(game.Battle.Enemies[0].IsWarning && game.Session.UseBell(), "interrupt");
+        }
+        Require(!game.Session.UseBell(), "unexpected bell");
+        Debug.Log("TOWN_TRIAL route="+route+" room="+game.Battle.Room+" bellUses="+(clock ? 1 : 0));
+    }
+
+    void Along(bool depth, int target)
+    {
+        float current = depth ? walk.Y : walk.X;
+        int sign = Math.Sign(target-current);
+        for (int i=0; i<Mathf.RoundToInt(Math.Abs(target-current)); i++) {
+            walk.Tick(depth ? 0 : sign, depth ? sign : 0, 1000f / (112f * (depth ? .68f : 1)), false);
+            steps++;
+        }
+        Require(Math.Abs((depth ? walk.Y : walk.X)-target) < .002f, $"blocked en route to {target} from {current}: {walk.X},{walk.Y}");
+    }
+    void X(int end) => Along(false,end);
+    void Y(int end) => Along(true,end);
+    void Closed()
+    {
+        walk.Tick(-1,0,50,false);
+        Require(walk.X == 124,"broken bridge bypass");
+    }
+
+    void SaveCheck()
+    {
+        Require(game.SaveNow(),"save");
+        var service = new ProgressionService(Member<CombatConfig>("config"),new ProfileStorage(Path.Combine(Folder,"save.json")));
+        var other = new WorldService(service);
+        Require(game.World.State.landmarkChoice == other.State.landmarkChoice,"reopened choice");
+        foreach (string key in new[]{"town.bridge","town.clock","town.inn","town.lamp","town.lamp.gate","town.lamplighter"})
+            Require(game.World.Facility(key) == other.Facility(key),"reopened " + key);
+        Require(other.HasEvent(WorldService.HiddenEventId) == game.World.HasEvent(WorldService.HiddenEventId),"reopened event");
+    }
+
+    void MapPhoto(string id, int width)
+    {
+        int height = width*9/16;
+        var old = RenderTexture.active;
+        var target = RenderTexture.GetTemporary(width,height,24,RenderTextureFormat.ARGB32);
+        var photo = new Texture2D(width,height,TextureFormat.RGB24,false);
+        try {
+            cam.targetTexture = target;
+            cam.aspect = 16f/9;
+            typeof(M3TownGame).GetMethod("FitCamera",Private).Invoke(game,null);
+            Require(cam.orthographic && Mathf.Approximately(cam.orthographicSize,5.625f),"camera");
+            cam.Render();
+            RenderTexture.active = target;
+            photo.ReadPixels(new Rect(0,0,width,height),0,0);
+            photo.Apply();
+            File.WriteAllBytes(Path.Combine(Folder,id+"-"+width+".png"),photo.EncodeToPNG());
+        } finally {
+            cam.targetTexture = null;
+            cam.ResetAspect();
+            RenderTexture.active = old;
+            RenderTexture.ReleaseTemporary(target);
+            Destroy(photo);
+        }
+    }
+
+    IEnumerator Checkpoint(string id, string nearest, string mask="10100000", bool photo=false)
+    {
+        // Allow M3TownGame.Update to derive Nearby, the actual prompt and the hero transform.
+        yield return null;
+        string shown = string.Concat(layers.Select(r => r.enabled && r.gameObject.activeInHierarchy ? "1" : "0"));
+        string near = game.Nearby?.id ?? "-";
+        File.AppendAllText(Path.Combine(Folder,"walk.tsv"),string.Join("\t",id,walk.X,walk.Y,360-walk.Y,steps,near,
+            game.InteractionPrompt,game.World.State.landmarkChoice,shown,Time.frameCount)+"\n");
+        Require(shown == mask && near == nearest && (near == "-") == string.IsNullOrEmpty(game.InteractionPrompt), id+" "+near+" "+shown);
+        Require(Vector3.Distance(hero.position, new Vector3((walk.X-320)/32,(walk.Y-180)/32,0)) < .0001f, "hero " + id);
+        if (!Application.isEditor) {
+            if (photo || id.StartsWith("gate")) MapPhoto(id,Screen.width);
+            promptDraw = labelDraw = null;
+            label = "";
+            callCount = 0;
+            Record = true;
+            try { typeof(M3TownHud).GetMethod("DrawTownChrome",Private).Invoke(game.GetComponent<M3TownHud>(),null); }
+            finally { Record = false; }
+            File.AppendAllText(Path.Combine(Folder,"hud.tsv"),string.Join("\t",id,callCount,
+                promptDraw?.x,promptDraw?.y,promptDraw?.width,promptDraw?.height,labelDraw?.x,labelDraw?.y,label)+"\n");
+            Require(callCount >= 6 && label == game.InteractionPrompt && promptDraw.HasValue == (nearest != "-"), "HUD " + id);
+        } else if (photo) {
+            MapPhoto(id,640);
+            MapPhoto(id,1280);
+        }
+    }
+
+    IEnumerator WalkTown(string side, string mask)
+    {
+        Y(112); X(432); Y(180); yield return Checkpoint(side+"-storage","storage",mask);
+        Y(122); X(520); yield return Checkpoint(side+"-inn","inn",mask);
+        Y(86); X(562); yield return Checkpoint(side+"-cracked_wall","cracked_wall",mask);
+        X(601); Y(196); X(586); yield return Checkpoint(side+"-clock","clock",mask);
+        X(601); Y(86); X(432); Y(150); X(334); Y(211); yield return Checkpoint(side+"-workshop","workshop",mask);
+        Y(174); X(232); yield return Checkpoint(side+"-notice_board","notice_board",mask);
+        X(124); Y(150); X(118); Y(211); yield return Checkpoint(side+"-dojo","dojo",mask);
+        Y(150); X(124); Y(112);
+        if (side == "broken") Closed(); else { X(28); X(108); }
+        yield return Checkpoint(side+"-bridge","bridge",mask,true);
+        X(318); Y(74); yield return Checkpoint(side+"-gate","gate",mask);
+        Y(110); X(320);
+    }
+
+    IEnumerator Start()
+    {
+        yield return null;
+        game = FindObjectOfType<M3TownGame>();
+        Require(game != null && game.gameObject.scene.name == "DuskTown" && game.Mode == M3Mode.Town, "scene");
+        cam = game.GetComponent<Camera>();
+        walk = Member<TownWalkController>("walk");
+        hero = Member<Transform>("heroRoot");
+        layers = Member<GameObject>("worldRoot").GetComponentsInChildren<SpriteRenderer>(true)
+            .Where(r=>r.sortingOrder<0).OrderBy(r=>r.sortingOrder).ToArray();
+        Require(layers.Length == 8, "renderers");
+        for (int i=0;i<8;i++) Require(layers[i].sortingOrder == Order[i] && layers[i].sprite.name == Names[i] &&
+            layers[i].transform.position == Vector3.zero && layers[i].transform.lossyScale == Vector3.one,"renderer " + Names[i]);
+        File.WriteAllText(Path.Combine(Folder,"walk.tsv"),"id\tworldX\tworldY\tmapY\tsteps\tnear\tprompt\tchoice\tmask\tframe\n");
+        if (!Application.isEditor) File.WriteAllText(Path.Combine(Folder,"hud.tsv"),"id\tcommands\tx\ty\twidth\theight\ttextX\ttextY\ttext\n");
+        Debug.Log($"TOWN_TRIAL scene={game.gameObject.scene.name} Unity={Application.unityVersion} editor={Application.isEditor} platform={Application.platform} graphics={SystemInfo.graphicsDeviceType} size={Screen.width}x{Screen.height}");
+        Require(game.PlayerX == 320 && game.PlayerY == 110 && game.World.State.landmarkChoice == "unselected", "fresh profile");
+        yield return Checkpoint("town","gate",photo:true);
+        yield return WalkTown("broken","10100000");
+        X(318); Y(53); yield return Checkpoint("gate53","gate");
+        Y(52); yield return Checkpoint("gate52","gate");
+        X(320); Y(36); yield return Checkpoint("gate36","gate");
+        X(318); Y(34); yield return Checkpoint("gate34","-");
+        Y(112); X(124);
+        game.Service.GrantRoomClear(1,411,"trial-first");
+        game.ConfirmRepair(game.World.Interactable("bridge"));
+        Require(game.World.Repair("clock","trial-other").Code == WorldCode.ChoiceLocked,"bridge lock");
+        SaveCheck();
+        X(320); Y(110); yield return Checkpoint("bridge","gate","11100000",true);
+        yield return WalkTown("open","11100000");
+        EnterBoss(false);
+        Require(game.World.CompleteRoute("sentry_route","trial-clear",false).Ok,"route");
+        game.LeaveDungeon(); SaveCheck(); yield return Checkpoint("ordinary","gate","11101000",true);
+        game.DeleteSave();
+        game.Service.GrantRoomClear(1,411,"trial-second");
+        game.ConfirmRepair(game.World.Interactable("clock"));
+        Require(game.World.Repair("bridge","trial-other").Code == WorldCode.ChoiceLocked,"clock lock");
+        SaveCheck(); yield return Checkpoint("clock","gate","10010000",true);
+        Y(112); X(124); Closed(); X(320); Y(110);
+        EnterBoss(true);
+        Require(game.World.DiscoverHiddenEvent("trial-rescue").Ok,"rescue");
+        game.LeaveDungeon(); SaveCheck(); yield return Checkpoint("hidden","gate","10011101",true);
+        X(520); Y(86); X(562); yield return Checkpoint("no-clue","-","10011101");
+        X(520); Y(110); X(320); game.RestAtInn(); SaveCheck();
+        yield return Checkpoint("inn","gate","10011111",true);
+        Done=true;
+        Debug.Log("TOWN_TRIAL_PASS steps="+steps+" reloads=5");
+        if (!Application.isEditor) Application.Quit(0);
+    }
+}

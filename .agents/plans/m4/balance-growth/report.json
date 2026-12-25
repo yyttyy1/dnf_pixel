@@ -1,0 +1,2781 @@
+{
+  "baseline": {
+    "main": {
+      "actions": [
+        {
+          "actual": "C1-01",
+          "event": "clear:C1-01",
+          "keys": [
+            "c1_c01_clear"
+          ],
+          "level": 2,
+          "nominalXp": 60,
+          "startLevel": 1,
+          "xp": 60
+        },
+        {
+          "actual": null,
+          "event": "claim:patrol_report",
+          "keys": [
+            "c1_q01_patrol_report"
+          ],
+          "level": 3,
+          "nominalXp": 90,
+          "startLevel": 2,
+          "xp": 150
+        },
+        {
+          "actual": "C1-02",
+          "event": "clear:C1-02",
+          "keys": [
+            "c1_c02_clear"
+          ],
+          "level": 4,
+          "nominalXp": 120,
+          "startLevel": 3,
+          "xp": 270
+        },
+        {
+          "actual": null,
+          "event": "claim:slope_survey",
+          "keys": [
+            "c1_q02_slope_survey"
+          ],
+          "level": 5,
+          "nominalXp": 150,
+          "startLevel": 4,
+          "xp": 420
+        },
+        {
+          "actual": "C1-03",
+          "event": "clear:C1-03",
+          "keys": [
+            "c1_c03_clear"
+          ],
+          "level": 6,
+          "nominalXp": 190,
+          "startLevel": 5,
+          "xp": 610
+        },
+        {
+          "actual": null,
+          "event": "claim:tower_route",
+          "keys": [
+            "c1_q03_tower_route"
+          ],
+          "level": 7,
+          "nominalXp": 230,
+          "startLevel": 6,
+          "xp": 840
+        },
+        {
+          "actual": null,
+          "event": "claim:tower_briefing",
+          "keys": [
+            "c1_q04_tower_briefing"
+          ],
+          "level": 8,
+          "nominalXp": 340,
+          "startLevel": 7,
+          "xp": 1180
+        },
+        {
+          "actual": "C1-04",
+          "event": "clear:C1-04",
+          "keys": [
+            "c1_c04_boss"
+          ],
+          "level": 9,
+          "nominalXp": 280,
+          "startLevel": 8,
+          "xp": 1460
+        },
+        {
+          "actual": null,
+          "event": "claim:chapter_close",
+          "keys": [
+            "c1_q05_chapter_close"
+          ],
+          "level": 10,
+          "nominalXp": 420,
+          "startLevel": 9,
+          "xp": 1880
+        },
+        {
+          "actual": "C2-01",
+          "event": "clear:C2-01",
+          "keys": [
+            "c2_c01_clear"
+          ],
+          "level": 13,
+          "nominalXp": 1524,
+          "startLevel": 10,
+          "xp": 3404
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_signal",
+          "keys": [
+            "c2_q01_signal"
+          ],
+          "level": 15,
+          "nominalXp": 1056,
+          "startLevel": 13,
+          "xp": 4460
+        },
+        {
+          "actual": "C2-02",
+          "event": "clear:C2-02",
+          "keys": [
+            "c2_c02_clear"
+          ],
+          "level": 17,
+          "nominalXp": 1630,
+          "startLevel": 15,
+          "xp": 6090
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_dispatch",
+          "keys": [
+            "c2_q02_dispatch"
+          ],
+          "level": 20,
+          "nominalXp": 1162,
+          "startLevel": 17,
+          "xp": 7252
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_switch",
+          "keys": [
+            "c2_q03_switch"
+          ],
+          "level": 23,
+          "nominalXp": 1783,
+          "startLevel": 20,
+          "xp": 9035
+        },
+        {
+          "actual": "C2-03",
+          "event": "clear:C2-03",
+          "keys": [
+            "c2_c03_clear"
+          ],
+          "level": 26,
+          "nominalXp": 2240,
+          "startLevel": 23,
+          "xp": 11275
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_bell",
+          "keys": [
+            "c2_q04_bell"
+          ],
+          "level": 30,
+          "nominalXp": 2255,
+          "startLevel": 26,
+          "xp": 13530
+        },
+        {
+          "actual": "C2-04",
+          "event": "clear:C2-04",
+          "keys": [
+            "c2_c04_boss"
+          ],
+          "level": 34,
+          "nominalXp": 3100,
+          "startLevel": 30,
+          "xp": 16630
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_close",
+          "keys": [
+            "c2_q05_close"
+          ],
+          "level": 35,
+          "nominalXp": 413,
+          "startLevel": 34,
+          "xp": 17043
+        },
+        {
+          "actual": "C3-01",
+          "event": "clear:C3-01",
+          "keys": [
+            "c3_c01_clear"
+          ],
+          "level": 38,
+          "nominalXp": 2580,
+          "startLevel": 35,
+          "xp": 19623
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_tide",
+          "keys": [
+            "c3_q01_tide"
+          ],
+          "level": 40,
+          "nominalXp": 1200,
+          "startLevel": 38,
+          "xp": 20823
+        },
+        {
+          "actual": "C3-02",
+          "event": "clear:C3-02",
+          "keys": [
+            "c3_c02_clear"
+          ],
+          "level": 43,
+          "nominalXp": 3010,
+          "startLevel": 40,
+          "xp": 23833
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_sluice",
+          "keys": [
+            "c3_q02_sluice"
+          ],
+          "level": 46,
+          "nominalXp": 1901,
+          "startLevel": 43,
+          "xp": 25734
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_gate",
+          "keys": [
+            "c3_q03_gate"
+          ],
+          "level": 50,
+          "nominalXp": 3512,
+          "startLevel": 46,
+          "xp": 29246
+        },
+        {
+          "actual": "C3-03",
+          "event": "clear:C3-03",
+          "keys": [
+            "c3_c03_clear"
+          ],
+          "level": 54,
+          "nominalXp": 4100,
+          "startLevel": 50,
+          "xp": 33346
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_record",
+          "keys": [
+            "c3_q04_record"
+          ],
+          "level": 58,
+          "nominalXp": 3523,
+          "startLevel": 54,
+          "xp": 36869
+        },
+        {
+          "actual": "C3-04",
+          "event": "clear:C3-04",
+          "keys": [
+            "c3_c04_boss"
+          ],
+          "level": 63,
+          "nominalXp": 5900,
+          "startLevel": 58,
+          "xp": 42769
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_close",
+          "keys": [
+            "c3_q05_close"
+          ],
+          "level": 65,
+          "nominalXp": 1467,
+          "startLevel": 63,
+          "xp": 44236
+        },
+        {
+          "actual": "C4-01",
+          "event": "clear:C4-01",
+          "keys": [
+            "c4_c01_clear"
+          ],
+          "level": 67,
+          "nominalXp": 3100,
+          "startLevel": 65,
+          "xp": 47336
+        },
+        {
+          "actual": null,
+          "event": "claim:court_dial",
+          "keys": [
+            "c4_q01_dial"
+          ],
+          "level": 70,
+          "nominalXp": 2581,
+          "startLevel": 67,
+          "xp": 49917
+        },
+        {
+          "actual": "C4-02",
+          "event": "clear:C4-02",
+          "keys": [
+            "c4_c02_clear"
+          ],
+          "level": 72,
+          "nominalXp": 3500,
+          "startLevel": 70,
+          "xp": 53417
+        },
+        {
+          "actual": null,
+          "event": "claim:court_prism",
+          "keys": [
+            "c4_q02_prism"
+          ],
+          "level": 76,
+          "nominalXp": 3800,
+          "startLevel": 72,
+          "xp": 57217
+        },
+        {
+          "actual": null,
+          "event": "claim:court_beam",
+          "keys": [
+            "c4_q03_beam"
+          ],
+          "level": 80,
+          "nominalXp": 5171,
+          "startLevel": 76,
+          "xp": 62388
+        },
+        {
+          "actual": "C4-03",
+          "event": "clear:C4-03",
+          "keys": [
+            "c4_c03_clear"
+          ],
+          "level": 83,
+          "nominalXp": 4500,
+          "startLevel": 80,
+          "xp": 66888
+        },
+        {
+          "actual": null,
+          "event": "claim:court_map",
+          "keys": [
+            "c4_q04_map"
+          ],
+          "level": 84,
+          "nominalXp": 924,
+          "startLevel": 83,
+          "xp": 67812
+        },
+        {
+          "actual": "C4-04",
+          "event": "clear:C4-04",
+          "keys": [
+            "c4_c04_boss"
+          ],
+          "level": 88,
+          "nominalXp": 7080,
+          "startLevel": 84,
+          "xp": 74892
+        },
+        {
+          "actual": null,
+          "event": "claim:court_close",
+          "keys": [
+            "c4_q05_close"
+          ],
+          "level": 90,
+          "nominalXp": 1541,
+          "startLevel": 88,
+          "xp": 76433
+        }
+      ],
+      "bands": {
+        "10": {
+          "actionable": [
+            {
+              "id": "reckless_boots",
+              "kind": "unique_effect",
+              "level": 2,
+              "point": "clear:C1-01",
+              "slot": "boots"
+            },
+            {
+              "id": "tempered_blade",
+              "kind": "unique_effect",
+              "level": 3,
+              "point": "claim:patrol_report",
+              "slot": "weapon"
+            },
+            {
+              "id": "watchman_blade",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "weapon"
+            },
+            {
+              "id": "gatebreaker_edge",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "weapon"
+            },
+            {
+              "id": "echo_charm",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "necklace"
+            },
+            {
+              "id": "duelist_charm",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "necklace"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "ashguard_mail",
+              "kind": "gear",
+              "level": 5,
+              "point": "claim:slope_survey",
+              "slot": "top"
+            },
+            {
+              "id": "windstep_boots",
+              "kind": "gear",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "boots"
+            }
+          ]
+        },
+        "20": {
+          "actionable": [
+            {
+              "id": "swordsman_whirlwind",
+              "kind": "skill",
+              "level": 20,
+              "point": "claim:mine_dispatch"
+            },
+            {
+              "id": "claim:mine_switch",
+              "kind": "route",
+              "level": 20,
+              "point": "claim:mine_switch"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "pit_shoulders",
+              "kind": "gear",
+              "level": 13,
+              "point": "clear:C2-01",
+              "slot": "shoulder"
+            },
+            {
+              "id": "rail_trousers",
+              "kind": "gear",
+              "level": 13,
+              "point": "clear:C2-01",
+              "slot": "bottom"
+            },
+            {
+              "id": "signal_belt",
+              "kind": "gear",
+              "level": 20,
+              "point": "claim:mine_dispatch",
+              "slot": "belt"
+            }
+          ]
+        },
+        "30": {
+          "actionable": [
+            {
+              "id": "pulley_bracelet",
+              "kind": "unique_effect",
+              "level": 30,
+              "point": "claim:mine_bell",
+              "slot": "bracelet"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "rail_shoulders",
+              "kind": "gear",
+              "level": 30,
+              "point": "claim:mine_bell",
+              "slot": "shoulder"
+            }
+          ]
+        },
+        "40": {
+          "actionable": [
+            {
+              "id": "swordsman_parry",
+              "kind": "skill",
+              "level": 40,
+              "point": "claim:rift_tide"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "50": {
+          "actionable": [
+            {
+              "id": "claim:rift_gate",
+              "kind": "route",
+              "level": 46,
+              "point": "claim:rift_gate"
+            },
+            {
+              "id": "tide_ring",
+              "kind": "unique_effect",
+              "level": 50,
+              "point": "claim:rift_gate",
+              "slot": "ring"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "60": {
+          "actionable": [],
+          "gearOrStat": [
+            {
+              "id": "rift_temper",
+              "kind": "upgrade",
+              "level": 54,
+              "point": "clear:C3-03"
+            }
+          ]
+        },
+        "70": {
+          "actionable": [
+            {
+              "id": "swordsman_skyfall",
+              "kind": "skill",
+              "level": 63,
+              "point": "clear:C3-04"
+            },
+            {
+              "id": "dial_compass",
+              "kind": "unique_effect",
+              "level": 70,
+              "point": "claim:court_dial",
+              "slot": "sub_equipment"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "80": {
+          "actionable": [
+            {
+              "id": "reflection_stone",
+              "kind": "unique_effect",
+              "level": 72,
+              "point": "clear:C4-02",
+              "slot": "magic_stone"
+            },
+            {
+              "id": "swordsman_edge_storm",
+              "kind": "skill",
+              "level": 80,
+              "point": "claim:court_beam"
+            },
+            {
+              "id": "claim:court_beam",
+              "kind": "route",
+              "level": 76,
+              "point": "claim:court_beam"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "90": {
+          "actionable": [
+            {
+              "id": "moon_earring",
+              "kind": "unique_effect",
+              "level": 88,
+              "point": "clear:C4-04",
+              "slot": "earring"
+            },
+            {
+              "id": "ENDGAME_TRIAL",
+              "kind": "activity",
+              "level": 90,
+              "point": "enter:ENDGAME_TRIAL"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "moon_temper",
+              "kind": "upgrade",
+              "level": 83,
+              "point": "clear:C4-03"
+            }
+          ]
+        }
+      },
+      "closed": {
+        "1": {
+          "gross": 1880,
+          "level": 10,
+          "xp": 1880
+        },
+        "2": {
+          "gross": 17043,
+          "level": 35,
+          "xp": 17043
+        },
+        "3": {
+          "gross": 44236,
+          "level": 65,
+          "xp": 44236
+        },
+        "4": {
+          "gross": 76433,
+          "level": 90,
+          "xp": 76433
+        }
+      },
+      "emptyBands": [
+        60
+      ],
+      "equipmentWithoutOptional": 18,
+      "gates": [
+        {
+          "level": 1,
+          "node": "C1-01",
+          "required": 1,
+          "xp": 0
+        },
+        {
+          "level": 3,
+          "node": "C1-02",
+          "required": 2,
+          "xp": 150
+        },
+        {
+          "level": 5,
+          "node": "C1-03",
+          "required": 4,
+          "xp": 420
+        },
+        {
+          "level": 8,
+          "node": "C1-04",
+          "required": 6,
+          "xp": 1180
+        },
+        {
+          "level": 10,
+          "node": "C2-01",
+          "required": 10,
+          "xp": 1880
+        },
+        {
+          "level": 15,
+          "node": "C2-02",
+          "required": 15,
+          "xp": 4460
+        },
+        {
+          "level": 20,
+          "node": "C2-A",
+          "required": 20,
+          "xp": 7252
+        },
+        {
+          "level": 23,
+          "node": "C2-03",
+          "required": 23,
+          "xp": 9035
+        },
+        {
+          "level": 30,
+          "node": "C2-04",
+          "required": 30,
+          "xp": 13530
+        },
+        {
+          "level": 35,
+          "node": "C3-01",
+          "required": 35,
+          "xp": 17043
+        },
+        {
+          "level": 40,
+          "node": "C3-02",
+          "required": 40,
+          "xp": 20823
+        },
+        {
+          "level": 46,
+          "node": "C3-A",
+          "required": 46,
+          "xp": 25734
+        },
+        {
+          "level": 50,
+          "node": "C3-03",
+          "required": 50,
+          "xp": 29246
+        },
+        {
+          "level": 58,
+          "node": "C3-04",
+          "required": 58,
+          "xp": 36869
+        },
+        {
+          "level": 65,
+          "node": "C4-01",
+          "required": 65,
+          "xp": 44236
+        },
+        {
+          "level": 70,
+          "node": "C4-02",
+          "required": 70,
+          "xp": 49917
+        },
+        {
+          "level": 76,
+          "node": "C4-A",
+          "required": 76,
+          "xp": 57217
+        },
+        {
+          "level": 80,
+          "node": "C4-03",
+          "required": 80,
+          "xp": 62388
+        },
+        {
+          "level": 84,
+          "node": "C4-04",
+          "required": 84,
+          "xp": 67812
+        },
+        {
+          "level": 90,
+          "node": "ENDGAME_TRIAL",
+          "required": 90,
+          "xp": 76433
+        }
+      ],
+      "hidden": [],
+      "learned": {
+        "swordsman_basic_attack": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_break": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_chase": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_edge_storm": {
+          "atLevel": 80,
+          "awardTotal": 62388,
+          "event": "claim:court_beam",
+          "level": 80,
+          "threshold": 62388
+        },
+        "swordsman_guard": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_parry": {
+          "atLevel": 40,
+          "awardTotal": 20823,
+          "event": "claim:rift_tide",
+          "level": 40,
+          "threshold": 20823
+        },
+        "swordsman_skyfall": {
+          "atLevel": 63,
+          "awardTotal": 42769,
+          "event": "clear:C3-04",
+          "level": 60,
+          "threshold": 38906
+        },
+        "swordsman_whirlwind": {
+          "atLevel": 20,
+          "awardTotal": 7252,
+          "event": "claim:mine_dispatch",
+          "level": 20,
+          "threshold": 7252
+        }
+      },
+      "longestAnyRewardLevelGap": 9,
+      "longestChoiceGapActionLevels": [
+        [
+          54,
+          58
+        ]
+      ],
+      "longestChoiceGapSpans": [
+        [
+          51,
+          62
+        ]
+      ],
+      "longestChoiceLevelGap": 12,
+      "nominalEndXP": 76433,
+      "realFights": 16,
+      "route": [
+        "standard",
+        "AAA"
+      ],
+      "trials": {
+        "level": 90,
+        "node": "ENDGAME_TRIAL",
+        "required": 90,
+        "xp": 76433
+      },
+      "unspent": {
+        "ash_wood": 5,
+        "bell_cord": 1,
+        "gate_shard": 1,
+        "iron_ore": 6
+      },
+      "worstCaseBag": 22
+    },
+    "shortcut": {
+      "actions": [
+        {
+          "actual": "C1-01",
+          "event": "clear:C1-01",
+          "keys": [
+            "c1_c01_clear"
+          ],
+          "level": 2,
+          "nominalXp": 60,
+          "startLevel": 1,
+          "xp": 60
+        },
+        {
+          "actual": null,
+          "event": "claim:patrol_report",
+          "keys": [
+            "c1_q01_patrol_report"
+          ],
+          "level": 3,
+          "nominalXp": 90,
+          "startLevel": 2,
+          "xp": 150
+        },
+        {
+          "actual": null,
+          "event": "claim:route_survey",
+          "keys": [
+            "c1_c02_clear",
+            "c1_q02_slope_survey",
+            "c1_c03_clear",
+            "c1_q03_tower_route"
+          ],
+          "level": 7,
+          "nominalXp": 690,
+          "startLevel": 3,
+          "xp": 840
+        },
+        {
+          "actual": null,
+          "event": "claim:tower_briefing",
+          "keys": [
+            "c1_q04_tower_briefing"
+          ],
+          "level": 8,
+          "nominalXp": 340,
+          "startLevel": 7,
+          "xp": 1180
+        },
+        {
+          "actual": "C1-04",
+          "event": "clear:C1-04",
+          "keys": [
+            "c1_c04_boss"
+          ],
+          "level": 9,
+          "nominalXp": 280,
+          "startLevel": 8,
+          "xp": 1460
+        },
+        {
+          "actual": null,
+          "event": "claim:chapter_close",
+          "keys": [
+            "c1_q05_chapter_close"
+          ],
+          "level": 10,
+          "nominalXp": 420,
+          "startLevel": 9,
+          "xp": 1880
+        },
+        {
+          "actual": "C2-01",
+          "event": "clear:C2-01",
+          "keys": [
+            "c2_c01_clear"
+          ],
+          "level": 13,
+          "nominalXp": 1524,
+          "startLevel": 10,
+          "xp": 3404
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_signal",
+          "keys": [
+            "c2_q01_signal"
+          ],
+          "level": 15,
+          "nominalXp": 1056,
+          "startLevel": 13,
+          "xp": 4460
+        },
+        {
+          "actual": "C2-02",
+          "event": "clear:C2-02",
+          "keys": [
+            "c2_c02_clear"
+          ],
+          "level": 17,
+          "nominalXp": 1630,
+          "startLevel": 15,
+          "xp": 6090
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_dispatch",
+          "keys": [
+            "c2_q02_dispatch"
+          ],
+          "level": 20,
+          "nominalXp": 1162,
+          "startLevel": 17,
+          "xp": 7252
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_switch",
+          "keys": [
+            "c2_q03_switch"
+          ],
+          "level": 23,
+          "nominalXp": 1783,
+          "startLevel": 20,
+          "xp": 9035
+        },
+        {
+          "actual": "C2-03",
+          "event": "clear:C2-03",
+          "keys": [
+            "c2_c03_clear"
+          ],
+          "level": 26,
+          "nominalXp": 2240,
+          "startLevel": 23,
+          "xp": 11275
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_bell",
+          "keys": [
+            "c2_q04_bell"
+          ],
+          "level": 30,
+          "nominalXp": 2255,
+          "startLevel": 26,
+          "xp": 13530
+        },
+        {
+          "actual": "C2-04",
+          "event": "clear:C2-04",
+          "keys": [
+            "c2_c04_boss"
+          ],
+          "level": 34,
+          "nominalXp": 3100,
+          "startLevel": 30,
+          "xp": 16630
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_close",
+          "keys": [
+            "c2_q05_close"
+          ],
+          "level": 35,
+          "nominalXp": 413,
+          "startLevel": 34,
+          "xp": 17043
+        },
+        {
+          "actual": "C3-01",
+          "event": "clear:C3-01",
+          "keys": [
+            "c3_c01_clear"
+          ],
+          "level": 38,
+          "nominalXp": 2580,
+          "startLevel": 35,
+          "xp": 19623
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_tide",
+          "keys": [
+            "c3_q01_tide"
+          ],
+          "level": 40,
+          "nominalXp": 1200,
+          "startLevel": 38,
+          "xp": 20823
+        },
+        {
+          "actual": "C3-02",
+          "event": "clear:C3-02",
+          "keys": [
+            "c3_c02_clear"
+          ],
+          "level": 43,
+          "nominalXp": 3010,
+          "startLevel": 40,
+          "xp": 23833
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_sluice",
+          "keys": [
+            "c3_q02_sluice"
+          ],
+          "level": 46,
+          "nominalXp": 1901,
+          "startLevel": 43,
+          "xp": 25734
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_gate",
+          "keys": [
+            "c3_q03_gate"
+          ],
+          "level": 50,
+          "nominalXp": 3512,
+          "startLevel": 46,
+          "xp": 29246
+        },
+        {
+          "actual": "C3-03",
+          "event": "clear:C3-03",
+          "keys": [
+            "c3_c03_clear"
+          ],
+          "level": 54,
+          "nominalXp": 4100,
+          "startLevel": 50,
+          "xp": 33346
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_record",
+          "keys": [
+            "c3_q04_record"
+          ],
+          "level": 58,
+          "nominalXp": 3523,
+          "startLevel": 54,
+          "xp": 36869
+        },
+        {
+          "actual": "C3-04",
+          "event": "clear:C3-04",
+          "keys": [
+            "c3_c04_boss"
+          ],
+          "level": 63,
+          "nominalXp": 5900,
+          "startLevel": 58,
+          "xp": 42769
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_close",
+          "keys": [
+            "c3_q05_close"
+          ],
+          "level": 65,
+          "nominalXp": 1467,
+          "startLevel": 63,
+          "xp": 44236
+        },
+        {
+          "actual": "C4-01",
+          "event": "clear:C4-01",
+          "keys": [
+            "c4_c01_clear"
+          ],
+          "level": 67,
+          "nominalXp": 3100,
+          "startLevel": 65,
+          "xp": 47336
+        },
+        {
+          "actual": null,
+          "event": "claim:court_dial",
+          "keys": [
+            "c4_q01_dial"
+          ],
+          "level": 70,
+          "nominalXp": 2581,
+          "startLevel": 67,
+          "xp": 49917
+        },
+        {
+          "actual": "C4-02",
+          "event": "clear:C4-02",
+          "keys": [
+            "c4_c02_clear"
+          ],
+          "level": 72,
+          "nominalXp": 3500,
+          "startLevel": 70,
+          "xp": 53417
+        },
+        {
+          "actual": null,
+          "event": "claim:court_prism",
+          "keys": [
+            "c4_q02_prism"
+          ],
+          "level": 76,
+          "nominalXp": 3800,
+          "startLevel": 72,
+          "xp": 57217
+        },
+        {
+          "actual": null,
+          "event": "claim:court_beam",
+          "keys": [
+            "c4_q03_beam"
+          ],
+          "level": 80,
+          "nominalXp": 5171,
+          "startLevel": 76,
+          "xp": 62388
+        },
+        {
+          "actual": "C4-03",
+          "event": "clear:C4-03",
+          "keys": [
+            "c4_c03_clear"
+          ],
+          "level": 83,
+          "nominalXp": 4500,
+          "startLevel": 80,
+          "xp": 66888
+        },
+        {
+          "actual": null,
+          "event": "claim:court_map",
+          "keys": [
+            "c4_q04_map"
+          ],
+          "level": 84,
+          "nominalXp": 924,
+          "startLevel": 83,
+          "xp": 67812
+        },
+        {
+          "actual": "C4-04",
+          "event": "clear:C4-04",
+          "keys": [
+            "c4_c04_boss"
+          ],
+          "level": 88,
+          "nominalXp": 7080,
+          "startLevel": 84,
+          "xp": 74892
+        },
+        {
+          "actual": null,
+          "event": "claim:court_close",
+          "keys": [
+            "c4_q05_close"
+          ],
+          "level": 90,
+          "nominalXp": 1541,
+          "startLevel": 88,
+          "xp": 76433
+        }
+      ],
+      "bands": {
+        "10": {
+          "actionable": [
+            {
+              "id": "reckless_boots",
+              "kind": "unique_effect",
+              "level": 2,
+              "point": "clear:C1-01",
+              "slot": "boots"
+            },
+            {
+              "id": "tempered_blade",
+              "kind": "unique_effect",
+              "level": 3,
+              "point": "claim:patrol_report",
+              "slot": "weapon"
+            },
+            {
+              "id": "repair:bridge",
+              "kind": "route",
+              "level": 3,
+              "point": "repair:bridge"
+            },
+            {
+              "id": "watchman_blade",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "weapon"
+            },
+            {
+              "id": "gatebreaker_edge",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "weapon"
+            },
+            {
+              "id": "echo_charm",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "necklace"
+            },
+            {
+              "id": "duelist_charm",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "necklace"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "ashguard_mail",
+              "kind": "gear",
+              "level": 7,
+              "point": "claim:route_survey",
+              "slot": "top"
+            },
+            {
+              "id": "windstep_boots",
+              "kind": "gear",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "boots"
+            }
+          ]
+        },
+        "20": {
+          "actionable": [
+            {
+              "id": "swordsman_whirlwind",
+              "kind": "skill",
+              "level": 20,
+              "point": "claim:mine_dispatch"
+            },
+            {
+              "id": "claim:mine_switch",
+              "kind": "route",
+              "level": 20,
+              "point": "claim:mine_switch"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "pit_shoulders",
+              "kind": "gear",
+              "level": 13,
+              "point": "clear:C2-01",
+              "slot": "shoulder"
+            },
+            {
+              "id": "rail_trousers",
+              "kind": "gear",
+              "level": 13,
+              "point": "clear:C2-01",
+              "slot": "bottom"
+            },
+            {
+              "id": "signal_belt",
+              "kind": "gear",
+              "level": 20,
+              "point": "claim:mine_dispatch",
+              "slot": "belt"
+            }
+          ]
+        },
+        "30": {
+          "actionable": [
+            {
+              "id": "pulley_bracelet",
+              "kind": "unique_effect",
+              "level": 30,
+              "point": "claim:mine_bell",
+              "slot": "bracelet"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "rail_shoulders",
+              "kind": "gear",
+              "level": 30,
+              "point": "claim:mine_bell",
+              "slot": "shoulder"
+            }
+          ]
+        },
+        "40": {
+          "actionable": [
+            {
+              "id": "swordsman_parry",
+              "kind": "skill",
+              "level": 40,
+              "point": "claim:rift_tide"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "50": {
+          "actionable": [
+            {
+              "id": "claim:rift_gate",
+              "kind": "route",
+              "level": 46,
+              "point": "claim:rift_gate"
+            },
+            {
+              "id": "tide_ring",
+              "kind": "unique_effect",
+              "level": 50,
+              "point": "claim:rift_gate",
+              "slot": "ring"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "60": {
+          "actionable": [],
+          "gearOrStat": [
+            {
+              "id": "rift_temper",
+              "kind": "upgrade",
+              "level": 54,
+              "point": "clear:C3-03"
+            }
+          ]
+        },
+        "70": {
+          "actionable": [
+            {
+              "id": "swordsman_skyfall",
+              "kind": "skill",
+              "level": 63,
+              "point": "clear:C3-04"
+            },
+            {
+              "id": "dial_compass",
+              "kind": "unique_effect",
+              "level": 70,
+              "point": "claim:court_dial",
+              "slot": "sub_equipment"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "80": {
+          "actionable": [
+            {
+              "id": "reflection_stone",
+              "kind": "unique_effect",
+              "level": 72,
+              "point": "clear:C4-02",
+              "slot": "magic_stone"
+            },
+            {
+              "id": "swordsman_edge_storm",
+              "kind": "skill",
+              "level": 80,
+              "point": "claim:court_beam"
+            },
+            {
+              "id": "claim:court_beam",
+              "kind": "route",
+              "level": 76,
+              "point": "claim:court_beam"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "90": {
+          "actionable": [
+            {
+              "id": "moon_earring",
+              "kind": "unique_effect",
+              "level": 88,
+              "point": "clear:C4-04",
+              "slot": "earring"
+            },
+            {
+              "id": "ENDGAME_TRIAL",
+              "kind": "activity",
+              "level": 90,
+              "point": "enter:ENDGAME_TRIAL"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "moon_temper",
+              "kind": "upgrade",
+              "level": 83,
+              "point": "clear:C4-03"
+            }
+          ]
+        }
+      },
+      "closed": {
+        "1": {
+          "gross": 1880,
+          "level": 10,
+          "xp": 1880
+        },
+        "2": {
+          "gross": 17043,
+          "level": 35,
+          "xp": 17043
+        },
+        "3": {
+          "gross": 44236,
+          "level": 65,
+          "xp": 44236
+        },
+        "4": {
+          "gross": 76433,
+          "level": 90,
+          "xp": 76433
+        }
+      },
+      "emptyBands": [
+        60
+      ],
+      "equipmentWithoutOptional": 18,
+      "gates": [
+        {
+          "level": 1,
+          "node": "C1-01",
+          "required": 1,
+          "xp": 0
+        },
+        {
+          "level": 8,
+          "node": "C1-04",
+          "required": 6,
+          "xp": 1180
+        },
+        {
+          "level": 10,
+          "node": "C2-01",
+          "required": 10,
+          "xp": 1880
+        },
+        {
+          "level": 15,
+          "node": "C2-02",
+          "required": 15,
+          "xp": 4460
+        },
+        {
+          "level": 20,
+          "node": "C2-B",
+          "required": 20,
+          "xp": 7252
+        },
+        {
+          "level": 23,
+          "node": "C2-03",
+          "required": 23,
+          "xp": 9035
+        },
+        {
+          "level": 30,
+          "node": "C2-04",
+          "required": 30,
+          "xp": 13530
+        },
+        {
+          "level": 35,
+          "node": "C3-01",
+          "required": 35,
+          "xp": 17043
+        },
+        {
+          "level": 40,
+          "node": "C3-02",
+          "required": 40,
+          "xp": 20823
+        },
+        {
+          "level": 46,
+          "node": "C3-B",
+          "required": 46,
+          "xp": 25734
+        },
+        {
+          "level": 50,
+          "node": "C3-03",
+          "required": 50,
+          "xp": 29246
+        },
+        {
+          "level": 58,
+          "node": "C3-04",
+          "required": 58,
+          "xp": 36869
+        },
+        {
+          "level": 65,
+          "node": "C4-01",
+          "required": 65,
+          "xp": 44236
+        },
+        {
+          "level": 70,
+          "node": "C4-02",
+          "required": 70,
+          "xp": 49917
+        },
+        {
+          "level": 76,
+          "node": "C4-B",
+          "required": 76,
+          "xp": 57217
+        },
+        {
+          "level": 80,
+          "node": "C4-03",
+          "required": 80,
+          "xp": 62388
+        },
+        {
+          "level": 84,
+          "node": "C4-04",
+          "required": 84,
+          "xp": 67812
+        },
+        {
+          "level": 90,
+          "node": "ENDGAME_TRIAL",
+          "required": 90,
+          "xp": 76433
+        }
+      ],
+      "hidden": [],
+      "learned": {
+        "swordsman_basic_attack": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_break": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_chase": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_edge_storm": {
+          "atLevel": 80,
+          "awardTotal": 62388,
+          "event": "claim:court_beam",
+          "level": 80,
+          "threshold": 62388
+        },
+        "swordsman_guard": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_parry": {
+          "atLevel": 40,
+          "awardTotal": 20823,
+          "event": "claim:rift_tide",
+          "level": 40,
+          "threshold": 20823
+        },
+        "swordsman_skyfall": {
+          "atLevel": 63,
+          "awardTotal": 42769,
+          "event": "clear:C3-04",
+          "level": 60,
+          "threshold": 38906
+        },
+        "swordsman_whirlwind": {
+          "atLevel": 20,
+          "awardTotal": 7252,
+          "event": "claim:mine_dispatch",
+          "level": 20,
+          "threshold": 7252
+        }
+      },
+      "longestAnyRewardLevelGap": 9,
+      "longestChoiceGapActionLevels": [
+        [
+          54,
+          58
+        ]
+      ],
+      "longestChoiceGapSpans": [
+        [
+          51,
+          62
+        ]
+      ],
+      "longestChoiceLevelGap": 12,
+      "nominalEndXP": 76433,
+      "realFights": 14,
+      "route": [
+        "bridge",
+        "BBB"
+      ],
+      "trials": {
+        "level": 90,
+        "node": "ENDGAME_TRIAL",
+        "required": 90,
+        "xp": 76433
+      },
+      "unspent": {
+        "ash_wood": 2,
+        "gate_shard": 1,
+        "iron_ore": 5
+      },
+      "worstCaseBag": 20
+    },
+    "side": {
+      "actions": [
+        {
+          "actual": "C1-01",
+          "event": "clear:C1-01",
+          "keys": [
+            "c1_c01_clear"
+          ],
+          "level": 2,
+          "nominalXp": 60,
+          "startLevel": 1,
+          "xp": 60
+        },
+        {
+          "actual": null,
+          "event": "claim:patrol_report",
+          "keys": [
+            "c1_q01_patrol_report"
+          ],
+          "level": 3,
+          "nominalXp": 90,
+          "startLevel": 2,
+          "xp": 150
+        },
+        {
+          "actual": "C1-02",
+          "event": "clear:C1-02",
+          "keys": [
+            "c1_c02_clear"
+          ],
+          "level": 4,
+          "nominalXp": 120,
+          "startLevel": 3,
+          "xp": 270
+        },
+        {
+          "actual": null,
+          "event": "claim:slope_survey",
+          "keys": [
+            "c1_q02_slope_survey"
+          ],
+          "level": 5,
+          "nominalXp": 150,
+          "startLevel": 4,
+          "xp": 420
+        },
+        {
+          "actual": "C1-03",
+          "event": "clear:C1-03",
+          "keys": [
+            "c1_c03_clear"
+          ],
+          "level": 6,
+          "nominalXp": 190,
+          "startLevel": 5,
+          "xp": 610
+        },
+        {
+          "actual": null,
+          "event": "claim:tower_route",
+          "keys": [
+            "c1_q03_tower_route"
+          ],
+          "level": 7,
+          "nominalXp": 230,
+          "startLevel": 6,
+          "xp": 840
+        },
+        {
+          "actual": null,
+          "event": "claim:tower_briefing",
+          "keys": [
+            "c1_q04_tower_briefing"
+          ],
+          "level": 8,
+          "nominalXp": 340,
+          "startLevel": 7,
+          "xp": 1180
+        },
+        {
+          "actual": null,
+          "event": "resolve:C1-H1",
+          "keys": [
+            "c1_h01_lamplighter"
+          ],
+          "level": 8,
+          "nominalXp": 80,
+          "startLevel": 8,
+          "xp": 1260
+        },
+        {
+          "actual": "C1-04",
+          "event": "clear:C1-04",
+          "keys": [
+            "c1_c04_boss"
+          ],
+          "level": 9,
+          "nominalXp": 280,
+          "startLevel": 8,
+          "xp": 1540
+        },
+        {
+          "actual": null,
+          "event": "claim:chapter_close",
+          "keys": [
+            "c1_q05_chapter_close"
+          ],
+          "level": 10,
+          "nominalXp": 420,
+          "startLevel": 9,
+          "xp": 1960
+        },
+        {
+          "actual": "C2-01",
+          "event": "clear:C2-01",
+          "keys": [
+            "c2_c01_clear"
+          ],
+          "level": 13,
+          "nominalXp": 1524,
+          "startLevel": 10,
+          "xp": 3484
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_signal",
+          "keys": [
+            "c2_q01_signal"
+          ],
+          "level": 15,
+          "nominalXp": 1056,
+          "startLevel": 13,
+          "xp": 4540
+        },
+        {
+          "actual": "C2-02",
+          "event": "clear:C2-02",
+          "keys": [
+            "c2_c02_clear"
+          ],
+          "level": 18,
+          "nominalXp": 1630,
+          "startLevel": 15,
+          "xp": 6170
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_dispatch",
+          "keys": [
+            "c2_q02_dispatch"
+          ],
+          "level": 20,
+          "nominalXp": 1162,
+          "startLevel": 18,
+          "xp": 7332
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_switch",
+          "keys": [
+            "c2_q03_switch"
+          ],
+          "level": 23,
+          "nominalXp": 1783,
+          "startLevel": 20,
+          "xp": 9115
+        },
+        {
+          "actual": "C2-03",
+          "event": "clear:C2-03",
+          "keys": [
+            "c2_c03_clear"
+          ],
+          "level": 26,
+          "nominalXp": 2240,
+          "startLevel": 23,
+          "xp": 11355
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_bell",
+          "keys": [
+            "c2_q04_bell"
+          ],
+          "level": 30,
+          "nominalXp": 2255,
+          "startLevel": 26,
+          "xp": 13610
+        },
+        {
+          "actual": null,
+          "event": "resolve:C2-H1",
+          "keys": [
+            "c2_h01_shift"
+          ],
+          "level": 32,
+          "nominalXp": 1450,
+          "startLevel": 30,
+          "xp": 15060
+        },
+        {
+          "actual": "C2-04",
+          "event": "clear:C2-04",
+          "keys": [
+            "c2_c04_boss"
+          ],
+          "level": 36,
+          "nominalXp": 3100,
+          "startLevel": 32,
+          "xp": 18160
+        },
+        {
+          "actual": null,
+          "event": "claim:mine_close",
+          "keys": [
+            "c2_q05_close"
+          ],
+          "level": 37,
+          "nominalXp": 413,
+          "startLevel": 36,
+          "xp": 18573
+        },
+        {
+          "actual": "C3-01",
+          "event": "clear:C3-01",
+          "keys": [
+            "c3_c01_clear"
+          ],
+          "level": 40,
+          "nominalXp": 2580,
+          "startLevel": 37,
+          "xp": 21153
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_tide",
+          "keys": [
+            "c3_q01_tide"
+          ],
+          "level": 41,
+          "nominalXp": 1200,
+          "startLevel": 40,
+          "xp": 22353
+        },
+        {
+          "actual": "C3-02",
+          "event": "clear:C3-02",
+          "keys": [
+            "c3_c02_clear"
+          ],
+          "level": 45,
+          "nominalXp": 3010,
+          "startLevel": 41,
+          "xp": 25363
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_sluice",
+          "keys": [
+            "c3_q02_sluice"
+          ],
+          "level": 47,
+          "nominalXp": 1901,
+          "startLevel": 45,
+          "xp": 27264
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_gate",
+          "keys": [
+            "c3_q03_gate"
+          ],
+          "level": 51,
+          "nominalXp": 3512,
+          "startLevel": 47,
+          "xp": 30776
+        },
+        {
+          "actual": "C3-03",
+          "event": "clear:C3-03",
+          "keys": [
+            "c3_c03_clear"
+          ],
+          "level": 55,
+          "nominalXp": 4100,
+          "startLevel": 51,
+          "xp": 34876
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_record",
+          "keys": [
+            "c3_q04_record"
+          ],
+          "level": 59,
+          "nominalXp": 3523,
+          "startLevel": 55,
+          "xp": 38399
+        },
+        {
+          "actual": "C3-04",
+          "event": "clear:C3-04",
+          "keys": [
+            "c3_c04_boss"
+          ],
+          "level": 65,
+          "nominalXp": 5900,
+          "startLevel": 59,
+          "xp": 44299
+        },
+        {
+          "actual": null,
+          "event": "claim:rift_close",
+          "keys": [
+            "c3_q05_close"
+          ],
+          "level": 66,
+          "nominalXp": 1467,
+          "startLevel": 65,
+          "xp": 45766
+        },
+        {
+          "actual": null,
+          "event": "resolve:C3-H1",
+          "keys": [
+            "c3_h01_ferry"
+          ],
+          "level": 68,
+          "nominalXp": 2590,
+          "startLevel": 66,
+          "xp": 48356
+        },
+        {
+          "actual": "C4-01",
+          "event": "clear:C4-01",
+          "keys": [
+            "c4_c01_clear"
+          ],
+          "level": 71,
+          "nominalXp": 3100,
+          "startLevel": 68,
+          "xp": 51456
+        },
+        {
+          "actual": null,
+          "event": "claim:court_dial",
+          "keys": [
+            "c4_q01_dial"
+          ],
+          "level": 73,
+          "nominalXp": 2581,
+          "startLevel": 71,
+          "xp": 54037
+        },
+        {
+          "actual": "C4-02",
+          "event": "clear:C4-02",
+          "keys": [
+            "c4_c02_clear"
+          ],
+          "level": 76,
+          "nominalXp": 3500,
+          "startLevel": 73,
+          "xp": 57537
+        },
+        {
+          "actual": null,
+          "event": "claim:court_prism",
+          "keys": [
+            "c4_q02_prism"
+          ],
+          "level": 79,
+          "nominalXp": 3800,
+          "startLevel": 76,
+          "xp": 61337
+        },
+        {
+          "actual": null,
+          "event": "claim:court_beam",
+          "keys": [
+            "c4_q03_beam"
+          ],
+          "level": 83,
+          "nominalXp": 5171,
+          "startLevel": 79,
+          "xp": 66508
+        },
+        {
+          "actual": "C4-03",
+          "event": "clear:C4-03",
+          "keys": [
+            "c4_c03_clear"
+          ],
+          "level": 86,
+          "nominalXp": 4500,
+          "startLevel": 83,
+          "xp": 71008
+        },
+        {
+          "actual": null,
+          "event": "claim:court_map",
+          "keys": [
+            "c4_q04_map"
+          ],
+          "level": 86,
+          "nominalXp": 924,
+          "startLevel": 86,
+          "xp": 71932
+        },
+        {
+          "actual": null,
+          "event": "resolve:C4-H1",
+          "keys": [
+            "c4_h01_star"
+          ],
+          "level": 88,
+          "nominalXp": 3000,
+          "startLevel": 86,
+          "xp": 74932
+        },
+        {
+          "actual": "C4-04",
+          "event": "clear:C4-04",
+          "keys": [
+            "c4_c04_boss"
+          ],
+          "level": 90,
+          "nominalXp": 7080,
+          "startLevel": 88,
+          "xp": 76433
+        },
+        {
+          "actual": null,
+          "event": "claim:court_close",
+          "keys": [
+            "c4_q05_close"
+          ],
+          "level": 90,
+          "nominalXp": 1541,
+          "startLevel": 90,
+          "xp": 76433
+        }
+      ],
+      "bands": {
+        "10": {
+          "actionable": [
+            {
+              "id": "reckless_boots",
+              "kind": "unique_effect",
+              "level": 2,
+              "point": "clear:C1-01",
+              "slot": "boots"
+            },
+            {
+              "id": "tempered_blade",
+              "kind": "unique_effect",
+              "level": 3,
+              "point": "claim:patrol_report",
+              "slot": "weapon"
+            },
+            {
+              "id": "watchman_blade",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "weapon"
+            },
+            {
+              "id": "gatebreaker_edge",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "weapon"
+            },
+            {
+              "id": "echo_charm",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "necklace"
+            },
+            {
+              "id": "duelist_charm",
+              "kind": "unique_effect",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "necklace"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "ashguard_mail",
+              "kind": "gear",
+              "level": 5,
+              "point": "claim:slope_survey",
+              "slot": "top"
+            },
+            {
+              "id": "windstep_boots",
+              "kind": "gear",
+              "level": 9,
+              "point": "clear:C1-04",
+              "slot": "boots"
+            }
+          ]
+        },
+        "20": {
+          "actionable": [
+            {
+              "id": "swordsman_whirlwind",
+              "kind": "skill",
+              "level": 20,
+              "point": "claim:mine_dispatch"
+            },
+            {
+              "id": "claim:mine_switch",
+              "kind": "route",
+              "level": 20,
+              "point": "claim:mine_switch"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "pit_shoulders",
+              "kind": "gear",
+              "level": 13,
+              "point": "clear:C2-01",
+              "slot": "shoulder"
+            },
+            {
+              "id": "rail_trousers",
+              "kind": "gear",
+              "level": 13,
+              "point": "clear:C2-01",
+              "slot": "bottom"
+            },
+            {
+              "id": "signal_belt",
+              "kind": "gear",
+              "level": 20,
+              "point": "claim:mine_dispatch",
+              "slot": "belt"
+            }
+          ]
+        },
+        "30": {
+          "actionable": [
+            {
+              "id": "pulley_bracelet",
+              "kind": "unique_effect",
+              "level": 30,
+              "point": "claim:mine_bell",
+              "slot": "bracelet"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "rail_shoulders",
+              "kind": "gear",
+              "level": 30,
+              "point": "claim:mine_bell",
+              "slot": "shoulder"
+            }
+          ]
+        },
+        "40": {
+          "actionable": [
+            {
+              "id": "swordsman_parry",
+              "kind": "skill",
+              "level": 40,
+              "point": "clear:C3-01"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "50": {
+          "actionable": [
+            {
+              "id": "claim:rift_gate",
+              "kind": "route",
+              "level": 47,
+              "point": "claim:rift_gate"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "60": {
+          "actionable": [
+            {
+              "id": "tide_ring",
+              "kind": "unique_effect",
+              "level": 51,
+              "point": "claim:rift_gate",
+              "slot": "ring"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "rift_temper",
+              "kind": "upgrade",
+              "level": 55,
+              "point": "clear:C3-03"
+            }
+          ]
+        },
+        "70": {
+          "actionable": [
+            {
+              "id": "swordsman_skyfall",
+              "kind": "skill",
+              "level": 65,
+              "point": "clear:C3-04"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "80": {
+          "actionable": [
+            {
+              "id": "dial_compass",
+              "kind": "unique_effect",
+              "level": 71,
+              "point": "clear:C4-01",
+              "slot": "sub_equipment"
+            },
+            {
+              "id": "reflection_stone",
+              "kind": "unique_effect",
+              "level": 76,
+              "point": "clear:C4-02",
+              "slot": "magic_stone"
+            },
+            {
+              "id": "claim:court_beam",
+              "kind": "route",
+              "level": 79,
+              "point": "claim:court_beam"
+            }
+          ],
+          "gearOrStat": []
+        },
+        "90": {
+          "actionable": [
+            {
+              "id": "swordsman_edge_storm",
+              "kind": "skill",
+              "level": 83,
+              "point": "claim:court_beam"
+            },
+            {
+              "id": "moon_earring",
+              "kind": "unique_effect",
+              "level": 90,
+              "point": "clear:C4-04",
+              "slot": "earring"
+            },
+            {
+              "id": "ENDGAME_TRIAL",
+              "kind": "activity",
+              "level": 90,
+              "point": "enter:ENDGAME_TRIAL"
+            }
+          ],
+          "gearOrStat": [
+            {
+              "id": "moon_temper",
+              "kind": "upgrade",
+              "level": 86,
+              "point": "clear:C4-03"
+            }
+          ]
+        }
+      },
+      "closed": {
+        "1": {
+          "gross": 1960,
+          "level": 10,
+          "xp": 1960
+        },
+        "2": {
+          "gross": 18573,
+          "level": 37,
+          "xp": 18573
+        },
+        "3": {
+          "gross": 48356,
+          "level": 68,
+          "xp": 48356
+        },
+        "4": {
+          "gross": 83553,
+          "level": 90,
+          "xp": 76433
+        }
+      },
+      "emptyBands": [],
+      "equipmentWithoutOptional": 18,
+      "gates": [
+        {
+          "level": 1,
+          "node": "C1-01",
+          "required": 1,
+          "xp": 0
+        },
+        {
+          "level": 3,
+          "node": "C1-02",
+          "required": 2,
+          "xp": 150
+        },
+        {
+          "level": 5,
+          "node": "C1-03",
+          "required": 4,
+          "xp": 420
+        },
+        {
+          "level": 8,
+          "node": "C1-04",
+          "required": 6,
+          "xp": 1180
+        },
+        {
+          "level": 10,
+          "node": "C2-01",
+          "required": 10,
+          "xp": 1960
+        },
+        {
+          "level": 15,
+          "node": "C2-02",
+          "required": 15,
+          "xp": 4540
+        },
+        {
+          "level": 20,
+          "node": "C2-A",
+          "required": 20,
+          "xp": 7332
+        },
+        {
+          "level": 23,
+          "node": "C2-03",
+          "required": 23,
+          "xp": 9115
+        },
+        {
+          "level": 30,
+          "node": "C2-H1",
+          "required": 23,
+          "xp": 13610
+        },
+        {
+          "level": 32,
+          "node": "C2-04",
+          "required": 30,
+          "xp": 15060
+        },
+        {
+          "level": 37,
+          "node": "C3-01",
+          "required": 35,
+          "xp": 18573
+        },
+        {
+          "level": 41,
+          "node": "C3-02",
+          "required": 40,
+          "xp": 22353
+        },
+        {
+          "level": 47,
+          "node": "C3-B",
+          "required": 46,
+          "xp": 27264
+        },
+        {
+          "level": 51,
+          "node": "C3-03",
+          "required": 50,
+          "xp": 30776
+        },
+        {
+          "level": 59,
+          "node": "C3-04",
+          "required": 58,
+          "xp": 38399
+        },
+        {
+          "level": 66,
+          "node": "C3-H1",
+          "required": 50,
+          "xp": 45766
+        },
+        {
+          "level": 68,
+          "node": "C4-01",
+          "required": 65,
+          "xp": 48356
+        },
+        {
+          "level": 73,
+          "node": "C4-02",
+          "required": 70,
+          "xp": 54037
+        },
+        {
+          "level": 79,
+          "node": "C4-A",
+          "required": 76,
+          "xp": 61337
+        },
+        {
+          "level": 83,
+          "node": "C4-03",
+          "required": 80,
+          "xp": 66508
+        },
+        {
+          "level": 86,
+          "node": "C4-H1",
+          "required": 80,
+          "xp": 71932
+        },
+        {
+          "level": 88,
+          "node": "C4-04",
+          "required": 84,
+          "xp": 74932
+        },
+        {
+          "level": 90,
+          "node": "ENDGAME_TRIAL",
+          "required": 90,
+          "xp": 76433
+        }
+      ],
+      "hidden": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "learned": {
+        "swordsman_basic_attack": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_break": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_chase": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_edge_storm": {
+          "atLevel": 83,
+          "awardTotal": 66508,
+          "event": "claim:court_beam",
+          "level": 80,
+          "threshold": 62388
+        },
+        "swordsman_guard": {
+          "atLevel": 1,
+          "awardTotal": 0,
+          "event": "start",
+          "level": 1,
+          "threshold": 0
+        },
+        "swordsman_parry": {
+          "atLevel": 40,
+          "awardTotal": 21153,
+          "event": "clear:C3-01",
+          "level": 40,
+          "threshold": 20823
+        },
+        "swordsman_skyfall": {
+          "atLevel": 65,
+          "awardTotal": 44299,
+          "event": "clear:C3-04",
+          "level": 60,
+          "threshold": 38906
+        },
+        "swordsman_whirlwind": {
+          "atLevel": 20,
+          "awardTotal": 7332,
+          "event": "claim:mine_dispatch",
+          "level": 20,
+          "threshold": 7252
+        }
+      },
+      "longestAnyRewardLevelGap": 9,
+      "longestChoiceGapActionLevels": [
+        [
+          55,
+          59
+        ]
+      ],
+      "longestChoiceGapSpans": [
+        [
+          52,
+          64
+        ]
+      ],
+      "longestChoiceLevelGap": 13,
+      "nominalEndXP": 83553,
+      "realFights": 16,
+      "route": [
+        "standard",
+        "ABA"
+      ],
+      "trials": {
+        "level": 90,
+        "node": "ENDGAME_TRIAL",
+        "required": 90,
+        "xp": 76433
+      },
+      "unspent": {
+        "ash_wood": 5,
+        "bell_cord": 1,
+        "gate_shard": 1,
+        "iron_ore": 6
+      },
+      "worstCaseBag": 22
+    }
+  },
+  "cap": 76433,
+  "draftOnly": {
+    "10": [
+      "feature.chapter_2"
+    ],
+    "20": [
+      "feature.mountain_pass"
+    ],
+    "30": [
+      "equipment.necklace"
+    ],
+    "40": [
+      "feature.elite_rooms"
+    ],
+    "50": [
+      "feature.set_effects"
+    ],
+    "60": [
+      "feature.boss_phase_2"
+    ],
+    "70": [],
+    "80": [
+      "feature.final_route"
+    ],
+    "90": [
+      "feature.endgame_trial",
+      "feature.new_game_plus"
+    ]
+  },
+  "edges": {
+    "aboveCap": true,
+    "belowThresholdChecks": 89,
+    "distinctThresholds": 90,
+    "missingMandatoryWithoutSides": 36,
+    "shortcutDuplicateRejected": true
+  },
+  "excludedProposals": [
+    {
+      "existingRecipe": false,
+      "id": "watch_charm",
+      "level": 2,
+      "proposedLevel": 50,
+      "proposedSlot": "ring",
+      "slot": "necklace",
+      "status": "excluded: changes existing identity or effect"
+    },
+    {
+      "existingRecipe": true,
+      "id": "moon_earring",
+      "level": 80,
+      "proposedLevel": 80,
+      "proposedSlot": "equipment:existing",
+      "slot": "earring",
+      "status": "excluded: changes existing identity or effect"
+    }
+  ],
+  "journeyInput": "809dfd031744d61f545a8150659f0d1813f8ae5749bdd69d20ffcaad12cef9d9",
+  "matrix": {
+    "cappedBeforeClose": 288,
+    "emptyBandsByUpperLevel": {
+      "60": 192
+    },
+    "maxChoiceLevelGap": 13,
+    "paths": 384,
+    "skillAwardLevels": {
+      "swordsman_edge_storm": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "swordsman_parry": [
+        40
+      ],
+      "swordsman_skyfall": [
+        63,
+        64,
+        65
+      ],
+      "swordsman_whirlwind": [
+        20
+      ]
+    }
+  },
+  "scope": "Guaranteed XP projection; not randomized loot, playtime or Unity. Inventory opportunity assumes crafting at the next safe workbench.",
+  "scriptedCombat": [
+    {
+      "build": "chase",
+      "checkpointCount": 36,
+      "extraDefeatTicks": 1223,
+      "lowGearTicks": 21591,
+      "mainTicks": 18167,
+      "seconds": 167.667,
+      "ticks": 20120,
+      "trialTicks": 1953
+    },
+    {
+      "build": "guard",
+      "checkpointCount": 36,
+      "extraDefeatTicks": 1543,
+      "lowGearTicks": 20180,
+      "mainTicks": 17256,
+      "seconds": 160.058,
+      "ticks": 19207,
+      "trialTicks": 1951
+    },
+    {
+      "build": "flow",
+      "checkpointCount": 36,
+      "extraDefeatTicks": 1543,
+      "lowGearTicks": 22992,
+      "mainTicks": 19444,
+      "seconds": 179.625,
+      "ticks": 21555,
+      "trialTicks": 2111
+    }
+  ],
+  "sha256": {
+    "balance-growth/choice-delta.csv": "f08e624dedaefe8fc7d83acc42363f5205c182555a3a9ea6d2f314cc681f4afb",
+    "balance-growth/timing-scenarios.csv": "85653520416c4f719945640638a52ffc8aeac35b261f1738ab29cc05ac46f214",
+    "data-bridge/candidate/Config/Ascension.csv": "4a55d90b0de1d1340a76d517a4576675cf151985e4d5b7f734523aa28737298b",
+    "data-bridge/candidate/Config/CharacterProgression.csv": "3fbdf635a1ce910e8e80c204be8f5a6fe3cc23fba0c178e9880f37756dea4bfd",
+    "data-bridge/candidate/Config/FirstClear.csv": "a5b1330d15ab6659eba9875b6ef47c31b9d5f3ee81afe7cdecd7eb2b9d1ed8db",
+    "data-bridge/candidate/Config/Item.csv": "62a750bd48701043d5dd22918bbb74f1f26d0fd2dd2b7b76dc9c9c71ffedb9bc",
+    "data-bridge/candidate/Config/Recipe.csv": "2142e5d7860c744b8cdbe3ce79917d2b026a3c882afff71f266c613db20aff43",
+    "data-bridge/candidate/Config/Skill.csv": "0b6ec137858b3821c01d37e48aa39d950e408c7e1bbe3f16dabac57ec3da89b3",
+    "data-bridge/candidate/Config/Slot.csv": "e4bb4e696c0664c1f16e6d0adfc548af1e40db1cce12996196d20c7698f9ef8f",
+    "data-bridge/candidate/Planning/CharacterProgression.draft.csv": "91d9fade88af6cadb29349cd48cec6e348299ae5767f4813b6da2a995642a7a1",
+    "data-bridge/candidate/Planning/EncounterC1.csv": "b8dad539032869164a494aadab1d30b767091ef62b0c13ebbd8eac3b7cc5627f",
+    "data-bridge/candidate/Planning/ExperienceLedger.csv": "cce1ad939fe5abce9e20a9a5f19f1c5c46988e74cd3630d8bd6b75dd4705135b",
+    "data-bridge/candidate/Planning/Node.csv": "dd3625000747785db9401e7cd80e73d1130ff6e48836af7e8d27281cbac9203e",
+    "data-bridge/candidate/Planning/Region.csv": "1f3ba558c2ae2576b1881788f5cb23758d9e8f1994a786459b8c418a3b8cd521",
+    "data-bridge/candidate/Planning/RouteC1.csv": "35f3031d69b126b33ef30eaeddceff25c90b086f1bb48dd74ceb5d0dac59d051",
+    "data-bridge/candidate/Planning/UnlockReview.csv": "407e3c6a584d4a670c61853bf99b43d40e0a4cbf9e01c05304b3d064b522c721",
+    "journey/report.json": "947e05a8fd09d6dbfffce02e9346d3683435195175366b799873c1be9dc880b6",
+    "quest-tables/Config/Reward.csv": "8efc83b1afd3fb59e18c51e9d74c276775eb0ce728074f890cf076e4fc3fb115",
+    "quest-tables/Planning/QuestSource.csv": "1be712dfe4f55be39be111749be82f26a66f436148fe94b875ee6fd44916fb17"
+  }
+}

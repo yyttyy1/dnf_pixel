@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>暮铃镇 · GM 窗口 | M4 离线模拟</title>
+<style>
+:root{color-scheme:dark;--ink:#0b101b;--base:#172132;--tray:#1c293e;--line:#3a4a63;--dim:#aab9d0;--gold:#ffcf78;--mint:#7ae0ce;--rose:#ff9687}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100vh;background:radial-gradient(#1a273c 1px,transparent 1px) 0 0/12px 12px,#090f19;color:#eff3fa;font:14px/1.55 'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+main{width:min(1150px,96vw);margin:18px 0;padding:13px;background:#101927;border:2px solid #626979;outline:2px solid #050911;box-shadow:0 0 0 4px #263044,0 20px 50px #0009,inset 0 0 0 3px #1d2a40}
+button,input,select{border:1px solid #485d79;border-radius:1px;background:#253650;color:inherit;font:inherit;min-height:36px;padding:6px 11px;max-width:100%}
+button{cursor:pointer;font-weight:600;box-shadow:inset 0 2px #fff1,inset 0 -3px #0b142550}
+button:enabled:hover{border-color:var(--gold);filter:brightness(1.14)}
+button:enabled:active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.5}
+button[aria-pressed=true]{background:#294946;color:var(--mint);border-color:#579e95}
+:focus-visible{outline:2px solid #ffe3ac;outline-offset:-3px}
+input,select{background:#0f1828;min-width:0;width:100%;color:#f0f3fa}
+input::placeholder{color:#98a9c4}
+input[inputmode],code,kbd,.mono{font:600 14px/1.4 Consolas,monospace;letter-spacing:.03em}
+input[inputmode]{font-size:17px}
+button.primary{background:#f4bd65;border-color:#ffe3a2;color:#392412;box-shadow:inset 0 2px #ffdc8e,inset 0 -3px #c78842}
+h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:23px}h3{font-size:15px}
+small,.small,footer{font-size:13px;color:var(--dim)}.gold{color:var(--gold)}.mint{color:var(--mint)}.bad{color:var(--rose)}
+.row,header,nav,footer,.actions,.pair,.cap{display:flex;align-items:center;gap:9px}.between,header,.pair,.cap,footer{justify-content:space-between}
+.row>*{min-width:0}.grow,.actions>*{flex:1}.wrap{flex-wrap:wrap}.gap{display:grid;gap:10px}.padded{padding:15px}
+header{padding:2px 5px 14px}.tag{color:var(--mint);font-size:12px;letter-spacing:1px;background:#193634;padding:3px 8px;border:1px solid #427e73;white-space:nowrap}
+nav{gap:3px}nav button{flex:1;border-bottom:0;padding:9px 3px;font-size:15px;background:#192539;color:var(--dim);display:flex;align-items:center;justify-content:center;gap:8px}
+nav button[aria-pressed=true]{background:#343339;color:var(--gold);border-color:#aa8656;box-shadow:inset 0 3px var(--gold)}
+svg{display:block;flex:none}.icon{width:20px;height:20px}.large{width:36px;height:36px}.hero{width:54px;height:54px}
+.desk{display:grid;gap:10px;grid-template-columns:28% minmax(0,1fr) 26%;margin:10px 0}
+section,dialog{background:var(--base);border:1px solid var(--line);box-shadow:inset 0 0 0 2px #111a2a;min-width:0}
+.cap{background:var(--tray);border-bottom:1px solid var(--line);padding:10px 14px}
+.cap h3:before{content:'';display:inline-block;width:5px;height:13px;background:var(--gold);margin-right:9px;vertical-align:-1px}
+.stack,aside,#picker,#records,#detail{display:flex;flex-direction:column;gap:10px;min-width:0}
+#picker,#records,#detail{gap:0}
+.list,#history{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#56708c #111a29;padding:0 10px 10px;flex:1 1 0;height:0;min-height:212px}
+.list button{display:grid;align-items:center;gap:8px;grid-template-columns:auto 1fr auto;width:100%;min-height:43px;text-align:left;background:#1b293d;border:1px solid transparent;box-shadow:none;padding:7px 9px;margin:3px 0}
+.list button:nth-child(even){background:#202f46}.list button[aria-pressed=true]{background:#3a352e;border-color:#967548;box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+.list code{color:#a7c3df;font-size:13px}.list button[aria-pressed=true] code{color:inherit}.list small{font-size:12px}
+.list .single{grid-template-columns:auto 1fr}
+.listhead{padding:12px 11px 7px;display:grid;gap:8px}
+.desk{min-height:475px}
+#records{flex:1}#history{min-height:108px;padding:0 13px 10px}#history p{font-size:13px;padding:9px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}
+#history code{font-size:12px;color:var(--dim);margin-right:6px}
+.topic{background:#202f45;position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;min-height:110px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.topic svg{position:absolute;right:0;bottom:0;z-index:-1;height:100%;max-width:100%}.topic h2,.topic p,.topic small{text-shadow:1px 2px #121728}
+.topic p{color:#f4d397;font-size:13px;letter-spacing:1px}.topic h2{margin:2px 0}
+.body{display:flex;flex:1;flex-direction:column;gap:14px;padding:16px}.body .actions{margin-top:auto}
+.pair{align-items:baseline;gap:14px}.pair>small{flex-shrink:0}.pair>span{text-align:right;overflow-wrap:anywhere}
+.strip{padding:12px;background:#111a2a;border:1px solid #2c3e58;display:grid;gap:7px}
+.strip>strong{font-size:14px}.strip p{color:#c7d2e5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#101b2b;padding:9px 0;text-align:center}
+.stats b{display:block;color:var(--mint);font:700 19px Consolas,monospace}.stats span+span{border-left:1px solid var(--line)}
+.meter{height:7px;background:#0b1423}.meter div{height:100%;background:var(--mint)}
+.info{font-weight:600;font-size:16px}.note{color:var(--dim);font-size:13px}.spacer{flex:1}
+label{display:grid;gap:5px;color:#c8d7eb;font-size:13px}#message{padding:9px 13px;color:var(--mint);background:#102c30;border:1px solid #315451;overflow-wrap:anywhere}
+#message.bad{color:#ffb0a0;background:#351f29;border-color:#81444b}
+footer{padding:12px 3px 2px;font-size:12px}kbd{padding:1px 4px;font-size:12px;border:1px solid #394a61;background:#1c293c;color:#d3deef}
+dialog{width:min(430px,94vw);color:inherit;padding:0;outline:2px solid #090e16;box-shadow:0 0 0 4px #8d7b60,0 20px 60px #000a;overflow-wrap:anywhere}
+dialog::backdrop{background:#040918bb}dialog .actions{margin-top:10px}dialog .padded{padding:20px}dialog h3{font-size:17px}
+#totals{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px 12px;font-size:13px}#totals .pair{gap:6px}#totals .pair>small{flex-shrink:1;color:#d1dbec}
+@media(max-width:1040px){.desk{grid-template-columns:29% minmax(0,1fr) 24%}.padded,.body{padding:12px}.list button{gap:6px;font-size:13px}.hero{height:42px;width:42px}.info{font-size:15px}.list button small{font-size:11px}}
+@media(max-width:950px){.desk{grid-template-columns:36% minmax(0,1fr)}aside{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}header small,footer>span+span{display:none}.desk{min-height:0}nav .icon{display:none}}
+@media(max-width:680px){main{width:96vw;margin:8px 0;padding:7px}.desk,aside{display:flex;flex-direction:column}.list{max-height:165px;min-height:143px}.listhead{grid-template-columns:1fr 1fr}.listhead input{grid-column:1/-1}#history{min-height:128px;max-height:200px}.cap{padding:7px 11px}header{flex-wrap:wrap;gap:5px;padding:4px 0 8px}h1{font-size:16px}.large{height:24px;width:24px}.tag{font-size:11px;padding:2px 4px}header .row{gap:5px}button{padding:6px 8px}header button{font-size:12px;padding:3px 6px;min-height:32px}nav button{font-size:13px;line-height:1.35;padding:8px 0}.topic{min-height:94px;padding:10px 13px}.body{gap:12px}footer{line-height:2.1}#picker.noList .list{height:auto;max-height:none;flex:auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;padding:6px;gap:4px}#picker.noList button{margin:0}#picker.noList button small{display:none}}
+.body>label.grow{flex:none}.body>.actions:not(:last-child){margin-top:0}
+@media(min-width:951px) and (max-height:790px){
+  main{margin:10px 0}.body{gap:10px;padding:13px}.topic{min-height:98px}.strip{padding:10px}
+  #detail.drop .body{gap:8px}#detail.drop .topic{min-height:86px}#detail.drop .strip{gap:4px}
+}
+@media(max-width:680px){.listhead{grid-template-columns:minmax(0,1fr) auto}.listhead select{padding-left:6px;padding-right:0}.listhead .row{gap:5px}}
+@media(max-width:420px){.listhead{grid-template-columns:1fr}.listhead button{min-height:30px;padding:3px}}
+</style>
+<main>
+  <header><div class="row"><span id="logo"></span><h1>暮铃镇 <span class="gold">GM 窗口</span></h1><span class="tag">M4 · 离线模拟</span></div>
+  <div class="row"><small>仅内存 · 刷新清空 · 不读写游戏存档</small><button id="reset">重置角色</button></div></header>
+  <nav aria-label="开发工具"></nav>
+  <div class="desk"><section id="picker"></section><section id="detail"></section><aside><section id="profile"></section><section id="records"></section></aside></div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <footer><span><kbd>1–5</kbd> 切页　<kbd>/</kbd> 搜索　<kbd>↑ ↓</kbd> 选项　<kbd>Enter</kbd> 操作　<kbd>Esc</kbd> 取消 / 回镇</span><span>暮铃镇 · 开发工具</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="caption"></dialog>
+<script id="catalogue" type="application/json">{"rooms":[{"id":"C1-01","name":"山道入口","chapter":1,"kind":"teaching","level":"1-2","tip":"识别冲锋线与恢复窗口","forks":[],"mobs":["巡山偶"],"xp":60,"books":[],"pool":1,"grants":{"iron_ore":6,"ash_wood":5,"bell_cord":1}},{"id":"C1-02","name":"碎石坡","chapter":1,"kind":"combination","level":"2-4","tip":"识别两个落点并选择先后","forks":[],"mobs":["抛石偶","抛石偶"],"xp":120,"books":[],"pool":2,"grants":{"ash_wood":2}},{"id":"C1-03","name":"哨塔外沿","chapter":1,"kind":"mixed","level":"4-6","tip":"同时处理冲锋线与落点","forks":[],"mobs":["巡山偶","抛石偶"],"xp":190,"books":[],"pool":1,"grants":{"iron_ore":1,"ash_wood":1}},{"id":"C1-04","name":"旧门守门人","chapter":1,"kind":"boss","level":"6-10","tip":"两阶段资源循环与撞墙/破势选择","forks":[],"mobs":["双阶段守门人"],"xp":280,"books":["回响佩饰","守势徽记"],"pool":3,"grants":{"gate_shard":1,"tower_seal":2,"windstep_boots":1,"watchman_blade":1}},{"id":"C2-01","name":"空车轨道","chapter":2,"kind":"teaching","level":"10","tip":"识别正面防守和转身空档","forks":[],"mobs":["轨盾卫"],"xp":1524,"books":["导轨护腿"],"pool":0,"grants":{"pit_shoulders":1,"rail_copper":2}},{"id":"C2-02","name":"提斗台","chapter":2,"kind":"combination","level":"15","tip":"从侧道绕开前排接近后排","forks":[],"mobs":["轨盾卫","运石手"],"xp":1630,"books":["调车腰带"],"pool":0,"grants":{"rail_copper":2}},{"id":"C2-03","name":"提升井","chapter":2,"kind":"elite","level":"23","tip":"错开双盾并尽早切掉后排","forks":[{"id":"C2-A","name":"高坡风井"},{"id":"C2-B","name":"低轨泵房"}],"mobs":["轨盾卫","运石手","轨盾卫"],"xp":2240,"books":["滑轮腕机"],"pool":0,"grants":{"rail_copper":5}},{"id":"C2-04","name":"铜轨中枢","chapter":2,"kind":"boss","level":"30","tip":"判读护卫位置再定击杀顺序","forks":[{"id":"C2-A","name":"高坡风井"},{"id":"C2-B","name":"低轨泵房"}],"mobs":["铜轨督工","运石手"],"xp":3100,"books":["潮痕指环"],"pool":0,"grants":{"rail_core":1,"iron_ore":5,"ash_wood":2,"gate_shard":1}},{"id":"C3-01","name":"潮尺滩","chapter":3,"kind":"teaching","level":"35","tip":"辨别可打断的汲能蓄势","forks":[],"mobs":["汲能桩"],"xp":2580,"books":[],"pool":0,"grants":{"rift_salt":1}},{"id":"C3-02","name":"回流堤","chapter":3,"kind":"combination","level":"40","tip":"将格挡窗口与蓝量支出分开","forks":[],"mobs":["汲能桩","守堤者"],"xp":3010,"books":[],"pool":0,"grants":{"rift_salt":1}},{"id":"C3-03","name":"潮眼","chapter":3,"kind":"elite","level":"50","tip":"两次打断之间管理MP和冷却","forks":[{"id":"C3-A","name":"东泄口"},{"id":"C3-B","name":"西泄口"}],"mobs":["汲能桩","守堤者","汲能桩"],"xp":4100,"books":["截潮"],"pool":0,"grants":{"rift_salt":4}},{"id":"C3-04","name":"逆潮闸心","chapter":3,"kind":"boss","level":"58","tip":"保留一次关键破势并在退潮期回能","forks":[{"id":"C3-A","name":"东泄口"},{"id":"C3-B","name":"西泄口"}],"mobs":["逆潮司闸"],"xp":5900,"books":["影长罗盘"],"pool":0,"grants":{"tide_core":1}},{"id":"C4-01","name":"月晷外廊","chapter":4,"kind":"teaching","level":"65","tip":"观察真假输出窗口","forks":[],"mobs":["月镜影"],"xp":3100,"books":[],"pool":0,"grants":{"moon_quartz":1}},{"id":"C4-02","name":"复写天井","chapter":4,"kind":"combination","level":"70","tip":"处理召唤与通道封锁","forks":[],"mobs":["复写吏","月镜影"],"xp":3500,"books":["回流镜石"],"pool":0,"grants":{"moon_quartz":3}},{"id":"C4-03","name":"连镜回廊","chapter":4,"kind":"elite","level":"80","tip":"将清场与回能安排在不同窗口","forks":[{"id":"C4-A","name":"晨星台"},{"id":"C4-B","name":"暮星台"}],"mobs":["月镜影","复写吏","月镜影"],"xp":4500,"books":["分光","守晷耳坠"],"pool":0,"grants":{"moon_quartz":5}},{"id":"C4-04","name":"晷心深庭","chapter":4,"kind":"boss","level":"84","tip":"综合检验爆发节奏和资源与技能形态","forks":[{"id":"C4-A","name":"晨星台"},{"id":"C4-B","name":"暮星台"}],"mobs":["守晷人","复写吏"],"xp":7080,"books":[],"pool":0,"grants":{"dial_core":1}}],"regions":["暮铃山道","回声铜矿","逆潮裂谷","月痕深庭"],"items":{"worn_sword":{"id":"worn_sword","name":"旧制短剑","kind":"equipment","slot":"weapon","rarity":"common","requiredLevel":1,"baseStats":[{"stat":"Attack","value":2}],"effectIds":[],"recipeId":""},"watchman_blade":{"id":"watchman_blade","name":"巡林人短刃","kind":"equipment","slot":"weapon","rarity":"common","requiredLevel":1,"baseStats":[{"stat":"Attack","value":3}],"effectIds":["basic_mp_4"],"recipeId":""},"tempered_blade":{"id":"tempered_blade","name":"暮铁长剑","kind":"equipment","slot":"weapon","rarity":"rare","requiredLevel":3,"baseStats":[{"stat":"Attack","value":7}],"effectIds":["chase_refund_800"],"recipeId":"tempered_blade"},"gatebreaker_edge":{"id":"gatebreaker_edge","name":"断门锋","kind":"equipment","slot":"weapon","rarity":"epic","requiredLevel":6,"baseStats":[{"stat":"Attack","value":12}],"effectIds":["perfect_break_75"],"recipeId":"gatebreaker_edge"},"scout_jacket":{"id":"scout_jacket","name":"山行短衣","kind":"equipment","slot":"top","rarity":"common","requiredLevel":1,"baseStats":[{"stat":"MaxHp","value":15}],"effectIds":[],"recipeId":""},"ashguard_mail":{"id":"ashguard_mail","name":"灰铸胸甲","kind":"equipment","slot":"top","rarity":"rare","requiredLevel":3,"baseStats":[{"stat":"MaxHp","value":25},{"stat":"Defense","value":8}],"effectIds":[],"recipeId":"ashguard_mail"},"windstep_boots":{"id":"windstep_boots","name":"轻履","kind":"equipment","slot":"boots","rarity":"common","requiredLevel":1,"baseStats":[{"stat":"MaxMp","value":10}],"effectIds":[],"recipeId":""},"reckless_boots":{"id":"reckless_boots","name":"逐风战靴","kind":"equipment","slot":"boots","rarity":"rare","requiredLevel":2,"baseStats":[{"stat":"MaxHp","value":-15}],"effectIds":["reckless_guard","reckless_cooldown"],"recipeId":"reckless_boots"},"watch_charm":{"id":"watch_charm","name":"巡山护符","kind":"equipment","slot":"necklace","rarity":"common","requiredLevel":2,"baseStats":[{"stat":"MaxMp","value":15}],"effectIds":[],"recipeId":""},"echo_charm":{"id":"echo_charm","name":"回响佩饰","kind":"equipment","slot":"necklace","rarity":"rare","requiredLevel":3,"baseStats":[{"stat":"MaxMp","value":25}],"effectIds":["basic_high_hp_6"],"recipeId":"echo_charm"},"duelist_charm":{"id":"duelist_charm","name":"守势徽记","kind":"equipment","slot":"necklace","rarity":"rare","requiredLevel":3,"baseStats":[{"stat":"Attack","value":2}],"effectIds":["perfect_break_50"],"recipeId":"duelist_charm"},"iron_ore":{"id":"iron_ore","name":"暮铁矿石","kind":"material","slot":"","rarity":"common","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"ash_wood":{"id":"ash_wood","name":"灰纹木料","kind":"material","slot":"","rarity":"common","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"gate_shard":{"id":"gate_shard","name":"守门残片","kind":"material","slot":"","rarity":"rare","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"bell_cord":{"id":"bell_cord","name":"暮铃铜丝绳","kind":"material","slot":"","rarity":"rare","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"pit_shoulders":{"id":"pit_shoulders","name":"护灯肩片","kind":"equipment","slot":"shoulder","rarity":"common","requiredLevel":10,"baseStats":[{"stat":"Defense","value":3}],"effectIds":[],"recipeId":""},"rail_shoulders":{"id":"rail_shoulders","name":"锻钢肩甲","kind":"equipment","slot":"shoulder","rarity":"rare","requiredLevel":30,"baseStats":[{"stat":"Defense","value":3},{"stat":"Attack","value":12}],"effectIds":[],"recipeId":"forge_steel"},"rail_trousers":{"id":"rail_trousers","name":"导轨护腿","kind":"equipment","slot":"bottom","rarity":"rare","requiredLevel":10,"baseStats":[{"stat":"MaxHp","value":30},{"stat":"Defense","value":2}],"effectIds":[],"recipeId":"rail_trousers"},"signal_belt":{"id":"signal_belt","name":"调车腰带","kind":"equipment","slot":"belt","rarity":"rare","requiredLevel":20,"baseStats":[{"stat":"MaxMp","value":20}],"effectIds":[],"recipeId":"signal_belt"},"pulley_bracelet":{"id":"pulley_bracelet","name":"滑轮腕机","kind":"equipment","slot":"bracelet","rarity":"rare","requiredLevel":30,"baseStats":[{"stat":"MaxHp","value":20}],"effectIds":["chase_refund_200"],"recipeId":"pulley_bracelet"},"tide_ring":{"id":"tide_ring","name":"潮痕指环","kind":"equipment","slot":"ring","rarity":"artifact","requiredLevel":50,"baseStats":[{"stat":"MaxMp","value":15}],"effectIds":["basic_mp_2"],"recipeId":"tide_ring"},"dial_compass":{"id":"dial_compass","name":"影长罗盘","kind":"equipment","slot":"sub_equipment","rarity":"artifact","requiredLevel":70,"baseStats":[{"stat":"MaxHp","value":50}],"effectIds":["dial_cdr_5"],"recipeId":"dial_compass"},"reflection_stone":{"id":"reflection_stone","name":"回流镜石","kind":"equipment","slot":"magic_stone","rarity":"legendary","requiredLevel":70,"baseStats":[{"stat":"MaxMp","value":35}],"effectIds":["basic_high_hp_2"],"recipeId":"reflection_stone"},"moon_earring":{"id":"moon_earring","name":"守晷耳坠","kind":"equipment","slot":"earring","rarity":"epic","requiredLevel":80,"baseStats":[{"stat":"Defense","value":3}],"effectIds":["perfect_break_10"],"recipeId":"moon_earring"},"tower_seal":{"id":"tower_seal","name":"旧塔蜡印","kind":"material","slot":"","rarity":"rare","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"rail_copper":{"id":"rail_copper","name":"轨铜","kind":"material","slot":"","rarity":"common","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"rail_core":{"id":"rail_core","name":"督工机芯","kind":"material","slot":"","rarity":"rare","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"rift_salt":{"id":"rift_salt","name":"裂谷潮盐","kind":"material","slot":"","rarity":"common","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"tide_core":{"id":"tide_core","name":"司闸水眼","kind":"material","slot":"","rarity":"artifact","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"moon_quartz":{"id":"moon_quartz","name":"月庭镜晶","kind":"material","slot":"","rarity":"rare","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""},"dial_core":{"id":"dial_core","name":"守晷星针","kind":"material","slot":"","rarity":"legendary","requiredLevel":1,"baseStats":[],"effectIds":[],"recipeId":""}},"levels":[{"level":1,"baseHp":100,"baseMp":100,"baseAttack":10,"unlocks":["skill.swordsman_basic_attack","skill.swordsman_chase","skill.swordsman_break","skill.swordsman_guard"]},{"level":2,"baseHp":110,"baseMp":105,"baseAttack":11,"unlocks":["equipment.accessory"]},{"level":3,"baseHp":120,"baseMp":110,"baseAttack":12,"unlocks":["recipe.tempered_blade"]},{"level":4,"baseHp":135,"baseMp":115,"baseAttack":14,"unlocks":[]},{"level":5,"baseHp":150,"baseMp":120,"baseAttack":16,"unlocks":["recipe.ashguard_mail"]},{"level":6,"baseHp":165,"baseMp":130,"baseAttack":18,"unlocks":[]},{"level":7,"baseHp":180,"baseMp":140,"baseAttack":20,"unlocks":[]},{"level":8,"baseHp":200,"baseMp":150,"baseAttack":23,"unlocks":[]},{"level":9,"baseHp":220,"baseMp":160,"baseAttack":26,"unlocks":[]},{"level":10,"baseHp":240,"baseMp":175,"baseAttack":30,"unlocks":["equipment.head","equipment.bottom"]},{"level":11,"baseHp":247,"baseMp":177,"baseAttack":31,"unlocks":[]},{"level":12,"baseHp":254,"baseMp":179,"baseAttack":32,"unlocks":[]},{"level":13,"baseHp":261,"baseMp":181,"baseAttack":33,"unlocks":[]},{"level":14,"baseHp":268,"baseMp":183,"baseAttack":34,"unlocks":[]},{"level":15,"baseHp":275,"baseMp":185,"baseAttack":36,"unlocks":[]},{"level":16,"baseHp":282,"baseMp":187,"baseAttack":37,"unlocks":[]},{"level":17,"baseHp":290,"baseMp":189,"baseAttack":38,"unlocks":[]},{"level":18,"baseHp":297,"baseMp":191,"baseAttack":39,"unlocks":[]},{"level":19,"baseHp":305,"baseMp":194,"baseAttack":40,"unlocks":[]},{"level":20,"baseHp":312,"baseMp":196,"baseAttack":41,"unlocks":["skill.swordsman_whirlwind","equipment.belt"]},{"level":21,"baseHp":320,"baseMp":198,"baseAttack":42,"unlocks":[]},{"level":22,"baseHp":327,"baseMp":201,"baseAttack":44,"unlocks":[]},{"level":23,"baseHp":335,"baseMp":203,"baseAttack":45,"unlocks":[]},{"level":24,"baseHp":342,"baseMp":205,"baseAttack":46,"unlocks":[]},{"level":25,"baseHp":350,"baseMp":208,"baseAttack":47,"unlocks":[]},{"level":26,"baseHp":358,"baseMp":210,"baseAttack":48,"unlocks":[]},{"level":27,"baseHp":366,"baseMp":213,"baseAttack":49,"unlocks":[]},{"level":28,"baseHp":374,"baseMp":215,"baseAttack":50,"unlocks":[]},{"level":29,"baseHp":382,"baseMp":218,"baseAttack":51,"unlocks":[]},{"level":30,"baseHp":390,"baseMp":221,"baseAttack":52,"unlocks":["equipment.bracelet","recipe.forge_steel"]},{"level":31,"baseHp":398,"baseMp":223,"baseAttack":54,"unlocks":[]},{"level":32,"baseHp":406,"baseMp":226,"baseAttack":55,"unlocks":[]},{"level":33,"baseHp":414,"baseMp":228,"baseAttack":56,"unlocks":[]},{"level":34,"baseHp":422,"baseMp":231,"baseAttack":57,"unlocks":[]},{"level":35,"baseHp":430,"baseMp":234,"baseAttack":58,"unlocks":[]},{"level":36,"baseHp":438,"baseMp":237,"baseAttack":59,"unlocks":[]},{"level":37,"baseHp":447,"baseMp":239,"baseAttack":60,"unlocks":[]},{"level":38,"baseHp":455,"baseMp":242,"baseAttack":62,"unlocks":[]},{"level":39,"baseHp":464,"baseMp":245,"baseAttack":63,"unlocks":[]},{"level":40,"baseHp":472,"baseMp":248,"baseAttack":64,"unlocks":["skill.swordsman_parry"]},{"level":41,"baseHp":481,"baseMp":251,"baseAttack":65,"unlocks":[]},{"level":42,"baseHp":489,"baseMp":254,"baseAttack":66,"unlocks":[]},{"level":43,"baseHp":498,"baseMp":257,"baseAttack":67,"unlocks":[]},{"level":44,"baseHp":506,"baseMp":260,"baseAttack":68,"unlocks":[]},{"level":45,"baseHp":515,"baseMp":263,"baseAttack":69,"unlocks":[]},{"level":46,"baseHp":524,"baseMp":266,"baseAttack":70,"unlocks":[]},{"level":47,"baseHp":533,"baseMp":269,"baseAttack":72,"unlocks":[]},{"level":48,"baseHp":542,"baseMp":272,"baseAttack":73,"unlocks":[]},{"level":49,"baseHp":551,"baseMp":275,"baseAttack":74,"unlocks":[]},{"level":50,"baseHp":560,"baseMp":279,"baseAttack":75,"unlocks":["equipment.ring"]},{"level":51,"baseHp":569,"baseMp":282,"baseAttack":76,"unlocks":[]},{"level":52,"baseHp":578,"baseMp":285,"baseAttack":77,"unlocks":[]},{"level":53,"baseHp":587,"baseMp":288,"baseAttack":78,"unlocks":[]},{"level":54,"baseHp":596,"baseMp":292,"baseAttack":80,"unlocks":[]},{"level":55,"baseHp":605,"baseMp":295,"baseAttack":81,"unlocks":[]},{"level":56,"baseHp":614,"baseMp":298,"baseAttack":82,"unlocks":[]},{"level":57,"baseHp":624,"baseMp":302,"baseAttack":83,"unlocks":[]},{"level":58,"baseHp":633,"baseMp":305,"baseAttack":84,"unlocks":[]},{"level":59,"baseHp":643,"baseMp":309,"baseAttack":85,"unlocks":[]},{"level":60,"baseHp":652,"baseMp":312,"baseAttack":86,"unlocks":["skill.swordsman_skyfall"]},{"level":61,"baseHp":662,"baseMp":316,"baseAttack":87,"unlocks":[]},{"level":62,"baseHp":671,"baseMp":319,"baseAttack":88,"unlocks":[]},{"level":63,"baseHp":681,"baseMp":323,"baseAttack":90,"unlocks":[]},{"level":64,"baseHp":690,"baseMp":326,"baseAttack":91,"unlocks":[]},{"level":65,"baseHp":700,"baseMp":330,"baseAttack":92,"unlocks":[]},{"level":66,"baseHp":710,"baseMp":334,"baseAttack":93,"unlocks":[]},{"level":67,"baseHp":720,"baseMp":337,"baseAttack":94,"unlocks":[]},{"level":68,"baseHp":730,"baseMp":341,"baseAttack":95,"unlocks":[]},{"level":69,"baseHp":740,"baseMp":345,"baseAttack":96,"unlocks":[]},{"level":70,"baseHp":750,"baseMp":348,"baseAttack":98,"unlocks":["equipment.sub_equipment","equipment.magic_stone"]},{"level":71,"baseHp":760,"baseMp":352,"baseAttack":99,"unlocks":[]},{"level":72,"baseHp":770,"baseMp":356,"baseAttack":100,"unlocks":[]},{"level":73,"baseHp":780,"baseMp":360,"baseAttack":101,"unlocks":[]},{"level":74,"baseHp":790,"baseMp":364,"baseAttack":102,"unlocks":[]},{"level":75,"baseHp":800,"baseMp":368,"baseAttack":103,"unlocks":[]},{"level":76,"baseHp":810,"baseMp":372,"baseAttack":104,"unlocks":[]},{"level":77,"baseHp":821,"baseMp":376,"baseAttack":105,"unlocks":[]},{"level":78,"baseHp":831,"baseMp":380,"baseAttack":106,"unlocks":[]},{"level":79,"baseHp":842,"baseMp":384,"baseAttack":108,"unlocks":[]},{"level":80,"baseHp":852,"baseMp":388,"baseAttack":109,"unlocks":["skill.swordsman_edge_storm","equipment.earring"]},{"level":81,"baseHp":863,"baseMp":392,"baseAttack":110,"unlocks":[]},{"level":82,"baseHp":873,"baseMp":396,"baseAttack":111,"unlocks":[]},{"level":83,"baseHp":884,"baseMp":400,"baseAttack":112,"unlocks":[]},{"level":84,"baseHp":894,"baseMp":405,"baseAttack":113,"unlocks":[]},{"level":85,"baseHp":905,"baseMp":409,"baseAttack":114,"unlocks":[]},{"level":86,"baseHp":916,"baseMp":413,"baseAttack":116,"unlocks":[]},{"level":87,"baseHp":927,"baseMp":417,"baseAttack":117,"unlocks":[]},{"level":88,"baseHp":938,"baseMp":422,"baseAttack":118,"unlocks":[]},{"level":89,"baseHp":949,"baseMp":426,"baseAttack":119,"unlocks":[]},{"level":90,"baseHp":960,"baseMp":431,"baseAttack":120,"unlocks":[]}],"events":[{"id":"hidden.lamplighter","name":"塔下裂墙","tip":"墙上裂痕与守门人盾沿齐高；引他冲锋撞墙，可能有人被困在墙后。"},{"id":"C2-H1","name":"第七班","tip":"第七灯下积灰有长方压痕"},{"id":"C3-H1","name":"迟归渡口","tip":"退潮木尺旁系着同号短绳"},{"id":"C4-H1","name":"无名星位","tip":"天井池面多一枚未在星图上亮起的倒影"}],"capacity":24,"skills":{"skill.swordsman_basic_attack":"普通攻击","skill.swordsman_chase":"追斩","skill.swordsman_break":"破势","skill.swordsman_guard":"回风守","skill.swordsman_whirlwind":"旋风","skill.swordsman_parry":"招架","skill.swordsman_skyfall":"天落","skill.swordsman_edge_storm":"刃风"},"slots":{"weapon":"武器","top":"上衣","shoulder":"头肩","bottom":"下装","belt":"腰带","boots":"鞋","bracelet":"手镯","necklace":"项链","ring":"戒指","sub_equipment":"辅助装备","magic_stone":"魔法石","earring":"耳环"},"salt":{"1":101,"2":211,"3":307},"pool":[{"pool":1,"id":"watchman_blade","w":60,"n":1},{"pool":1,"id":"windstep_boots","w":25,"n":1},{"pool":1,"id":"watch_charm","w":15,"n":1},{"pool":2,"id":"scout_jacket","w":35,"n":1},{"pool":2,"id":"reckless_boots","w":35,"n":1},{"pool":2,"id":"echo_charm","w":30,"n":1},{"pool":3,"id":"duelist_charm","w":40,"n":1},{"pool":3,"id":"ashguard_mail","w":45,"n":1},{"pool":3,"id":"gate_shard","w":15,"n":1}]}</script>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const data=JSON.parse($('catalogue').textContent);
+const tabs=['跳关预览','角色等级','物品发放','模拟掉落','发现标记'];
+const kinds={teaching:'教学',combination:'组合',mixed:'混合',elite:'精英',boss:'首领'};
+const rarity={common:'普通',rare:'稀有',artifact:'神器',legendary:'传说',epic:'史诗'};
+const stats={Attack:'攻击',Defense:'防御',MaxHp:'生命上限',MaxMp:'法力上限'};
+const iconPaths=[
+  'M1 13h2v-3h2V8h2V1h7v5H9v2h2v2h2v3h2v2H1zm6-3v2H5v1h6v-1H9v-2z',
+  'M1 7h2V5h2V3h2V1h2v2h2v2h2v2h2v2h-5v4H6V9H1zm5 7h4v2H6z',
+  'M2 3h3V1h6v2h3v2h1v4H9V7H7v2H1V5h1zm5 0v1h2V3zM1 10h6v2h2v-2h6v5H1z',
+  'M2 1h12v1h1v12h-1v1H2v-1H1V2h1zm2 3v2h2V4zm6 0v2h2V4zM7 7v2h2V7zm-3 3v2h2v-2zm6 0v2h2v-2z',
+  'M1 7h2V5h2V3h6v2h2v2h2v3h-2v2h-2v1H5v-1H3v-2H1zm3 0v3h2v1h4v-1h2V7h-2V5H6v2zm3-1h2v4H7z'
+];
+function icon(i,cls='icon'){
+  const path=iconPaths[i];
+  return `<svg class="${cls}" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="${path}"/></svg>`;
+}
+const pixel=(rows,palette,cls)=>`<svg aria-hidden="true" class="${cls}" viewBox="0 0 16 16" shape-rendering="crispEdges">${rows.map((line,y)=>[...line].map((c,x)=>c=='.'?'':`<rect fill="${palette[c]}" x="${x}" y="${y}" width="1" height="1"/>`).join('')).join('')}</svg>`;
+const bell=pixel(['.......bb.......','......byyb......','......b..b......','....bbyyyybb....','...byywwyyyyb...','...bywyyyyyob...','..byywyyyyyoob..','..bywyyyyyyoob..','..bywyyyyyyoob..','.bywyyyyyyyooob.','.byyyyyyyyyooob.','byooooooooooooob','bywwyyyyyyyyyyyb','.bbbbbbbbbbbbbb.','......byob......','.......bb.......'],{b:'#8f5b35',w:'#fff2bb',o:'#dd8741',y:'#ffd269'},'large');
+const avatar=pixel(['.......w........','....w.wwww..w...','..w.wwwwwwwww...','..wwwwwwwwwwww..','..wwwwwwwssww...','.wwsswwsssswww..','..ssswspwppsw...','..assppbppbp....','...appptpppt....','....aappppp.....','.yyyyaaaarrry...','..yyccrrrrrcy...','..acwwcaccwaa...','..aawwcyccwaaa..','..asssacccassa..','..aaaaaaaaaaaa..'],{w:'#f4f2f1',s:'#abbfd6',p:'#ffd5a0',b:'#2d2935',t:'#dd9069',r:'#bc554a',y:'#f5c16d',c:'#397798',a:'#374663'},'hero');
+function landscape(chapter){
+  const [far,near,dark,light]=[
+    ['#497271','#305052','#183338','#ffd587'],['#81564c','#553e43','#292333','#ffb663'],
+    ['#5d588e','#384e72','#172c47','#70e6dc'],['#524982','#3b386b','#201e43','#e5d9ff']
+  ][chapter-1];
+  const pine='<path d="M0 0h2v3h2v3h2v2H4v2h2v2h2v3H2v5H0v-5h-6v-3h2v-2h2V8h-2V6h2V3h2z"/>';
+  return `<svg aria-hidden="true" shape-rendering="crispEdges" viewBox="0 0 146 54">
+  <path fill="${light}" d="M98 7h8v2h3v3h2v8h-2v3h-3v2h-8v-2h-3v-3h-2v-8h2V9h3zM64 9h2v2h-2zM129 4h1v1h-1zM79 6h1v1h-1zM53 17h1v1h-1zM119 15h2v2h-2z"/>
+  <path fill="${far}" d="M26 54v-4h6v-5h8v-4h6v-4h4v-3h6v-5h5v-3h4v-5h5v-4h5v4h4v3h6v6h7v-4h5v-3h6v-4h6v3h5v2h4v6h28v24z"/>
+  <path fill="${near}" d="M9 54v-2h12v-3h10v-2h8v-2h6v-3h9v-3h7v-3h8v-4h6v-3h6v3h6v4h10v2h12v-6h10v-5h10v-3h9v-4h8v34z"/>
+  <g fill="${dark}"><path d="M38 54v-2h16v-2h11v-2h10v-4h15v2h11v-3h6v-4h9v-4h20v-3h10v22zM116 36V21h-3v-2h4v-2h3v-3h2v-4h2v4h2v3h3v2h4v2h-3v15z"/>
+  <g transform="translate(62 39) scale(.8)">${pine}</g><g transform="translate(72 31)">${pine}</g><g transform="translate(82 36) scale(.7)">${pine}</g><g transform="translate(139 19) scale(1.3)">${pine}</g><g transform="translate(109 29) scale(.7)">${pine}</g></g>
+  <path fill="${light}" d="M119 24h3v4h-3zM125 24h2v4h-2zM121 32h3v3h-3zM91 43h2v2h-2zM98 40h1v2h-1zM51 47h2v1h-2z"/></svg>`;
+}
+const initial=()=>({level:1,bag:{worn_sword:1},events:[],practice:null});
+const defaults=()=>({tab:0,room:'C1-01',fork:'',item:'worn_sword',event:data.events[0].id,qty:'1',lvl:'1',seed:'411',count:'1',repeat:false,chapter:'',route:'',kind:'',keyword:'',itemQuery:''});
+let player=initial(),view=defaults(),historyRows=[];
+const cap=(title,end='')=>`<div class="cap"><h3>${title}</h3><small>${end}</small></div>`;
+const pair=(label,value)=>`<div class="pair"><small>${label}</small><span>${value}</span></div>`;
+const topic=(prefix,title,sub,c=1)=>`<div class="topic">${landscape(c)}<p>${prefix}</p><h2>${title}</h2><small>${sub}</small></div>`;
+const held=id=>player.bag[id]||0;
+const sum=kind=>Object.values(data.items).filter(r=>r.kind===kind).reduce((n,r)=>n+held(r.id),0);
+const pressed=b=>`aria-pressed="${!!b}"`;
+const show=(s,error=false)=>{$('message').className=error?'bad':'';$('message').textContent=s};
+function profile(){
+  const occupied=sum('equipment'),here=player.practice;
+  $('profile').innerHTML=cap('测试角色',here?'练习预览中':'暮铃镇')+`<div class="padded gap">
+    <div class="row">${avatar}<div><div class="info">剑士　<span class="gold mono">Lv.${player.level}</span></div><small>${here?here.label:'旧制短剑 · 本级经验 0'}</small></div></div>
+    ${pair('背包装备',`<b id="occupied">${occupied} / ${data.capacity}</b> 格`)}<div class="meter"><div style="width:${occupied/data.capacity*100}%"></div></div>
+    ${pair('持有材料',`<b id="materials">${sum('material')}</b> 个`)}${pair('已发现',`<b id="discovered">${player.events.length} / ${data.events.length}</b> 项`)}
+    <button id="bag">查看背包</button></div>`;
+  $('bag').onclick=()=>popup('背包 · 测试角色',Object.entries(player.bag).map(([id,n])=>pair(data.items[id].name,`×${n}`)).join(''));
+  $('records').innerHTML=cap('操作记录','最近 20 条')+`<div id="history">${historyRows.map((s,i)=>`<p><code>${String(historyRows.length-i).padStart(2,'0')}</code>${s}</p>`).join('')}</div>`;
+}
+function report(text,fail=false){
+  historyRows.unshift(`<span class="${fail?'bad':'mint'}">${text}</span>`);
+  historyRows.length=Math.min(historyRows.length,20);profile();show(text,fail);
+}
+function popup(title,html,action,commit){
+  const dialog=$('modal');
+  dialog.innerHTML=`<div class="cap"><h3 id="caption">${title}</h3><small>仅内存</small></div><div class="padded gap">${html}
+    <div class="actions"><button id="cancel" autofocus>${commit?'取消':'关闭'}</button>${commit?`<button class="primary" id="accept">${action}</button>`:''}</div></div>`;
+  $('cancel').onclick=()=>dialog.close();
+  if(commit)$('accept').onclick=()=>{dialog.close();commit()};
+  dialog.showModal();
+}
+function finish(next,msg){player=next;render();report(msg)}
+function modify(title,summary,change,msg){
+  if(player.practice)return report('请先结束练习预览并回镇。',true);
+  const next=structuredClone(player);
+  change(next);
+  popup(title,summary,'确认操作',()=>finish(next,msg));
+}
+function filtered(){
+  const isItems=view.tab===2,query=(isItems?view.itemQuery:view.keyword).toLowerCase().trim();
+  if(isItems)return Object.values(data.items).filter(it=>(!view.kind||it.kind===view.kind)&&
+    `${it.id} ${it.name} ${data.slots[it.slot]||'材料'} ${rarity[it.rarity]}`.toLowerCase().includes(query));
+  return data.rooms.filter(r=>(!view.chapter||String(r.chapter)===view.chapter)&&
+    (!view.route||(view.route==='main'?!r.forks.length:r.forks.some(f=>f.id.endsWith(view.route))))&&
+    [r.id,r.name,kinds[r.kind],data.regions[r.chapter-1],...r.mobs,...r.forks.filter(f=>!view.route||f.id.endsWith(view.route)).flatMap(f=>[f.name,f.id])].join(' ').toLowerCase().includes(query));
+}
+function drawList(){
+  const rows=filtered(),items=view.tab===2,key=items?'item':'room';
+  if(!rows.some(r=>r.id===view[key]))view[key]=rows[0]?.id||'';
+  $('total').textContent=`${rows.length} / ${items?31:16}`;
+  $('choices').innerHTML=rows.map(r=>`<button data-id="${r.id}" ${pressed(r.id===view[key])}>${items?`<code>${data.slots[r.slot]||'材料'}</code>${r.name}<small>×${held(r.id)}</small>`:`<code>${r.id}</code>${r.name}<small>${kinds[r.kind]}</small>`}</button>`).join('')||'<p class="padded small">未找到结果，请清空搜索或更改筛选。</p>';
+  $('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    view[key]=b.dataset.id;
+    for(const other of $('choices').children)other.setAttribute('aria-pressed',String(b===other));
+    drawDetail();
+  });
+}
+function select(id,title,opts){
+  return `<select aria-label="${title}" id="${id}"><option value="">${title}</option>${Object.entries(opts).map(([v,t])=>`<option value="${v}" ${view[id]===v?'selected':''}>${t}</option>`).join('')}</select>`;
+}
+function searchPanel(){
+  const items=view.tab===2,key=items?'itemQuery':'keyword';
+  const filters=items?select('kind','全部物品',{equipment:'装备',material:'材料'}):select('chapter','全部章节',Object.fromEntries(data.regions.map((name,i)=>[i+1,`C${i+1} ${name}`])))+select('route','全部路线',{main:'标准',A:'A 分支',B:'B 分支'});
+  $('picker').innerHTML=cap(items?'物品列表':'战斗节点','<span id="total"></span>')+`<div class="listhead"><input type="search" id="query" aria-label="搜索" placeholder="${items?'搜索名称 / ID / 部位':'搜索节点 / 名称 / 敌人'}"><div class="row">${filters}</div><button id="clear">清空筛选</button></div><div class="list" id="choices"></div>`;
+  $('query').value=view[key];
+  $('query').oninput=()=>{view[key]=$('query').value;drawList();drawDetail()};
+  $('picker').querySelectorAll('select').forEach(s=>s.onchange=()=>{view[s.id]=s.value;drawList();drawDetail()});
+  $('clear').onclick=()=>{view[key]='';if(items)view.kind='';else view.chapter=view.route='';render();$('query').focus()};
+  drawList();
+  $('choices').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+}
+function field(id,label){return `<label class="grow">${label}<input inputmode="numeric" id="${id}" maxlength="24" autocomplete="off"></label>`}
+function bind(...ids){
+  for(const id of ids){
+    $(id).value=view[id];
+    $(id).oninput=e=>{view[id]=e.target.value};
+  }
+}
+const primary=label=>`<button id="apply" class="primary">${label}</button>`;
+function panel(head,body,actions){$('detail').innerHTML=head+`<div class="body">${body}<div class="actions">${actions}</div></div>`}
+function integer(id,max){
+  const s=view[id].trim(),v=Number(s);
+  return /^\d+$/.test(s)&&v>=1&&v<=max?v:0;
+}
+function roomPanel(r){
+  const query=view.keyword.trim().toLowerCase();
+  const fork=r.forks.find(f=>view.route?f.id.endsWith(view.route):query&&(f.name+f.id).toLowerCase().includes(query))||r.forks.find(f=>f.id===view.fork)||r.forks[0];
+  view.fork=fork?.id||'';
+  const route=fork?`${fork.id} ${fork.name}`:'标准路线';
+  const head=topic(`第 ${r.chapter} 章 · ${data.regions[r.chapter-1]}`,r.name,`${r.id}　${kinds[r.kind]}　Lv.${r.level}`,r.chapter);
+  const controls=fork?`<div class="actions">${r.forks.map(f=>`<button data-fork="${f.id}" ${pressed(f===fork)}>${f.id} ${f.name}</button>`).join('')}</div>`:pair('练习路线',route);
+  const label=`${r.id} ${r.name} · ${route}`;
+  if(view.tab===0){
+    const grants=Object.entries(r.grants).map(([id,n])=>`${data.items[id].name} ×${n}`).join('、');
+    panel(head,`<div class="gap">${controls}${pair('敌人',r.mobs.join('、'))}${pair('练习重点',r.tip)}</div>
+      <div class="strip"><strong class="gold">首胜预览　+${r.xp} 经验</strong><p>${grants}</p>
+      ${r.books.length?`<p>图纸：${r.books.join('、')}</p>`:''}<small>${r.pool?'另从首章随机池抽取一项':'本房只发固定包'}</small></div>
+      <small>可跨等级查看练习场景信息。仅模拟进出房，不启动战斗、不结算奖励。</small>`,
+      '<button id="drops">查看掉落</button>'+primary('跳关预览'));
+    $('drops').onclick=()=>switchTab(3);
+    $('apply').onclick=()=>modify('进入练习预览',`<strong>${label}</strong><p>仅切换模拟位置。回镇前不能修改角色。</p>`,p=>p.practice={label,id:r.id,route},`进入预览：${label}`);
+  }else{
+    panel(head,`${controls}<div class="row">${field('seed','角色种子 · 有符号 64 位')}${field('count','次数 · 1–100')}</div>
+      <div class="actions"><button id="first" ${pressed(!view.repeat)}>首胜</button><button id="repeat" ${pressed(view.repeat)}>重复通关</button></div>
+      <small>${view.repeat?'已领过首胜的样本不再发奖。':r.pool?'每次使用独立样本，角色种子逐次加 1。':'固定首胜包，各种子与分支的奖励相同。'} 结果不写入背包。</small>
+      <div id="result" class="strip"><small>运行后在这里查看合计。</small></div>`,primary('运行模拟'));
+    bind('seed','count');
+    $('first').onclick=()=>{view.repeat=false;roomPanel(r)};
+    $('repeat').onclick=()=>{view.repeat=true;roomPanel(r)};
+    $('apply').onclick=()=>roll(r,label);
+    for(const id of ['seed','count'])$(id).addEventListener('input',()=>{$('result').textContent='参数已变更，请重新模拟。'});
+  }
+  $('detail').querySelectorAll('[data-fork]').forEach(b=>b.onclick=()=>{
+    view.fork=b.dataset.fork;
+    if(view.route)view.route=view.fork.at(-1);
+    if(r.forks.some(f=>view.keyword&&`${f.id} ${f.name}`.toLowerCase().includes(view.keyword.trim().toLowerCase())))view.keyword='';
+    render();
+  });
+}
+// Mirror ChapterClaims.FirstWin and PickDrop with explicit UInt64 wrap and Single rounding.
+function randomGrant(r,seed){
+  const p=r.pool,previous=Number(r.id.slice(-2))-1;
+  const wrap=n=>BigInt.asUintN(64,n);
+  let z=wrap(seed+BigInt(previous*104729+data.salt[p]+p*7919)+0x9E3779B97F4A7C15n);
+  z=wrap((z^(z>>30n))*0xBF58476D1CE4E5B9n);
+  z=wrap((z^(z>>27n))*0x94D049BB133111EBn);
+  const x=Number((z^(z>>31n))%1000000n);
+  const rows=data.pool.filter(row=>row.pool===p),f=Math.fround;
+  let roll=f(f(x/1000000)*rows.reduce((n,row)=>f(n+row.w),0));
+  for(const row of rows){if(roll<row.w)return row;roll=f(roll-row.w)}
+  return rows.at(-1);
+}
+function roll(r,label){
+  const count=integer('count',100),raw=view.seed.trim();
+  if(!count)return report('次数应为 1–100 的整数。',true);
+  if(!/^[+-]?\d+$/.test(raw))return report('种子必须是整数。',true);
+  const seed=BigInt(raw),last=seed+BigInt(count-1);
+  if(seed<-(1n<<63n)||last>=(1n<<63n))return report('起始或末尾种子超出有符号 64 位范围。',true);
+  const totals=new Map(),add=(name,n)=>totals.set(name,(totals.get(name)||0)+n);
+  if(view.repeat)add('已领无掉落',count);
+  else{
+    add('经验',r.xp*count);
+    for(const [id,n] of Object.entries(r.grants))add(data.items[id].name,n*count);
+    for(const name of r.books)add('图纸：'+name,count);
+    if(r.pool)for(let s=seed;s<=last;s++){
+      const bonus=randomGrant(r,s);add(data.items[bonus.id].name,bonus.n);
+    }
+  }
+  $('result').innerHTML=`<strong class="gold">${view.repeat?'重复':'首胜'}合计 · ${count} 次</strong><div class="gap" id="totals">${[...totals].map(([name,n])=>pair(name,'×'+n)).join('')}</div>`;
+  report(`${label} · ${view.repeat?'重复':'首胜'} ${count} 次 · 起始种子 ${seed}`);
+}
+function grantPanel(it){
+  const gear=it.kind==='equipment',available=data.capacity-sum('equipment');
+  const sub=gear?`${data.slots[it.slot]} · ${rarity[it.rarity]} · Lv.${it.requiredLevel}`:`材料 · ${rarity[it.rarity]}`;
+  const base=it.baseStats.map(s=>`${stats[s.stat]} ${s.value>0?'+':''}${s.value}`).join('　');
+  panel(topic(it.id,it.name,sub,2),`<div class="gap">${pair('已持有',held(it.id))}${pair(gear?'剩余装备位':'堆叠方式',gear?available+' 格':'单独堆叠')}${base?pair('基础属性',base):''}</div>
+    ${field('qty','发放数量 · 1–9999')}<div class="actions">${[1,5,10,gear?available:9999].map((n,i)=>`<button data-num="${n}" ${n?'':'disabled'}>${i===3?'最大':n}</button>`).join('')}</div>
+    <small>${gear?'每件占一格，空间不足时整批拒绝。发放后不自动穿戴。':'材料不占装备格。不会自动消耗或触发任务。'}</small>`,primary('发放到背包'));
+  bind('qty');
+  $('detail').querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{$('qty').value=view.qty=b.dataset.num});
+  $('apply').onclick=()=>{
+    const n=integer('qty',9999),after=held(it.id)+n;
+    if(!n)return report('数量应为 1–9999 的整数，未发放。',true);
+    if(gear&&n>available)return report(`背包仅余 ${available} 格，整批未发放。`,true);
+    if(after>2147483647)return report('超出材料堆叠上限，未发放。',true);
+    modify('确认发放',`<strong>${it.name} ×${n}</strong>${pair('持有数量',held(it.id)+' → '+after)}`,p=>p.bag[it.id]=after,`已发放 ${it.name} ×${n}`);
+  };
+}
+function levelPanel(){
+  panel(topic('测试角色 · 剑士',`当前 Lv.${player.level}`,'变更等级后，本级经验归零。',3),
+    `${field('lvl','目标等级 · 1–90')}<div id="estimate" class="gap"></div><small>属性为成长表基础值，不含装备加成。技能按目标等级重新解锁，保留背包和发现标记。</small>`,primary('设置等级'));
+  bind('lvl');
+  function preview(){
+    const level=integer('lvl',90),row=data.levels[level-1];
+    for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.dataset.id===String(level)));
+    if(!row){$('estimate').innerHTML='<span class="bad">等级需为 1–90 的整数。</span>';return}
+    const skills=data.levels.slice(0,level).flatMap(l=>l.unlocks.map(k=>data.skills[k]).filter(Boolean));
+    $('estimate').innerHTML=`<div class="stats"><span><small>生命</small><b>${row.baseHp}</b></span><span><small>法力</small><b>${row.baseMp}</b></span><span><small>攻击</small><b>${row.baseAttack}</b></span></div><div class="strip"><strong class="gold">Lv.${level} 可用技能 · ${skills.length}</strong><p>${skills.join('、')}</p></div>`;
+  }
+  $('lvl').addEventListener('input',preview);preview();
+  $('apply').onclick=()=>{
+    const n=integer('lvl',90);
+    if(!n)return report('等级应为 1–90 的整数，未变更。',true);
+    modify('确认调整等级',`${pair('剑士',`Lv.${player.level} → Lv.${n}`)}<p>本级经验归零，重算技能解锁。</p>`,p=>p.level=n,`已设置 Lv.${n}，本级经验归零。`);
+  };
+}
+function eventPanel(){
+  const event=data.events.find(e=>e.id===view.event),found=player.events.includes(event.id),verb=found?'取消发现':'标记为已发现';
+  panel(topic(event.id,event.name,found?'已发现':'未发现',4),
+    `<div class="strip"><strong class="gold">线索</strong><p>${event.tip}</p></div><p>仅切换测试角色的发现标记。任务、奖励、设施和灯光都不会变化。</p><small>这是显示状态预览，不能代替隐藏事件的实际完成条件。</small>`,primary(verb));
+  $('apply').onclick=()=>modify('确认修改标记',`<p>${event.name} · ${verb}</p>`,p=>p.events=found?p.events.filter(id=>id!==event.id):p.events.concat(event.id),`${event.name} · ${found?'已取消发现':'已发现'}`);
+}
+function drawDetail(){
+  if(view.tab===1)return levelPanel();
+  if(view.tab===4)return eventPanel();
+  const item=view.tab===2;
+  if(item&&view.item)return grantPanel(data.items[view.item]);
+  if(!item&&view.room)return roomPanel(data.rooms.find(r=>r.id===view.room));
+  $('detail').innerHTML='<p class="padded small">没有符合条件的条目。请修改筛选后再操作。</p>';
+}
+function quickList(){
+  const levels=view.tab===1;
+  const rows=levels?[1,10,20,35,40,60,65,80,90].map((n,i)=>({id:String(n),name:'Lv.'+n,sub:['初始','回声铜矿','旋风','逆潮裂谷','招架','天落','月痕深庭','刃风','满级'][i]})):
+    data.events.map((e,i)=>({...e,sub:player.events.includes(e.id)?'已发现':'未发现'}));
+  const key=levels?'lvl':'event';
+  $('picker').innerHTML=cap(levels?'常用等级':'隐藏事件')+`<div class="list" id="choices">${rows.map((r,i)=>`<button data-id="${r.id}" ${pressed(view[key]===r.id)}><code>${levels?'›':'C'+(i+1)}</code>${r.name}<small>${r.sub}</small></button>`).join('')}</div>`;
+  $('choices').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    view[key]=b.dataset.id;
+    for(const other of $('choices').children)other.setAttribute('aria-pressed',String(b===other));
+    drawDetail();
+  });
+}
+function switchTab(tab){
+  if(player.practice)return;
+  view.tab=tab;
+  render();
+  show(['选择战斗节点和路线，点击跳关预览。','可以直接输入目标等级，或从左侧选择常用等级。','选择装备或材料，填写数量后确认发放。','模拟独立首胜或重复通关，不影响测试角色。','仅修改发现标记，不完成任务。'][tab]);
+}
+function back(){
+  finish({...player,practice:null},'已返回暮铃镇。练习预览不发奖。');
+}
+$('reset').onclick=()=>popup('重置测试角色','<p>清除当前模拟状态和操作记录，恢复 Lv.1 与一把旧制短剑。</p>','确认重置',()=>{
+  view=defaults();historyRows=[];finish(initial(),'测试角色已重置。');
+});
+function render(){
+  const nav=document.querySelector('nav'),practice=player.practice;
+  $('detail').classList.toggle('drop',view.tab===3);
+  nav.innerHTML=tabs.map((name,i)=>`<button data-tab="${i}" ${pressed(i===view.tab)} ${practice?'disabled':''}>${icon(i)}${name}</button>`).join('');
+  Array.from(nav.children).forEach((b,i)=>b.onclick=()=>switchTab(i));
+  $('reset').disabled=!!practice;
+  profile();
+  const quick=view.tab===1||view.tab===4;
+  $('picker').className=quick?'noList':'';
+  if(practice){
+    const r=data.rooms.find(t=>t.id===practice.id);
+    $('picker').innerHTML=cap('模拟练习')+'<p class="padded">已锁定角色操作。请先返回暮铃镇，再切换节点或修改角色。</p>';
+    panel(topic('练习预览 · 不结算',r.name,r.id+'　'+practice.route,r.chapter),`<div class="strip">${pair('模拟剑士',`Lv.${player.level}`)}${pair('敌人',r.mobs.join('、'))}${pair('练习重点',r.tip)}</div><p>这里仅展示练习信息。未启动游戏战斗，不会记录通关或领取奖励。</p>`,primary('返回暮铃镇'));
+    $('apply').onclick=back;
+  }else{
+    if(quick)quickList();else searchPanel();
+    drawDetail();
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||$('modal').open)return;
+  const typing=e.target.matches('input,select'),key=e.key;
+  if(key==='Escape'){
+    if(player.practice)back();
+    else if(typing)e.target.blur();
+    else if(view.tab!==0)switchTab(0);
+    else return;
+  }else if(!typing&&/^[1-5]$/.test(key))switchTab(Number(key)-1);
+  else if(!typing&&key==='/'&&$('query'))$('query').focus();
+  else if(key==='Enter'&&(!e.target.matches('button,select')||e.target.closest('.list'))){
+    if(!e.repeat)$('apply')?.click();
+  }else if(['ArrowUp','ArrowDown'].includes(key)&&$('choices')&&(!typing||e.target.id==='query')){
+    const all=Array.from($('choices').querySelectorAll('button'));
+    const pos=all.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+    const target=all[Math.min(all.length-1,Math.max(0,pos+(key==='ArrowDown'?1:-1)))];
+    if(target){target.click();target.focus()}
+  }else return;
+  e.preventDefault();
+});
+$('logo').innerHTML=bell;
+historyRows.push('已建立 Lv.1 内存角色。');
+switchTab(0);
+</script>
+</html>

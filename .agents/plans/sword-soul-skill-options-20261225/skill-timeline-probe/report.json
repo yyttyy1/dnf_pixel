@@ -1,0 +1,1179 @@
+{
+  "schema": 1,
+  "scope": "SkillTimeline timing only; no collision, action registration, art or audio",
+  "fixture": "CD and adapter MP use the control pair on isolated objects only",
+  "battleControl": {
+    "id": "swordsman_break",
+    "mp": 25.0,
+    "cooldown": 8.0,
+    "rejectedAt": 24.0,
+    "acceptedAt": 25.0,
+    "tickMs": 8.333333
+  },
+  "summary": {
+    "candidates": 30,
+    "segments": 114,
+    "events": 147,
+    "hitboxes": 47,
+    "positiveWindows": 12,
+    "unsupportedEvents": {
+      "lunge": 13,
+      "projectile": 2,
+      "sfx": 45,
+      "vfx": 40
+    },
+    "resourceHooks": {
+      "none": 17,
+      "on_start_success": 13
+    },
+    "noHitbox": [
+      "ss_block",
+      "ss_kazan_field",
+      "ss_ground_wave",
+      "ss_flow_stance"
+    ]
+  },
+  "skills": {
+    "ss_ghost_slash": {
+      "sourceId": "swordsman_ghost_slash",
+      "batch": "A",
+      "name": "鬼斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "gather",
+        "release",
+        "recover"
+      ],
+      "events": 2,
+      "hitMs": [
+        272.4
+      ],
+      "hitstopMs": 48,
+      "missObserved1Ms": [
+        273.0
+      ],
+      "missObserved120HzMs": [
+        275.0
+      ],
+      "contactObserved120HzMs": [
+        275.0
+      ],
+      "totalMs": 570.0,
+      "contactTotalMs": 618.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_uppercut": {
+      "sourceId": "swordsman_uppercut",
+      "batch": "A",
+      "name": "上挑",
+      "timelineStatus": "PASS",
+      "segments": [
+        "dip",
+        "lift",
+        "recover"
+      ],
+      "events": 1,
+      "hitMs": [
+        164.0
+      ],
+      "hitstopMs": 36,
+      "missObserved1Ms": [
+        164.0
+      ],
+      "missObserved120HzMs": [
+        166.6667
+      ],
+      "contactObserved120HzMs": [
+        166.6667
+      ],
+      "totalMs": 400.0,
+      "contactTotalMs": 436.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {},
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_block": {
+      "sourceId": "swordsman_block",
+      "batch": "A",
+      "name": "格挡",
+      "timelineStatus": "PASS",
+      "segments": [
+        "raise",
+        "hold",
+        "lower"
+      ],
+      "events": 1,
+      "hitMs": [],
+      "hitstopMs": 0,
+      "missObserved1Ms": [],
+      "missObserved120HzMs": [],
+      "contactObserved120HzMs": [],
+      "totalMs": 520.0,
+      "contactTotalMs": 520.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "sfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "NO_HITBOX"
+    },
+    "ss_thrust": {
+      "sourceId": "swordsman_thrust",
+      "batch": "A",
+      "name": "连突刺",
+      "timelineStatus": "PASS",
+      "segments": [
+        "align",
+        "pierce",
+        "withdraw"
+      ],
+      "events": 2,
+      "hitMs": [
+        136.2,
+        253.8
+      ],
+      "hitstopMs": 31,
+      "missObserved1Ms": [
+        137.0,
+        254.0
+      ],
+      "missObserved120HzMs": [
+        141.6667,
+        258.3333
+      ],
+      "contactObserved120HzMs": [
+        141.6667,
+        266.6667
+      ],
+      "totalMs": 430.0,
+      "contactTotalMs": 461.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {},
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_silver_airdrop": {
+      "sourceId": "swordsman_silver_airdrop",
+      "batch": "A",
+      "name": "银光落刃",
+      "timelineStatus": "PASS",
+      "segments": [
+        "tuck",
+        "drop",
+        "land"
+      ],
+      "events": 2,
+      "hitMs": [
+        290.4
+      ],
+      "hitstopMs": 35,
+      "missObserved1Ms": [
+        291.0
+      ],
+      "missObserved120HzMs": [
+        291.6667
+      ],
+      "contactObserved120HzMs": [
+        291.6667
+      ],
+      "totalMs": 480.0,
+      "contactTotalMs": 515.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_air_combo": {
+      "sourceId": "swordsman_air_combo",
+      "batch": "A",
+      "name": "空中连斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "reach",
+        "slash1",
+        "slash2",
+        "land"
+      ],
+      "events": 2,
+      "hitMs": [
+        105.0,
+        222.4
+      ],
+      "hitstopMs": 35,
+      "missObserved1Ms": [
+        105.0,
+        223.0
+      ],
+      "missObserved120HzMs": [
+        108.3333,
+        225.0
+      ],
+      "contactObserved120HzMs": [
+        108.3333,
+        241.6667
+      ],
+      "totalMs": 420.0,
+      "contactTotalMs": 455.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {},
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_kazan_field": {
+      "sourceId": "swordsman_kazan_field",
+      "batch": "A",
+      "name": "刀魂之卡赞",
+      "timelineStatus": "PASS",
+      "segments": [
+        "plant",
+        "mark",
+        "release"
+      ],
+      "events": 1,
+      "hitMs": [],
+      "hitstopMs": 0,
+      "missObserved1Ms": [],
+      "missObserved120HzMs": [],
+      "contactObserved120HzMs": [],
+      "totalMs": 440.0,
+      "contactTotalMs": 440.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "NO_HITBOX"
+    },
+    "ss_wave_grab": {
+      "sourceId": "swordsman_wave_grab",
+      "batch": "A",
+      "name": "裂波斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "reach",
+        "check",
+        "rotate",
+        "recover"
+      ],
+      "events": 1,
+      "hitMs": [
+        154.1
+      ],
+      "hitstopMs": 16,
+      "missObserved1Ms": [
+        155.0
+      ],
+      "missObserved120HzMs": [
+        158.3333
+      ],
+      "contactObserved120HzMs": [
+        158.3333
+      ],
+      "totalMs": 610.0,
+      "contactTotalMs": 626.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {},
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_crash_strike": {
+      "sourceId": "swordsman_crash_strike",
+      "batch": "A",
+      "name": "崩山击",
+      "timelineStatus": "PASS",
+      "segments": [
+        "leap",
+        "descend",
+        "impact",
+        "brace"
+      ],
+      "events": 3,
+      "hitMs": [
+        303.2
+      ],
+      "hitstopMs": 46,
+      "missObserved1Ms": [
+        304.0
+      ],
+      "missObserved120HzMs": [
+        308.3333
+      ],
+      "contactObserved120HzMs": [
+        308.3333
+      ],
+      "totalMs": 600.0,
+      "contactTotalMs": 646.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_triple_slash": {
+      "sourceId": "swordsman_triple_slash",
+      "batch": "A",
+      "name": "三段斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "step1",
+        "step2",
+        "step3",
+        "brake"
+      ],
+      "events": 6,
+      "hitMs": [
+        104.4,
+        272.8,
+        455.5
+      ],
+      "hitstopMs": 72,
+      "missObserved1Ms": [
+        105.0,
+        273.0,
+        456.0
+      ],
+      "missObserved120HzMs": [
+        108.3333,
+        275.0,
+        458.3333
+      ],
+      "contactObserved120HzMs": [
+        108.3333,
+        291.6667,
+        491.6666
+      ],
+      "totalMs": 710.0,
+      "contactTotalMs": 782.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "lunge": 3
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_ground_wave": {
+      "sourceId": "swordsman_ground_wave",
+      "batch": "A",
+      "name": "地裂·波动剑",
+      "timelineStatus": "PASS",
+      "segments": [
+        "cast",
+        "launch",
+        "recover"
+      ],
+      "events": 1,
+      "hitMs": [],
+      "hitstopMs": 0,
+      "missObserved1Ms": [],
+      "missObserved120HzMs": [],
+      "contactObserved120HzMs": [],
+      "totalMs": 410.0,
+      "contactTotalMs": 410.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "projectile": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "NO_HITBOX"
+    },
+    "ss_backstep_slash": {
+      "sourceId": "swordsman_backstep_slash",
+      "batch": "A",
+      "name": "后跳斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "recoil",
+        "counter",
+        "land"
+      ],
+      "events": 2,
+      "hitMs": [
+        166.2
+      ],
+      "hitstopMs": 21,
+      "missObserved1Ms": [
+        167.0
+      ],
+      "missObserved120HzMs": [
+        166.6667
+      ],
+      "contactObserved120HzMs": [
+        166.6667
+      ],
+      "totalMs": 360.0,
+      "contactTotalMs": 381.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "lunge": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_cross_cut": {
+      "sourceId": "swordsman_cross_cut",
+      "batch": "A",
+      "name": "十字刃",
+      "timelineStatus": "PASS",
+      "segments": [
+        "prepare",
+        "horizontal",
+        "vertical",
+        "recover"
+      ],
+      "events": 3,
+      "hitMs": [
+        157.2,
+        273.0
+      ],
+      "hitstopMs": 49,
+      "missObserved1Ms": [
+        158.0,
+        273.0
+      ],
+      "missObserved120HzMs": [
+        158.3333,
+        275.0
+      ],
+      "contactObserved120HzMs": [
+        158.3333,
+        300.0
+      ],
+      "totalMs": 510.0,
+      "contactTotalMs": 559.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_li_gui": {
+      "sourceId": "swordsman_li_gui",
+      "batch": "B",
+      "name": "里·鬼剑术",
+      "timelineStatus": "PASS",
+      "segments": [
+        "ready",
+        "slash1",
+        "slash2",
+        "slash3",
+        "recovery"
+      ],
+      "events": 10,
+      "hitMs": [
+        178.0,
+        260.0,
+        398.0
+      ],
+      "hitstopMs": 130,
+      "missObserved1Ms": [
+        178.0,
+        260.0,
+        398.0
+      ],
+      "missObserved120HzMs": [
+        183.3333,
+        266.6667,
+        400.0
+      ],
+      "contactObserved120HzMs": [
+        183.3333,
+        300.0,
+        475.0
+      ],
+      "totalMs": 610.0,
+      "contactTotalMs": 740.0,
+      "cancelWindowMs": 120,
+      "unsupportedEvents": {
+        "sfx": 4,
+        "vfx": 3
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_moon_slash": {
+      "sourceId": "swordsman_moon_slash",
+      "batch": "A",
+      "name": "月光斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "draw",
+        "side",
+        "arc",
+        "settle"
+      ],
+      "events": 3,
+      "hitMs": [
+        128.0,
+        281.6
+      ],
+      "hitstopMs": 51,
+      "missObserved1Ms": [
+        128.0,
+        282.0
+      ],
+      "missObserved120HzMs": [
+        133.3333,
+        283.3333
+      ],
+      "contactObserved120HzMs": [
+        133.3333,
+        308.3333
+      ],
+      "totalMs": 530.0,
+      "contactTotalMs": 581.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_flow_stance": {
+      "sourceId": "swordsman_flow_stance",
+      "batch": "B",
+      "name": "流心起式",
+      "timelineStatus": "PASS",
+      "segments": [
+        "enter",
+        "stance",
+        "exit"
+      ],
+      "events": 1,
+      "hitMs": [],
+      "hitstopMs": 0,
+      "missObserved1Ms": [],
+      "missObserved120HzMs": [],
+      "contactObserved120HzMs": [],
+      "totalMs": 400.0,
+      "contactTotalMs": 400.0,
+      "cancelWindowMs": 80,
+      "unsupportedEvents": {
+        "sfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "NO_HITBOX"
+    },
+    "ss_flow_stab": {
+      "sourceId": "swordsman_flow_stab",
+      "batch": "B",
+      "name": "流心·刺",
+      "timelineStatus": "PASS",
+      "segments": [
+        "enter",
+        "thrust",
+        "recovery"
+      ],
+      "events": 5,
+      "hitMs": [
+        165.0
+      ],
+      "hitstopMs": 45,
+      "missObserved1Ms": [
+        165.0
+      ],
+      "missObserved120HzMs": [
+        166.6667
+      ],
+      "contactObserved120HzMs": [
+        166.6667
+      ],
+      "totalMs": 380.0,
+      "contactTotalMs": 425.0,
+      "cancelWindowMs": 90,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_soul_grip": {
+      "sourceId": "swordsman_soul_grip",
+      "batch": "A",
+      "name": "嗜魂之手",
+      "timelineStatus": "PASS",
+      "segments": [
+        "reach",
+        "check",
+        "burst",
+        "settle"
+      ],
+      "events": 2,
+      "hitMs": [
+        142.9
+      ],
+      "hitstopMs": 18,
+      "missObserved1Ms": [
+        143.0
+      ],
+      "missObserved120HzMs": [
+        150.0
+      ],
+      "contactObserved120HzMs": [
+        150.0
+      ],
+      "totalMs": 560.0,
+      "contactTotalMs": 578.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "vfx": 1
+      },
+      "resourceHook": "none",
+      "resourceStatus": "NO_HOOK",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_flow_leap": {
+      "sourceId": "swordsman_flow_leap",
+      "batch": "B",
+      "name": "流心·跃",
+      "timelineStatus": "PASS",
+      "segments": [
+        "crouch",
+        "leap",
+        "descend",
+        "recovery"
+      ],
+      "events": 5,
+      "hitMs": [
+        244.0
+      ],
+      "hitstopMs": 55,
+      "missObserved1Ms": [
+        244.0
+      ],
+      "missObserved120HzMs": [
+        250.0
+      ],
+      "contactObserved120HzMs": [
+        250.0
+      ],
+      "totalMs": 590.0,
+      "contactTotalMs": 645.0,
+      "cancelWindowMs": 100,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_breaker_rising": {
+      "sourceId": "swordsman_breaker_rising",
+      "batch": "B",
+      "name": "破军升龙击",
+      "timelineStatus": "PASS",
+      "segments": [
+        "dash",
+        "lift",
+        "slam",
+        "recovery"
+      ],
+      "events": 5,
+      "hitMs": [
+        200.0
+      ],
+      "hitstopMs": 70,
+      "missObserved1Ms": [
+        200.0
+      ],
+      "missObserved120HzMs": [
+        208.3333
+      ],
+      "contactObserved120HzMs": [
+        208.3333
+      ],
+      "totalMs": 610.0,
+      "contactTotalMs": 680.0,
+      "cancelWindowMs": 90,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_flow_rise": {
+      "sourceId": "swordsman_flow_rise",
+      "batch": "B",
+      "name": "流心·升",
+      "timelineStatus": "PASS",
+      "segments": [
+        "charge",
+        "rising_slash",
+        "fall",
+        "recovery"
+      ],
+      "events": 5,
+      "hitMs": [
+        230.0
+      ],
+      "hitstopMs": 60,
+      "missObserved1Ms": [
+        230.0
+      ],
+      "missObserved120HzMs": [
+        233.3333
+      ],
+      "contactObserved120HzMs": [
+        233.3333
+      ],
+      "totalMs": 620.0,
+      "contactTotalMs": 680.0,
+      "cancelWindowMs": 80,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_draw_slash": {
+      "sourceId": "swordsman_draw_slash",
+      "batch": "B",
+      "name": "拔刀斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "sheath",
+        "draw",
+        "arc",
+        "recovery"
+      ],
+      "events": 4,
+      "hitMs": [
+        249
+      ],
+      "hitstopMs": 70,
+      "missObserved1Ms": [
+        249.0
+      ],
+      "missObserved120HzMs": [
+        250.0
+      ],
+      "contactObserved120HzMs": [
+        250.0
+      ],
+      "totalMs": 579.0,
+      "contactTotalMs": 649.0,
+      "cancelWindowMs": 120,
+      "unsupportedEvents": {
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_dragon_dash": {
+      "sourceId": "swordsman_dragon_dash",
+      "batch": "B",
+      "name": "猛龙断空斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "charge",
+        "dash1",
+        "dash2",
+        "brake",
+        "recovery"
+      ],
+      "events": 9,
+      "hitMs": [
+        260.0,
+        410.0
+      ],
+      "hitstopMs": 110,
+      "missObserved1Ms": [
+        260.0,
+        410.0
+      ],
+      "missObserved120HzMs": [
+        266.6667,
+        416.6667
+      ],
+      "contactObserved120HzMs": [
+        266.6667,
+        458.3333
+      ],
+      "totalMs": 740.0,
+      "contactTotalMs": 850.0,
+      "cancelWindowMs": 90,
+      "unsupportedEvents": {
+        "lunge": 2,
+        "sfx": 3,
+        "vfx": 2
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_dragon_breaker": {
+      "sourceId": "swordsman_dragon_breaker",
+      "batch": "C",
+      "name": "破军斩龙击",
+      "timelineStatus": "PASS",
+      "segments": [
+        "brace",
+        "rush",
+        "rise",
+        "land",
+        "recovery"
+      ],
+      "events": 11,
+      "hitMs": [
+        240.0,
+        372.0,
+        642.0
+      ],
+      "hitstopMs": 98,
+      "missObserved1Ms": [
+        240.0,
+        372.0,
+        642.0
+      ],
+      "missObserved120HzMs": [
+        241.6667,
+        375.0,
+        650.0
+      ],
+      "contactObserved120HzMs": [
+        241.6667,
+        391.6667,
+        700.0
+      ],
+      "totalMs": 860.0,
+      "contactTotalMs": 958.0,
+      "cancelWindowMs": 80,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "sfx": 4,
+        "vfx": 3
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_phantom_sword_dance": {
+      "sourceId": "swordsman_phantom_sword_dance",
+      "batch": "C",
+      "name": "幻影剑舞",
+      "timelineStatus": "PASS",
+      "segments": [
+        "stance",
+        "flurry",
+        "finish",
+        "recovery"
+      ],
+      "events": 19,
+      "hitMs": [
+        240.0,
+        360.0,
+        480.0,
+        600.0,
+        720.0,
+        880.0
+      ],
+      "hitstopMs": 105,
+      "missObserved1Ms": [
+        240.0,
+        360.0,
+        480.0,
+        600.0,
+        720.0,
+        880.0
+      ],
+      "missObserved120HzMs": [
+        241.6667,
+        366.6667,
+        483.3333,
+        608.3333,
+        725.0,
+        883.3333
+      ],
+      "contactObserved120HzMs": [
+        241.6667,
+        375.0,
+        508.3333,
+        633.3333,
+        766.6666,
+        933.3333
+      ],
+      "totalMs": 1260.0,
+      "contactTotalMs": 1365.0,
+      "cancelWindowMs": 60,
+      "unsupportedEvents": {
+        "sfx": 7,
+        "vfx": 6
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_meteor_fall": {
+      "sourceId": "swordsman_meteor_fall",
+      "batch": "C",
+      "name": "极·神剑术（流星落）",
+      "timelineStatus": "PASS",
+      "segments": [
+        "spring",
+        "rain",
+        "landing",
+        "recovery"
+      ],
+      "events": 14,
+      "hitMs": [
+        240.0,
+        400.0,
+        560.0,
+        830.0
+      ],
+      "hitstopMs": 38,
+      "missObserved1Ms": [
+        240.0,
+        400.0,
+        560.0,
+        830.0
+      ],
+      "missObserved120HzMs": [
+        241.6667,
+        408.3333,
+        566.6666,
+        833.3333
+      ],
+      "contactObserved120HzMs": [
+        241.6667,
+        408.3333,
+        566.6666,
+        833.3333
+      ],
+      "totalMs": 1020.0,
+      "contactTotalMs": 1058.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "sfx": 5,
+        "vfx": 5
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_air_break_draw": {
+      "sourceId": "swordsman_air_break_draw",
+      "batch": "C",
+      "name": "破空拔刀斩",
+      "timelineStatus": "PASS",
+      "segments": [
+        "ready",
+        "coil",
+        "hold",
+        "draw",
+        "settle"
+      ],
+      "events": 5,
+      "hitMs": [
+        829.0
+      ],
+      "hitstopMs": 45,
+      "missObserved1Ms": [
+        829.0
+      ],
+      "missObserved120HzMs": [
+        833.3333
+      ],
+      "contactObserved120HzMs": [
+        833.3333
+      ],
+      "totalMs": 1200.0,
+      "contactTotalMs": 1245.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "projectile": 1,
+        "sfx": 2,
+        "vfx": 1
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_extreme_break_slash": {
+      "sourceId": "swordsman_extreme_break_slash",
+      "batch": "C",
+      "name": "极·神剑术（破空斩）",
+      "timelineStatus": "PASS",
+      "segments": [
+        "focus",
+        "pulse",
+        "break_slash",
+        "recovery"
+      ],
+      "events": 5,
+      "hitMs": [
+        454.0
+      ],
+      "hitstopMs": 64,
+      "missObserved1Ms": [
+        455.0
+      ],
+      "missObserved120HzMs": [
+        458.3333
+      ],
+      "contactObserved120HzMs": [
+        458.3333
+      ],
+      "totalMs": 820.0,
+      "contactTotalMs": 884.0,
+      "cancelWindowMs": 80,
+      "unsupportedEvents": {
+        "sfx": 2,
+        "vfx": 2
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_instant_slash": {
+      "sourceId": "swordsman_instant_slash",
+      "batch": "C",
+      "name": "极·神剑术（瞬斩）",
+      "timelineStatus": "PASS",
+      "segments": [
+        "ready",
+        "lunge",
+        "brake",
+        "recovery"
+      ],
+      "events": 6,
+      "hitMs": [
+        160.0
+      ],
+      "hitstopMs": 46,
+      "missObserved1Ms": [
+        160.0
+      ],
+      "missObserved120HzMs": [
+        166.6667
+      ],
+      "contactObserved120HzMs": [
+        166.6667
+      ],
+      "totalMs": 490.0,
+      "contactTotalMs": 536.0,
+      "cancelWindowMs": 60,
+      "unsupportedEvents": {
+        "lunge": 1,
+        "sfx": 2,
+        "vfx": 2
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    },
+    "ss_formless_cut": {
+      "sourceId": "swordsman_formless_cut",
+      "batch": "C",
+      "name": "极·神剑术（无形斩）",
+      "timelineStatus": "PASS",
+      "segments": [
+        "aim",
+        "cross",
+        "seal",
+        "recovery"
+      ],
+      "events": 11,
+      "hitMs": [
+        210.0,
+        330.0,
+        594.0
+      ],
+      "hitstopMs": 85,
+      "missObserved1Ms": [
+        210.0,
+        330.0,
+        594.0
+      ],
+      "missObserved120HzMs": [
+        216.6667,
+        333.3333,
+        600.0
+      ],
+      "contactObserved120HzMs": [
+        216.6667,
+        350.0,
+        625.0
+      ],
+      "totalMs": 920.0,
+      "contactTotalMs": 1005.0,
+      "cancelWindowMs": 0,
+      "unsupportedEvents": {
+        "sfx": 4,
+        "vfx": 4
+      },
+      "resourceHook": "on_start_success",
+      "resourceStatus": "UNBOUND",
+      "fixtureStatus": "PASS",
+      "contactStatus": "CALLBACK_ONLY"
+    }
+  }
+}

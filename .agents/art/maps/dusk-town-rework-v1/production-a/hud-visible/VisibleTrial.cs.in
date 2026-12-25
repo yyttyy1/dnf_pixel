@@ -1,0 +1,186 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using DnfPixel.Adventure;
+using DnfPixel.Input;
+using DnfPixel.World;
+using UnityEngine;
+
+public sealed class VisibleTrial : MonoBehaviour
+{
+    const BindingFlags Private=BindingFlags.NonPublic | BindingFlags.Instance;
+    static readonly string[] Args=Environment.GetCommandLineArgs();
+    static string Arg(string flag)=>Args[Array.IndexOf(Args,flag)+1];
+    static string Folder=>Arg("-trial-folder");
+    static string shot;
+    static readonly List<string> Rows=new List<string>(), Checks=new List<string>();
+    static readonly HashSet<string> Seen=new HashSet<string>();
+    M3TownGame game;
+    M3TownHud hud;
+    TownWalkController walk;
+    int paint;
+    bool bail;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void Install()
+    {
+        if (Application.isEditor || !Args.Contains("-trial-folder")) return;
+        if (!Folder.Contains("town-hud-visible") || Arg("-save-path")!=Path.Combine(Folder,"save.json") ||
+            Arg("-input-settings-path")!=Path.Combine(Folder,"input.json")) throw new Exception("isolation");
+        Application.runInBackground=true;
+        new GameObject("Isolated IMGUI verification").AddComponent<VisibleTrial>();
+    }
+
+    public static void Observe(Font font,GUIStyle face,Rect r,string s,bool wrap)
+    {
+        if (shot==null || string.IsNullOrWhiteSpace(s) || !Seen.Add(shot+"|"+r+"|"+s)) return;
+        font.RequestCharactersInTexture(s,face.fontSize,face.fontStyle);
+        string missing=new string(s.Where(c=>!char.IsWhiteSpace(c) && !font.GetCharacterInfo(c,out _,face.fontSize,face.fontStyle)).Distinct().ToArray());
+        if (Rows.Count==0) Debug.Log("HUD_FONT "+string.Join(",",font.fontNames));
+        var content=new GUIContent(s);
+        Rows.Add(string.Join("\t",shot,face.fontSize,face.fontStyle,(int)r.x,(int)r.y,(int)r.width,(int)r.height,
+            Mathf.CeilToInt(wrap ? face.CalcHeight(content,r.width):face.CalcSize(content).y),
+            wrap ? 0:Mathf.CeilToInt(face.CalcSize(content).x),missing,s.Replace('\n',' ')));
+    }
+
+    static void Require(bool ok,string tag)
+    {
+        Checks.Add((ok ? "PASS " : "FAIL ")+tag);
+        if (!ok) throw new Exception("visible HUD: "+tag);
+    }
+
+    void OnGUI() { if (Event.current.type==EventType.Repaint) paint++; }
+    void OnError(string text,string trace,LogType type)
+    {
+        if (type!=LogType.Exception && type!=LogType.Error) return;
+        bail=true;
+        File.WriteAllLines(Path.Combine(Folder,"failed.txt"),Checks.Append(text));
+        File.WriteAllLines(Path.Combine(Folder,"text.tsv"),new[]{"shot\tpt\tstyle\tx\ty\tw\th\tusedH\tusedW\tmissing\ttext"}.Concat(Rows));
+        Application.Quit(1);
+    }
+
+    IEnumerator Photo(string id)
+    {
+        shot=id;
+        int old=paint;
+        yield return null;
+        yield return new WaitForEndOfFrame();
+        Require(paint>old,"repaint "+id);
+        var frame=ScreenCapture.CaptureScreenshotAsTexture();
+        File.WriteAllBytes(Path.Combine(Folder,id+".png"),frame.EncodeToPNG());
+        Destroy(frame);
+        shot=null;
+    }
+
+    IEnumerator Move(string site,int x,int y)
+    {
+        // Fixtures use prior walk.tsv's actual reachable positions; prior trial covered walking/collision.
+        walk.Place(x,y);
+        yield return null;
+        Require((game.Nearby?.id ?? "-")==site,"near "+site+" at "+x+","+y);
+    }
+
+    IEnumerator Key(InputActionId action)
+    {
+        // Inject at the device-independent short-press buffer; same Update/Poll as physical input.
+        ((ActionInputBuffer)typeof(InputRouter).GetField("pressed",Private).GetValue(game.Input)).Press(action);
+        yield return null;
+    }
+
+    IEnumerator Open(string site,int x,int y,string id)
+    {
+        yield return Move(site,x,y);
+        yield return Key(InputActionId.Interact);
+        Require(hud.HasModal,"interact opens "+site);
+        yield return Photo(id);
+    }
+    IEnumerator Close()
+    {
+        yield return Key(InputActionId.Pause);
+        Require(!hud.HasModal,"mapped Pause closes town modal");
+    }
+    IEnumerator Click(string id,int x,int y)
+    {
+        float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
+        int px=Mathf.RoundToInt((Screen.width-1280*scale)/2+x*scale), py=Mathf.RoundToInt((Screen.height-720*scale)/2+y*scale);
+        File.WriteAllText(Path.Combine(Folder,"click-"+id+".txt"),$"{px} {py}");
+        yield return new WaitForSecondsRealtime(.32f);
+    }
+    void First()
+    {
+        game.Service.GrantRoomClear(1,411,"hud-first");
+        Require(game.World.MaterialCount(WorldService.KeyMaterial)==1,"first clear grants one cord");
+    }
+
+    IEnumerator Start()
+    {
+        Application.logMessageReceived+=OnError;
+        for (int i=0;i<24;++i) yield return null;
+        game=FindObjectOfType<M3TownGame>();
+        hud=game.GetComponent<M3TownHud>();
+        walk=(TownWalkController)typeof(M3TownGame).GetField("walk",Private).GetValue(game);
+        Require(game.World.State.landmarkChoice=="unselected" && game.Service.Profile.level==1,"fresh isolated profile");
+        yield return Photo("town");
+        yield return Move("gate",318,53); yield return Photo("gate53");
+        yield return Move("gate",318,52); yield return Photo("gate52");
+        yield return Move("gate",320,36); yield return Photo("gate36");
+        yield return Move("-",318,34); yield return Photo("gate34");
+        yield return Open("gate",318,74,"routes-unselected"); yield return Close();
+        yield return Open("storage",432,180,"storage");
+        yield return Click("preset",308,206);
+        Require(game.Service.Profile.activePresetId=="build_b","mouse switches actual preset"); yield return Close();
+        yield return Open("workshop",334,211,"workshop"); yield return Close();
+        yield return Open("dojo",118,211,"dojo"); yield return Close();
+        yield return Open("notice_board",232,174,"board-new"); yield return Close();
+        yield return Open("cracked_wall",562,86,"clue"); yield return Close();
+        yield return Open("inn",520,122,"inn-before");
+        yield return Click("rest",894,502);
+        Require(game.World.Facility("town.inn")=="open","inn button opens lit window via real rest");
+        yield return Photo("inn-open"); yield return Close();
+        yield return Open("bridge",124,112,"bridge-short");
+        yield return Click("short",930,542);
+        Require(hud.HasModal && game.World.State.landmarkChoice=="unselected","insufficient confirm disabled"); yield return Close();
+        First();
+        yield return Open("bridge",124,112,"bridge-confirm");
+        yield return Click("cancel",686,542);
+        Require(!hud.HasModal && game.World.MaterialCount(WorldService.KeyMaterial)==1,"cancel preserves cord");
+        yield return Open("bridge",124,112,"bridge-confirm-again");
+        yield return Click("bridge",930,542);
+        Require(!hud.HasModal && game.World.State.landmarkChoice=="bridge" && game.World.MaterialCount(WorldService.KeyMaterial)==0,"bridge commits once");
+        yield return Open("bridge",108,112,"bridge-done"); yield return Close();
+        yield return Open("clock",586,196,"clock-locked");
+        yield return Click("locked",930,542);
+        Require(hud.HasModal && game.World.State.landmarkChoice=="bridge","opposite repair stays locked"); yield return Close();
+        Require(game.Input.Assign(InputActionId.Interact,InputKey.RightShift,BindingConflictResolution.Swap).Changed,"remapped interact");
+        yield return Move("clock",586,196); yield return Photo("long-key");
+        yield return Open("gate",318,74,"routes-bridge");
+        yield return Click("sentry",1004,490);
+        Require(game.Mode==M3Mode.Dungeon && game.Session.WorldBoss && !game.Session.BellAvailable,"sentry enters same boss without bell");
+        Require(game.World.CompleteRoute("sentry_route","hud-ordinary",false).Ok,"ordinary result fixture");
+        game.LeaveDungeon(); yield return Photo("ordinary");
+        yield return Open("notice_board",232,174,"board-ordinary"); yield return Close();
+        game.DeleteSave(); First();
+        yield return Open("clock",586,196,"clock-confirm");
+        yield return Click("clock",930,542);
+        Require(!hud.HasModal && game.World.State.landmarkChoice=="clock" && game.World.MaterialCount(WorldService.KeyMaterial)==0,"clock commits once");
+        yield return Open("bridge",124,112,"bridge-locked"); yield return Close();
+        yield return Open("gate",318,74,"routes-clock");
+        yield return Click("bell",1004,490);
+        Require(game.Mode==M3Mode.Dungeon && game.Session.WorldBoss && game.Session.BellAvailable,"clock enters same boss with one bell");
+        Require(game.World.DiscoverHiddenEvent("hud-rescue").Ok,"hidden result fixture");
+        game.LeaveDungeon(); yield return Photo("hidden");
+        yield return Move("-",562,86); yield return Photo("no-clue");
+        yield return Open("notice_board",232,174,"board-hidden"); yield return Close();
+        yield return Click("keys",1196,32);
+        Require(game.KeyBindings.IsOpen,"mouse opens key settings");
+        yield return Photo("keys");
+        if (bail) yield break;
+        File.WriteAllLines(Path.Combine(Folder,"text.tsv"),new[]{"shot\tpt\tstyle\tx\ty\tw\th\tusedH\tusedW\tmissing\ttext"}.Concat(Rows));
+        File.WriteAllLines(Path.Combine(Folder,"pass.txt"),Checks);
+        Debug.Log($"HUD_PASS size={Screen.width}x{Screen.height} paint={paint} font={Rows.Count} Unity={Application.unityVersion} graphics={SystemInfo.graphicsDeviceType}");
+        Application.Quit();
+    }
+}

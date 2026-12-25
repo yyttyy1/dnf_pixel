@@ -1,0 +1,203 @@
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -49,7 +49,7 @@
+         public bool EnhancementSucceeded;
+     }
+ 
+-    public sealed class ProgressionService
++    public sealed partial class ProgressionService
+     {
+         public const int InventoryCapacity = 20;
+         private readonly ProgressionCatalog catalog;
+@@ -226,6 +226,9 @@
+             DungeonRoomDefinition room;
+             try { room = catalog.Dungeon(layer); }
+             catch { reason = "地下城层不存在"; return false; }
++#if DEVELOPMENT_BUILD && !UNITY_EDITOR
++            if (devJumpLayer == layer) { reason = ""; return true; }
++#endif
+             if (Profile.level < room.requiredLevel)
+             {
+                 reason = $"需要 Lv.{room.requiredLevel}";
+diff --git a/Assets/Scripts/Adventure/M3TownHud.cs b/Assets/Scripts/Adventure/M3TownHud.cs
+--- a/Assets/Scripts/Adventure/M3TownHud.cs
++++ b/Assets/Scripts/Adventure/M3TownHud.cs
+@@ -7,7 +7,7 @@
+ 
+ namespace DnfPixel.Adventure
+ {
+-    public sealed class M3TownHud : MonoBehaviour
++    public sealed partial class M3TownHud : MonoBehaviour
+     {
+         private const float W = 1280, H = 720;
+         private readonly Color ink = new Color32(22, 21, 32, 242);
+@@ -92,6 +92,9 @@
+                 new Vector3(scale, scale, 1));
+             if (Game.Mode == M3Mode.Town)
+             {
++#if DEVELOPMENT_BUILD && !UNITY_EDITOR
++                if (DrawDevPanel()) return;
++#endif
+                 DrawTownChrome();
+                 if (HasModal) DrawModal();
+             }
+diff --git a/Assets/Scripts/Adventure/M3TownGame.cs b/Assets/Scripts/Adventure/M3TownGame.cs
+--- a/Assets/Scripts/Adventure/M3TownGame.cs
++++ b/Assets/Scripts/Adventure/M3TownGame.cs
+@@ -34,10 +34,15 @@
+         private GameObject worldRoot;
+         private Transform heroRoot;
+         private TownWalkController walk;
++#if DEVELOPMENT_BUILD && !UNITY_EDITOR
++        internal ProgressionService.DevSandbox Sandbox { get; private set; }
++#endif
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+         private string capturePath, captureShot;
+         private string smokeReportPath;
+         private bool capturePrepared;
+         private bool captureFrozen;
++#endif
+ 
+         public ProgressionService Service { get; private set; }
+         public WorldService World { get; private set; }
+@@ -78,8 +83,16 @@
+         {
+             stageCamera = GetComponent<Camera>();
+             config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
++#if DEVELOPMENT_BUILD && !UNITY_EDITOR
++            Sandbox = new ProgressionService.DevSandbox(config);
++            Service = Sandbox.Service;
++            World = Sandbox.World;
++            session = Sandbox.Session;
++            string devRoot = Path.Combine(Application.temporaryCachePath, "m4-sandbox");
++            Input = new InputRouter(new InputSettingsStore(Path.Combine(devRoot, "input.json")));
++#else
+             string savePath = ArgumentAfter("-save-path");
+ #if UNITY_EDITOR
+             if (string.IsNullOrEmpty(savePath))
+                 savePath = Path.GetFullPath(Path.Combine(Application.dataPath,
+                     "../.agents/tmp/m3-editor-save/save.json"));
+@@ -87,8 +101,9 @@
+             Service = new ProgressionService(config, new ProfileStorage(savePath));
+             World = new WorldService(Service);
+             session = new AdventureSession(config, Service, true, World);
++            Input = new InputRouter(new InputSettingsStore(ArgumentAfter("-input-settings-path")));
++#endif
+             walk = new TownWalkController(World.Area("dusk_town"));
+-            Input = new InputRouter(new InputSettingsStore(ArgumentAfter("-input-settings-path")));
+             keyBindings = gameObject.AddComponent<KeyBindingOverlay>();
+             keyBindings.Initialize(Input);
+             keyBindings.Opened += HandleSettingsOpened;
+@@ -100,14 +115,22 @@
+             hud = gameObject.AddComponent<M3TownHud>();
+             hud.Game = this;
+             Message = Service.LoadMessage + "  ·  存档：" + Service.StorageDescription;
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+             capturePath = ArgumentAfter("-capture-m3");
+             captureShot = ArgumentAfter("-m3-shot") ?? "town";
+             smokeReportPath = ArgumentAfter("-m3-smoke");
++#if !UNITY_EDITOR
++            if (!string.IsNullOrEmpty(capturePath)) capturePath = Path.Combine(devRoot, "capture.png");
++            if (!string.IsNullOrEmpty(smokeReportPath)) smokeReportPath = Path.Combine(devRoot, "smoke.txt");
++#endif
++#endif
+             if (!string.IsNullOrEmpty(ArgumentAfter("-open-input-settings")))
+                 keyBindings.OpenSettings();
+             RefreshTownVisuals();
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+             if (!string.IsNullOrEmpty(capturePath)) StartCoroutine(CaptureScenario());
+             else if (!string.IsNullOrEmpty(smokeReportPath)) StartCoroutine(SmokeAndQuit());
++#endif
+         }
+ 
+         private static string ArgumentAfter(string flag)
+@@ -151,6 +174,9 @@
+         {
+             FitCamera();
+             if (keyBindings.IsOpen) return;
++#if DEVELOPMENT_BUILD && !UNITY_EDITOR
++            if (hud.DevPanelOpen) { Input.ClearUnconsumed(); return; }
++#endif
+             Input.Poll();
+             if (Input.IsPressed(InputActionId.Mute) && sound != null)
+             {
+@@ -200,11 +226,13 @@
+                 SaveNow();
+                 Input.Consume(InputActionId.QuickSave);
+             }
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+             if (captureFrozen)
+             {
+                 DrawCombatView();
+                 return;
+             }
++#endif
+             if (Paused || hud.HasModal || session.GateReached || session.Completed || session.RewardBlocked ||
+                 session.Battle == null)
+             {
+@@ -293,18 +321,32 @@
+                 Message = reason;
+                 return false;
+             }
++            ShowDungeon(route.area);
++            return true;
++        }
++
++#if DEVELOPMENT_BUILD && !UNITY_EDITOR
++        internal bool JumpDevLayer(int layer, out string feedback)
++        {
++            if (!Sandbox.Jump(layer, out feedback)) return false;
++            ShowDungeon("");
++            return true;
++        }
++#endif
++
++        private void ShowDungeon(string area)
++        {
+             hud.CloseModal();
+             Mode = M3Mode.Dungeon;
+             Paused = false;
+             worldRoot.SetActive(false);
+             view.SetVisible(true);
+-            view.SetBackdrop(route.area == "old_tower" ? battleTower : battleMountain);
++            view.SetBackdrop(area == "old_tower" ? battleTower : battleMountain);
+             clock.Clear();
+             Input.ClearUnconsumed();
+             sound.StopAll();
+             Message = session.LastMessage;
+             DrawCombatView();
+-            return true;
+         }
+ 
+         public bool EnterLayer(int layer)
+@@ -552,6 +594,7 @@
+                     BattleSimulation.Width / stageCamera.aspect) / (2 * 32f);
+         }
+ 
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+         private IEnumerator CaptureScenario()
+         {
+             yield return null;
+@@ -591,8 +634,11 @@
+                 var repaired = World.Repair("bridge", "m3-build-smoke-repair");
+                 if (!repaired.Ok) throw new InvalidOperationException(repaired.Message);
+                 if (!SaveNow()) throw new InvalidOperationException(Message);
+-                string savePath = ArgumentAfter("-save-path");
+-                var reopened = new ProgressionService(config, new ProfileStorage(savePath));
++#if UNITY_EDITOR
++                var reopened = new ProgressionService(config, new ProfileStorage(Service.StorageDescription));
++#else
++                var reopened = Sandbox.Reopen();
++#endif
+                 var reopenedWorld = new WorldService(reopened);
+                 if (reopened.Profile.level != 2 || reopenedWorld.State.landmarkChoice != "bridge" ||
+                     reopenedWorld.Facility("town.bridge") != "repaired" ||
+@@ -648,6 +694,7 @@
+             Message = captureShot == "town" ? "新档已进入暮铃镇；方向键行走，靠近地标按 Z 交互。" : Message;
+         }
+ 
++#endif
+         private void OnApplicationFocus(bool focused)
+         {
+             if (!focused && Mode == M3Mode.Dungeon && session?.Battle != null &&

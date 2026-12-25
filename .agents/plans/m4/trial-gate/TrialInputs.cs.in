@@ -1,0 +1,27 @@
+using System;
+using DnfPixel.Combat;
+
+namespace M4.SoloTrial
+{
+    // Tests only. The supplied name selects a replay, never a character or inventory.
+    public sealed class TrialInputs
+    {
+        private readonly string id;
+        private int sign = 1;
+
+        public TrialInputs(string id)
+        {
+            if (id != "guard" && id != "flow" && id != "chase" && id != "plain")
+                throw new ArgumentException("Unknown trial replay", nameof(id));
+            this.id = id;
+        }
+
+        public CombatCommand Next(TrialGate gate)
+        {
+            if (gate.Step == 3) sign = gate.TargetY < gate.CenterY ? 1 : -1;
+            return Script(gate.Step, gate.LocalTick + 1, sign, id);
+        }
+
+// INPUTS
+    }
+}

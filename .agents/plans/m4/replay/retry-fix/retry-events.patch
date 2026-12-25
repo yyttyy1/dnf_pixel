@@ -1,0 +1,11 @@
+diff --git a/Assets/Scripts/Progression/AdventureSession.cs b/Assets/Scripts/Progression/AdventureSession.cs
+--- a/Assets/Scripts/Progression/AdventureSession.cs
++++ b/Assets/Scripts/Progression/AdventureSession.cs
+@@ -165,6 +165,7 @@
+             observedRoom = Battle.Room;
+             pendingRequestId = null;
+             GateReached = false;
++            combatEvents.Clear();
+             if (WorldBoss)
+                 BellAvailable = WorldRouteId.Length > 0 && world != null &&
+                     world.Route(WorldRouteId).mode == "boss_bell" &&

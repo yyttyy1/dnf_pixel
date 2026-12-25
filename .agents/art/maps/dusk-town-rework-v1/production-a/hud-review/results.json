@@ -1,0 +1,117 @@
+{
+  "run": "1798187291732337700",
+  "reportSha256": "a299a1eca15735364c30cf788b2a2c59b4aa7055a2d77526758b73cb4131133d",
+  "components": 44,
+  "640x360": {
+    "images": 29,
+    "checks": 100,
+    "labels": 596,
+    "distinctHan": 305,
+    "intersections": {
+      "routes": {
+        "pairs": 5,
+        "minAlignedGapPx": 5.0
+      },
+      "workshop": {
+        "pairs": 3,
+        "minAlignedGapPx": 42
+      },
+      "inn": {
+        "pairs": 4,
+        "minAlignedGapPx": 45
+      }
+    },
+    "gate": {
+      "gate53": {
+        "promptTop": 308,
+        "changedRows": [
+          254,
+          302
+        ],
+        "clearancePx": 5
+      },
+      "gate52": {
+        "promptTop": 222,
+        "changedRows": [
+          255,
+          303
+        ],
+        "clearancePx": 10
+      },
+      "gate36": {
+        "promptTop": 222,
+        "changedRows": [
+          271,
+          319
+        ],
+        "clearancePx": 26
+      },
+      "gate34": {
+        "promptTop": null,
+        "changedRows": [
+          273,
+          321
+        ],
+        "clearancePx": null
+      }
+    }
+  },
+  "1280x720": {
+    "images": 29,
+    "checks": 100,
+    "labels": 625,
+    "distinctHan": 309,
+    "intersections": {
+      "header": {
+        "pairs": 29,
+        "minAlignedGapPx": 46
+      },
+      "routes": {
+        "pairs": 5,
+        "minAlignedGapPx": 31.0
+      },
+      "workshop": {
+        "pairs": 3,
+        "minAlignedGapPx": 122
+      },
+      "inn": {
+        "pairs": 4,
+        "minAlignedGapPx": 124
+      }
+    },
+    "gate": {
+      "gate53": {
+        "promptTop": 616,
+        "changedRows": [
+          508,
+          606
+        ],
+        "clearancePx": 9
+      },
+      "gate52": {
+        "promptTop": 444,
+        "changedRows": [
+          510,
+          608
+        ],
+        "clearancePx": 20
+      },
+      "gate36": {
+        "promptTop": 444,
+        "changedRows": [
+          542,
+          640
+        ],
+        "clearancePx": 52
+      },
+      "gate34": {
+        "promptTop": null,
+        "changedRows": [
+          546,
+          644
+        ],
+        "clearancePx": null
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "size": [
+    640,
+    360
+  ],
+  "files": {
+    "town_clock_stopped.png": {
+      "sha256": "3cfa1231d03fbcae69bb63d1d1182f38d70b5e9d83b8cc4a821de90face945a2",
+      "bboxExclusive": [
+        576,
+        68,
+        591,
+        111
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "nonzero": 169,
+      "occupied8x8": 10
+    },
+    "town_clock_ringing.png": {
+      "sha256": "f1694f6210e6fd214274a8b43e74a95dd4bdc750ef4e3c81945baee374d98156",
+      "bboxExclusive": [
+        570,
+        68,
+        597,
+        106
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "nonzero": 188,
+      "occupied8x8": 14
+    },
+    "town_lamp_gate_on.png": {
+      "sha256": "bc016eb86ad85b4242e451c2395ce32741217e6350feeaac49494100c6581440",
+      "bboxExclusive": [
+        258,
+        287,
+        379,
+        308
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "nonzero": 880,
+      "occupied8x8": 26
+    },
+    "town_lamps_all_on.png": {
+      "sha256": "1a6363036e775b8efc6bf0a28380b3079d8be7c725aba89d021b8feb6f4990db",
+      "bboxExclusive": [
+        71,
+        105,
+        618,
+        214
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "nonzero": 1883,
+      "occupied8x8": 64
+    },
+    "town_lamplighter_rescued.png": {
+      "sha256": "f1ad851ffe6c20353d6f4a20f77afba26e222b493f5f7d45f2f152e0fd972ea8",
+      "bboxExclusive": [
+        538,
+        243,
+        570,
+        263
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "nonzero": 396,
+      "occupied8x8": 13
+    }
+  },
+  "distinct8x8": 118,
+  "sha256Placement": "3fefce34f91fe134bf5503dd1aca45da7e51d9096220e30d8f09cea4a7346e37",
+  "onlyOverlap": [
+    16,
+    17
+  ],
+  "previewStates": [
+    [
+      16
+    ],
+    [
+      15,
+      16,
+      19
+    ],
+    [
+      17
+    ],
+    [
+      17,
+      19,
+      20,
+      18,
+      21
+    ]
+  ],
+  "previewInputsSHA256": {
+    "terrain/preview.png": "93bf1dffd3fbcb20c8fd56a132ad4ac10e13ad2e746d5a1532ff1757d9314ff2",
+    "buildings/placement.json": "bb105da24e458bf8c0e86d13ed35c23d50ebc79903455006110b158abca547b1",
+    "buildings/dojo-shadow.png": "e6ef8aad6e32a94b3918bf3b4447f881d2257583233dcd9e1f3ae76255aed9bf",
+    "buildings/board-shadow.png": "e7cc25984faad6f9806e2e1982b0502799cb546cd9db1918678bb8bd131278ef",
+    "buildings/dojo-wings.png": "c8766964ff33021e41e6b5026fac9d2ed5ea5936430fd658a8fcba1ccee75f4b",
+    "buildings/board-parterre.png": "862e3236e1149b68be09f35a0f1dd3af4b115b6ca41ab6210ed03539e8e59d6f",
+    "buildings/dojo-hall.png": "c33ff300c7b151fb9687c4d380b1db3076d579bc0db1858c012dfd45a1a860e9",
+    "buildings/board-timber.png": "2e6aa116d1b7748396b24d5916a07f500c1e03d9abedc55075f2baf31edbca16",
+    "buildings/dojo-steps.png": "06e36d0af71552f2b894563dd5a3661eadea1fb790d8c050bd818d6f03d0a926",
+    "buildings/dojo-ridge.png": "f86147b2dec765d007b715a150b59717dd7942dc69f4fc048e929631f428e822",
+    "buildings/dojo-crest.png": "87a167c7398c13f5df61c25a55c94c55aa236eda976e88337ade47928351e877",
+    "buildings/dojo-banners.png": "78e087c3b4c1c9f33c47f5479749555d7d9532596432c98dfcbd85de27be27c1",
+    "buildings/board-roof.png": "7e906045d81c2d47fe748db9645d664ddbcb53611b98f8292fa9306959a2d5c2",
+    "buildings/board-notices.png": "32d4c649433d67f9535a0d31172f2b7522da647fef14c18c141b853aa50915ea",
+    "workshop/placement.json": "c8794af5d4769e8b537625cac0092fd11630be5bf7151b8efe63da30a9adad6b",
+    "workshop/workshop-shadow.png": "025e21c4252f36651e7950eb80945dcc55b220528136170cdf9f1be254f9b32e",
+    "workshop/workshop-blue-eaves.png": "708a40405fdb686f44dc80e884ebae650a12630dae3b35cd8e2048808a259c94",
+    "workshop/workshop-hall.png": "6befa0e48fe1dcd8ce304829afaec142aa909d8726849863aafe97d642cb9c37",
+    "workshop/workshop-kiln.png": "bc570ab722b65891c9f0e0289387c03900142005c5c79940ab4527cbec8f08c6",
+    "workshop/workshop-threshold.png": "772fd01a444e170ac13ae04567aa0f379b009a1db35613070c3927ee3cfe930c",
+    "workshop/workshop-lanterns.png": "6ff5eb1e62001822179a40568e98dc6c4b290ab479d951bc8839f396869bc950",
+    "shops/placement.json": "1eb055c7dab87a22ffb9143d7505d617a16b6f1c3af4feed3723e5d696bde831",
+    "shops/warehouse-shadow.png": "d5632896b1cf31588e469ace166e39691bab27e3d66e89e597b4d18da203c4ae",
+    "shops/inn-shadow.png": "00601dddebdb6cbf33e554ddf19dd20fd89bd30fd67301b2cc8854b9332b0fb4",
+    "shops/warehouse-bay.png": "1a2efd3727db1e575d52800ca60ab0e707ab54c614c83599690f1759828658e7",
+    "shops/warehouse-hall.png": "1b88738232bde7a9f849a60669d683643025a1366e6224ed463c70ae9ec30da0",
+    "shops/inn-red-annex.png": "50d3184a0815015dab07c9c60ff6414b32cad501db91f688bd364ff4246f5a4c",
+    "shops/inn-timber.png": "946979aac52d09ee3bd345f70a14465ec123b727b223562e74627d842abf0769",
+    "shops/warehouse-gold-roof.png": "509c53335076106134e87764670ca695117c58b9e9ed7fad1463ed0f18e55b67",
+    "shops/inn-jade-roof.png": "604956473fd30973125e75aa4ac964e4a5933df9667f614b9661e73248469898",
+    "shops/inn-upper-flowers.png": "2a333763e95ae1f9912377efc64c4236cdd588a3621d1c5688abea2b8070aada",
+    "shops/warehouse-stair.png": "7aea6585c13c49181ff0de97fb681799aa732321f4a5c43989254b10132db345",
+    "shops/warehouse-freight.png": "0889edb89a79de1ffc036b041cc3b7cea6661c42e0a534ae1fa30aa528b2d6d7",
+    "shops/inn-awning.png": "21fce1f64847ca613e76f5b8b400274e808e85a882203c6c262cc003df26d8e1",
+    "shops/inn-threshold.png": "bcee7b27408d20c6d7302b744cb618aea23324d7c227f8e711f8eeccb8b214d3",
+    "shops/inn-leafy-seal.png": "53154787615e3fd1ffa2f8c1c0f26a8061ea3e60fc055e9b5574604f6756d2e9",
+    "shops/inn-counter.png": "6c08652e62caa32c3b4ef270304df4bc9db86e7e9d9fff5bd1e9e0063e72a56c",
+    "shops/inn-flower-boxes.png": "762dcca7bcb0b2fd3782117a91b0f431f845df9e77a52874ba05095b33f1dd0f",
+    "shops/18_state_inn_open.png": "e265330f6d5015c30543f1cee51c3f73dfe908a0a1868c648d930aa25668d328",
+    "landmarks/placement.json": "dd7f0681cdb1fc3a1a2bd1e91d20e0e004a4298112e41ba7319716e5b5edc1c8",
+    "landmarks/tower-shadow.png": "52cfff13ff7f839bd087e7fdd460f3c0d6e4a45b6e4d08dbd8b81dc200fb1040",
+    "landmarks/west-shadow.png": "a1d99d3fde363647cd5b3b4cd707af2630d468d70f86f310bc400a5f6139da4a",
+    "landmarks/east-shadow.png": "a1d99d3fde363647cd5b3b4cd707af2630d468d70f86f310bc400a5f6139da4a",
+    "landmarks/wall-shadow.png": "7ef3c9d2549aab32e26d6c57710b7e17e1b6c684241be469d015ef53db5781c7",
+    "landmarks/tower-belfry.png": "d027f0460af52fd726f708525720dfcc91783dc55d27d037772b18ab0db06081",
+    "landmarks/west-pier.png": "711f45d6b982fba060aea3b78cfb8cafbb978f7a804af4929d7cf6f7197aadbd",
+    "landmarks/east-pier.png": "e55ae6e599f8aeac553c21ce392a18118f5a713bd55b58a2d20ede258f2742a1",
+    "landmarks/wall-recess.png": "315f5e457d7bede6b23dfd5abb625e310fafd5412f3b76b645b3d5f102420dec",
+    "landmarks/tower-arcade.png": "e0750ceb791bb7d5706e1316af2b486dbfad66c12f9d9ce4d9c31fa77df928cc",
+    "landmarks/tower-spire.png": "7a0fe5af8046840879fe66359addcc572d5bb27a8ea08c5911494ed0990b957e",
+    "landmarks/tower-arch.png": "8cd93c4a260e478c3dffe9179339a3db9a41f8c74cab43e7e6fff5bb64fd5b3a",
+    "landmarks/west-eaves.png": "0a1914d61cb76ffebff34a1b8027c650cc2a5f7c5565bc99e815f90bf1b387d2",
+    "landmarks/east-eaves.png": "66dd8c092d02f39add87eff64d969fc750b4241bf97459a70013adb1946df018",
+    "landmarks/wall-blocks.png": "97631b582f1232fdafdfdf14fc27a6d65c089cfc56e13c6e06b12479cadf115e",
+    "landmarks/tower-steps.png": "be20df41a6f7c73424494943ac1b211eb09bf2ff060d86fcfc3a33caa25baab3",
+    "landmarks/tower-dial.png": "ab335b44dd7964474727b4f710fc1d5fae4530f9aa349c73312c4683e2be3c68",
+    "landmarks/west-pennant.png": "be7d0b61a801ba2fdcc1dea136c69c5b8597ed07b3e630b61a1fff941b389dcc",
+    "landmarks/east-pennant.png": "2d3bfac262450b4040c9fe3eab92adf5741fda5295577d5ed10174ddab8751ea",
+    "landmarks/wall-fissure.png": "4fcd1c2e6fea974f55de34f543a6c962fa77961c3b8093559b99712b2aa4ac19",
+    "landmarks/west-unlit.png": "034d60b648c7bf3df840dafdc460f402b32254f1a75959462260c916cb33d92f",
+    "landmarks/east-unlit.png": "1a450589aabfc42726c369400f838c985b6ef21367e67660da0099e56b47877c",
+    "bridge/placement.json": "c05e2dfc1f9935e02b51e8c1549917b267bf3839b40e5c8f9927d26245a6bac9",
+    "bridge/bridge-shadow.png": "878ee632469973a1583d0cee99618d9e2386fe2a1f1eb5bad0fdb9b6017bec19",
+    "bridge/bridge-bollards.png": "6bb67bd2914206b7a6bc46c947122a990f5f686d22d8730d7c05ac5b250cd52a",
+    "bridge/bridge-decks.png": "0fe2c7e1775736b96440a1d33c3375f71fcfe5e137d6e7bf65c22db8a3210ae4",
+    "bridge/bridge-break.png": "b5e4547163c804fa6a094ac64dabdc1a8e43596c91f20761e5eae6c2c90b14dd",
+    "bridge/bridge-fittings.png": "bddfa8ee21e733d00d68dd60fa0821d78aed863dc36d3bbb8da5bedcfe0ade82",
+    "bridge/town_bridge_open.png": "2ded1404fdfa08ee77f5e2f87f77bbc81a82f20b8426028595c266e9a4a70465",
+    "props/placement.json": "cb0aa65d60999617bca1ae744159908fca41c79a8da3ba4d090c6521e793fe92",
+    "props/parts/lamp-shadow.png": "c74a7b08ac8ce9dcafbbf573941c6ce56285edeaf0ca72eef8e0c45b20601dda",
+    "props/parts/seat-shadow.png": "2ef9d6750f7d36eb1b708f5b44a15ac40e3528bbb63ff765629608ee3f165c69",
+    "props/parts/leaf-shadow.png": "deeaca9bb1ab3e701ede1b3c6455afe3fef24a70e6fd014d348087d99200d707",
+    "props/parts/split-oak-rail.png": "b431d5adf2ad5d6d362f99dd310725a533a97079f1275b63acae621d9b552818",
+    "props/parts/river-seat.png": "700200b819bda0a451101d594ffe36f433cbeef68264415752e3432150d88af2",
+    "props/parts/north-grove.png": "829864323c1cae4df860d21d74b91c06a68d6a955135c7b8c40bb44ab417932d",
+    "props/parts/western-bank.png": "1b4fe57f2af1d09fedd6a2721850976c3589d52ac92305fadc325abb56c6ee61",
+    "props/parts/dojo-garden.png": "3ce6ae1de1d90d05bc92ef5376d8c7c737057336869f5db5fe4a8642aabc8207",
+    "props/parts/forge-garden.png": "689d3d26750d10aa5600809df59eb9bbc3539ed410c8589d9cdd0599564ac9d3",
+    "props/parts/west-bank-bloom.png": "b2cdc68631b762e26bcc8f4d5381a7ae47de7b475d8c232d3e12727af2b9843c",
+    "props/parts/southwest-bloom.png": "64cb8e58ed64d23a8d12cb54ef6837edd937712849c92da03ac3f857e057c488",
+    "props/parts/southeast-bloom.png": "3445bd6021f5312322607b000d88b3afe26f6ddbc8c431850756473ca9c64974",
+    "props/parts/waterside-herbs.png": "4abe963464546b7ed8d92dbfef94eeee8a06c452582310d032cb4d98e3c71ba5",
+    "props/parts/bell-lamp.png": "c9fc518fbc41fa9592629dd197d798501ce8413dc4018426bd2de531c14c94f7",
+    "props/parts/east-canopy.png": "552932cd7919c85818f411e06ec2fe18745868686b40fbcc5583b148cfbc9ed9",
+    "props/parts/southwest-canopy.png": "974997d6ebe8529be11110543605d321faee8484d9415d875a33d79cd912b747",
+    "props/parts/southeast-canopy.png": "e925fd44f3b81201007a3f8aaf89b077b30469291ddeb4192cb6a63cbb628e70"
+  }
+}

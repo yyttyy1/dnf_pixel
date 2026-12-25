@@ -1,0 +1,164 @@
+{
+  "first_clear": {
+    "name": "首通",
+    "desc": "铜铃外沿双翼先俯后扬，星芒散去",
+    "size": [
+      96,
+      52
+    ],
+    "origin": [
+      48,
+      26
+    ],
+    "base": "bell-clasp",
+    "key": 6,
+    "frames": 18,
+    "frameMs": 50,
+    "totalMs": 900,
+    "loop": false
+  },
+  "acquire": {
+    "name": "掉落入袋",
+    "desc": "双线顺物品框汇向右上方的银星",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": "windstep_boots",
+    "key": 7,
+    "frames": 13,
+    "frameMs": 50,
+    "totalMs": 650,
+    "loop": false
+  },
+  "equip": {
+    "name": "换装",
+    "desc": "两侧青扣合拢，沿槽边发出青芒",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": "tempered_blade",
+    "key": 4,
+    "frames": 10,
+    "frameMs": 50,
+    "totalMs": 500,
+    "loop": false
+  },
+  "level_up": {
+    "name": "升级",
+    "desc": "双羽逐级上升，外侧三束流光跟随",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": null,
+    "key": 6,
+    "frames": 18,
+    "frameMs": 50,
+    "totalMs": 900,
+    "loop": false
+  },
+  "craft": {
+    "name": "制作",
+    "desc": "敲响下沿，两簇错开迸出的铜火星冷却",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": "tempered_blade",
+    "key": 5,
+    "frames": 14,
+    "frameMs": 50,
+    "totalMs": 700,
+    "loop": false
+  },
+  "enhance_ok": {
+    "name": "强化成功",
+    "desc": "金线自下沿合到剑格，结出金晶",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": "worn_sword",
+    "key": 6,
+    "frames": 16,
+    "frameMs": 50,
+    "totalMs": 800,
+    "loop": false
+  },
+  "enhance_miss": {
+    "name": "强化失败",
+    "desc": "外缘火花熄灭下坠，物品和槽框保持完整",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": "worn_sword",
+    "key": 5,
+    "frames": 13,
+    "frameMs": 50,
+    "totalMs": 650,
+    "loop": false
+  },
+  "rest": {
+    "name": "休整",
+    "desc": "暖药盏冒出三缕热气，左右交错生出回复记号",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": null,
+    "key": 10,
+    "frames": 21,
+    "frameMs": 50,
+    "totalMs": 1050,
+    "loop": false
+  },
+  "denied": {
+    "name": "未提交",
+    "desc": "短暖色侧括号内收后回弹，无闪光",
+    "size": [
+      56,
+      52
+    ],
+    "origin": [
+      28,
+      26
+    ],
+    "base": "tempered_blade",
+    "key": 2,
+    "frames": 9,
+    "frameMs": 50,
+    "totalMs": 450,
+    "loop": false
+  }
+}

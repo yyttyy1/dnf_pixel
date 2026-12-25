@@ -1,0 +1,5677 @@
+{
+  "schema": "preview-bindings-v1",
+  "inputsSHA256LF": {
+    "event-bridge/report.json": "f2704f274880acb24bacae481ae378c4d32420637a1e37694c944d02d64eb9e5",
+    "motion-runtime/motion.json": "3984bd670f5fac8f32f6044177752ae5e02d0c2407b014e98b3835225ff60faa",
+    "motion-runtime/runtime.js": "0dcdc66cdf153dd12b3a8db9d9b0516a8b3b52ab13efcc4043691163c956c230",
+    "fx-runtime/fx.js": "c500706cb682f1aae7a47d9da5ea834a2549e6612220690fe9c7932a205f6ad4",
+    "sword-soul-skill-preview/index.html": "ade2c006a1f484b241b7bf0ea5ff82e08e9ad352853685ac317a1e6706c02207",
+    "sword-soul-skill-preview/candidates.json": "059496c1df387dae71d3930e9d888ea52965e0072ae48d5b791560ee66509d0f",
+    "preview-bindings/bind.js": "9428df7d295db0c03b927f596be5f262108e6185ccc113d6151f890d5364cb39"
+  },
+  "summary": {
+    "skills": 30,
+    "segments": 114,
+    "contacts": 452,
+    "events": 147,
+    "sfx": {
+      "exact": 1,
+      "keyword": 15,
+      "shared-hitbox": 29
+    },
+    "vfx": {
+      "exact": 8,
+      "exact-on-hit": 1,
+      "shared-hitbox": 31
+    }
+  },
+  "motion": "SwordPreview.mount → getState → drawImage; track=id, poses=[keyMs,atlasCell], anim=checked alias",
+  "fx": "SwordFX.create({id,skill}); shared-hitbox = fallback, keyword = generic windup, exact-on-hit = confirmed Hit only",
+  "time": "activeMs/contactMs from bridge; previewMs rounded without hitstop; spanMs nominal (voice may be stopped early)",
+  "skills": {
+    "ss_ghost_slash": {
+      "name": "鬼斩",
+      "sourceId": "swordsman_ghost_slash",
+      "totalMs": 570,
+      "track": "ss_ghost_slash",
+      "style": {
+        "shape": "sickle",
+        "palette": "dusk",
+        "hz": 355,
+        "ms": 204
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "gather",
+          "anim": "lab_ghost_slash_gather",
+          "startMs": 0,
+          "durationMs": 210,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              48,
+              "coil"
+            ],
+            [
+              110,
+              "wait"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "release",
+          "anim": "lab_ghost_slash_release",
+          "startMs": 210,
+          "durationMs": 160,
+          "poses": [
+            [
+              210,
+              "turn"
+            ],
+            [
+              238,
+              "g795"
+            ],
+            [
+              272,
+              "edge"
+            ],
+            [
+              330,
+              "carry"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "recover",
+          "anim": "lab_ghost_slash_recover",
+          "startMs": 370,
+          "durationMs": 200,
+          "poses": [
+            [
+              370,
+              "back"
+            ],
+            [
+              430,
+              "pull"
+            ],
+            [
+              490,
+              "brace"
+            ],
+            [
+              541,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "dusk_crescent",
+          "at": 0.27,
+          "activeMs": 253.20000076293945,
+          "contactMs": 253.20000076293945,
+          "previewMs": 253,
+          "cue": [
+            "2:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "dusk_crescent",
+          "anchor": "x,y",
+          "spanMs": 165
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.39,
+          "activeMs": 272.39999771118164,
+          "contactMs": 272.39999771118164,
+          "previewMs": 272
+        }
+      ]
+    },
+    "ss_uppercut": {
+      "name": "上挑",
+      "sourceId": "swordsman_uppercut",
+      "totalMs": 400,
+      "track": "ss_uppercut",
+      "style": {
+        "shape": "lift",
+        "palette": "frost",
+        "hz": 735,
+        "ms": 115
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "dip",
+          "anim": "lab_uppercut_dip",
+          "startMs": 0,
+          "durationMs": 100,
+          "poses": [
+            [
+              0,
+              "rest"
+            ],
+            [
+              45,
+              "brace"
+            ],
+            [
+              79,
+              "dip"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "lift",
+          "anim": "lab_uppercut_lift",
+          "startMs": 100,
+          "durationMs": 160,
+          "poses": [
+            [
+              79,
+              "dip"
+            ],
+            [
+              120,
+              "low"
+            ],
+            [
+              164,
+              "up"
+            ],
+            [
+              211,
+              "high"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "recover",
+          "anim": "lab_uppercut_recover",
+          "startMs": 260,
+          "durationMs": 140,
+          "poses": [
+            [
+              260,
+              "up"
+            ],
+            [
+              305,
+              "set"
+            ],
+            [
+              368,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.4,
+          "activeMs": 164,
+          "contactMs": 164,
+          "previewMs": 164
+        }
+      ]
+    },
+    "ss_block": {
+      "name": "格挡",
+      "sourceId": "swordsman_block",
+      "totalMs": 520,
+      "track": "ss_block",
+      "style": {
+        "shape": "ward",
+        "palette": "moon",
+        "hz": 1404,
+        "ms": 195
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "raise",
+          "anim": "lab_block_raise",
+          "startMs": 0,
+          "durationMs": 60,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              30,
+              "seal"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "hold",
+          "anim": "lab_block_hold",
+          "startMs": 60,
+          "durationMs": 340,
+          "poses": [
+            [
+              60,
+              "block"
+            ],
+            [
+              192,
+              "resist"
+            ],
+            [
+              253,
+              "block"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "lower",
+          "anim": "lab_block_lower",
+          "startMs": 400,
+          "durationMs": 120,
+          "poses": [
+            [
+              400,
+              "seal"
+            ],
+            [
+              450,
+              "focus"
+            ],
+            [
+              490,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "sfx",
+          "ref": "steel_ready",
+          "at": 0,
+          "activeMs": 60,
+          "contactMs": 60,
+          "previewMs": 60,
+          "cue": [
+            "2:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "exact",
+          "kind": "metal",
+          "spanMs": 206
+        }
+      ]
+    },
+    "ss_thrust": {
+      "name": "连突刺",
+      "sourceId": "swordsman_thrust",
+      "totalMs": 430,
+      "track": "ss_thrust",
+      "style": {
+        "shape": "needle",
+        "palette": "moon",
+        "hz": 965,
+        "ms": 79
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "align",
+          "anim": "lab_thrust_align",
+          "startMs": 0,
+          "durationMs": 90,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              48,
+              "point"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "pierce",
+          "anim": "lab_thrust_pierce",
+          "startMs": 90,
+          "durationMs": 210,
+          "poses": [
+            [
+              90,
+              "set"
+            ],
+            [
+              136,
+              "jab"
+            ],
+            [
+              180,
+              "point"
+            ],
+            [
+              228,
+              "set"
+            ],
+            [
+              254,
+              "thrust"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "withdraw",
+          "anim": "lab_thrust_withdraw",
+          "startMs": 300,
+          "durationMs": 130,
+          "poses": [
+            [
+              300,
+              "jab"
+            ],
+            [
+              338,
+              "point"
+            ],
+            [
+              390,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.22,
+          "activeMs": 136.20000076293945,
+          "contactMs": 136.20000076293945,
+          "previewMs": 136
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.78,
+          "activeMs": 253.79998779296875,
+          "contactMs": 265.79998779296875,
+          "previewMs": 254
+        }
+      ]
+    },
+    "ss_silver_airdrop": {
+      "name": "银光落刃",
+      "sourceId": "swordsman_silver_airdrop",
+      "totalMs": 480,
+      "track": "ss_silver_airdrop",
+      "style": {
+        "shape": "ripple",
+        "palette": "frost",
+        "hz": 292,
+        "ms": 179
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "tuck",
+          "anim": "lab_silver_airdrop_tuck",
+          "startMs": 0,
+          "durationMs": 60,
+          "poses": [
+            [
+              0,
+              "float"
+            ],
+            [
+              36,
+              "tuck"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "drop",
+          "anim": "lab_silver_airdrop_drop",
+          "startMs": 60,
+          "durationMs": 240,
+          "poses": [
+            [
+              60,
+              "fall"
+            ],
+            [
+              114,
+              "fall"
+            ],
+            [
+              160,
+              "fall"
+            ],
+            [
+              210,
+              "fall"
+            ],
+            [
+              248,
+              "fall"
+            ],
+            [
+              290,
+              "plant"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "land",
+          "anim": "lab_silver_airdrop_land",
+          "startMs": 300,
+          "durationMs": 180,
+          "poses": [
+            [
+              290,
+              "plant"
+            ],
+            [
+              335,
+              "land"
+            ],
+            [
+              400,
+              "brace"
+            ],
+            [
+              452,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "impact_ring",
+          "at": 0.96,
+          "activeMs": 290.3999938964844,
+          "contactMs": 290.3999938964844,
+          "previewMs": 290,
+          "cue": [
+            "2:1:vfx",
+            "2:2:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "ripple",
+          "ordinal": 0,
+          "spanMs": 190,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.96,
+          "activeMs": 290.3999938964844,
+          "contactMs": 290.3999938964844,
+          "previewMs": 290
+        }
+      ]
+    },
+    "ss_air_combo": {
+      "name": "空中连斩",
+      "sourceId": "swordsman_air_combo",
+      "totalMs": 420,
+      "track": "ss_air_combo",
+      "style": {
+        "shape": "wing",
+        "palette": "mist",
+        "hz": 913,
+        "ms": 112
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "reach",
+          "anim": "lab_air_combo_reach",
+          "startMs": 0,
+          "durationMs": 60,
+          "poses": [
+            [
+              0,
+              "tuck"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "slash1",
+          "anim": "lab_air_combo_slash1",
+          "startMs": 60,
+          "durationMs": 100,
+          "poses": [
+            [
+              60,
+              "float"
+            ],
+            [
+              105,
+              "cut"
+            ],
+            [
+              135,
+              "over"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "slash2",
+          "anim": "lab_air_combo_slash2",
+          "startMs": 160,
+          "durationMs": 120,
+          "poses": [
+            [
+              160,
+              "cut"
+            ],
+            [
+              222,
+              "slash"
+            ],
+            [
+              260,
+              "float"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "land",
+          "anim": "lab_air_combo_land",
+          "startMs": 280,
+          "durationMs": 140,
+          "poses": [
+            [
+              280,
+              "tuck"
+            ],
+            [
+              310,
+              "land"
+            ],
+            [
+              355,
+              "brace"
+            ],
+            [
+              391,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.45,
+          "activeMs": 105,
+          "contactMs": 105,
+          "previewMs": 105
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.52,
+          "activeMs": 222.39999771118164,
+          "contactMs": 237.39999771118164,
+          "previewMs": 222
+        }
+      ]
+    },
+    "ss_kazan_field": {
+      "name": "刀魂之卡赞",
+      "sourceId": "swordsman_kazan_field",
+      "totalMs": 440,
+      "track": "ss_kazan_field",
+      "style": {
+        "shape": "sigil",
+        "palette": "ruby",
+        "hz": 273,
+        "ms": 212
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "plant",
+          "anim": "lab_kazan_field_plant",
+          "startMs": 0,
+          "durationMs": 160,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              65,
+              "seal"
+            ],
+            [
+              124,
+              "mark"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "mark",
+          "anim": "lab_kazan_field_mark",
+          "startMs": 160,
+          "durationMs": 120,
+          "poses": [
+            [
+              160,
+              "mark"
+            ],
+            [
+              208,
+              "plant"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "release",
+          "anim": "lab_kazan_field_release",
+          "startMs": 280,
+          "durationMs": 160,
+          "poses": [
+            [
+              280,
+              "mark"
+            ],
+            [
+              340,
+              "set"
+            ],
+            [
+              405,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "field_boundary",
+          "at": 0.4,
+          "activeMs": 208,
+          "contactMs": 208,
+          "previewMs": 208,
+          "cue": [
+            "2:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "field_boundary",
+          "anchor": "x,ground",
+          "spanMs": 232
+        }
+      ]
+    },
+    "ss_wave_grab": {
+      "name": "裂波斩",
+      "sourceId": "swordsman_wave_grab",
+      "totalMs": 610,
+      "track": "ss_wave_grab",
+      "style": {
+        "shape": "coil",
+        "palette": "moon",
+        "hz": 482,
+        "ms": 140
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "reach",
+          "anim": "lab_wave_grab_reach",
+          "startMs": 0,
+          "durationMs": 110,
+          "poses": [
+            [
+              0,
+              "brace"
+            ],
+            [
+              50,
+              "reach"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "check",
+          "anim": "lab_wave_grab_check",
+          "startMs": 110,
+          "durationMs": 90,
+          "poses": [
+            [
+              110,
+              "turn"
+            ],
+            [
+              154,
+              "jab"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "rotate",
+          "anim": "lab_wave_grab_rotate",
+          "startMs": 200,
+          "durationMs": 260,
+          "poses": [
+            [
+              200,
+              "up"
+            ],
+            [
+              260,
+              "high"
+            ],
+            [
+              320,
+              "seal"
+            ],
+            [
+              370,
+              "edge"
+            ],
+            [
+              412,
+              "low"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recover",
+          "anim": "lab_wave_grab_recover",
+          "startMs": 460,
+          "durationMs": 150,
+          "poses": [
+            [
+              460,
+              "back"
+            ],
+            [
+              529,
+              "brace"
+            ],
+            [
+              580,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.49,
+          "activeMs": 154.10000228881836,
+          "contactMs": 154.10000228881836,
+          "previewMs": 154
+        }
+      ]
+    },
+    "ss_crash_strike": {
+      "name": "崩山击",
+      "sourceId": "swordsman_crash_strike",
+      "totalMs": 600,
+      "track": "ss_crash_strike",
+      "style": {
+        "shape": "fault",
+        "palette": "brass",
+        "hz": 163,
+        "ms": 192
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "leap",
+          "anim": "lab_crash_strike_leap",
+          "startMs": 0,
+          "durationMs": 170,
+          "poses": [
+            [
+              0,
+              "brace"
+            ],
+            [
+              34,
+              "spring"
+            ],
+            [
+              62,
+              "tuck"
+            ],
+            [
+              97,
+              "tuck"
+            ],
+            [
+              135,
+              "over"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "descend",
+          "anim": "lab_crash_strike_descend",
+          "startMs": 170,
+          "durationMs": 120,
+          "poses": [
+            [
+              170,
+              "over"
+            ],
+            [
+              208,
+              "cut"
+            ],
+            [
+              252,
+              "slash"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "impact",
+          "anim": "lab_crash_strike_impact",
+          "startMs": 290,
+          "durationMs": 110,
+          "poses": [
+            [
+              290,
+              "fall"
+            ],
+            [
+              303,
+              "land"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "brace",
+          "anim": "lab_crash_strike_brace",
+          "startMs": 400,
+          "durationMs": 200,
+          "poses": [
+            [
+              400,
+              "dip"
+            ],
+            [
+              481,
+              "brace"
+            ],
+            [
+              551,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_44",
+          "at": 0.2,
+          "activeMs": 34,
+          "contactMs": 34,
+          "previewMs": 34
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "stone_dust",
+          "at": 0.12,
+          "activeMs": 303.19999980926514,
+          "contactMs": 303.19999980926514,
+          "previewMs": 303,
+          "cue": [
+            "3:1:vfx",
+            "3:2:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "fault",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.12,
+          "activeMs": 303.19999980926514,
+          "contactMs": 303.19999980926514,
+          "previewMs": 303
+        }
+      ]
+    },
+    "ss_triple_slash": {
+      "name": "三段斩",
+      "sourceId": "swordsman_triple_slash",
+      "totalMs": 710,
+      "track": "ss_triple_slash",
+      "style": {
+        "shape": "relay",
+        "palette": "frost",
+        "hz": 623,
+        "ms": 112
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "step1",
+          "anim": "lab_triple_slash_step1",
+          "startMs": 0,
+          "durationMs": 180,
+          "poses": [
+            [
+              0,
+              "coil"
+            ],
+            [
+              31,
+              "run"
+            ],
+            [
+              65,
+              "turn"
+            ],
+            [
+              104,
+              "edge"
+            ],
+            [
+              154,
+              "back"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "step2",
+          "anim": "lab_triple_slash_step2",
+          "startMs": 180,
+          "durationMs": 160,
+          "poses": [
+            [
+              180,
+              "rush"
+            ],
+            [
+              200,
+              "low"
+            ],
+            [
+              241,
+              "set"
+            ],
+            [
+              273,
+              "up"
+            ],
+            [
+              315,
+              "high"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "step3",
+          "anim": "lab_triple_slash_step3",
+          "startMs": 340,
+          "durationMs": 210,
+          "poses": [
+            [
+              340,
+              "seal"
+            ],
+            [
+              372,
+              "run"
+            ],
+            [
+              412,
+              "turn"
+            ],
+            [
+              455,
+              "carry"
+            ],
+            [
+              510,
+              "back"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "brake",
+          "anim": "lab_triple_slash_brake",
+          "startMs": 550,
+          "durationMs": 160,
+          "poses": [
+            [
+              550,
+              "pull"
+            ],
+            [
+              596,
+              "brace"
+            ],
+            [
+              669,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_38",
+          "at": 0.17,
+          "activeMs": 30.600000381469727,
+          "contactMs": 30.600000381469727,
+          "previewMs": 31
+        },
+        {
+          "segmentIndex": 1,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.58,
+          "activeMs": 104.39999389648438,
+          "contactMs": 104.39999389648438,
+          "previewMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_34",
+          "at": 0.12,
+          "activeMs": 199.19999885559082,
+          "contactMs": 216.19999885559082,
+          "previewMs": 199
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.58,
+          "activeMs": 272.7999954223633,
+          "contactMs": 289.7999954223633,
+          "previewMs": 273
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "lunge",
+          "ref": "forward_40",
+          "at": 0.15,
+          "activeMs": 371.50000190734863,
+          "contactMs": 405.50000190734863,
+          "previewMs": 372
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.55,
+          "activeMs": 455.5,
+          "contactMs": 489.5,
+          "previewMs": 456
+        }
+      ]
+    },
+    "ss_ground_wave": {
+      "name": "地裂·波动剑",
+      "sourceId": "swordsman_ground_wave",
+      "totalMs": 410,
+      "track": "ss_ground_wave",
+      "style": {
+        "shape": "surf",
+        "palette": "mist",
+        "hz": 396,
+        "ms": 175
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "cast",
+          "anim": "lab_ground_wave_cast",
+          "startMs": 0,
+          "durationMs": 150,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              50,
+              "seal"
+            ],
+            [
+              117,
+              "up"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "launch",
+          "anim": "lab_ground_wave_launch",
+          "startMs": 150,
+          "durationMs": 80,
+          "poses": [
+            [
+              150,
+              "edge"
+            ],
+            [
+              178,
+              "low"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "recover",
+          "anim": "lab_ground_wave_recover",
+          "startMs": 230,
+          "durationMs": 180,
+          "poses": [
+            [
+              230,
+              "land"
+            ],
+            [
+              283,
+              "dip"
+            ],
+            [
+              339,
+              "brace"
+            ],
+            [
+              381,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "projectile",
+          "ref": "wave_runner",
+          "at": 0.35,
+          "activeMs": 178,
+          "contactMs": 178,
+          "previewMs": 178
+        }
+      ]
+    },
+    "ss_backstep_slash": {
+      "name": "后跳斩",
+      "sourceId": "swordsman_backstep_slash",
+      "totalMs": 360,
+      "track": "ss_backstep_slash",
+      "style": {
+        "shape": "hook",
+        "palette": "moon",
+        "hz": 748,
+        "ms": 123
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "recoil",
+          "anim": "lab_backstep_slash_recoil",
+          "startMs": 0,
+          "durationMs": 120,
+          "poses": [
+            [
+              0,
+              "brace"
+            ],
+            [
+              12,
+              "spring"
+            ],
+            [
+              49,
+              "tuck"
+            ],
+            [
+              89,
+              "lean"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "counter",
+          "anim": "lab_backstep_slash_counter",
+          "startMs": 120,
+          "durationMs": 110,
+          "poses": [
+            [
+              120,
+              "float"
+            ],
+            [
+              166,
+              "cut"
+            ],
+            [
+              207,
+              "lean"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "land",
+          "anim": "lab_backstep_slash_land",
+          "startMs": 230,
+          "durationMs": 130,
+          "poses": [
+            [
+              230,
+              "tuck"
+            ],
+            [
+              257,
+              "brace"
+            ],
+            [
+              318,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "back_30",
+          "at": 0.1,
+          "activeMs": 12,
+          "contactMs": 12,
+          "previewMs": 12
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.42,
+          "activeMs": 166.1999969482422,
+          "contactMs": 166.1999969482422,
+          "previewMs": 166
+        }
+      ]
+    },
+    "ss_cross_cut": {
+      "name": "十字刃",
+      "sourceId": "swordsman_cross_cut",
+      "totalMs": 510,
+      "track": "ss_cross_cut",
+      "style": {
+        "shape": "plus",
+        "palette": "ruby",
+        "hz": 831,
+        "ms": 120
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "prepare",
+          "anim": "lab_cross_cut_prepare",
+          "startMs": 0,
+          "durationMs": 100,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              50,
+              "coil"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "horizontal",
+          "anim": "lab_cross_cut_horizontal",
+          "startMs": 100,
+          "durationMs": 110,
+          "poses": [
+            [
+              100,
+              "turn"
+            ],
+            [
+              157,
+              "edge"
+            ],
+            [
+              186,
+              "carry"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "vertical",
+          "anim": "lab_cross_cut_vertical",
+          "startMs": 210,
+          "durationMs": 140,
+          "poses": [
+            [
+              210,
+              "high"
+            ],
+            [
+              240,
+              "up"
+            ],
+            [
+              273,
+              "low"
+            ],
+            [
+              325,
+              "land"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recover",
+          "anim": "lab_cross_cut_recover",
+          "startMs": 350,
+          "durationMs": 160,
+          "poses": [
+            [
+              350,
+              "dip"
+            ],
+            [
+              430,
+              "brace"
+            ],
+            [
+              488,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.52,
+          "activeMs": 157.1999969482422,
+          "contactMs": 157.1999969482422,
+          "previewMs": 157
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.45,
+          "activeMs": 273,
+          "contactMs": 293,
+          "previewMs": 273
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "cross_joint",
+          "at": 0.54,
+          "activeMs": 285.6000061035156,
+          "contactMs": 334.6000061035156,
+          "previewMs": 286,
+          "cue": [
+            "3:2:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "cross_joint",
+          "anchor": "x,y",
+          "spanMs": 165
+        }
+      ]
+    },
+    "ss_li_gui": {
+      "name": "里·鬼剑术",
+      "sourceId": "swordsman_li_gui",
+      "totalMs": 610,
+      "track": "ss_li_gui",
+      "style": {
+        "shape": "fan",
+        "palette": "moon",
+        "hz": 798,
+        "ms": 88
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "ready",
+          "anim": "li_gui_ready",
+          "startMs": 0,
+          "durationMs": 90,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              40,
+              "coil"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "slash1",
+          "anim": "li_gui_slash1",
+          "startMs": 90,
+          "durationMs": 110,
+          "poses": [
+            [
+              90,
+              "wait"
+            ],
+            [
+              142,
+              "turn"
+            ],
+            [
+              178,
+              "edge"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "slash2",
+          "anim": "li_gui_slash2",
+          "startMs": 200,
+          "durationMs": 120,
+          "poses": [
+            [
+              200,
+              "back"
+            ],
+            [
+              224,
+              "low"
+            ],
+            [
+              260,
+              "up"
+            ],
+            [
+              300,
+              "high"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "slash3",
+          "anim": "li_gui_slash3",
+          "startMs": 320,
+          "durationMs": 130,
+          "poses": [
+            [
+              320,
+              "seal"
+            ],
+            [
+              362,
+              "set"
+            ],
+            [
+              398,
+              "carry"
+            ],
+            [
+              435,
+              "low"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 5,
+          "id": "recovery",
+          "anim": "li_gui_recovery",
+          "startMs": 450,
+          "durationMs": 160,
+          "poses": [
+            [
+              450,
+              "pull"
+            ],
+            [
+              490,
+              "brace"
+            ],
+            [
+              548,
+              "set"
+            ],
+            [
+              587,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_li_gui",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "at": 0.8,
+          "activeMs": 178,
+          "contactMs": 178,
+          "previewMs": 178,
+          "cue": [
+            "2:1:sfx",
+            "2:2:vfx",
+            "2:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "at": 0.8,
+          "activeMs": 178,
+          "contactMs": 178,
+          "previewMs": 178,
+          "cue": [
+            "2:1:sfx",
+            "2:2:vfx",
+            "2:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "fan",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.8,
+          "activeMs": 178,
+          "contactMs": 178,
+          "previewMs": 178
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "at": 0.5,
+          "activeMs": 260,
+          "contactMs": 295,
+          "previewMs": 260,
+          "cue": [
+            "3:1:sfx",
+            "3:2:vfx",
+            "3:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 1,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "at": 0.5,
+          "activeMs": 260,
+          "contactMs": 295,
+          "previewMs": 260,
+          "cue": [
+            "3:1:sfx",
+            "3:2:vfx",
+            "3:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "fan",
+          "ordinal": 1,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 260,
+          "contactMs": 295,
+          "previewMs": 260
+        },
+        {
+          "segmentIndex": 4,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "at": 0.6,
+          "activeMs": 398,
+          "contactMs": 473,
+          "previewMs": 398,
+          "cue": [
+            "4:1:sfx",
+            "4:2:vfx",
+            "4:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 2,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 4,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_li_gui",
+          "at": 0.6,
+          "activeMs": 398,
+          "contactMs": 473,
+          "previewMs": 398,
+          "cue": [
+            "4:1:sfx",
+            "4:2:vfx",
+            "4:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "fan",
+          "ordinal": 2,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 4,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.6,
+          "activeMs": 398,
+          "contactMs": 473,
+          "previewMs": 398
+        }
+      ]
+    },
+    "ss_moon_slash": {
+      "name": "月光斩",
+      "sourceId": "swordsman_moon_slash",
+      "totalMs": 530,
+      "track": "ss_moon_slash",
+      "style": {
+        "shape": "halo",
+        "palette": "moon",
+        "hz": 1049,
+        "ms": 148
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "draw",
+          "anim": "lab_moon_slash_draw",
+          "startMs": 0,
+          "durationMs": 80,
+          "poses": [
+            [
+              0,
+              "coil"
+            ],
+            [
+              41,
+              "wait"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "side",
+          "anim": "lab_moon_slash_side",
+          "startMs": 80,
+          "durationMs": 120,
+          "poses": [
+            [
+              80,
+              "turn"
+            ],
+            [
+              128,
+              "edge"
+            ],
+            [
+              160,
+              "back"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "arc",
+          "anim": "lab_moon_slash_arc",
+          "startMs": 200,
+          "durationMs": 160,
+          "poses": [
+            [
+              200,
+              "dip"
+            ],
+            [
+              248,
+              "low"
+            ],
+            [
+              282,
+              "up"
+            ],
+            [
+              331,
+              "high"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "settle",
+          "anim": "lab_moon_slash_settle",
+          "startMs": 360,
+          "durationMs": 170,
+          "poses": [
+            [
+              360,
+              "seal"
+            ],
+            [
+              414,
+              "set"
+            ],
+            [
+              493,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.4,
+          "activeMs": 128,
+          "contactMs": 128,
+          "previewMs": 128
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "silver_arc",
+          "at": 0.28,
+          "activeMs": 244.79999923706055,
+          "contactMs": 263.79999923706055,
+          "previewMs": 245,
+          "cue": [
+            "3:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "silver_arc",
+          "anchor": "x,y",
+          "spanMs": 165
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.51,
+          "activeMs": 281.5999984741211,
+          "contactMs": 300.5999984741211,
+          "previewMs": 282
+        }
+      ]
+    },
+    "ss_flow_stance": {
+      "name": "流心起式",
+      "sourceId": "swordsman_flow_stance",
+      "totalMs": 400,
+      "track": "ss_flow_stance",
+      "style": {
+        "shape": "pool",
+        "palette": "mist",
+        "hz": 617,
+        "ms": 193
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "enter",
+          "anim": "flow_stance_enter",
+          "startMs": 0,
+          "durationMs": 90,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              39,
+              "brace"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "stance",
+          "anim": "flow_stance_stance",
+          "startMs": 90,
+          "durationMs": 220,
+          "poses": [
+            [
+              90,
+              "coil"
+            ],
+            [
+              157,
+              "wait"
+            ],
+            [
+              270,
+              "coil"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "exit",
+          "anim": "flow_stance_exit",
+          "startMs": 310,
+          "durationMs": 90,
+          "poses": [
+            [
+              310,
+              "brace"
+            ],
+            [
+              354,
+              "set"
+            ],
+            [
+              382,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_stance",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        }
+      ]
+    },
+    "ss_flow_stab": {
+      "name": "流心·刺",
+      "sourceId": "swordsman_flow_stab",
+      "totalMs": 380,
+      "track": "ss_flow_stab",
+      "style": {
+        "shape": "lance",
+        "palette": "mist",
+        "hz": 1092,
+        "ms": 116
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "enter",
+          "anim": "flow_stab_enter",
+          "startMs": 0,
+          "durationMs": 100,
+          "poses": [
+            [
+              0,
+              "coil"
+            ],
+            [
+              45,
+              "wait"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "thrust",
+          "anim": "flow_stab_thrust",
+          "startMs": 100,
+          "durationMs": 130,
+          "poses": [
+            [
+              100,
+              "point"
+            ],
+            [
+              129,
+              "jab"
+            ],
+            [
+              165,
+              "thrust"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "recovery",
+          "anim": "flow_stab_recovery",
+          "startMs": 230,
+          "durationMs": 150,
+          "poses": [
+            [
+              230,
+              "jab"
+            ],
+            [
+              276,
+              "set"
+            ],
+            [
+              317,
+              "brace"
+            ],
+            [
+              358,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_stab",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "flow_stab_thrust",
+          "at": 0,
+          "activeMs": 100,
+          "contactMs": 100,
+          "previewMs": 100
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_flow_stab",
+          "at": 0.5,
+          "activeMs": 165,
+          "contactMs": 165,
+          "previewMs": 165,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 116
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_flow_stab",
+          "at": 0.5,
+          "activeMs": 165,
+          "contactMs": 165,
+          "previewMs": 165,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "lance",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 165,
+          "contactMs": 165,
+          "previewMs": 165
+        }
+      ]
+    },
+    "ss_soul_grip": {
+      "name": "嗜魂之手",
+      "sourceId": "swordsman_soul_grip",
+      "totalMs": 560,
+      "track": "ss_soul_grip",
+      "style": {
+        "shape": "clasp",
+        "palette": "ruby",
+        "hz": 218,
+        "ms": 163
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "reach",
+          "anim": "lab_soul_grip_reach",
+          "startMs": 0,
+          "durationMs": 100,
+          "poses": [
+            [
+              0,
+              "rest"
+            ],
+            [
+              48,
+              "reach"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "check",
+          "anim": "lab_soul_grip_check",
+          "startMs": 100,
+          "durationMs": 110,
+          "poses": [
+            [
+              100,
+              "reach"
+            ],
+            [
+              143,
+              "grip"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "burst",
+          "anim": "lab_soul_grip_burst",
+          "startMs": 210,
+          "durationMs": 170,
+          "poses": [
+            [
+              210,
+              "reach"
+            ],
+            [
+              292,
+              "burst"
+            ],
+            [
+              333,
+              "grip"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "settle",
+          "anim": "lab_soul_grip_settle",
+          "startMs": 380,
+          "durationMs": 180,
+          "poses": [
+            [
+              380,
+              "reach"
+            ],
+            [
+              475,
+              "brace"
+            ],
+            [
+              523,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.39,
+          "activeMs": 142.89999771118164,
+          "contactMs": 142.89999771118164,
+          "previewMs": 143
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "grip_release",
+          "at": 0.48,
+          "activeMs": 291.5999984741211,
+          "contactMs": 309.5999984741211,
+          "previewMs": 292,
+          "cue": [
+            "3:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact-on-hit",
+          "kind": "grip_release",
+          "anchor": "x,y",
+          "spanMs": 165
+        }
+      ]
+    },
+    "ss_flow_leap": {
+      "name": "流心·跃",
+      "sourceId": "swordsman_flow_leap",
+      "totalMs": 590,
+      "track": "ss_flow_leap",
+      "style": {
+        "shape": "plume",
+        "palette": "mist",
+        "hz": 859,
+        "ms": 145
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "crouch",
+          "anim": "flow_leap_crouch",
+          "startMs": 0,
+          "durationMs": 100,
+          "poses": [
+            [
+              0,
+              "coil"
+            ],
+            [
+              55,
+              "spring"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "leap",
+          "anim": "flow_leap_leap",
+          "startMs": 100,
+          "durationMs": 180,
+          "poses": [
+            [
+              100,
+              "tuck"
+            ],
+            [
+              140,
+              "tuck"
+            ],
+            [
+              182,
+              "float"
+            ],
+            [
+              213,
+              "float"
+            ],
+            [
+              244,
+              "cut"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "descend",
+          "anim": "flow_leap_descend",
+          "startMs": 280,
+          "durationMs": 170,
+          "poses": [
+            [
+              280,
+              "over"
+            ],
+            [
+              312,
+              "cut"
+            ],
+            [
+              354,
+              "slash"
+            ],
+            [
+              410,
+              "tuck"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "flow_leap_recovery",
+          "startMs": 450,
+          "durationMs": 140,
+          "poses": [
+            [
+              450,
+              "land"
+            ],
+            [
+              501,
+              "brace"
+            ],
+            [
+              565,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_leap",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "flow_leap_leap",
+          "at": 0,
+          "activeMs": 100,
+          "contactMs": 100,
+          "previewMs": 100
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_flow_leap",
+          "at": 0.8,
+          "activeMs": 244,
+          "contactMs": 244,
+          "previewMs": 244,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 145
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_flow_leap",
+          "at": 0.8,
+          "activeMs": 244,
+          "contactMs": 244,
+          "previewMs": 244,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "plume",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.8,
+          "activeMs": 244,
+          "contactMs": 244,
+          "previewMs": 244
+        }
+      ]
+    },
+    "ss_breaker_rising": {
+      "name": "破军升龙击",
+      "sourceId": "swordsman_breaker_rising",
+      "totalMs": 610,
+      "track": "ss_breaker_rising",
+      "style": {
+        "shape": "tower",
+        "palette": "brass",
+        "hz": 423,
+        "ms": 176
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "dash",
+          "anim": "breaker_rising_dash",
+          "startMs": 0,
+          "durationMs": 120,
+          "poses": [
+            [
+              0,
+              "rush"
+            ],
+            [
+              35,
+              "run"
+            ],
+            [
+              70,
+              "rush"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "lift",
+          "anim": "breaker_rising_lift",
+          "startMs": 120,
+          "durationMs": 160,
+          "poses": [
+            [
+              120,
+              "dip"
+            ],
+            [
+              158,
+              "low"
+            ],
+            [
+              200,
+              "up"
+            ],
+            [
+              242,
+              "high"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "slam",
+          "anim": "breaker_rising_slam",
+          "startMs": 280,
+          "durationMs": 150,
+          "poses": [
+            [
+              280,
+              "seal"
+            ],
+            [
+              350,
+              "edge"
+            ],
+            [
+              389,
+              "land"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "breaker_rising_recovery",
+          "startMs": 430,
+          "durationMs": 180,
+          "poses": [
+            [
+              430,
+              "dip"
+            ],
+            [
+              501,
+              "brace"
+            ],
+            [
+              573,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "lunge",
+          "ref": "breaker_rising_dash",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0
+        },
+        {
+          "segmentIndex": 1,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_breaker_rising",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:lunge",
+            "1:2:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_breaker_rising",
+          "at": 0.5,
+          "activeMs": 200,
+          "contactMs": 200,
+          "previewMs": 200,
+          "cue": [
+            "2:1:sfx",
+            "2:2:vfx",
+            "2:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 176
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_breaker_rising",
+          "at": 0.5,
+          "activeMs": 200,
+          "contactMs": 200,
+          "previewMs": 200,
+          "cue": [
+            "2:1:sfx",
+            "2:2:vfx",
+            "2:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "tower",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 200,
+          "contactMs": 200,
+          "previewMs": 200
+        }
+      ]
+    },
+    "ss_flow_rise": {
+      "name": "流心·升",
+      "sourceId": "swordsman_flow_rise",
+      "totalMs": 620,
+      "track": "ss_flow_rise",
+      "style": {
+        "shape": "spring",
+        "palette": "mist",
+        "hz": 722,
+        "ms": 160
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "charge",
+          "anim": "flow_rise_charge",
+          "startMs": 0,
+          "durationMs": 150,
+          "poses": [
+            [
+              0,
+              "coil"
+            ],
+            [
+              58,
+              "wait"
+            ],
+            [
+              106,
+              "spring"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "rising_slash",
+          "anim": "flow_rise_rising_slash",
+          "startMs": 150,
+          "durationMs": 160,
+          "poses": [
+            [
+              150,
+              "dip"
+            ],
+            [
+              190,
+              "low"
+            ],
+            [
+              230,
+              "up"
+            ],
+            [
+              268,
+              "rise"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "fall",
+          "anim": "flow_rise_fall",
+          "startMs": 310,
+          "durationMs": 160,
+          "poses": [
+            [
+              310,
+              "over"
+            ],
+            [
+              351,
+              "rise"
+            ],
+            [
+              397,
+              "float"
+            ],
+            [
+              438,
+              "tuck"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "flow_rise_recovery",
+          "startMs": 470,
+          "durationMs": 150,
+          "poses": [
+            [
+              470,
+              "brace"
+            ],
+            [
+              548,
+              "set"
+            ],
+            [
+              590,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_flow_rise",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "flow_rise_rising_slash",
+          "at": 0,
+          "activeMs": 150,
+          "contactMs": 150,
+          "previewMs": 150
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_flow_rise",
+          "at": 0.5,
+          "activeMs": 230,
+          "contactMs": 230,
+          "previewMs": 230,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 160
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_flow_rise",
+          "at": 0.5,
+          "activeMs": 230,
+          "contactMs": 230,
+          "previewMs": 230,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "spring",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 230,
+          "contactMs": 230,
+          "previewMs": 230
+        }
+      ]
+    },
+    "ss_draw_slash": {
+      "name": "拔刀斩",
+      "sourceId": "swordsman_draw_slash",
+      "totalMs": 579,
+      "track": "ss_draw_slash",
+      "style": {
+        "shape": "horizon",
+        "palette": "frost",
+        "hz": 890,
+        "ms": 184
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "sheath",
+          "anim": "draw_slash_sheath",
+          "startMs": 0,
+          "durationMs": 110,
+          "poses": [
+            [
+              0,
+              "g0"
+            ],
+            [
+              30,
+              "g100"
+            ],
+            [
+              60,
+              "g180"
+            ],
+            [
+              90,
+              "g240"
+            ],
+            [
+              579,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "draw",
+          "anim": "draw_slash_draw",
+          "startMs": 110,
+          "durationMs": 139,
+          "poses": [
+            [
+              110,
+              "g330"
+            ],
+            [
+              120,
+              "g700"
+            ],
+            [
+              128,
+              "g708"
+            ],
+            [
+              145,
+              "g725"
+            ],
+            [
+              160,
+              "g740"
+            ],
+            [
+              176,
+              "g756"
+            ],
+            [
+              190,
+              "g770"
+            ],
+            [
+              200,
+              "g780"
+            ],
+            [
+              205,
+              "g785"
+            ],
+            [
+              210,
+              "g790"
+            ],
+            [
+              215,
+              "g795"
+            ],
+            [
+              220,
+              "g800"
+            ],
+            [
+              225,
+              "g805"
+            ],
+            [
+              235,
+              "g815"
+            ],
+            [
+              579,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "arc",
+          "anim": "draw_slash_arc",
+          "startMs": 249,
+          "durationMs": 160,
+          "poses": [
+            [
+              249,
+              "g829"
+            ],
+            [
+              260,
+              "g840"
+            ],
+            [
+              270,
+              "g850"
+            ],
+            [
+              285,
+              "g865"
+            ],
+            [
+              300,
+              "g880"
+            ],
+            [
+              315,
+              "g895"
+            ],
+            [
+              333,
+              "g913"
+            ],
+            [
+              350,
+              "g930"
+            ],
+            [
+              365,
+              "g945"
+            ],
+            [
+              373,
+              "g953"
+            ],
+            [
+              381,
+              "g961"
+            ],
+            [
+              389,
+              "g969"
+            ],
+            [
+              400,
+              "g980"
+            ],
+            [
+              579,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "draw_slash_recovery",
+          "startMs": 409,
+          "durationMs": 170,
+          "poses": [
+            [
+              400,
+              "g980"
+            ],
+            [
+              425,
+              "g1005"
+            ],
+            [
+              460,
+              "g1040"
+            ],
+            [
+              500,
+              "g1080"
+            ],
+            [
+              530,
+              "g1110"
+            ],
+            [
+              560,
+              "g1140"
+            ],
+            [
+              579,
+              "g1200"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_draw_slash",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_draw_slash",
+          "at": 0,
+          "activeMs": 249,
+          "contactMs": 249,
+          "previewMs": 249,
+          "cue": [
+            "3:1:sfx",
+            "3:2:vfx",
+            "3:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 184
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_draw_slash",
+          "at": 0,
+          "activeMs": 249,
+          "contactMs": 249,
+          "previewMs": 249,
+          "cue": [
+            "3:1:sfx",
+            "3:2:vfx",
+            "3:3:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "horizon",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0,
+          "activeMs": 249,
+          "contactMs": 249,
+          "previewMs": 249
+        }
+      ]
+    },
+    "ss_dragon_dash": {
+      "name": "猛龙断空斩",
+      "sourceId": "swordsman_dragon_dash",
+      "totalMs": 740,
+      "track": "ss_dragon_dash",
+      "style": {
+        "shape": "wake",
+        "palette": "frost",
+        "hz": 512,
+        "ms": 137
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "charge",
+          "anim": "dragon_dash_charge",
+          "startMs": 0,
+          "durationMs": 140,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              50,
+              "coil"
+            ],
+            [
+              98,
+              "wait"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "dash1",
+          "anim": "dragon_dash_dash1",
+          "startMs": 140,
+          "durationMs": 150,
+          "poses": [
+            [
+              140,
+              "rush"
+            ],
+            [
+              174,
+              "run"
+            ],
+            [
+              216,
+              "rush"
+            ],
+            [
+              260,
+              "edge"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "dash2",
+          "anim": "dragon_dash_dash2",
+          "startMs": 290,
+          "durationMs": 150,
+          "poses": [
+            [
+              290,
+              "back"
+            ],
+            [
+              321,
+              "run"
+            ],
+            [
+              360,
+              "turn"
+            ],
+            [
+              410,
+              "carry"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "brake",
+          "anim": "dragon_dash_brake",
+          "startMs": 440,
+          "durationMs": 120,
+          "poses": [
+            [
+              440,
+              "back"
+            ],
+            [
+              505,
+              "pull"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 5,
+          "id": "recovery",
+          "anim": "dragon_dash_recovery",
+          "startMs": 560,
+          "durationMs": 180,
+          "poses": [
+            [
+              560,
+              "brace"
+            ],
+            [
+              622,
+              "set"
+            ],
+            [
+              697,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "blade.skill.windup.swordsman_dragon_dash",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "dragon_dash_dash1",
+          "at": 0,
+          "activeMs": 140,
+          "contactMs": 140,
+          "previewMs": 140
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "at": 0.8,
+          "activeMs": 260,
+          "contactMs": 260,
+          "previewMs": 260,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 137
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "at": 0.8,
+          "activeMs": 260,
+          "contactMs": 260,
+          "previewMs": 260,
+          "cue": [
+            "2:2:sfx",
+            "2:3:vfx",
+            "2:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "wake",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.8,
+          "activeMs": 260,
+          "contactMs": 260,
+          "previewMs": 260
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "lunge",
+          "ref": "dragon_dash_dash2",
+          "at": 0,
+          "activeMs": 290,
+          "contactMs": 335,
+          "previewMs": 290
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "sfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "at": 0.8,
+          "activeMs": 410,
+          "contactMs": 455,
+          "previewMs": 410,
+          "cue": [
+            "3:2:sfx",
+            "3:3:vfx",
+            "3:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 1,
+          "spanMs": 137
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "vfx",
+          "ref": "blade.skill.release.swordsman_dragon_dash",
+          "at": 0.8,
+          "activeMs": 410,
+          "contactMs": 455,
+          "previewMs": 410,
+          "cue": [
+            "3:2:sfx",
+            "3:3:vfx",
+            "3:4:hitbox"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "wake",
+          "ordinal": 1,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.8,
+          "activeMs": 410,
+          "contactMs": 455,
+          "previewMs": 410
+        }
+      ]
+    },
+    "ss_dragon_breaker": {
+      "name": "破军斩龙击",
+      "sourceId": "swordsman_dragon_breaker",
+      "totalMs": 860,
+      "track": "ss_dragon_breaker",
+      "style": {
+        "shape": "split",
+        "palette": "brass",
+        "hz": 301,
+        "ms": 195
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "brace",
+          "anim": "opt_c_dragon_breaker_brace",
+          "startMs": 0,
+          "durationMs": 180,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              58,
+              "brace"
+            ],
+            [
+              133,
+              "coil"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "rush",
+          "anim": "opt_c_dragon_breaker_rush",
+          "startMs": 180,
+          "durationMs": 120,
+          "poses": [
+            [
+              180,
+              "rush"
+            ],
+            [
+              206,
+              "run"
+            ],
+            [
+              240,
+              "thrust"
+            ],
+            [
+              271,
+              "rush"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "rise",
+          "anim": "opt_c_dragon_breaker_rise",
+          "startMs": 300,
+          "durationMs": 180,
+          "poses": [
+            [
+              300,
+              "dip"
+            ],
+            [
+              338,
+              "low"
+            ],
+            [
+              372,
+              "up"
+            ],
+            [
+              423,
+              "rise"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "land",
+          "anim": "opt_c_dragon_breaker_land",
+          "startMs": 480,
+          "durationMs": 180,
+          "poses": [
+            [
+              480,
+              "over"
+            ],
+            [
+              537,
+              "cut"
+            ],
+            [
+              587,
+              "slash"
+            ],
+            [
+              621,
+              "fall"
+            ],
+            [
+              642,
+              "land"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 5,
+          "id": "recovery",
+          "anim": "opt_c_dragon_breaker_recovery",
+          "startMs": 660,
+          "durationMs": 200,
+          "poses": [
+            [
+              642,
+              "land"
+            ],
+            [
+              695,
+              "dip"
+            ],
+            [
+              765,
+              "brace"
+            ],
+            [
+              819,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "dragon_breaker_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "rush_84",
+          "at": 0,
+          "activeMs": 180,
+          "contactMs": 180,
+          "previewMs": 180
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "dragon_breaker_arc_2_60",
+          "at": 0.5,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "split",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "dragon_breaker_swing",
+          "at": 0.5,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 195
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.4,
+          "activeMs": 372,
+          "contactMs": 390,
+          "previewMs": 372
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "dragon_breaker_arc_3_72",
+          "at": 0.4,
+          "activeMs": 372,
+          "contactMs": 390,
+          "previewMs": 372,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "split",
+          "ordinal": 1,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "dragon_breaker_swing",
+          "at": 0.4,
+          "activeMs": 372,
+          "contactMs": 390,
+          "previewMs": 372,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 1,
+          "spanMs": 195
+        },
+        {
+          "segmentIndex": 4,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.9,
+          "activeMs": 642,
+          "contactMs": 696,
+          "previewMs": 642
+        },
+        {
+          "segmentIndex": 4,
+          "index": 2,
+          "type": "vfx",
+          "ref": "dragon_breaker_arc_4_162",
+          "at": 0.9,
+          "activeMs": 642,
+          "contactMs": 696,
+          "previewMs": 642,
+          "cue": [
+            "4:1:hitbox",
+            "4:2:vfx",
+            "4:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "split",
+          "ordinal": 2,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 4,
+          "index": 3,
+          "type": "sfx",
+          "ref": "dragon_breaker_swing",
+          "at": 0.9,
+          "activeMs": 642,
+          "contactMs": 696,
+          "previewMs": 642,
+          "cue": [
+            "4:1:hitbox",
+            "4:2:vfx",
+            "4:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 2,
+          "spanMs": 195
+        }
+      ]
+    },
+    "ss_phantom_sword_dance": {
+      "name": "幻影剑舞",
+      "sourceId": "swordsman_phantom_sword_dance",
+      "totalMs": 1260,
+      "track": "ss_phantom_sword_dance",
+      "style": {
+        "shape": "shuttle",
+        "palette": "moon",
+        "hz": 982,
+        "ms": 88
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "stance",
+          "anim": "opt_c_phantom_sword_dance_stance",
+          "startMs": 0,
+          "durationMs": 180,
+          "poses": [
+            [
+              0,
+              "rest"
+            ],
+            [
+              53,
+              "set"
+            ],
+            [
+              115,
+              "coil"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "flurry",
+          "anim": "opt_c_phantom_sword_dance_flurry",
+          "startMs": 180,
+          "durationMs": 600,
+          "poses": [
+            [
+              180,
+              "turn"
+            ],
+            [
+              240,
+              "edge"
+            ],
+            [
+              280,
+              "back"
+            ],
+            [
+              316,
+              "low"
+            ],
+            [
+              360,
+              "up"
+            ],
+            [
+              403,
+              "high"
+            ],
+            [
+              446,
+              "seal"
+            ],
+            [
+              480,
+              "low"
+            ],
+            [
+              521,
+              "back"
+            ],
+            [
+              557,
+              "turn"
+            ],
+            [
+              600,
+              "carry"
+            ],
+            [
+              643,
+              "up"
+            ],
+            [
+              680,
+              "set"
+            ],
+            [
+              720,
+              "jab"
+            ],
+            [
+              753,
+              "point"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "finish",
+          "anim": "opt_c_phantom_sword_dance_finish",
+          "startMs": 780,
+          "durationMs": 220,
+          "poses": [
+            [
+              780,
+              "wait"
+            ],
+            [
+              826,
+              "turn"
+            ],
+            [
+              880,
+              "g829"
+            ],
+            [
+              919,
+              "g895"
+            ],
+            [
+              967,
+              "g980"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "opt_c_phantom_sword_dance_recovery",
+          "startMs": 1000,
+          "durationMs": 260,
+          "poses": [
+            [
+              1000,
+              "g1040"
+            ],
+            [
+              1085,
+              "g1140"
+            ],
+            [
+              1165,
+              "set"
+            ],
+            [
+              1230,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.1,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_60",
+          "at": 0.1,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240,
+          "cue": [
+            "2:1:hitbox",
+            "2:2:vfx",
+            "2:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "shuttle",
+          "ordinal": 0,
+          "spanMs": 140,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "at": 0.1,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240,
+          "cue": [
+            "2:1:hitbox",
+            "2:2:vfx",
+            "2:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.3,
+          "activeMs": 360,
+          "contactMs": 370,
+          "previewMs": 360
+        },
+        {
+          "segmentIndex": 2,
+          "index": 5,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_180",
+          "at": 0.3,
+          "activeMs": 360,
+          "contactMs": 370,
+          "previewMs": 360,
+          "cue": [
+            "2:4:hitbox",
+            "2:5:vfx",
+            "2:6:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "shuttle",
+          "ordinal": 1,
+          "spanMs": 140,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 6,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "at": 0.3,
+          "activeMs": 360,
+          "contactMs": 370,
+          "previewMs": 360,
+          "cue": [
+            "2:4:hitbox",
+            "2:5:vfx",
+            "2:6:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 1,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 2,
+          "index": 7,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 480,
+          "contactMs": 500,
+          "previewMs": 480
+        },
+        {
+          "segmentIndex": 2,
+          "index": 8,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_300",
+          "at": 0.5,
+          "activeMs": 480,
+          "contactMs": 500,
+          "previewMs": 480,
+          "cue": [
+            "2:7:hitbox",
+            "2:8:vfx",
+            "2:9:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "shuttle",
+          "ordinal": 2,
+          "spanMs": 140,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 9,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "at": 0.5,
+          "activeMs": 480,
+          "contactMs": 500,
+          "previewMs": 480,
+          "cue": [
+            "2:7:hitbox",
+            "2:8:vfx",
+            "2:9:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 2,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 2,
+          "index": 10,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.7,
+          "activeMs": 600,
+          "contactMs": 630,
+          "previewMs": 600
+        },
+        {
+          "segmentIndex": 2,
+          "index": 11,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_420",
+          "at": 0.7,
+          "activeMs": 600,
+          "contactMs": 630,
+          "previewMs": 600,
+          "cue": [
+            "2:10:hitbox",
+            "2:11:vfx",
+            "2:12:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "shuttle",
+          "ordinal": 3,
+          "spanMs": 140,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 12,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "at": 0.7,
+          "activeMs": 600,
+          "contactMs": 630,
+          "previewMs": 600,
+          "cue": [
+            "2:10:hitbox",
+            "2:11:vfx",
+            "2:12:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 3,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 2,
+          "index": 13,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.9,
+          "activeMs": 720,
+          "contactMs": 760,
+          "previewMs": 720
+        },
+        {
+          "segmentIndex": 2,
+          "index": 14,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_2_540",
+          "at": 0.9,
+          "activeMs": 720,
+          "contactMs": 760,
+          "previewMs": 720,
+          "cue": [
+            "2:13:hitbox",
+            "2:14:vfx",
+            "2:15:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "shuttle",
+          "ordinal": 4,
+          "spanMs": 140,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 15,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "at": 0.9,
+          "activeMs": 720,
+          "contactMs": 760,
+          "previewMs": 720,
+          "cue": [
+            "2:13:hitbox",
+            "2:14:vfx",
+            "2:15:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 4,
+          "spanMs": 88
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.45454545454545453,
+          "activeMs": 880,
+          "contactMs": 930,
+          "previewMs": 880
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "phantom_sword_dance_arc_3_100",
+          "at": 0.45454545454545453,
+          "activeMs": 880,
+          "contactMs": 930,
+          "previewMs": 880,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "shuttle",
+          "ordinal": 5,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "phantom_sword_dance_swing",
+          "at": 0.45454545454545453,
+          "activeMs": 880,
+          "contactMs": 930,
+          "previewMs": 880,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 5,
+          "spanMs": 88
+        }
+      ]
+    },
+    "ss_meteor_fall": {
+      "name": "极·神剑术（流星落）",
+      "sourceId": "swordsman_meteor_fall",
+      "totalMs": 1020,
+      "track": "ss_meteor_fall",
+      "style": {
+        "shape": "rain",
+        "palette": "frost",
+        "hz": 1183,
+        "ms": 146
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "spring",
+          "anim": "opt_c_meteor_fall_spring",
+          "startMs": 0,
+          "durationMs": 160,
+          "poses": [
+            [
+              0,
+              "brace"
+            ],
+            [
+              38,
+              "spring"
+            ],
+            [
+              77,
+              "tuck"
+            ],
+            [
+              117,
+              "float"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "rain",
+          "anim": "opt_c_meteor_fall_rain",
+          "startMs": 160,
+          "durationMs": 480,
+          "poses": [
+            [
+              160,
+              "rise"
+            ],
+            [
+              201,
+              "over"
+            ],
+            [
+              240,
+              "cut"
+            ],
+            [
+              300,
+              "float"
+            ],
+            [
+              352,
+              "over"
+            ],
+            [
+              400,
+              "slash"
+            ],
+            [
+              460,
+              "tuck"
+            ],
+            [
+              512,
+              "over"
+            ],
+            [
+              560,
+              "cut"
+            ],
+            [
+              610,
+              "float"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "landing",
+          "anim": "opt_c_meteor_fall_landing",
+          "startMs": 640,
+          "durationMs": 200,
+          "poses": [
+            [
+              640,
+              "fall"
+            ],
+            [
+              692,
+              "fall"
+            ],
+            [
+              740,
+              "fall"
+            ],
+            [
+              792,
+              "fall"
+            ],
+            [
+              830,
+              "plant"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "opt_c_meteor_fall_recovery",
+          "startMs": 840,
+          "durationMs": 180,
+          "poses": [
+            [
+              840,
+              "land"
+            ],
+            [
+              910,
+              "brace"
+            ],
+            [
+              983,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "meteor_fall_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "rain_marks",
+          "at": 0,
+          "activeMs": 160,
+          "contactMs": 160,
+          "previewMs": 160,
+          "cue": [
+            "2:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "rain_marks",
+          "anchor": "targetX,ground",
+          "spanMs": 165
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.16666666666666666,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_2_80",
+          "at": 0.16666666666666666,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "rain",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "at": 0.16666666666666666,
+          "activeMs": 240,
+          "contactMs": 240,
+          "previewMs": 240,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 146
+        },
+        {
+          "segmentIndex": 2,
+          "index": 5,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 400,
+          "contactMs": 400,
+          "previewMs": 400
+        },
+        {
+          "segmentIndex": 2,
+          "index": 6,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_2_240",
+          "at": 0.5,
+          "activeMs": 400,
+          "contactMs": 400,
+          "previewMs": 400,
+          "cue": [
+            "2:5:hitbox",
+            "2:6:vfx",
+            "2:7:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "rain",
+          "ordinal": 1,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 7,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "at": 0.5,
+          "activeMs": 400,
+          "contactMs": 400,
+          "previewMs": 400,
+          "cue": [
+            "2:5:hitbox",
+            "2:6:vfx",
+            "2:7:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 1,
+          "spanMs": 146
+        },
+        {
+          "segmentIndex": 2,
+          "index": 8,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.8333333333333334,
+          "activeMs": 560,
+          "contactMs": 560,
+          "previewMs": 560
+        },
+        {
+          "segmentIndex": 2,
+          "index": 9,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_2_400",
+          "at": 0.8333333333333334,
+          "activeMs": 560,
+          "contactMs": 560,
+          "previewMs": 560,
+          "cue": [
+            "2:8:hitbox",
+            "2:9:vfx",
+            "2:10:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "rain",
+          "ordinal": 2,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 10,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "at": 0.8333333333333334,
+          "activeMs": 560,
+          "contactMs": 560,
+          "previewMs": 560,
+          "cue": [
+            "2:8:hitbox",
+            "2:9:vfx",
+            "2:10:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 2,
+          "spanMs": 146
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.95,
+          "activeMs": 830,
+          "contactMs": 830,
+          "previewMs": 830
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "meteor_fall_arc_3_190",
+          "at": 0.95,
+          "activeMs": 830,
+          "contactMs": 830,
+          "previewMs": 830,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "rain",
+          "ordinal": 3,
+          "spanMs": 190,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "meteor_fall_swing",
+          "at": 0.95,
+          "activeMs": 830,
+          "contactMs": 830,
+          "previewMs": 830,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 3,
+          "spanMs": 146
+        }
+      ]
+    },
+    "ss_air_break_draw": {
+      "name": "破空拔刀斩",
+      "sourceId": "swordsman_air_break_draw",
+      "totalMs": 1200,
+      "track": "ss_air_break_draw",
+      "style": {
+        "shape": "breaker",
+        "palette": "frost",
+        "hz": 391,
+        "ms": 268
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "ready",
+          "anim": "opt_c_air_break_draw_ready",
+          "startMs": 0,
+          "durationMs": 200,
+          "poses": [
+            [
+              0,
+              "g0"
+            ],
+            [
+              20,
+              "g20"
+            ],
+            [
+              40,
+              "g40"
+            ],
+            [
+              60,
+              "g60"
+            ],
+            [
+              80,
+              "g80"
+            ],
+            [
+              100,
+              "g100"
+            ],
+            [
+              120,
+              "g120"
+            ],
+            [
+              140,
+              "g140"
+            ],
+            [
+              160,
+              "g160"
+            ],
+            [
+              180,
+              "g180"
+            ],
+            [
+              1200,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "coil",
+          "anim": "opt_c_air_break_draw_coil",
+          "startMs": 200,
+          "durationMs": 280,
+          "poses": [
+            [
+              200,
+              "g200"
+            ],
+            [
+              240,
+              "g240"
+            ],
+            [
+              280,
+              "g280"
+            ],
+            [
+              330,
+              "g330"
+            ],
+            [
+              380,
+              "g380"
+            ],
+            [
+              430,
+              "g430"
+            ],
+            [
+              1200,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "hold",
+          "anim": "opt_c_air_break_draw_hold",
+          "startMs": 480,
+          "durationMs": 220,
+          "poses": [
+            [
+              480,
+              "g480"
+            ],
+            [
+              1200,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "draw",
+          "anim": "opt_c_air_break_draw_draw",
+          "startMs": 700,
+          "durationMs": 280,
+          "poses": [
+            [
+              700,
+              "g700"
+            ],
+            [
+              708,
+              "g708"
+            ],
+            [
+              725,
+              "g725"
+            ],
+            [
+              740,
+              "g740"
+            ],
+            [
+              756,
+              "g756"
+            ],
+            [
+              770,
+              "g770"
+            ],
+            [
+              780,
+              "g780"
+            ],
+            [
+              785,
+              "g785"
+            ],
+            [
+              790,
+              "g790"
+            ],
+            [
+              795,
+              "g795"
+            ],
+            [
+              800,
+              "g800"
+            ],
+            [
+              805,
+              "g805"
+            ],
+            [
+              815,
+              "g815"
+            ],
+            [
+              829,
+              "g829"
+            ],
+            [
+              840,
+              "g840"
+            ],
+            [
+              850,
+              "g850"
+            ],
+            [
+              865,
+              "g865"
+            ],
+            [
+              880,
+              "g880"
+            ],
+            [
+              895,
+              "g895"
+            ],
+            [
+              913,
+              "g913"
+            ],
+            [
+              930,
+              "g930"
+            ],
+            [
+              945,
+              "g945"
+            ],
+            [
+              953,
+              "g953"
+            ],
+            [
+              961,
+              "g961"
+            ],
+            [
+              969,
+              "g969"
+            ],
+            [
+              1200,
+              "g1200"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 5,
+          "id": "settle",
+          "anim": "opt_c_air_break_draw_settle",
+          "startMs": 980,
+          "durationMs": 220,
+          "poses": [
+            [
+              980,
+              "g980"
+            ],
+            [
+              1005,
+              "g1005"
+            ],
+            [
+              1040,
+              "g1040"
+            ],
+            [
+              1080,
+              "g1080"
+            ],
+            [
+              1110,
+              "g1110"
+            ],
+            [
+              1140,
+              "g1140"
+            ],
+            [
+              1200,
+              "g1200"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "air_break_draw_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 4,
+          "index": 1,
+          "type": "projectile",
+          "ref": "single_wave",
+          "at": 0.4607142857142857,
+          "activeMs": 829,
+          "contactMs": 829,
+          "previewMs": 829
+        },
+        {
+          "segmentIndex": 4,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.4607142857142857,
+          "activeMs": 829,
+          "contactMs": 829,
+          "previewMs": 829
+        },
+        {
+          "segmentIndex": 4,
+          "index": 3,
+          "type": "vfx",
+          "ref": "air_break_draw_arc_4_129",
+          "at": 0.4607142857142857,
+          "activeMs": 829,
+          "contactMs": 829,
+          "previewMs": 829,
+          "cue": [
+            "4:1:projectile",
+            "4:2:hitbox",
+            "4:3:vfx",
+            "4:4:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "breaker",
+          "ordinal": 0,
+          "spanMs": 300,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 4,
+          "index": 4,
+          "type": "sfx",
+          "ref": "air_break_draw_swing",
+          "at": 0.4607142857142857,
+          "activeMs": 829,
+          "contactMs": 829,
+          "previewMs": 829,
+          "cue": [
+            "4:1:projectile",
+            "4:2:hitbox",
+            "4:3:vfx",
+            "4:4:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 268
+        }
+      ]
+    },
+    "ss_extreme_break_slash": {
+      "name": "极·神剑术（破空斩）",
+      "sourceId": "swordsman_extreme_break_slash",
+      "totalMs": 820,
+      "track": "ss_extreme_break_slash",
+      "style": {
+        "shape": "prism",
+        "palette": "moon",
+        "hz": 554,
+        "ms": 211
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "focus",
+          "anim": "opt_c_extreme_break_slash_focus",
+          "startMs": 0,
+          "durationMs": 280,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              80,
+              "focus"
+            ],
+            [
+              177,
+              "seal"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "pulse",
+          "anim": "opt_c_extreme_break_slash_pulse",
+          "startMs": 280,
+          "durationMs": 120,
+          "poses": [
+            [
+              280,
+              "block"
+            ],
+            [
+              354,
+              "resist"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "break_slash",
+          "anim": "opt_c_extreme_break_slash_break_slash",
+          "startMs": 400,
+          "durationMs": 180,
+          "poses": [
+            [
+              400,
+              "turn"
+            ],
+            [
+              454,
+              "carry"
+            ],
+            [
+              501,
+              "back"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "opt_c_extreme_break_slash_recovery",
+          "startMs": 580,
+          "durationMs": 240,
+          "poses": [
+            [
+              580,
+              "pull"
+            ],
+            [
+              672,
+              "brace"
+            ],
+            [
+              737,
+              "set"
+            ],
+            [
+              787,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "extreme_break_slash_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "converge",
+          "at": 0,
+          "activeMs": 280,
+          "contactMs": 280,
+          "previewMs": 280,
+          "cue": [
+            "2:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "converge",
+          "anchor": "targetX,targetY-58",
+          "spanMs": 165
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.3,
+          "activeMs": 454.00000381469727,
+          "contactMs": 454.00000381469727,
+          "previewMs": 454
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "extreme_break_slash_arc_3_54",
+          "at": 0.3,
+          "activeMs": 454.00000381469727,
+          "contactMs": 454.00000381469727,
+          "previewMs": 454,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "prism",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "extreme_break_slash_swing",
+          "at": 0.3,
+          "activeMs": 454.00000381469727,
+          "contactMs": 454.00000381469727,
+          "previewMs": 454,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 211
+        }
+      ]
+    },
+    "ss_instant_slash": {
+      "name": "极·神剑术（瞬斩）",
+      "sourceId": "swordsman_instant_slash",
+      "totalMs": 490,
+      "track": "ss_instant_slash",
+      "style": {
+        "shape": "flash",
+        "palette": "mist",
+        "hz": 1498,
+        "ms": 134
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "ready",
+          "anim": "opt_c_instant_slash_ready",
+          "startMs": 0,
+          "durationMs": 110,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              42,
+              "coil"
+            ],
+            [
+              80,
+              "wait"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "lunge",
+          "anim": "opt_c_instant_slash_lunge",
+          "startMs": 110,
+          "durationMs": 100,
+          "poses": [
+            [
+              110,
+              "rush"
+            ],
+            [
+              131,
+              "run"
+            ],
+            [
+              160,
+              "edge"
+            ],
+            [
+              185,
+              "back"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "brake",
+          "anim": "opt_c_instant_slash_brake",
+          "startMs": 210,
+          "durationMs": 100,
+          "poses": [
+            [
+              210,
+              "pull"
+            ],
+            [
+              258,
+              "brace"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "opt_c_instant_slash_recovery",
+          "startMs": 310,
+          "durationMs": 180,
+          "poses": [
+            [
+              310,
+              "set"
+            ],
+            [
+              396,
+              "focus"
+            ],
+            [
+              445,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "instant_slash_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "lunge",
+          "ref": "dash_112",
+          "at": 0,
+          "activeMs": 110,
+          "contactMs": 110,
+          "previewMs": 110
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.5,
+          "activeMs": 160,
+          "contactMs": 160,
+          "previewMs": 160
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "instant_slash_arc_2_50",
+          "at": 0.5,
+          "activeMs": 160,
+          "contactMs": 160,
+          "previewMs": 160,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "flash",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "instant_slash_swing",
+          "at": 0.5,
+          "activeMs": 160,
+          "contactMs": 160,
+          "previewMs": 160,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 134
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "vfx",
+          "ref": "echo",
+          "at": 0,
+          "activeMs": 210,
+          "contactMs": 256,
+          "previewMs": 210,
+          "cue": [
+            "3:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "echo",
+          "anchor": "x,y",
+          "spanMs": 165
+        }
+      ]
+    },
+    "ss_formless_cut": {
+      "name": "极·神剑术（无形斩）",
+      "sourceId": "swordsman_formless_cut",
+      "totalMs": 920,
+      "track": "ss_formless_cut",
+      "style": {
+        "shape": "seal",
+        "palette": "dusk",
+        "hz": 774,
+        "ms": 170
+      },
+      "segments": [
+        {
+          "segmentIndex": 1,
+          "id": "aim",
+          "anim": "opt_c_formless_cut_aim",
+          "startMs": 0,
+          "durationMs": 150,
+          "poses": [
+            [
+              0,
+              "set"
+            ],
+            [
+              80,
+              "focus"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 2,
+          "id": "cross",
+          "anim": "opt_c_formless_cut_cross",
+          "startMs": 150,
+          "durationMs": 300,
+          "poses": [
+            [
+              150,
+              "seal"
+            ],
+            [
+              182,
+              "up"
+            ],
+            [
+              210,
+              "low"
+            ],
+            [
+              251,
+              "back"
+            ],
+            [
+              296,
+              "turn"
+            ],
+            [
+              330,
+              "carry"
+            ],
+            [
+              376,
+              "up"
+            ],
+            [
+              410,
+              "high"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 3,
+          "id": "seal",
+          "anim": "opt_c_formless_cut_seal",
+          "startMs": 450,
+          "durationMs": 240,
+          "poses": [
+            [
+              450,
+              "seal"
+            ],
+            [
+              511,
+              "focus"
+            ],
+            [
+              553,
+              "turn"
+            ],
+            [
+              594,
+              "edge"
+            ],
+            [
+              638,
+              "carry"
+            ]
+          ]
+        },
+        {
+          "segmentIndex": 4,
+          "id": "recovery",
+          "anim": "opt_c_formless_cut_recovery",
+          "startMs": 690,
+          "durationMs": 230,
+          "poses": [
+            [
+              690,
+              "back"
+            ],
+            [
+              783,
+              "brace"
+            ],
+            [
+              843,
+              "set"
+            ],
+            [
+              891,
+              "rest"
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "segmentIndex": 1,
+          "index": 1,
+          "type": "sfx",
+          "ref": "formless_cut_prepare",
+          "at": 0,
+          "activeMs": 0,
+          "contactMs": 0,
+          "previewMs": 0,
+          "cue": [
+            "1:1:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "keyword",
+          "kind": "windup",
+          "spanMs": 104
+        },
+        {
+          "segmentIndex": 2,
+          "index": 1,
+          "type": "vfx",
+          "ref": "cross_mark",
+          "at": 0,
+          "activeMs": 150,
+          "contactMs": 150,
+          "previewMs": 150,
+          "cue": [
+            "2:1:vfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "exact",
+          "kind": "cross_mark",
+          "anchor": "targetX,targetY-58",
+          "spanMs": 165
+        },
+        {
+          "segmentIndex": 2,
+          "index": 2,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.2,
+          "activeMs": 210,
+          "contactMs": 210,
+          "previewMs": 210
+        },
+        {
+          "segmentIndex": 2,
+          "index": 3,
+          "type": "vfx",
+          "ref": "formless_cut_arc_2_60",
+          "at": 0.2,
+          "activeMs": 210,
+          "contactMs": 210,
+          "previewMs": 210,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "seal",
+          "ordinal": 0,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 4,
+          "type": "sfx",
+          "ref": "formless_cut_swing",
+          "at": 0.2,
+          "activeMs": 210,
+          "contactMs": 210,
+          "previewMs": 210,
+          "cue": [
+            "2:2:hitbox",
+            "2:3:vfx",
+            "2:4:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 0,
+          "spanMs": 170
+        },
+        {
+          "segmentIndex": 2,
+          "index": 5,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.6,
+          "activeMs": 330,
+          "contactMs": 345,
+          "previewMs": 330
+        },
+        {
+          "segmentIndex": 2,
+          "index": 6,
+          "type": "vfx",
+          "ref": "formless_cut_arc_2_180",
+          "at": 0.6,
+          "activeMs": 330,
+          "contactMs": 345,
+          "previewMs": 330,
+          "cue": [
+            "2:5:hitbox",
+            "2:6:vfx",
+            "2:7:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "seal",
+          "ordinal": 1,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 2,
+          "index": 7,
+          "type": "sfx",
+          "ref": "formless_cut_swing",
+          "at": 0.6,
+          "activeMs": 330,
+          "contactMs": 345,
+          "previewMs": 330,
+          "cue": [
+            "2:5:hitbox",
+            "2:6:vfx",
+            "2:7:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 1,
+          "spanMs": 170
+        },
+        {
+          "segmentIndex": 3,
+          "index": 1,
+          "type": "hitbox",
+          "ref": null,
+          "at": 0.6,
+          "activeMs": 594,
+          "contactMs": 624,
+          "previewMs": 594
+        },
+        {
+          "segmentIndex": 3,
+          "index": 2,
+          "type": "vfx",
+          "ref": "formless_cut_arc_3_144",
+          "at": 0.6,
+          "activeMs": 594,
+          "contactMs": 624,
+          "previewMs": 594,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → paint → CanvasRenderingContext2D.fillRect",
+          "route": "shared-hitbox",
+          "kind": "seal",
+          "ordinal": 2,
+          "spanMs": 207,
+          "anchor": "current pose + target markers"
+        },
+        {
+          "segmentIndex": 3,
+          "index": 3,
+          "type": "sfx",
+          "ref": "formless_cut_swing",
+          "at": 0.6,
+          "activeMs": 594,
+          "contactMs": 624,
+          "previewMs": 594,
+          "cue": [
+            "3:1:hitbox",
+            "3:2:vfx",
+            "3:3:sfx"
+          ],
+          "entry": "SwordFX.draw → soundBuffer → AudioBufferSourceNode.start",
+          "route": "shared-hitbox",
+          "kind": "swing",
+          "ordinal": 2,
+          "spanMs": 170
+        }
+      ]
+    }
+  }
+}

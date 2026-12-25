@@ -1,0 +1,102 @@
+{
+  "scope": "TrialGate via 3 fresh journeys; deterministic input probes; no manual or Unity play",
+  "attempts": 34628,
+  "retryCount": 18,
+  "ticksPerSecond": 120,
+  "profiles": [
+    {
+      "id": "chase",
+      "PresetId": "build_a",
+      "EquippedSkills": [
+        "swordsman_whirlwind",
+        "swordsman_edge_storm",
+        "swordsman_skyfall"
+      ],
+      "extraSkills": "PendingReview",
+      "original": {
+        "maxHp": 1070,
+        "maxMp": 526,
+        "attackScale": 18.9,
+        "damageReductionPercent": 16
+      },
+      "synced": {
+        "maxHp": 100,
+        "maxMp": 100,
+        "attackScale": 1,
+        "damageReductionPercent": 0
+      },
+      "retained": {
+        "damageTakenPercent": 20,
+        "cooldownScale": 0.7,
+        "basicHitMpBonus": 2,
+        "basicHitHighHpBonus": 8,
+        "highHpThresholdPercent": 70,
+        "chaseHitCooldownRefundMs": 1000,
+        "perfectBlockBreakBonusPercent": 10
+      }
+    },
+    {
+      "id": "guard",
+      "PresetId": "build_b",
+      "EquippedSkills": [
+        "swordsman_whirlwind",
+        "swordsman_parry",
+        "swordsman_skyfall"
+      ],
+      "extraSkills": "PendingReview",
+      "original": {
+        "maxHp": 1085,
+        "maxMp": 511,
+        "attackScale": 19.6,
+        "damageReductionPercent": 16
+      },
+      "synced": {
+        "maxHp": 100,
+        "maxMp": 100,
+        "attackScale": 1,
+        "damageReductionPercent": 0
+      },
+      "retained": {
+        "damageTakenPercent": 0,
+        "cooldownScale": 0.95,
+        "basicHitMpBonus": 2,
+        "basicHitHighHpBonus": 2,
+        "highHpThresholdPercent": 70,
+        "chaseHitCooldownRefundMs": 200,
+        "perfectBlockBreakBonusPercent": 100
+      }
+    },
+    {
+      "id": "flow",
+      "PresetId": "build_c",
+      "EquippedSkills": [
+        "swordsman_whirlwind",
+        "swordsman_edge_storm",
+        "swordsman_skyfall"
+      ],
+      "extraSkills": "PendingReview",
+      "original": {
+        "maxHp": 1085,
+        "maxMp": 536,
+        "attackScale": 18.5,
+        "damageReductionPercent": 16
+      },
+      "synced": {
+        "maxHp": 100,
+        "maxMp": 100,
+        "attackScale": 1,
+        "damageReductionPercent": 0
+      },
+      "retained": {
+        "damageTakenPercent": 0,
+        "cooldownScale": 0.95,
+        "basicHitMpBonus": 6,
+        "basicHitHighHpBonus": 8,
+        "highHpThresholdPercent": 70,
+        "chaseHitCooldownRefundMs": 200,
+        "perfectBlockBreakBonusPercent": 10
+      }
+    }
+  ],
+  "journeyFingerprint": "809dfd031744d61f545a8150659f0d1813f8ae5749bdd69d20ffcaad12cef9d9"
+}

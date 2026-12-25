@@ -1,0 +1,372 @@
+{
+  "round": 1,
+  "at": 1798176909,
+  "elapsedMin": 15.78,
+  "budgetMin": 8,
+  "pct": 197,
+  "phase": "over",
+  "verdict": "OVER BUDGET (16/8 min): hand over now",
+  "nextRoundAt": null,
+  "clock": "D:\\dnf\\.agents\\art\\production-v1\\E2\\.t0",
+  "kind": "character",
+  "kindFrom": "DECISIONS.md",
+  "open": [
+    {
+      "id": "view-drawn",
+      "text": "look view-drawn: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "view-drawn not ticked"
+    },
+    {
+      "id": "side-parts",
+      "text": "look side-parts: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "side-parts not ticked"
+    },
+    {
+      "id": "limb-split",
+      "text": "look limb-split: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "limb-split not ticked"
+    },
+    {
+      "id": "marks-hold",
+      "text": "look marks-hold: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "marks-hold not ticked"
+    },
+    {
+      "id": "whole-px",
+      "text": "look whole-px: not ticked",
+      "ref": "ref.mjs motion 8",
+      "short": "whole-px not ticked"
+    },
+    {
+      "id": "floor",
+      "text": "look floor: not ticked",
+      "ref": "ref.mjs characters 19.1",
+      "short": "floor not ticked"
+    }
+  ],
+  "shares": {},
+  "look": {
+    "rows": [
+      {
+        "id": "lone-px",
+        "ok": true,
+        "measure": "specks 0.00 % (limit 0.15 %), dither field 0.00 % (limit 0.25 %); all px with no equal 4-neighbour 1.0 %, not judged"
+      }
+    ],
+    "items": [
+      {
+        "id": "lone-px",
+        "state": "ok",
+        "measure": "specks 0.00 % (limit 0.15 %), dither field 0.00 % (limit 0.25 %); all px with no equal 4-neighbour 1.0 %, not judged"
+      },
+      {
+        "id": "view-drawn",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "side-parts",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "limb-split",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "marks-hold",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "whole-px",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "floor",
+        "state": "open",
+        "measure": ""
+      }
+    ]
+  },
+  "complete": null,
+  "converged": null,
+  "change": null,
+  "lever": null,
+  "levers": {
+    "open": [
+      "views",
+      "figures",
+      "timing",
+      "cloth",
+      "carried"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {},
+  "value": {
+    "now": {
+      "dark": 0,
+      "p5": 26.5,
+      "p50": 90.9,
+      "p95": 90.9,
+      "edge": 20.09
+    },
+    "ref": null,
+    "against": "no reference",
+    "gated": false,
+    "advice": false,
+    "off": false,
+    "washed": false,
+    "items": []
+  },
+  "planes": null,
+  "planeHints": [],
+  "cover": null,
+  "bands": null,
+  "palettes": null,
+  "rows": {
+    "repetition": {
+      "on": "final",
+      "cells": 10,
+      "share": 62.3,
+      "shapes": 244,
+      "rows": 96,
+      "ref": null,
+      "limit": 14,
+      "gap": 5.85,
+      "planes": [],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 47,
+          "repeated": 31,
+          "share": 66
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 32,
+          "repeated": 17,
+          "share": 53.1
+        },
+        {
+          "name": "upper-right",
+          "shapes": 40,
+          "repeated": 29,
+          "share": 72.5
+        },
+        {
+          "name": "middle-left",
+          "shapes": 3,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "centre",
+          "shapes": 1,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-right",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-left",
+          "shapes": 48,
+          "repeated": 30,
+          "share": 62.5
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 28,
+          "repeated": 17,
+          "share": 60.7
+        },
+        {
+          "name": "lower-right",
+          "shapes": 43,
+          "repeated": 28,
+          "share": 65.1
+        }
+      ],
+      "items": [
+        {
+          "where": "the upper-right",
+          "share": 72.5,
+          "shapes": 40,
+          "rows": 96,
+          "gap": 5.85,
+          "text": "the upper-right: 73 % of its 40 shapes are one silhouette repeated 4 times or more, 96 % of them in rows on a shared baseline"
+        },
+        {
+          "where": "the upper-left",
+          "share": 66,
+          "shapes": 47,
+          "rows": 96,
+          "gap": 5.2,
+          "text": "the upper-left: 66 % of its 47 shapes are one silhouette repeated 4 times or more, 96 % of them in rows on a shared baseline"
+        },
+        {
+          "where": "the lower-right",
+          "share": 65.1,
+          "shapes": 43,
+          "rows": 96,
+          "gap": 5.11,
+          "text": "the lower-right: 65 % of its 43 shapes are one silhouette repeated 4 times or more, 96 % of them in rows on a shared baseline"
+        },
+        {
+          "where": "the lower-left",
+          "share": 62.5,
+          "shapes": 48,
+          "rows": 96,
+          "gap": 4.85,
+          "text": "the lower-left: 63 % of its 48 shapes are one silhouette repeated 4 times or more, 96 % of them in rows on a shared baseline"
+        }
+      ],
+      "ruled": []
+    },
+    "objects": {
+      "share": 4.4,
+      "ref": null,
+      "offsets": 3,
+      "copies": 2,
+      "flagged": false,
+      "gap": -1,
+      "text": "",
+      "where": "",
+      "groups": []
+    },
+    "regions": null,
+    "layout": null,
+    "farBand": null,
+    "mid": null,
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 6,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": null,
+    "name": "none",
+    "why": "the Anchor line of DECISIONS.md says none",
+    "auto": false,
+    "scale": null,
+    "width": null,
+    "height": null
+  },
+  "photo": null,
+  "key": null,
+  "frame": {
+    "width": 640,
+    "height": 384
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @160,44",
+      "x": 160,
+      "y": 44,
+      "w": 80,
+      "h": 45,
+      "edges": 0.48277777777777775,
+      "lum": 0.46701365549117324,
+      "dark": 0.21666666666666667,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @400,66",
+      "x": 400,
+      "y": 66,
+      "w": 80,
+      "h": 45,
+      "edges": 0.47555555555555556,
+      "lum": 0.5072148480369812,
+      "dark": 0.1625,
+      "black": 0
+    },
+    {
+      "label": "now calm @360,0",
+      "x": 360,
+      "y": 0,
+      "w": 80,
+      "h": 45,
+      "edges": 0,
+      "lum": 0.8801937103271484,
+      "dark": 0,
+      "black": 0
+    }
+  ],
+  "anchorCrops": [],
+  "boxes": [],
+  "figures": [],
+  "lightStats": null,
+  "lightRange": null,
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "planNotes": [],
+  "numbers": {
+    "flat": {
+      "now": 70.31263637474471,
+      "anchor": null
+    },
+    "contrast": {
+      "now": 0,
+      "anchor": null
+    },
+    "palette": {
+      "now": 35,
+      "anchor": null
+    },
+    "planeDark": {
+      "now": 3.50341796875,
+      "anchor": null
+    },
+    "planeMid": {
+      "now": 38.704427083333336,
+      "anchor": null
+    },
+    "planeLight": {
+      "now": 57.792154947916664,
+      "anchor": null
+    },
+    "lumP50": {
+      "now": 0.8801937103271484,
+      "anchor": null
+    },
+    "satP50": {
+      "now": 0.20588235557079315,
+      "anchor": null
+    }
+  },
+  "sheet": "D:\\dnf\\.agents\\art\\production-v1\\E2\\shots\\rounds\\r01\\sheet.png",
+  "warnings": [],
+  "advice": [],
+  "notes": [],
+  "next": [
+    "HAND OVER now: round.mjs --handover (its line is the first line of the notes), then the deliverables you have, the checks you ran (checks.md §1) and NOTES with what falls short."
+  ]
+}

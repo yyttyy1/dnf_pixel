@@ -1,0 +1,2657 @@
+{
+  "version": 2,
+  "status": "draft",
+  "enemy": "watcher_guard",
+  "attack": "watcher_charge",
+  "canvas": [
+    128,
+    128
+  ],
+  "ppu": 32,
+  "facing": -1,
+  "root": [
+    64,
+    116
+  ],
+  "coords": "x right, y down; max edges exclusive",
+  "shadow": "shadow.png",
+  "motion": "simulation only",
+  "loop": [
+    "idle",
+    "move"
+  ],
+  "charge": [
+    "warning",
+    "active",
+    "recover"
+  ],
+  "duration_ms": {
+    "idle": 960,
+    "move": 640,
+    "warning": 900,
+    "active": 500,
+    "recover": 1100,
+    "hit": 320,
+    "stagger": 1100,
+    "death": 600
+  },
+  "unique_rgba": 46,
+  "hit": "FlashMs overlay pose suggestion only",
+  "death": "art study; hidden on Dead in game",
+  "clips": {
+    "idle": [
+      {
+        "file": "frames/idle_00.png",
+        "start_ms": 0,
+        "hold_ms": 240,
+        "bbox": [
+          28,
+          31,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          38
+        ],
+        "front_hand": [
+          84,
+          95
+        ],
+        "eye": "open",
+        "rgba_sha256": "afa4d581da9f2b91c7fa82892c1c7400cf8ed1ac2d58b6e8849dfc760679cbc3"
+      },
+      {
+        "file": "frames/idle_01.png",
+        "start_ms": 240,
+        "hold_ms": 170,
+        "bbox": [
+          28,
+          30,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          37
+        ],
+        "front_hand": [
+          84,
+          94
+        ],
+        "eye": "open",
+        "rgba_sha256": "3dc252b8f8d75c24a46f3539a24fed6fa23920522c7a194716c0553e9dd33a62"
+      },
+      {
+        "file": "frames/idle_02.png",
+        "start_ms": 410,
+        "hold_ms": 180,
+        "bbox": [
+          28,
+          29,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          36
+        ],
+        "front_hand": [
+          83,
+          93
+        ],
+        "eye": "open",
+        "rgba_sha256": "21a42ed9ee6ed2ab98404d0d8931d789b5fd64c7c009af484544ca6bbe454498"
+      },
+      {
+        "file": "frames/idle_03.png",
+        "start_ms": 590,
+        "hold_ms": 140,
+        "bbox": [
+          28,
+          30,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          37
+        ],
+        "front_hand": [
+          84,
+          94
+        ],
+        "eye": "open",
+        "rgba_sha256": "8bd3d6ddaaa6338fc38d248af97e2a536b8503cf183cfa2376dbf8e438bde9f7"
+      },
+      {
+        "file": "frames/idle_04.png",
+        "start_ms": 730,
+        "hold_ms": 80,
+        "bbox": [
+          28,
+          31,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          38
+        ],
+        "front_hand": [
+          84,
+          95
+        ],
+        "eye": "pin",
+        "rgba_sha256": "ab3f3ba4f38ac29819e06426bfec80ef37966c76d9dbf7a38ff56b8423b7f5db"
+      },
+      {
+        "file": "frames/idle_05.png",
+        "start_ms": 810,
+        "hold_ms": 150,
+        "bbox": [
+          28,
+          32,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          39
+        ],
+        "front_hand": [
+          83,
+          95
+        ],
+        "eye": "open",
+        "rgba_sha256": "ec36845e1df5bf5f9c7860a1cd06de4c97529759b26da97ebefaf2d40713c82e"
+      }
+    ],
+    "move": [
+      {
+        "file": "frames/move_00.png",
+        "start_ms": 0,
+        "hold_ms": 80,
+        "bbox": [
+          28,
+          31,
+          101,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          49,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          28,
+          40
+        ],
+        "front_hand": [
+          67,
+          89
+        ],
+        "eye": "open",
+        "rgba_sha256": "4b00c389d772e692a6608d3bbebd4fcb6281d4b140f91596b05018084ab2c851"
+      },
+      {
+        "file": "frames/move_01.png",
+        "start_ms": 80,
+        "hold_ms": 80,
+        "bbox": [
+          28,
+          33,
+          101,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          92
+        ],
+        "far_sole": [
+          56,
+          115
+        ],
+        "near_sole": [
+          80,
+          110
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          28,
+          42
+        ],
+        "front_hand": [
+          70,
+          91
+        ],
+        "eye": "open",
+        "rgba_sha256": "65d6db9fd4c15123473d364f8dfc9e51ceb02aa95d3581d69685f16cab51c6fb"
+      },
+      {
+        "file": "frames/move_02.png",
+        "start_ms": 160,
+        "hold_ms": 80,
+        "bbox": [
+          28,
+          31,
+          101,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          64,
+          115
+        ],
+        "near_sole": [
+          68,
+          105
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          28,
+          40
+        ],
+        "front_hand": [
+          79,
+          91
+        ],
+        "eye": "open",
+        "rgba_sha256": "fc97ca6c8f0de662acd95efbaf27987861cac98bf49b94be67558ae683d2ee7e"
+      },
+      {
+        "file": "frames/move_03.png",
+        "start_ms": 240,
+        "hold_ms": 80,
+        "bbox": [
+          24,
+          29,
+          101,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          88
+        ],
+        "far_sole": [
+          71,
+          115
+        ],
+        "near_sole": [
+          56,
+          109
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          28,
+          38
+        ],
+        "front_hand": [
+          88,
+          90
+        ],
+        "eye": "open",
+        "rgba_sha256": "fbf39fc4c5462d432b6bf833884680bdd3413d485c10946426bb4eda8b1bfe9f"
+      },
+      {
+        "file": "frames/move_04.png",
+        "start_ms": 320,
+        "hold_ms": 80,
+        "bbox": [
+          22,
+          31,
+          101,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          78,
+          115
+        ],
+        "near_sole": [
+          49,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          28,
+          40
+        ],
+        "front_hand": [
+          91,
+          93
+        ],
+        "eye": "open",
+        "rgba_sha256": "43cf43c13cf9cd534c8ca0ca06cd5573b47dbf677aaf8e86b42956c934b957ce"
+      },
+      {
+        "file": "frames/move_05.png",
+        "start_ms": 400,
+        "hold_ms": 80,
+        "bbox": [
+          24,
+          33,
+          101,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          92
+        ],
+        "far_sole": [
+          80,
+          109
+        ],
+        "near_sole": [
+          56,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          28,
+          42
+        ],
+        "front_hand": [
+          88,
+          94
+        ],
+        "eye": "open",
+        "rgba_sha256": "500d5a6b60065b05d2f8da9e8f9561614db6334761bd59bb94cf0763891c0780"
+      },
+      {
+        "file": "frames/move_06.png",
+        "start_ms": 480,
+        "hold_ms": 80,
+        "bbox": [
+          28,
+          31,
+          101,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          68,
+          104
+        ],
+        "near_sole": [
+          64,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          28,
+          40
+        ],
+        "front_hand": [
+          79,
+          91
+        ],
+        "eye": "open",
+        "rgba_sha256": "ec59fd5dbbcb831d670ddb02811c8053935c22ffff0e67326e00f085b1510c04"
+      },
+      {
+        "file": "frames/move_07.png",
+        "start_ms": 560,
+        "hold_ms": 80,
+        "bbox": [
+          28,
+          29,
+          101,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          88
+        ],
+        "far_sole": [
+          56,
+          108
+        ],
+        "near_sole": [
+          71,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          28,
+          38
+        ],
+        "front_hand": [
+          70,
+          87
+        ],
+        "eye": "open",
+        "rgba_sha256": "c47cd77e3361f453f1dd0ff6559fbb9f7e6e57b18335527b9a4523aa6617f791"
+      }
+    ],
+    "warning": [
+      {
+        "file": "frames/warning_00.png",
+        "start_ms": 0,
+        "hold_ms": 100,
+        "bbox": [
+          25,
+          29,
+          102,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          29,
+          38
+        ],
+        "front_hand": [
+          79,
+          91
+        ],
+        "eye": "flare",
+        "rgba_sha256": "f295b359274e343ae3144921027ba5740fdd14efc6ca47eb38a4d4c81b2cc046"
+      },
+      {
+        "file": "frames/warning_01.png",
+        "start_ms": 100,
+        "hold_ms": 130,
+        "bbox": [
+          28,
+          31,
+          106,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          68,
+          91
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          33,
+          41
+        ],
+        "front_hand": [
+          87,
+          89
+        ],
+        "eye": "open",
+        "rgba_sha256": "e64068137d45f5a0aa4d1d30093efdc77a9e16e66024db25f25ba26a30e0abdd"
+      },
+      {
+        "file": "frames/warning_02.png",
+        "start_ms": 230,
+        "hold_ms": 170,
+        "bbox": [
+          32,
+          36,
+          110,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          71,
+          93
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          83,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          57,
+          37
+        ],
+        "front_hand": [
+          91,
+          91
+        ],
+        "eye": "open",
+        "rgba_sha256": "c6384ca7b0bfa90bdecd9fdee30a2a97cf67ebf5c3ab2f8c9420fab624c13963",
+        "plate_top": [
+          46,
+          53
+        ]
+      },
+      {
+        "file": "frames/warning_03.png",
+        "start_ms": 400,
+        "hold_ms": 200,
+        "bbox": [
+          33,
+          40,
+          108,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          71,
+          95
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          85,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          55,
+          42
+        ],
+        "front_hand": [
+          91,
+          89
+        ],
+        "eye": "pin",
+        "rgba_sha256": "554b1da5efd67c469439ec3c35d742e6edaa564ce5b4a2eb70e2f7be6997921b",
+        "plate_top": [
+          44,
+          60
+        ]
+      },
+      {
+        "file": "frames/warning_04.png",
+        "start_ms": 600,
+        "hold_ms": 180,
+        "bbox": [
+          36,
+          42,
+          106,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          70,
+          95
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          85,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          53,
+          44
+        ],
+        "front_hand": [
+          87,
+          87
+        ],
+        "eye": "pin",
+        "rgba_sha256": "77136d737048a6dbe78218ea646a235a647b9faf122986c90782b768096a1111",
+        "plate_top": [
+          42,
+          63
+        ]
+      },
+      {
+        "file": "frames/warning_05.png",
+        "start_ms": 780,
+        "hold_ms": 120,
+        "bbox": [
+          38,
+          43,
+          105,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          69,
+          95
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          85,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          52,
+          46
+        ],
+        "front_hand": [
+          82,
+          87
+        ],
+        "eye": "flare",
+        "rgba_sha256": "057d71a283a9e957ae1621eacd5c83a739904c60764b0244b8aaebf73abfeb26",
+        "plate_top": [
+          41,
+          65
+        ]
+      }
+    ],
+    "active": [
+      {
+        "file": "frames/active_00.png",
+        "start_ms": 0,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          41,
+          110,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          90
+        ],
+        "far_sole": [
+          52,
+          115
+        ],
+        "near_sole": [
+          81,
+          98
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          51,
+          45
+        ],
+        "front_hand": [
+          100,
+          78
+        ],
+        "eye": "flare",
+        "rgba_sha256": "ec63b15564992d346122fa7b9a0d3b5d389142770f541974d133dec9fe1ea123",
+        "plate_top": [
+          40,
+          64
+        ]
+      },
+      {
+        "file": "frames/active_01.png",
+        "start_ms": 50,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          44,
+          104,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          92
+        ],
+        "far_sole": [
+          78,
+          115
+        ],
+        "near_sole": [
+          56,
+          106
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          51,
+          47
+        ],
+        "front_hand": [
+          92,
+          88
+        ],
+        "eye": "flare",
+        "rgba_sha256": "6211f9e060bb33a6955673d531d10b162a35d34e827465e6b4546a50a0490856",
+        "plate_top": [
+          40,
+          66
+        ]
+      },
+      {
+        "file": "frames/active_02.png",
+        "start_ms": 100,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          39,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          87
+        ],
+        "far_sole": [
+          91,
+          105
+        ],
+        "near_sole": [
+          52,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          51,
+          42
+        ],
+        "front_hand": [
+          84,
+          91
+        ],
+        "eye": "flare",
+        "rgba_sha256": "eb91943fb9e7a289c76942a512ab665d5a27881b0428f4dfb8e71496d403651b",
+        "plate_top": [
+          40,
+          61
+        ]
+      },
+      {
+        "file": "frames/active_03.png",
+        "start_ms": 150,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          42,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          90
+        ],
+        "far_sole": [
+          81,
+          97
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          51,
+          45
+        ],
+        "front_hand": [
+          88,
+          90
+        ],
+        "eye": "flare",
+        "rgba_sha256": "f79a098a2656f8711eda397a67edad7dcc912174faf775cd997b031497a891f6",
+        "plate_top": [
+          40,
+          64
+        ]
+      },
+      {
+        "file": "frames/active_04.png",
+        "start_ms": 200,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          38,
+          106,
+          107
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          87
+        ],
+        "far_sole": [
+          56,
+          105
+        ],
+        "near_sole": [
+          91,
+          106
+        ],
+        "contacts": [],
+        "brow_tip": [
+          51,
+          42
+        ],
+        "front_hand": [
+          96,
+          79
+        ],
+        "eye": "flare",
+        "rgba_sha256": "e1294e574589bae2672f21d260f65ae2c25800aa199f3a1e0f2a40e6ddc23fa0",
+        "plate_top": [
+          40,
+          61
+        ]
+      },
+      {
+        "file": "frames/active_05.png",
+        "start_ms": 250,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          41,
+          110,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          90
+        ],
+        "far_sole": [
+          52,
+          115
+        ],
+        "near_sole": [
+          81,
+          98
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          51,
+          45
+        ],
+        "front_hand": [
+          100,
+          78
+        ],
+        "eye": "flare",
+        "rgba_sha256": "ec63b15564992d346122fa7b9a0d3b5d389142770f541974d133dec9fe1ea123",
+        "plate_top": [
+          40,
+          64
+        ]
+      },
+      {
+        "file": "frames/active_06.png",
+        "start_ms": 300,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          44,
+          104,
+          115
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          92
+        ],
+        "far_sole": [
+          78,
+          115
+        ],
+        "near_sole": [
+          56,
+          106
+        ],
+        "contacts": [
+          "far"
+        ],
+        "brow_tip": [
+          51,
+          47
+        ],
+        "front_hand": [
+          92,
+          88
+        ],
+        "eye": "flare",
+        "rgba_sha256": "6211f9e060bb33a6955673d531d10b162a35d34e827465e6b4546a50a0490856",
+        "plate_top": [
+          40,
+          66
+        ]
+      },
+      {
+        "file": "frames/active_07.png",
+        "start_ms": 350,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          39,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          87
+        ],
+        "far_sole": [
+          91,
+          105
+        ],
+        "near_sole": [
+          52,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          51,
+          42
+        ],
+        "front_hand": [
+          84,
+          91
+        ],
+        "eye": "flare",
+        "rgba_sha256": "eb91943fb9e7a289c76942a512ab665d5a27881b0428f4dfb8e71496d403651b",
+        "plate_top": [
+          40,
+          61
+        ]
+      },
+      {
+        "file": "frames/active_08.png",
+        "start_ms": 400,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          42,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          90
+        ],
+        "far_sole": [
+          81,
+          97
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          51,
+          45
+        ],
+        "front_hand": [
+          88,
+          90
+        ],
+        "eye": "flare",
+        "rgba_sha256": "f79a098a2656f8711eda397a67edad7dcc912174faf775cd997b031497a891f6",
+        "plate_top": [
+          40,
+          64
+        ]
+      },
+      {
+        "file": "frames/active_09.png",
+        "start_ms": 450,
+        "hold_ms": 50,
+        "bbox": [
+          40,
+          38,
+          106,
+          107
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          87
+        ],
+        "far_sole": [
+          56,
+          105
+        ],
+        "near_sole": [
+          91,
+          106
+        ],
+        "contacts": [],
+        "brow_tip": [
+          51,
+          42
+        ],
+        "front_hand": [
+          96,
+          79
+        ],
+        "eye": "flare",
+        "rgba_sha256": "e1294e574589bae2672f21d260f65ae2c25800aa199f3a1e0f2a40e6ddc23fa0",
+        "plate_top": [
+          40,
+          61
+        ]
+      }
+    ],
+    "recover": [
+      {
+        "file": "frames/recover_00.png",
+        "start_ms": 0,
+        "hold_ms": 80,
+        "bbox": [
+          34,
+          41,
+          105,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          61,
+          91
+        ],
+        "far_sole": [
+          47,
+          115
+        ],
+        "near_sole": [
+          82,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          52,
+          43
+        ],
+        "front_hand": [
+          73,
+          88
+        ],
+        "eye": "flare",
+        "rgba_sha256": "28743d6cc5421c9238a74d8a39618343efd35e6730dc05080bf189e19851c71a",
+        "plate_top": [
+          41,
+          62
+        ]
+      },
+      {
+        "file": "frames/recover_01.png",
+        "start_ms": 80,
+        "hold_ms": 110,
+        "bbox": [
+          34,
+          43,
+          106,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          58,
+          95
+        ],
+        "far_sole": [
+          47,
+          115
+        ],
+        "near_sole": [
+          80,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          53,
+          47
+        ],
+        "front_hand": [
+          67,
+          98
+        ],
+        "eye": "pin",
+        "rgba_sha256": "1a3406bdc268944ce2313c50e008c3871dab7e81d2ca49f06423b4db187a7e40",
+        "plate_top": [
+          42,
+          66
+        ]
+      },
+      {
+        "file": "frames/recover_02.png",
+        "start_ms": 190,
+        "hold_ms": 170,
+        "bbox": [
+          35,
+          42,
+          107,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          59,
+          94
+        ],
+        "far_sole": [
+          47,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          54,
+          44
+        ],
+        "front_hand": [
+          70,
+          100
+        ],
+        "eye": "pin",
+        "rgba_sha256": "c44606c914fde4ddac74864cbd51f6feba2284a61ed8c84547785b61ea867701",
+        "plate_top": [
+          43,
+          61
+        ]
+      },
+      {
+        "file": "frames/recover_03.png",
+        "start_ms": 360,
+        "hold_ms": 230,
+        "bbox": [
+          34,
+          38,
+          108,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          61,
+          92
+        ],
+        "far_sole": [
+          47,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          55,
+          38
+        ],
+        "front_hand": [
+          75,
+          99
+        ],
+        "eye": "open",
+        "rgba_sha256": "478e1e80d6d657a71164e9aac2e4cb580c0fbb64db21a10cc00ad846a8d37077",
+        "plate_top": [
+          44,
+          54
+        ]
+      },
+      {
+        "file": "frames/recover_04.png",
+        "start_ms": 590,
+        "hold_ms": 170,
+        "bbox": [
+          31,
+          37,
+          106,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          62,
+          92
+        ],
+        "far_sole": [
+          47,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          53,
+          37
+        ],
+        "front_hand": [
+          78,
+          99
+        ],
+        "eye": "open",
+        "rgba_sha256": "d7851b6205c11e702a262541b3ec1eea7f0d93a29944e45507a7fbd3ecb7e233",
+        "plate_top": [
+          42,
+          53
+        ]
+      },
+      {
+        "file": "frames/recover_05.png",
+        "start_ms": 760,
+        "hold_ms": 140,
+        "bbox": [
+          27,
+          34,
+          100,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          63,
+          91
+        ],
+        "far_sole": [
+          50,
+          112
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "near"
+        ],
+        "brow_tip": [
+          27,
+          43
+        ],
+        "front_hand": [
+          81,
+          97
+        ],
+        "eye": "open",
+        "rgba_sha256": "4535f8f07200372d3ba1ac53ac3ffff68e198c4ecbde00bcc22e7acb8ab0db3b"
+      },
+      {
+        "file": "frames/recover_06.png",
+        "start_ms": 900,
+        "hold_ms": 110,
+        "bbox": [
+          28,
+          30,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          37
+        ],
+        "front_hand": [
+          83,
+          94
+        ],
+        "eye": "open",
+        "rgba_sha256": "f14b1208553464b88eedc6c295590724007c9aedf6eb443b0f01299180e22ad4"
+      },
+      {
+        "file": "frames/recover_07.png",
+        "start_ms": 1010,
+        "hold_ms": 90,
+        "bbox": [
+          28,
+          31,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          38
+        ],
+        "front_hand": [
+          84,
+          95
+        ],
+        "eye": "open",
+        "rgba_sha256": "afa4d581da9f2b91c7fa82892c1c7400cf8ed1ac2d58b6e8849dfc760679cbc3"
+      }
+    ],
+    "hit": [
+      {
+        "file": "frames/hit_00.png",
+        "start_ms": 0,
+        "hold_ms": 60,
+        "bbox": [
+          29,
+          28,
+          108,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          35,
+          32
+        ],
+        "front_hand": [
+          87,
+          92
+        ],
+        "eye": "shut",
+        "rgba_sha256": "bfec6c50a1cb8b9ea594e051095bda0da2e3bfa681bfea430f7dc6bff5e9dbad"
+      },
+      {
+        "file": "frames/hit_01.png",
+        "start_ms": 60,
+        "hold_ms": 80,
+        "bbox": [
+          29,
+          29,
+          106,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          33,
+          34
+        ],
+        "front_hand": [
+          86,
+          94
+        ],
+        "eye": "pin",
+        "rgba_sha256": "d1d68d92988e883a66c2a26c4a78a404207e4a36ba50f7305c4c83faa0ba50e5"
+      },
+      {
+        "file": "frames/hit_02.png",
+        "start_ms": 140,
+        "hold_ms": 90,
+        "bbox": [
+          28,
+          31,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          31,
+          38
+        ],
+        "front_hand": [
+          85,
+          95
+        ],
+        "eye": "open",
+        "rgba_sha256": "bb4b09ba166e262c28493f46bcdc343f7ac2675e368ca91d78e1a4331070c797"
+      },
+      {
+        "file": "frames/hit_03.png",
+        "start_ms": 230,
+        "hold_ms": 90,
+        "bbox": [
+          28,
+          31,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          38
+        ],
+        "front_hand": [
+          84,
+          95
+        ],
+        "eye": "open",
+        "rgba_sha256": "afa4d581da9f2b91c7fa82892c1c7400cf8ed1ac2d58b6e8849dfc760679cbc3"
+      }
+    ],
+    "stagger": [
+      {
+        "file": "frames/stagger_00.png",
+        "start_ms": 0,
+        "hold_ms": 70,
+        "bbox": [
+          26,
+          27,
+          111,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          38,
+          29
+        ],
+        "front_hand": [
+          94,
+          83
+        ],
+        "eye": "shut",
+        "rgba_sha256": "7364dfc1afe063f7ac440c413d0ec9fdd19b885deb30722e5a4a0205b1af371f"
+      },
+      {
+        "file": "frames/stagger_01.png",
+        "start_ms": 70,
+        "hold_ms": 70,
+        "bbox": [
+          33,
+          26,
+          116,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          68,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          43,
+          26
+        ],
+        "front_hand": [
+          99,
+          80
+        ],
+        "eye": "shut",
+        "rgba_sha256": "b9ebcaa208490ea6cc5428f5e5afd327bd55761dcf75ab947aaf8e8bd1ad085f"
+      },
+      {
+        "file": "frames/stagger_02.png",
+        "start_ms": 140,
+        "hold_ms": 100,
+        "bbox": [
+          29,
+          30,
+          113,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          69,
+          92
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          40,
+          32
+        ],
+        "front_hand": [
+          97,
+          92
+        ],
+        "eye": "pin",
+        "rgba_sha256": "e6e15c8757c880128172b4137b276069c9ae643e10028a1b7d1835da087f0ce0"
+      },
+      {
+        "file": "frames/stagger_03.png",
+        "start_ms": 240,
+        "hold_ms": 150,
+        "bbox": [
+          27,
+          38,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          94
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          31,
+          47
+        ],
+        "front_hand": [
+          90,
+          101
+        ],
+        "eye": "shut",
+        "rgba_sha256": "9b4bdff53f14e952754b23b1a475cc11c2487b5e9e6d1b801fb6a9efd0fda523"
+      },
+      {
+        "file": "frames/stagger_04.png",
+        "start_ms": 390,
+        "hold_ms": 230,
+        "bbox": [
+          26,
+          45,
+          99,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          96
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          26,
+          58
+        ],
+        "front_hand": [
+          84,
+          107
+        ],
+        "eye": "shut",
+        "rgba_sha256": "8f74479299261ceede94ac4c0ff60feefb1a1a47fc10bf77172ff986ad2b793e"
+      },
+      {
+        "file": "frames/stagger_05.png",
+        "start_ms": 620,
+        "hold_ms": 190,
+        "bbox": [
+          27,
+          43,
+          100,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          95
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          27,
+          55
+        ],
+        "front_hand": [
+          84,
+          105
+        ],
+        "eye": "pin",
+        "rgba_sha256": "5c1aaca122e26925eab6440958683c6b88fb5458ea2a56631cafa80dd6fc0f1a"
+      },
+      {
+        "file": "frames/stagger_06.png",
+        "start_ms": 810,
+        "hold_ms": 130,
+        "bbox": [
+          28,
+          39,
+          101,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          93
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          28,
+          49
+        ],
+        "front_hand": [
+          84,
+          102
+        ],
+        "eye": "pin",
+        "rgba_sha256": "051b5cb62ae5696b863a5918d02e96369a9b8a0d8ff15b8abb312bd4ef30dd51"
+      },
+      {
+        "file": "frames/stagger_07.png",
+        "start_ms": 940,
+        "hold_ms": 100,
+        "bbox": [
+          28,
+          34,
+          102,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          29,
+          43
+        ],
+        "front_hand": [
+          84,
+          97
+        ],
+        "eye": "open",
+        "rgba_sha256": "a21d18288127ce50fd7349cc78cea5189fbe1d951c53d280c1e088b9a21fe0e4"
+      },
+      {
+        "file": "frames/stagger_08.png",
+        "start_ms": 1040,
+        "hold_ms": 60,
+        "bbox": [
+          28,
+          31,
+          103,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          64,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          30,
+          38
+        ],
+        "front_hand": [
+          84,
+          95
+        ],
+        "eye": "open",
+        "rgba_sha256": "afa4d581da9f2b91c7fa82892c1c7400cf8ed1ac2d58b6e8849dfc760679cbc3"
+      }
+    ],
+    "death": [
+      {
+        "file": "frames/death_00.png",
+        "start_ms": 0,
+        "hold_ms": 80,
+        "bbox": [
+          33,
+          26,
+          116,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          68,
+          90
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          43,
+          26
+        ],
+        "front_hand": [
+          99,
+          80
+        ],
+        "eye": "shut",
+        "rgba_sha256": "b9ebcaa208490ea6cc5428f5e5afd327bd55761dcf75ab947aaf8e8bd1ad085f"
+      },
+      {
+        "file": "frames/death_01.png",
+        "start_ms": 80,
+        "hold_ms": 90,
+        "bbox": [
+          27,
+          38,
+          104,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          66,
+          94
+        ],
+        "far_sole": [
+          51,
+          115
+        ],
+        "near_sole": [
+          78,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          31,
+          47
+        ],
+        "front_hand": [
+          90,
+          101
+        ],
+        "eye": "shut",
+        "rgba_sha256": "9b4bdff53f14e952754b23b1a475cc11c2487b5e9e6d1b801fb6a9efd0fda523"
+      },
+      {
+        "file": "frames/death_02.png",
+        "start_ms": 170,
+        "hold_ms": 90,
+        "bbox": [
+          22,
+          49,
+          95,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          65,
+          99
+        ],
+        "far_sole": [
+          48,
+          115
+        ],
+        "near_sole": [
+          84,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          22,
+          64
+        ],
+        "front_hand": [
+          83,
+          108
+        ],
+        "eye": "off",
+        "rgba_sha256": "9716fcded84036e549a102a538c175dfba594c9d563305546229c5daf6ec4b31"
+      },
+      {
+        "file": "frames/death_03.png",
+        "start_ms": 260,
+        "hold_ms": 160,
+        "bbox": [
+          14,
+          65,
+          98,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          69,
+          101
+        ],
+        "far_sole": [
+          48,
+          115
+        ],
+        "near_sole": [
+          88,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          14,
+          81
+        ],
+        "front_hand": [
+          88,
+          108
+        ],
+        "eye": "off",
+        "rgba_sha256": "9fab27c008590867adbf84da6f4b180d48f70f0f8f2a22d4543eedd99f734358"
+      },
+      {
+        "file": "frames/death_04.png",
+        "start_ms": 420,
+        "hold_ms": 180,
+        "bbox": [
+          11,
+          72,
+          98,
+          116
+        ],
+        "root": [
+          64,
+          116
+        ],
+        "root_offset": [
+          0,
+          0
+        ],
+        "hip": [
+          69,
+          101
+        ],
+        "far_sole": [
+          48,
+          115
+        ],
+        "near_sole": [
+          88,
+          116
+        ],
+        "contacts": [
+          "far",
+          "near"
+        ],
+        "brow_tip": [
+          11,
+          84
+        ],
+        "front_hand": [
+          88,
+          108
+        ],
+        "eye": "off",
+        "rgba_sha256": "8a8292f533dcb1b27beaa1470f772fed59e24bfa48464b547a245cfda67b9f49"
+      }
+    ]
+  },
+  "revision": "edge-v02",
+  "changed": [
+    "warning_02",
+    "warning_03",
+    "warning_04",
+    "warning_05",
+    "active_00",
+    "active_01",
+    "active_02",
+    "active_03",
+    "active_04",
+    "active_05",
+    "active_06",
+    "active_07",
+    "active_08",
+    "active_09",
+    "recover_00",
+    "recover_01",
+    "recover_02",
+    "recover_03",
+    "recover_04"
+  ],
+  "brow_tip_note": "Folded finial when plate_top present. Plate front at x40 only on active; gameplay owns hits."
+}

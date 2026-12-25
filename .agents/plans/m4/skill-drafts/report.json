@@ -1,0 +1,237 @@
+{
+  "scope": "Isolated table and timeline checks only",
+  "runtimeIntegrated": false,
+  "exportedProgressionLevels": 10,
+  "counts": {
+    "Animation": {
+      "base": 14,
+      "added": 12,
+      "merged": 26
+    },
+    "Skill": {
+      "base": 4,
+      "added": 4,
+      "merged": 8
+    },
+    "SkillSegment": {
+      "base": 12,
+      "added": 12,
+      "merged": 24
+    },
+    "SkillEvent": {
+      "base": 3,
+      "added": 7,
+      "merged": 10
+    }
+  },
+  "skills": [
+    {
+      "id": "swordsman_basic_attack",
+      "name": "普通攻击",
+      "level": 1,
+      "xp": 0,
+      "noHiddenUnlock": null,
+      "baseMp": 100,
+      "mp": 0,
+      "cooldownMs": 350.0,
+      "durationMs": 520,
+      "hitAtMs": [
+        249.0
+      ],
+      "damage": 12,
+      "allHitAtMs": [
+        249.0
+      ],
+      "allHitDurationMs": 590
+    },
+    {
+      "id": "swordsman_chase",
+      "name": "追斩",
+      "level": 1,
+      "xp": 0,
+      "noHiddenUnlock": null,
+      "baseMp": 100,
+      "mp": 20,
+      "cooldownMs": 4000,
+      "durationMs": 380,
+      "hitAtMs": [
+        128.5
+      ],
+      "damage": 18,
+      "allHitAtMs": [
+        128.5
+      ],
+      "allHitDurationMs": 435
+    },
+    {
+      "id": "swordsman_break",
+      "name": "破势",
+      "level": 1,
+      "xp": 0,
+      "noHiddenUnlock": null,
+      "baseMp": 100,
+      "mp": 25,
+      "cooldownMs": 8000,
+      "durationMs": 600,
+      "hitAtMs": [
+        343.0
+      ],
+      "damage": 20,
+      "allHitAtMs": [
+        343.0
+      ],
+      "allHitDurationMs": 690
+    },
+    {
+      "id": "swordsman_guard",
+      "name": "回风守",
+      "level": 1,
+      "xp": 0,
+      "noHiddenUnlock": null,
+      "baseMp": 100,
+      "mp": 0,
+      "cooldownMs": 5000,
+      "durationMs": 410,
+      "hitAtMs": [],
+      "damage": 0,
+      "allHitAtMs": [],
+      "allHitDurationMs": 410
+    },
+    {
+      "id": "swordsman_whirlwind",
+      "name": "旋风",
+      "level": 20,
+      "xp": 7252,
+      "noHiddenUnlock": {
+        "rewardId": "c2_q02_dispatch",
+        "trigger": "claim:mine_dispatch",
+        "xpBefore": 6090,
+        "xpAfter": 7252
+      },
+      "baseMp": 196,
+      "mp": 32,
+      "cooldownMs": 6000,
+      "durationMs": 620,
+      "hitAtMs": [
+        210.0,
+        390.0
+      ],
+      "damage": 22,
+      "allHitAtMs": [
+        210.0,
+        420.0
+      ],
+      "allHitDurationMs": 690
+    },
+    {
+      "id": "swordsman_parry",
+      "name": "招架",
+      "level": 40,
+      "xp": 20823,
+      "noHiddenUnlock": {
+        "rewardId": "c3_q01_tide",
+        "trigger": "claim:rift_tide",
+        "xpBefore": 19623,
+        "xpAfter": 20823
+      },
+      "baseMp": 248,
+      "mp": 12,
+      "cooldownMs": 5000,
+      "durationMs": 300,
+      "hitAtMs": [
+        100.0
+      ],
+      "damage": 16,
+      "allHitAtMs": [
+        100.0
+      ],
+      "allHitDurationMs": 345
+    },
+    {
+      "id": "swordsman_skyfall",
+      "name": "天落",
+      "level": 60,
+      "xp": 38906,
+      "noHiddenUnlock": {
+        "rewardId": "c3_c04_boss",
+        "trigger": "clear:C3-04",
+        "xpBefore": 36869,
+        "xpAfter": 42769
+      },
+      "baseMp": 312,
+      "mp": 46,
+      "cooldownMs": 10000,
+      "durationMs": 760,
+      "hitAtMs": [
+        440.0
+      ],
+      "damage": 34,
+      "allHitAtMs": [
+        440.0
+      ],
+      "allHitDurationMs": 845
+    },
+    {
+      "id": "swordsman_edge_storm",
+      "name": "刃风",
+      "level": 80,
+      "xp": 62388,
+      "noHiddenUnlock": {
+        "rewardId": "c4_q03_beam",
+        "trigger": "claim:court_beam",
+        "xpBefore": 57217,
+        "xpAfter": 62388
+      },
+      "baseMp": 388,
+      "mp": 60,
+      "cooldownMs": 14000,
+      "durationMs": 860,
+      "hitAtMs": [
+        260.0,
+        420.0,
+        580.0
+      ],
+      "damage": 40,
+      "allHitAtMs": [
+        260.0,
+        445.0,
+        630.0
+      ],
+      "allHitDurationMs": 955
+    }
+  ],
+  "missingPngStems": {
+    "base": [
+      "swordsman_atk_recovery",
+      "swordsman_atk_strike",
+      "swordsman_atk_windup",
+      "swordsman_break_recovery",
+      "swordsman_break_strike",
+      "swordsman_break_windup",
+      "swordsman_chase_dash",
+      "swordsman_chase_recovery",
+      "swordsman_chase_strike",
+      "swordsman_guard_hold",
+      "swordsman_guard_perfect",
+      "swordsman_guard_recovery",
+      "swordsman_walk_0",
+      "swordsman_walk_1",
+      "swordsman_walk_2",
+      "swordsman_walk_3"
+    ],
+    "draft": [
+      "swordsman_edge_storm_recovery",
+      "swordsman_edge_storm_wave",
+      "swordsman_edge_storm_windup",
+      "swordsman_parry_draw",
+      "swordsman_parry_recovery",
+      "swordsman_parry_riposte",
+      "swordsman_skyfall_recovery",
+      "swordsman_skyfall_strike",
+      "swordsman_skyfall_windup",
+      "swordsman_whirlwind_recovery",
+      "swordsman_whirlwind_sweep",
+      "swordsman_whirlwind_windup"
+    ]
+  }
+}

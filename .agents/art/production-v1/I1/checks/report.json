@@ -1,0 +1,157 @@
+{
+  "version": "I1 v01",
+  "ui": "U1.1",
+  "status": "candidate",
+  "files": 22,
+  "license": "Original I1 pixel grids for this project. No third-party icon assets.",
+  "inputs": {
+    "Config/Item.csv": "8ae90561a10ae25a77848b94b4a6287e89079c869b200352c225e2ffc9d829e8",
+    "Config/Recipe.csv": "bda35a0bf815cb266fc9c1a7dd64c66b61fe24426e004803c2412abe79471448",
+    "Config/Enhancement.csv": "58b1223dea6183fa55e2b4cc2070249f298fdc59474b1fb7533005b92293f6da",
+    "Config/DropTable.csv": "42042e2ea4d3514bc1ebea3ceeff0592adb6b49d152e89f9299f578288764d6f",
+    ".agents/art/production-v1/U1/ui.json": "833806fb46cbaf4fd69d011010b8ddee0799ddf14c647b0c9ba397e4be968d18",
+    ".agents/art/production-v1/U1/CONTRACT.md": "a432753dbed3360d5c5b3ba6ff3b6ce5c392b875d16bf0fed2290669fdc83991",
+    ".agents/art/production-v1/U1/png/focus.png": "441257de94fe54f43ef35f1aa3cc8d86d92dab36faac583b7ffe0741cd2383aa",
+    ".agents/art/production-v1/U1/png/lock.png": "d22bc8ab0a37f699b987c0f3e18c80aa42eeadda1982169d067ce673d876d83f"
+  },
+  "links": {
+    "recipes": {
+      "tempered_blade": "tempered_blade",
+      "ashguard_mail": "ashguard_mail",
+      "reckless_boots": "reckless_boots"
+    },
+    "drops": {
+      "floor_1_iron": "iron_ore",
+      "floor_1_bell_cord": "bell_cord",
+      "floor_1_random_blade": "watchman_blade",
+      "floor_1_random_boots": "windstep_boots",
+      "floor_1_random_charm": "watch_charm",
+      "floor_2_ash": "ash_wood",
+      "floor_2_random_jacket": "scout_jacket",
+      "floor_2_random_boots": "reckless_boots",
+      "floor_2_random_charm": "echo_charm",
+      "floor_3_shard": "gate_shard",
+      "floor_3_random_charm": "duelist_charm",
+      "floor_3_random_mail": "ashguard_mail",
+      "floor_3_random_shard": "gate_shard"
+    },
+    "enhancement": {
+      "1": [
+        "iron_ore",
+        "ash_wood"
+      ],
+      "2": [
+        "iron_ore",
+        "ash_wood"
+      ],
+      "3": [
+        "gate_shard",
+        "iron_ore"
+      ]
+    },
+    "costs": {
+      "tempered_blade": [
+        "iron_ore",
+        "ash_wood"
+      ],
+      "ashguard_mail": [
+        "iron_ore",
+        "ash_wood"
+      ],
+      "reckless_boots": [
+        "iron_ore",
+        "ash_wood"
+      ]
+    }
+  },
+  "sameSlotUnframedOnWell": [
+    {
+      "ids": [
+        "worn_sword",
+        "watchman_blade"
+      ],
+      "differentAlphaPixels": 80,
+      "lumaDeltaAtLeast32": 127
+    },
+    {
+      "ids": [
+        "worn_sword",
+        "tempered_blade"
+      ],
+      "differentAlphaPixels": 89,
+      "lumaDeltaAtLeast32": 120
+    },
+    {
+      "ids": [
+        "worn_sword",
+        "gatebreaker_edge"
+      ],
+      "differentAlphaPixels": 88,
+      "lumaDeltaAtLeast32": 135
+    },
+    {
+      "ids": [
+        "watchman_blade",
+        "tempered_blade"
+      ],
+      "differentAlphaPixels": 107,
+      "lumaDeltaAtLeast32": 123
+    },
+    {
+      "ids": [
+        "watchman_blade",
+        "gatebreaker_edge"
+      ],
+      "differentAlphaPixels": 92,
+      "lumaDeltaAtLeast32": 147
+    },
+    {
+      "ids": [
+        "tempered_blade",
+        "gatebreaker_edge"
+      ],
+      "differentAlphaPixels": 79,
+      "lumaDeltaAtLeast32": 138
+    },
+    {
+      "ids": [
+        "scout_jacket",
+        "ashguard_mail"
+      ],
+      "differentAlphaPixels": 39,
+      "lumaDeltaAtLeast32": 157
+    },
+    {
+      "ids": [
+        "windstep_boots",
+        "reckless_boots"
+      ],
+      "differentAlphaPixels": 114,
+      "lumaDeltaAtLeast32": 178
+    },
+    {
+      "ids": [
+        "watch_charm",
+        "echo_charm"
+      ],
+      "differentAlphaPixels": 136,
+      "lumaDeltaAtLeast32": 209
+    },
+    {
+      "ids": [
+        "watch_charm",
+        "duelist_charm"
+      ],
+      "differentAlphaPixels": 100,
+      "lumaDeltaAtLeast32": 180
+    },
+    {
+      "ids": [
+        "echo_charm",
+        "duelist_charm"
+      ],
+      "differentAlphaPixels": 118,
+      "lumaDeltaAtLeast32": 212
+    }
+  ]
+}

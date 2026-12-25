@@ -1,0 +1,375 @@
+diff --git a/Assets/Scripts/Combat/CombatActor.cs b/Assets/Scripts/Combat/CombatActor.cs
+--- a/Assets/Scripts/Combat/CombatActor.cs
++++ b/Assets/Scripts/Combat/CombatActor.cs
+@@ -2,7 +2,8 @@
+ 
+ namespace DnfPixel.Combat
+ {
+-    public enum CombatAction { None, BasicAttack, Chase, Break, Guard }
++    public enum CombatAction { None, BasicAttack, Chase, Break, Guard, EquippedSkill }
++    public enum SkillAvailability { Unknown, Locked, NotEquipped, Inactive, Busy, Cooldown, LowMp, NeedsPerfectBlock, Ready }
+     public enum BattlePhase { Fighting, RoomCleared, Completed, Defeated }
+     public enum EnemyState { Approaching, Warning, Attacking, Recovering, Staggered, Dead }
+ 
+@@ -62,9 +63,12 @@
+     {
+         public readonly int Horizontal, Depth;
+         public readonly bool BasicAttack, Chase, Break, Guard, Jump;
++        // 同一 tick 的多个短按只带技能 ID，优先级由入场装配顺序决定。
++        public readonly string EquippedSkillId, SecondSkillId, ThirdSkillId;
+ 
+         public CombatCommand(int horizontal = 0, int depth = 0, bool basicAttack = false,
+-            bool chase = false, bool @break = false, bool guard = false, bool jump = false)
++            bool chase = false, bool @break = false, bool guard = false, bool jump = false,
++            string equippedSkillId = null, string secondSkillId = null, string thirdSkillId = null)
+         {
+             Horizontal = Math.Sign(horizontal);
+             Depth = Math.Sign(depth);
+@@ -73,7 +77,13 @@
+             Break = @break;
+             Guard = guard;
+             Jump = jump;
++            EquippedSkillId = equippedSkillId;
++            SecondSkillId = secondSkillId;
++            ThirdSkillId = thirdSkillId;
+         }
++
++        internal bool Requests(string id) =>
++            id == EquippedSkillId || id == SecondSkillId || id == ThirdSkillId;
+     }
+ 
+     // 输入层只提交原始时长；封顶后转成固定 tick，防止切回窗口时一次追完。
+diff --git a/Assets/Scripts/Combat/BattleSimulation.cs b/Assets/Scripts/Combat/BattleSimulation.cs
+--- a/Assets/Scripts/Combat/BattleSimulation.cs
++++ b/Assets/Scripts/Combat/BattleSimulation.cs
+@@ -18,8 +18,28 @@
+         private readonly Queue<CombatEvent> events = new Queue<CombatEvent>();
+         private readonly bool enemyAi;
+         private readonly SkillTimeline basic, chase, @break, guard;
++        private readonly SkillTimeline[] timelines;
+         private readonly CombatBuild build;
+-        private readonly float[] actionBufferMs = new float[5];
++        private readonly float[] actionBufferMs = new float[(int)CombatAction.Guard + 1];
++        private const string ParryId = "swordsman_parry";
++        private sealed class EquippedSkill
++        {
++            public readonly SkillDefinition Definition;
++            public readonly SkillTimeline Timeline;
++            public readonly float BufferMs;
++            public float RemainingMs;
++
++            public EquippedSkill(CombatConfig config, string id)
++            {
++                Definition = config.Skill(id);
++                Timeline = new SkillTimeline(config, id);
++                BufferMs = BufferDuration(id);
++            }
++        }
++        private readonly List<EquippedSkill> equipped = new List<EquippedSkill>(3);
++        private EquippedSkill casting;
++        private bool perfectBlocked;
++        private float parryWindowMs;
+         private CombatEnemy[] enemies = Array.Empty<CombatEnemy>();
+         private CombatAction action;
+         private float chaseWindowMs, hurtMs, transitionMs, jumpRemainingMs, jumpBufferMs;
+@@ -41,6 +61,7 @@
+         public float JumpHeight => !IsJumping ? 0 :
+             (float)Math.Sin(Math.PI * (1 - jumpRemainingMs / JumpDurationMs)) * JumpPeakPixels;
+         public CombatAction Action => action;
++        public string EquippedSkillId => casting?.Definition.id;
+         public CombatEnemy[] Enemies => enemies;
+         public bool Finished => Phase == BattlePhase.Completed || Phase == BattlePhase.Defeated;
+         public bool RoomActive => Phase == BattlePhase.Fighting;
+@@ -74,12 +95,14 @@
+                     case CombatAction.Chase: return chase;
+                     case CombatAction.Break: return @break;
+                     case CombatAction.Guard: return guard;
++                    case CombatAction.EquippedSkill: return casting.Timeline;
+                     default: return null;
+                 }
+             }
+         }
+ 
+-        public BattleSimulation(CombatConfig configuration, bool enableEnemyAi = true, CombatBuild combatBuild = null)
++        public BattleSimulation(CombatConfig configuration, bool enableEnemyAi = true, CombatBuild combatBuild = null,
++            string[] equippedSkillIds = null)
+         {
+             config = configuration ?? throw new ArgumentNullException(nameof(configuration));
+             enemyAi = enableEnemyAi;
+@@ -88,8 +111,62 @@
+             chase = FindTimeline("swordsman_chase");
+             @break = FindTimeline("swordsman_break");
+             guard = FindTimeline("swordsman_guard");
+-            // 第二包会接上敌人 AI；此骨架先保持敌人不可行动，用于固定 tick 与状态重置回归。
++            // 只接受整备时锁定的有序快照；跳过空槽，不留外部数组引用。
++            if (equippedSkillIds != null && equippedSkillIds.Length > 3)
++                throw new ArgumentException("At most three extra slots", nameof(equippedSkillIds));
++            foreach (var id in equippedSkillIds ?? Array.Empty<string>())
++            {
++                if (string.IsNullOrEmpty(id)) continue;
++                if (GetSkillAvailability(id) != SkillAvailability.NotEquipped)
++                    throw new ArgumentException($"Unknown, locked or duplicate skill: {id}", nameof(equippedSkillIds));
++                equipped.Add(new EquippedSkill(config, id));
++            }
++            timelines = AllTimelines();
+             ResetRun();
++        }
++
++        private static float BufferDuration(string id)
++        {
++            switch (id)
++            {
++                case ParryId: return 90;
++                case "swordsman_skyfall": return 180;
++                case "swordsman_whirlwind":
++                case "swordsman_edge_storm": return 140;
++                default: return 0;
++            }
++        }
++
++        public SkillAvailability GetSkillAvailability(string id)
++        {
++            if (BufferDuration(id) == 0) return SkillAvailability.Unknown;
++            if (!build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
++            foreach (var slot in equipped)
++                if (slot.Definition.id == id) return Availability(slot);
++            return SkillAvailability.NotEquipped;
++        }
++
++        public float GetSkillCooldownMs(string id)
++        {
++            foreach (var slot in equipped)
++                if (slot.Definition.id == id) return slot.Timeline.CooldownMs;
++            return 0;
++        }
++
++        private SkillAvailability Availability(EquippedSkill slot)
++        {
++            if (!RoomActive || Hp <= 0) return SkillAvailability.Inactive;
++            if (action != CombatAction.None || IsJumping || hurtMs > 0) return SkillAvailability.Busy;
++            if (slot.Timeline.CooldownMs > 0) return SkillAvailability.Cooldown;
++            if (Mp < slot.Definition.mp) return SkillAvailability.LowMp;
++            if (slot.Definition.id == ParryId && parryWindowMs <= 0) return SkillAvailability.NeedsPerfectBlock;
++            return SkillAvailability.Ready;
++        }
++
++        private void ClearParry()
++        {
++            perfectBlocked = false;
++            parryWindowMs = 0;
+         }
+ 
+         public void ResetRun()
+@@ -147,6 +224,8 @@
+         // 打开设置或暂停时丢弃未消费短按和空中状态；不重置冷却、生命或敌人。
+         public void ClearPendingInput()
+         {
++            ClearParry();
++            foreach (var slot in equipped) slot.RemainingMs = 0;
+             jumpRemainingMs = 0;
+             jumpBufferMs = 0;
+             Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
+@@ -180,7 +259,7 @@
+             if (command.Horizontal != 0) Facing = command.Horizontal;
+             Buffer(command);
+             TryStartBufferedJump();
+-            TryStartBufferedAction(command);
++            TryStartBufferedAction();
+             float activeMs = AdvancePlayer(TickMs);
+             if (jumpRemainingMs > 0)
+                 jumpRemainingMs = Math.Max(0, jumpRemainingMs - activeMs);
+@@ -217,13 +296,12 @@
+             action = CombatAction.None;
+             Walking = false;
+             hurtMs = chaseWindowMs = transitionMs = 0;
+-            jumpRemainingMs = 0;
+-            jumpBufferMs = 0;
++            casting = null;
++            ClearPendingInput();
+             chaseLunged = breakRefund = false;
+             empoweredBreak = false;
+             breakDamageScale = 1f;
+-            Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
+-            foreach (var timeline in AllTimelines()) timeline.CancelCurrent();
++            foreach (var timeline in timelines) timeline.CancelCurrent();
+             if (Room == 0)
+                 enemies = new[] { Enemy("watcher_guard", 760, 500, "watcher-1") };
+             else if (Room == 1)
+@@ -252,30 +330,24 @@
+ 
+         private SkillTimeline[] AllTimelines()
+         {
+-            var result = new List<SkillTimeline>(4);
++            var result = new List<SkillTimeline>(4 + equipped.Count);
+             if (basic != null) result.Add(basic);
+             if (chase != null) result.Add(chase);
+             if (@break != null) result.Add(@break);
+             if (guard != null) result.Add(guard);
++            foreach (var slot in equipped) result.Add(slot.Timeline);
+             return result.ToArray();
+         }
+ 
+         private void ResetCooldowns()
+         {
+-            action = CombatAction.None;
+-            Walking = false;
+-            hurtMs = chaseWindowMs = transitionMs = 0;
+-            jumpRemainingMs = 0;
+-            jumpBufferMs = 0;
+-            chaseLunged = breakRefund = false;
+-            empoweredBreak = false;
+-            breakDamageScale = 1f;
+-            Array.Clear(actionBufferMs, 0, actionBufferMs.Length);
+-            foreach (var timeline in AllTimelines()) timeline.Reset();
++            foreach (var timeline in timelines) timeline.Reset();
+         }
+ 
+         private void Buffer(CombatCommand command)
+         {
++            foreach (var slot in equipped)
++                if (command.Requests(slot.Definition.id)) slot.RemainingMs = slot.BufferMs;
+             if (command.BasicAttack) actionBufferMs[(int)CombatAction.BasicAttack] = 140;
+             if (command.Chase) actionBufferMs[(int)CombatAction.Chase] = 140;
+             if (command.Break) actionBufferMs[(int)CombatAction.Break] = 180;
+@@ -285,6 +357,7 @@
+ 
+         private void AgeBuffers(float ms)
+         {
++            foreach (var slot in equipped) slot.RemainingMs = Math.Max(0, slot.RemainingMs - ms);
+             for (int i = 0; i < actionBufferMs.Length; i++)
+                 actionBufferMs[i] = Math.Max(0, actionBufferMs[i] - ms);
+             jumpBufferMs = Math.Max(0, jumpBufferMs - ms);
+@@ -293,11 +366,12 @@
+         private void TryStartBufferedJump()
+         {
+             if (hurtMs > 0 || IsJumping || action != CombatAction.None || jumpBufferMs <= 0) return;
++            ClearParry();
+             jumpRemainingMs = JumpDurationMs;
+             jumpBufferMs = 0;
+         }
+ 
+-        private void TryStartBufferedAction(CombatCommand command)
++        private void TryStartBufferedAction()
+         {
+             if (hurtMs > 0 || IsJumping) return;
+             if (action == CombatAction.None)
+@@ -312,6 +386,7 @@
+                     StartAction(CombatAction.Guard, 0);
+                 else if (actionBufferMs[(int)CombatAction.BasicAttack] > 0 && TryStart(basic))
+                     StartAction(CombatAction.BasicAttack, 0);
++                if (action == CombatAction.None) TryStartEquippedSkill();
+             }
+             else if (action == CombatAction.BasicAttack &&
+                      actionBufferMs[(int)CombatAction.Chase] > 0 && chaseWindowMs > 0)
+@@ -324,12 +399,26 @@
+             }
+         }
+ 
++        private void TryStartEquippedSkill()
++        {
++            foreach (var slot in equipped)
++            {
++                if (slot.RemainingMs <= 0 || Availability(slot) != SkillAvailability.Ready ||
++                    !TryStart(slot.Timeline)) continue;
++                slot.RemainingMs = 0;
++                casting = slot;
++                StartAction(CombatAction.EquippedSkill, slot.Definition.mp);
++                return;
++            }
++        }
++
+         private bool TryStart(SkillTimeline timeline) => timeline.TryStart(build.cooldownScale);
+ 
+         private void StartAction(CombatAction next, float mpCost)
+         {
+             action = next;
+-            actionBufferMs[(int)next] = 0;
++            ClearParry();
++            if (next != CombatAction.EquippedSkill) actionBufferMs[(int)next] = 0;
+             if (next == CombatAction.Chase) chaseLunged = false;
+             if (next == CombatAction.Break) breakRefund = false;
+             if (next == CombatAction.Break)
+@@ -339,7 +428,7 @@
+                 empoweredBreak = false;
+             }
+             Mp = Math.Max(0, Mp - mpCost);
+-            Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, next.ToString());
++            Emit(CombatEventType.ActionStarted, "player", null, 0, X, Y, EquippedSkillId ?? next.ToString());
+             if (next == CombatAction.BasicAttack) Emit(CombatEventType.Swing, "player");
+         }
+ 
+@@ -356,7 +445,7 @@
+         {
+             var current = ActiveTimeline;
+             float active = deltaMs;
+-            foreach (var timeline in AllTimelines())
++            foreach (var timeline in timelines)
+             {
+                 if (ReferenceEquals(timeline, current)) continue;
+                 timeline.Advance(deltaMs, null);
+@@ -373,6 +462,13 @@
+                 }
+                 if (!current.IsCasting)
+                 {
++                    if (action == CombatAction.Guard && perfectBlocked)
++                    {
++                        // 回风守完整结束后的下一次指令才有资格，不计收招 tick。
++                        perfectBlocked = false;
++                        parryWindowMs = 300;
++                    }
++                    casting = null;
+                     if (action == CombatAction.Break && breakRefund)
+                     {
+                         Mp = Math.Min(MaxMp, Mp + 25);
+@@ -382,6 +478,12 @@
+                     action = CombatAction.None;
+                     Walking = false;
+                 }
++            }
++            else if (parryWindowMs > 0)
++            {
++                // 成功起手和跳跃均已清窗；只在剩余空闲时间扣减。吸收 120 Hz 浮点尾差。
++                parryWindowMs -= active;
++                if (parryWindowMs < .001f) parryWindowMs = 0;
+             }
+             return active;
+         }
+@@ -432,7 +534,7 @@
+             }
+             if (landed)
+             {
+-                Emit(CombatEventType.Hit, "player", null, damage, X, Y, action.ToString());
++                Emit(CombatEventType.Hit, "player", null, damage, X, Y, EquippedSkillId ?? action.ToString());
+                 if (action == CombatAction.BasicAttack)
+                 {
+                     float restore = 8 + Math.Max(0, build.basicHitMpBonus);
+@@ -524,12 +626,14 @@
+             {
+                 if (PerfectGuardActive)
+                 {
++                    perfectBlocked = true;
+                     Mp = Math.Min(MaxMp, Mp + 25);
+                     if (build.perfectBlockBreakBonusPercent > 0) empoweredBreak = true;
+                     Emit(CombatEventType.PerfectBlocked, "player", enemy.InstanceId, 0, X, Y, attack.id);
+                 }
+                 else
+                 {
++                    ClearParry();
+                     Mp = Math.Min(MaxMp, Mp + 10);
+                     Emit(CombatEventType.Blocked, "player", enemy.InstanceId, 0, X, Y, attack.id);
+                 }
+@@ -541,6 +645,14 @@
+                 (1f - Math.Clamp(build.damageReductionPercent, 0, 90) / 100f));
+             Hp = Math.Max(0, Hp - taken);
+             hurtMs = 360;
++            ClearParry();
++            if (casting != null && casting.Definition.interruptible)
++            {
++                Emit(CombatEventType.Interrupted, enemy.InstanceId, "player", 0, X, Y, EquippedSkillId);
++                casting.Timeline.CancelCurrent(); // 不返还已消耗的 MP、冷却或招架资格。
++                casting = null;
++                action = CombatAction.None;
++            }
+             int away = Math.Sign(X - enemy.X);
+             if (away == 0) away = -enemy.Facing;
+             X = Clamp(X + away * 34, Left, Right);

@@ -1,0 +1,72 @@
+{
+  "skillId": "swordsman_skyfall",
+  "name": "天落",
+  "frameSize": [
+    224,
+    192
+  ],
+  "pivot": [
+    27,
+    165
+  ],
+  "durationMs": 760,
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "segments": [
+    {
+      "id": "windup",
+      "atMs": 0,
+      "duration": 360,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "strike",
+      "atMs": 360,
+      "duration": 160,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "recovery",
+      "atMs": 520,
+      "duration": 240,
+      "carrier": "actor",
+      "cancelWindow": 0
+    }
+  ],
+  "events": [
+    {
+      "at": 0.5,
+      "type": "hitbox",
+      "active": true,
+      "shape": "rect",
+      "size": [
+        92,
+        58
+      ],
+      "offset": [
+        116,
+        -30
+      ],
+      "damage": 34,
+      "hitstopMs": 85,
+      "activeMs": 440,
+      "wallMsIfAllHit": 440
+    }
+  ],
+  "hitstopTimeline": [
+    {
+      "event": 1,
+      "activeMs": 440,
+      "hitstopMs": 85,
+      "freezeStartMs": 440,
+      "freezeEndMs": 525,
+      "allHitWallMs": 440
+    }
+  ],
+  "allHitMs": 845,
+  "effectOnly": true,
+  "role": "back/front/hit effect layers; actor supplied by runtime"
+}

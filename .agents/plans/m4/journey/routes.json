@@ -1,0 +1,9 @@
+{
+  "seed": 20261224,
+  "roomTickLimit": 21600,
+  "runs": [
+    {"template": "chase", "preset": "build_a", "branches": "AAA"},
+    {"template": "guard", "preset": "build_b", "branches": "BBB"},
+    {"template": "flow", "preset": "build_c", "branches": "ABA"}
+  ]
+}

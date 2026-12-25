@@ -1,0 +1,88 @@
+{
+  "skillId": "swordsman_soul_grip",
+  "name": "嗜魂之手",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "reach",
+      "anim": "lab_soul_grip_reach",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "check",
+      "anim": "lab_soul_grip_check",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "burst",
+      "anim": "lab_soul_grip_burst",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "settle",
+      "anim": "lab_soul_grip_settle",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.39,
+      "shape": "rect",
+      "offsetX": 21,
+      "offsetY": -26,
+      "sizeW": 40,
+      "sizeH": 40,
+      "damage": 0,
+      "hitstopMs": 18
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "type": "vfx",
+      "at": 0.48,
+      "ref": "grip_release"
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "跨职资格通过，地面近身按下",
+    "仅允许抓取时释放喷发；空挥、免疫、未取得资格均不派生。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

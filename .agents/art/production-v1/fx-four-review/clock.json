@@ -1,0 +1,706 @@
+[
+  {
+    "id": "swordsman_whirlwind",
+    "mask": 0,
+    "events": [
+      {
+        "tick": 26,
+        "landed": false,
+        "segment": "sweep",
+        "withinMs": 60,
+        "damage": 10,
+        "hitstopMs": 30,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      },
+      {
+        "tick": 47,
+        "landed": false,
+        "segment": "sweep",
+        "withinMs": 240,
+        "damage": 12,
+        "hitstopMs": 40,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      }
+    ],
+    "endTick": 75,
+    "stoppedMs": 0
+  },
+  {
+    "id": "swordsman_whirlwind",
+    "mask": 1,
+    "events": [
+      {
+        "tick": 26,
+        "landed": true,
+        "segment": "sweep",
+        "withinMs": 60,
+        "damage": 10,
+        "hitstopMs": 30,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      },
+      {
+        "tick": 51,
+        "landed": false,
+        "segment": "sweep",
+        "withinMs": 240,
+        "damage": 12,
+        "hitstopMs": 40,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      }
+    ],
+    "endTick": 79,
+    "stoppedMs": 30
+  },
+  {
+    "id": "swordsman_whirlwind",
+    "mask": 2,
+    "events": [
+      {
+        "tick": 26,
+        "landed": false,
+        "segment": "sweep",
+        "withinMs": 60,
+        "damage": 10,
+        "hitstopMs": 30,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      },
+      {
+        "tick": 47,
+        "landed": true,
+        "segment": "sweep",
+        "withinMs": 240,
+        "damage": 12,
+        "hitstopMs": 40,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      }
+    ],
+    "endTick": 80,
+    "stoppedMs": 40
+  },
+  {
+    "id": "swordsman_whirlwind",
+    "mask": 3,
+    "events": [
+      {
+        "tick": 26,
+        "landed": true,
+        "segment": "sweep",
+        "withinMs": 60,
+        "damage": 10,
+        "hitstopMs": 30,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      },
+      {
+        "tick": 51,
+        "landed": true,
+        "segment": "sweep",
+        "withinMs": 240,
+        "damage": 12,
+        "hitstopMs": 40,
+        "offset": [
+          0,
+          -30
+        ],
+        "size": [
+          152,
+          52
+        ]
+      }
+    ],
+    "endTick": 83,
+    "stoppedMs": 70
+  },
+  {
+    "id": "swordsman_parry",
+    "mask": 0,
+    "events": [
+      {
+        "tick": 13,
+        "landed": false,
+        "segment": "riposte",
+        "withinMs": 30.000002,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          38,
+          -29
+        ],
+        "size": [
+          84,
+          52
+        ]
+      }
+    ],
+    "endTick": 37,
+    "stoppedMs": 0
+  },
+  {
+    "id": "swordsman_parry",
+    "mask": 1,
+    "events": [
+      {
+        "tick": 13,
+        "landed": true,
+        "segment": "riposte",
+        "withinMs": 30.000002,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          38,
+          -29
+        ],
+        "size": [
+          84,
+          52
+        ]
+      }
+    ],
+    "endTick": 42,
+    "stoppedMs": 45
+  },
+  {
+    "id": "swordsman_skyfall",
+    "mask": 0,
+    "events": [
+      {
+        "tick": 53,
+        "landed": false,
+        "segment": "strike",
+        "withinMs": 80,
+        "damage": 34,
+        "hitstopMs": 85,
+        "offset": [
+          116,
+          -30
+        ],
+        "size": [
+          92,
+          58
+        ]
+      }
+    ],
+    "endTick": 92,
+    "stoppedMs": 0
+  },
+  {
+    "id": "swordsman_skyfall",
+    "mask": 1,
+    "events": [
+      {
+        "tick": 53,
+        "landed": true,
+        "segment": "strike",
+        "withinMs": 80,
+        "damage": 34,
+        "hitstopMs": 85,
+        "offset": [
+          116,
+          -30
+        ],
+        "size": [
+          92,
+          58
+        ]
+      }
+    ],
+    "endTick": 102,
+    "stoppedMs": 85
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 0,
+    "events": [
+      {
+        "tick": 32,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 51,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 70,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 104,
+    "stoppedMs": 0
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 1,
+    "events": [
+      {
+        "tick": 32,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 54,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 73,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 107,
+    "stoppedMs": 25
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 2,
+    "events": [
+      {
+        "tick": 32,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 51,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 73,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 107,
+    "stoppedMs": 25
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 3,
+    "events": [
+      {
+        "tick": 32,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 54,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 76,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 110,
+    "stoppedMs": 50
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 4,
+    "events": [
+      {
+        "tick": 32,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 51,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 70,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 109,
+    "stoppedMs": 45
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 5,
+    "events": [
+      {
+        "tick": 32,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 54,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 73,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 112,
+    "stoppedMs": 70
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 6,
+    "events": [
+      {
+        "tick": 32,
+        "landed": false,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 51,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 73,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 112,
+    "stoppedMs": 70
+  },
+  {
+    "id": "swordsman_edge_storm",
+    "mask": 7,
+    "events": [
+      {
+        "tick": 32,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 40,
+        "damage": 11,
+        "hitstopMs": 25,
+        "offset": [
+          64,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 54,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 200,
+        "damage": 13,
+        "hitstopMs": 25,
+        "offset": [
+          112,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      },
+      {
+        "tick": 76,
+        "landed": true,
+        "segment": "wave",
+        "withinMs": 360,
+        "damage": 16,
+        "hitstopMs": 45,
+        "offset": [
+          160,
+          -30
+        ],
+        "size": [
+          128,
+          52
+        ]
+      }
+    ],
+    "endTick": 115,
+    "stoppedMs": 95
+  }
+]

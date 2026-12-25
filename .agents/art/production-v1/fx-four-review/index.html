@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剑士 · 四招特效对照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;max-width:1140px;background:#091222;color:#e3f4ff;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,section{border-bottom:1px solid #314861;padding:18px 0}h1,h2,p{margin:0 0 8px}h1{font-size:26px}h2{font-size:20px}p,figcaption{color:#adc6dd}a{color:#81ddf8;text-underline-offset:4px;margin-right:12px}i{font:16px monospace;color:#6ad3ff;margin-right:10px}figure{margin:0;min-width:0}div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}img{display:block;background:#13233c;image-rendering:pixelated;max-width:100%;width:auto;margin:auto}figure a{display:block;background:#13233c;margin:0}figcaption{margin-bottom:5px}button{color:#b6e4ff;background:#102a42;border:1px solid #58819a;padding:6px 12px;cursor:pointer}body.bright,body.bright img,body.bright figure a{background:#e6e2d5}body.bright,body.bright :is(p,a,i,figcaption){color:#173354}@media(max-width:680px){body{padding:10px}div{grid-template-columns:1fr}}
+</style>
+<header><h1>剑士 · 四招特效对照</h1>
+<p>同一套透明前后景。全中叠加命中光与顿帧，空挥只播动作。点击动图查看原尺寸；每段独立循环。浏览器可能延长短帧，精确时刻见时序表。</p>
+<button onclick="document.body.classList.toggle('bright')">切换明暗底色</button>　<a href="../fx-four-recovery/overview.png">关键帧总览</a><a href="readback-summary.json">复验报告</a><a href="clock.json">120 Hz 记录</a></header>
+<section><h2><i>F5</i>旋风</h2><p>有效时间 210 / 390 ms　·　全中时刻 210 / 420 ms　·　顿帧 30 / 40 ms</p>
+<div><figure><figcaption>全中　690 ms</figcaption><a href="F5-whirlwind/hit.png"><img src="F5-whirlwind/hit.png" alt="旋风全中" style="width:448px"></a></figure><figure><figcaption>空挥　620 ms</figcaption><a href="F5-whirlwind/miss.png"><img src="F5-whirlwind/miss.png" alt="旋风空挥" style="width:448px"></a></figure></div>
+<a href="F5-whirlwind/timing-anchors.json">时序表</a><a href="../F5-whirlwind/atlas.json">帧表</a><a href="../F5-whirlwind/layers/back.png">后景</a><a href="../F5-whirlwind/layers/front.png">前景</a><a href="../F5-whirlwind/layers/hit.png">命中光</a></section>
+<section><h2><i>F6</i>招架</h2><p>100 ms 出击　·　顿帧 45 ms　·　精准挡并完整收招后，须在 300 ms 窗口内手动施放。</p>
+<div><figure><figcaption>命中　345 ms</figcaption><a href="F6-parry/hit.png"><img src="F6-parry/hit.png" alt="招架命中" style="width:320px"></a></figure><figure><figcaption>空挥　300 ms</figcaption><a href="F6-parry/miss.png"><img src="F6-parry/miss.png" alt="招架空挥" style="width:320px"></a></figure></div>
+<a href="F6-parry/timing-anchors.json">时序表</a><a href="../F6-parry/atlas.json">帧表</a><a href="../F6-parry/layers/back.png">后景</a><a href="../F6-parry/layers/front.png">前景</a><a href="../F6-parry/layers/hit.png">命中光</a></section>
+<section><h2><i>F7</i>天落</h2><p>440 ms 出击　·　顿帧 85 ms　·　前方 116 px</p>
+<div><figure><figcaption>命中　845 ms</figcaption><a href="F7-skyfall/hit.png"><img src="F7-skyfall/hit.png" alt="天落命中" style="width:448px"></a></figure><figure><figcaption>空挥　760 ms</figcaption><a href="F7-skyfall/miss.png"><img src="F7-skyfall/miss.png" alt="天落空挥" style="width:448px"></a></figure></div>
+<a href="F7-skyfall/timing-anchors.json">时序表</a><a href="../F7-skyfall/atlas.json">帧表</a><a href="../F7-skyfall/layers/back.png">后景</a><a href="../F7-skyfall/layers/front.png">前景</a><a href="../F7-skyfall/layers/hit.png">命中光</a></section>
+<section><h2><i>F8</i>刃风</h2><p>有效时间 260 / 420 / 580 ms　·　全中时刻 260 / 445 / 630 ms　·　顿帧 25 / 25 / 45 ms</p>
+<div><figure><figcaption>全中　955 ms</figcaption><a href="F8-edge-storm/hit.png"><img src="F8-edge-storm/hit.png" alt="刃风全中" style="width:512px"></a></figure><figure><figcaption>空挥　860 ms</figcaption><a href="F8-edge-storm/miss.png"><img src="F8-edge-storm/miss.png" alt="刃风空挥" style="width:512px"></a></figure></div>
+<a href="F8-edge-storm/timing-anchors.json">时序表</a><a href="../F8-edge-storm/atlas.json">帧表</a><a href="../F8-edge-storm/layers/back.png">后景</a><a href="../F8-edge-storm/layers/front.png">前景</a><a href="../F8-edge-storm/layers/hit.png">命中光</a></section>
+<p>32 PPU · 纯特效送审稿，未接入角色与 Unity。F5–F8 是美术包编号。</p></html>

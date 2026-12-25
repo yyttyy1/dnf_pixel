@@ -1,0 +1,3417 @@
+{
+  "size": [
+    256,
+    192
+  ],
+  "pivot": [
+    128,
+    192
+  ],
+  "ppu": 32,
+  "actions": {
+    "X": {
+      "skill": "swordsman_basic_attack",
+      "segments": [
+        {
+          "id": "windup",
+          "start": 0,
+          "end": 200.0
+        },
+        {
+          "id": "strike",
+          "start": 200.0,
+          "end": 340.0
+        },
+        {
+          "id": "recovery",
+          "start": 340.0,
+          "end": 520.0
+        }
+      ],
+      "event": 249.0,
+      "stop": 70,
+      "end": 520.0,
+      "poses": [
+        {
+          "pose_id": "H3_v05_000",
+          "source_frame": "0",
+          "ms": 0,
+          "hold": 32.0,
+          "segment": "windup",
+          "segment_ms": 0,
+          "event": "left load",
+          "root_offset": "[0.0, 0.0, 0.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/000.png",
+          "main": [
+            143.158845,
+            130.976376
+          ],
+          "off": [
+            150.019863,
+            130.976372
+          ],
+          "guard": [
+            138.870716,
+            130.976376
+          ],
+          "tip": [
+            86.555489,
+            130.976391
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_032",
+          "source_frame": "32",
+          "ms": 32.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 32.0,
+          "event": "",
+          "root_offset": "[-0.352, 0.0, -0.24569]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/032.png",
+          "main": [
+            142.429864,
+            131.216465
+          ],
+          "off": [
+            149.340372,
+            131.216465
+          ],
+          "guard": [
+            138.110805,
+            131.216469
+          ],
+          "tip": [
+            85.418224,
+            131.216473
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_056",
+          "source_frame": "56",
+          "ms": 56.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 56.0,
+          "event": "",
+          "root_offset": "[-0.784, 0.0, -0.62121]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/056.png",
+          "main": [
+            141.619577,
+            131.596718
+          ],
+          "off": [
+            148.606617,
+            131.596722
+          ],
+          "guard": [
+            137.252686,
+            131.596722
+          ],
+          "tip": [
+            83.976551,
+            131.596733
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_080",
+          "source_frame": "80",
+          "ms": 80.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 80.0,
+          "event": "coil",
+          "root_offset": "[-1.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/080.png",
+          "main": [
+            141.431653,
+            132.003204
+          ],
+          "off": [
+            148.498955,
+            132.003208
+          ],
+          "guard": [
+            137.014597,
+            132.003208
+          ],
+          "tip": [
+            83.126465,
+            132.00322
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_104",
+          "source_frame": "104",
+          "ms": 104.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 104.0,
+          "event": "",
+          "root_offset": "[-1.0, 0.0, -1.4405]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/104.png",
+          "main": [
+            141.927359,
+            132.503036
+          ],
+          "off": [
+            149.101873,
+            132.50304
+          ],
+          "guard": [
+            137.443295,
+            132.50304
+          ],
+          "tip": [
+            82.737675,
+            132.503044
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_128",
+          "source_frame": "128",
+          "ms": 128.0,
+          "hold": 17.0,
+          "segment": "windup",
+          "segment_ms": 128.0,
+          "event": "",
+          "root_offset": "[-1.0, 0.0, -1.87602]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/128.png",
+          "main": [
+            142.416688,
+            133.006405
+          ],
+          "off": [
+            149.698755,
+            133.006409
+          ],
+          "guard": [
+            137.865405,
+            133.006409
+          ],
+          "tip": [
+            82.339695,
+            133.006416
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_145",
+          "source_frame": "145",
+          "ms": 145.0,
+          "hold": 15.0,
+          "segment": "windup",
+          "segment_ms": 145.0,
+          "event": "set",
+          "root_offset": "[-1.0, 0.0, -2.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/145.png",
+          "main": [
+            142.556281,
+            133.151386
+          ],
+          "off": [
+            149.868374,
+            133.151394
+          ],
+          "guard": [
+            137.986232,
+            133.15139
+          ],
+          "tip": [
+            82.231579,
+            133.151402
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_160",
+          "source_frame": "160",
+          "ms": 160.0,
+          "hold": 16.0,
+          "segment": "windup",
+          "segment_ms": 160.0,
+          "event": "",
+          "root_offset": "[-0.69899, 0.0, -2.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/160.png",
+          "main": [
+            143.325796,
+            133.193577
+          ],
+          "off": [
+            150.582048,
+            133.193581
+          ],
+          "guard": [
+            138.790648,
+            133.193577
+          ],
+          "tip": [
+            83.461781,
+            133.193584
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_176",
+          "source_frame": "176",
+          "ms": 176.0,
+          "hold": 14.0,
+          "segment": "windup",
+          "segment_ms": 176.0,
+          "event": "drive",
+          "root_offset": "[0.0, 0.0, -2.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/176.png",
+          "main": [
+            145.188223,
+            133.326122
+          ],
+          "off": [
+            152.255524,
+            133.326126
+          ],
+          "guard": [
+            140.771167,
+            133.326122
+          ],
+          "tip": [
+            86.88303,
+            133.326138
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_190",
+          "source_frame": "190",
+          "ms": 190.0,
+          "hold": 10.0,
+          "segment": "windup",
+          "segment_ms": 190.0,
+          "event": "turn",
+          "root_offset": "[1.0, 0.0, -2.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/190.png",
+          "main": [
+            148.454376,
+            134.13118
+          ],
+          "off": [
+            154.495718,
+            134.13118
+          ],
+          "guard": [
+            144.678547,
+            134.13118
+          ],
+          "tip": [
+            98.613371,
+            134.131184
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_200",
+          "source_frame": "200",
+          "ms": 200.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 0.0,
+          "event": "",
+          "root_offset": "[1.39526, 0.0, -1.74074]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/200.png",
+          "main": [
+            152.763939,
+            136.596016
+          ],
+          "off": [
+            156.013784,
+            136.59602
+          ],
+          "guard": [
+            150.73279,
+            136.596016
+          ],
+          "tip": [
+            125.952744,
+            136.596031
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_205",
+          "source_frame": "205",
+          "ms": 205.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 5.0,
+          "event": "",
+          "root_offset": "[1.55118, 0.0, -1.5]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/205.png",
+          "main": [
+            155.656446,
+            137.539352
+          ],
+          "off": [
+            156.498093,
+            137.539352
+          ],
+          "guard": [
+            155.130423,
+            137.539356
+          ],
+          "tip": [
+            148.712891,
+            137.539364
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_210",
+          "source_frame": "210",
+          "ms": 210.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 10.0,
+          "event": "",
+          "root_offset": "[1.69573, 0.0, -1.25926]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/210.png",
+          "main": [
+            158.400349,
+            137.837227
+          ],
+          "off": [
+            156.664949,
+            137.837227
+          ],
+          "guard": [
+            159.484976,
+            137.837231
+          ],
+          "tip": [
+            172.717403,
+            137.837238
+          ],
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_215",
+          "source_frame": "215",
+          "ms": 215.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 15.0,
+          "event": "",
+          "root_offset": "[1.84123, 0.0, -1.07407]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/215.png",
+          "main": [
+            160.454105,
+            137.416435
+          ],
+          "off": [
+            156.51062,
+            137.416439
+          ],
+          "guard": [
+            162.918781,
+            137.416439
+          ],
+          "tip": [
+            192.987831,
+            137.416451
+          ],
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_220",
+          "source_frame": "220",
+          "ms": 220.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 20.0,
+          "event": "draw",
+          "root_offset": "[2.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/220.png",
+          "main": [
+            161.369236,
+            137.287582
+          ],
+          "off": [
+            155.938301,
+            137.287586
+          ],
+          "guard": [
+            164.763569,
+            137.287586
+          ],
+          "tip": [
+            206.174431,
+            137.287598
+          ],
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_225",
+          "source_frame": "225",
+          "ms": 225.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 25.0,
+          "event": "",
+          "root_offset": "[2.16624, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/225.png",
+          "main": [
+            161.476616,
+            137.169262
+          ],
+          "off": [
+            155.093334,
+            137.16927
+          ],
+          "guard": [
+            165.466164,
+            137.169266
+          ],
+          "tip": [
+            214.138649,
+            137.169266
+          ],
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_235",
+          "source_frame": "235",
+          "ms": 235.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 35.0,
+          "event": "",
+          "root_offset": "[2.49325, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/235.png",
+          "main": [
+            161.107277,
+            134.084301
+          ],
+          "off": [
+            153.553286,
+            134.084305
+          ],
+          "guard": [
+            165.828514,
+            134.084301
+          ],
+          "tip": [
+            223.427635,
+            134.084305
+          ],
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_249",
+          "source_frame": "249",
+          "ms": 249.0,
+          "hold": 11.0,
+          "segment": "strike",
+          "segment_ms": 49.0,
+          "event": "hit",
+          "root_offset": "[3.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/249.png",
+          "main": [
+            160.130787,
+            130.413197
+          ],
+          "off": [
+            152.130806,
+            130.413193
+          ],
+          "guard": [
+            165.130768,
+            130.4132
+          ],
+          "tip": [
+            226.130562,
+            130.413212
+          ],
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_260",
+          "source_frame": "260",
+          "ms": 260.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 60.0,
+          "event": "",
+          "root_offset": "[3.63632, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/260.png",
+          "main": [
+            158.956324,
+            131.066902
+          ],
+          "off": [
+            151.083849,
+            131.066906
+          ],
+          "guard": [
+            163.876606,
+            131.066906
+          ],
+          "tip": [
+            223.90416,
+            131.066906
+          ],
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_270",
+          "source_frame": "270",
+          "ms": 270.0,
+          "hold": 15.0,
+          "segment": "strike",
+          "segment_ms": 70.0,
+          "event": "carry",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/270.png",
+          "main": [
+            157.239759,
+            131.871365
+          ],
+          "off": [
+            149.627783,
+            131.871368
+          ],
+          "guard": [
+            161.997234,
+            131.871368
+          ],
+          "tip": [
+            220.038513,
+            131.871376
+          ],
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_285",
+          "source_frame": "285",
+          "ms": 285.0,
+          "hold": 15.0,
+          "segment": "strike",
+          "segment_ms": 85.0,
+          "event": "pass",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/285.png",
+          "main": [
+            154.183369,
+            133.061813
+          ],
+          "off": [
+            147.116068,
+            133.061817
+          ],
+          "guard": [
+            158.600426,
+            133.061817
+          ],
+          "tip": [
+            212.488564,
+            133.061829
+          ],
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_300",
+          "source_frame": "300",
+          "ms": 300.0,
+          "hold": 15.0,
+          "segment": "strike",
+          "segment_ms": 100.0,
+          "event": "",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/300.png",
+          "main": [
+            151.324713,
+            134.025021
+          ],
+          "off": [
+            144.961102,
+            134.025024
+          ],
+          "guard": [
+            155.301962,
+            134.025024
+          ],
+          "tip": [
+            203.824471,
+            134.025024
+          ],
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_315",
+          "source_frame": "315",
+          "ms": 315.0,
+          "hold": 13.0,
+          "segment": "strike",
+          "segment_ms": 115.0,
+          "event": "follow through",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/315.png",
+          "main": [
+            148.391605,
+            135.023254
+          ],
+          "off": [
+            142.931621,
+            135.023258
+          ],
+          "guard": [
+            151.804092,
+            135.023258
+          ],
+          "tip": [
+            193.436455,
+            135.023262
+          ],
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_328",
+          "source_frame": "328",
+          "ms": 328.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 128.0,
+          "event": "carry grip",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/328.png",
+          "main": [
+            145.486361,
+            136.241165
+          ],
+          "off": [
+            141.04913,
+            136.241173
+          ],
+          "guard": [
+            148.259621,
+            136.241169
+          ],
+          "tip": [
+            182.093456,
+            136.241173
+          ],
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_340",
+          "source_frame": "340",
+          "ms": 340.0,
+          "hold": 10.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "event": "turn",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/340.png",
+          "main": [
+            142.594615,
+            137.160988
+          ],
+          "off": [
+            139.332412,
+            137.160992
+          ],
+          "guard": [
+            144.633486,
+            137.160988
+          ],
+          "tip": [
+            169.507774,
+            137.160992
+          ],
+          "rect": [
+            0,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H3_v05_350",
+          "source_frame": "350",
+          "ms": 350.0,
+          "hold": 6.0,
+          "segment": "recovery",
+          "segment_ms": 10.0,
+          "event": "",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/350.png",
+          "main": [
+            140.148716,
+            137.572929
+          ],
+          "off": [
+            138.250669,
+            137.572933
+          ],
+          "guard": [
+            141.33499,
+            137.572929
+          ],
+          "tip": [
+            155.807571,
+            137.572929
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_356",
+          "source_frame": "356",
+          "ms": 356.0,
+          "hold": 6.0,
+          "segment": "recovery",
+          "segment_ms": 16.0,
+          "event": "",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/356.png",
+          "main": [
+            138.619773,
+            137.768929
+          ],
+          "off": [
+            137.684007,
+            137.768936
+          ],
+          "guard": [
+            139.204624,
+            137.768932
+          ],
+          "tip": [
+            146.33983,
+            137.768932
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_362",
+          "source_frame": "362",
+          "ms": 362.0,
+          "hold": 6.0,
+          "segment": "recovery",
+          "segment_ms": 22.0,
+          "event": "foreshortening",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/362.png",
+          "main": [
+            137.160381,
+            137.936481
+          ],
+          "off": [
+            137.155004,
+            137.936481
+          ],
+          "guard": [
+            137.163739,
+            137.936478
+          ],
+          "tip": [
+            137.204739,
+            137.936478
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_368",
+          "source_frame": "368",
+          "ms": 368.0,
+          "hold": 5.0,
+          "segment": "recovery",
+          "segment_ms": 28.0,
+          "event": "",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/368.png",
+          "main": [
+            135.867595,
+            138.083698
+          ],
+          "off": [
+            136.641419,
+            138.083702
+          ],
+          "guard": [
+            135.383955,
+            138.083698
+          ],
+          "tip": [
+            129.483555,
+            138.083694
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_373",
+          "source_frame": "373",
+          "ms": 373.0,
+          "hold": 19.0,
+          "segment": "recovery",
+          "segment_ms": 33.0,
+          "event": "brake",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/373.png",
+          "main": [
+            134.984599,
+            138.196697
+          ],
+          "off": [
+            136.212163,
+            138.196697
+          ],
+          "guard": [
+            134.217371,
+            138.196697
+          ],
+          "tip": [
+            124.857208,
+            138.196701
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_392",
+          "source_frame": "392",
+          "ms": 392.0,
+          "hold": 28.0,
+          "segment": "recovery",
+          "segment_ms": 52.0,
+          "event": "",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/392.png",
+          "main": [
+            131.66203,
+            138.493443
+          ],
+          "off": [
+            134.023959,
+            138.493446
+          ],
+          "guard": [
+            130.185825,
+            138.493443
+          ],
+          "tip": [
+            112.176134,
+            138.493439
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_420",
+          "source_frame": "420",
+          "ms": 420.0,
+          "hold": 28.0,
+          "segment": "recovery",
+          "segment_ms": 80.0,
+          "event": "right hip",
+          "root_offset": "[4.0, 0.0, -1.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/420.png",
+          "main": [
+            128.243203,
+            138.837467
+          ],
+          "off": [
+            131.469239,
+            138.837475
+          ],
+          "guard": [
+            126.226933,
+            138.837467
+          ],
+          "tip": [
+            101.628431,
+            138.837463
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_448",
+          "source_frame": "448",
+          "ms": 448.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 108.0,
+          "event": "",
+          "root_offset": "[3.648, 0.0, -0.648]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/448.png",
+          "main": [
+            127.298209,
+            138.959007
+          ],
+          "off": [
+            130.759335,
+            138.959011
+          ],
+          "guard": [
+            125.135006,
+            138.959007
+          ],
+          "tip": [
+            98.74394,
+            138.958996
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_472",
+          "source_frame": "472",
+          "ms": 472.0,
+          "hold": 18.0,
+          "segment": "recovery",
+          "segment_ms": 132.0,
+          "event": "",
+          "root_offset": "[3.16436, 0.0, -0.16436]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/472.png",
+          "main": [
+            126.62357,
+            138.785774
+          ],
+          "off": [
+            130.20013,
+            138.785778
+          ],
+          "guard": [
+            124.388222,
+            138.785774
+          ],
+          "tip": [
+            97.116978,
+            138.78577
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_490",
+          "source_frame": "490",
+          "ms": 490.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 150.0,
+          "event": "settle",
+          "root_offset": "[3.0, 0.0, 0.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/490.png",
+          "main": [
+            126.430219,
+            138.707283
+          ],
+          "off": [
+            130.034119,
+            138.707294
+          ],
+          "guard": [
+            124.177784,
+            138.707291
+          ],
+          "tip": [
+            96.698078,
+            138.707275
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H3_v05_520",
+          "source_frame": "520",
+          "ms": 520.0,
+          "hold": 0.0,
+          "segment": "end",
+          "segment_ms": 0,
+          "event": "stop",
+          "root_offset": "[3.0, 0.0, 0.0]",
+          "image": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/frames/main/520.png",
+          "main": [
+            126.430219,
+            138.707283
+          ],
+          "off": [
+            130.034119,
+            138.707294
+          ],
+          "guard": [
+            124.177784,
+            138.707291
+          ],
+          "tip": [
+            96.698078,
+            138.707275
+          ],
+          "rect": null
+        }
+      ],
+      "table": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/v05/timing.csv",
+      "back": "layers/X-back.png",
+      "front": "layers/X-front.png"
+    },
+    "A": {
+      "skill": "swordsman_chase",
+      "segments": [
+        {
+          "id": "dash",
+          "start": 0,
+          "end": 90.0
+        },
+        {
+          "id": "strike",
+          "start": 90.0,
+          "end": 200.0
+        },
+        {
+          "id": "recovery",
+          "start": 200.0,
+          "end": 380.0
+        }
+      ],
+      "event": 128.5,
+      "stop": 55,
+      "end": 380.0,
+      "poses": [
+        {
+          "pose_id": "A00",
+          "source_frame": "0",
+          "ms": 0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 0,
+          "event": "X 300 / link",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/000.0.png",
+          "main": [
+            151.325,
+            134.025
+          ],
+          "off": [
+            144.961,
+            134.025
+          ],
+          "guard": [
+            155.302,
+            134.025
+          ],
+          "tip": [
+            203.824,
+            134.025
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A01",
+          "source_frame": "32",
+          "ms": 16.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 16.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/016.0.png",
+          "main": [
+            148.832,
+            135.187
+          ],
+          "off": [
+            143.833,
+            134.796
+          ],
+          "guard": [
+            151.957,
+            135.432
+          ],
+          "tip": [
+            190.082,
+            138.416
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A02",
+          "source_frame": "64",
+          "ms": 32.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 32.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/032.0.png",
+          "main": [
+            145.012,
+            137.36
+          ],
+          "off": [
+            142.658,
+            136.247
+          ],
+          "guard": [
+            146.483,
+            138.056
+          ],
+          "tip": [
+            164.431,
+            146.543
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A03",
+          "source_frame": "96",
+          "ms": 48.0,
+          "hold": 14.0,
+          "segment": "dash",
+          "segment_ms": 48.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/048.0.png",
+          "main": [
+            143.02,
+            140.45
+          ],
+          "off": [
+            142.923,
+            138.463
+          ],
+          "guard": [
+            143.08,
+            141.691
+          ],
+          "tip": [
+            143.82,
+            156.841
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A04",
+          "source_frame": "124",
+          "ms": 62.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 62.0,
+          "event": "wind back",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/062.0.png",
+          "main": [
+            142.792,
+            143.033
+          ],
+          "off": [
+            143.718,
+            140.428
+          ],
+          "guard": [
+            142.213,
+            144.661
+          ],
+          "tip": [
+            135.151,
+            164.519
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A05",
+          "source_frame": "156",
+          "ms": 78.0,
+          "hold": 8.0,
+          "segment": "dash",
+          "segment_ms": 78.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/078.0.png",
+          "main": [
+            146.09,
+            144.63
+          ],
+          "off": [
+            146.741,
+            141.763
+          ],
+          "guard": [
+            145.684,
+            146.422
+          ],
+          "tip": [
+            140.722,
+            168.282
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A06",
+          "source_frame": "172",
+          "ms": 86.0,
+          "hold": 4.0,
+          "segment": "dash",
+          "segment_ms": 86.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/086.0.png",
+          "main": [
+            149.819,
+            145.687
+          ],
+          "off": [
+            149.787,
+            142.887
+          ],
+          "guard": [
+            149.84,
+            147.437
+          ],
+          "tip": [
+            150.089,
+            168.786
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A07",
+          "source_frame": "180",
+          "ms": 90.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 0.0,
+          "event": "strike / rule clamp",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/090.0.png",
+          "main": [
+            151.77,
+            146.144
+          ],
+          "off": [
+            151.212,
+            143.408
+          ],
+          "guard": [
+            152.118,
+            147.855
+          ],
+          "tip": [
+            156.371,
+            168.717
+          ],
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A08",
+          "source_frame": "200",
+          "ms": 100.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 10.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/100.0.png",
+          "main": [
+            156.35,
+            146.406
+          ],
+          "off": [
+            153.93,
+            144.035
+          ],
+          "guard": [
+            157.863,
+            147.888
+          ],
+          "tip": [
+            176.321,
+            165.965
+          ],
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A09",
+          "source_frame": "220",
+          "ms": 110.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 20.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/110.0.png",
+          "main": [
+            161.013,
+            146.414
+          ],
+          "off": [
+            156.353,
+            144.616
+          ],
+          "guard": [
+            163.925,
+            147.537
+          ],
+          "tip": [
+            199.452,
+            161.242
+          ],
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A10",
+          "source_frame": "240",
+          "ms": 120.0,
+          "hold": 8.5,
+          "segment": "strike",
+          "segment_ms": 30.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/120.0.png",
+          "main": [
+            165.928,
+            146.875
+          ],
+          "off": [
+            159.107,
+            145.806
+          ],
+          "guard": [
+            170.19,
+            147.543
+          ],
+          "tip": [
+            222.197,
+            155.694
+          ],
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A11",
+          "source_frame": "257",
+          "ms": 128.5,
+          "hold": 9.5,
+          "segment": "strike",
+          "segment_ms": 38.5,
+          "event": "contact",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/128.5.png",
+          "main": [
+            168.696,
+            147.166
+          ],
+          "off": [
+            160.967,
+            146.749
+          ],
+          "guard": [
+            173.526,
+            147.427
+          ],
+          "tip": [
+            232.459,
+            150.609
+          ],
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A12",
+          "source_frame": "276",
+          "ms": 138.0,
+          "hold": 11.0,
+          "segment": "strike",
+          "segment_ms": 48.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/138.0.png",
+          "main": [
+            169.193,
+            146.841
+          ],
+          "off": [
+            161.229,
+            147.038
+          ],
+          "guard": [
+            174.169,
+            146.718
+          ],
+          "tip": [
+            234.888,
+            145.216
+          ],
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A13",
+          "source_frame": "298",
+          "ms": 149.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 59.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/149.0.png",
+          "main": [
+            168.924,
+            146.379
+          ],
+          "off": [
+            160.97,
+            147.213
+          ],
+          "guard": [
+            173.894,
+            145.859
+          ],
+          "tip": [
+            234.538,
+            139.505
+          ],
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A14",
+          "source_frame": "322",
+          "ms": 161.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 71.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/161.0.png",
+          "main": [
+            168.398,
+            145.734
+          ],
+          "off": [
+            160.581,
+            147.198
+          ],
+          "guard": [
+            173.284,
+            144.819
+          ],
+          "tip": [
+            232.889,
+            133.659
+          ],
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A15",
+          "source_frame": "350",
+          "ms": 175.0,
+          "hold": 13.0,
+          "segment": "strike",
+          "segment_ms": 85.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/175.0.png",
+          "main": [
+            167.333,
+            144.808
+          ],
+          "off": [
+            159.719,
+            146.872
+          ],
+          "guard": [
+            172.092,
+            143.519
+          ],
+          "tip": [
+            230.149,
+            127.785
+          ],
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A16",
+          "source_frame": "376",
+          "ms": 188.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 98.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/188.0.png",
+          "main": [
+            166.17,
+            144.141
+          ],
+          "off": [
+            158.754,
+            146.659
+          ],
+          "guard": [
+            170.806,
+            142.568
+          ],
+          "tip": [
+            227.356,
+            123.37
+          ],
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A17",
+          "source_frame": "400",
+          "ms": 200.0,
+          "hold": 16.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "event": "brake",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/200.0.png",
+          "main": [
+            165.182,
+            143.742
+          ],
+          "off": [
+            157.868,
+            146.469
+          ],
+          "guard": [
+            169.752,
+            142.038
+          ],
+          "tip": [
+            225.517,
+            121.244
+          ],
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "A18",
+          "source_frame": "432",
+          "ms": 216.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 16.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/216.0.png",
+          "main": [
+            164.209,
+            143.308
+          ],
+          "off": [
+            156.859,
+            145.971
+          ],
+          "guard": [
+            168.802,
+            141.644
+          ],
+          "tip": [
+            224.843,
+            121.338
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A19",
+          "source_frame": "472",
+          "ms": 236.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 36.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/236.0.png",
+          "main": [
+            163.048,
+            142.548
+          ],
+          "off": [
+            155.594,
+            145.011
+          ],
+          "guard": [
+            167.707,
+            141.008
+          ],
+          "tip": [
+            224.546,
+            122.222
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A20",
+          "source_frame": "512",
+          "ms": 256.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 56.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/256.0.png",
+          "main": [
+            161.972,
+            142.276
+          ],
+          "off": [
+            154.314,
+            144.24
+          ],
+          "guard": [
+            166.759,
+            141.049
+          ],
+          "tip": [
+            225.152,
+            126.075
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A21",
+          "source_frame": "560",
+          "ms": 280.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 80.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/280.0.png",
+          "main": [
+            160.573,
+            142.382
+          ],
+          "off": [
+            152.675,
+            143.491
+          ],
+          "guard": [
+            165.51,
+            141.689
+          ],
+          "tip": [
+            225.735,
+            133.229
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A22",
+          "source_frame": "620",
+          "ms": 310.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 110.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/310.0.png",
+          "main": [
+            158.403,
+            142.284
+          ],
+          "off": [
+            150.412,
+            142.444
+          ],
+          "guard": [
+            163.397,
+            142.185
+          ],
+          "tip": [
+            224.33,
+            140.967
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A23",
+          "source_frame": "680",
+          "ms": 340.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 140.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/340.0.png",
+          "main": [
+            156.888,
+            142.468
+          ],
+          "off": [
+            149.051,
+            141.773
+          ],
+          "guard": [
+            161.786,
+            142.902
+          ],
+          "tip": [
+            221.542,
+            148.2
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A24",
+          "source_frame": "720",
+          "ms": 360.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 160.0,
+          "event": "",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/360.0.png",
+          "main": [
+            155.874,
+            142.83
+          ],
+          "off": [
+            148.34,
+            141.6
+          ],
+          "guard": [
+            160.582,
+            143.599
+          ],
+          "tip": [
+            218.03,
+            152.981
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "A25",
+          "source_frame": "760",
+          "ms": 380.0,
+          "hold": 0.0,
+          "segment": "end",
+          "segment_ms": 0,
+          "event": "guard",
+          "root_offset": "0 0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H8/frames/native/380.0.png",
+          "main": [
+            155.072,
+            143.019
+          ],
+          "off": [
+            147.793,
+            141.497
+          ],
+          "guard": [
+            159.621,
+            143.97
+          ],
+          "tip": [
+            215.122,
+            155.574
+          ],
+          "rect": null
+        }
+      ],
+      "table": ".agents/art/swordsman/2026-12-25/H8/timing.csv",
+      "back": "layers/A-back.png",
+      "front": "layers/A-front.png"
+    },
+    "S": {
+      "skill": "swordsman_break",
+      "segments": [
+        {
+          "id": "windup",
+          "start": 0,
+          "end": 280.0
+        },
+        {
+          "id": "strike",
+          "start": 280.0,
+          "end": 420.0
+        },
+        {
+          "id": "recovery",
+          "start": 420.0,
+          "end": 600.0
+        }
+      ],
+      "event": 343.0,
+      "stop": 90,
+      "end": 600.0,
+      "poses": [
+        {
+          "pose_id": "H9_000",
+          "source_frame": "0",
+          "ms": 0,
+          "hold": 30.0,
+          "segment": "windup",
+          "segment_ms": 0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/000.png",
+          "main": [
+            150.97216,
+            139.06066
+          ],
+          "off": [
+            144.23702,
+            136.54913
+          ],
+          "guard": [
+            155.18161,
+            140.63036
+          ],
+          "tip": [
+            206.53696,
+            159.78073
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_030",
+          "source_frame": "30",
+          "ms": 30.0,
+          "hold": 35.0,
+          "segment": "windup",
+          "segment_ms": 30.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/030.png",
+          "main": [
+            150.41135,
+            140.28337
+          ],
+          "off": [
+            143.74881,
+            137.94377
+          ],
+          "guard": [
+            154.57543,
+            141.74561
+          ],
+          "tip": [
+            205.37727,
+            159.58501
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_065",
+          "source_frame": "65",
+          "ms": 65.0,
+          "hold": 11.0,
+          "segment": "windup",
+          "segment_ms": 65.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/065.png",
+          "main": [
+            149.08658,
+            142.04644
+          ],
+          "off": [
+            142.46853,
+            140.30021
+          ],
+          "guard": [
+            153.22286,
+            143.13783
+          ],
+          "tip": [
+            203.68551,
+            156.45277
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_076",
+          "source_frame": "76",
+          "ms": 76.0,
+          "hold": 29.0,
+          "segment": "windup",
+          "segment_ms": 76.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/076.png",
+          "main": [
+            148.69811,
+            141.60584
+          ],
+          "off": [
+            141.99021,
+            140.46513
+          ],
+          "guard": [
+            152.89054,
+            142.31878
+          ],
+          "tip": [
+            204.03822,
+            151.01668
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_105",
+          "source_frame": "105",
+          "ms": 105.0,
+          "hold": 10.0,
+          "segment": "windup",
+          "segment_ms": 105.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/105.png",
+          "main": [
+            147.39797,
+            136.73052
+          ],
+          "off": [
+            140.98086,
+            139.3919
+          ],
+          "guard": [
+            151.40866,
+            135.06717
+          ],
+          "tip": [
+            200.33909,
+            114.77419
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_115",
+          "source_frame": "115",
+          "ms": 115.0,
+          "hold": 22.0,
+          "segment": "windup",
+          "segment_ms": 115.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/115.png",
+          "main": [
+            146.77335,
+            134.62642
+          ],
+          "off": [
+            140.9088,
+            138.69383
+          ],
+          "guard": [
+            150.43868,
+            132.08429
+          ],
+          "tip": [
+            195.15581,
+            101.07028
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_137",
+          "source_frame": "137",
+          "ms": 137.0,
+          "hold": 23.0,
+          "segment": "windup",
+          "segment_ms": 137.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/137.png",
+          "main": [
+            145.4805,
+            130.92226
+          ],
+          "off": [
+            141.08651,
+            137.01524
+          ],
+          "guard": [
+            148.22675,
+            127.11415
+          ],
+          "tip": [
+            181.73098,
+            80.65521
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_160",
+          "source_frame": "160",
+          "ms": 160.0,
+          "hold": 25.0,
+          "segment": "windup",
+          "segment_ms": 160.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/160.png",
+          "main": [
+            144.50191,
+            128.07307
+          ],
+          "off": [
+            141.33966,
+            135.11846
+          ],
+          "guard": [
+            146.47832,
+            123.6697
+          ],
+          "tip": [
+            170.59051,
+            69.94862
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_185",
+          "source_frame": "185",
+          "ms": 185.0,
+          "hold": 30.0,
+          "segment": "windup",
+          "segment_ms": 185.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/185.png",
+          "main": [
+            143.59168,
+            125.21694
+          ],
+          "off": [
+            141.69948,
+            132.84982
+          ],
+          "guard": [
+            144.77431,
+            120.4464
+          ],
+          "tip": [
+            159.20233,
+            62.24574
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_215",
+          "source_frame": "215",
+          "ms": 215.0,
+          "hold": 20.0,
+          "segment": "windup",
+          "segment_ms": 215.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/215.png",
+          "main": [
+            143.00719,
+            123.11922
+          ],
+          "off": [
+            142.22577,
+            131.0216
+          ],
+          "guard": [
+            143.49559,
+            118.18024
+          ],
+          "tip": [
+            149.45397,
+            57.92467
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_235",
+          "source_frame": "235",
+          "ms": 235.0,
+          "hold": 21.0,
+          "segment": "windup",
+          "segment_ms": 235.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/235.png",
+          "main": [
+            143.06339,
+            122.43888
+          ],
+          "off": [
+            142.79413,
+            130.39762
+          ],
+          "guard": [
+            143.23167,
+            117.46468
+          ],
+          "tip": [
+            145.28474,
+            56.77936
+          ],
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_256",
+          "source_frame": "256",
+          "ms": 256.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 256.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/256.png",
+          "main": [
+            143.19648,
+            122.08686
+          ],
+          "off": [
+            143.19648,
+            130.05813
+          ],
+          "guard": [
+            143.19648,
+            117.10484
+          ],
+          "tip": [
+            143.19648,
+            56.32402
+          ],
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_280",
+          "source_frame": "280",
+          "ms": 280.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 0.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/280.png",
+          "main": [
+            146.06756,
+            121.00353
+          ],
+          "off": [
+            146.06756,
+            128.9748
+          ],
+          "guard": [
+            146.06756,
+            116.0215
+          ],
+          "tip": [
+            146.06757,
+            55.24069
+          ],
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_294",
+          "source_frame": "294",
+          "ms": 294.0,
+          "hold": 13.0,
+          "segment": "strike",
+          "segment_ms": 14.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/294.png",
+          "main": [
+            150.08499,
+            121.25366
+          ],
+          "off": [
+            149.09638,
+            129.13992
+          ],
+          "guard": [
+            150.70287,
+            116.32476
+          ],
+          "tip": [
+            158.24101,
+            56.19215
+          ],
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_307",
+          "source_frame": "307",
+          "ms": 307.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 27.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/307.png",
+          "main": [
+            155.47462,
+            122.31984
+          ],
+          "off": [
+            152.55292,
+            129.65418
+          ],
+          "guard": [
+            157.30069,
+            117.73588
+          ],
+          "tip": [
+            179.5787,
+            61.81158
+          ],
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_317",
+          "source_frame": "317",
+          "ms": 317.0,
+          "hold": 17.0,
+          "segment": "strike",
+          "segment_ms": 37.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/317.png",
+          "main": [
+            160.66169,
+            124.56831
+          ],
+          "off": [
+            155.58454,
+            130.37959
+          ],
+          "guard": [
+            163.8349,
+            120.93627
+          ],
+          "tip": [
+            202.54811,
+            76.62532
+          ],
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_334",
+          "source_frame": "334",
+          "ms": 334.0,
+          "hold": 9.0,
+          "segment": "strike",
+          "segment_ms": 54.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/334.png",
+          "main": [
+            168.17796,
+            134.79343
+          ],
+          "off": [
+            161.12517,
+            134.25879
+          ],
+          "guard": [
+            172.58594,
+            135.12757
+          ],
+          "tip": [
+            226.3634,
+            139.20415
+          ],
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_343",
+          "source_frame": "343",
+          "ms": 343.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 63.0,
+          "event": "hitbox",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/343.png",
+          "main": [
+            169.7548,
+            141.60551
+          ],
+          "off": [
+            163.38733,
+            138.2972
+          ],
+          "guard": [
+            173.73446,
+            143.6732
+          ],
+          "tip": [
+            222.28637,
+            168.89902
+          ],
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_353",
+          "source_frame": "353",
+          "ms": 353.0,
+          "hold": 16.0,
+          "segment": "strike",
+          "segment_ms": 73.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/353.png",
+          "main": [
+            170.39575,
+            144.41177
+          ],
+          "off": [
+            164.08534,
+            140.8707
+          ],
+          "guard": [
+            174.33974,
+            146.62494
+          ],
+          "tip": [
+            222.45657,
+            173.62563
+          ],
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_369",
+          "source_frame": "369",
+          "ms": 369.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 89.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/369.png",
+          "main": [
+            170.32611,
+            147.14527
+          ],
+          "off": [
+            163.97602,
+            143.48009
+          ],
+          "guard": [
+            174.29492,
+            149.436
+          ],
+          "tip": [
+            222.71437,
+            177.38295
+          ],
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_383",
+          "source_frame": "383",
+          "ms": 383.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 103.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/383.png",
+          "main": [
+            169.46046,
+            148.48776
+          ],
+          "off": [
+            163.02999,
+            144.83528
+          ],
+          "guard": [
+            173.47948,
+            150.77056
+          ],
+          "tip": [
+            222.5117,
+            178.62067
+          ],
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_395",
+          "source_frame": "395",
+          "ms": 395.0,
+          "hold": 25.0,
+          "segment": "strike",
+          "segment_ms": 115.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/395.png",
+          "main": [
+            168.76118,
+            148.99843
+          ],
+          "off": [
+            162.29283,
+            145.3522
+          ],
+          "guard": [
+            172.8039,
+            151.27732
+          ],
+          "tip": [
+            222.12506,
+            179.07978
+          ],
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_420",
+          "source_frame": "420",
+          "ms": 420.0,
+          "hold": 27.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/420.png",
+          "main": [
+            167.82999,
+            148.91168
+          ],
+          "off": [
+            161.30998,
+            145.38983
+          ],
+          "guard": [
+            171.90499,
+            151.11283
+          ],
+          "tip": [
+            221.62003,
+            177.96689
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_447",
+          "source_frame": "447",
+          "ms": 447.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 27.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/447.png",
+          "main": [
+            166.28056,
+            148.55659
+          ],
+          "off": [
+            159.66715,
+            145.20942
+          ],
+          "guard": [
+            170.41394,
+            150.64856
+          ],
+          "tip": [
+            220.84117,
+            176.17064
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_477",
+          "source_frame": "477",
+          "ms": 477.0,
+          "hold": 25.0,
+          "segment": "recovery",
+          "segment_ms": 57.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/477.png",
+          "main": [
+            163.52231,
+            147.76225
+          ],
+          "off": [
+            156.80144,
+            144.62972
+          ],
+          "guard": [
+            167.72285,
+            149.72008
+          ],
+          "tip": [
+            218.96947,
+            173.60558
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_502",
+          "source_frame": "502",
+          "ms": 502.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 82.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/502.png",
+          "main": [
+            160.6319,
+            146.60049
+          ],
+          "off": [
+            153.85437,
+            143.66026
+          ],
+          "guard": [
+            164.86786,
+            148.43813
+          ],
+          "tip": [
+            216.54649,
+            170.85737
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_526",
+          "source_frame": "526",
+          "ms": 526.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 106.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/526.png",
+          "main": [
+            157.33144,
+            145.04308
+          ],
+          "off": [
+            150.51653,
+            142.28875
+          ],
+          "guard": [
+            161.59076,
+            146.76453
+          ],
+          "tip": [
+            213.55447,
+            167.76625
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_550",
+          "source_frame": "550",
+          "ms": 550.0,
+          "hold": 25.0,
+          "segment": "recovery",
+          "segment_ms": 130.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/550.png",
+          "main": [
+            154.46826,
+            143.38263
+          ],
+          "off": [
+            147.64307,
+            140.75932
+          ],
+          "guard": [
+            158.73399,
+            145.02219
+          ],
+          "tip": [
+            210.77598,
+            165.02486
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "H9_575",
+          "source_frame": "575",
+          "ms": 575.0,
+          "hold": 25.0,
+          "segment": "recovery",
+          "segment_ms": 155.0,
+          "event": "",
+          "root_offset": "0:0",
+          "image": ".agents/art/swordsman/2026-12-25/H9/frames/575.png",
+          "main": [
+            152.11362,
+            140.79021
+          ],
+          "off": [
+            145.33406,
+            138.24483
+          ],
+          "guard": [
+            156.35084,
+            142.38107
+          ],
+          "tip": [
+            208.04498,
+            161.78954
+          ],
+          "rect": null
+        }
+      ],
+      "table": ".agents/art/swordsman/2026-12-25/H9/frames.csv",
+      "back": "layers/S-back.png",
+      "front": "layers/S-front.png"
+    },
+    "D": {
+      "skill": "swordsman_guard",
+      "segments": [
+        {
+          "id": "perfect",
+          "start": 0,
+          "end": 150.0
+        },
+        {
+          "id": "guard",
+          "start": 150.0,
+          "end": 310.0
+        },
+        {
+          "id": "recovery",
+          "start": 310.0,
+          "end": 410.0
+        }
+      ],
+      "event": null,
+      "stop": 0,
+      "end": 410.0,
+      "poses": [
+        {
+          "pose_id": "D-00",
+          "source_frame": "0",
+          "ms": 0,
+          "hold": 20.0,
+          "segment": "perfect",
+          "segment_ms": 0,
+          "event": "perfect start",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/000.png",
+          "main": [
+            156.2418,
+            130.0909
+          ],
+          "off": [
+            152.0177,
+            136.8206
+          ],
+          "guard": [
+            158.8819,
+            125.8849
+          ],
+          "tip": [
+            191.0908,
+            74.5717
+          ],
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-01",
+          "source_frame": "20",
+          "ms": 20.0,
+          "hold": 20.0,
+          "segment": "perfect",
+          "segment_ms": 20.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/020.png",
+          "main": [
+            158.8494,
+            127.7485
+          ],
+          "off": [
+            155.4712,
+            134.9442
+          ],
+          "guard": [
+            160.9607,
+            123.2511
+          ],
+          "tip": [
+            186.719,
+            68.3837
+          ],
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-02",
+          "source_frame": "40",
+          "ms": 40.0,
+          "hold": 20.0,
+          "segment": "perfect",
+          "segment_ms": 40.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/040.png",
+          "main": [
+            161.8605,
+            124.9639
+          ],
+          "off": [
+            159.7973,
+            132.6487
+          ],
+          "guard": [
+            163.1499,
+            120.1609
+          ],
+          "tip": [
+            178.8812,
+            61.5643
+          ],
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-03",
+          "source_frame": "60",
+          "ms": 60.0,
+          "hold": 20.0,
+          "segment": "perfect",
+          "segment_ms": 60.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/060.png",
+          "main": [
+            162.834,
+            124.2373
+          ],
+          "off": [
+            161.6659,
+            132.1141
+          ],
+          "guard": [
+            163.564,
+            119.3143
+          ],
+          "tip": [
+            172.4702,
+            59.2536
+          ],
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-04",
+          "source_frame": "80",
+          "ms": 80.0,
+          "hold": 30.0,
+          "segment": "perfect",
+          "segment_ms": 80.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/080.png",
+          "main": [
+            163.3803,
+            124.0182
+          ],
+          "off": [
+            162.6856,
+            131.9541
+          ],
+          "guard": [
+            163.8145,
+            119.0583
+          ],
+          "tip": [
+            169.1119,
+            58.5469
+          ],
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-05",
+          "source_frame": "110",
+          "ms": 110.0,
+          "hold": 20.0,
+          "segment": "perfect",
+          "segment_ms": 110.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/110.png",
+          "main": [
+            161.5355,
+            124.9727
+          ],
+          "off": [
+            160.7023,
+            132.8943
+          ],
+          "guard": [
+            162.0563,
+            120.0217
+          ],
+          "tip": [
+            168.4096,
+            59.6196
+          ],
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-06",
+          "source_frame": "130",
+          "ms": 130.0,
+          "hold": 20.0,
+          "segment": "perfect",
+          "segment_ms": 130.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/130.png",
+          "main": [
+            160.5024,
+            125.4071
+          ],
+          "off": [
+            159.5344,
+            133.3124
+          ],
+          "guard": [
+            161.1073,
+            120.4663
+          ],
+          "tip": [
+            168.4883,
+            60.1885
+          ],
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-07",
+          "source_frame": "150",
+          "ms": 150.0,
+          "hold": 30.0,
+          "segment": "guard",
+          "segment_ms": 0.0,
+          "event": "basic start",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/150.png",
+          "main": [
+            159.4695,
+            125.8107
+          ],
+          "off": [
+            158.3602,
+            133.6964
+          ],
+          "guard": [
+            160.1629,
+            120.8821
+          ],
+          "tip": [
+            168.622,
+            60.7537
+          ],
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-08",
+          "source_frame": "180",
+          "ms": 180.0,
+          "hold": 30.0,
+          "segment": "guard",
+          "segment_ms": 30.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/180.png",
+          "main": [
+            158.0009,
+            126.484
+          ],
+          "off": [
+            156.7052,
+            134.34
+          ],
+          "guard": [
+            158.8107,
+            121.5741
+          ],
+          "tip": [
+            168.6902,
+            61.6727
+          ],
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-09",
+          "source_frame": "210",
+          "ms": 210.0,
+          "hold": 30.0,
+          "segment": "guard",
+          "segment_ms": 60.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/210.png",
+          "main": [
+            157.4176,
+            127.0428
+          ],
+          "off": [
+            156.004,
+            134.8776
+          ],
+          "guard": [
+            158.301,
+            122.1461
+          ],
+          "tip": [
+            169.0793,
+            62.4062
+          ],
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-10",
+          "source_frame": "240",
+          "ms": 240.0,
+          "hold": 30.0,
+          "segment": "guard",
+          "segment_ms": 90.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/240.png",
+          "main": [
+            157.4553,
+            127.5991
+          ],
+          "off": [
+            155.9663,
+            135.4194
+          ],
+          "guard": [
+            158.3858,
+            122.7115
+          ],
+          "tip": [
+            169.7388,
+            63.0821
+          ],
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-11",
+          "source_frame": "270",
+          "ms": 270.0,
+          "hold": 40.0,
+          "segment": "guard",
+          "segment_ms": 120.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/270.png",
+          "main": [
+            157.4713,
+            127.8714
+          ],
+          "off": [
+            155.9503,
+            135.6852
+          ],
+          "guard": [
+            158.4219,
+            122.9877
+          ],
+          "tip": [
+            170.0194,
+            63.4071
+          ],
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "D-12",
+          "source_frame": "310",
+          "ms": 310.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "event": "guard end",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/310.png",
+          "main": [
+            157.4713,
+            127.8714
+          ],
+          "off": [
+            155.9503,
+            135.6852
+          ],
+          "guard": [
+            158.4219,
+            122.9877
+          ],
+          "tip": [
+            170.0194,
+            63.4071
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "D-13",
+          "source_frame": "330",
+          "ms": 330.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 20.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/330.png",
+          "main": [
+            156.6446,
+            128.3279
+          ],
+          "off": [
+            154.3151,
+            135.9269
+          ],
+          "guard": [
+            158.1005,
+            123.5786
+          ],
+          "tip": [
+            175.863,
+            65.6369
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "D-14",
+          "source_frame": "350",
+          "ms": 350.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 40.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/350.png",
+          "main": [
+            156.0784,
+            129.8432
+          ],
+          "off": [
+            152.3796,
+            136.829
+          ],
+          "guard": [
+            158.3902,
+            125.477
+          ],
+          "tip": [
+            186.5938,
+            72.2099
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "D-15",
+          "source_frame": "370",
+          "ms": 370.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 60.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/370.png",
+          "main": [
+            155.4676,
+            132.4213
+          ],
+          "off": [
+            150.2118,
+            138.1524
+          ],
+          "guard": [
+            158.7526,
+            128.8393
+          ],
+          "tip": [
+            198.8286,
+            85.1394
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "D-16",
+          "source_frame": "390",
+          "ms": 390.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 80.0,
+          "event": "",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/390.png",
+          "main": [
+            155.1459,
+            134.0479
+          ],
+          "off": [
+            148.8844,
+            138.3252
+          ],
+          "guard": [
+            159.0593,
+            131.3747
+          ],
+          "tip": [
+            206.8031,
+            98.7607
+          ],
+          "rect": null
+        },
+        {
+          "pose_id": "D-17",
+          "source_frame": "410",
+          "ms": 410.0,
+          "hold": 0.0,
+          "segment": "end",
+          "segment_ms": 0,
+          "event": "handoff",
+          "root_offset": "0 0",
+          "image": ".agents/art/swordsman/2026-12-25/H10/native/410.png",
+          "main": [
+            154.9724,
+            134.9241
+          ],
+          "off": [
+            148.2989,
+            138.1918
+          ],
+          "guard": [
+            159.1433,
+            132.8819
+          ],
+          "tip": [
+            210.0282,
+            107.9661
+          ],
+          "rect": null
+        }
+      ],
+      "table": ".agents/art/swordsman/2026-12-25/H10/frames.csv",
+      "back": "layers/D-back.png",
+      "front": "layers/D-front.png"
+    }
+  }
+}

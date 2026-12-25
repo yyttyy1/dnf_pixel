@@ -1,0 +1,10 @@
+Id,Area,Kind,Name,X,Y,Prompt,RequirementKind,RequirementValue,RequirementAmount,RequirementFlag,OutcomeKind,OutcomeValue,OutcomeFlag,Description,ConfirmText,SuccessText
+dojo,dusk_town,facility,暮铃道场,118,211,进入道场与试炼场,none,,0,,panel,dojo,Open,赭红大屋顶下保存着已完成的训练、战斗与三层试炼入口。,,已打开道场。
+notice_board,dusk_town,facility,公告栏,232,174,查看公告、线索与已完成变化,none,,0,,panel,notice_board,Open,木板会随首通、修复选择和隐藏事件更新，不显示尚未实现的功能。,,已打开公告栏。
+workshop,dusk_town,facility,工坊,334,211,打开工坊炉口与制作台,none,,0,,panel,workshop,Open,复用 M2 的配方、材料、强化和装备实例规则；炉火营业状态直接画在地图上。,,已打开工坊。
+storage,dusk_town,facility,仓库与装备架,432,180,查看四槽、背包和预设,none,,0,,panel,storage,Open,复用 M2 四槽、装备实例、双预设与背包，不扩展十二槽。,,已打开仓库。
+inn,dusk_town,facility,旅馆与药铺,520,122,进入旅馆药铺休整,none,,0,,rest,inn,Open,药炉仍可休整：提交后生命与 MP 恢复到满值，并把旅馆标为营业。,,已打开旅馆与药铺。
+gate,dusk_town,facility,山门与路牌,318,74,查看当前可进入的地区与路线,none,,0,,panel,gate,Open,只列出当前真正可进入的试炼和已修通路线；未开放内容不会显示空按钮。,,已打开山门路牌。
+bridge,dusk_town,repair,断桥,108,112,查看断桥修复条件,item,bell_cord,1,,repair,bridge,world.choice.bridge,修通后会从哨塔侧路直接抵达守门人，入口绕过前两场普通遭遇。,消耗 1 根暮铃铜丝绳；本局不能再修钟楼。,桥板已经接通，哨塔侧路与传送点开放。
+clock,dusk_town,repair,钟楼,580,196,查看钟楼修复条件,item,bell_cord,1,,repair,clock,world.choice.clock,修好后旧门开启；守门人战中可敲一次铜铃打断当前招式。,消耗 1 根暮铃铜丝绳；本局不能再修断桥。,铜钟重新摆动，旧门路线与传送点开放。
+cracked_wall,dusk_town,clue,塔下裂墙,562,86,观察裂墙与盾沿高度,none,,0,,clue,hidden.lamplighter,clue.lamplighter,墙上裂痕与守门人盾沿齐高；引他冲锋撞墙，可能有人被困在墙后。,,裂痕后传来微弱的灯油味。

@@ -1,0 +1,34 @@
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -52,5 +52,5 @@
+     public sealed class ProgressionService
+     {
+-        public const int InventoryCapacity = 24;
++        public const int InventoryCapacity = GameProfile.DefaultCapacity;
+         private readonly ProgressionCatalog catalog;
+         private readonly IProfileStore store;
+@@ -150,5 +150,5 @@
+                     return Result(ProgressionCode.LevelTooLow, $"需要 Lv.{definition.requiredLevel}");
+                 Consume(candidate, recipe.materialCosts, recipe.goldCost);
+-                if (candidate.inventory.Count >= InventoryCapacity)
++                if (candidate.inventory.Count >= candidate.inventoryCapacity)
+                     return Result(ProgressionCode.InventoryFull, "背包已满，未扣除任何资源");
+                 var item = CreateInstance(candidate, recipe.outputItem);
+@@ -372,5 +372,5 @@
+             foreach (var row in selected)
+                 if (row.entryKind == "item" && catalog.Item(row.entry).kind == "equipment") newEquipment += row.quantity;
+-            if (newEquipment > 0 && newEquipment > InventoryCapacity - candidate.inventory.Count) return null;
++            if (newEquipment > 0 && newEquipment > candidate.inventoryCapacity - candidate.inventory.Count) return null;
+ 
+             var summary = new RewardSummary { levelBefore = candidate.level };
+diff --git a/Assets/Scripts/Adventure/InventoryPager.cs b/Assets/Scripts/Adventure/InventoryPager.cs
+--- a/Assets/Scripts/Adventure/InventoryPager.cs
++++ b/Assets/Scripts/Adventure/InventoryPager.cs
+@@ -15,5 +15,5 @@
+         {
+             var items = profile.inventory;
+-            int count = items.Count, limit = ProgressionService.InventoryCapacity;
++            int count = items.Count, limit = profile.inventoryCapacity;
+             int index = items.FindIndex(i => i.instanceId == selected);
+             if (index < 0) index = preferLast && count > 0 ? count - 1 : 0;

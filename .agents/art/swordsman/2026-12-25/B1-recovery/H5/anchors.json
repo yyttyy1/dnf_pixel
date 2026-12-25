@@ -1,0 +1,4310 @@
+{
+  "size": [
+    256,
+    192
+  ],
+  "ppu": 32,
+  "texture_pivot": [
+    128,
+    192
+  ],
+  "floor_anchor": [
+    128,
+    180
+  ],
+  "head_eye_source": "H7/v02/B1",
+  "units": "native pixels; sole edge is exclusive",
+  "labels": [
+    "Head",
+    "Expression",
+    "UpperBody",
+    "LowerBody",
+    "Weapon"
+  ],
+  "frames": {
+    "0": {
+      "pose_id": "j000",
+      "source_frame": "1",
+      "ms": "0",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "both",
+      "event": "launch",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "4.99999",
+      "min_heel_world_z": "-1e-05",
+      "min_ball_world_z": "-1e-05",
+      "anchors": {
+        "Grip_Main": [
+          110,
+          144
+        ],
+        "Grip_Off": [
+          107,
+          140
+        ],
+        "Guard": [
+          114,
+          150
+        ],
+        "Tip": [
+          136,
+          178
+        ],
+        "Pommel": [
+          105,
+          137
+        ],
+        "hand.R": [
+          110,
+          144
+        ],
+        "hand.L": [
+          147,
+          144
+        ],
+        "elbow.R": [
+          112,
+          133
+        ],
+        "elbow.L": [
+          146,
+          133
+        ],
+        "shoulder.R": [
+          119,
+          123
+        ],
+        "shoulder.L": [
+          137,
+          122
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          128,
+          123
+        ],
+        "wrist.R": [
+          111,
+          137
+        ],
+        "wrist.L": [
+          146,
+          137
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          119,
+          160
+        ],
+        "knee.L": [
+          141,
+          159
+        ],
+        "near_eye": [
+          148,
+          105
+        ],
+        "neck": [
+          129,
+          120
+        ],
+        "chin": [
+          141,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          -7,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        87,
+        50,
+        168,
+        180
+      ]
+    },
+    "20": {
+      "pose_id": "j020",
+      "source_frame": "2",
+      "ms": "20",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "compress",
+      "root_offset": "0|0",
+      "rule_lift_px": "5.37429",
+      "ankle_R_local_z": "5.00001",
+      "ankle_L_local_z": "5.0",
+      "min_heel_world_z": "5.37429",
+      "min_ball_world_z": "5.37429",
+      "anchors": {
+        "Grip_Main": [
+          112,
+          149
+        ],
+        "Grip_Off": [
+          109,
+          145
+        ],
+        "Guard": [
+          115,
+          154
+        ],
+        "Tip": [
+          134,
+          179
+        ],
+        "Pommel": [
+          107,
+          142
+        ],
+        "hand.R": [
+          112,
+          149
+        ],
+        "hand.L": [
+          151,
+          148
+        ],
+        "elbow.R": [
+          118,
+          144
+        ],
+        "elbow.L": [
+          150,
+          138
+        ],
+        "shoulder.R": [
+          122,
+          129
+        ],
+        "shoulder.L": [
+          140,
+          129
+        ],
+        "Pelvis": [
+          127,
+          151
+        ],
+        "Chest": [
+          131,
+          129
+        ],
+        "wrist.R": [
+          116,
+          146
+        ],
+        "wrist.L": [
+          150,
+          141
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          121,
+          162
+        ],
+        "knee.L": [
+          145,
+          162
+        ],
+        "near_eye": [
+          153,
+          111
+        ],
+        "neck": [
+          134,
+          126
+        ],
+        "chin": [
+          146,
+          127
+        ],
+        "buckle": [
+          135,
+          150
+        ],
+        "head_delta": [
+          -2,
+          6
+        ]
+      },
+      "bbox_exclusive": [
+        92,
+        56,
+        173,
+        180
+      ]
+    },
+    "40": {
+      "pose_id": "j040",
+      "source_frame": "3",
+      "ms": "40",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "10.681",
+      "ankle_R_local_z": "5.32552",
+      "ankle_L_local_z": "5.60237",
+      "min_heel_world_z": "11.13444",
+      "min_ball_world_z": "10.681",
+      "anchors": {
+        "Grip_Main": [
+          110,
+          147
+        ],
+        "Grip_Off": [
+          107,
+          143
+        ],
+        "Guard": [
+          113,
+          153
+        ],
+        "Tip": [
+          130,
+          178
+        ],
+        "Pommel": [
+          105,
+          141
+        ],
+        "hand.R": [
+          110,
+          147
+        ],
+        "hand.L": [
+          150,
+          144
+        ],
+        "elbow.R": [
+          118,
+          140
+        ],
+        "elbow.L": [
+          150,
+          135
+        ],
+        "shoulder.R": [
+          122,
+          126
+        ],
+        "shoulder.L": [
+          139,
+          125
+        ],
+        "Pelvis": [
+          127,
+          147
+        ],
+        "Chest": [
+          130,
+          125
+        ],
+        "wrist.R": [
+          115,
+          142
+        ],
+        "wrist.L": [
+          150,
+          138
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          145,
+          178
+        ],
+        "knee.R": [
+          121,
+          161
+        ],
+        "knee.L": [
+          144,
+          160
+        ],
+        "near_eye": [
+          151,
+          108
+        ],
+        "neck": [
+          132,
+          123
+        ],
+        "chin": [
+          144,
+          124
+        ],
+        "buckle": [
+          135,
+          146
+        ],
+        "head_delta": [
+          -4,
+          3
+        ]
+      },
+      "bbox_exclusive": [
+        90,
+        53,
+        171,
+        180
+      ]
+    },
+    "60": {
+      "pose_id": "j060",
+      "source_frame": "4",
+      "ms": "60",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "push",
+      "root_offset": "0|0",
+      "rule_lift_px": "15.85339",
+      "ankle_R_local_z": "5.93769",
+      "ankle_L_local_z": "6.80883",
+      "min_heel_world_z": "17.19395",
+      "min_ball_world_z": "15.85339",
+      "anchors": {
+        "Grip_Main": [
+          108,
+          144
+        ],
+        "Grip_Off": [
+          106,
+          140
+        ],
+        "Guard": [
+          110,
+          150
+        ],
+        "Tip": [
+          125,
+          177
+        ],
+        "Pommel": [
+          104,
+          137
+        ],
+        "hand.R": [
+          108,
+          144
+        ],
+        "hand.L": [
+          150,
+          138
+        ],
+        "elbow.R": [
+          117,
+          135
+        ],
+        "elbow.L": [
+          149,
+          130
+        ],
+        "shoulder.R": [
+          121,
+          121
+        ],
+        "shoulder.L": [
+          138,
+          120
+        ],
+        "Pelvis": [
+          128,
+          143
+        ],
+        "Chest": [
+          130,
+          121
+        ],
+        "wrist.R": [
+          113,
+          139
+        ],
+        "wrist.L": [
+          149,
+          132
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          146,
+          177
+        ],
+        "knee.R": [
+          121,
+          160
+        ],
+        "knee.L": [
+          145,
+          157
+        ],
+        "near_eye": [
+          150,
+          104
+        ],
+        "neck": [
+          131,
+          119
+        ],
+        "chin": [
+          143,
+          120
+        ],
+        "buckle": [
+          136,
+          142
+        ],
+        "head_delta": [
+          -5,
+          -1
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        49,
+        170,
+        180
+      ]
+    },
+    "80": {
+      "pose_id": "j080",
+      "source_frame": "5",
+      "ms": "80",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "20.82642",
+      "ankle_R_local_z": "6.71391",
+      "ankle_L_local_z": "9.10541",
+      "min_heel_world_z": "23.36926",
+      "min_ball_world_z": "20.82642",
+      "anchors": {
+        "Grip_Main": [
+          107,
+          142
+        ],
+        "Grip_Off": [
+          105,
+          138
+        ],
+        "Guard": [
+          109,
+          148
+        ],
+        "Tip": [
+          119,
+          176
+        ],
+        "Pommel": [
+          104,
+          135
+        ],
+        "hand.R": [
+          107,
+          142
+        ],
+        "hand.L": [
+          152,
+          134
+        ],
+        "elbow.R": [
+          117,
+          133
+        ],
+        "elbow.L": [
+          150,
+          127
+        ],
+        "shoulder.R": [
+          122,
+          119
+        ],
+        "shoulder.L": [
+          138,
+          118
+        ],
+        "Pelvis": [
+          129,
+          141
+        ],
+        "Chest": [
+          130,
+          119
+        ],
+        "wrist.R": [
+          112,
+          137
+        ],
+        "wrist.L": [
+          151,
+          129
+        ],
+        "ball.R": [
+          124,
+          180
+        ],
+        "ball.L": [
+          147,
+          176
+        ],
+        "knee.R": [
+          122,
+          159
+        ],
+        "knee.L": [
+          146,
+          155
+        ],
+        "near_eye": [
+          150,
+          101
+        ],
+        "neck": [
+          131,
+          116
+        ],
+        "chin": [
+          143,
+          117
+        ],
+        "buckle": [
+          137,
+          140
+        ],
+        "head_delta": [
+          -5,
+          -4
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        46,
+        170,
+        180
+      ]
+    },
+    "100": {
+      "pose_id": "j100",
+      "source_frame": "6",
+      "ms": "100",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "extend",
+      "root_offset": "0|0",
+      "rule_lift_px": "25.53754",
+      "ankle_R_local_z": "7.43462",
+      "ankle_L_local_z": "11.67146",
+      "min_heel_world_z": "29.29976",
+      "min_ball_world_z": "25.53754",
+      "anchors": {
+        "Grip_Main": [
+          106,
+          140
+        ],
+        "Grip_Off": [
+          105,
+          136
+        ],
+        "Guard": [
+          107,
+          146
+        ],
+        "Tip": [
+          112,
+          175
+        ],
+        "Pommel": [
+          104,
+          133
+        ],
+        "hand.R": [
+          106,
+          140
+        ],
+        "hand.L": [
+          154,
+          131
+        ],
+        "elbow.R": [
+          118,
+          133
+        ],
+        "elbow.L": [
+          151,
+          125
+        ],
+        "shoulder.R": [
+          122,
+          118
+        ],
+        "shoulder.L": [
+          138,
+          117
+        ],
+        "Pelvis": [
+          129,
+          140
+        ],
+        "Chest": [
+          130,
+          118
+        ],
+        "wrist.R": [
+          112,
+          136
+        ],
+        "wrist.L": [
+          152,
+          127
+        ],
+        "ball.R": [
+          122,
+          180
+        ],
+        "ball.L": [
+          151,
+          173
+        ],
+        "knee.R": [
+          123,
+          158
+        ],
+        "knee.L": [
+          148,
+          152
+        ],
+        "near_eye": [
+          150,
+          100
+        ],
+        "neck": [
+          131,
+          115
+        ],
+        "chin": [
+          143,
+          116
+        ],
+        "buckle": [
+          137,
+          139
+        ],
+        "head_delta": [
+          -5,
+          -5
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        45,
+        170,
+        180
+      ]
+    },
+    "120": {
+      "pose_id": "j120",
+      "source_frame": "7",
+      "ms": "120",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "29.92751",
+      "ankle_R_local_z": "8.22602",
+      "ankle_L_local_z": "13.38577",
+      "min_heel_world_z": "34.89503",
+      "min_ball_world_z": "30.23554",
+      "anchors": {
+        "Grip_Main": [
+          105,
+          140
+        ],
+        "Grip_Off": [
+          105,
+          136
+        ],
+        "Guard": [
+          105,
+          146
+        ],
+        "Tip": [
+          105,
+          174
+        ],
+        "Pommel": [
+          105,
+          133
+        ],
+        "hand.R": [
+          105,
+          140
+        ],
+        "hand.L": [
+          155,
+          130
+        ],
+        "elbow.R": [
+          119,
+          134
+        ],
+        "elbow.L": [
+          152,
+          125
+        ],
+        "shoulder.R": [
+          123,
+          119
+        ],
+        "shoulder.L": [
+          138,
+          118
+        ],
+        "Pelvis": [
+          129,
+          140
+        ],
+        "Chest": [
+          130,
+          118
+        ],
+        "wrist.R": [
+          111,
+          137
+        ],
+        "wrist.L": [
+          153,
+          126
+        ],
+        "ball.R": [
+          120,
+          179
+        ],
+        "ball.L": [
+          152,
+          172
+        ],
+        "knee.R": [
+          124,
+          159
+        ],
+        "knee.L": [
+          150,
+          149
+        ],
+        "near_eye": [
+          150,
+          100
+        ],
+        "neck": [
+          131,
+          115
+        ],
+        "chin": [
+          143,
+          116
+        ],
+        "buckle": [
+          137,
+          139
+        ],
+        "head_delta": [
+          -5,
+          -5
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        45,
+        170,
+        179
+      ]
+    },
+    "140": {
+      "pose_id": "j140",
+      "source_frame": "8",
+      "ms": "140",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "33.94113",
+      "ankle_R_local_z": "9.38165",
+      "ankle_L_local_z": "14.92487",
+      "min_heel_world_z": "40.46986",
+      "min_ball_world_z": "35.01256",
+      "anchors": {
+        "Grip_Main": [
+          105,
+          140
+        ],
+        "Grip_Off": [
+          106,
+          136
+        ],
+        "Guard": [
+          104,
+          146
+        ],
+        "Tip": [
+          98,
+          173
+        ],
+        "Pommel": [
+          107,
+          133
+        ],
+        "hand.R": [
+          105,
+          140
+        ],
+        "hand.L": [
+          158,
+          130
+        ],
+        "elbow.R": [
+          120,
+          136
+        ],
+        "elbow.L": [
+          154,
+          126
+        ],
+        "shoulder.R": [
+          124,
+          120
+        ],
+        "shoulder.L": [
+          139,
+          119
+        ],
+        "Pelvis": [
+          129,
+          141
+        ],
+        "Chest": [
+          131,
+          120
+        ],
+        "wrist.R": [
+          112,
+          138
+        ],
+        "wrist.L": [
+          155,
+          127
+        ],
+        "ball.R": [
+          119,
+          178
+        ],
+        "ball.L": [
+          153,
+          170
+        ],
+        "knee.R": [
+          124,
+          160
+        ],
+        "knee.L": [
+          152,
+          147
+        ],
+        "near_eye": [
+          152,
+          102
+        ],
+        "neck": [
+          133,
+          117
+        ],
+        "chin": [
+          145,
+          118
+        ],
+        "buckle": [
+          137,
+          140
+        ],
+        "head_delta": [
+          -3,
+          -3
+        ]
+      },
+      "bbox_exclusive": [
+        91,
+        47,
+        172,
+        178
+      ]
+    },
+    "160": {
+      "pose_id": "j160",
+      "source_frame": "9",
+      "ms": "160",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "37.52791",
+      "ankle_R_local_z": "10.63769",
+      "ankle_L_local_z": "16.19947",
+      "min_heel_world_z": "45.65693",
+      "min_ball_world_z": "39.57701",
+      "anchors": {
+        "Grip_Main": [
+          105,
+          140
+        ],
+        "Grip_Off": [
+          107,
+          137
+        ],
+        "Guard": [
+          103,
+          146
+        ],
+        "Tip": [
+          91,
+          172
+        ],
+        "Pommel": [
+          108,
+          134
+        ],
+        "hand.R": [
+          105,
+          140
+        ],
+        "hand.L": [
+          160,
+          130
+        ],
+        "elbow.R": [
+          121,
+          137
+        ],
+        "elbow.L": [
+          155,
+          127
+        ],
+        "shoulder.R": [
+          125,
+          122
+        ],
+        "shoulder.L": [
+          140,
+          121
+        ],
+        "Pelvis": [
+          129,
+          143
+        ],
+        "Chest": [
+          132,
+          121
+        ],
+        "wrist.R": [
+          112,
+          139
+        ],
+        "wrist.L": [
+          156,
+          128
+        ],
+        "ball.R": [
+          119,
+          177
+        ],
+        "ball.L": [
+          153,
+          169
+        ],
+        "knee.R": [
+          125,
+          160
+        ],
+        "knee.L": [
+          153,
+          145
+        ],
+        "near_eye": [
+          153,
+          103
+        ],
+        "neck": [
+          134,
+          118
+        ],
+        "chin": [
+          146,
+          119
+        ],
+        "buckle": [
+          137,
+          142
+        ],
+        "head_delta": [
+          -2,
+          -2
+        ]
+      },
+      "bbox_exclusive": [
+        91,
+        48,
+        173,
+        177
+      ]
+    },
+    "180": {
+      "pose_id": "j180",
+      "source_frame": "10",
+      "ms": "180",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "tuck",
+      "root_offset": "0|0",
+      "rule_lift_px": "40.64276",
+      "ankle_R_local_z": "11.74736",
+      "ankle_L_local_z": "17.12049",
+      "min_heel_world_z": "50.1084",
+      "min_ball_world_z": "43.64276",
+      "anchors": {
+        "Grip_Main": [
+          106,
+          140
+        ],
+        "Grip_Off": [
+          108,
+          137
+        ],
+        "Guard": [
+          102,
+          145
+        ],
+        "Tip": [
+          85,
+          170
+        ],
+        "Pommel": [
+          110,
+          134
+        ],
+        "hand.R": [
+          106,
+          140
+        ],
+        "hand.L": [
+          162,
+          129
+        ],
+        "elbow.R": [
+          122,
+          138
+        ],
+        "elbow.L": [
+          156,
+          127
+        ],
+        "shoulder.R": [
+          125,
+          123
+        ],
+        "shoulder.L": [
+          141,
+          121
+        ],
+        "Pelvis": [
+          129,
+          144
+        ],
+        "Chest": [
+          133,
+          122
+        ],
+        "wrist.R": [
+          113,
+          139
+        ],
+        "wrist.L": [
+          158,
+          128
+        ],
+        "ball.R": [
+          118,
+          176
+        ],
+        "ball.L": [
+          154,
+          168
+        ],
+        "knee.R": [
+          125,
+          161
+        ],
+        "knee.L": [
+          154,
+          143
+        ],
+        "near_eye": [
+          154,
+          104
+        ],
+        "neck": [
+          135,
+          119
+        ],
+        "chin": [
+          147,
+          120
+        ],
+        "buckle": [
+          137,
+          143
+        ],
+        "head_delta": [
+          -1,
+          -1
+        ]
+      },
+      "bbox_exclusive": [
+        85,
+        49,
+        174,
+        176
+      ]
+    },
+    "200": {
+      "pose_id": "j200",
+      "source_frame": "11",
+      "ms": "200",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "43.24651",
+      "ankle_R_local_z": "12.84858",
+      "ankle_L_local_z": "17.81605",
+      "min_heel_world_z": "53.94831",
+      "min_ball_world_z": "47.26208",
+      "anchors": {
+        "Grip_Main": [
+          105,
+          140
+        ],
+        "Grip_Off": [
+          108,
+          136
+        ],
+        "Guard": [
+          101,
+          144
+        ],
+        "Tip": [
+          79,
+          168
+        ],
+        "Pommel": [
+          111,
+          134
+        ],
+        "hand.R": [
+          105,
+          140
+        ],
+        "hand.L": [
+          163,
+          127
+        ],
+        "elbow.R": [
+          122,
+          139
+        ],
+        "elbow.L": [
+          156,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          123
+        ],
+        "shoulder.L": [
+          141,
+          122
+        ],
+        "Pelvis": [
+          129,
+          144
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          112,
+          140
+        ],
+        "wrist.L": [
+          158,
+          126
+        ],
+        "ball.R": [
+          117,
+          175
+        ],
+        "ball.L": [
+          154,
+          167
+        ],
+        "knee.R": [
+          124,
+          161
+        ],
+        "knee.L": [
+          153,
+          142
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          137,
+          143
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        79,
+        50,
+        175,
+        175
+      ]
+    },
+    "220": {
+      "pose_id": "j220",
+      "source_frame": "12",
+      "ms": "220",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "45.3064",
+      "ankle_R_local_z": "14.08061",
+      "ankle_L_local_z": "18.40935",
+      "min_heel_world_z": "57.34683",
+      "min_ball_world_z": "50.49079",
+      "anchors": {
+        "Grip_Main": [
+          104,
+          139
+        ],
+        "Grip_Off": [
+          108,
+          136
+        ],
+        "Guard": [
+          99,
+          143
+        ],
+        "Tip": [
+          73,
+          165
+        ],
+        "Pommel": [
+          111,
+          134
+        ],
+        "hand.R": [
+          104,
+          139
+        ],
+        "hand.L": [
+          163,
+          127
+        ],
+        "elbow.R": [
+          121,
+          139
+        ],
+        "elbow.L": [
+          156,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          123
+        ],
+        "shoulder.L": [
+          140,
+          122
+        ],
+        "Pelvis": [
+          128,
+          144
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          111,
+          139
+        ],
+        "wrist.L": [
+          158,
+          126
+        ],
+        "ball.R": [
+          115,
+          174
+        ],
+        "ball.L": [
+          155,
+          167
+        ],
+        "knee.R": [
+          124,
+          161
+        ],
+        "knee.L": [
+          152,
+          141
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        73,
+        50,
+        175,
+        174
+      ]
+    },
+    "240": {
+      "pose_id": "j240",
+      "source_frame": "13",
+      "ms": "240",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "46.79654",
+      "ankle_R_local_z": "15.20253",
+      "ankle_L_local_z": "18.80309",
+      "min_heel_world_z": "60.03962",
+      "min_ball_world_z": "53.05755",
+      "anchors": {
+        "Grip_Main": [
+          104,
+          139
+        ],
+        "Grip_Off": [
+          108,
+          136
+        ],
+        "Guard": [
+          98,
+          143
+        ],
+        "Tip": [
+          68,
+          163
+        ],
+        "Pommel": [
+          111,
+          134
+        ],
+        "hand.R": [
+          104,
+          139
+        ],
+        "hand.L": [
+          164,
+          127
+        ],
+        "elbow.R": [
+          121,
+          139
+        ],
+        "elbow.L": [
+          156,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          111,
+          139
+        ],
+        "wrist.L": [
+          158,
+          126
+        ],
+        "ball.R": [
+          114,
+          173
+        ],
+        "ball.L": [
+          156,
+          166
+        ],
+        "knee.R": [
+          123,
+          161
+        ],
+        "knee.L": [
+          151,
+          141
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        68,
+        50,
+        175,
+        173
+      ]
+    },
+    "260": {
+      "pose_id": "j260",
+      "source_frame": "14",
+      "ms": "260",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "47.69819",
+      "ankle_R_local_z": "15.97253",
+      "ankle_L_local_z": "18.90019",
+      "min_heel_world_z": "61.76886",
+      "min_ball_world_z": "54.6982",
+      "anchors": {
+        "Grip_Main": [
+          104,
+          138
+        ],
+        "Grip_Off": [
+          108,
+          136
+        ],
+        "Guard": [
+          98,
+          142
+        ],
+        "Tip": [
+          64,
+          160
+        ],
+        "Pommel": [
+          112,
+          134
+        ],
+        "hand.R": [
+          104,
+          138
+        ],
+        "hand.L": [
+          164,
+          127
+        ],
+        "elbow.R": [
+          121,
+          140
+        ],
+        "elbow.L": [
+          156,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          111,
+          139
+        ],
+        "wrist.L": [
+          158,
+          126
+        ],
+        "ball.R": [
+          114,
+          172
+        ],
+        "ball.L": [
+          156,
+          166
+        ],
+        "knee.R": [
+          123,
+          161
+        ],
+        "knee.L": [
+          151,
+          140
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        64,
+        50,
+        175,
+        172
+      ]
+    },
+    "280": {
+      "pose_id": "j280",
+      "source_frame": "15",
+      "ms": "280",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "apex",
+      "root_offset": "0|0",
+      "rule_lift_px": "48.0",
+      "ankle_R_local_z": "16.47275",
+      "ankle_L_local_z": "18.61913",
+      "min_heel_world_z": "62.48765",
+      "min_ball_world_z": "55.47631",
+      "anchors": {
+        "Grip_Main": [
+          104,
+          138
+        ],
+        "Grip_Off": [
+          109,
+          135
+        ],
+        "Guard": [
+          98,
+          141
+        ],
+        "Tip": [
+          63,
+          159
+        ],
+        "Pommel": [
+          112,
+          133
+        ],
+        "hand.R": [
+          104,
+          138
+        ],
+        "hand.L": [
+          165,
+          127
+        ],
+        "elbow.R": [
+          121,
+          140
+        ],
+        "elbow.L": [
+          156,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          111,
+          139
+        ],
+        "wrist.L": [
+          159,
+          126
+        ],
+        "ball.R": [
+          114,
+          172
+        ],
+        "ball.L": [
+          156,
+          166
+        ],
+        "knee.R": [
+          123,
+          161
+        ],
+        "knee.L": [
+          151,
+          140
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        63,
+        50,
+        175,
+        172
+      ]
+    },
+    "300": {
+      "pose_id": "j300",
+      "source_frame": "16",
+      "ms": "300",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "47.69819",
+      "ankle_R_local_z": "16.86401",
+      "ankle_L_local_z": "18.06738",
+      "min_heel_world_z": "61.52965",
+      "min_ball_world_z": "55.54747",
+      "anchors": {
+        "Grip_Main": [
+          104,
+          137
+        ],
+        "Grip_Off": [
+          109,
+          135
+        ],
+        "Guard": [
+          97,
+          141
+        ],
+        "Tip": [
+          62,
+          157
+        ],
+        "Pommel": [
+          113,
+          133
+        ],
+        "hand.R": [
+          104,
+          137
+        ],
+        "hand.L": [
+          165,
+          127
+        ],
+        "elbow.R": [
+          121,
+          140
+        ],
+        "elbow.L": [
+          156,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          111,
+          138
+        ],
+        "wrist.L": [
+          159,
+          126
+        ],
+        "ball.R": [
+          114,
+          171
+        ],
+        "ball.L": [
+          157,
+          166
+        ],
+        "knee.R": [
+          123,
+          161
+        ],
+        "knee.L": [
+          151,
+          141
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        62,
+        50,
+        175,
+        171
+      ]
+    },
+    "320": {
+      "pose_id": "j320",
+      "source_frame": "17",
+      "ms": "320",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "46.79654",
+      "ankle_R_local_z": "17.02202",
+      "ankle_L_local_z": "17.43461",
+      "min_heel_world_z": "59.89544",
+      "min_ball_world_z": "54.79654",
+      "anchors": {
+        "Grip_Main": [
+          104,
+          137
+        ],
+        "Grip_Off": [
+          110,
+          135
+        ],
+        "Guard": [
+          97,
+          141
+        ],
+        "Tip": [
+          62,
+          156
+        ],
+        "Pommel": [
+          114,
+          133
+        ],
+        "hand.R": [
+          104,
+          137
+        ],
+        "hand.L": [
+          166,
+          127
+        ],
+        "elbow.R": [
+          121,
+          140
+        ],
+        "elbow.L": [
+          155,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          111,
+          138
+        ],
+        "wrist.L": [
+          159,
+          126
+        ],
+        "ball.R": [
+          114,
+          171
+        ],
+        "ball.L": [
+          154,
+          167
+        ],
+        "knee.R": [
+          123,
+          161
+        ],
+        "knee.L": [
+          151,
+          142
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        62,
+        50,
+        175,
+        171
+      ]
+    },
+    "340": {
+      "pose_id": "j340",
+      "source_frame": "18",
+      "ms": "340",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "45.3064",
+      "ankle_R_local_z": "16.80078",
+      "ankle_L_local_z": "16.7311",
+      "min_heel_world_z": "57.60953",
+      "min_ball_world_z": "53.1064",
+      "anchors": {
+        "Grip_Main": [
+          105,
+          137
+        ],
+        "Grip_Off": [
+          110,
+          135
+        ],
+        "Guard": [
+          98,
+          141
+        ],
+        "Tip": [
+          63,
+          157
+        ],
+        "Pommel": [
+          114,
+          133
+        ],
+        "hand.R": [
+          105,
+          137
+        ],
+        "hand.L": [
+          165,
+          127
+        ],
+        "elbow.R": [
+          122,
+          140
+        ],
+        "elbow.L": [
+          155,
+          126
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          112,
+          138
+        ],
+        "wrist.L": [
+          158,
+          126
+        ],
+        "ball.R": [
+          114,
+          171
+        ],
+        "ball.L": [
+          154,
+          167
+        ],
+        "knee.R": [
+          123,
+          161
+        ],
+        "knee.L": [
+          151,
+          142
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        63,
+        50,
+        175,
+        171
+      ]
+    },
+    "360": {
+      "pose_id": "j360",
+      "source_frame": "19",
+      "ms": "360",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "43.24651",
+      "ankle_R_local_z": "16.24261",
+      "ankle_L_local_z": "15.86467",
+      "min_heel_world_z": "54.5909",
+      "min_ball_world_z": "50.54651",
+      "anchors": {
+        "Grip_Main": [
+          105,
+          138
+        ],
+        "Grip_Off": [
+          110,
+          135
+        ],
+        "Guard": [
+          99,
+          141
+        ],
+        "Tip": [
+          65,
+          159
+        ],
+        "Pommel": [
+          114,
+          133
+        ],
+        "hand.R": [
+          105,
+          138
+        ],
+        "hand.L": [
+          164,
+          129
+        ],
+        "elbow.R": [
+          122,
+          139
+        ],
+        "elbow.L": [
+          156,
+          127
+        ],
+        "shoulder.R": [
+          126,
+          124
+        ],
+        "shoulder.L": [
+          140,
+          122
+        ],
+        "Pelvis": [
+          128,
+          144
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          112,
+          138
+        ],
+        "wrist.L": [
+          158,
+          128
+        ],
+        "ball.R": [
+          115,
+          172
+        ],
+        "ball.L": [
+          154,
+          168
+        ],
+        "knee.R": [
+          124,
+          161
+        ],
+        "knee.L": [
+          152,
+          143
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        65,
+        50,
+        175,
+        172
+      ]
+    },
+    "380": {
+      "pose_id": "j380",
+      "source_frame": "20",
+      "ms": "380",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "40.64276",
+      "ankle_R_local_z": "15.50502",
+      "ankle_L_local_z": "14.87636",
+      "min_heel_world_z": "50.91829",
+      "min_ball_world_z": "47.29276",
+      "anchors": {
+        "Grip_Main": [
+          106,
+          138
+        ],
+        "Grip_Off": [
+          110,
+          135
+        ],
+        "Guard": [
+          100,
+          142
+        ],
+        "Tip": [
+          68,
+          161
+        ],
+        "Pommel": [
+          114,
+          133
+        ],
+        "hand.R": [
+          106,
+          138
+        ],
+        "hand.L": [
+          163,
+          129
+        ],
+        "elbow.R": [
+          122,
+          139
+        ],
+        "elbow.L": [
+          156,
+          127
+        ],
+        "shoulder.R": [
+          126,
+          123
+        ],
+        "shoulder.L": [
+          140,
+          122
+        ],
+        "Pelvis": [
+          128,
+          144
+        ],
+        "Chest": [
+          133,
+          123
+        ],
+        "wrist.R": [
+          113,
+          138
+        ],
+        "wrist.L": [
+          158,
+          128
+        ],
+        "ball.R": [
+          117,
+          173
+        ],
+        "ball.L": [
+          154,
+          169
+        ],
+        "knee.R": [
+          125,
+          161
+        ],
+        "knee.L": [
+          152,
+          144
+        ],
+        "near_eye": [
+          155,
+          105
+        ],
+        "neck": [
+          136,
+          120
+        ],
+        "chin": [
+          148,
+          121
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "head_delta": [
+          0,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        68,
+        50,
+        175,
+        173
+      ]
+    },
+    "400": {
+      "pose_id": "j400",
+      "source_frame": "21",
+      "ms": "400",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "descend",
+      "root_offset": "0|0",
+      "rule_lift_px": "37.52791",
+      "ankle_R_local_z": "14.74736",
+      "ankle_L_local_z": "13.80883",
+      "min_heel_world_z": "46.67771",
+      "min_ball_world_z": "43.52791",
+      "anchors": {
+        "Grip_Main": [
+          106,
+          139
+        ],
+        "Grip_Off": [
+          111,
+          136
+        ],
+        "Guard": [
+          101,
+          142
+        ],
+        "Tip": [
+          72,
+          163
+        ],
+        "Pommel": [
+          114,
+          133
+        ],
+        "hand.R": [
+          106,
+          139
+        ],
+        "hand.L": [
+          162,
+          131
+        ],
+        "elbow.R": [
+          122,
+          138
+        ],
+        "elbow.L": [
+          156,
+          128
+        ],
+        "shoulder.R": [
+          126,
+          123
+        ],
+        "shoulder.L": [
+          140,
+          122
+        ],
+        "Pelvis": [
+          128,
+          144
+        ],
+        "Chest": [
+          133,
+          122
+        ],
+        "wrist.R": [
+          113,
+          139
+        ],
+        "wrist.L": [
+          158,
+          129
+        ],
+        "ball.R": [
+          118,
+          173
+        ],
+        "ball.L": [
+          154,
+          170
+        ],
+        "knee.R": [
+          125,
+          161
+        ],
+        "knee.L": [
+          153,
+          146
+        ],
+        "near_eye": [
+          154,
+          104
+        ],
+        "neck": [
+          135,
+          119
+        ],
+        "chin": [
+          147,
+          120
+        ],
+        "buckle": [
+          136,
+          143
+        ],
+        "head_delta": [
+          -1,
+          -1
+        ]
+      },
+      "bbox_exclusive": [
+        72,
+        49,
+        174,
+        173
+      ]
+    },
+    "420": {
+      "pose_id": "j420",
+      "source_frame": "22",
+      "ms": "420",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "33.94113",
+      "ankle_R_local_z": "13.95085",
+      "ankle_L_local_z": "12.4481",
+      "min_heel_world_z": "41.6925",
+      "min_ball_world_z": "39.29818",
+      "anchors": {
+        "Grip_Main": [
+          107,
+          139
+        ],
+        "Grip_Off": [
+          111,
+          136
+        ],
+        "Guard": [
+          102,
+          143
+        ],
+        "Tip": [
+          76,
+          164
+        ],
+        "Pommel": [
+          114,
+          133
+        ],
+        "hand.R": [
+          107,
+          139
+        ],
+        "hand.L": [
+          161,
+          132
+        ],
+        "elbow.R": [
+          122,
+          138
+        ],
+        "elbow.L": [
+          155,
+          128
+        ],
+        "shoulder.R": [
+          125,
+          122
+        ],
+        "shoulder.L": [
+          140,
+          121
+        ],
+        "Pelvis": [
+          128,
+          143
+        ],
+        "Chest": [
+          133,
+          122
+        ],
+        "wrist.R": [
+          114,
+          139
+        ],
+        "wrist.L": [
+          157,
+          129
+        ],
+        "ball.R": [
+          119,
+          174
+        ],
+        "ball.L": [
+          154,
+          171
+        ],
+        "knee.R": [
+          125,
+          160
+        ],
+        "knee.L": [
+          153,
+          147
+        ],
+        "near_eye": [
+          154,
+          104
+        ],
+        "neck": [
+          135,
+          119
+        ],
+        "chin": [
+          147,
+          120
+        ],
+        "buckle": [
+          136,
+          142
+        ],
+        "head_delta": [
+          -1,
+          -1
+        ]
+      },
+      "bbox_exclusive": [
+        76,
+        49,
+        174,
+        174
+      ]
+    },
+    "440": {
+      "pose_id": "j440",
+      "source_frame": "23",
+      "ms": "440",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "29.92751",
+      "ankle_R_local_z": "12.99297",
+      "ankle_L_local_z": "10.75108",
+      "min_heel_world_z": "35.95269",
+      "min_ball_world_z": "34.563",
+      "anchors": {
+        "Grip_Main": [
+          108,
+          139
+        ],
+        "Grip_Off": [
+          111,
+          135
+        ],
+        "Guard": [
+          104,
+          143
+        ],
+        "Tip": [
+          81,
+          166
+        ],
+        "Pommel": [
+          113,
+          133
+        ],
+        "hand.R": [
+          108,
+          139
+        ],
+        "hand.L": [
+          160,
+          132
+        ],
+        "elbow.R": [
+          122,
+          137
+        ],
+        "elbow.L": [
+          155,
+          128
+        ],
+        "shoulder.R": [
+          124,
+          121
+        ],
+        "shoulder.L": [
+          140,
+          120
+        ],
+        "Pelvis": [
+          128,
+          142
+        ],
+        "Chest": [
+          132,
+          121
+        ],
+        "wrist.R": [
+          115,
+          138
+        ],
+        "wrist.L": [
+          156,
+          129
+        ],
+        "ball.R": [
+          119,
+          175
+        ],
+        "ball.L": [
+          153,
+          173
+        ],
+        "knee.R": [
+          125,
+          160
+        ],
+        "knee.L": [
+          152,
+          150
+        ],
+        "near_eye": [
+          153,
+          103
+        ],
+        "neck": [
+          134,
+          118
+        ],
+        "chin": [
+          146,
+          119
+        ],
+        "buckle": [
+          136,
+          141
+        ],
+        "head_delta": [
+          -2,
+          -2
+        ]
+      },
+      "bbox_exclusive": [
+        81,
+        48,
+        173,
+        175
+      ]
+    },
+    "460": {
+      "pose_id": "j460",
+      "source_frame": "24",
+      "ms": "460",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "25.53754",
+      "ankle_R_local_z": "11.88215",
+      "ankle_L_local_z": "9.01727",
+      "min_heel_world_z": "29.80323",
+      "min_ball_world_z": "28.94787",
+      "anchors": {
+        "Grip_Main": [
+          108,
+          139
+        ],
+        "Grip_Off": [
+          111,
+          135
+        ],
+        "Guard": [
+          105,
+          143
+        ],
+        "Tip": [
+          88,
+          168
+        ],
+        "Pommel": [
+          112,
+          133
+        ],
+        "hand.R": [
+          108,
+          139
+        ],
+        "hand.L": [
+          158,
+          133
+        ],
+        "elbow.R": [
+          122,
+          136
+        ],
+        "elbow.L": [
+          154,
+          128
+        ],
+        "shoulder.R": [
+          124,
+          121
+        ],
+        "shoulder.L": [
+          140,
+          120
+        ],
+        "Pelvis": [
+          129,
+          142
+        ],
+        "Chest": [
+          132,
+          120
+        ],
+        "wrist.R": [
+          115,
+          138
+        ],
+        "wrist.L": [
+          155,
+          130
+        ],
+        "ball.R": [
+          121,
+          176
+        ],
+        "ball.L": [
+          151,
+          175
+        ],
+        "knee.R": [
+          125,
+          159
+        ],
+        "knee.L": [
+          151,
+          152
+        ],
+        "near_eye": [
+          152,
+          102
+        ],
+        "neck": [
+          133,
+          117
+        ],
+        "chin": [
+          145,
+          118
+        ],
+        "buckle": [
+          137,
+          141
+        ],
+        "head_delta": [
+          -3,
+          -3
+        ]
+      },
+      "bbox_exclusive": [
+        88,
+        47,
+        172,
+        176
+      ]
+    },
+    "480": {
+      "pose_id": "j480",
+      "source_frame": "25",
+      "ms": "480",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "extend_feet",
+      "root_offset": "0|0",
+      "rule_lift_px": "20.82642",
+      "ankle_R_local_z": "10.63276",
+      "ankle_L_local_z": "7.54586",
+      "min_heel_world_z": "23.59373",
+      "min_ball_world_z": "22.82641",
+      "anchors": {
+        "Grip_Main": [
+          108,
+          139
+        ],
+        "Grip_Off": [
+          110,
+          136
+        ],
+        "Guard": [
+          107,
+          145
+        ],
+        "Tip": [
+          95,
+          170
+        ],
+        "Pommel": [
+          111,
+          133
+        ],
+        "hand.R": [
+          108,
+          139
+        ],
+        "hand.L": [
+          156,
+          134
+        ],
+        "elbow.R": [
+          121,
+          135
+        ],
+        "elbow.L": [
+          153,
+          128
+        ],
+        "shoulder.R": [
+          123,
+          120
+        ],
+        "shoulder.L": [
+          139,
+          119
+        ],
+        "Pelvis": [
+          129,
+          142
+        ],
+        "Chest": [
+          131,
+          120
+        ],
+        "wrist.R": [
+          115,
+          137
+        ],
+        "wrist.L": [
+          154,
+          130
+        ],
+        "ball.R": [
+          122,
+          177
+        ],
+        "ball.L": [
+          150,
+          176
+        ],
+        "knee.R": [
+          124,
+          158
+        ],
+        "knee.L": [
+          149,
+          155
+        ],
+        "near_eye": [
+          151,
+          102
+        ],
+        "neck": [
+          132,
+          117
+        ],
+        "chin": [
+          144,
+          118
+        ],
+        "buckle": [
+          137,
+          141
+        ],
+        "head_delta": [
+          -4,
+          -3
+        ]
+      },
+      "bbox_exclusive": [
+        90,
+        47,
+        171,
+        177
+      ]
+    },
+    "500": {
+      "pose_id": "j500",
+      "source_frame": "26",
+      "ms": "500",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "15.85339",
+      "ankle_R_local_z": "8.98507",
+      "ankle_L_local_z": "6.19395",
+      "min_heel_world_z": "17.24342",
+      "min_ball_world_z": "16.55991",
+      "anchors": {
+        "Grip_Main": [
+          109,
+          141
+        ],
+        "Grip_Off": [
+          109,
+          137
+        ],
+        "Guard": [
+          109,
+          146
+        ],
+        "Tip": [
+          106,
+          174
+        ],
+        "Pommel": [
+          110,
+          134
+        ],
+        "hand.R": [
+          109,
+          141
+        ],
+        "hand.L": [
+          153,
+          136
+        ],
+        "elbow.R": [
+          120,
+          135
+        ],
+        "elbow.L": [
+          152,
+          129
+        ],
+        "shoulder.R": [
+          122,
+          120
+        ],
+        "shoulder.L": [
+          139,
+          120
+        ],
+        "Pelvis": [
+          129,
+          142
+        ],
+        "Chest": [
+          130,
+          120
+        ],
+        "wrist.R": [
+          115,
+          138
+        ],
+        "wrist.L": [
+          152,
+          131
+        ],
+        "ball.R": [
+          124,
+          178
+        ],
+        "ball.L": [
+          148,
+          178
+        ],
+        "knee.R": [
+          123,
+          158
+        ],
+        "knee.L": [
+          146,
+          158
+        ],
+        "near_eye": [
+          150,
+          102
+        ],
+        "neck": [
+          131,
+          117
+        ],
+        "chin": [
+          143,
+          118
+        ],
+        "buckle": [
+          137,
+          141
+        ],
+        "head_delta": [
+          -5,
+          -3
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        47,
+        170,
+        178
+      ]
+    },
+    "520": {
+      "pose_id": "j520",
+      "source_frame": "27",
+      "ms": "520",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "reach",
+      "root_offset": "0|0",
+      "rule_lift_px": "10.681",
+      "ankle_R_local_z": "7.31322",
+      "ankle_L_local_z": "5.41184",
+      "min_heel_world_z": "11.2567",
+      "min_ball_world_z": "10.681",
+      "anchors": {
+        "Grip_Main": [
+          110,
+          142
+        ],
+        "Grip_Off": [
+          109,
+          138
+        ],
+        "Guard": [
+          111,
+          148
+        ],
+        "Tip": [
+          116,
+          176
+        ],
+        "Pommel": [
+          108,
+          135
+        ],
+        "hand.R": [
+          110,
+          142
+        ],
+        "hand.L": [
+          152,
+          138
+        ],
+        "elbow.R": [
+          118,
+          135
+        ],
+        "elbow.L": [
+          151,
+          130
+        ],
+        "shoulder.R": [
+          121,
+          121
+        ],
+        "shoulder.L": [
+          139,
+          120
+        ],
+        "Pelvis": [
+          129,
+          143
+        ],
+        "Chest": [
+          130,
+          121
+        ],
+        "wrist.R": [
+          115,
+          137
+        ],
+        "wrist.L": [
+          151,
+          132
+        ],
+        "ball.R": [
+          120,
+          179
+        ],
+        "ball.L": [
+          146,
+          178
+        ],
+        "knee.R": [
+          122,
+          158
+        ],
+        "knee.L": [
+          144,
+          159
+        ],
+        "near_eye": [
+          150,
+          103
+        ],
+        "neck": [
+          131,
+          118
+        ],
+        "chin": [
+          143,
+          119
+        ],
+        "buckle": [
+          137,
+          142
+        ],
+        "head_delta": [
+          -5,
+          -2
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        48,
+        170,
+        179
+      ]
+    },
+    "540": {
+      "pose_id": "j540",
+      "source_frame": "28",
+      "ms": "540",
+      "hold_ms": "20",
+      "clip": "jump",
+      "contacts": "none",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "5.37429",
+      "ankle_R_local_z": "5.83065",
+      "ankle_L_local_z": "5.18192",
+      "min_heel_world_z": "5.62624",
+      "min_ball_world_z": "5.37428",
+      "anchors": {
+        "Grip_Main": [
+          111,
+          144
+        ],
+        "Grip_Off": [
+          109,
+          140
+        ],
+        "Guard": [
+          113,
+          150
+        ],
+        "Tip": [
+          126,
+          177
+        ],
+        "Pommel": [
+          108,
+          137
+        ],
+        "hand.R": [
+          111,
+          144
+        ],
+        "hand.L": [
+          151,
+          141
+        ],
+        "elbow.R": [
+          117,
+          136
+        ],
+        "elbow.L": [
+          150,
+          132
+        ],
+        "shoulder.R": [
+          121,
+          123
+        ],
+        "shoulder.L": [
+          139,
+          122
+        ],
+        "Pelvis": [
+          129,
+          144
+        ],
+        "Chest": [
+          130,
+          122
+        ],
+        "wrist.R": [
+          115,
+          138
+        ],
+        "wrist.L": [
+          150,
+          135
+        ],
+        "ball.R": [
+          120,
+          179
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "knee.R": [
+          120,
+          159
+        ],
+        "knee.L": [
+          142,
+          159
+        ],
+        "near_eye": [
+          150,
+          104
+        ],
+        "neck": [
+          131,
+          119
+        ],
+        "chin": [
+          143,
+          120
+        ],
+        "buckle": [
+          137,
+          143
+        ],
+        "head_delta": [
+          -5,
+          -1
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        49,
+        170,
+        179
+      ]
+    },
+    "560": {
+      "pose_id": "j560",
+      "source_frame": "29",
+      "ms": "560",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "land",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "4.99999",
+      "ankle_L_local_z": "5.0",
+      "min_heel_world_z": "-1e-05",
+      "min_ball_world_z": "-1e-05",
+      "anchors": {
+        "Grip_Main": [
+          112,
+          147
+        ],
+        "Grip_Off": [
+          110,
+          143
+        ],
+        "Guard": [
+          116,
+          152
+        ],
+        "Tip": [
+          133,
+          179
+        ],
+        "Pommel": [
+          108,
+          140
+        ],
+        "hand.R": [
+          112,
+          147
+        ],
+        "hand.L": [
+          151,
+          145
+        ],
+        "elbow.R": [
+          116,
+          138
+        ],
+        "elbow.L": [
+          150,
+          135
+        ],
+        "shoulder.R": [
+          122,
+          125
+        ],
+        "shoulder.L": [
+          140,
+          124
+        ],
+        "Pelvis": [
+          128,
+          147
+        ],
+        "Chest": [
+          131,
+          125
+        ],
+        "wrist.R": [
+          115,
+          141
+        ],
+        "wrist.L": [
+          150,
+          138
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          120,
+          160
+        ],
+        "knee.L": [
+          142,
+          160
+        ],
+        "near_eye": [
+          152,
+          107
+        ],
+        "neck": [
+          133,
+          122
+        ],
+        "chin": [
+          145,
+          123
+        ],
+        "buckle": [
+          136,
+          146
+        ],
+        "head_delta": [
+          -3,
+          2
+        ]
+      },
+      "bbox_exclusive": [
+        91,
+        52,
+        172,
+        180
+      ]
+    },
+    "580": {
+      "pose_id": "j580",
+      "source_frame": "30",
+      "ms": "580",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "4.99999",
+      "min_heel_world_z": "0.0",
+      "min_ball_world_z": "0.0",
+      "anchors": {
+        "Grip_Main": [
+          112,
+          151
+        ],
+        "Grip_Off": [
+          109,
+          147
+        ],
+        "Guard": [
+          116,
+          155
+        ],
+        "Tip": [
+          138,
+          179
+        ],
+        "Pommel": [
+          107,
+          145
+        ],
+        "hand.R": [
+          112,
+          151
+        ],
+        "hand.L": [
+          153,
+          149
+        ],
+        "elbow.R": [
+          115,
+          143
+        ],
+        "elbow.L": [
+          151,
+          139
+        ],
+        "shoulder.R": [
+          123,
+          130
+        ],
+        "shoulder.L": [
+          141,
+          129
+        ],
+        "Pelvis": [
+          127,
+          151
+        ],
+        "Chest": [
+          132,
+          129
+        ],
+        "wrist.R": [
+          114,
+          145
+        ],
+        "wrist.L": [
+          152,
+          142
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          122,
+          162
+        ],
+        "knee.L": [
+          145,
+          162
+        ],
+        "near_eye": [
+          154,
+          111
+        ],
+        "neck": [
+          135,
+          126
+        ],
+        "chin": [
+          147,
+          127
+        ],
+        "buckle": [
+          135,
+          150
+        ],
+        "head_delta": [
+          -1,
+          6
+        ]
+      },
+      "bbox_exclusive": [
+        93,
+        56,
+        174,
+        180
+      ]
+    },
+    "600": {
+      "pose_id": "j600",
+      "source_frame": "31",
+      "ms": "600",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "absorb",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "5.0",
+      "min_heel_world_z": "-1e-05",
+      "min_ball_world_z": "0.0",
+      "anchors": {
+        "Grip_Main": [
+          112,
+          153
+        ],
+        "Grip_Off": [
+          108,
+          150
+        ],
+        "Guard": [
+          116,
+          157
+        ],
+        "Tip": [
+          140,
+          178
+        ],
+        "Pommel": [
+          105,
+          148
+        ],
+        "hand.R": [
+          112,
+          153
+        ],
+        "hand.L": [
+          154,
+          152
+        ],
+        "elbow.R": [
+          114,
+          145
+        ],
+        "elbow.L": [
+          152,
+          142
+        ],
+        "shoulder.R": [
+          124,
+          133
+        ],
+        "shoulder.L": [
+          142,
+          132
+        ],
+        "Pelvis": [
+          126,
+          154
+        ],
+        "Chest": [
+          133,
+          133
+        ],
+        "wrist.R": [
+          113,
+          147
+        ],
+        "wrist.L": [
+          153,
+          145
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          123,
+          163
+        ],
+        "knee.L": [
+          146,
+          163
+        ],
+        "near_eye": [
+          156,
+          115
+        ],
+        "neck": [
+          137,
+          130
+        ],
+        "chin": [
+          149,
+          131
+        ],
+        "buckle": [
+          134,
+          153
+        ],
+        "head_delta": [
+          1,
+          10
+        ]
+      },
+      "bbox_exclusive": [
+        95,
+        60,
+        176,
+        180
+      ]
+    },
+    "620": {
+      "pose_id": "j620",
+      "source_frame": "32",
+      "ms": "620",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "4.99999",
+      "min_heel_world_z": "0.0",
+      "min_ball_world_z": "0.0",
+      "anchors": {
+        "Grip_Main": [
+          112,
+          151
+        ],
+        "Grip_Off": [
+          108,
+          148
+        ],
+        "Guard": [
+          116,
+          155
+        ],
+        "Tip": [
+          140,
+          177
+        ],
+        "Pommel": [
+          106,
+          145
+        ],
+        "hand.R": [
+          112,
+          151
+        ],
+        "hand.L": [
+          152,
+          150
+        ],
+        "elbow.R": [
+          113,
+          142
+        ],
+        "elbow.L": [
+          151,
+          140
+        ],
+        "shoulder.R": [
+          123,
+          131
+        ],
+        "shoulder.L": [
+          140,
+          130
+        ],
+        "Pelvis": [
+          126,
+          152
+        ],
+        "Chest": [
+          132,
+          130
+        ],
+        "wrist.R": [
+          113,
+          145
+        ],
+        "wrist.L": [
+          151,
+          143
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          122,
+          162
+        ],
+        "knee.L": [
+          146,
+          162
+        ],
+        "near_eye": [
+          155,
+          112
+        ],
+        "neck": [
+          136,
+          127
+        ],
+        "chin": [
+          148,
+          128
+        ],
+        "buckle": [
+          134,
+          151
+        ],
+        "head_delta": [
+          0,
+          7
+        ]
+      },
+      "bbox_exclusive": [
+        94,
+        57,
+        175,
+        180
+      ]
+    },
+    "640": {
+      "pose_id": "j640",
+      "source_frame": "33",
+      "ms": "640",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "rise",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "4.99999",
+      "min_heel_world_z": "0.0",
+      "min_ball_world_z": "-1e-05",
+      "anchors": {
+        "Grip_Main": [
+          112,
+          148
+        ],
+        "Grip_Off": [
+          108,
+          144
+        ],
+        "Guard": [
+          116,
+          152
+        ],
+        "Tip": [
+          139,
+          177
+        ],
+        "Pommel": [
+          106,
+          141
+        ],
+        "hand.R": [
+          112,
+          148
+        ],
+        "hand.L": [
+          150,
+          147
+        ],
+        "elbow.R": [
+          112,
+          138
+        ],
+        "elbow.L": [
+          149,
+          137
+        ],
+        "shoulder.R": [
+          121,
+          127
+        ],
+        "shoulder.L": [
+          139,
+          127
+        ],
+        "Pelvis": [
+          127,
+          149
+        ],
+        "Chest": [
+          130,
+          127
+        ],
+        "wrist.R": [
+          112,
+          141
+        ],
+        "wrist.L": [
+          149,
+          140
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          121,
+          161
+        ],
+        "knee.L": [
+          144,
+          161
+        ],
+        "near_eye": [
+          152,
+          109
+        ],
+        "neck": [
+          133,
+          124
+        ],
+        "chin": [
+          145,
+          125
+        ],
+        "buckle": [
+          135,
+          148
+        ],
+        "head_delta": [
+          -3,
+          4
+        ]
+      },
+      "bbox_exclusive": [
+        91,
+        54,
+        172,
+        180
+      ]
+    },
+    "660": {
+      "pose_id": "j660",
+      "source_frame": "34",
+      "ms": "660",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "4.99999",
+      "min_heel_world_z": "-1e-05",
+      "min_ball_world_z": "-1e-05",
+      "anchors": {
+        "Grip_Main": [
+          111,
+          146
+        ],
+        "Grip_Off": [
+          108,
+          142
+        ],
+        "Guard": [
+          115,
+          151
+        ],
+        "Tip": [
+          138,
+          177
+        ],
+        "Pommel": [
+          105,
+          139
+        ],
+        "hand.R": [
+          111,
+          146
+        ],
+        "hand.L": [
+          148,
+          146
+        ],
+        "elbow.R": [
+          112,
+          136
+        ],
+        "elbow.L": [
+          148,
+          135
+        ],
+        "shoulder.R": [
+          120,
+          125
+        ],
+        "shoulder.L": [
+          138,
+          125
+        ],
+        "Pelvis": [
+          127,
+          147
+        ],
+        "Chest": [
+          129,
+          125
+        ],
+        "wrist.R": [
+          112,
+          139
+        ],
+        "wrist.L": [
+          148,
+          139
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          120,
+          161
+        ],
+        "knee.L": [
+          143,
+          160
+        ],
+        "near_eye": [
+          150,
+          107
+        ],
+        "neck": [
+          131,
+          122
+        ],
+        "chin": [
+          143,
+          123
+        ],
+        "buckle": [
+          135,
+          146
+        ],
+        "head_delta": [
+          -5,
+          2
+        ]
+      },
+      "bbox_exclusive": [
+        89,
+        52,
+        170,
+        180
+      ]
+    },
+    "680": {
+      "pose_id": "j680",
+      "source_frame": "35",
+      "ms": "680",
+      "hold_ms": "20",
+      "clip": "recovery",
+      "contacts": "both",
+      "event": "",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "5.0",
+      "min_heel_world_z": "0.0",
+      "min_ball_world_z": "0.0",
+      "anchors": {
+        "Grip_Main": [
+          111,
+          145
+        ],
+        "Grip_Off": [
+          107,
+          141
+        ],
+        "Guard": [
+          115,
+          150
+        ],
+        "Tip": [
+          137,
+          178
+        ],
+        "Pommel": [
+          105,
+          138
+        ],
+        "hand.R": [
+          111,
+          145
+        ],
+        "hand.L": [
+          147,
+          144
+        ],
+        "elbow.R": [
+          112,
+          134
+        ],
+        "elbow.L": [
+          147,
+          133
+        ],
+        "shoulder.R": [
+          119,
+          124
+        ],
+        "shoulder.L": [
+          138,
+          123
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          128,
+          123
+        ],
+        "wrist.R": [
+          112,
+          138
+        ],
+        "wrist.L": [
+          147,
+          137
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          119,
+          160
+        ],
+        "knee.L": [
+          142,
+          159
+        ],
+        "near_eye": [
+          148,
+          105
+        ],
+        "neck": [
+          129,
+          120
+        ],
+        "chin": [
+          141,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          -7,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        87,
+        50,
+        168,
+        180
+      ]
+    },
+    "700": {
+      "pose_id": "j700",
+      "source_frame": "36",
+      "ms": "700",
+      "hold_ms": "0",
+      "clip": "end",
+      "contacts": "both",
+      "event": "idle",
+      "root_offset": "0|0",
+      "rule_lift_px": "0.0",
+      "ankle_R_local_z": "5.0",
+      "ankle_L_local_z": "4.99999",
+      "min_heel_world_z": "-1e-05",
+      "min_ball_world_z": "-1e-05",
+      "anchors": {
+        "Grip_Main": [
+          110,
+          144
+        ],
+        "Grip_Off": [
+          107,
+          140
+        ],
+        "Guard": [
+          114,
+          150
+        ],
+        "Tip": [
+          136,
+          178
+        ],
+        "Pommel": [
+          105,
+          137
+        ],
+        "hand.R": [
+          110,
+          144
+        ],
+        "hand.L": [
+          147,
+          144
+        ],
+        "elbow.R": [
+          112,
+          133
+        ],
+        "elbow.L": [
+          146,
+          133
+        ],
+        "shoulder.R": [
+          119,
+          123
+        ],
+        "shoulder.L": [
+          137,
+          122
+        ],
+        "Pelvis": [
+          128,
+          145
+        ],
+        "Chest": [
+          128,
+          123
+        ],
+        "wrist.R": [
+          111,
+          137
+        ],
+        "wrist.L": [
+          146,
+          137
+        ],
+        "ball.R": [
+          120,
+          180
+        ],
+        "ball.L": [
+          144,
+          179
+        ],
+        "knee.R": [
+          119,
+          160
+        ],
+        "knee.L": [
+          141,
+          159
+        ],
+        "near_eye": [
+          148,
+          105
+        ],
+        "neck": [
+          129,
+          120
+        ],
+        "chin": [
+          141,
+          121
+        ],
+        "buckle": [
+          136,
+          144
+        ],
+        "head_delta": [
+          -7,
+          0
+        ]
+      },
+      "bbox_exclusive": [
+        87,
+        50,
+        168,
+        180
+      ]
+    }
+  }
+}

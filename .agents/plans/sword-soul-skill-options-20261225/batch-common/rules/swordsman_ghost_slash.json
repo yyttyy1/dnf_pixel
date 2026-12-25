@@ -1,0 +1,79 @@
+{
+  "skillId": "swordsman_ghost_slash",
+  "name": "鬼斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "gather",
+      "anim": "lab_ghost_slash_gather",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "release",
+      "anim": "lab_ghost_slash_release",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "recover",
+      "anim": "lab_ghost_slash_recover",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "vfx",
+      "at": 0.27,
+      "ref": "dusk_crescent"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.39,
+      "shape": "rect",
+      "offsetX": 43,
+      "offsetY": -30,
+      "sizeW": 86,
+      "sizeH": 54,
+      "damage": 0,
+      "hitstopMs": 48
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面按下",
+    "短蓄力仅为动作前摇；中断不释放暗弧，不保证破招。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

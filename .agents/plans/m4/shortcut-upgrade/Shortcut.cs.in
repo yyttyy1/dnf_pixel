@@ -1,0 +1,80 @@
+            internal string shortcut;
+            internal long seed;
+            internal bool rang;
+            internal readonly List<object> attempts = new();
+            int[] Free()
+            {
+                return new[] {"iron_ore", "ash_wood", "gate_shard"}.Select(id => {
+                    service.MaterialBudget(id, out int reserved, out int free);
+                    Check(free + reserved == service.MaterialCount(id), "Workshop reservation");
+                    return free;
+                }).ToArray();
+            }
+            void Forge(int ch)
+            {
+                var id=Equipped("weapon").instanceId;
+                Check(Equipped("weapon").itemId==route.gear["weapon"], "wrong weapon");
+                for(int count=0;count<5 && Equipped("weapon").enhancement<3;count++)
+                {
+                    int target=Equipped("weapon").enhancement+1;
+                    long roll=P.seed+P.processedRequestIds.Count*104729L+P.encounterCounter*7919L;
+                    var key=$"forge:{ch}:{count}";
+                    var before=Free();
+                    var saved=File.ReadAllText(path);
+                    var result=service.Enhance(id,roll,key);
+                    int level=Equipped("weapon").enhancement;
+                    var after=Free();
+                    if(!result.Ok)
+                    {
+                        Check(result.Code==ProgressionCode.MaterialsInsufficient && saved==File.ReadAllText(path)
+                             && before.SequenceEqual(after) && level==target-1, "bad decline");
+                    }
+                    else
+                    {
+                        Check(result.Code==(result.EnhancementSucceeded?ProgressionCode.Ok:ProgressionCode.EnhancementFailed)
+                             && level==(result.EnhancementSucceeded?target:target-1), "wrong result");
+                        int[] price=target==1?new[]{1,1,0}:target==2?new[]{2,1,0}:new[]{2,0,1};
+                        Check(before.Zip(after,(a,b)=>a-b).SequenceEqual(price), "wrong cost");
+                        var committed=File.ReadAllText(path);
+                        Check(service.Enhance(id,roll,key).Code==ProgressionCode.DuplicateRequest &&
+                            committed==File.ReadAllText(path), "duplicate charged");
+                    }
+                    attempts.Add(new {ch, target, roll, before, code=result.Code.ToString(), after, level});
+                    Reload();
+                    if(!result.Ok) break;
+                }
+            }
+            internal object Shortcut()
+            {
+                Reload(true);
+                if(P.seed!=seed) Check(service.TryCommitAtomic(q=>{q.seed=seed;return null;},out string why),why);
+                Accept(service.SwitchPreset(route.preset));
+                Fight("C1-01",true);
+                void Claim(string way,string key) {
+                    var trigger="claim:"+key;
+                    Accept(chapter.ClaimChapter(way,trigger,"town:"+key));
+                    if(key!="route_survey") Checkpoint(trigger);
+                    else {
+                        var keys=data.routes.Where(r=>r.Route==way && r.Trigger==trigger).ToArray();
+                        Check(keys.Length==4 && P.encounterCounter==1 && XP==840 && service.MaterialCount("bell_cord")==0
+                            && !P.world.worldFlags.Contains("clear:C1-02") && !P.world.worldFlags.Contains("clear:C1-03"),"survey");
+                        foreach(var k in keys){ Check(P.claimedRewards.Contains(k.RewardId),"missing XP"); checkpoints.Add(k.RewardId); }
+                    }
+                }
+                Claim("standard","patrol_report");
+                Check(new WorldService(service).Repair(shortcut,"repair").Ok,"repair failed");
+                Claim(shortcut,"route_survey"); Claim(shortcut,"tower_briefing");
+                Fight("C1-04",true); Check(rang==(shortcut=="clock"), "bell");
+                Claim(shortcut,"chapter_close"); Bounds("C1-exit"); Reload();
+                for(int c=2;c<=3;c++) {
+                    for(int n=1;n<=4;n++) {
+                        Fight($"C{c}-0{n}",false); Deliver();
+                        if(n==2){ node=$"C{c}-{route.branches[c-2]}"; Bounds(node);
+                            Check(region.Enter(node) && region.Current.Action==ChapterAction.Choose,"branch"); Deliver(); }
+                    }
+                    Bounds($"C{c}-exit"); Reload(); Forge(c);
+                }
+                Check(P.claimedRewards.Count==27 && P.encounterCounter==10 && XP==44236 && P.level==65,"C3 receipts");
+                return new {shortcut,seed,route.template,rang,rooms=rooms.Count,xp=XP,claims=P.claimedRewards.Count,
+                    attempts,weaponPlus=Equipped("weapon").enhancement, ticks=Ticks, bag=P.inventory.Count};
+            }

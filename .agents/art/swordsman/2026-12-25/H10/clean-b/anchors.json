@@ -1,0 +1,1699 @@
+{
+  "version": "H10-clean-b",
+  "identity": "H7/v02/B1",
+  "canvas": [
+    256,
+    192
+  ],
+  "pivot": [
+    128,
+    192
+  ],
+  "ppu": 32,
+  "convention": "right; x right, y down; full-frame pixel indices, mirrored x=255-x; soles are bottom-exclusive y; ground at 179.5",
+  "layers": [
+    "Head",
+    "Expression",
+    "UpperBody",
+    "LowerBody",
+    "Weapon"
+  ],
+  "clock": "SegmentId + ActionProgress; step, no interpolation; exit is not an exposure",
+  "duration_ms": 410,
+  "frames": [
+    {
+      "pose_id": "H10-B1-D-00",
+      "source_frame": 0,
+      "hold_ms": 20,
+      "segment": "perfect",
+      "segment_ms": 0,
+      "segment_duration_ms": 150,
+      "phase": "raise",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "perfect start",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          156,
+          130
+        ],
+        "Grip_Off": [
+          152,
+          137
+        ],
+        "Pommel": [
+          149,
+          142
+        ],
+        "Guard": [
+          159,
+          126
+        ],
+        "Tip": [
+          191,
+          75
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          147,
+          105
+        ],
+        "neck": [
+          128,
+          120
+        ],
+        "shoulder.R": [
+          125,
+          124
+        ],
+        "elbow.R": [
+          139,
+          136
+        ],
+        "elbow.L": [
+          143,
+          136
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "knee.R": [
+          126,
+          162
+        ],
+        "knee.L": [
+          141,
+          157
+        ]
+      },
+      "blade_pitch_deg": 58.0,
+      "file": "pixel/000.png",
+      "parts": "pixel/000/",
+      "masks": "pixel/000/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-01",
+      "source_frame": 20,
+      "hold_ms": 20,
+      "segment": "perfect",
+      "segment_ms": 20,
+      "segment_duration_ms": 150,
+      "phase": "raise",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          159,
+          128
+        ],
+        "Grip_Off": [
+          155,
+          135
+        ],
+        "Pommel": [
+          153,
+          140
+        ],
+        "Guard": [
+          161,
+          123
+        ],
+        "Tip": [
+          187,
+          68
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          144,
+          105
+        ],
+        "neck": [
+          125,
+          120
+        ],
+        "shoulder.R": [
+          125,
+          124
+        ],
+        "elbow.R": [
+          142,
+          135
+        ],
+        "elbow.L": [
+          146,
+          135
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "knee.R": [
+          126,
+          162
+        ],
+        "knee.L": [
+          142,
+          158
+        ]
+      },
+      "blade_pitch_deg": 64.9259,
+      "file": "pixel/020.png",
+      "parts": "pixel/020/",
+      "masks": "pixel/020/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-02",
+      "source_frame": 40,
+      "hold_ms": 20,
+      "segment": "perfect",
+      "segment_ms": 40,
+      "segment_duration_ms": 150,
+      "phase": "raise",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          162,
+          125
+        ],
+        "Grip_Off": [
+          160,
+          133
+        ],
+        "Pommel": [
+          158,
+          138
+        ],
+        "Guard": [
+          163,
+          120
+        ],
+        "Tip": [
+          179,
+          62
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          142,
+          106
+        ],
+        "neck": [
+          123,
+          121
+        ],
+        "shoulder.R": [
+          125,
+          125
+        ],
+        "elbow.R": [
+          145,
+          133
+        ],
+        "elbow.L": [
+          149,
+          134
+        ],
+        "waist": [
+          129,
+          144
+        ],
+        "knee.R": [
+          127,
+          163
+        ],
+        "knee.L": [
+          142,
+          158
+        ]
+      },
+      "blade_pitch_deg": 75.0,
+      "file": "pixel/040.png",
+      "parts": "pixel/040/",
+      "masks": "pixel/040/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-03",
+      "source_frame": 60,
+      "hold_ms": 20,
+      "segment": "perfect",
+      "segment_ms": 60,
+      "segment_duration_ms": 150,
+      "phase": "raise",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          163,
+          124
+        ],
+        "Grip_Off": [
+          162,
+          132
+        ],
+        "Pommel": [
+          161,
+          138
+        ],
+        "Guard": [
+          164,
+          119
+        ],
+        "Tip": [
+          172,
+          59
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          141,
+          107
+        ],
+        "neck": [
+          122,
+          122
+        ],
+        "shoulder.R": [
+          125,
+          126
+        ],
+        "elbow.R": [
+          146,
+          133
+        ],
+        "elbow.L": [
+          150,
+          134
+        ],
+        "waist": [
+          129,
+          144
+        ],
+        "knee.R": [
+          128,
+          163
+        ],
+        "knee.L": [
+          143,
+          158
+        ]
+      },
+      "blade_pitch_deg": 81.5741,
+      "file": "pixel/060.png",
+      "parts": "pixel/060/",
+      "masks": "pixel/060/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-04",
+      "source_frame": 80,
+      "hold_ms": 30,
+      "segment": "perfect",
+      "segment_ms": 80,
+      "segment_duration_ms": 150,
+      "phase": "brace",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          163,
+          124
+        ],
+        "Grip_Off": [
+          163,
+          132
+        ],
+        "Pommel": [
+          162,
+          138
+        ],
+        "Guard": [
+          164,
+          119
+        ],
+        "Tip": [
+          169,
+          59
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          140,
+          107
+        ],
+        "neck": [
+          121,
+          122
+        ],
+        "shoulder.R": [
+          125,
+          126
+        ],
+        "elbow.R": [
+          147,
+          133
+        ],
+        "elbow.L": [
+          150,
+          134
+        ],
+        "waist": [
+          129,
+          145
+        ],
+        "knee.R": [
+          128,
+          164
+        ],
+        "knee.L": [
+          143,
+          158
+        ]
+      },
+      "blade_pitch_deg": 85.0,
+      "file": "pixel/080.png",
+      "parts": "pixel/080/",
+      "masks": "pixel/080/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-05",
+      "source_frame": 110,
+      "hold_ms": 20,
+      "segment": "perfect",
+      "segment_ms": 110,
+      "segment_duration_ms": 150,
+      "phase": "brace",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          162,
+          125
+        ],
+        "Grip_Off": [
+          161,
+          133
+        ],
+        "Pommel": [
+          160,
+          139
+        ],
+        "Guard": [
+          162,
+          120
+        ],
+        "Tip": [
+          168,
+          60
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          139,
+          107
+        ],
+        "neck": [
+          120,
+          122
+        ],
+        "shoulder.R": [
+          124,
+          126
+        ],
+        "elbow.R": [
+          145,
+          134
+        ],
+        "elbow.L": [
+          149,
+          135
+        ],
+        "waist": [
+          128,
+          145
+        ],
+        "knee.R": [
+          128,
+          164
+        ],
+        "knee.L": [
+          142,
+          158
+        ]
+      },
+      "blade_pitch_deg": 84.0,
+      "file": "pixel/110.png",
+      "parts": "pixel/110/",
+      "masks": "pixel/110/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-06",
+      "source_frame": 130,
+      "hold_ms": 20,
+      "segment": "perfect",
+      "segment_ms": 130,
+      "segment_duration_ms": 150,
+      "phase": "brace",
+      "guard": true,
+      "perfect": true,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          161,
+          125
+        ],
+        "Grip_Off": [
+          160,
+          133
+        ],
+        "Pommel": [
+          159,
+          139
+        ],
+        "Guard": [
+          161,
+          120
+        ],
+        "Tip": [
+          168,
+          60
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          138,
+          107
+        ],
+        "neck": [
+          119,
+          122
+        ],
+        "shoulder.R": [
+          123,
+          126
+        ],
+        "elbow.R": [
+          144,
+          134
+        ],
+        "elbow.L": [
+          148,
+          135
+        ],
+        "waist": [
+          127,
+          145
+        ],
+        "knee.R": [
+          128,
+          164
+        ],
+        "knee.L": [
+          142,
+          158
+        ]
+      },
+      "blade_pitch_deg": 83.025,
+      "file": "pixel/130.png",
+      "parts": "pixel/130/",
+      "masks": "pixel/130/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-07",
+      "source_frame": 150,
+      "hold_ms": 30,
+      "segment": "guard",
+      "segment_ms": 0,
+      "segment_duration_ms": 160,
+      "phase": "brace",
+      "guard": true,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "basic start",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          159,
+          126
+        ],
+        "Grip_Off": [
+          158,
+          134
+        ],
+        "Pommel": [
+          158,
+          140
+        ],
+        "Guard": [
+          160,
+          121
+        ],
+        "Tip": [
+          169,
+          61
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          137,
+          107
+        ],
+        "neck": [
+          118,
+          122
+        ],
+        "shoulder.R": [
+          122,
+          126
+        ],
+        "elbow.R": [
+          142,
+          134
+        ],
+        "elbow.L": [
+          147,
+          135
+        ],
+        "waist": [
+          127,
+          145
+        ],
+        "knee.R": [
+          128,
+          164
+        ],
+        "knee.L": [
+          141,
+          158
+        ]
+      },
+      "blade_pitch_deg": 82.0,
+      "file": "pixel/150.png",
+      "parts": "pixel/150/",
+      "masks": "pixel/150/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-08",
+      "source_frame": 180,
+      "hold_ms": 30,
+      "segment": "guard",
+      "segment_ms": 30,
+      "segment_duration_ms": 160,
+      "phase": "brace",
+      "guard": true,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          158,
+          126
+        ],
+        "Grip_Off": [
+          157,
+          134
+        ],
+        "Pommel": [
+          156,
+          140
+        ],
+        "Guard": [
+          159,
+          122
+        ],
+        "Tip": [
+          169,
+          62
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          137,
+          107
+        ],
+        "neck": [
+          118,
+          122
+        ],
+        "shoulder.R": [
+          121,
+          126
+        ],
+        "elbow.R": [
+          141,
+          135
+        ],
+        "elbow.L": [
+          146,
+          136
+        ],
+        "waist": [
+          126,
+          145
+        ],
+        "knee.R": [
+          128,
+          164
+        ],
+        "knee.L": [
+          140,
+          157
+        ]
+      },
+      "blade_pitch_deg": 80.6454,
+      "file": "pixel/180.png",
+      "parts": "pixel/180/",
+      "masks": "pixel/180/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-09",
+      "source_frame": 210,
+      "hold_ms": 30,
+      "segment": "guard",
+      "segment_ms": 60,
+      "segment_duration_ms": 160,
+      "phase": "brace",
+      "guard": true,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          157,
+          127
+        ],
+        "Grip_Off": [
+          156,
+          135
+        ],
+        "Pommel": [
+          155,
+          141
+        ],
+        "Guard": [
+          158,
+          122
+        ],
+        "Tip": [
+          169,
+          62
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          137,
+          107
+        ],
+        "neck": [
+          118,
+          122
+        ],
+        "shoulder.R": [
+          121,
+          126
+        ],
+        "elbow.R": [
+          140,
+          135
+        ],
+        "elbow.L": [
+          146,
+          136
+        ],
+        "waist": [
+          126,
+          145
+        ],
+        "knee.R": [
+          128,
+          163
+        ],
+        "knee.L": [
+          140,
+          157
+        ]
+      },
+      "blade_pitch_deg": 79.7858,
+      "file": "pixel/210.png",
+      "parts": "pixel/210/",
+      "masks": "pixel/210/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-10",
+      "source_frame": 240,
+      "hold_ms": 30,
+      "segment": "guard",
+      "segment_ms": 90,
+      "segment_duration_ms": 160,
+      "phase": "brace",
+      "guard": true,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          157,
+          128
+        ],
+        "Grip_Off": [
+          156,
+          135
+        ],
+        "Pommel": [
+          155,
+          141
+        ],
+        "Guard": [
+          158,
+          123
+        ],
+        "Tip": [
+          170,
+          63
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          137,
+          107
+        ],
+        "neck": [
+          118,
+          122
+        ],
+        "shoulder.R": [
+          121,
+          126
+        ],
+        "elbow.R": [
+          140,
+          135
+        ],
+        "elbow.L": [
+          146,
+          136
+        ],
+        "waist": [
+          126,
+          145
+        ],
+        "knee.R": [
+          128,
+          163
+        ],
+        "knee.L": [
+          140,
+          157
+        ]
+      },
+      "blade_pitch_deg": 79.2347,
+      "file": "pixel/240.png",
+      "parts": "pixel/240/",
+      "masks": "pixel/240/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-11",
+      "source_frame": 270,
+      "hold_ms": 40,
+      "segment": "guard",
+      "segment_ms": 120,
+      "segment_duration_ms": 160,
+      "phase": "brace",
+      "guard": true,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          157,
+          128
+        ],
+        "Grip_Off": [
+          156,
+          136
+        ],
+        "Pommel": [
+          155,
+          142
+        ],
+        "Guard": [
+          158,
+          123
+        ],
+        "Tip": [
+          170,
+          63
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          137,
+          107
+        ],
+        "neck": [
+          118,
+          122
+        ],
+        "shoulder.R": [
+          121,
+          126
+        ],
+        "elbow.R": [
+          140,
+          136
+        ],
+        "elbow.L": [
+          146,
+          136
+        ],
+        "waist": [
+          126,
+          145
+        ],
+        "knee.R": [
+          128,
+          163
+        ],
+        "knee.L": [
+          140,
+          157
+        ]
+      },
+      "blade_pitch_deg": 79.0,
+      "file": "pixel/270.png",
+      "parts": "pixel/270/",
+      "masks": "pixel/270/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-12",
+      "source_frame": 310,
+      "hold_ms": 20,
+      "segment": "recovery",
+      "segment_ms": 0,
+      "segment_duration_ms": 100,
+      "phase": "yield",
+      "guard": false,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "guard end",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          157,
+          128
+        ],
+        "Grip_Off": [
+          156,
+          136
+        ],
+        "Pommel": [
+          155,
+          142
+        ],
+        "Guard": [
+          158,
+          123
+        ],
+        "Tip": [
+          170,
+          63
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          137,
+          107
+        ],
+        "neck": [
+          118,
+          122
+        ],
+        "shoulder.R": [
+          121,
+          126
+        ],
+        "elbow.R": [
+          140,
+          136
+        ],
+        "elbow.L": [
+          146,
+          136
+        ],
+        "waist": [
+          126,
+          145
+        ],
+        "knee.R": [
+          128,
+          163
+        ],
+        "knee.L": [
+          140,
+          157
+        ]
+      },
+      "blade_pitch_deg": 79.0,
+      "file": "pixel/310.png",
+      "parts": "pixel/310/",
+      "masks": "pixel/310/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-13",
+      "source_frame": 330,
+      "hold_ms": 20,
+      "segment": "recovery",
+      "segment_ms": 20,
+      "segment_duration_ms": 100,
+      "phase": "yield",
+      "guard": false,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          157,
+          128
+        ],
+        "Grip_Off": [
+          154,
+          136
+        ],
+        "Pommel": [
+          153,
+          142
+        ],
+        "Guard": [
+          158,
+          124
+        ],
+        "Tip": [
+          176,
+          66
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          139,
+          106
+        ],
+        "neck": [
+          120,
+          121
+        ],
+        "shoulder.R": [
+          122,
+          125
+        ],
+        "elbow.R": [
+          139,
+          136
+        ],
+        "elbow.L": [
+          145,
+          136
+        ],
+        "waist": [
+          127,
+          144
+        ],
+        "knee.R": [
+          127,
+          163
+        ],
+        "knee.L": [
+          140,
+          157
+        ]
+      },
+      "blade_pitch_deg": 72.9591,
+      "file": "pixel/330.png",
+      "parts": "pixel/330/",
+      "masks": "pixel/330/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-14",
+      "source_frame": 350,
+      "hold_ms": 20,
+      "segment": "recovery",
+      "segment_ms": 40,
+      "segment_duration_ms": 100,
+      "phase": "yield",
+      "guard": false,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          156,
+          130
+        ],
+        "Grip_Off": [
+          152,
+          137
+        ],
+        "Pommel": [
+          150,
+          142
+        ],
+        "Guard": [
+          158,
+          125
+        ],
+        "Tip": [
+          187,
+          72
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          142,
+          106
+        ],
+        "neck": [
+          123,
+          121
+        ],
+        "shoulder.R": [
+          123,
+          125
+        ],
+        "elbow.R": [
+          138,
+          136
+        ],
+        "elbow.L": [
+          144,
+          136
+        ],
+        "waist": [
+          127,
+          143
+        ],
+        "knee.R": [
+          127,
+          163
+        ],
+        "knee.L": [
+          141,
+          157
+        ]
+      },
+      "blade_pitch_deg": 62.0224,
+      "file": "pixel/350.png",
+      "parts": "pixel/350/",
+      "masks": "pixel/350/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-15",
+      "source_frame": 370,
+      "hold_ms": 20,
+      "segment": "recovery",
+      "segment_ms": 60,
+      "segment_duration_ms": 100,
+      "phase": "return",
+      "guard": false,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          155,
+          132
+        ],
+        "Grip_Off": [
+          150,
+          138
+        ],
+        "Pommel": [
+          146,
+          142
+        ],
+        "Guard": [
+          159,
+          129
+        ],
+        "Tip": [
+          199,
+          85
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          145,
+          105
+        ],
+        "neck": [
+          126,
+          120
+        ],
+        "shoulder.R": [
+          124,
+          124
+        ],
+        "elbow.R": [
+          138,
+          136
+        ],
+        "elbow.L": [
+          143,
+          136
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "knee.R": [
+          126,
+          162
+        ],
+        "knee.L": [
+          141,
+          157
+        ]
+      },
+      "blade_pitch_deg": 47.1982,
+      "file": "pixel/370.png",
+      "parts": "pixel/370/",
+      "masks": "pixel/370/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-16",
+      "source_frame": 390,
+      "hold_ms": 20,
+      "segment": "recovery",
+      "segment_ms": 80,
+      "segment_duration_ms": 100,
+      "phase": "return",
+      "guard": false,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          155,
+          134
+        ],
+        "Grip_Off": [
+          149,
+          138
+        ],
+        "Pommel": [
+          144,
+          142
+        ],
+        "Guard": [
+          159,
+          131
+        ],
+        "Tip": [
+          207,
+          99
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          147,
+          105
+        ],
+        "neck": [
+          128,
+          120
+        ],
+        "shoulder.R": [
+          125,
+          124
+        ],
+        "elbow.R": [
+          138,
+          136
+        ],
+        "elbow.L": [
+          142,
+          136
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "knee.R": [
+          126,
+          162
+        ],
+        "knee.L": [
+          141,
+          157
+        ]
+      },
+      "blade_pitch_deg": 34.0366,
+      "file": "pixel/390.png",
+      "parts": "pixel/390/",
+      "masks": "pixel/390/masks/"
+    },
+    {
+      "pose_id": "H10-B1-D-17",
+      "source_frame": 410,
+      "hold_ms": 0,
+      "segment": "exit",
+      "segment_ms": 0,
+      "segment_duration_ms": 0,
+      "phase": "return",
+      "guard": false,
+      "perfect": false,
+      "contacts": "R+L heel/ball; R main/L off",
+      "event": "handoff",
+      "root_offset": [
+        0,
+        0
+      ],
+      "measured": {
+        "Grip_Main": [
+          155,
+          135
+        ],
+        "Grip_Off": [
+          148,
+          138
+        ],
+        "Pommel": [
+          143,
+          141
+        ],
+        "Guard": [
+          159,
+          133
+        ],
+        "Tip": [
+          210,
+          108
+        ],
+        "ball.R": [
+          125,
+          180
+        ],
+        "ball.L": [
+          145,
+          179
+        ],
+        "heel.R": [
+          114,
+          180
+        ],
+        "heel.L": [
+          135,
+          179
+        ]
+      },
+      "art_anchors": {
+        "near_eye": [
+          147,
+          105
+        ],
+        "neck": [
+          128,
+          120
+        ],
+        "shoulder.R": [
+          125,
+          124
+        ],
+        "elbow.R": [
+          138,
+          135
+        ],
+        "elbow.L": [
+          142,
+          136
+        ],
+        "waist": [
+          128,
+          143
+        ],
+        "knee.R": [
+          126,
+          162
+        ],
+        "knee.L": [
+          141,
+          157
+        ]
+      },
+      "blade_pitch_deg": 26.0,
+      "file": "pixel/410.png",
+      "parts": "pixel/410/",
+      "masks": "pixel/410/masks/"
+    }
+  ]
+}

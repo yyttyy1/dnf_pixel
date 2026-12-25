@@ -1,0 +1,526 @@
+{
+  "round": 2,
+  "at": 1798180748,
+  "elapsedMin": 20.84,
+  "budgetMin": 8,
+  "pct": 261,
+  "phase": "over",
+  "verdict": "OVER BUDGET (21/8 min): hand over now",
+  "nextRoundAt": null,
+  "clock": "D:\\dnf\\.agents\\art\\production-v1\\E2\\overlap-v02\\.t0",
+  "kind": "ui",
+  "kindFrom": "--kind",
+  "open": [],
+  "shares": {},
+  "look": {
+    "rows": [
+      {
+        "id": "lone-px",
+        "ok": true,
+        "measure": "specks 0.00 % (limit 0.15 %), dither field 0.00 % (limit 0.25 %); all px with no equal 4-neighbour 0.4 %, not judged"
+      }
+    ],
+    "items": [
+      {
+        "id": "lone-px",
+        "state": "ok",
+        "measure": "specks 0.00 % (limit 0.15 %), dither field 0.00 % (limit 0.25 %); all px with no equal 4-neighbour 0.4 %, not judged"
+      }
+    ]
+  },
+  "complete": null,
+  "converged": null,
+  "change": 1.915,
+  "lever": null,
+  "levers": {
+    "open": [
+      "figures",
+      "focal",
+      "plain",
+      "light",
+      "motion",
+      "sound",
+      "states"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 0.94,
+      "text": "one flat region of 7.6 % of the frame (anchor 3.2 %)",
+      "region": "box 30,398 1136x230 #bca878, the lower-centre"
+    },
+    "framing": {
+      "gap": -1,
+      "text": "dead dark 8×8 blocks 0 % (anchor 5 %)"
+    },
+    "focal": {
+      "gap": -1.01,
+      "text": "edge density 26.5 vs 26.5 (thinnest in the centre: 39.1 vs 39.3)",
+      "region": "centre"
+    },
+    "light": {
+      "gap": -0.994,
+      "text": "mid values 23 % of the frame vs 23 %"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 0,
+      "p5": 32.1,
+      "p50": 70.2,
+      "p95": 87.5,
+      "edge": 26.55
+    },
+    "ref": {
+      "dark": 0,
+      "p5": 32.1,
+      "p50": 70.2,
+      "p95": 87.5,
+      "edge": 26.51
+    },
+    "against": "the photo 24-overlap-contact.png",
+    "gated": true,
+    "advice": false,
+    "off": false,
+    "washed": false,
+    "items": [
+      {
+        "id": "dark",
+        "now": 0.0004985243678711015,
+        "ref": 0.0004985243678711015,
+        "gap": -1,
+        "region": "upper-left",
+        "text": "dark share 0.0 % vs 0.0 % (most in the upper-left: 0 % vs 0 %)"
+      },
+      {
+        "id": "p5",
+        "now": 32.1,
+        "ref": 32.1,
+        "gap": -1,
+        "region": "upper-left",
+        "text": "L p5 32 vs 32"
+      },
+      {
+        "id": "edge",
+        "now": 26.54683246207501,
+        "ref": 26.508739813014383,
+        "gap": -1.0095798968766085,
+        "region": "centre",
+        "text": "edge density 26.5 vs 26.5 (thinnest in the centre: 39.1 vs 39.3)"
+      }
+    ]
+  },
+  "planes": null,
+  "planeHints": [],
+  "cover": null,
+  "bands": null,
+  "palettes": null,
+  "rows": {
+    "repetition": {
+      "on": "final",
+      "cells": 219,
+      "share": 13,
+      "shapes": 653,
+      "rows": 77,
+      "ref": 13,
+      "limit": 45,
+      "gap": -1,
+      "planes": [],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 123,
+          "repeated": 3,
+          "share": 2.4
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 69,
+          "repeated": 2,
+          "share": 2.9
+        },
+        {
+          "name": "upper-right",
+          "shapes": 77,
+          "repeated": 1,
+          "share": 1.3
+        },
+        {
+          "name": "middle-left",
+          "shapes": 93,
+          "repeated": 20,
+          "share": 21.5
+        },
+        {
+          "name": "centre",
+          "shapes": 73,
+          "repeated": 8,
+          "share": 11
+        },
+        {
+          "name": "middle-right",
+          "shapes": 86,
+          "repeated": 13,
+          "share": 15.1
+        },
+        {
+          "name": "lower-left",
+          "shapes": 55,
+          "repeated": 13,
+          "share": 23.6
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 40,
+          "repeated": 14,
+          "share": 35
+        },
+        {
+          "name": "lower-right",
+          "shapes": 37,
+          "repeated": 11,
+          "share": 29.7
+        }
+      ],
+      "items": [
+        {
+          "where": "the lower-centre",
+          "share": 35,
+          "shapes": 40,
+          "rows": 77,
+          "gap": -1,
+          "text": "the lower-centre: 35 % of its 40 shapes are one silhouette repeated 4 times or more, 77 % of them in rows on a shared baseline (reference 13 %)"
+        },
+        {
+          "where": "the lower-right",
+          "share": 29.7,
+          "shapes": 37,
+          "rows": 77,
+          "gap": -1.53,
+          "text": "the lower-right: 30 % of its 37 shapes are one silhouette repeated 4 times or more, 77 % of them in rows on a shared baseline (reference 13 %)"
+        },
+        {
+          "where": "the lower-left",
+          "share": 23.6,
+          "shapes": 55,
+          "rows": 77,
+          "gap": -2.14,
+          "text": "the lower-left: 24 % of its 55 shapes are one silhouette repeated 4 times or more, 77 % of them in rows on a shared baseline (reference 13 %)"
+        },
+        {
+          "where": "the middle-left",
+          "share": 21.5,
+          "shapes": 93,
+          "rows": 77,
+          "gap": -2.35,
+          "text": "the middle-left: 22 % of its 93 shapes are one silhouette repeated 4 times or more, 77 % of them in rows on a shared baseline (reference 13 %)"
+        }
+      ],
+      "ruled": []
+    },
+    "objects": {
+      "share": 0,
+      "ref": 0,
+      "offsets": 0,
+      "copies": 0,
+      "flagged": false,
+      "gap": -1,
+      "text": "",
+      "where": "",
+      "groups": []
+    },
+    "regions": null,
+    "layout": {
+      "dE": 0.02,
+      "offShare": 0,
+      "gap": -1,
+      "regions": [
+        {
+          "name": "upper-left",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#5c6049",
+          "ref": "#5c6049",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "upper-centre",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#dbb387",
+          "ref": "#dbb387",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "upper-right",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#9e8e74",
+          "ref": "#9e8e74",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "middle-left",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#837f54",
+          "ref": "#837f54",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "centre",
+          "dE": 0.1,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#979059",
+          "ref": "#979059",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "middle-right",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#858654",
+          "ref": "#858654",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "lower-left",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#a89b6b",
+          "ref": "#a89b6b",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "lower-centre",
+          "dE": 0.1,
+          "dL": 0.1,
+          "dC": 0,
+          "off": 0,
+          "now": "#ae9f6f",
+          "ref": "#ae9f6f",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        },
+        {
+          "name": "lower-right",
+          "dE": 0,
+          "dL": 0,
+          "dC": 0,
+          "off": 0,
+          "now": "#a59a69",
+          "ref": "#a59a69",
+          "how": "values off by 0 both ways (other shapes, or bands where the reference has a field)"
+        }
+      ]
+    },
+    "farBand": null,
+    "mid": {
+      "now": 22.885259631490786,
+      "ref": 22.835905719071548,
+      "gap": -0.994,
+      "text": "mid values 23 % of the frame vs 23 %",
+      "advice": false
+    },
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 6,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": true,
+  "anchor": {
+    "file": "D:\\dnf\\.agents\\skills\\pixelcore\\assets\\gallery\\source\\daylight-fog-layers.png",
+    "name": "source\\daylight-fog-layers",
+    "why": "style anchor for your photo (remembered); the photo ..\\..\\scene-trial\\native\\24-overlap-contact.png sets subject, layout and key",
+    "auto": false,
+    "scale": "native px",
+    "width": 640,
+    "height": 360
+  },
+  "photo": "D:\\dnf\\.agents\\art\\production-v1\\scene-trial\\native\\24-overlap-contact.png",
+  "key": {
+    "file": "D:\\dnf\\.agents\\art\\production-v1\\scene-trial\\native\\24-overlap-contact.png",
+    "name": "..\\..\\scene-trial\\native\\24-overlap-contact.png"
+  },
+  "frame": {
+    "width": 1194,
+    "height": 672
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @624,216",
+      "x": 624,
+      "y": 216,
+      "w": 96,
+      "h": 54,
+      "edges": 0.4810956790123457,
+      "lum": 0.5286116118508356,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @576,351",
+      "x": 576,
+      "y": 351,
+      "w": 96,
+      "h": 54,
+      "edges": 0.4527391975308642,
+      "lum": 0.48750128094566825,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now calm @864,513",
+      "x": 864,
+      "y": 513,
+      "w": 96,
+      "h": 54,
+      "edges": 0.022183641975308643,
+      "lum": 0.66211679412259,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "now flat @30,398 1136x230",
+      "x": 454,
+      "y": 459,
+      "w": 288,
+      "h": 108
+    }
+  ],
+  "anchorCrops": [
+    {
+      "label": "anchor busy 1",
+      "x": 336,
+      "y": 243,
+      "w": 96,
+      "h": 54,
+      "edges": 0.5077160493827161,
+      "lum": 0.2560585983597708,
+      "dark": 0.12345679012345678,
+      "black": 0
+    },
+    {
+      "label": "anchor busy 2",
+      "x": 288,
+      "y": 81,
+      "w": 96,
+      "h": 54,
+      "edges": 0.4976851851851852,
+      "lum": 0.2925767857181828,
+      "dark": 0.2025462962962963,
+      "black": 0
+    },
+    {
+      "label": "anchor calm",
+      "x": 0,
+      "y": 108,
+      "w": 96,
+      "h": 54,
+      "edges": 0.0763888888888889,
+      "lum": 0.45884772452790246,
+      "dark": 0,
+      "black": 0
+    },
+    {
+      "label": "anchor dark",
+      "x": 192,
+      "y": 0,
+      "w": 96,
+      "h": 54,
+      "edges": 0.033950617283950615,
+      "lum": 0.1449332384818038,
+      "dark": 0.935570987654321,
+      "black": 0
+    }
+  ],
+  "boxes": [],
+  "figures": [],
+  "lightStats": null,
+  "lightRange": null,
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "planNotes": [],
+  "numbers": {
+    "flat": {
+      "now": 22.18616150003561,
+      "anchor": 21.12701252236136,
+      "key": 22.25218944486568
+    },
+    "contrast": {
+      "now": 0.16615919768810272,
+      "anchor": 0.12317332625389099,
+      "key": 0.16615919768810272
+    },
+    "palette": {
+      "now": 2866,
+      "anchor": 62,
+      "key": 2835
+    },
+    "planeDark": {
+      "now": 0.14905878599345937,
+      "anchor": 10.585069444444445,
+      "key": 0.18744516231953418
+    },
+    "planeMid": {
+      "now": 22.885259631490786,
+      "anchor": 33.1171875,
+      "key": 22.835905719071548
+    },
+    "planeLight": {
+      "now": 76.96568158251576,
+      "anchor": 56.29774305555556,
+      "key": 76.97664911860892
+    },
+    "lumP50": {
+      "now": 0.618842363357544,
+      "anchor": 0.3712439239025116,
+      "key": 0.618842363357544
+    },
+    "satP50": {
+      "now": 0.4225352108478546,
+      "anchor": 0.30612245202064514,
+      "key": 0.4156862795352936
+    }
+  },
+  "sheet": "D:\\dnf\\.agents\\art\\production-v1\\E2\\overlap-v02\\shots\\rounds\\r02\\sheet.png",
+  "warnings": [
+    "MORE THAN ONE CLOCK: this run reads D:\\dnf\\.agents\\art\\production-v1\\E2\\overlap-v02\\.t0 (started 14:18, budget 8 min); also in reach: D:\\dnf\\.agents\\art\\production-v1\\E2\\.t0 (started 13:19, budget 8 min). Two clocks print two totals: delete the stale .t0, or run every command from the folder of the one you mean."
+  ],
+  "advice": [
+    "MORE THAN ONE CLOCK: this run reads D:\\dnf\\.agents\\art\\production-v1\\E2\\overlap-v02\\.t0 (started 14:18, budget 8 min); also in reach: D:\\dnf\\.agents\\art\\production-v1\\E2\\.t0 (started 13:19, budget 8 min). Two clocks print two totals: delete the stale .t0, or run every command from the folder of the one you mean."
+  ],
+  "notes": [],
+  "next": [
+    "HAND OVER now: round.mjs --handover (its line is the first line of the notes), then the deliverables you have, the checks you ran (checks.md §1) and NOTES with what falls short."
+  ]
+}

@@ -1,0 +1,7915 @@
+{
+ "source_sha256": "8b46c80d11ddd1497ea7c28e716505de94a75713b9ff1bc4c9cc0f89e0c9ba77",
+ "facing": "right; left is scene reflection",
+ "timebase": "milliseconds, held cels",
+ "contact_fields": "ms holdMs pose footX footY handX handY tipX tipY",
+ "groups": [
+  {
+   "group_id": "ss_ghost_slash",
+   "skill_name": "鬼斩",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_ghost_slash_gather",
+     "phase": "gather",
+     "startMs": 0,
+     "durationMs": 210,
+     "id": "gather",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_ghost_slash_release",
+     "phase": "release",
+     "startMs": 210,
+     "durationMs": 160,
+     "id": "release",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_ghost_slash_recover",
+     "phase": "recover",
+     "startMs": 370,
+     "durationMs": 200,
+     "id": "recover",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 570,
+   "contacts": [
+    [
+     0,
+     48,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     48,
+     62,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     110,
+     100,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     210,
+     28,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     238,
+     34,
+     "g795",
+     186,
+     259,
+     223,
+     216,
+     256,
+     216
+    ],
+    [
+     272,
+     58,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     330,
+     40,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     370,
+     60,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     430,
+     60,
+     "pull",
+     186,
+     259,
+     188,
+     224,
+     131,
+     252
+    ],
+    [
+     490,
+     51,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     541,
+     29,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 253.2,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "vfx",
+     "at": 0.27,
+     "ref": "dusk_crescent"
+    },
+    {
+     "ms": 272.4,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.39,
+     "shape": "rect",
+     "offsetX": 43,
+     "offsetY": -30,
+     "sizeW": 86,
+     "sizeH": 54,
+     "damage": 0,
+     "hitstopMs": 48
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "短蓄力仅为动作前摇；中断不释放暗弧，不保证破招。"
+  },
+  {
+   "group_id": "ss_uppercut",
+   "skill_name": "上挑",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_uppercut_dip",
+     "phase": "dip",
+     "startMs": 0,
+     "durationMs": 100,
+     "id": "dip",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_uppercut_lift",
+     "phase": "lift",
+     "startMs": 100,
+     "durationMs": 160,
+     "id": "lift",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_uppercut_recover",
+     "phase": "recover",
+     "startMs": 260,
+     "durationMs": 140,
+     "id": "recover",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 400,
+   "contacts": [
+    [
+     0,
+     45,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ],
+    [
+     45,
+     34,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     79,
+     41,
+     "dip",
+     186,
+     259,
+     194,
+     232,
+     254,
+     253
+    ],
+    [
+     120,
+     44,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     164,
+     47,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     211,
+     49,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     260,
+     45,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     305,
+     63,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     368,
+     32,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 164.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.4,
+     "shape": "rect",
+     "offsetX": 26,
+     "offsetY": -44,
+     "sizeW": 52,
+     "sizeH": 76,
+     "damage": 0,
+     "hitstopMs": 36
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "近身挑高；抗浮空目标仅受接触，不抬升。"
+  },
+  {
+   "group_id": "ss_block",
+   "skill_name": "格挡",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_block_raise",
+     "phase": "raise",
+     "startMs": 0,
+     "durationMs": 60,
+     "id": "raise",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_block_hold",
+     "phase": "hold",
+     "startMs": 60,
+     "durationMs": 340,
+     "id": "hold",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_block_lower",
+     "phase": "lower",
+     "startMs": 400,
+     "durationMs": 120,
+     "id": "lower",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 520,
+   "contacts": [
+    [
+     0,
+     30,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     30,
+     30,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     60,
+     132,
+     "block",
+     186,
+     259,
+     214,
+     212,
+     238,
+     154
+    ],
+    [
+     192,
+     61,
+     "resist",
+     186,
+     259,
+     211,
+     215,
+     240,
+     159
+    ],
+    [
+     253,
+     147,
+     "block",
+     186,
+     259,
+     214,
+     212,
+     238,
+     154
+    ],
+    [
+     400,
+     50,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     450,
+     40,
+     "focus",
+     186,
+     259,
+     207,
+     216,
+     263,
+     186
+    ],
+    [
+     490,
+     30,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 60,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "sfx",
+     "at": 0,
+     "ref": "steel_ready"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "仅 hold 段挡正面；松开或受背击失效，无精挡、无回蓝。"
+  },
+  {
+   "group_id": "ss_thrust",
+   "skill_name": "连突刺",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_thrust_align",
+     "phase": "align",
+     "startMs": 0,
+     "durationMs": 90,
+     "id": "align",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_thrust_pierce",
+     "phase": "pierce",
+     "startMs": 90,
+     "durationMs": 210,
+     "id": "pierce",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_thrust_withdraw",
+     "phase": "withdraw",
+     "startMs": 300,
+     "durationMs": 130,
+     "id": "withdraw",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 430,
+   "contacts": [
+    [
+     0,
+     48,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     48,
+     42,
+     "point",
+     186,
+     259,
+     187,
+     211,
+     250,
+     211
+    ],
+    [
+     90,
+     46,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     136,
+     44,
+     "jab",
+     186,
+     259,
+     216,
+     211,
+     279,
+     211
+    ],
+    [
+     180,
+     48,
+     "point",
+     186,
+     259,
+     187,
+     211,
+     250,
+     211
+    ],
+    [
+     228,
+     26,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     254,
+     46,
+     "thrust",
+     186,
+     259,
+     229,
+     216,
+     292,
+     214
+    ],
+    [
+     300,
+     38,
+     "jab",
+     186,
+     259,
+     216,
+     211,
+     279,
+     211
+    ],
+    [
+     338,
+     52,
+     "point",
+     186,
+     259,
+     187,
+     211,
+     250,
+     211
+    ],
+    [
+     390,
+     40,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 136.2,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.22,
+     "shape": "rect",
+     "offsetX": 42,
+     "offsetY": -28,
+     "sizeW": 78,
+     "sizeH": 14,
+     "damage": 0,
+     "hitstopMs": 12
+    },
+    {
+     "ms": 253.8,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.78,
+     "shape": "rect",
+     "offsetX": 50,
+     "offsetY": -28,
+     "sizeW": 94,
+     "sizeH": 14,
+     "damage": 0,
+     "hitstopMs": 19
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "首刺与复刺分开去重；窄线不自动纠偏。"
+  },
+  {
+   "group_id": "ss_silver_airdrop",
+   "skill_name": "银光落刃",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_silver_airdrop_tuck",
+     "phase": "tuck",
+     "startMs": 0,
+     "durationMs": 60,
+     "id": "tuck",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_silver_airdrop_drop",
+     "phase": "drop",
+     "startMs": 60,
+     "durationMs": 240,
+     "id": "drop",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_silver_airdrop_land",
+     "phase": "land",
+     "startMs": 300,
+     "durationMs": 180,
+     "id": "land",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 480,
+   "contacts": [
+    [
+     0,
+     36,
+     "float",
+     186,
+     182,
+     201,
+     134,
+     263,
+     144
+    ],
+    [
+     36,
+     24,
+     "tuck",
+     186,
+     174,
+     188,
+     125,
+     125,
+     126
+    ],
+    [
+     60,
+     54,
+     "fall",
+     186,
+     173,
+     224,
+     112,
+     246,
+     171
+    ],
+    [
+     114,
+     46,
+     "fall",
+     186,
+     182,
+     224,
+     121,
+     246,
+     180
+    ],
+    [
+     160,
+     50,
+     "fall",
+     186,
+     198,
+     224,
+     137,
+     246,
+     196
+    ],
+    [
+     210,
+     38,
+     "fall",
+     186,
+     216,
+     224,
+     155,
+     246,
+     214
+    ],
+    [
+     248,
+     42,
+     "fall",
+     186,
+     238,
+     224,
+     177,
+     246,
+     236
+    ],
+    [
+     290,
+     45,
+     "plant",
+     186,
+     259,
+     219,
+     196,
+     223,
+     259
+    ],
+    [
+     335,
+     65,
+     "land",
+     186,
+     259,
+     216,
+     224,
+     271,
+     255
+    ],
+    [
+     400,
+     52,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     452,
+     28,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 290.4,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "vfx",
+     "at": 0.96,
+     "ref": "impact_ring"
+    },
+    {
+     "ms": 290.4,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.96,
+     "shape": "circle",
+     "offsetX": 0,
+     "offsetY": -8,
+     "sizeW": 106,
+     "sizeH": 106,
+     "damage": 0,
+     "hitstopMs": 35
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "俯冲触地才发冲击；提前中断不生成落地波。"
+  },
+  {
+   "group_id": "ss_air_combo",
+   "skill_name": "空中连斩",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_air_combo_reach",
+     "phase": "reach",
+     "startMs": 0,
+     "durationMs": 60,
+     "id": "reach",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_air_combo_slash1",
+     "phase": "slash1",
+     "startMs": 60,
+     "durationMs": 100,
+     "id": "slash1",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_air_combo_slash2",
+     "phase": "slash2",
+     "startMs": 160,
+     "durationMs": 120,
+     "id": "slash2",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_air_combo_land",
+     "phase": "land",
+     "startMs": 280,
+     "durationMs": 140,
+     "id": "land",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 420,
+   "contacts": [
+    [
+     0,
+     60,
+     "tuck",
+     186,
+     202,
+     188,
+     153,
+     125,
+     154
+    ],
+    [
+     60,
+     45,
+     "float",
+     186,
+     191,
+     201,
+     143,
+     263,
+     153
+    ],
+    [
+     105,
+     30,
+     "cut",
+     186,
+     186,
+     221,
+     128,
+     277,
+     98
+    ],
+    [
+     135,
+     25,
+     "over",
+     186,
+     188,
+     223,
+     109,
+     238,
+     48
+    ],
+    [
+     160,
+     62,
+     "cut",
+     186,
+     194,
+     221,
+     136,
+     277,
+     106
+    ],
+    [
+     222,
+     38,
+     "slash",
+     186,
+     209,
+     213,
+     168,
+     271,
+     193
+    ],
+    [
+     260,
+     20,
+     "float",
+     186,
+     227,
+     201,
+     179,
+     263,
+     189
+    ],
+    [
+     280,
+     30,
+     "tuck",
+     186,
+     241,
+     188,
+     192,
+     125,
+     193
+    ],
+    [
+     310,
+     45,
+     "land",
+     186,
+     259,
+     216,
+     224,
+     271,
+     255
+    ],
+    [
+     355,
+     36,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     391,
+     29,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 105.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.45,
+     "shape": "rect",
+     "offsetX": 27,
+     "offsetY": -27,
+     "sizeW": 54,
+     "sizeH": 42,
+     "damage": 0,
+     "hitstopMs": 15
+    },
+    {
+     "ms": 222.4,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.52,
+     "shape": "rect",
+     "offsetX": 32,
+     "offsetY": -32,
+     "sizeW": 64,
+     "sizeH": 48,
+     "damage": 0,
+     "hitstopMs": 20
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "落地或中断清除后续空斩资格；二击需再次输入。"
+  },
+  {
+   "group_id": "ss_kazan_field",
+   "skill_name": "刀魂之卡赞",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_kazan_field_plant",
+     "phase": "plant",
+     "startMs": 0,
+     "durationMs": 160,
+     "id": "plant",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_kazan_field_mark",
+     "phase": "mark",
+     "startMs": 160,
+     "durationMs": 120,
+     "id": "mark",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_kazan_field_release",
+     "phase": "release",
+     "startMs": 280,
+     "durationMs": 160,
+     "id": "release",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 440,
+   "contacts": [
+    [
+     0,
+     65,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     65,
+     59,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     124,
+     36,
+     "mark",
+     186,
+     259,
+     217,
+     196,
+     224,
+     259
+    ],
+    [
+     160,
+     48,
+     "mark",
+     186,
+     259,
+     217,
+     196,
+     224,
+     259
+    ],
+    [
+     208,
+     72,
+     "plant",
+     186,
+     259,
+     219,
+     196,
+     223,
+     259
+    ],
+    [
+     280,
+     60,
+     "mark",
+     186,
+     259,
+     217,
+     196,
+     224,
+     259
+    ],
+    [
+     340,
+     65,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     405,
+     35,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 208.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "vfx",
+     "at": 0.4,
+     "ref": "field_boundary"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "单个领域；进入附状态，退出、替换、超时、重试均清除，不叠层。"
+  },
+  {
+   "group_id": "ss_wave_grab",
+   "skill_name": "裂波斩",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_wave_grab_reach",
+     "phase": "reach",
+     "startMs": 0,
+     "durationMs": 110,
+     "id": "reach",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_wave_grab_check",
+     "phase": "check",
+     "startMs": 110,
+     "durationMs": 90,
+     "id": "check",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_wave_grab_rotate",
+     "phase": "rotate",
+     "startMs": 200,
+     "durationMs": 260,
+     "id": "rotate",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_wave_grab_recover",
+     "phase": "recover",
+     "startMs": 460,
+     "durationMs": 150,
+     "id": "recover",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 610,
+   "contacts": [
+    [
+     0,
+     50,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     50,
+     60,
+     "reach",
+     186,
+     259,
+     175,
+     222,
+     114,
+     238
+    ],
+    [
+     110,
+     44,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     154,
+     46,
+     "jab",
+     186,
+     259,
+     216,
+     211,
+     279,
+     211
+    ],
+    [
+     200,
+     60,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     260,
+     60,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     320,
+     50,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     370,
+     42,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     412,
+     48,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     460,
+     69,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     529,
+     51,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     580,
+     30,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 154.1,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.49,
+     "shape": "rect",
+     "offsetX": 22,
+     "offsetY": -29,
+     "sizeW": 42,
+     "sizeH": 44,
+     "damage": 0,
+     "hitstopMs": 16
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "试探命中且允许抓取才进旋转；空挥或免疫直接收招。"
+  },
+  {
+   "group_id": "ss_crash_strike",
+   "skill_name": "崩山击",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_crash_strike_leap",
+     "phase": "leap",
+     "startMs": 0,
+     "durationMs": 170,
+     "id": "leap",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_crash_strike_descend",
+     "phase": "descend",
+     "startMs": 170,
+     "durationMs": 120,
+     "id": "descend",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_crash_strike_impact",
+     "phase": "impact",
+     "startMs": 290,
+     "durationMs": 110,
+     "id": "impact",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_crash_strike_brace",
+     "phase": "brace",
+     "startMs": 400,
+     "durationMs": 200,
+     "id": "brace",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 600,
+   "contacts": [
+    [
+     0,
+     34,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     34,
+     28,
+     "spring",
+     186,
+     259,
+     189,
+     229,
+     129,
+     247
+    ],
+    [
+     62,
+     35,
+     "tuck",
+     194,
+     234,
+     196,
+     185,
+     133,
+     186
+    ],
+    [
+     97,
+     38,
+     "tuck",
+     203,
+     213,
+     205,
+     164,
+     142,
+     165
+    ],
+    [
+     135,
+     35,
+     "over",
+     213,
+     197,
+     250,
+     118,
+     265,
+     57
+    ],
+    [
+     170,
+     38,
+     "over",
+     219,
+     194,
+     256,
+     115,
+     271,
+     54
+    ],
+    [
+     208,
+     44,
+     "cut",
+     225,
+     207,
+     260,
+     149,
+     316,
+     119
+    ],
+    [
+     252,
+     38,
+     "slash",
+     229,
+     233,
+     256,
+     192,
+     314,
+     217
+    ],
+    [
+     290,
+     13,
+     "fall",
+     230,
+     252,
+     268,
+     191,
+     290,
+     250
+    ],
+    [
+     303,
+     97,
+     "land",
+     230,
+     259,
+     260,
+     224,
+     315,
+     255
+    ],
+    [
+     400,
+     81,
+     "dip",
+     230,
+     259,
+     238,
+     232,
+     298,
+     253
+    ],
+    [
+     481,
+     70,
+     "brace",
+     230,
+     259,
+     232,
+     220,
+     294,
+     232
+    ],
+    [
+     551,
+     49,
+     "rest",
+     230,
+     259,
+     236,
+     224,
+     294,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 34.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "type": "lunge",
+     "at": 0.2,
+     "ref": "forward_44"
+    },
+    {
+     "ms": 303.2,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "type": "vfx",
+     "at": 0.12,
+     "ref": "stone_dust"
+    },
+    {
+     "ms": 303.2,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.12,
+     "shape": "circle",
+     "offsetX": 12,
+     "offsetY": -9,
+     "sizeW": 116,
+     "sizeH": 116,
+     "damage": 0,
+     "hitstopMs": 46
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "朝前跃起后下砸，确认着地再发冲击；不可击退只记命中。"
+  },
+  {
+   "group_id": "ss_triple_slash",
+   "skill_name": "三段斩",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_triple_slash_step1",
+     "phase": "step1",
+     "startMs": 0,
+     "durationMs": 180,
+     "id": "step1",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_triple_slash_step2",
+     "phase": "step2",
+     "startMs": 180,
+     "durationMs": 160,
+     "id": "step2",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_triple_slash_step3",
+     "phase": "step3",
+     "startMs": 340,
+     "durationMs": 210,
+     "id": "step3",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_triple_slash_brake",
+     "phase": "brake",
+     "startMs": 550,
+     "durationMs": 160,
+     "id": "brake",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 710,
+   "contacts": [
+    [
+     0,
+     31,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     31,
+     34,
+     "run",
+     196,
+     259,
+     188,
+     221,
+     125,
+     224
+    ],
+    [
+     65,
+     39,
+     "turn",
+     209,
+     259,
+     224,
+     214,
+     161,
+     222
+    ],
+    [
+     104,
+     50,
+     "edge",
+     224,
+     259,
+     254,
+     212,
+     317,
+     212
+    ],
+    [
+     154,
+     26,
+     "back",
+     224,
+     259,
+     239,
+     222,
+     178,
+     238
+    ],
+    [
+     180,
+     20,
+     "rush",
+     224,
+     259,
+     218,
+     224,
+     157,
+     241
+    ],
+    [
+     200,
+     41,
+     "low",
+     231,
+     259,
+     254,
+     231,
+     312,
+     255
+    ],
+    [
+     241,
+     32,
+     "set",
+     244,
+     259,
+     253,
+     213,
+     314,
+     199
+    ],
+    [
+     273,
+     42,
+     "up",
+     258,
+     259,
+     296,
+     199,
+     334,
+     149
+    ],
+    [
+     315,
+     25,
+     "high",
+     258,
+     259,
+     295,
+     189,
+     316,
+     129
+    ],
+    [
+     340,
+     32,
+     "seal",
+     258,
+     259,
+     283,
+     204,
+     330,
+     162
+    ],
+    [
+     372,
+     40,
+     "run",
+     266,
+     259,
+     258,
+     221,
+     195,
+     224
+    ],
+    [
+     412,
+     43,
+     "turn",
+     282,
+     259,
+     297,
+     214,
+     234,
+     222
+    ],
+    [
+     455,
+     55,
+     "carry",
+     298,
+     259,
+     332,
+     209,
+     393,
+     192
+    ],
+    [
+     510,
+     40,
+     "back",
+     298,
+     259,
+     313,
+     222,
+     252,
+     238
+    ],
+    [
+     550,
+     46,
+     "pull",
+     298,
+     259,
+     300,
+     224,
+     243,
+     252
+    ],
+    [
+     596,
+     73,
+     "brace",
+     298,
+     259,
+     300,
+     220,
+     362,
+     232
+    ],
+    [
+     669,
+     41,
+     "rest",
+     298,
+     259,
+     304,
+     224,
+     362,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 30.6,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "type": "lunge",
+     "at": 0.17,
+     "ref": "forward_38"
+    },
+    {
+     "ms": 104.4,
+     "segmentIndex": 1,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.58,
+     "shape": "rect",
+     "offsetX": 36,
+     "offsetY": -27,
+     "sizeW": 64,
+     "sizeH": 40,
+     "damage": 0,
+     "hitstopMs": 17
+    },
+    {
+     "ms": 199.2,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "lunge",
+     "at": 0.12,
+     "ref": "forward_34"
+    },
+    {
+     "ms": 272.8,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.58,
+     "shape": "rect",
+     "offsetX": 35,
+     "offsetY": -29,
+     "sizeW": 60,
+     "sizeH": 44,
+     "damage": 0,
+     "hitstopMs": 17
+    },
+    {
+     "ms": 371.5,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "type": "lunge",
+     "at": 0.15,
+     "ref": "forward_40"
+    },
+    {
+     "ms": 455.5,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.55,
+     "shape": "rect",
+     "offsetX": 40,
+     "offsetY": -30,
+     "sizeW": 76,
+     "sizeH": 46,
+     "damage": 0,
+     "hitstopMs": 38
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "限位后仍挥击；漏按进入收招。"
+  },
+  {
+   "group_id": "ss_ground_wave",
+   "skill_name": "地裂·波动剑",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_ground_wave_cast",
+     "phase": "cast",
+     "startMs": 0,
+     "durationMs": 150,
+     "id": "cast",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_ground_wave_launch",
+     "phase": "launch",
+     "startMs": 150,
+     "durationMs": 80,
+     "id": "launch",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_ground_wave_recover",
+     "phase": "recover",
+     "startMs": 230,
+     "durationMs": 180,
+     "id": "recover",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 410,
+   "contacts": [
+    [
+     0,
+     50,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     50,
+     67,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     117,
+     33,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     150,
+     28,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     178,
+     52,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     230,
+     53,
+     "land",
+     186,
+     259,
+     216,
+     224,
+     271,
+     255
+    ],
+    [
+     283,
+     56,
+     "dip",
+     186,
+     259,
+     194,
+     232,
+     254,
+     253
+    ],
+    [
+     339,
+     42,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     381,
+     29,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 178.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "projectile",
+     "at": 0.35,
+     "ref": "wave_runner"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "离手后沿地前行，遇墙销毁，单目标仅命中一次；无本体命中框。"
+  },
+  {
+   "group_id": "ss_backstep_slash",
+   "skill_name": "后跳斩",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_backstep_slash_recoil",
+     "phase": "recoil",
+     "startMs": 0,
+     "durationMs": 120,
+     "id": "recoil",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_backstep_slash_counter",
+     "phase": "counter",
+     "startMs": 120,
+     "durationMs": 110,
+     "id": "counter",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_backstep_slash_land",
+     "phase": "land",
+     "startMs": 230,
+     "durationMs": 130,
+     "id": "land",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 360,
+   "contacts": [
+    [
+     0,
+     12,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     12,
+     37,
+     "spring",
+     186,
+     259,
+     189,
+     229,
+     129,
+     247
+    ],
+    [
+     49,
+     40,
+     "tuck",
+     176,
+     240,
+     178,
+     191,
+     115,
+     192
+    ],
+    [
+     89,
+     31,
+     "lean",
+     164,
+     228,
+     183,
+     189,
+     246,
+     194
+    ],
+    [
+     120,
+     46,
+     "float",
+     156,
+     222,
+     171,
+     174,
+     233,
+     184
+    ],
+    [
+     166,
+     41,
+     "cut",
+     156,
+     226,
+     191,
+     168,
+     247,
+     138
+    ],
+    [
+     207,
+     23,
+     "lean",
+     156,
+     238,
+     175,
+     199,
+     238,
+     204
+    ],
+    [
+     230,
+     27,
+     "tuck",
+     156,
+     249,
+     158,
+     200,
+     95,
+     201
+    ],
+    [
+     257,
+     61,
+     "brace",
+     156,
+     259,
+     158,
+     220,
+     220,
+     232
+    ],
+    [
+     318,
+     42,
+     "rest",
+     156,
+     259,
+     162,
+     224,
+     220,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 12.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "type": "lunge",
+     "at": 0.1,
+     "ref": "back_30"
+    },
+    {
+     "ms": 166.2,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.42,
+     "shape": "rect",
+     "offsetX": 38,
+     "offsetY": -24,
+     "sizeW": 76,
+     "sizeH": 36,
+     "damage": 0,
+     "hitstopMs": 21
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "向后限位，不转身或追踪；后跳动作另需输入适配。"
+  },
+  {
+   "group_id": "ss_cross_cut",
+   "skill_name": "十字刃",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_cross_cut_prepare",
+     "phase": "prepare",
+     "startMs": 0,
+     "durationMs": 100,
+     "id": "prepare",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_cross_cut_horizontal",
+     "phase": "horizontal",
+     "startMs": 100,
+     "durationMs": 110,
+     "id": "horizontal",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_cross_cut_vertical",
+     "phase": "vertical",
+     "startMs": 210,
+     "durationMs": 140,
+     "id": "vertical",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_cross_cut_recover",
+     "phase": "recover",
+     "startMs": 350,
+     "durationMs": 160,
+     "id": "recover",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 510,
+   "contacts": [
+    [
+     0,
+     50,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     50,
+     50,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     100,
+     57,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     157,
+     29,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     186,
+     24,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     210,
+     30,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     240,
+     33,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     273,
+     52,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     325,
+     25,
+     "land",
+     186,
+     259,
+     216,
+     224,
+     271,
+     255
+    ],
+    [
+     350,
+     80,
+     "dip",
+     186,
+     259,
+     194,
+     232,
+     254,
+     253
+    ],
+    [
+     430,
+     58,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     488,
+     22,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 157.2,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.52,
+     "shape": "rect",
+     "offsetX": 38,
+     "offsetY": -29,
+     "sizeW": 72,
+     "sizeH": 22,
+     "damage": 0,
+     "hitstopMs": 20
+    },
+    {
+     "ms": 273.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.45,
+     "shape": "rect",
+     "offsetX": 37,
+     "offsetY": -36,
+     "sizeW": 28,
+     "sizeH": 68,
+     "damage": 0,
+     "hitstopMs": 29
+    },
+    {
+     "ms": 285.6,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "type": "vfx",
+     "at": 0.54,
+     "ref": "cross_joint"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "水平切接竖切；交点闪光不生成第三次命中。"
+  },
+  {
+   "group_id": "ss_moon_slash",
+   "skill_name": "月光斩",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_moon_slash_draw",
+     "phase": "draw",
+     "startMs": 0,
+     "durationMs": 80,
+     "id": "draw",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_moon_slash_side",
+     "phase": "side",
+     "startMs": 80,
+     "durationMs": 120,
+     "id": "side",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_moon_slash_arc",
+     "phase": "arc",
+     "startMs": 200,
+     "durationMs": 160,
+     "id": "arc",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_moon_slash_settle",
+     "phase": "settle",
+     "startMs": 360,
+     "durationMs": 170,
+     "id": "settle",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 530,
+   "contacts": [
+    [
+     0,
+     41,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     41,
+     39,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     80,
+     48,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     128,
+     32,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     160,
+     40,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     200,
+     48,
+     "dip",
+     186,
+     259,
+     194,
+     232,
+     254,
+     253
+    ],
+    [
+     248,
+     34,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     282,
+     49,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     331,
+     29,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     360,
+     54,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     414,
+     79,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     493,
+     37,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 128.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.4,
+     "shape": "rect",
+     "offsetX": 37,
+     "offsetY": -23,
+     "sizeW": 70,
+     "sizeH": 32,
+     "damage": 0,
+     "hitstopMs": 19
+    },
+    {
+     "ms": 244.8,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "type": "vfx",
+     "at": 0.28,
+     "ref": "silver_arc"
+    },
+    {
+     "ms": 281.6,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.51,
+     "shape": "rect",
+     "offsetX": 29,
+     "offsetY": -47,
+     "sizeW": 58,
+     "sizeH": 74,
+     "damage": 0,
+     "hitstopMs": 32
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "先横切再向上；首段未追按则直接收招。"
+  },
+  {
+   "group_id": "ss_soul_grip",
+   "skill_name": "嗜魂之手",
+   "awakening": false,
+   "states": [
+    {
+     "anim": "lab_soul_grip_reach",
+     "phase": "reach",
+     "startMs": 0,
+     "durationMs": 100,
+     "id": "reach",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_soul_grip_check",
+     "phase": "check",
+     "startMs": 100,
+     "durationMs": 110,
+     "id": "check",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_soul_grip_burst",
+     "phase": "burst",
+     "startMs": 210,
+     "durationMs": 170,
+     "id": "burst",
+     "cancelWindowMs": 0
+    },
+    {
+     "anim": "lab_soul_grip_settle",
+     "phase": "settle",
+     "startMs": 380,
+     "durationMs": 180,
+     "id": "settle",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 560,
+   "contacts": [
+    [
+     0,
+     48,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ],
+    [
+     48,
+     52,
+     "reach",
+     186,
+     259,
+     175,
+     222,
+     114,
+     238
+    ],
+    [
+     100,
+     43,
+     "reach",
+     186,
+     259,
+     175,
+     222,
+     114,
+     238
+    ],
+    [
+     143,
+     67,
+     "grip",
+     186,
+     259,
+     174,
+     219,
+     112,
+     228
+    ],
+    [
+     210,
+     82,
+     "reach",
+     186,
+     259,
+     175,
+     222,
+     114,
+     238
+    ],
+    [
+     292,
+     41,
+     "burst",
+     186,
+     259,
+     180,
+     217,
+     117,
+     221
+    ],
+    [
+     333,
+     47,
+     "grip",
+     186,
+     259,
+     174,
+     219,
+     112,
+     228
+    ],
+    [
+     380,
+     95,
+     "reach",
+     186,
+     259,
+     175,
+     222,
+     114,
+     238
+    ],
+    [
+     475,
+     48,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     523,
+     37,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 142.9,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "type": "hitbox",
+     "at": 0.39,
+     "shape": "rect",
+     "offsetX": 21,
+     "offsetY": -26,
+     "sizeW": 40,
+     "sizeH": 40,
+     "damage": 0,
+     "hitstopMs": 18
+    },
+    {
+     "ms": 291.6,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "type": "vfx",
+     "at": 0.48,
+     "ref": "grip_release"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "仅允许抓取时释放喷发；空挥、免疫、未取得资格均不派生。"
+  },
+  {
+   "group_id": "ss_li_gui",
+   "skill_name": "里·鬼剑术",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 90,
+     "anim": "li_gui_ready",
+     "id": "ready",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 90,
+     "durationMs": 110,
+     "anim": "li_gui_slash1",
+     "id": "slash1",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 200,
+     "durationMs": 120,
+     "anim": "li_gui_slash2",
+     "id": "slash2",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 320,
+     "durationMs": 130,
+     "anim": "li_gui_slash3",
+     "id": "slash3",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 450,
+     "durationMs": 160,
+     "anim": "li_gui_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 120
+    }
+   ],
+   "total_ms": 610,
+   "contacts": [
+    [
+     0,
+     40,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     40,
+     50,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     90,
+     52,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     142,
+     36,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     178,
+     22,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     200,
+     24,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     224,
+     36,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     260,
+     40,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     300,
+     20,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     320,
+     42,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     362,
+     36,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     398,
+     37,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     435,
+     15,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     450,
+     40,
+     "pull",
+     186,
+     259,
+     188,
+     224,
+     131,
+     252
+    ],
+    [
+     490,
+     58,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     548,
+     39,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     587,
+     23,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_li_gui"
+    },
+    {
+     "ms": 178.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "at": 0.8,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+     "ms": 178.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "at": 0.8,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+     "ms": 178.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "active": true,
+     "at": 0.8,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 66,
+     "sizeH": 46,
+     "offsetX": 35,
+     "offsetY": -28,
+     "damage": 0,
+     "hitstopMs": 35
+    },
+    {
+     "ms": 260.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "at": 0.5,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+     "ms": 260.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "at": 0.5,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+     "ms": 260.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "active": true,
+     "at": 0.5,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 72,
+     "sizeH": 50,
+     "offsetX": 38,
+     "offsetY": -31,
+     "damage": 0,
+     "hitstopMs": 40
+    },
+    {
+     "ms": 398.0,
+     "segmentIndex": 4,
+     "index": 1,
+     "active": true,
+     "at": 0.6,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+     "ms": 398.0,
+     "segmentIndex": 4,
+     "index": 2,
+     "active": true,
+     "at": 0.6,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_li_gui"
+    },
+    {
+     "ms": 398.0,
+     "segmentIndex": 4,
+     "index": 3,
+     "active": true,
+     "at": 0.6,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 54,
+     "offsetX": 43,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 55
+    }
+   ],
+   "cancel_windows": [
+    [
+     490,
+     610
+    ]
+   ],
+   "limits": "小幅原地修正"
+  },
+  {
+   "group_id": "ss_flow_stance",
+   "skill_name": "流心起式",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 90,
+     "anim": "flow_stance_enter",
+     "id": "enter",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 90,
+     "durationMs": 220,
+     "anim": "flow_stance_stance",
+     "id": "stance",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 310,
+     "durationMs": 90,
+     "anim": "flow_stance_exit",
+     "id": "exit",
+     "cancelWindowMs": 80
+    }
+   ],
+   "total_ms": 400,
+   "contacts": [
+    [
+     0,
+     39,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     39,
+     51,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     90,
+     67,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     157,
+     113,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     270,
+     40,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     310,
+     44,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     354,
+     28,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     382,
+     18,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_flow_stance"
+    }
+   ],
+   "cancel_windows": [
+    [
+     320,
+     400
+    ]
+   ],
+   "limits": "可选移动"
+  },
+  {
+   "group_id": "ss_flow_stab",
+   "skill_name": "流心·刺",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 100,
+     "anim": "flow_stab_enter",
+     "id": "enter",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 100,
+     "durationMs": 130,
+     "anim": "flow_stab_thrust",
+     "id": "thrust",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 230,
+     "durationMs": 150,
+     "anim": "flow_stab_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 90
+    }
+   ],
+   "total_ms": 380,
+   "contacts": [
+    [
+     0,
+     45,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     45,
+     55,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     100,
+     29,
+     "point",
+     186,
+     259,
+     187,
+     211,
+     250,
+     211
+    ],
+    [
+     129,
+     36,
+     "jab",
+     211,
+     259,
+     241,
+     211,
+     304,
+     211
+    ],
+    [
+     165,
+     65,
+     "thrust",
+     239,
+     259,
+     282,
+     216,
+     345,
+     214
+    ],
+    [
+     230,
+     46,
+     "jab",
+     239,
+     259,
+     269,
+     211,
+     332,
+     211
+    ],
+    [
+     276,
+     41,
+     "set",
+     239,
+     259,
+     248,
+     213,
+     309,
+     199
+    ],
+    [
+     317,
+     41,
+     "brace",
+     239,
+     259,
+     241,
+     220,
+     303,
+     232
+    ],
+    [
+     358,
+     22,
+     "rest",
+     239,
+     259,
+     245,
+     224,
+     303,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_flow_stab"
+    },
+    {
+     "ms": 100,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "lunge",
+     "ref": "flow_stab_thrust"
+    },
+    {
+     "ms": 165.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "at": 0.5,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_flow_stab"
+    },
+    {
+     "ms": 165.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "active": true,
+     "at": 0.5,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_flow_stab"
+    },
+    {
+     "ms": 165.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "active": true,
+     "at": 0.5,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 106,
+     "sizeH": 24,
+     "offsetX": 58,
+     "offsetY": -30,
+     "damage": 0,
+     "hitstopMs": 45
+    }
+   ],
+   "cancel_windows": [
+    [
+     290,
+     380
+    ]
+   ],
+   "limits": "规则突刺"
+  },
+  {
+   "group_id": "ss_flow_leap",
+   "skill_name": "流心·跃",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 100,
+     "anim": "flow_leap_crouch",
+     "id": "crouch",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 100,
+     "durationMs": 180,
+     "anim": "flow_leap_leap",
+     "id": "leap",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 280,
+     "durationMs": 170,
+     "anim": "flow_leap_descend",
+     "id": "descend",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 450,
+     "durationMs": 140,
+     "anim": "flow_leap_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 100
+    }
+   ],
+   "total_ms": 590,
+   "contacts": [
+    [
+     0,
+     55,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     55,
+     45,
+     "spring",
+     186,
+     259,
+     189,
+     229,
+     129,
+     247
+    ],
+    [
+     100,
+     40,
+     "tuck",
+     186,
+     253,
+     188,
+     204,
+     125,
+     205
+    ],
+    [
+     140,
+     42,
+     "tuck",
+     202,
+     223,
+     204,
+     174,
+     141,
+     175
+    ],
+    [
+     182,
+     31,
+     "float",
+     223,
+     202,
+     238,
+     154,
+     300,
+     164
+    ],
+    [
+     213,
+     31,
+     "float",
+     239,
+     195,
+     254,
+     147,
+     316,
+     157
+    ],
+    [
+     244,
+     36,
+     "cut",
+     253,
+     191,
+     288,
+     133,
+     344,
+     103
+    ],
+    [
+     280,
+     32,
+     "over",
+     260,
+     195,
+     297,
+     116,
+     312,
+     55
+    ],
+    [
+     312,
+     42,
+     "cut",
+     266,
+     205,
+     301,
+     147,
+     357,
+     117
+    ],
+    [
+     354,
+     56,
+     "slash",
+     272,
+     222,
+     299,
+     181,
+     357,
+     206
+    ],
+    [
+     410,
+     40,
+     "tuck",
+     275,
+     244,
+     277,
+     195,
+     214,
+     196
+    ],
+    [
+     450,
+     51,
+     "land",
+     276,
+     259,
+     306,
+     224,
+     361,
+     255
+    ],
+    [
+     501,
+     64,
+     "brace",
+     276,
+     259,
+     278,
+     220,
+     340,
+     232
+    ],
+    [
+     565,
+     25,
+     "rest",
+     276,
+     259,
+     282,
+     224,
+     340,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_flow_leap"
+    },
+    {
+     "ms": 100,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "lunge",
+     "ref": "flow_leap_leap"
+    },
+    {
+     "ms": 244.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "at": 0.8,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_flow_leap"
+    },
+    {
+     "ms": 244.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "active": true,
+     "at": 0.8,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_flow_leap"
+    },
+    {
+     "ms": 244.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "active": true,
+     "at": 0.8,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 74,
+     "sizeH": 60,
+     "offsetX": 39,
+     "offsetY": -46,
+     "damage": 0,
+     "hitstopMs": 55
+    }
+   ],
+   "cancel_windows": [
+    [
+     490,
+     590
+    ]
+   ],
+   "limits": "规则跳跃"
+  },
+  {
+   "group_id": "ss_breaker_rising",
+   "skill_name": "破军升龙击",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 120,
+     "anim": "breaker_rising_dash",
+     "id": "dash",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 120,
+     "durationMs": 160,
+     "anim": "breaker_rising_lift",
+     "id": "lift",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 280,
+     "durationMs": 150,
+     "anim": "breaker_rising_slam",
+     "id": "slam",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 430,
+     "durationMs": 180,
+     "anim": "breaker_rising_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 90
+    }
+   ],
+   "total_ms": 610,
+   "contacts": [
+    [
+     0,
+     35,
+     "rush",
+     186,
+     259,
+     180,
+     224,
+     119,
+     241
+    ],
+    [
+     35,
+     35,
+     "run",
+     208,
+     259,
+     200,
+     221,
+     137,
+     224
+    ],
+    [
+     70,
+     50,
+     "rush",
+     236,
+     259,
+     230,
+     224,
+     169,
+     241
+    ],
+    [
+     120,
+     38,
+     "dip",
+     258,
+     259,
+     266,
+     232,
+     326,
+     253
+    ],
+    [
+     158,
+     42,
+     "low",
+     258,
+     259,
+     281,
+     231,
+     339,
+     255
+    ],
+    [
+     200,
+     42,
+     "up",
+     258,
+     259,
+     296,
+     199,
+     334,
+     149
+    ],
+    [
+     242,
+     38,
+     "high",
+     258,
+     259,
+     295,
+     189,
+     316,
+     129
+    ],
+    [
+     280,
+     70,
+     "seal",
+     258,
+     259,
+     283,
+     204,
+     330,
+     162
+    ],
+    [
+     350,
+     39,
+     "edge",
+     258,
+     259,
+     288,
+     212,
+     351,
+     212
+    ],
+    [
+     389,
+     41,
+     "land",
+     258,
+     259,
+     288,
+     224,
+     343,
+     255
+    ],
+    [
+     430,
+     71,
+     "dip",
+     258,
+     259,
+     266,
+     232,
+     326,
+     253
+    ],
+    [
+     501,
+     72,
+     "brace",
+     258,
+     259,
+     260,
+     220,
+     322,
+     232
+    ],
+    [
+     573,
+     37,
+     "rest",
+     258,
+     259,
+     264,
+     224,
+     322,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "lunge",
+     "ref": "breaker_rising_dash"
+    },
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 2,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_breaker_rising"
+    },
+    {
+     "ms": 200.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "at": 0.5,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_breaker_rising"
+    },
+    {
+     "ms": 200.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "at": 0.5,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_breaker_rising"
+    },
+    {
+     "ms": 200.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "active": true,
+     "at": 0.5,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 70,
+     "sizeH": 78,
+     "offsetX": 35,
+     "offsetY": -39,
+     "damage": 0,
+     "hitstopMs": 70
+    }
+   ],
+   "cancel_windows": [
+    [
+     520,
+     610
+    ]
+   ],
+   "limits": "规则突进"
+  },
+  {
+   "group_id": "ss_flow_rise",
+   "skill_name": "流心·升",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 150,
+     "anim": "flow_rise_charge",
+     "id": "charge",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 150,
+     "durationMs": 160,
+     "anim": "flow_rise_rising_slash",
+     "id": "rising_slash",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 310,
+     "durationMs": 160,
+     "anim": "flow_rise_fall",
+     "id": "fall",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 470,
+     "durationMs": 150,
+     "anim": "flow_rise_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 80
+    }
+   ],
+   "total_ms": 620,
+   "contacts": [
+    [
+     0,
+     58,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     58,
+     48,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     106,
+     44,
+     "spring",
+     186,
+     259,
+     189,
+     229,
+     129,
+     247
+    ],
+    [
+     150,
+     40,
+     "dip",
+     186,
+     259,
+     194,
+     232,
+     254,
+     253
+    ],
+    [
+     190,
+     40,
+     "low",
+     193,
+     259,
+     216,
+     231,
+     274,
+     255
+    ],
+    [
+     230,
+     38,
+     "up",
+     200,
+     241,
+     238,
+     181,
+     276,
+     131
+    ],
+    [
+     268,
+     42,
+     "rise",
+     207,
+     205,
+     245,
+     134,
+     270,
+     76
+    ],
+    [
+     310,
+     41,
+     "over",
+     211,
+     187,
+     248,
+     108,
+     263,
+     47
+    ],
+    [
+     351,
+     46,
+     "rise",
+     213,
+     195,
+     251,
+     124,
+     276,
+     66
+    ],
+    [
+     397,
+     41,
+     "float",
+     214,
+     219,
+     229,
+     171,
+     291,
+     181
+    ],
+    [
+     438,
+     32,
+     "tuck",
+     214,
+     241,
+     216,
+     192,
+     153,
+     193
+    ],
+    [
+     470,
+     78,
+     "brace",
+     214,
+     259,
+     216,
+     220,
+     278,
+     232
+    ],
+    [
+     548,
+     42,
+     "set",
+     214,
+     259,
+     223,
+     213,
+     284,
+     199
+    ],
+    [
+     590,
+     30,
+     "rest",
+     214,
+     259,
+     220,
+     224,
+     278,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_flow_rise"
+    },
+    {
+     "ms": 150,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "lunge",
+     "ref": "flow_rise_rising_slash"
+    },
+    {
+     "ms": 230.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "at": 0.5,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_flow_rise"
+    },
+    {
+     "ms": 230.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "active": true,
+     "at": 0.5,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_flow_rise"
+    },
+    {
+     "ms": 230.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "active": true,
+     "at": 0.5,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 54,
+     "sizeH": 88,
+     "offsetX": 30,
+     "offsetY": -44,
+     "damage": 0,
+     "hitstopMs": 60
+    }
+   ],
+   "cancel_windows": [
+    [
+     540,
+     620
+    ]
+   ],
+   "limits": "短距上升"
+  },
+  {
+   "group_id": "ss_dragon_dash",
+   "skill_name": "猛龙断空斩",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 140,
+     "anim": "dragon_dash_charge",
+     "id": "charge",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 140,
+     "durationMs": 150,
+     "anim": "dragon_dash_dash1",
+     "id": "dash1",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 290,
+     "durationMs": 150,
+     "anim": "dragon_dash_dash2",
+     "id": "dash2",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 440,
+     "durationMs": 120,
+     "anim": "dragon_dash_brake",
+     "id": "brake",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 560,
+     "durationMs": 180,
+     "anim": "dragon_dash_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 90
+    }
+   ],
+   "total_ms": 740,
+   "contacts": [
+    [
+     0,
+     50,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     50,
+     48,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     98,
+     42,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     140,
+     34,
+     "rush",
+     186,
+     259,
+     180,
+     224,
+     119,
+     241
+    ],
+    [
+     174,
+     42,
+     "run",
+     206,
+     259,
+     198,
+     221,
+     135,
+     224
+    ],
+    [
+     216,
+     44,
+     "rush",
+     233,
+     259,
+     227,
+     224,
+     166,
+     241
+    ],
+    [
+     260,
+     30,
+     "edge",
+     264,
+     259,
+     294,
+     212,
+     357,
+     212
+    ],
+    [
+     290,
+     31,
+     "back",
+     264,
+     259,
+     279,
+     222,
+     218,
+     238
+    ],
+    [
+     321,
+     39,
+     "run",
+     285,
+     259,
+     277,
+     221,
+     214,
+     224
+    ],
+    [
+     360,
+     50,
+     "turn",
+     314,
+     259,
+     329,
+     214,
+     266,
+     222
+    ],
+    [
+     410,
+     30,
+     "carry",
+     342,
+     259,
+     376,
+     209,
+     437,
+     192
+    ],
+    [
+     440,
+     65,
+     "back",
+     342,
+     259,
+     357,
+     222,
+     296,
+     238
+    ],
+    [
+     505,
+     55,
+     "pull",
+     342,
+     259,
+     344,
+     224,
+     287,
+     252
+    ],
+    [
+     560,
+     62,
+     "brace",
+     342,
+     259,
+     344,
+     220,
+     406,
+     232
+    ],
+    [
+     622,
+     75,
+     "set",
+     342,
+     259,
+     351,
+     213,
+     412,
+     199
+    ],
+    [
+     697,
+     43,
+     "rest",
+     342,
+     259,
+     348,
+     224,
+     406,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_dragon_dash"
+    },
+    {
+     "ms": 140,
+     "segmentIndex": 2,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "lunge",
+     "ref": "dragon_dash_dash1"
+    },
+    {
+     "ms": 260.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "active": true,
+     "at": 0.8,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+     "ms": 260.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "active": true,
+     "at": 0.8,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+     "ms": 260.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "active": true,
+     "at": 0.8,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 78,
+     "sizeH": 48,
+     "offsetX": 40,
+     "offsetY": -30,
+     "damage": 0,
+     "hitstopMs": 45
+    },
+    {
+     "ms": 290,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "lunge",
+     "ref": "dragon_dash_dash2"
+    },
+    {
+     "ms": 410.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "at": 0.8,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+     "ms": 410.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "active": true,
+     "at": 0.8,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+     "ms": 410.0,
+     "segmentIndex": 3,
+     "index": 4,
+     "active": true,
+     "at": 0.8,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 52,
+     "offsetX": 42,
+     "offsetY": -30,
+     "damage": 0,
+     "hitstopMs": 65
+    }
+   ],
+   "cancel_windows": [
+    [
+     650,
+     740
+    ]
+   ],
+   "limits": "规则多段突进"
+  },
+  {
+   "group_id": "ss_dragon_breaker",
+   "skill_name": "破军斩龙击",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 180,
+     "anim": "opt_c_dragon_breaker_brace",
+     "id": "brace",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 180,
+     "durationMs": 120,
+     "anim": "opt_c_dragon_breaker_rush",
+     "id": "rush",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 300,
+     "durationMs": 180,
+     "anim": "opt_c_dragon_breaker_rise",
+     "id": "rise",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 480,
+     "durationMs": 180,
+     "anim": "opt_c_dragon_breaker_land",
+     "id": "land",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 660,
+     "durationMs": 200,
+     "anim": "opt_c_dragon_breaker_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 80
+    }
+   ],
+   "total_ms": 860,
+   "contacts": [
+    [
+     0,
+     58,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     58,
+     75,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     133,
+     47,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     180,
+     26,
+     "rush",
+     186,
+     259,
+     180,
+     224,
+     119,
+     241
+    ],
+    [
+     206,
+     34,
+     "run",
+     210,
+     259,
+     202,
+     221,
+     139,
+     224
+    ],
+    [
+     240,
+     31,
+     "thrust",
+     240,
+     259,
+     283,
+     216,
+     346,
+     214
+    ],
+    [
+     271,
+     29,
+     "rush",
+     270,
+     259,
+     264,
+     224,
+     203,
+     241
+    ],
+    [
+     300,
+     38,
+     "dip",
+     270,
+     259,
+     278,
+     232,
+     338,
+     253
+    ],
+    [
+     338,
+     34,
+     "low",
+     270,
+     259,
+     293,
+     231,
+     351,
+     255
+    ],
+    [
+     372,
+     51,
+     "up",
+     270,
+     259,
+     308,
+     199,
+     346,
+     149
+    ],
+    [
+     423,
+     57,
+     "rise",
+     270,
+     230,
+     308,
+     159,
+     333,
+     101
+    ],
+    [
+     480,
+     57,
+     "over",
+     270,
+     213,
+     307,
+     134,
+     322,
+     73
+    ],
+    [
+     537,
+     50,
+     "cut",
+     270,
+     220,
+     305,
+     162,
+     361,
+     132
+    ],
+    [
+     587,
+     34,
+     "slash",
+     270,
+     235,
+     297,
+     194,
+     355,
+     219
+    ],
+    [
+     621,
+     21,
+     "fall",
+     270,
+     248,
+     308,
+     187,
+     330,
+     246
+    ],
+    [
+     642,
+     53,
+     "land",
+     270,
+     259,
+     300,
+     224,
+     355,
+     255
+    ],
+    [
+     695,
+     70,
+     "dip",
+     270,
+     259,
+     278,
+     232,
+     338,
+     253
+    ],
+    [
+     765,
+     54,
+     "brace",
+     270,
+     259,
+     272,
+     220,
+     334,
+     232
+    ],
+    [
+     819,
+     41,
+     "rest",
+     270,
+     259,
+     276,
+     224,
+     334,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "dragon_breaker_prepare"
+    },
+    {
+     "ms": 180.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "lunge",
+     "ref": "rush_84"
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "at": 0.5,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 70,
+     "sizeH": 58,
+     "offsetX": 34,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 18
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "at": 0.5,
+     "active": true,
+     "type": "vfx",
+     "ref": "dragon_breaker_arc_2_60"
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "at": 0.5,
+     "active": true,
+     "type": "sfx",
+     "ref": "dragon_breaker_swing"
+    },
+    {
+     "ms": 372.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "at": 0.4,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 80,
+     "sizeH": 58,
+     "offsetX": 40,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 36
+    },
+    {
+     "ms": 372.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "at": 0.4,
+     "active": true,
+     "type": "vfx",
+     "ref": "dragon_breaker_arc_3_72"
+    },
+    {
+     "ms": 372.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "at": 0.4,
+     "active": true,
+     "type": "sfx",
+     "ref": "dragon_breaker_swing"
+    },
+    {
+     "ms": 642.0,
+     "segmentIndex": 4,
+     "index": 1,
+     "at": 0.9,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 94,
+     "sizeH": 58,
+     "offsetX": 36,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 44
+    },
+    {
+     "ms": 642.0,
+     "segmentIndex": 4,
+     "index": 2,
+     "at": 0.9,
+     "active": true,
+     "type": "vfx",
+     "ref": "dragon_breaker_arc_4_162"
+    },
+    {
+     "ms": 642.0,
+     "segmentIndex": 4,
+     "index": 3,
+     "at": 0.9,
+     "active": true,
+     "type": "sfx",
+     "ref": "dragon_breaker_swing"
+    }
+   ],
+   "cancel_windows": [
+    [
+     780,
+     860
+    ]
+   ],
+   "limits": "前移 84 px"
+  },
+  {
+   "group_id": "ss_phantom_sword_dance",
+   "skill_name": "幻影剑舞",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 180,
+     "anim": "opt_c_phantom_sword_dance_stance",
+     "id": "stance",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 180,
+     "durationMs": 600,
+     "anim": "opt_c_phantom_sword_dance_flurry",
+     "id": "flurry",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 780,
+     "durationMs": 220,
+     "anim": "opt_c_phantom_sword_dance_finish",
+     "id": "finish",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 1000,
+     "durationMs": 260,
+     "anim": "opt_c_phantom_sword_dance_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 60
+    }
+   ],
+   "total_ms": 1260,
+   "contacts": [
+    [
+     0,
+     53,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ],
+    [
+     53,
+     62,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     115,
+     65,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     180,
+     60,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     240,
+     40,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     280,
+     36,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     316,
+     44,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     360,
+     43,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     403,
+     43,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     446,
+     34,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     480,
+     41,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     521,
+     36,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     557,
+     43,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     600,
+     43,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     643,
+     37,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     680,
+     40,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     720,
+     33,
+     "jab",
+     186,
+     259,
+     216,
+     211,
+     279,
+     211
+    ],
+    [
+     753,
+     27,
+     "point",
+     186,
+     259,
+     187,
+     211,
+     250,
+     211
+    ],
+    [
+     780,
+     46,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     826,
+     54,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     880,
+     39,
+     "g829",
+     186,
+     259,
+     226,
+     207,
+     292,
+     207
+    ],
+    [
+     919,
+     48,
+     "g895",
+     186,
+     259,
+     211,
+     214,
+     256,
+     214
+    ],
+    [
+     967,
+     33,
+     "g980",
+     186,
+     259,
+     190,
+     221,
+     180,
+     221
+    ],
+    [
+     1000,
+     85,
+     "g1040",
+     186,
+     259,
+     182,
+     222,
+     156,
+     222
+    ],
+    [
+     1085,
+     80,
+     "g1140",
+     186,
+     259,
+     184,
+     218,
+     155,
+     218
+    ],
+    [
+     1165,
+     65,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     1230,
+     30,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_prepare"
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "at": 0.1,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 58,
+     "offsetX": 42,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 10
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "at": 0.1,
+     "active": true,
+     "type": "vfx",
+     "ref": "phantom_sword_dance_arc_2_60"
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "at": 0.1,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_swing"
+    },
+    {
+     "ms": 360.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "at": 0.3,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 58,
+     "offsetX": 42,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 10
+    },
+    {
+     "ms": 360.0,
+     "segmentIndex": 2,
+     "index": 5,
+     "at": 0.3,
+     "active": true,
+     "type": "vfx",
+     "ref": "phantom_sword_dance_arc_2_180"
+    },
+    {
+     "ms": 360.0,
+     "segmentIndex": 2,
+     "index": 6,
+     "at": 0.3,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_swing"
+    },
+    {
+     "ms": 480.0,
+     "segmentIndex": 2,
+     "index": 7,
+     "at": 0.5,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 58,
+     "offsetX": 42,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 10
+    },
+    {
+     "ms": 480.0,
+     "segmentIndex": 2,
+     "index": 8,
+     "at": 0.5,
+     "active": true,
+     "type": "vfx",
+     "ref": "phantom_sword_dance_arc_2_300"
+    },
+    {
+     "ms": 480.0,
+     "segmentIndex": 2,
+     "index": 9,
+     "at": 0.5,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_swing"
+    },
+    {
+     "ms": 600.0,
+     "segmentIndex": 2,
+     "index": 10,
+     "at": 0.7,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 58,
+     "offsetX": 42,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 10
+    },
+    {
+     "ms": 600.0,
+     "segmentIndex": 2,
+     "index": 11,
+     "at": 0.7,
+     "active": true,
+     "type": "vfx",
+     "ref": "phantom_sword_dance_arc_2_420"
+    },
+    {
+     "ms": 600.0,
+     "segmentIndex": 2,
+     "index": 12,
+     "at": 0.7,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_swing"
+    },
+    {
+     "ms": 720.0,
+     "segmentIndex": 2,
+     "index": 13,
+     "at": 0.9,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 84,
+     "sizeH": 58,
+     "offsetX": 42,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 10
+    },
+    {
+     "ms": 720.0,
+     "segmentIndex": 2,
+     "index": 14,
+     "at": 0.9,
+     "active": true,
+     "type": "vfx",
+     "ref": "phantom_sword_dance_arc_2_540"
+    },
+    {
+     "ms": 720.0,
+     "segmentIndex": 2,
+     "index": 15,
+     "at": 0.9,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_swing"
+    },
+    {
+     "ms": 880.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "at": 0.45454545454545453,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 142,
+     "sizeH": 58,
+     "offsetX": 72,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 55
+    },
+    {
+     "ms": 880.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "at": 0.45454545454545453,
+     "active": true,
+     "type": "vfx",
+     "ref": "phantom_sword_dance_arc_3_100"
+    },
+    {
+     "ms": 880.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "at": 0.45454545454545453,
+     "active": true,
+     "type": "sfx",
+     "ref": "phantom_sword_dance_swing"
+    }
+   ],
+   "cancel_windows": [
+    [
+     1200,
+     1260
+    ]
+   ],
+   "limits": "前移 0 px"
+  },
+  {
+   "group_id": "ss_meteor_fall",
+   "skill_name": "极·神剑术（流星落）",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 160,
+     "anim": "opt_c_meteor_fall_spring",
+     "id": "spring",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 160,
+     "durationMs": 480,
+     "anim": "opt_c_meteor_fall_rain",
+     "id": "rain",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 640,
+     "durationMs": 200,
+     "anim": "opt_c_meteor_fall_landing",
+     "id": "landing",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 840,
+     "durationMs": 180,
+     "anim": "opt_c_meteor_fall_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 1020,
+   "contacts": [
+    [
+     0,
+     38,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     38,
+     39,
+     "spring",
+     186,
+     259,
+     189,
+     229,
+     129,
+     247
+    ],
+    [
+     77,
+     40,
+     "tuck",
+     186,
+     238,
+     188,
+     189,
+     125,
+     190
+    ],
+    [
+     117,
+     43,
+     "float",
+     186,
+     211,
+     201,
+     163,
+     263,
+     173
+    ],
+    [
+     160,
+     41,
+     "rise",
+     186,
+     190,
+     224,
+     119,
+     249,
+     61
+    ],
+    [
+     201,
+     39,
+     "over",
+     186,
+     185,
+     223,
+     106,
+     238,
+     45
+    ],
+    [
+     240,
+     60,
+     "cut",
+     186,
+     183,
+     221,
+     125,
+     277,
+     95
+    ],
+    [
+     300,
+     52,
+     "float",
+     186,
+     182,
+     201,
+     134,
+     263,
+     144
+    ],
+    [
+     352,
+     48,
+     "over",
+     186,
+     182,
+     223,
+     103,
+     238,
+     42
+    ],
+    [
+     400,
+     60,
+     "slash",
+     186,
+     184,
+     213,
+     143,
+     271,
+     168
+    ],
+    [
+     460,
+     52,
+     "tuck",
+     186,
+     183,
+     188,
+     134,
+     125,
+     135
+    ],
+    [
+     512,
+     48,
+     "over",
+     186,
+     183,
+     223,
+     104,
+     238,
+     43
+    ],
+    [
+     560,
+     50,
+     "cut",
+     186,
+     184,
+     221,
+     126,
+     277,
+     96
+    ],
+    [
+     610,
+     30,
+     "float",
+     186,
+     185,
+     201,
+     137,
+     263,
+     147
+    ],
+    [
+     640,
+     52,
+     "fall",
+     186,
+     189,
+     224,
+     128,
+     246,
+     187
+    ],
+    [
+     692,
+     48,
+     "fall",
+     186,
+     198,
+     224,
+     137,
+     246,
+     196
+    ],
+    [
+     740,
+     52,
+     "fall",
+     186,
+     215,
+     224,
+     154,
+     246,
+     213
+    ],
+    [
+     792,
+     38,
+     "fall",
+     186,
+     240,
+     224,
+     179,
+     246,
+     238
+    ],
+    [
+     830,
+     10,
+     "plant",
+     186,
+     259,
+     219,
+     196,
+     223,
+     259
+    ],
+    [
+     840,
+     70,
+     "land",
+     186,
+     259,
+     216,
+     224,
+     271,
+     255
+    ],
+    [
+     910,
+     73,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     983,
+     37,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "meteor_fall_prepare"
+    },
+    {
+     "ms": 160.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "vfx",
+     "ref": "rain_marks"
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "at": 0.16666666666666666,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 66,
+     "sizeH": 58,
+     "offsetX": 45,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 0
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "at": 0.16666666666666666,
+     "active": true,
+     "type": "vfx",
+     "ref": "meteor_fall_arc_2_80"
+    },
+    {
+     "ms": 240.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "at": 0.16666666666666666,
+     "active": true,
+     "type": "sfx",
+     "ref": "meteor_fall_swing"
+    },
+    {
+     "ms": 400.0,
+     "segmentIndex": 2,
+     "index": 5,
+     "at": 0.5,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 66,
+     "sizeH": 58,
+     "offsetX": 96,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 0
+    },
+    {
+     "ms": 400.0,
+     "segmentIndex": 2,
+     "index": 6,
+     "at": 0.5,
+     "active": true,
+     "type": "vfx",
+     "ref": "meteor_fall_arc_2_240"
+    },
+    {
+     "ms": 400.0,
+     "segmentIndex": 2,
+     "index": 7,
+     "at": 0.5,
+     "active": true,
+     "type": "sfx",
+     "ref": "meteor_fall_swing"
+    },
+    {
+     "ms": 560.0,
+     "segmentIndex": 2,
+     "index": 8,
+     "at": 0.8333333333333334,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 66,
+     "sizeH": 58,
+     "offsetX": 147,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 0
+    },
+    {
+     "ms": 560.0,
+     "segmentIndex": 2,
+     "index": 9,
+     "at": 0.8333333333333334,
+     "active": true,
+     "type": "vfx",
+     "ref": "meteor_fall_arc_2_400"
+    },
+    {
+     "ms": 560.0,
+     "segmentIndex": 2,
+     "index": 10,
+     "at": 0.8333333333333334,
+     "active": true,
+     "type": "sfx",
+     "ref": "meteor_fall_swing"
+    },
+    {
+     "ms": 830.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "at": 0.95,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 96,
+     "sizeH": 58,
+     "offsetX": 48,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 38
+    },
+    {
+     "ms": 830.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "at": 0.95,
+     "active": true,
+     "type": "vfx",
+     "ref": "meteor_fall_arc_3_190"
+    },
+    {
+     "ms": 830.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "at": 0.95,
+     "active": true,
+     "type": "sfx",
+     "ref": "meteor_fall_swing"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "前移 0 px"
+  },
+  {
+   "group_id": "ss_extreme_break_slash",
+   "skill_name": "极·神剑术（破空斩）",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 280,
+     "anim": "opt_c_extreme_break_slash_focus",
+     "id": "focus",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 280,
+     "durationMs": 120,
+     "anim": "opt_c_extreme_break_slash_pulse",
+     "id": "pulse",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 400,
+     "durationMs": 180,
+     "anim": "opt_c_extreme_break_slash_break_slash",
+     "id": "break_slash",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 580,
+     "durationMs": 240,
+     "anim": "opt_c_extreme_break_slash_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 80
+    }
+   ],
+   "total_ms": 820,
+   "contacts": [
+    [
+     0,
+     80,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     80,
+     97,
+     "focus",
+     186,
+     259,
+     207,
+     216,
+     263,
+     186
+    ],
+    [
+     177,
+     103,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     280,
+     74,
+     "block",
+     186,
+     259,
+     214,
+     212,
+     238,
+     154
+    ],
+    [
+     354,
+     46,
+     "resist",
+     186,
+     259,
+     211,
+     215,
+     240,
+     159
+    ],
+    [
+     400,
+     54,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     454,
+     47,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     501,
+     79,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     580,
+     92,
+     "pull",
+     186,
+     259,
+     188,
+     224,
+     131,
+     252
+    ],
+    [
+     672,
+     65,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     737,
+     50,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     787,
+     33,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "extreme_break_slash_prepare"
+    },
+    {
+     "ms": 280.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "vfx",
+     "ref": "converge"
+    },
+    {
+     "ms": 454.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "at": 0.3,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 192,
+     "sizeH": 58,
+     "offsetX": 40,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 64
+    },
+    {
+     "ms": 454.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "at": 0.3,
+     "active": true,
+     "type": "vfx",
+     "ref": "extreme_break_slash_arc_3_54"
+    },
+    {
+     "ms": 454.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "at": 0.3,
+     "active": true,
+     "type": "sfx",
+     "ref": "extreme_break_slash_swing"
+    }
+   ],
+   "cancel_windows": [
+    [
+     740,
+     820
+    ]
+   ],
+   "limits": "前移 0 px"
+  },
+  {
+   "group_id": "ss_instant_slash",
+   "skill_name": "极·神剑术（瞬斩）",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 110,
+     "anim": "opt_c_instant_slash_ready",
+     "id": "ready",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 110,
+     "durationMs": 100,
+     "anim": "opt_c_instant_slash_lunge",
+     "id": "lunge",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 210,
+     "durationMs": 100,
+     "anim": "opt_c_instant_slash_brake",
+     "id": "brake",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 310,
+     "durationMs": 180,
+     "anim": "opt_c_instant_slash_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 60
+    }
+   ],
+   "total_ms": 490,
+   "contacts": [
+    [
+     0,
+     42,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     42,
+     38,
+     "coil",
+     186,
+     259,
+     178,
+     220,
+     116,
+     231
+    ],
+    [
+     80,
+     30,
+     "wait",
+     186,
+     259,
+     175,
+     222,
+     112,
+     227
+    ],
+    [
+     110,
+     21,
+     "rush",
+     186,
+     259,
+     180,
+     224,
+     119,
+     241
+    ],
+    [
+     131,
+     29,
+     "run",
+     222,
+     259,
+     214,
+     221,
+     151,
+     224
+    ],
+    [
+     160,
+     25,
+     "edge",
+     268,
+     259,
+     298,
+     212,
+     361,
+     212
+    ],
+    [
+     185,
+     25,
+     "back",
+     298,
+     259,
+     313,
+     222,
+     252,
+     238
+    ],
+    [
+     210,
+     48,
+     "pull",
+     298,
+     259,
+     300,
+     224,
+     243,
+     252
+    ],
+    [
+     258,
+     52,
+     "brace",
+     298,
+     259,
+     300,
+     220,
+     362,
+     232
+    ],
+    [
+     310,
+     86,
+     "set",
+     298,
+     259,
+     307,
+     213,
+     368,
+     199
+    ],
+    [
+     396,
+     49,
+     "focus",
+     298,
+     259,
+     319,
+     216,
+     375,
+     186
+    ],
+    [
+     445,
+     45,
+     "rest",
+     298,
+     259,
+     304,
+     224,
+     362,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "instant_slash_prepare"
+    },
+    {
+     "ms": 110.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "lunge",
+     "ref": "dash_112"
+    },
+    {
+     "ms": 160.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "at": 0.5,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 150,
+     "sizeH": 58,
+     "offsetX": 10,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 46
+    },
+    {
+     "ms": 160.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "at": 0.5,
+     "active": true,
+     "type": "vfx",
+     "ref": "instant_slash_arc_2_50"
+    },
+    {
+     "ms": 160.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "at": 0.5,
+     "active": true,
+     "type": "sfx",
+     "ref": "instant_slash_swing"
+    },
+    {
+     "ms": 210.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "vfx",
+     "ref": "echo"
+    }
+   ],
+   "cancel_windows": [
+    [
+     430,
+     490
+    ]
+   ],
+   "limits": "前移 112 px"
+  },
+  {
+   "group_id": "ss_formless_cut",
+   "skill_name": "极·神剑术（无形斩）",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 150,
+     "anim": "opt_c_formless_cut_aim",
+     "id": "aim",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 150,
+     "durationMs": 300,
+     "anim": "opt_c_formless_cut_cross",
+     "id": "cross",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 450,
+     "durationMs": 240,
+     "anim": "opt_c_formless_cut_seal",
+     "id": "seal",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 690,
+     "durationMs": 230,
+     "anim": "opt_c_formless_cut_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 920,
+   "contacts": [
+    [
+     0,
+     80,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     80,
+     70,
+     "focus",
+     186,
+     259,
+     207,
+     216,
+     263,
+     186
+    ],
+    [
+     150,
+     32,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     182,
+     28,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     210,
+     41,
+     "low",
+     186,
+     259,
+     209,
+     231,
+     267,
+     255
+    ],
+    [
+     251,
+     45,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     296,
+     34,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     330,
+     46,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     376,
+     34,
+     "up",
+     186,
+     259,
+     224,
+     199,
+     262,
+     149
+    ],
+    [
+     410,
+     40,
+     "high",
+     186,
+     259,
+     223,
+     189,
+     244,
+     129
+    ],
+    [
+     450,
+     61,
+     "seal",
+     186,
+     259,
+     211,
+     204,
+     258,
+     162
+    ],
+    [
+     511,
+     42,
+     "focus",
+     186,
+     259,
+     207,
+     216,
+     263,
+     186
+    ],
+    [
+     553,
+     41,
+     "turn",
+     186,
+     259,
+     201,
+     214,
+     138,
+     222
+    ],
+    [
+     594,
+     44,
+     "edge",
+     186,
+     259,
+     216,
+     212,
+     279,
+     212
+    ],
+    [
+     638,
+     52,
+     "carry",
+     186,
+     259,
+     220,
+     209,
+     281,
+     192
+    ],
+    [
+     690,
+     93,
+     "back",
+     186,
+     259,
+     201,
+     222,
+     140,
+     238
+    ],
+    [
+     783,
+     60,
+     "brace",
+     186,
+     259,
+     188,
+     220,
+     250,
+     232
+    ],
+    [
+     843,
+     48,
+     "set",
+     186,
+     259,
+     195,
+     213,
+     256,
+     199
+    ],
+    [
+     891,
+     29,
+     "rest",
+     186,
+     259,
+     192,
+     224,
+     250,
+     250
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "formless_cut_prepare"
+    },
+    {
+     "ms": 150.0,
+     "segmentIndex": 2,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "vfx",
+     "ref": "cross_mark"
+    },
+    {
+     "ms": 210.0,
+     "segmentIndex": 2,
+     "index": 2,
+     "at": 0.2,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 100,
+     "sizeH": 58,
+     "offsetX": 56,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 15
+    },
+    {
+     "ms": 210.0,
+     "segmentIndex": 2,
+     "index": 3,
+     "at": 0.2,
+     "active": true,
+     "type": "vfx",
+     "ref": "formless_cut_arc_2_60"
+    },
+    {
+     "ms": 210.0,
+     "segmentIndex": 2,
+     "index": 4,
+     "at": 0.2,
+     "active": true,
+     "type": "sfx",
+     "ref": "formless_cut_swing"
+    },
+    {
+     "ms": 330.0,
+     "segmentIndex": 2,
+     "index": 5,
+     "at": 0.6,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 100,
+     "sizeH": 58,
+     "offsetX": 88,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 15
+    },
+    {
+     "ms": 330.0,
+     "segmentIndex": 2,
+     "index": 6,
+     "at": 0.6,
+     "active": true,
+     "type": "vfx",
+     "ref": "formless_cut_arc_2_180"
+    },
+    {
+     "ms": 330.0,
+     "segmentIndex": 2,
+     "index": 7,
+     "at": 0.6,
+     "active": true,
+     "type": "sfx",
+     "ref": "formless_cut_swing"
+    },
+    {
+     "ms": 594.0,
+     "segmentIndex": 3,
+     "index": 1,
+     "at": 0.6,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 164,
+     "sizeH": 58,
+     "offsetX": 72,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 55
+    },
+    {
+     "ms": 594.0,
+     "segmentIndex": 3,
+     "index": 2,
+     "at": 0.6,
+     "active": true,
+     "type": "vfx",
+     "ref": "formless_cut_arc_3_144"
+    },
+    {
+     "ms": 594.0,
+     "segmentIndex": 3,
+     "index": 3,
+     "at": 0.6,
+     "active": true,
+     "type": "sfx",
+     "ref": "formless_cut_swing"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "前移 0 px"
+  },
+  {
+   "group_id": "ss_air_break_draw",
+   "skill_name": "破空拔刀斩",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 200,
+     "anim": "opt_c_air_break_draw_ready",
+     "id": "ready",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 200,
+     "durationMs": 280,
+     "anim": "opt_c_air_break_draw_coil",
+     "id": "coil",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 480,
+     "durationMs": 220,
+     "anim": "opt_c_air_break_draw_hold",
+     "id": "hold",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 700,
+     "durationMs": 280,
+     "anim": "opt_c_air_break_draw_draw",
+     "id": "draw",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 980,
+     "durationMs": 220,
+     "anim": "opt_c_air_break_draw_settle",
+     "id": "settle",
+     "cancelWindowMs": 0
+    }
+   ],
+   "total_ms": 1200,
+   "contacts": [
+    [
+     0,
+     20,
+     "g0",
+     186,
+     259,
+     201,
+     210,
+     145,
+     210
+    ],
+    [
+     20,
+     20,
+     "g20",
+     186,
+     259,
+     204,
+     209,
+     147,
+     209
+    ],
+    [
+     40,
+     20,
+     "g40",
+     186,
+     259,
+     206,
+     208,
+     148,
+     208
+    ],
+    [
+     60,
+     20,
+     "g60",
+     186,
+     259,
+     207,
+     208,
+     149,
+     208
+    ],
+    [
+     80,
+     20,
+     "g80",
+     186,
+     259,
+     206,
+     209,
+     147,
+     209
+    ],
+    [
+     100,
+     20,
+     "g100",
+     186,
+     259,
+     203,
+     211,
+     144,
+     211
+    ],
+    [
+     120,
+     20,
+     "g120",
+     186,
+     259,
+     200,
+     213,
+     141,
+     213
+    ],
+    [
+     140,
+     20,
+     "g140",
+     186,
+     259,
+     197,
+     215,
+     138,
+     215
+    ],
+    [
+     160,
+     20,
+     "g160",
+     186,
+     259,
+     194,
+     216,
+     135,
+     216
+    ],
+    [
+     180,
+     20,
+     "g180",
+     186,
+     259,
+     192,
+     217,
+     133,
+     217
+    ],
+    [
+     200,
+     40,
+     "g200",
+     186,
+     259,
+     190,
+     218,
+     131,
+     218
+    ],
+    [
+     240,
+     40,
+     "g240",
+     186,
+     259,
+     188,
+     218,
+     129,
+     218
+    ],
+    [
+     280,
+     50,
+     "g280",
+     186,
+     259,
+     186,
+     219,
+     127,
+     219
+    ],
+    [
+     330,
+     50,
+     "g330",
+     186,
+     259,
+     183,
+     220,
+     124,
+     220
+    ],
+    [
+     380,
+     50,
+     "g380",
+     186,
+     259,
+     181,
+     221,
+     122,
+     221
+    ],
+    [
+     430,
+     50,
+     "g430",
+     186,
+     259,
+     180,
+     221,
+     121,
+     221
+    ],
+    [
+     480,
+     220,
+     "g480",
+     186,
+     259,
+     179,
+     222,
+     120,
+     222
+    ],
+    [
+     700,
+     8,
+     "g700",
+     186,
+     259,
+     179,
+     222,
+     120,
+     222
+    ],
+    [
+     708,
+     17,
+     "g708",
+     186,
+     259,
+     180,
+     222,
+     120,
+     222
+    ],
+    [
+     725,
+     15,
+     "g725",
+     186,
+     259,
+     184,
+     221,
+     123,
+     221
+    ],
+    [
+     740,
+     16,
+     "g740",
+     186,
+     259,
+     191,
+     220,
+     131,
+     220
+    ],
+    [
+     756,
+     14,
+     "g756",
+     186,
+     259,
+     199,
+     217,
+     141,
+     217
+    ],
+    [
+     770,
+     10,
+     "g770",
+     186,
+     259,
+     208,
+     215,
+     159,
+     215
+    ],
+    [
+     780,
+     5,
+     "g780",
+     186,
+     259,
+     214,
+     217,
+     187,
+     217
+    ],
+    [
+     785,
+     5,
+     "g785",
+     186,
+     259,
+     218,
+     218,
+     211,
+     218
+    ],
+    [
+     790,
+     5,
+     "g790",
+     186,
+     259,
+     221,
+     217,
+     236,
+     217
+    ],
+    [
+     795,
+     5,
+     "g795",
+     186,
+     259,
+     223,
+     216,
+     256,
+     216
+    ],
+    [
+     800,
+     5,
+     "g800",
+     186,
+     259,
+     225,
+     215,
+     270,
+     215
+    ],
+    [
+     805,
+     10,
+     "g805",
+     186,
+     259,
+     225,
+     215,
+     278,
+     215
+    ],
+    [
+     815,
+     14,
+     "g815",
+     186,
+     259,
+     226,
+     211,
+     288,
+     211
+    ],
+    [
+     829,
+     11,
+     "g829",
+     186,
+     259,
+     226,
+     207,
+     292,
+     207
+    ],
+    [
+     840,
+     10,
+     "g840",
+     186,
+     259,
+     225,
+     208,
+     290,
+     208
+    ],
+    [
+     850,
+     15,
+     "g850",
+     186,
+     259,
+     222,
+     209,
+     285,
+     209
+    ],
+    [
+     865,
+     15,
+     "g865",
+     186,
+     259,
+     218,
+     211,
+     276,
+     211
+    ],
+    [
+     880,
+     15,
+     "g880",
+     186,
+     259,
+     215,
+     213,
+     268,
+     213
+    ],
+    [
+     895,
+     18,
+     "g895",
+     186,
+     259,
+     211,
+     214,
+     256,
+     214
+    ],
+    [
+     913,
+     17,
+     "g913",
+     186,
+     259,
+     206,
+     216,
+     243,
+     216
+    ],
+    [
+     930,
+     15,
+     "g930",
+     186,
+     259,
+     202,
+     218,
+     229,
+     218
+    ],
+    [
+     945,
+     8,
+     "g945",
+     186,
+     259,
+     197,
+     220,
+     213,
+     220
+    ],
+    [
+     953,
+     8,
+     "g953",
+     186,
+     259,
+     195,
+     220,
+     202,
+     220
+    ],
+    [
+     961,
+     8,
+     "g961",
+     186,
+     259,
+     193,
+     221,
+     193,
+     221
+    ],
+    [
+     969,
+     11,
+     "g969",
+     186,
+     259,
+     191,
+     221,
+     184,
+     221
+    ],
+    [
+     980,
+     25,
+     "g980",
+     186,
+     259,
+     190,
+     221,
+     180,
+     221
+    ],
+    [
+     1005,
+     35,
+     "g1005",
+     186,
+     259,
+     186,
+     221,
+     166,
+     221
+    ],
+    [
+     1040,
+     40,
+     "g1040",
+     186,
+     259,
+     182,
+     222,
+     156,
+     222
+    ],
+    [
+     1080,
+     30,
+     "g1080",
+     186,
+     259,
+     182,
+     221,
+     154,
+     221
+    ],
+    [
+     1110,
+     30,
+     "g1110",
+     186,
+     259,
+     184,
+     220,
+     154,
+     220
+    ],
+    [
+     1140,
+     60,
+     "g1140",
+     186,
+     259,
+     184,
+     218,
+     155,
+     218
+    ],
+    [
+     1200,
+     0,
+     "g1200",
+     186,
+     259,
+     184,
+     218,
+     155,
+     218
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0.0,
+     "segmentIndex": 1,
+     "index": 1,
+     "at": 0.0,
+     "active": true,
+     "type": "sfx",
+     "ref": "air_break_draw_prepare"
+    },
+    {
+     "ms": 829.0,
+     "segmentIndex": 4,
+     "index": 1,
+     "at": 0.4607142857142857,
+     "active": true,
+     "type": "projectile",
+     "ref": "single_wave"
+    },
+    {
+     "ms": 829.0,
+     "segmentIndex": 4,
+     "index": 2,
+     "at": 0.4607142857142857,
+     "active": true,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 88,
+     "sizeH": 58,
+     "offsetX": 44,
+     "offsetY": -29,
+     "damage": 0,
+     "hitstopMs": 45
+    },
+    {
+     "ms": 829.0,
+     "segmentIndex": 4,
+     "index": 3,
+     "at": 0.4607142857142857,
+     "active": true,
+     "type": "vfx",
+     "ref": "air_break_draw_arc_4_129"
+    },
+    {
+     "ms": 829.0,
+     "segmentIndex": 4,
+     "index": 4,
+     "at": 0.4607142857142857,
+     "active": true,
+     "type": "sfx",
+     "ref": "air_break_draw_swing"
+    }
+   ],
+   "cancel_windows": [],
+   "limits": "前移 0 px"
+  },
+  {
+   "group_id": "ss_draw_slash",
+   "skill_name": "拔刀斩",
+   "awakening": false,
+   "states": [
+    {
+     "startMs": 0,
+     "durationMs": 110,
+     "anim": "draw_slash_sheath",
+     "id": "sheath",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 110,
+     "durationMs": 139,
+     "anim": "draw_slash_draw",
+     "id": "draw",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 249,
+     "durationMs": 160,
+     "anim": "draw_slash_arc",
+     "id": "arc",
+     "cancelWindowMs": 0
+    },
+    {
+     "startMs": 409,
+     "durationMs": 170,
+     "anim": "draw_slash_recovery",
+     "id": "recovery",
+     "cancelWindowMs": 120
+    }
+   ],
+   "total_ms": 579,
+   "contacts": [
+    [
+     0,
+     30,
+     "g0",
+     186,
+     259,
+     201,
+     210,
+     145,
+     210
+    ],
+    [
+     30,
+     30,
+     "g100",
+     186,
+     259,
+     203,
+     211,
+     144,
+     211
+    ],
+    [
+     60,
+     30,
+     "g180",
+     186,
+     259,
+     192,
+     217,
+     133,
+     217
+    ],
+    [
+     90,
+     20,
+     "g240",
+     186,
+     259,
+     188,
+     218,
+     129,
+     218
+    ],
+    [
+     110,
+     10,
+     "g330",
+     186,
+     259,
+     183,
+     220,
+     124,
+     220
+    ],
+    [
+     120,
+     8,
+     "g700",
+     186,
+     259,
+     179,
+     222,
+     120,
+     222
+    ],
+    [
+     128,
+     17,
+     "g708",
+     186,
+     259,
+     180,
+     222,
+     120,
+     222
+    ],
+    [
+     145,
+     15,
+     "g725",
+     186,
+     259,
+     184,
+     221,
+     123,
+     221
+    ],
+    [
+     160,
+     16,
+     "g740",
+     186,
+     259,
+     191,
+     220,
+     131,
+     220
+    ],
+    [
+     176,
+     14,
+     "g756",
+     186,
+     259,
+     199,
+     217,
+     141,
+     217
+    ],
+    [
+     190,
+     10,
+     "g770",
+     186,
+     259,
+     208,
+     215,
+     159,
+     215
+    ],
+    [
+     200,
+     5,
+     "g780",
+     186,
+     259,
+     214,
+     217,
+     187,
+     217
+    ],
+    [
+     205,
+     5,
+     "g785",
+     186,
+     259,
+     218,
+     218,
+     211,
+     218
+    ],
+    [
+     210,
+     5,
+     "g790",
+     186,
+     259,
+     221,
+     217,
+     236,
+     217
+    ],
+    [
+     215,
+     5,
+     "g795",
+     186,
+     259,
+     223,
+     216,
+     256,
+     216
+    ],
+    [
+     220,
+     5,
+     "g800",
+     186,
+     259,
+     225,
+     215,
+     270,
+     215
+    ],
+    [
+     225,
+     10,
+     "g805",
+     186,
+     259,
+     225,
+     215,
+     278,
+     215
+    ],
+    [
+     235,
+     14,
+     "g815",
+     186,
+     259,
+     226,
+     211,
+     288,
+     211
+    ],
+    [
+     249,
+     11,
+     "g829",
+     186,
+     259,
+     226,
+     207,
+     292,
+     207
+    ],
+    [
+     260,
+     10,
+     "g840",
+     186,
+     259,
+     225,
+     208,
+     290,
+     208
+    ],
+    [
+     270,
+     15,
+     "g850",
+     186,
+     259,
+     222,
+     209,
+     285,
+     209
+    ],
+    [
+     285,
+     15,
+     "g865",
+     186,
+     259,
+     218,
+     211,
+     276,
+     211
+    ],
+    [
+     300,
+     15,
+     "g880",
+     186,
+     259,
+     215,
+     213,
+     268,
+     213
+    ],
+    [
+     315,
+     18,
+     "g895",
+     186,
+     259,
+     211,
+     214,
+     256,
+     214
+    ],
+    [
+     333,
+     17,
+     "g913",
+     186,
+     259,
+     206,
+     216,
+     243,
+     216
+    ],
+    [
+     350,
+     15,
+     "g930",
+     186,
+     259,
+     202,
+     218,
+     229,
+     218
+    ],
+    [
+     365,
+     8,
+     "g945",
+     186,
+     259,
+     197,
+     220,
+     213,
+     220
+    ],
+    [
+     373,
+     8,
+     "g953",
+     186,
+     259,
+     195,
+     220,
+     202,
+     220
+    ],
+    [
+     381,
+     8,
+     "g961",
+     186,
+     259,
+     193,
+     221,
+     193,
+     221
+    ],
+    [
+     389,
+     11,
+     "g969",
+     186,
+     259,
+     191,
+     221,
+     184,
+     221
+    ],
+    [
+     400,
+     25,
+     "g980",
+     186,
+     259,
+     190,
+     221,
+     180,
+     221
+    ],
+    [
+     425,
+     35,
+     "g1005",
+     186,
+     259,
+     186,
+     221,
+     166,
+     221
+    ],
+    [
+     460,
+     40,
+     "g1040",
+     186,
+     259,
+     182,
+     222,
+     156,
+     222
+    ],
+    [
+     500,
+     30,
+     "g1080",
+     186,
+     259,
+     182,
+     221,
+     154,
+     221
+    ],
+    [
+     530,
+     30,
+     "g1110",
+     186,
+     259,
+     184,
+     220,
+     154,
+     220
+    ],
+    [
+     560,
+     19,
+     "g1140",
+     186,
+     259,
+     184,
+     218,
+     155,
+     218
+    ],
+    [
+     579,
+     0,
+     "g1200",
+     186,
+     259,
+     184,
+     218,
+     155,
+     218
+    ]
+   ],
+   "events": [
+    {
+     "ms": 0,
+     "segmentIndex": 1,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.windup.swordsman_draw_slash"
+    },
+    {
+     "ms": 249,
+     "segmentIndex": 3,
+     "index": 1,
+     "active": true,
+     "at": 0,
+     "type": "sfx",
+     "ref": "blade.skill.release.swordsman_draw_slash"
+    },
+    {
+     "ms": 249,
+     "segmentIndex": 3,
+     "index": 2,
+     "active": true,
+     "at": 0,
+     "type": "vfx",
+     "ref": "blade.skill.release.swordsman_draw_slash"
+    },
+    {
+     "ms": 249,
+     "segmentIndex": 3,
+     "index": 3,
+     "active": true,
+     "at": 0,
+     "type": "hitbox",
+     "shape": "rect",
+     "sizeW": 140,
+     "sizeH": 62,
+     "offsetX": 78,
+     "offsetY": -30,
+     "damage": 0,
+     "hitstopMs": 70
+    }
+   ],
+   "cancel_windows": [
+    [
+     459,
+     579
+    ]
+   ],
+   "limits": "原地/短前移"
+  }
+ ]
+}

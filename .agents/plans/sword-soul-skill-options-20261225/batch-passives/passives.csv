@@ -1,0 +1,11 @@
+priority,passive_id,name,kind,trigger,operation,unlock_level,requires,notes
+P0,swordsman_weapon_arts,武器奥义,passive,Build,WeaponFamilyAccess,1,,多武器基础入口
+P1,swordsman_mastery_lightsword,光剑精通,mastery,Build,WeaponModifier,1,weapon.lightsword,仅作用于允许的攻速/硬直/范围接口
+P1,swordsman_mastery_katana,太刀精通,mastery,Build,WeaponModifier,1,weapon.katana,具体数值待项目版本冻结
+P1,swordsman_mastery_short_sword,短剑精通,mastery,Build,WeaponModifier,1,weapon.short_sword,具体数值待项目版本冻结
+P1,swordsman_mastery_greatsword,巨剑精通,mastery,Build,WeaponModifier,1,weapon.greatsword,具体数值待项目版本冻结
+P1,swordsman_mastery_blunt,钝器精通,mastery,Build,WeaponModifier,1,weapon.blunt,具体数值待项目版本冻结
+P1,swordsman_flow_rage,流心·狂,buff,Build,FlowSkillBonus,30,skill.swordsman_flow,不直接产生攻击事件
+P2,swordsman_extreme_sword_passive,极神剑术/斩铁类,passive,Build,HighSkillModifier,75,,显示名需按90版本口径冻结
+P0,swordsman_skill_slot_unlock,技能槽解锁,progression,Level,UnlockSlot,1,,开放额外主动技能槽
+P0,swordsman_skill_prerequisite,技能前置,progression,Unlock,CheckPrerequisite,1,,等级/武器/任务/前置技能检查

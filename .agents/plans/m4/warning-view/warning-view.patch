@@ -1,0 +1,180 @@
+--- a/Assets/Scripts/Adventure/CombatSliceView.cs
++++ b/Assets/Scripts/Adventure/CombatSliceView.cs
+@@ -14,7 +14,7 @@
+         private const int PixelsPerUnit = 32;
+         private readonly Transform root = new GameObject("Trial Mountain").transform;
+         private readonly TrainingSprites art = new TrainingSprites();
+-        private readonly Sprite white, actor;
++        private readonly Sprite actor;
+         private readonly Sprite watcherSprite, throwerSprite, bossSprite;
+         private readonly SpriteRenderer background, heroShadow, sweep, guardAura;
+         private readonly Transform heroRoot;
+@@ -27,7 +27,10 @@
+ 
+         private sealed class EnemyView
+         {
+-            public SpriteRenderer Body, Shadow, Area, Line;
++            public SpriteRenderer Body, Shadow, Warning;
++            public Rect WarningBounds;
++            public int Direction;
++            public bool Ellipse;
+             public TextMesh Label;
+         }
+ 
+@@ -41,7 +44,6 @@
+                 background.transform.localScale = new Vector3(BattleSimulation.Width / backdrop.rect.width,
+                     BattleSimulation.Height / backdrop.rect.height, 1);
+ 
+-            white = Solid("Warning pixel", Color.white);
+             var instance = Object.Instantiate(heroPrefab, root);
+             heroRoot = instance.transform;
+             idle = instance.GetComponent<HeroIdle>();
+@@ -63,18 +65,6 @@
+             renderer.sprite = sprite;
+             renderer.sortingOrder = order;
+             return renderer;
+-        }
+-
+-        private static Sprite Solid(string name, Color color)
+-        {
+-            var texture = new Texture2D(1, 1, TextureFormat.RGBA32, false)
+-            {
+-                name = name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+-            };
+-            texture.SetPixel(0, 0, color);
+-            texture.Apply(false, true);
+-            return Sprite.Create(texture, new Rect(0, 0, 1, 1), new Vector2(.5f, .5f), 1, 0,
+-                SpriteMeshType.FullRect);
+         }
+ 
+         private static Sprite EnemyPlaceholder(int kind)
+@@ -227,8 +217,7 @@
+                 var view = new EnemyView {
+                     Body = Layer("Enemy placeholder", watcherSprite, 1),
+                     Shadow = Layer("Enemy shadow", art.Shadow, 0),
+-                    Area = Layer("Attack landing marker", art.Warning, 2),
+-                    Line = Layer("Charge direction line", white, 3)
++                    Warning = Layer("Enemy warning", null, 2)
+                 };
+                 var label = new GameObject("Enemy marker").AddComponent<TextMesh>();
+                 label.transform.SetParent(root, false);
+@@ -250,8 +239,7 @@
+             view.Body.enabled = alive;
+             view.Shadow.enabled = alive;
+             view.Label.gameObject.SetActive(enemy != null);
+-            view.Area.enabled = enemy != null && enemy.IsWarning && enemy.CurrentAttack.shape == "circle";
+-            view.Line.enabled = enemy != null && enemy.IsWarning && enemy.CurrentAttack.shape == "line";
++            view.Warning.enabled = alive && enemy.IsWarning && enemy.CurrentAttack != null;
+             if (enemy == null) return;
+ 
+             Vector3 feet = Position(enemy.X, enemy.Y);
+@@ -274,30 +262,91 @@
+             view.Label.color = enemy.State == EnemyState.Staggered
+                 ? new Color32(255, 224, 116, 255) : new Color32(255, 236, 201, 255);
+ 
+-            if (!view.Area.enabled && !view.Line.enabled) return;
++            if (!view.Warning.enabled) return;
++            DrawWarning(view, enemy);
++            float pulse = .82f + .18f * Mathf.Sin(enemy.WarningProgress * Mathf.PI);
++            view.Warning.color = Color.Lerp(new Color(1, .62f, .18f, pulse), new Color(1, .20f, .16f, pulse),
++                enemy.WarningProgress);
++        }
++
++        // 对齐 AdvanceAttack 和 ResolveCharge/ResolveArea。线显示整段扫掠并集，非瞬时伤害。
++        private static void DrawWarning(EnemyView view, CombatEnemy enemy)
++        {
+             var attack = enemy.CurrentAttack;
+-            float pulse = .58f + .32f * Mathf.Sin(enemy.WarningProgress * Mathf.PI);
+-            Color warning = Color.Lerp(new Color(1, .62f, .18f, pulse), new Color(1, .20f, .16f, pulse),
+-                enemy.WarningProgress);
+-            if (view.Line.enabled)
+-            {
+-                float lengthPx = Mathf.Max(120, attack.speed * attack.activeMs / 1000f);
+-                view.Line.transform.position = Position(enemy.X + enemy.ChargeDirection * lengthPx * .5f, enemy.Y);
+-                view.Line.transform.localScale = new Vector3(lengthPx / PixelsPerUnit, .19f, 1);
+-                view.Line.color = warning;
+-            }
+-            if (view.Area.enabled)
+-            {
+-                view.Area.transform.position = Position(enemy.TargetX, enemy.TargetY);
+-                view.Area.transform.localScale = new Vector3(attack.rangeX / 248f, attack.rangeDepth / 88f, 1);
+-                view.Area.color = warning;
+-            }
++            int direction = 0;
++            bool ellipse = false;
++            Rect bounds;
++            if (attack.shape == "line")
++            {
++                direction = enemy.ChargeDirection == 0 ? -1 : enemy.ChargeDirection;
++                float end = Mathf.Clamp(enemy.X + direction * attack.speed * attack.activeMs / 1000f,
++                    BattleSimulation.Left + enemy.Radius, BattleSimulation.Right - enemy.Radius);
++                float depth = attack.rangeDepth * .5f + 12;
++                bounds = Rect.MinMaxRect(Mathf.Min(enemy.X, end) - enemy.Radius, enemy.ChargeAxisY - depth,
++                    Mathf.Max(enemy.X, end) + enemy.Radius, enemy.ChargeAxisY + depth);
++            }
++            else
++            {
++                // 两招表中均为 circle；飞石实际判定为锁点矩形。
++                ellipse = attack.id != "thrower_stone";
++                float rx = attack.rangeX * .5f + (ellipse ? 12 : 10);
++                float ry = attack.rangeDepth * .5f + (ellipse ? 10 : 8);
++                bounds = Rect.MinMaxRect(enemy.TargetX - rx, enemy.TargetY - ry, enemy.TargetX + rx, enemy.TargetY + ry);
++            }
++
++            if (view.Warning.sprite && view.WarningBounds == bounds && view.Direction == direction && view.Ellipse == ellipse)
++                return;
++            view.WarningBounds = bounds;
++            view.Direction = direction;
++            view.Ellipse = ellipse;
++
++            // 先求完整判定再裁脚底可达区；不能把贴墙椭圆缩小或移心。
++            int left = Mathf.FloorToInt(Mathf.Max(bounds.xMin, BattleSimulation.Left));
++            int top = Mathf.FloorToInt(Mathf.Max(bounds.yMin, BattleSimulation.Back));
++            int width = Mathf.CeilToInt(Mathf.Min(bounds.xMax, BattleSimulation.Right)) - left;
++            int height = Mathf.CeilToInt(Mathf.Min(bounds.yMax, BattleSimulation.Front)) - top;
++            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
++            {
++                name = "Enemy warning mask", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
++            };
++            var pixels = texture.GetRawTextureData<Color32>();
++            Vector2 center = bounds.center;
++            float rxPx = bounds.width * .5f, ryPx = bounds.height * .5f;
++            for (int y = 0; y < height; y++)
++            for (int x = 0; x < width; x++)
++            {
++                float dx = x + .5f + left - center.x, dy = Mathf.Abs(y + .5f + top - center.y);
++                float u = dx / rxPx, v = dy / ryPx;
++                float distance = ellipse ? u * u + v * v : Mathf.Max(Mathf.Abs(u), v);
++                float inset = ellipse ? (1 - Mathf.Sqrt(distance)) * ryPx : Mathf.Min(rxPx - Mathf.Abs(dx), ryPx - dy);
++                float guide = direction == 0 ? float.MaxValue : dy;
++                if (direction != 0 && dy < 13)
++                    guide = Mathf.Min(guide, Mathf.Abs((rxPx - direction * dx) % 32 - 5 - dy));
++                // 描边也收在判定内；浅色石路上保留箭头的暗边，不额外叠第二层。
++                pixels[(height - y - 1) * width + x] = distance > 1 ? default
++                    : inset < 1.5f ? new Color32(55, 42, 96, 255)
++                    : inset < 3.5f || guide < 1.5f ? new Color32(255, 255, 255, 255)
++                    : guide < 3f ? new Color32(55, 42, 96, 255)
++                    : new Color32(255, 132, 155, 84);
++            }
++            texture.Apply(false, true);
++            ReleaseWarning(view.Warning.sprite);
++            view.Warning.sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0, 1),
++                PixelsPerUnit, 0, SpriteMeshType.FullRect);
++            view.Warning.transform.position = Position(left, top);
++        }
++
++        private static void ReleaseWarning(Sprite marker)
++        {
++            if (!marker) return;
++            Object.Destroy(marker.texture);
++            Object.Destroy(marker);
+         }
+ 
+         public void Dispose()
+         {
+             art.Dispose();
+-            if (white) { Object.Destroy(white.texture); Object.Destroy(white); }
++            foreach (var view in enemyViews) ReleaseWarning(view.Warning.sprite);
+             foreach (var sprite in new[] { watcherSprite, throwerSprite, bossSprite })
+                 if (sprite) { Object.Destroy(sprite.texture); Object.Destroy(sprite); }
+             if (root) Object.Destroy(root.gameObject);

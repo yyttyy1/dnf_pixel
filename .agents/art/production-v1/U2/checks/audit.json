@@ -1,0 +1,316 @@
+{
+  "screens": 20,
+  "measuredText": 514,
+  "warningMargins": {
+    "watcher_charge": {
+      "centerY": 564,
+      "exclusiveEnd": [
+        645,
+        645,
+        645,
+        645,
+        645,
+        645,
+        645,
+        645,
+        645,
+        645,
+        645,
+        645
+      ],
+      "gap": 27
+    },
+    "thrower_stone": {
+      "centerY": 582,
+      "exclusiveEnd": [
+        666,
+        666,
+        666,
+        666,
+        666,
+        666,
+        666,
+        666,
+        666,
+        666,
+        666,
+        666
+      ],
+      "gap": 6
+    },
+    "gate_charge": {
+      "centerY": 564,
+      "exclusiveEnd": [
+        648,
+        648,
+        648,
+        648,
+        648,
+        648,
+        648,
+        648,
+        648,
+        648,
+        648,
+        648
+      ],
+      "gap": 24
+    },
+    "gate_slam": {
+      "centerY": 564,
+      "exclusiveEnd": [
+        655,
+        655,
+        655,
+        655,
+        655,
+        655,
+        655,
+        655,
+        655,
+        655,
+        655,
+        655
+      ],
+      "gap": 17
+    },
+    "gate_wall_charge": {
+      "centerY": 564,
+      "exclusiveEnd": [
+        650,
+        650,
+        650,
+        650,
+        650,
+        650,
+        650,
+        650,
+        650,
+        650,
+        650,
+        650
+      ],
+      "gap": 22
+    }
+  },
+  "dojoNear": [
+    {
+      "role": "post",
+      "foot": [
+        398,
+        446
+      ],
+      "oldBar": [
+        360,
+        341,
+        436,
+        351
+      ],
+      "oldBarActorPx": 217,
+      "newOrigin": [
+        398,
+        319
+      ],
+      "delta": [
+        0,
+        -22
+      ],
+      "reserve": [
+        360,
+        313,
+        436,
+        331
+      ],
+      "damage": 0.0,
+      "flash": 0.0,
+      "health": 48.0,
+      "max": 48,
+      "marker": false
+    }
+  ],
+  "dojoBottomGap": 5,
+  "flashAtIntermission": {
+    "312": 139.99988,
+    "419": 139.99988
+  },
+  "overlap": {
+    "dojo-hit": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "dojo-near": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "dojo-clear": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "dojo-wave3": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "dojo-loss": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "dojo-win": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "empty-mp": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "overlap": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "front-edge": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "boss-p1": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "boss-p2": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "bell-used": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "sentry-armor": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "retry": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "victory": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "gate": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "blocked": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "m2-win": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "m1-win": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    },
+    "m1-loss": {
+      "actors": 0,
+      "warning": 0,
+      "feet": 0
+    }
+  },
+  "inputs": {
+    ".agents/art/production-v1/E1/frames/warning_04.png": "46ee1ca22beecd78b9851d7fc13a4489f64a35a69d40485e5a67e167725f8cb9",
+    ".agents/art/production-v1/E2/frames/attack_06.png": "aaec272c6040f2c157e5e64f75a369d78be22b0c869d33349113cc57494d5e57",
+    ".agents/art/production-v1/E2/frames/hurt_00.png": "9ab6e473730340de89669e61afa78a491dff746a24d799d0288ba3588e7131d1",
+    ".agents/art/production-v1/E2/frames/hurt_02.png": "996f0fc4544215c1e28eea2c7302c71b6667912315ff7e08184acc4b0e23cc59",
+    ".agents/art/production-v1/E2/props/stone_06.png": "49ed40d9268d27c6adc9cdab0e6a4534410c353ad9ee2f99056e158e03fcd9e5",
+    ".agents/art/production-v1/E2/thumb/attack_06.png": "6e0f3568e85b5bff88a26d85a9cad71458e5739bc973b72595f6a4c759de2291",
+    ".agents/art/production-v1/E2/timing.csv": "f521d44984aafd9dddbc5bbe862d264bc2ef7b75f99ec2df02561c4dbc7f0a87",
+    ".agents/art/production-v1/E3/frames/p1_gate_charge/warning_04.png": "15eae5e3515a1b83847faa1e8e0690b72f3e2721e04717e6f67c8a7e1041ead7",
+    ".agents/art/production-v1/E3/frames/p1_gate_slam/warning_04.png": "8686d545c63caec2137e4f168fb5884cc1704926de35d17c22a67bb70d21f9f9",
+    ".agents/art/production-v1/E3/frames/p2_gate_wall_charge/warning_04.png": "ea656756c80d8051133f32abd27a31345d0ed0cc8f5c8cc306ab6edc3f6ff897",
+    ".agents/art/production-v1/E3/frames/p2_idle/loop_00.png": "5c7e076766847f715c0fd3b67e752be5c8654800951fd8a09a7f958e6aa510f5",
+    ".agents/art/production-v1/F3/atlas/armor.png": "864d92f5885c7422a0630dec9a8ba032c880f1cb03dcaff74e5f7be1cf21075d",
+    ".agents/art/production-v1/F3/atlas/break_window.png": "a622c3fb0486b1a84b475f2cf56bd5bca2771ca38981205f3ad82e4f26346e9d",
+    ".agents/art/production-v1/F3/atlas/gate_charge.png": "f5b95605e51022d4faa785df23e82105cd8fd1d11cfee586343e44b67439c645",
+    ".agents/art/production-v1/F3/atlas/gate_slam.png": "13b59be7a08292aaee06bbe1ec8404ff047c99739baee85ed5fda61a98a66d57",
+    ".agents/art/production-v1/F3/atlas/gate_wall_charge.png": "9b580f761ff98087c82e84964089ca3630ac37fbe636d5230b6f5639d5b4a6e8",
+    ".agents/art/production-v1/F3/atlas/thrower_stone.png": "6264beda50a26588fe655854965abd25c13422cb27fdea2f9f6ec9478579e39f",
+    ".agents/art/production-v1/F3/atlas/wall_target.png": "f578eb19899ac78c44f599586c0e7796f3c9782bf09b2f6182da7a05f2d8d217",
+    ".agents/art/production-v1/F3/atlas/watcher_charge.png": "c5557236976aee616716e84495380ef1ae48173fd7b08fafa236a1a8d12e88d3",
+    ".agents/art/production-v1/F3/manifest.json": "2959a92f01f6ab4840289fed21a1e5faff261d5c8a0e5e63b708635f3193dcdf",
+    ".agents/art/production-v1/I2/icons.json": "56d2d1d277b98c7f0daa67c6cbcc3dbf6214ca9d68e55f2e7afa9fd55416bade",
+    ".agents/art/production-v1/I2/png/bell_gate.png": "e946e82c813dd740a4e8bd6f91a17a2cdc1f84e63f5195403bc55831715ad139",
+    ".agents/art/production-v1/I2/png/empower_break.png": "8a62cca6b3feffe057ed1082564adf4d0a119e126a1c5f81033e5c737500e18c",
+    ".agents/art/production-v1/I2/png/guard.png": "9c9db275015495b23feac640e18a8122d67df12e690f2460b607b76171194ed4",
+    ".agents/art/production-v1/I2/png/hp.png": "dfe55efbb743ec6a532a4da2d00ddacc4d01636e6bf16d34fd092502f7c873db",
+    ".agents/art/production-v1/I2/png/mp.png": "21d1e5db3f9d6db1a69a52444e17f4149dfac1045e2cf66fd18033eb443675cb",
+    ".agents/art/production-v1/I2/png/perfect_guard.png": "65581aab6350d38a903ddc38226c462d30f2ae8e4cdcb06e1238ad0ac2b3599e",
+    ".agents/art/production-v1/I2/png/swordsman_basic_attack.png": "9c79a4b43d2def609263b06a5d1de637ce7523542d8b305d56fc5acccd7703f4",
+    ".agents/art/production-v1/I2/png/swordsman_break.png": "68dd5a5f61b6250ddc3544de7ac87e7d07b2b5efa18ccf2f092ba0e1f8774e05",
+    ".agents/art/production-v1/I2/png/swordsman_chase.png": "9272d640d78aee1fa7507cbf4430365b2813dca4794c1ce827300965e7310cfa",
+    ".agents/art/production-v1/I2/png/swordsman_guard.png": "878244ecfd2dc0a0e010197b9e1583ca7444108ef557f493ac2a8417c89915aa",
+    ".agents/art/production-v1/I2/png/warning.png": "8b41be4950ebbfc292fddfe4875a38630afdb8112e874b36ffb9e69dc420c7d7",
+    ".agents/art/production-v1/S1/preview/battle_mountain.png": "b6bd6ed3f11792403b0d5b1e4fc41aa00b905b60aa599aa77862bdb01431a3f4",
+    ".agents/art/production-v1/S1/preview/battle_mountain_pair.png": "c15abff8df95d4815d68ef50597deee378530b3e9e35b3151286dd126a715e8b",
+    ".agents/art/production-v1/S1/preview/battle_mountain_sentry.png": "5d8d9781ea40f6f0fd0e2e6d5eabe00e3710cdbf6046132890c4efb0f6fdc0bb",
+    ".agents/art/production-v1/S2/preview/available.png": "2006ebdc9ccd4e0d547336b9721aff7be2b51de84f207c004a63ba563dd92068",
+    ".agents/art/production-v1/S2/preview/used.png": "796d46c8e8e4c722d6bf268a751be37bcbf40c4028745cf0987cce566f23256c",
+    ".agents/art/production-v1/S3/frames/hit_right/00_strike.png": "684fa95b103cef48f4d1aa975f111162d10a397a4865e949a52b1916cb7a4042",
+    ".agents/art/production-v1/S3/frames/reset/04_idle.png": "93a2cfbceb9cd6137b5ec1dd7ee803df0bb0176ea9ad552f04fc74f277cdceee",
+    ".agents/art/production-v1/S3/plates/dojo-floor-test.png": "b4b771fae70a9781812c8e60945608c053f51fa427ce493e844d860585a8e328",
+    ".agents/art/production-v1/S3/timing.csv": "ac86c335d81c36be0946c03cd325d52742cd6f23884be0eeb8f40e18834faee5",
+    ".agents/art/production-v1/S3/trace.json": "4942dd111655b305ce2cd72008c0b5d080cff7a8680f91869ef9524c016fb7ce",
+    ".agents/art/production-v1/U1/CONTRACT.md": "a432753dbed3360d5c5b3ba6ff3b6ce5c392b875d16bf0fed2290669fdc83991",
+    ".agents/art/production-v1/U1/png/bell-clasp.png": "aae477e92ad955893d814e37046f5f2d5a124dcca897f4c0c71c91b60afb8a59",
+    ".agents/art/production-v1/U1/png/button-focus.png": "de80dd7e35140b926e2d26f57d561c00e3e0f13ef3d25a8bf223f80ca2254e6e",
+    ".agents/art/production-v1/U1/png/button-normal.png": "5e41a803533c05e2995af26ceaec414aad27a0e5abd7fe9647bcdd501e501109",
+    ".agents/art/production-v1/U1/png/caret.png": "6c4a9bc5cb1abc5ac158a00249ae36620c5032799efb067cf98d76a898597cd3",
+    ".agents/art/production-v1/U1/png/focus.png": "441257de94fe54f43ef35f1aa3cc8d86d92dab36faac583b7ffe0741cd2383aa",
+    ".agents/art/production-v1/U1/png/keycap.png": "4a90abfa6ef44d09401dd22d38570af9b9e7a11252348ad9b6c359f9a16fafc0",
+    ".agents/art/production-v1/U1/png/lock.png": "d22bc8ab0a37f699b987c0f3e18c80aa42eeadda1982169d067ce673d876d83f",
+    ".agents/art/production-v1/U1/png/panel.png": "95b5edc2d1d4a252d648ce01e4d8bd70287e42ef8bf66c7b240a8390829bc21d",
+    ".agents/art/production-v1/U1/png/tooltip.png": "41e2ed87e68775a4339949a56770f3b0780677d71a0fe0131665fdede86604c8",
+    ".agents/art/production-v1/U1/png/well.png": "174adf8bc0f1138f14b21aadf37ff773aa4725c4c491c698aa6c721665b5079f",
+    ".agents/art/production-v1/U1/source/kit.py": "892daa2d325cd61fa3fef71894fad264c3ab871b8edfdf8fd405983bb89a3339",
+    ".agents/art/production-v1/U1/ui.json": "833806fb46cbaf4fd69d011010b8ddee0799ddf14c647b0c9ba397e4be968d18",
+    ".agents/plans/m4/combat-input/combat-input.base.patch": "c60af939c7c2633b300bf29af7e681bade1429e91b8f81c076f25717d03688c8",
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    "Assets/Scripts/Adventure/CombatSliceHud.cs": "564efb5831982b7e30cf2ca9c9b7ad27b9442cb54754e67b381d3b20e60512a6",
+    "Assets/Scripts/Adventure/M2AdventureHud.cs": "bdd45f93bc66bb4403411674aba89ea7d587949f40f3f291cd4780c8e73d01fe",
+    "Assets/Scripts/Adventure/M3TownHud.cs": "8a2f2645c20689616e579e482aca3d8de6dab21483dc302b07b6b4e68d907a1c",
+    "Assets/Scripts/Combat/BattleSimulation.cs": "b796772092f54b7048c486e8b9fe6c4fa120ab1215b9c1d73f4324da424c8980",
+    "Assets/Scripts/Combat/SkillTimeline.cs": "5953c52e2f017cce2afc2e6c5efb9a6b0513327a48add00d5bd27f621c854165",
+    "Assets/Scripts/Input/InputActionCatalog.cs": "c182a9980030fd789df3f14ad82d2ba8638e8a861e8e2391fc3601dc3dcb9fa9",
+    "Assets/Scripts/Input/InputKey.cs": "835c414561577174d84d251741a8212fc2868cc4211a833842e9e3b350a746a5",
+    "Assets/Scripts/Progression/AdventureSession.cs": "fd5bcf40dda80d18b4adc80ed4f7dec9e422c3d0f24b43e0716eb04584e24e55",
+    "Assets/Scripts/Training/TrainingHud.cs": "152536356b220e13b1e5367d012636b15664a3f449cd4d5601a5c1c3d09cd0a3",
+    "Assets/Scripts/Training/TrainingRoom.cs": "93710fa1d5b51ccaca721c109f155eb31074452c9cfda627c7de2af1a4b49c17",
+    "Config/CharacterProgression.csv": "6e8d2f73c3eeec2da97f4d1d367042d50a0294ecf9dbbda25355fcbc841e1b1b",
+    "Config/DungeonRoom.csv": "1e4b4f416077802bd82b9ba56d9b9066ad973896840b21ed534a1cb182a5fe1e",
+    "Config/Enemy.csv": "825e8a5a9d29912de627226459bd0a634dc0bca7006325ac07f62f7cb90269cd",
+    "Config/EnemyAttack.csv": "d06c828f7b5f75de0ab8f590765c7d1c8811bd490f0da80c4f81e38a69ee0d1b",
+    "Config/Item.csv": "8ae90561a10ae25a77848b94b4a6287e89079c869b200352c225e2ffc9d829e8",
+    "Config/Modifier.csv": "fe4a749b4a513c26bbfbc993e88eac782c49782d171272e78b196b7bc04afbb7",
+    "Config/Skill.csv": "28e6a33938563492c560ea634c8f58ef76be959eb0c711e538f9129ba9bbee3a",
+    "Config/SkillEvent.csv": "94482b32fed4452590d65544cf6d09e14ebf483216fb0fb9cb2237d813b627ca",
+    "Config/WorldRoute.csv": "e196fc71481fdd0fb2d84b870db25080205cdcaaf8c684a9ea4ca5482e8d00cd"
+  }
+}

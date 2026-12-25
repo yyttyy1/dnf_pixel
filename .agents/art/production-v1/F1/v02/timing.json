@@ -1,0 +1,6772 @@
+{
+  "version": "v02-side-b1",
+  "size": [
+    256,
+    192
+  ],
+  "pivot": [
+    128,
+    192
+  ],
+  "ppu": 32,
+  "actions": {
+    "X": {
+      "skill": "swordsman_basic_attack",
+      "segments": [
+        {
+          "id": "windup",
+          "start": 0,
+          "end": 200.0
+        },
+        {
+          "id": "strike",
+          "start": 200.0,
+          "end": 340.0
+        },
+        {
+          "id": "recovery",
+          "start": 340.0,
+          "end": 520.0
+        }
+      ],
+      "event": 249.0,
+      "stop": 70,
+      "end": 520.0,
+      "poses": [
+        {
+          "pose_id": "H7_B1_000",
+          "ms": 0.0,
+          "hold": 32.0,
+          "segment": "windup",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              131
+            ],
+            "Grip_Off": [
+              150,
+              131
+            ],
+            "Guard": [
+              139,
+              131
+            ],
+            "Tip": [
+              87,
+              131
+            ]
+          },
+          "main": [
+            143.5,
+            131.5
+          ],
+          "off": [
+            150.5,
+            131.5
+          ],
+          "guard": [
+            139.5,
+            131.5
+          ],
+          "tip": [
+            87.5,
+            131.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/000/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/000/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/000/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/000/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/000/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_032",
+          "ms": 32.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 32.0,
+          "measured": {
+            "Grip_Main": [
+              142,
+              131
+            ],
+            "Grip_Off": [
+              149,
+              131
+            ],
+            "Guard": [
+              138,
+              131
+            ],
+            "Tip": [
+              85,
+              131
+            ]
+          },
+          "main": [
+            142.5,
+            131.5
+          ],
+          "off": [
+            149.5,
+            131.5
+          ],
+          "guard": [
+            138.5,
+            131.5
+          ],
+          "tip": [
+            85.5,
+            131.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/032/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/032/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/032/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/032/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/032/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_056",
+          "ms": 56.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 56.0,
+          "measured": {
+            "Grip_Main": [
+              142,
+              132
+            ],
+            "Grip_Off": [
+              149,
+              132
+            ],
+            "Guard": [
+              137,
+              132
+            ],
+            "Tip": [
+              84,
+              132
+            ]
+          },
+          "main": [
+            142.5,
+            132.5
+          ],
+          "off": [
+            149.5,
+            132.5
+          ],
+          "guard": [
+            137.5,
+            132.5
+          ],
+          "tip": [
+            84.5,
+            132.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/056/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/056/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/056/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/056/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/056/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_080",
+          "ms": 80.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 80.0,
+          "measured": {
+            "Grip_Main": [
+              141,
+              132
+            ],
+            "Grip_Off": [
+              148,
+              132
+            ],
+            "Guard": [
+              137,
+              132
+            ],
+            "Tip": [
+              83,
+              132
+            ]
+          },
+          "main": [
+            141.5,
+            132.5
+          ],
+          "off": [
+            148.5,
+            132.5
+          ],
+          "guard": [
+            137.5,
+            132.5
+          ],
+          "tip": [
+            83.5,
+            132.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/080/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/080/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/080/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/080/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/080/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_104",
+          "ms": 104.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 104.0,
+          "measured": {
+            "Grip_Main": [
+              142,
+              133
+            ],
+            "Grip_Off": [
+              149,
+              133
+            ],
+            "Guard": [
+              137,
+              133
+            ],
+            "Tip": [
+              83,
+              133
+            ]
+          },
+          "main": [
+            142.5,
+            133.5
+          ],
+          "off": [
+            149.5,
+            133.5
+          ],
+          "guard": [
+            137.5,
+            133.5
+          ],
+          "tip": [
+            83.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/104/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/104/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/104/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/104/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/104/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_128",
+          "ms": 128.0,
+          "hold": 17.0,
+          "segment": "windup",
+          "segment_ms": 128.0,
+          "measured": {
+            "Grip_Main": [
+              142,
+              133
+            ],
+            "Grip_Off": [
+              150,
+              133
+            ],
+            "Guard": [
+              138,
+              133
+            ],
+            "Tip": [
+              82,
+              133
+            ]
+          },
+          "main": [
+            142.5,
+            133.5
+          ],
+          "off": [
+            150.5,
+            133.5
+          ],
+          "guard": [
+            138.5,
+            133.5
+          ],
+          "tip": [
+            82.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/128/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/128/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/128/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/128/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/128/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_145",
+          "ms": 145.0,
+          "hold": 15.0,
+          "segment": "windup",
+          "segment_ms": 145.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              133
+            ],
+            "Grip_Off": [
+              150,
+              133
+            ],
+            "Guard": [
+              138,
+              133
+            ],
+            "Tip": [
+              82,
+              133
+            ]
+          },
+          "main": [
+            143.5,
+            133.5
+          ],
+          "off": [
+            150.5,
+            133.5
+          ],
+          "guard": [
+            138.5,
+            133.5
+          ],
+          "tip": [
+            82.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/145/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/145/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/145/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/145/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/145/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_160",
+          "ms": 160.0,
+          "hold": 16.0,
+          "segment": "windup",
+          "segment_ms": 160.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              133
+            ],
+            "Grip_Off": [
+              151,
+              133
+            ],
+            "Guard": [
+              139,
+              133
+            ],
+            "Tip": [
+              83,
+              133
+            ]
+          },
+          "main": [
+            143.5,
+            133.5
+          ],
+          "off": [
+            151.5,
+            133.5
+          ],
+          "guard": [
+            139.5,
+            133.5
+          ],
+          "tip": [
+            83.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/160/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/160/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/160/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/160/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/160/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_176",
+          "ms": 176.0,
+          "hold": 14.0,
+          "segment": "windup",
+          "segment_ms": 176.0,
+          "measured": {
+            "Grip_Main": [
+              145,
+              133
+            ],
+            "Grip_Off": [
+              152,
+              133
+            ],
+            "Guard": [
+              141,
+              133
+            ],
+            "Tip": [
+              87,
+              133
+            ]
+          },
+          "main": [
+            145.5,
+            133.5
+          ],
+          "off": [
+            152.5,
+            133.5
+          ],
+          "guard": [
+            141.5,
+            133.5
+          ],
+          "tip": [
+            87.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/176/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/176/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/176/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/176/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/176/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_190",
+          "ms": 190.0,
+          "hold": 10.0,
+          "segment": "windup",
+          "segment_ms": 190.0,
+          "measured": {
+            "Grip_Main": [
+              148,
+              134
+            ],
+            "Grip_Off": [
+              154,
+              134
+            ],
+            "Guard": [
+              145,
+              134
+            ],
+            "Tip": [
+              99,
+              134
+            ]
+          },
+          "main": [
+            148.5,
+            134.5
+          ],
+          "off": [
+            154.5,
+            134.5
+          ],
+          "guard": [
+            145.5,
+            134.5
+          ],
+          "tip": [
+            99.5,
+            134.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/190/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/190/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/190/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/190/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/190/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_200",
+          "ms": 200.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              153,
+              137
+            ],
+            "Grip_Off": [
+              156,
+              137
+            ],
+            "Guard": [
+              151,
+              137
+            ],
+            "Tip": [
+              126,
+              137
+            ]
+          },
+          "main": [
+            153.5,
+            137.5
+          ],
+          "off": [
+            156.5,
+            137.5
+          ],
+          "guard": [
+            151.5,
+            137.5
+          ],
+          "tip": [
+            126.5,
+            137.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/200/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/200/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/200/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/200/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/200/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_205",
+          "ms": 205.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 5.0,
+          "measured": {
+            "Grip_Main": [
+              156,
+              138
+            ],
+            "Grip_Off": [
+              156,
+              138
+            ],
+            "Guard": [
+              155,
+              138
+            ],
+            "Tip": [
+              149,
+              138
+            ]
+          },
+          "main": [
+            156.5,
+            138.5
+          ],
+          "off": [
+            156.5,
+            138.5
+          ],
+          "guard": [
+            155.5,
+            138.5
+          ],
+          "tip": [
+            149.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/205/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/205/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/205/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/205/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/205/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_210",
+          "ms": 210.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 10.0,
+          "measured": {
+            "Grip_Main": [
+              158,
+              138
+            ],
+            "Grip_Off": [
+              157,
+              138
+            ],
+            "Guard": [
+              159,
+              138
+            ],
+            "Tip": [
+              173,
+              138
+            ]
+          },
+          "main": [
+            158.5,
+            138.5
+          ],
+          "off": [
+            157.5,
+            138.5
+          ],
+          "guard": [
+            159.5,
+            138.5
+          ],
+          "tip": [
+            173.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/210/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/210/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/210/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/210/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/210/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_215",
+          "ms": 215.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 15.0,
+          "measured": {
+            "Grip_Main": [
+              160,
+              137
+            ],
+            "Grip_Off": [
+              157,
+              137
+            ],
+            "Guard": [
+              163,
+              137
+            ],
+            "Tip": [
+              193,
+              137
+            ]
+          },
+          "main": [
+            160.5,
+            137.5
+          ],
+          "off": [
+            157.5,
+            137.5
+          ],
+          "guard": [
+            163.5,
+            137.5
+          ],
+          "tip": [
+            193.5,
+            137.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/215/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/215/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/215/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/215/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/215/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_220",
+          "ms": 220.0,
+          "hold": 5.0,
+          "segment": "strike",
+          "segment_ms": 20.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              137
+            ],
+            "Grip_Off": [
+              156,
+              137
+            ],
+            "Guard": [
+              165,
+              137
+            ],
+            "Tip": [
+              206,
+              137
+            ]
+          },
+          "main": [
+            161.5,
+            137.5
+          ],
+          "off": [
+            156.5,
+            137.5
+          ],
+          "guard": [
+            165.5,
+            137.5
+          ],
+          "tip": [
+            206.5,
+            137.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/220/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/220/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/220/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/220/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/220/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_225",
+          "ms": 225.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 25.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              137
+            ],
+            "Grip_Off": [
+              155,
+              137
+            ],
+            "Guard": [
+              165,
+              137
+            ],
+            "Tip": [
+              214,
+              137
+            ]
+          },
+          "main": [
+            161.5,
+            137.5
+          ],
+          "off": [
+            155.5,
+            137.5
+          ],
+          "guard": [
+            165.5,
+            137.5
+          ],
+          "tip": [
+            214.5,
+            137.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/225/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/225/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/225/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/225/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/225/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_235",
+          "ms": 235.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 35.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              134
+            ],
+            "Grip_Off": [
+              154,
+              134
+            ],
+            "Guard": [
+              166,
+              134
+            ],
+            "Tip": [
+              223,
+              134
+            ]
+          },
+          "main": [
+            161.5,
+            134.5
+          ],
+          "off": [
+            154.5,
+            134.5
+          ],
+          "guard": [
+            166.5,
+            134.5
+          ],
+          "tip": [
+            223.5,
+            134.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/235/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/235/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/235/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/235/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/235/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_249",
+          "ms": 249.0,
+          "hold": 11.0,
+          "segment": "strike",
+          "segment_ms": 49.0,
+          "measured": {
+            "Grip_Main": [
+              160,
+              130
+            ],
+            "Grip_Off": [
+              152,
+              130
+            ],
+            "Guard": [
+              165,
+              130
+            ],
+            "Tip": [
+              226,
+              130
+            ]
+          },
+          "main": [
+            160.5,
+            130.5
+          ],
+          "off": [
+            152.5,
+            130.5
+          ],
+          "guard": [
+            165.5,
+            130.5
+          ],
+          "tip": [
+            226.5,
+            130.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/249/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/249/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/249/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/249/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/249/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_260",
+          "ms": 260.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 60.0,
+          "measured": {
+            "Grip_Main": [
+              159,
+              131
+            ],
+            "Grip_Off": [
+              151,
+              131
+            ],
+            "Guard": [
+              164,
+              131
+            ],
+            "Tip": [
+              224,
+              131
+            ]
+          },
+          "main": [
+            159.5,
+            131.5
+          ],
+          "off": [
+            151.5,
+            131.5
+          ],
+          "guard": [
+            164.5,
+            131.5
+          ],
+          "tip": [
+            224.5,
+            131.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/260/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/260/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/260/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/260/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/260/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_270",
+          "ms": 270.0,
+          "hold": 15.0,
+          "segment": "strike",
+          "segment_ms": 70.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              132
+            ],
+            "Grip_Off": [
+              150,
+              132
+            ],
+            "Guard": [
+              162,
+              132
+            ],
+            "Tip": [
+              220,
+              132
+            ]
+          },
+          "main": [
+            157.5,
+            132.5
+          ],
+          "off": [
+            150.5,
+            132.5
+          ],
+          "guard": [
+            162.5,
+            132.5
+          ],
+          "tip": [
+            220.5,
+            132.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/270/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/270/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/270/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/270/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/270/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_285",
+          "ms": 285.0,
+          "hold": 15.0,
+          "segment": "strike",
+          "segment_ms": 85.0,
+          "measured": {
+            "Grip_Main": [
+              154,
+              133
+            ],
+            "Grip_Off": [
+              147,
+              133
+            ],
+            "Guard": [
+              159,
+              133
+            ],
+            "Tip": [
+              212,
+              133
+            ]
+          },
+          "main": [
+            154.5,
+            133.5
+          ],
+          "off": [
+            147.5,
+            133.5
+          ],
+          "guard": [
+            159.5,
+            133.5
+          ],
+          "tip": [
+            212.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/285/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/285/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/285/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/285/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/285/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_300",
+          "ms": 300.0,
+          "hold": 15.0,
+          "segment": "strike",
+          "segment_ms": 100.0,
+          "measured": {
+            "Grip_Main": [
+              151,
+              134
+            ],
+            "Grip_Off": [
+              145,
+              134
+            ],
+            "Guard": [
+              155,
+              134
+            ],
+            "Tip": [
+              204,
+              134
+            ]
+          },
+          "main": [
+            151.5,
+            134.5
+          ],
+          "off": [
+            145.5,
+            134.5
+          ],
+          "guard": [
+            155.5,
+            134.5
+          ],
+          "tip": [
+            204.5,
+            134.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/300/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/300/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/300/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/300/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/300/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_315",
+          "ms": 315.0,
+          "hold": 13.0,
+          "segment": "strike",
+          "segment_ms": 115.0,
+          "measured": {
+            "Grip_Main": [
+              148,
+              135
+            ],
+            "Grip_Off": [
+              143,
+              135
+            ],
+            "Guard": [
+              152,
+              135
+            ],
+            "Tip": [
+              193,
+              135
+            ]
+          },
+          "main": [
+            148.5,
+            135.5
+          ],
+          "off": [
+            143.5,
+            135.5
+          ],
+          "guard": [
+            152.5,
+            135.5
+          ],
+          "tip": [
+            193.5,
+            135.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/315/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/315/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/315/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/315/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/315/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_328",
+          "ms": 328.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 128.0,
+          "measured": {
+            "Grip_Main": [
+              145,
+              136
+            ],
+            "Grip_Off": [
+              141,
+              136
+            ],
+            "Guard": [
+              148,
+              136
+            ],
+            "Tip": [
+              182,
+              136
+            ]
+          },
+          "main": [
+            145.5,
+            136.5
+          ],
+          "off": [
+            141.5,
+            136.5
+          ],
+          "guard": [
+            148.5,
+            136.5
+          ],
+          "tip": [
+            182.5,
+            136.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/328/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/328/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/328/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/328/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/328/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_340",
+          "ms": 340.0,
+          "hold": 10.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              137
+            ],
+            "Grip_Off": [
+              139,
+              137
+            ],
+            "Guard": [
+              145,
+              137
+            ],
+            "Tip": [
+              170,
+              137
+            ]
+          },
+          "main": [
+            143.5,
+            137.5
+          ],
+          "off": [
+            139.5,
+            137.5
+          ],
+          "guard": [
+            145.5,
+            137.5
+          ],
+          "tip": [
+            170.5,
+            137.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/340/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/340/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/340/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/340/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/340/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_350",
+          "ms": 350.0,
+          "hold": 6.0,
+          "segment": "recovery",
+          "segment_ms": 10.0,
+          "measured": {
+            "Grip_Main": [
+              140,
+              138
+            ],
+            "Grip_Off": [
+              138,
+              138
+            ],
+            "Guard": [
+              141,
+              138
+            ],
+            "Tip": [
+              156,
+              138
+            ]
+          },
+          "main": [
+            140.5,
+            138.5
+          ],
+          "off": [
+            138.5,
+            138.5
+          ],
+          "guard": [
+            141.5,
+            138.5
+          ],
+          "tip": [
+            156.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/350/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/350/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/350/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/350/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/350/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_356",
+          "ms": 356.0,
+          "hold": 6.0,
+          "segment": "recovery",
+          "segment_ms": 16.0,
+          "measured": {
+            "Grip_Main": [
+              139,
+              138
+            ],
+            "Grip_Off": [
+              138,
+              138
+            ],
+            "Guard": [
+              139,
+              138
+            ],
+            "Tip": [
+              146,
+              138
+            ]
+          },
+          "main": [
+            139.5,
+            138.5
+          ],
+          "off": [
+            138.5,
+            138.5
+          ],
+          "guard": [
+            139.5,
+            138.5
+          ],
+          "tip": [
+            146.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/356/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/356/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/356/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/356/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/356/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_362",
+          "ms": 362.0,
+          "hold": 6.0,
+          "segment": "recovery",
+          "segment_ms": 22.0,
+          "measured": {
+            "Grip_Main": [
+              137,
+              138
+            ],
+            "Grip_Off": [
+              137,
+              138
+            ],
+            "Guard": [
+              137,
+              138
+            ],
+            "Tip": [
+              137,
+              138
+            ]
+          },
+          "main": [
+            137.5,
+            138.5
+          ],
+          "off": [
+            137.5,
+            138.5
+          ],
+          "guard": [
+            137.5,
+            138.5
+          ],
+          "tip": [
+            137.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/362/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/362/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/362/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/362/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/362/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_368",
+          "ms": 368.0,
+          "hold": 5.0,
+          "segment": "recovery",
+          "segment_ms": 28.0,
+          "measured": {
+            "Grip_Main": [
+              136,
+              138
+            ],
+            "Grip_Off": [
+              137,
+              138
+            ],
+            "Guard": [
+              135,
+              138
+            ],
+            "Tip": [
+              129,
+              138
+            ]
+          },
+          "main": [
+            136.5,
+            138.5
+          ],
+          "off": [
+            137.5,
+            138.5
+          ],
+          "guard": [
+            135.5,
+            138.5
+          ],
+          "tip": [
+            129.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/368/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/368/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/368/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/368/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/368/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_373",
+          "ms": 373.0,
+          "hold": 19.0,
+          "segment": "recovery",
+          "segment_ms": 33.0,
+          "measured": {
+            "Grip_Main": [
+              135,
+              138
+            ],
+            "Grip_Off": [
+              136,
+              138
+            ],
+            "Guard": [
+              134,
+              138
+            ],
+            "Tip": [
+              125,
+              138
+            ]
+          },
+          "main": [
+            135.5,
+            138.5
+          ],
+          "off": [
+            136.5,
+            138.5
+          ],
+          "guard": [
+            134.5,
+            138.5
+          ],
+          "tip": [
+            125.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/373/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/373/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/373/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/373/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/373/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_392",
+          "ms": 392.0,
+          "hold": 28.0,
+          "segment": "recovery",
+          "segment_ms": 52.0,
+          "measured": {
+            "Grip_Main": [
+              132,
+              138
+            ],
+            "Grip_Off": [
+              134,
+              138
+            ],
+            "Guard": [
+              130,
+              138
+            ],
+            "Tip": [
+              112,
+              138
+            ]
+          },
+          "main": [
+            132.5,
+            138.5
+          ],
+          "off": [
+            134.5,
+            138.5
+          ],
+          "guard": [
+            130.5,
+            138.5
+          ],
+          "tip": [
+            112.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/392/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/392/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/392/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/392/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/392/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            960,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_420",
+          "ms": 420.0,
+          "hold": 28.0,
+          "segment": "recovery",
+          "segment_ms": 80.0,
+          "measured": {
+            "Grip_Main": [
+              128,
+              139
+            ],
+            "Grip_Off": [
+              131,
+              139
+            ],
+            "Guard": [
+              126,
+              139
+            ],
+            "Tip": [
+              102,
+              139
+            ]
+          },
+          "main": [
+            128.5,
+            139.5
+          ],
+          "off": [
+            131.5,
+            139.5
+          ],
+          "guard": [
+            126.5,
+            139.5
+          ],
+          "tip": [
+            102.5,
+            139.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/420/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/420/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/420/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/420/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/420/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            960,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_448",
+          "ms": 448.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 108.0,
+          "measured": {
+            "Grip_Main": [
+              127,
+              139
+            ],
+            "Grip_Off": [
+              131,
+              139
+            ],
+            "Guard": [
+              125,
+              139
+            ],
+            "Tip": [
+              99,
+              139
+            ]
+          },
+          "main": [
+            127.5,
+            139.5
+          ],
+          "off": [
+            131.5,
+            139.5
+          ],
+          "guard": [
+            125.5,
+            139.5
+          ],
+          "tip": [
+            99.5,
+            139.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/448/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/448/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/448/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/448/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/448/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            960,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_472",
+          "ms": 472.0,
+          "hold": 18.0,
+          "segment": "recovery",
+          "segment_ms": 132.0,
+          "measured": {
+            "Grip_Main": [
+              127,
+              139
+            ],
+            "Grip_Off": [
+              130,
+              139
+            ],
+            "Guard": [
+              124,
+              139
+            ],
+            "Tip": [
+              97,
+              139
+            ]
+          },
+          "main": [
+            127.5,
+            139.5
+          ],
+          "off": [
+            130.5,
+            139.5
+          ],
+          "guard": [
+            124.5,
+            139.5
+          ],
+          "tip": [
+            97.5,
+            139.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/472/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/472/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/472/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/472/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/472/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            960,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_490",
+          "ms": 490.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 150.0,
+          "measured": {
+            "Grip_Main": [
+              126,
+              139
+            ],
+            "Grip_Off": [
+              130,
+              139
+            ],
+            "Guard": [
+              124,
+              139
+            ],
+            "Tip": [
+              97,
+              139
+            ]
+          },
+          "main": [
+            126.5,
+            139.5
+          ],
+          "off": [
+            130.5,
+            139.5
+          ],
+          "guard": [
+            124.5,
+            139.5
+          ],
+          "tip": [
+            97.5,
+            139.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/490/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/490/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/490/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/490/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/490/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            960,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H7_B1_520",
+          "ms": 520.0,
+          "hold": 0.0,
+          "segment": "end",
+          "segment_ms": 0,
+          "measured": {
+            "Grip_Main": [
+              126,
+              139
+            ],
+            "Grip_Off": [
+              130,
+              139
+            ],
+            "Guard": [
+              124,
+              139
+            ],
+            "Tip": [
+              97,
+              139
+            ]
+          },
+          "main": [
+            126.5,
+            139.5
+          ],
+          "off": [
+            130.5,
+            139.5
+          ],
+          "guard": [
+            124.5,
+            139.5
+          ],
+          "tip": [
+            97.5,
+            139.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/520/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/520/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/520/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/520/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H7/clean-b/pixel/520/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": null
+        }
+      ],
+      "layers": {
+        "back": "layers/X-back.png",
+        "front": "layers/X-front.png"
+      }
+    },
+    "A": {
+      "skill": "swordsman_chase",
+      "segments": [
+        {
+          "id": "dash",
+          "start": 0,
+          "end": 90.0
+        },
+        {
+          "id": "strike",
+          "start": 90.0,
+          "end": 200.0
+        },
+        {
+          "id": "recovery",
+          "start": 200.0,
+          "end": 380.0
+        }
+      ],
+      "event": 128.5,
+      "stop": 55,
+      "end": 380.0,
+      "poses": [
+        {
+          "pose_id": "H8_B1_000",
+          "ms": 0.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              151,
+              134
+            ],
+            "Grip_Off": [
+              145,
+              134
+            ],
+            "Guard": [
+              155,
+              134
+            ],
+            "Tip": [
+              204,
+              134
+            ]
+          },
+          "main": [
+            151.5,
+            134.5
+          ],
+          "off": [
+            145.5,
+            134.5
+          ],
+          "guard": [
+            155.5,
+            134.5
+          ],
+          "tip": [
+            204.5,
+            134.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/000/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/000/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/000/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/000/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/000/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_016",
+          "ms": 16.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 16.0,
+          "measured": {
+            "Grip_Main": [
+              149,
+              135
+            ],
+            "Grip_Off": [
+              144,
+              135
+            ],
+            "Guard": [
+              152,
+              135
+            ],
+            "Tip": [
+              190,
+              138
+            ]
+          },
+          "main": [
+            149.5,
+            135.5
+          ],
+          "off": [
+            144.5,
+            135.5
+          ],
+          "guard": [
+            152.5,
+            135.5
+          ],
+          "tip": [
+            190.5,
+            138.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/016/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/016/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/016/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/016/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/016/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_032",
+          "ms": 32.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 32.0,
+          "measured": {
+            "Grip_Main": [
+              145,
+              137
+            ],
+            "Grip_Off": [
+              143,
+              136
+            ],
+            "Guard": [
+              146,
+              138
+            ],
+            "Tip": [
+              164,
+              147
+            ]
+          },
+          "main": [
+            145.5,
+            137.5
+          ],
+          "off": [
+            143.5,
+            136.5
+          ],
+          "guard": [
+            146.5,
+            138.5
+          ],
+          "tip": [
+            164.5,
+            147.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/032/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/032/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/032/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/032/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/032/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_048",
+          "ms": 48.0,
+          "hold": 14.0,
+          "segment": "dash",
+          "segment_ms": 48.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              140
+            ],
+            "Grip_Off": [
+              143,
+              138
+            ],
+            "Guard": [
+              143,
+              142
+            ],
+            "Tip": [
+              144,
+              157
+            ]
+          },
+          "main": [
+            143.5,
+            140.5
+          ],
+          "off": [
+            143.5,
+            138.5
+          ],
+          "guard": [
+            143.5,
+            142.5
+          ],
+          "tip": [
+            144.5,
+            157.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/048/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/048/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/048/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/048/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/048/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_062",
+          "ms": 62.0,
+          "hold": 16.0,
+          "segment": "dash",
+          "segment_ms": 62.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              143
+            ],
+            "Grip_Off": [
+              144,
+              140
+            ],
+            "Guard": [
+              142,
+              145
+            ],
+            "Tip": [
+              135,
+              165
+            ]
+          },
+          "main": [
+            143.5,
+            143.5
+          ],
+          "off": [
+            144.5,
+            140.5
+          ],
+          "guard": [
+            142.5,
+            145.5
+          ],
+          "tip": [
+            135.5,
+            165.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/062/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/062/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/062/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/062/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/062/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_078",
+          "ms": 78.0,
+          "hold": 8.0,
+          "segment": "dash",
+          "segment_ms": 78.0,
+          "measured": {
+            "Grip_Main": [
+              146,
+              145
+            ],
+            "Grip_Off": [
+              147,
+              142
+            ],
+            "Guard": [
+              146,
+              146
+            ],
+            "Tip": [
+              141,
+              168
+            ]
+          },
+          "main": [
+            146.5,
+            145.5
+          ],
+          "off": [
+            147.5,
+            142.5
+          ],
+          "guard": [
+            146.5,
+            146.5
+          ],
+          "tip": [
+            141.5,
+            168.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/078/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/078/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/078/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/078/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/078/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_086",
+          "ms": 86.0,
+          "hold": 4.0,
+          "segment": "dash",
+          "segment_ms": 86.0,
+          "measured": {
+            "Grip_Main": [
+              150,
+              146
+            ],
+            "Grip_Off": [
+              150,
+              143
+            ],
+            "Guard": [
+              150,
+              147
+            ],
+            "Tip": [
+              150,
+              169
+            ]
+          },
+          "main": [
+            150.5,
+            146.5
+          ],
+          "off": [
+            150.5,
+            143.5
+          ],
+          "guard": [
+            150.5,
+            147.5
+          ],
+          "tip": [
+            150.5,
+            169.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/086/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/086/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/086/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/086/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/086/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_090",
+          "ms": 90.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              152,
+              146
+            ],
+            "Grip_Off": [
+              151,
+              143
+            ],
+            "Guard": [
+              152,
+              148
+            ],
+            "Tip": [
+              156,
+              169
+            ]
+          },
+          "main": [
+            152.5,
+            146.5
+          ],
+          "off": [
+            151.5,
+            143.5
+          ],
+          "guard": [
+            152.5,
+            148.5
+          ],
+          "tip": [
+            156.5,
+            169.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/090/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/090/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/090/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/090/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/090/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_100",
+          "ms": 100.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 10.0,
+          "measured": {
+            "Grip_Main": [
+              156,
+              146
+            ],
+            "Grip_Off": [
+              154,
+              144
+            ],
+            "Guard": [
+              158,
+              148
+            ],
+            "Tip": [
+              176,
+              166
+            ]
+          },
+          "main": [
+            156.5,
+            146.5
+          ],
+          "off": [
+            154.5,
+            144.5
+          ],
+          "guard": [
+            158.5,
+            148.5
+          ],
+          "tip": [
+            176.5,
+            166.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/100/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/100/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/100/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/100/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/100/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_110",
+          "ms": 110.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 20.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              146
+            ],
+            "Grip_Off": [
+              156,
+              145
+            ],
+            "Guard": [
+              164,
+              148
+            ],
+            "Tip": [
+              199,
+              161
+            ]
+          },
+          "main": [
+            161.5,
+            146.5
+          ],
+          "off": [
+            156.5,
+            145.5
+          ],
+          "guard": [
+            164.5,
+            148.5
+          ],
+          "tip": [
+            199.5,
+            161.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/110/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/110/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/110/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/110/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/110/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_120",
+          "ms": 120.0,
+          "hold": 8.5,
+          "segment": "strike",
+          "segment_ms": 30.0,
+          "measured": {
+            "Grip_Main": [
+              166,
+              147
+            ],
+            "Grip_Off": [
+              159,
+              146
+            ],
+            "Guard": [
+              170,
+              148
+            ],
+            "Tip": [
+              222,
+              156
+            ]
+          },
+          "main": [
+            166.5,
+            147.5
+          ],
+          "off": [
+            159.5,
+            146.5
+          ],
+          "guard": [
+            170.5,
+            148.5
+          ],
+          "tip": [
+            222.5,
+            156.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/120/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/120/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/120/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/120/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/120/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_128.5",
+          "ms": 128.5,
+          "hold": 9.5,
+          "segment": "strike",
+          "segment_ms": 38.5,
+          "measured": {
+            "Grip_Main": [
+              169,
+              147
+            ],
+            "Grip_Off": [
+              161,
+              147
+            ],
+            "Guard": [
+              174,
+              147
+            ],
+            "Tip": [
+              232,
+              151
+            ]
+          },
+          "main": [
+            169.5,
+            147.5
+          ],
+          "off": [
+            161.5,
+            147.5
+          ],
+          "guard": [
+            174.5,
+            147.5
+          ],
+          "tip": [
+            232.5,
+            151.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/128.5/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/128.5/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/128.5/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/128.5/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/128.5/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_138",
+          "ms": 138.0,
+          "hold": 11.0,
+          "segment": "strike",
+          "segment_ms": 48.0,
+          "measured": {
+            "Grip_Main": [
+              169,
+              147
+            ],
+            "Grip_Off": [
+              161,
+              147
+            ],
+            "Guard": [
+              174,
+              147
+            ],
+            "Tip": [
+              235,
+              145
+            ]
+          },
+          "main": [
+            169.5,
+            147.5
+          ],
+          "off": [
+            161.5,
+            147.5
+          ],
+          "guard": [
+            174.5,
+            147.5
+          ],
+          "tip": [
+            235.5,
+            145.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/138/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/138/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/138/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/138/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/138/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_149",
+          "ms": 149.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 59.0,
+          "measured": {
+            "Grip_Main": [
+              169,
+              146
+            ],
+            "Grip_Off": [
+              161,
+              147
+            ],
+            "Guard": [
+              174,
+              146
+            ],
+            "Tip": [
+              235,
+              140
+            ]
+          },
+          "main": [
+            169.5,
+            146.5
+          ],
+          "off": [
+            161.5,
+            147.5
+          ],
+          "guard": [
+            174.5,
+            146.5
+          ],
+          "tip": [
+            235.5,
+            140.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/149/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/149/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/149/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/149/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/149/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_161",
+          "ms": 161.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 71.0,
+          "measured": {
+            "Grip_Main": [
+              168,
+              146
+            ],
+            "Grip_Off": [
+              161,
+              147
+            ],
+            "Guard": [
+              173,
+              145
+            ],
+            "Tip": [
+              233,
+              134
+            ]
+          },
+          "main": [
+            168.5,
+            146.5
+          ],
+          "off": [
+            161.5,
+            147.5
+          ],
+          "guard": [
+            173.5,
+            145.5
+          ],
+          "tip": [
+            233.5,
+            134.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/161/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/161/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/161/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/161/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/161/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_175",
+          "ms": 175.0,
+          "hold": 13.0,
+          "segment": "strike",
+          "segment_ms": 85.0,
+          "measured": {
+            "Grip_Main": [
+              167,
+              145
+            ],
+            "Grip_Off": [
+              160,
+              147
+            ],
+            "Guard": [
+              172,
+              144
+            ],
+            "Tip": [
+              230,
+              128
+            ]
+          },
+          "main": [
+            167.5,
+            145.5
+          ],
+          "off": [
+            160.5,
+            147.5
+          ],
+          "guard": [
+            172.5,
+            144.5
+          ],
+          "tip": [
+            230.5,
+            128.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/175/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/175/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/175/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/175/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/175/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_188",
+          "ms": 188.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 98.0,
+          "measured": {
+            "Grip_Main": [
+              166,
+              144
+            ],
+            "Grip_Off": [
+              159,
+              147
+            ],
+            "Guard": [
+              171,
+              143
+            ],
+            "Tip": [
+              227,
+              123
+            ]
+          },
+          "main": [
+            166.5,
+            144.5
+          ],
+          "off": [
+            159.5,
+            147.5
+          ],
+          "guard": [
+            171.5,
+            143.5
+          ],
+          "tip": [
+            227.5,
+            123.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/188/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/188/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/188/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/188/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/188/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_200",
+          "ms": 200.0,
+          "hold": 16.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              165,
+              144
+            ],
+            "Grip_Off": [
+              158,
+              146
+            ],
+            "Guard": [
+              170,
+              142
+            ],
+            "Tip": [
+              226,
+              121
+            ]
+          },
+          "main": [
+            165.5,
+            144.5
+          ],
+          "off": [
+            158.5,
+            146.5
+          ],
+          "guard": [
+            170.5,
+            142.5
+          ],
+          "tip": [
+            226.5,
+            121.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/200/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/200/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/200/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/200/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/200/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_216",
+          "ms": 216.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 16.0,
+          "measured": {
+            "Grip_Main": [
+              164,
+              143
+            ],
+            "Grip_Off": [
+              157,
+              146
+            ],
+            "Guard": [
+              169,
+              142
+            ],
+            "Tip": [
+              225,
+              121
+            ]
+          },
+          "main": [
+            164.5,
+            143.5
+          ],
+          "off": [
+            157.5,
+            146.5
+          ],
+          "guard": [
+            169.5,
+            142.5
+          ],
+          "tip": [
+            225.5,
+            121.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/216/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/216/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/216/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/216/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/216/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_236",
+          "ms": 236.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 36.0,
+          "measured": {
+            "Grip_Main": [
+              163,
+              143
+            ],
+            "Grip_Off": [
+              156,
+              145
+            ],
+            "Guard": [
+              168,
+              141
+            ],
+            "Tip": [
+              225,
+              122
+            ]
+          },
+          "main": [
+            163.5,
+            143.5
+          ],
+          "off": [
+            156.5,
+            145.5
+          ],
+          "guard": [
+            168.5,
+            141.5
+          ],
+          "tip": [
+            225.5,
+            122.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/236/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/236/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/236/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/236/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/236/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_256",
+          "ms": 256.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 56.0,
+          "measured": {
+            "Grip_Main": [
+              162,
+              142
+            ],
+            "Grip_Off": [
+              154,
+              144
+            ],
+            "Guard": [
+              167,
+              141
+            ],
+            "Tip": [
+              225,
+              126
+            ]
+          },
+          "main": [
+            162.5,
+            142.5
+          ],
+          "off": [
+            154.5,
+            144.5
+          ],
+          "guard": [
+            167.5,
+            141.5
+          ],
+          "tip": [
+            225.5,
+            126.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/256/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/256/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/256/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/256/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/256/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_280",
+          "ms": 280.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 80.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              142
+            ],
+            "Grip_Off": [
+              153,
+              143
+            ],
+            "Guard": [
+              166,
+              142
+            ],
+            "Tip": [
+              226,
+              133
+            ]
+          },
+          "main": [
+            161.5,
+            142.5
+          ],
+          "off": [
+            153.5,
+            143.5
+          ],
+          "guard": [
+            166.5,
+            142.5
+          ],
+          "tip": [
+            226.5,
+            133.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/280/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/280/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/280/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/280/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/280/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_310",
+          "ms": 310.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 110.0,
+          "measured": {
+            "Grip_Main": [
+              158,
+              142
+            ],
+            "Grip_Off": [
+              150,
+              142
+            ],
+            "Guard": [
+              163,
+              142
+            ],
+            "Tip": [
+              224,
+              141
+            ]
+          },
+          "main": [
+            158.5,
+            142.5
+          ],
+          "off": [
+            150.5,
+            142.5
+          ],
+          "guard": [
+            163.5,
+            142.5
+          ],
+          "tip": [
+            224.5,
+            141.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/310/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/310/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/310/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/310/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/310/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_340",
+          "ms": 340.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 140.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              142
+            ],
+            "Grip_Off": [
+              149,
+              142
+            ],
+            "Guard": [
+              162,
+              143
+            ],
+            "Tip": [
+              222,
+              148
+            ]
+          },
+          "main": [
+            157.5,
+            142.5
+          ],
+          "off": [
+            149.5,
+            142.5
+          ],
+          "guard": [
+            162.5,
+            143.5
+          ],
+          "tip": [
+            222.5,
+            148.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/340/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/340/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/340/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/340/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/340/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_360",
+          "ms": 360.0,
+          "hold": 20.0,
+          "segment": "recovery",
+          "segment_ms": 160.0,
+          "measured": {
+            "Grip_Main": [
+              156,
+              143
+            ],
+            "Grip_Off": [
+              148,
+              142
+            ],
+            "Guard": [
+              161,
+              144
+            ],
+            "Tip": [
+              218,
+              153
+            ]
+          },
+          "main": [
+            156.5,
+            143.5
+          ],
+          "off": [
+            148.5,
+            142.5
+          ],
+          "guard": [
+            161.5,
+            144.5
+          ],
+          "tip": [
+            218.5,
+            153.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/360/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/360/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/360/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/360/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/360/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H8_B1_380",
+          "ms": 380.0,
+          "hold": 0.0,
+          "segment": "end",
+          "segment_ms": 0,
+          "measured": {
+            "Grip_Main": [
+              155,
+              143
+            ],
+            "Grip_Off": [
+              148,
+              141
+            ],
+            "Guard": [
+              160,
+              144
+            ],
+            "Tip": [
+              215,
+              156
+            ]
+          },
+          "main": [
+            155.5,
+            143.5
+          ],
+          "off": [
+            148.5,
+            141.5
+          ],
+          "guard": [
+            160.5,
+            144.5
+          ],
+          "tip": [
+            215.5,
+            156.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/380/Full.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/380/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/380/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/380/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H8/clean-b/pixel/380/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": null
+        }
+      ],
+      "layers": {
+        "back": "layers/A-back.png",
+        "front": "layers/A-front.png"
+      }
+    },
+    "S": {
+      "skill": "swordsman_break",
+      "segments": [
+        {
+          "id": "windup",
+          "start": 0,
+          "end": 280.0
+        },
+        {
+          "id": "strike",
+          "start": 280.0,
+          "end": 420.0
+        },
+        {
+          "id": "recovery",
+          "start": 420.0,
+          "end": 600.0
+        }
+      ],
+      "event": 343.0,
+      "stop": 90,
+      "end": 600.0,
+      "sweep": {
+        "256": [
+          143.19648361206055,
+          56.32402038574219
+        ],
+        "257": [
+          143.20637893676758,
+          56.31535339355469
+        ],
+        "258": [
+          143.2296962738037,
+          56.299964904785156
+        ],
+        "259": [
+          143.26653671264648,
+          56.277225494384766
+        ],
+        "260": [
+          143.31702423095703,
+          56.2465705871582
+        ],
+        "261": [
+          143.38105487823486,
+          56.20759582519531
+        ],
+        "262": [
+          143.45785331726074,
+          56.161312103271484
+        ],
+        "263": [
+          143.5464916229248,
+          56.108978271484375
+        ],
+        "264": [
+          143.6460256576538,
+          56.05193328857422
+        ],
+        "265": [
+          143.7554988861084,
+          55.99134063720703
+        ],
+        "266": [
+          143.87401580810547,
+          55.92814254760742
+        ],
+        "267": [
+          144.00066375732422,
+          55.86309051513672
+        ],
+        "268": [
+          144.13453483581543,
+          55.79703140258789
+        ],
+        "269": [
+          144.27485466003418,
+          55.73075866699219
+        ],
+        "270": [
+          144.42147827148438,
+          55.665122985839844
+        ],
+        "271": [
+          144.57439804077148,
+          55.60089111328125
+        ],
+        "272": [
+          144.73358917236328,
+          55.53890609741211
+        ],
+        "273": [
+          144.8984317779541,
+          55.48006820678711
+        ],
+        "274": [
+          145.0659236907959,
+          55.42557144165039
+        ],
+        "275": [
+          145.23240852355957,
+          55.37665939331055
+        ],
+        "276": [
+          145.3942470550537,
+          55.334564208984375
+        ],
+        "277": [
+          145.5500831604004,
+          55.300289154052734
+        ],
+        "278": [
+          145.7076072692871,
+          55.2735595703125
+        ],
+        "279": [
+          145.87677192687988,
+          55.25387191772461
+        ],
+        "280": [
+          146.06756591796875,
+          55.240692138671875
+        ],
+        "281": [
+          146.30569458007812,
+          55.236446380615234
+        ],
+        "282": [
+          146.6359157562256,
+          55.24042510986328
+        ],
+        "283": [
+          147.08767890930176,
+          55.248783111572266
+        ],
+        "284": [
+          147.6541690826416,
+          55.263038635253906
+        ],
+        "285": [
+          148.32188987731934,
+          55.285709381103516
+        ],
+        "286": [
+          149.08709907531738,
+          55.318458557128906
+        ],
+        "287": [
+          149.9477481842041,
+          55.3629150390625
+        ],
+        "288": [
+          150.89912605285645,
+          55.42121887207031
+        ],
+        "289": [
+          151.93601989746094,
+          55.495723724365234
+        ],
+        "290": [
+          153.05397033691406,
+          55.58868408203125
+        ],
+        "291": [
+          154.24846267700195,
+          55.70247268676758
+        ],
+        "292": [
+          155.5141716003418,
+          55.83951950073242
+        ],
+        "293": [
+          156.8465633392334,
+          56.00206756591797
+        ],
+        "294": [
+          158.2410068511963,
+          56.19214630126953
+        ],
+        "295": [
+          159.6919460296631,
+          56.41200256347656
+        ],
+        "296": [
+          161.1942481994629,
+          56.66353988647461
+        ],
+        "297": [
+          162.74282836914062,
+          56.948402404785156
+        ],
+        "298": [
+          164.33230590820312,
+          57.268043518066406
+        ],
+        "299": [
+          165.95721435546875,
+          57.62367630004883
+        ],
+        "300": [
+          167.6123390197754,
+          58.01631546020508
+        ],
+        "301": [
+          169.29225540161133,
+          58.446624755859375
+        ],
+        "302": [
+          170.99070358276367,
+          58.91465759277344
+        ],
+        "303": [
+          172.70199966430664,
+          59.42029571533203
+        ],
+        "304": [
+          174.4234161376953,
+          59.964290618896484
+        ],
+        "305": [
+          176.1501808166504,
+          60.546363830566406
+        ],
+        "306": [
+          177.86663055419922,
+          61.16095733642578
+        ],
+        "307": [
+          179.57870483398438,
+          61.81158447265625
+        ],
+        "308": [
+          181.38452911376953,
+          62.550315856933594
+        ],
+        "309": [
+          183.36922454833984,
+          63.435546875
+        ],
+        "310": [
+          185.51741790771484,
+          64.48139381408691
+        ],
+        "311": [
+          187.7919158935547,
+          65.69019508361816
+        ],
+        "312": [
+          190.1652603149414,
+          67.06868934631348
+        ],
+        "313": [
+          192.6112823486328,
+          68.62354278564453
+        ],
+        "314": [
+          195.1008529663086,
+          70.3575668334961
+        ],
+        "315": [
+          197.60489654541016,
+          72.27102851867676
+        ],
+        "316": [
+          200.0959701538086,
+          74.3618221282959
+        ],
+        "317": [
+          202.54811096191406,
+          76.62532043457031
+        ],
+        "318": [
+          204.93724060058594,
+          79.05363655090332
+        ],
+        "319": [
+          207.24227142333984,
+          81.63681125640869
+        ],
+        "320": [
+          209.4431915283203,
+          84.35882949829102
+        ],
+        "321": [
+          211.5244369506836,
+          87.20234966278076
+        ],
+        "322": [
+          213.4792938232422,
+          90.15767812728882
+        ],
+        "323": [
+          215.30023956298828,
+          93.20706415176392
+        ],
+        "324": [
+          216.96829223632812,
+          96.29081463813782
+        ],
+        "325": [
+          218.48282623291016,
+          99.37250900268555
+        ],
+        "326": [
+          219.8934783935547,
+          102.56870937347412
+        ],
+        "327": [
+          221.23764038085938,
+          106.03334045410156
+        ],
+        "328": [
+          222.51319122314453,
+          109.88782405853271
+        ],
+        "329": [
+          223.68785095214844,
+          114.20706558227539
+        ],
+        "330": [
+          224.70010375976562,
+          118.89911270141602
+        ],
+        "331": [
+          225.4986343383789,
+          123.8349723815918
+        ],
+        "332": [
+          226.04056549072266,
+          128.92916107177734
+        ],
+        "333": [
+          226.3212890625,
+          134.08932495117188
+        ],
+        "334": [
+          226.36339569091797,
+          139.20415496826172
+        ],
+        "335": [
+          226.16851043701172,
+          144.18027114868164
+        ],
+        "336": [
+          225.7655258178711,
+          148.9264144897461
+        ],
+        "337": [
+          225.21623992919922,
+          153.34711456298828
+        ],
+        "338": [
+          224.5782470703125,
+          157.35813903808594
+        ],
+        "339": [
+          223.91297912597656,
+          160.88560485839844
+        ],
+        "340": [
+          223.2854995727539,
+          163.87173461914062
+        ],
+        "341": [
+          222.7620086669922,
+          166.25523376464844
+        ],
+        "342": [
+          222.41537475585938,
+          167.9387435913086
+        ],
+        "343": [
+          222.28636932373047,
+          168.89901733398438
+        ],
+        "344": [
+          222.28565979003906,
+          169.45874786376953
+        ],
+        "345": [
+          222.29454803466797,
+          169.98562622070312
+        ],
+        "346": [
+          222.29937744140625,
+          170.5191421508789
+        ],
+        "347": [
+          222.31166076660156,
+          171.0236053466797
+        ],
+        "348": [
+          222.33014678955078,
+          171.50177764892578
+        ],
+        "349": [
+          222.35106658935547,
+          171.96337890625
+        ],
+        "350": [
+          222.37418365478516,
+          172.4078369140625
+        ],
+        "351": [
+          222.39986419677734,
+          172.83269500732422
+        ],
+        "352": [
+          222.4275665283203,
+          173.2383575439453
+        ],
+        "353": [
+          222.45657348632812,
+          173.62562561035156
+        ],
+        "354": [
+          222.48645782470703,
+          173.99440002441406
+        ],
+        "355": [
+          222.5167465209961,
+          174.34481048583984
+        ],
+        "356": [
+          222.54696655273438,
+          174.6769256591797
+        ],
+        "357": [
+          222.57662963867188,
+          174.9908447265625
+        ],
+        "358": [
+          222.60520935058594,
+          175.28688049316406
+        ],
+        "359": [
+          222.6321258544922,
+          175.56527709960938
+        ],
+        "360": [
+          222.6573486328125,
+          175.82514190673828
+        ],
+        "361": [
+          222.68070220947266,
+          176.06633758544922
+        ],
+        "362": [
+          222.6995620727539,
+          176.29258728027344
+        ],
+        "363": [
+          222.71524810791016,
+          176.50161743164062
+        ],
+        "364": [
+          222.7280502319336,
+          176.69004821777344
+        ],
+        "365": [
+          222.73582458496094,
+          176.86197662353516
+        ],
+        "366": [
+          222.73902893066406,
+          177.0183563232422
+        ],
+        "367": [
+          222.73699951171875,
+          177.15744018554688
+        ],
+        "368": [
+          222.72869873046875,
+          177.27832794189453
+        ],
+        "369": [
+          222.71437072753906,
+          177.38294982910156
+        ],
+        "370": [
+          222.69841766357422,
+          177.4813003540039
+        ],
+        "371": [
+          222.68253326416016,
+          177.5771026611328
+        ],
+        "372": [
+          222.6673355102539,
+          177.67182159423828
+        ],
+        "373": [
+          222.65328216552734,
+          177.76663970947266
+        ],
+        "374": [
+          222.64014434814453,
+          177.8612518310547
+        ],
+        "375": [
+          222.6275405883789,
+          177.95501708984375
+        ],
+        "376": [
+          222.61505889892578,
+          178.0472869873047
+        ],
+        "377": [
+          222.60240936279297,
+          178.13748168945312
+        ],
+        "378": [
+          222.5893325805664,
+          178.22532653808594
+        ],
+        "379": [
+          222.57567596435547,
+          178.31058502197266
+        ],
+        "380": [
+          222.561279296875,
+          178.39303588867188
+        ],
+        "381": [
+          222.54595947265625,
+          178.47241973876953
+        ],
+        "382": [
+          222.52950286865234,
+          178.54843139648438
+        ],
+        "383": [
+          222.51170349121094,
+          178.62066650390625
+        ],
+        "384": [
+          222.49236297607422,
+          178.6888198852539
+        ],
+        "385": [
+          222.4712371826172,
+          178.75257110595703
+        ],
+        "386": [
+          222.44818115234375,
+          178.81163787841797
+        ],
+        "387": [
+          222.42308044433594,
+          178.8656997680664
+        ],
+        "388": [
+          222.3957748413086,
+          178.9144515991211
+        ],
+        "389": [
+          222.3661117553711,
+          178.95758819580078
+        ],
+        "390": [
+          222.33380126953125,
+          178.9947509765625
+        ],
+        "391": [
+          222.2984848022461,
+          179.0255889892578
+        ],
+        "392": [
+          222.25982666015625,
+          179.04973602294922
+        ],
+        "393": [
+          222.2176971435547,
+          179.0668716430664
+        ],
+        "394": [
+          222.17255401611328,
+          179.076904296875
+        ],
+        "395": [
+          222.12506103515625,
+          179.07978057861328
+        ],
+        "396": [
+          222.07656860351562,
+          179.0752944946289
+        ],
+        "397": [
+          222.0310821533203,
+          179.06452178955078
+        ],
+        "398": [
+          221.98934173583984,
+          179.0481185913086
+        ],
+        "399": [
+          221.95101928710938,
+          179.02638244628906
+        ],
+        "400": [
+          221.91575622558594,
+          178.99960327148438
+        ],
+        "401": [
+          221.88324737548828,
+          178.9681167602539
+        ],
+        "402": [
+          221.85335540771484,
+          178.93228149414062
+        ],
+        "403": [
+          221.82599639892578,
+          178.8924560546875
+        ],
+        "404": [
+          221.8010711669922,
+          178.8490447998047
+        ],
+        "405": [
+          221.7784652709961,
+          178.80242156982422
+        ],
+        "406": [
+          221.758056640625,
+          178.75296020507812
+        ],
+        "407": [
+          221.73967742919922,
+          178.7010269165039
+        ],
+        "408": [
+          221.72318267822266,
+          178.64700317382812
+        ],
+        "409": [
+          221.70844268798828,
+          178.59124755859375
+        ],
+        "410": [
+          221.6952362060547,
+          178.53408813476562
+        ],
+        "411": [
+          221.6834716796875,
+          178.47586059570312
+        ],
+        "412": [
+          221.67294311523438,
+          178.41687774658203
+        ],
+        "413": [
+          221.66354370117188,
+          178.35750579833984
+        ],
+        "414": [
+          221.65518951416016,
+          178.2982406616211
+        ],
+        "415": [
+          221.64783477783203,
+          178.23963928222656
+        ],
+        "416": [
+          221.6414337158203,
+          178.18226623535156
+        ],
+        "417": [
+          221.63589477539062,
+          178.1265106201172
+        ],
+        "418": [
+          221.6307830810547,
+          178.07223510742188
+        ],
+        "419": [
+          221.62566375732422,
+          178.0191192626953
+        ],
+        "420": [
+          221.62002563476562,
+          177.96688842773438
+        ]
+      },
+      "poses": [
+        {
+          "pose_id": "H9_B1_000",
+          "ms": 0.0,
+          "hold": 30.0,
+          "segment": "windup",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              151,
+              139
+            ],
+            "Grip_Off": [
+              144,
+              137
+            ],
+            "Guard": [
+              155,
+              141
+            ],
+            "Tip": [
+              207,
+              160
+            ]
+          },
+          "main": [
+            151.5,
+            139.5
+          ],
+          "off": [
+            144.5,
+            137.5
+          ],
+          "guard": [
+            155.5,
+            141.5
+          ],
+          "tip": [
+            207.5,
+            160.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/000.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/000/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/000/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/000/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/000/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_030",
+          "ms": 30.0,
+          "hold": 35.0,
+          "segment": "windup",
+          "segment_ms": 30.0,
+          "measured": {
+            "Grip_Main": [
+              150,
+              140
+            ],
+            "Grip_Off": [
+              144,
+              138
+            ],
+            "Guard": [
+              155,
+              142
+            ],
+            "Tip": [
+              205,
+              160
+            ]
+          },
+          "main": [
+            150.5,
+            140.5
+          ],
+          "off": [
+            144.5,
+            138.5
+          ],
+          "guard": [
+            155.5,
+            142.5
+          ],
+          "tip": [
+            205.5,
+            160.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/030.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/030/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/030/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/030/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/030/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_065",
+          "ms": 65.0,
+          "hold": 11.0,
+          "segment": "windup",
+          "segment_ms": 65.0,
+          "measured": {
+            "Grip_Main": [
+              149,
+              142
+            ],
+            "Grip_Off": [
+              142,
+              140
+            ],
+            "Guard": [
+              153,
+              143
+            ],
+            "Tip": [
+              204,
+              156
+            ]
+          },
+          "main": [
+            149.5,
+            142.5
+          ],
+          "off": [
+            142.5,
+            140.5
+          ],
+          "guard": [
+            153.5,
+            143.5
+          ],
+          "tip": [
+            204.5,
+            156.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/065.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/065/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/065/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/065/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/065/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_076",
+          "ms": 76.0,
+          "hold": 29.0,
+          "segment": "windup",
+          "segment_ms": 76.0,
+          "measured": {
+            "Grip_Main": [
+              149,
+              142
+            ],
+            "Grip_Off": [
+              142,
+              140
+            ],
+            "Guard": [
+              153,
+              142
+            ],
+            "Tip": [
+              204,
+              151
+            ]
+          },
+          "main": [
+            149.5,
+            142.5
+          ],
+          "off": [
+            142.5,
+            140.5
+          ],
+          "guard": [
+            153.5,
+            142.5
+          ],
+          "tip": [
+            204.5,
+            151.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/076.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/076/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/076/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/076/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/076/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_105",
+          "ms": 105.0,
+          "hold": 10.0,
+          "segment": "windup",
+          "segment_ms": 105.0,
+          "measured": {
+            "Grip_Main": [
+              147,
+              137
+            ],
+            "Grip_Off": [
+              141,
+              139
+            ],
+            "Guard": [
+              151,
+              135
+            ],
+            "Tip": [
+              200,
+              115
+            ]
+          },
+          "main": [
+            147.5,
+            137.5
+          ],
+          "off": [
+            141.5,
+            139.5
+          ],
+          "guard": [
+            151.5,
+            135.5
+          ],
+          "tip": [
+            200.5,
+            115.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/105.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/105/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/105/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/105/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/105/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_115",
+          "ms": 115.0,
+          "hold": 22.0,
+          "segment": "windup",
+          "segment_ms": 115.0,
+          "measured": {
+            "Grip_Main": [
+              147,
+              135
+            ],
+            "Grip_Off": [
+              141,
+              139
+            ],
+            "Guard": [
+              150,
+              132
+            ],
+            "Tip": [
+              195,
+              101
+            ]
+          },
+          "main": [
+            147.5,
+            135.5
+          ],
+          "off": [
+            141.5,
+            139.5
+          ],
+          "guard": [
+            150.5,
+            132.5
+          ],
+          "tip": [
+            195.5,
+            101.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/115.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/115/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/115/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/115/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/115/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_137",
+          "ms": 137.0,
+          "hold": 23.0,
+          "segment": "windup",
+          "segment_ms": 137.0,
+          "measured": {
+            "Grip_Main": [
+              145,
+              131
+            ],
+            "Grip_Off": [
+              141,
+              137
+            ],
+            "Guard": [
+              148,
+              127
+            ],
+            "Tip": [
+              182,
+              81
+            ]
+          },
+          "main": [
+            145.5,
+            131.5
+          ],
+          "off": [
+            141.5,
+            137.5
+          ],
+          "guard": [
+            148.5,
+            127.5
+          ],
+          "tip": [
+            182.5,
+            81.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/137.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/137/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/137/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/137/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/137/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_160",
+          "ms": 160.0,
+          "hold": 25.0,
+          "segment": "windup",
+          "segment_ms": 160.0,
+          "measured": {
+            "Grip_Main": [
+              145,
+              128
+            ],
+            "Grip_Off": [
+              141,
+              135
+            ],
+            "Guard": [
+              146,
+              124
+            ],
+            "Tip": [
+              171,
+              70
+            ]
+          },
+          "main": [
+            145.5,
+            128.5
+          ],
+          "off": [
+            141.5,
+            135.5
+          ],
+          "guard": [
+            146.5,
+            124.5
+          ],
+          "tip": [
+            171.5,
+            70.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/160.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/160/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/160/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/160/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/160/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_185",
+          "ms": 185.0,
+          "hold": 30.0,
+          "segment": "windup",
+          "segment_ms": 185.0,
+          "measured": {
+            "Grip_Main": [
+              144,
+              125
+            ],
+            "Grip_Off": [
+              142,
+              133
+            ],
+            "Guard": [
+              145,
+              120
+            ],
+            "Tip": [
+              159,
+              62
+            ]
+          },
+          "main": [
+            144.5,
+            125.5
+          ],
+          "off": [
+            142.5,
+            133.5
+          ],
+          "guard": [
+            145.5,
+            120.5
+          ],
+          "tip": [
+            159.5,
+            62.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/185.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/185/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/185/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/185/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/185/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_215",
+          "ms": 215.0,
+          "hold": 20.0,
+          "segment": "windup",
+          "segment_ms": 215.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              123
+            ],
+            "Grip_Off": [
+              142,
+              131
+            ],
+            "Guard": [
+              143,
+              118
+            ],
+            "Tip": [
+              149,
+              58
+            ]
+          },
+          "main": [
+            143.5,
+            123.5
+          ],
+          "off": [
+            142.5,
+            131.5
+          ],
+          "guard": [
+            143.5,
+            118.5
+          ],
+          "tip": [
+            149.5,
+            58.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/215.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/215/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/215/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/215/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/215/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_235",
+          "ms": 235.0,
+          "hold": 21.0,
+          "segment": "windup",
+          "segment_ms": 235.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              122
+            ],
+            "Grip_Off": [
+              143,
+              130
+            ],
+            "Guard": [
+              143,
+              117
+            ],
+            "Tip": [
+              145,
+              57
+            ]
+          },
+          "main": [
+            143.5,
+            122.5
+          ],
+          "off": [
+            143.5,
+            130.5
+          ],
+          "guard": [
+            143.5,
+            117.5
+          ],
+          "tip": [
+            145.5,
+            57.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/235.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/235/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/235/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/235/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/235/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_256",
+          "ms": 256.0,
+          "hold": 24.0,
+          "segment": "windup",
+          "segment_ms": 256.0,
+          "measured": {
+            "Grip_Main": [
+              143,
+              122
+            ],
+            "Grip_Off": [
+              143,
+              130
+            ],
+            "Guard": [
+              143,
+              117
+            ],
+            "Tip": [
+              143,
+              56
+            ]
+          },
+          "main": [
+            143.5,
+            122.5
+          ],
+          "off": [
+            143.5,
+            130.5
+          ],
+          "guard": [
+            143.5,
+            117.5
+          ],
+          "tip": [
+            143.5,
+            56.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/256.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/256/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/256/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/256/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/256/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_280",
+          "ms": 280.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              146,
+              121
+            ],
+            "Grip_Off": [
+              146,
+              129
+            ],
+            "Guard": [
+              146,
+              116
+            ],
+            "Tip": [
+              146,
+              55
+            ]
+          },
+          "main": [
+            146.5,
+            121.5
+          ],
+          "off": [
+            146.5,
+            129.5
+          ],
+          "guard": [
+            146.5,
+            116.5
+          ],
+          "tip": [
+            146.5,
+            55.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/280.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/280/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/280/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/280/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/280/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_294",
+          "ms": 294.0,
+          "hold": 13.0,
+          "segment": "strike",
+          "segment_ms": 14.0,
+          "measured": {
+            "Grip_Main": [
+              150,
+              121
+            ],
+            "Grip_Off": [
+              149,
+              129
+            ],
+            "Guard": [
+              151,
+              116
+            ],
+            "Tip": [
+              158,
+              56
+            ]
+          },
+          "main": [
+            150.5,
+            121.5
+          ],
+          "off": [
+            149.5,
+            129.5
+          ],
+          "guard": [
+            151.5,
+            116.5
+          ],
+          "tip": [
+            158.5,
+            56.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/294.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/294/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/294/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/294/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/294/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_307",
+          "ms": 307.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 27.0,
+          "measured": {
+            "Grip_Main": [
+              155,
+              122
+            ],
+            "Grip_Off": [
+              153,
+              130
+            ],
+            "Guard": [
+              157,
+              118
+            ],
+            "Tip": [
+              180,
+              62
+            ]
+          },
+          "main": [
+            155.5,
+            122.5
+          ],
+          "off": [
+            153.5,
+            130.5
+          ],
+          "guard": [
+            157.5,
+            118.5
+          ],
+          "tip": [
+            180.5,
+            62.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/307.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/307/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/307/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/307/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/307/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_317",
+          "ms": 317.0,
+          "hold": 17.0,
+          "segment": "strike",
+          "segment_ms": 37.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              125
+            ],
+            "Grip_Off": [
+              156,
+              130
+            ],
+            "Guard": [
+              164,
+              121
+            ],
+            "Tip": [
+              203,
+              77
+            ]
+          },
+          "main": [
+            161.5,
+            125.5
+          ],
+          "off": [
+            156.5,
+            130.5
+          ],
+          "guard": [
+            164.5,
+            121.5
+          ],
+          "tip": [
+            203.5,
+            77.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/317.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/317/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/317/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/317/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/317/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_334",
+          "ms": 334.0,
+          "hold": 9.0,
+          "segment": "strike",
+          "segment_ms": 54.0,
+          "measured": {
+            "Grip_Main": [
+              168,
+              135
+            ],
+            "Grip_Off": [
+              161,
+              134
+            ],
+            "Guard": [
+              173,
+              135
+            ],
+            "Tip": [
+              226,
+              139
+            ]
+          },
+          "main": [
+            168.5,
+            135.5
+          ],
+          "off": [
+            161.5,
+            134.5
+          ],
+          "guard": [
+            173.5,
+            135.5
+          ],
+          "tip": [
+            226.5,
+            139.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/334.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/334/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/334/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/334/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/334/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_343",
+          "ms": 343.0,
+          "hold": 10.0,
+          "segment": "strike",
+          "segment_ms": 63.0,
+          "measured": {
+            "Grip_Main": [
+              170,
+              142
+            ],
+            "Grip_Off": [
+              163,
+              138
+            ],
+            "Guard": [
+              174,
+              144
+            ],
+            "Tip": [
+              222,
+              169
+            ]
+          },
+          "main": [
+            170.5,
+            142.5
+          ],
+          "off": [
+            163.5,
+            138.5
+          ],
+          "guard": [
+            174.5,
+            144.5
+          ],
+          "tip": [
+            222.5,
+            169.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/343.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/343/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/343/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/343/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/343/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_353",
+          "ms": 353.0,
+          "hold": 16.0,
+          "segment": "strike",
+          "segment_ms": 73.0,
+          "measured": {
+            "Grip_Main": [
+              170,
+              144
+            ],
+            "Grip_Off": [
+              164,
+              141
+            ],
+            "Guard": [
+              174,
+              147
+            ],
+            "Tip": [
+              222,
+              174
+            ]
+          },
+          "main": [
+            170.5,
+            144.5
+          ],
+          "off": [
+            164.5,
+            141.5
+          ],
+          "guard": [
+            174.5,
+            147.5
+          ],
+          "tip": [
+            222.5,
+            174.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/353.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/353/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/353/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/353/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/353/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_369",
+          "ms": 369.0,
+          "hold": 14.0,
+          "segment": "strike",
+          "segment_ms": 89.0,
+          "measured": {
+            "Grip_Main": [
+              170,
+              147
+            ],
+            "Grip_Off": [
+              164,
+              143
+            ],
+            "Guard": [
+              174,
+              149
+            ],
+            "Tip": [
+              223,
+              177
+            ]
+          },
+          "main": [
+            170.5,
+            147.5
+          ],
+          "off": [
+            164.5,
+            143.5
+          ],
+          "guard": [
+            174.5,
+            149.5
+          ],
+          "tip": [
+            223.5,
+            177.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/369.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/369/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/369/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/369/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/369/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_383",
+          "ms": 383.0,
+          "hold": 12.0,
+          "segment": "strike",
+          "segment_ms": 103.0,
+          "measured": {
+            "Grip_Main": [
+              169,
+              148
+            ],
+            "Grip_Off": [
+              163,
+              145
+            ],
+            "Guard": [
+              173,
+              151
+            ],
+            "Tip": [
+              223,
+              179
+            ]
+          },
+          "main": [
+            169.5,
+            148.5
+          ],
+          "off": [
+            163.5,
+            145.5
+          ],
+          "guard": [
+            173.5,
+            151.5
+          ],
+          "tip": [
+            223.5,
+            179.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/383.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/383/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/383/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/383/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/383/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_395",
+          "ms": 395.0,
+          "hold": 25.0,
+          "segment": "strike",
+          "segment_ms": 115.0,
+          "measured": {
+            "Grip_Main": [
+              169,
+              149
+            ],
+            "Grip_Off": [
+              162,
+              145
+            ],
+            "Guard": [
+              173,
+              151
+            ],
+            "Tip": [
+              222,
+              179
+            ]
+          },
+          "main": [
+            169.5,
+            149.5
+          ],
+          "off": [
+            162.5,
+            145.5
+          ],
+          "guard": [
+            173.5,
+            151.5
+          ],
+          "tip": [
+            222.5,
+            179.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/395.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/395/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/395/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/395/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/395/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_420",
+          "ms": 420.0,
+          "hold": 27.0,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              168,
+              149
+            ],
+            "Grip_Off": [
+              161,
+              145
+            ],
+            "Guard": [
+              172,
+              151
+            ],
+            "Tip": [
+              222,
+              178
+            ]
+          },
+          "main": [
+            168.5,
+            149.5
+          ],
+          "off": [
+            161.5,
+            145.5
+          ],
+          "guard": [
+            172.5,
+            151.5
+          ],
+          "tip": [
+            222.5,
+            178.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/420.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/420/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/420/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/420/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/420/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_447",
+          "ms": 447.0,
+          "hold": 30.0,
+          "segment": "recovery",
+          "segment_ms": 27.0,
+          "measured": {
+            "Grip_Main": [
+              166,
+              149
+            ],
+            "Grip_Off": [
+              160,
+              145
+            ],
+            "Guard": [
+              170,
+              151
+            ],
+            "Tip": [
+              221,
+              176
+            ]
+          },
+          "main": [
+            166.5,
+            149.5
+          ],
+          "off": [
+            160.5,
+            145.5
+          ],
+          "guard": [
+            170.5,
+            151.5
+          ],
+          "tip": [
+            221.5,
+            176.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/447.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/447/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/447/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/447/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/447/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            576,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_477",
+          "ms": 477.0,
+          "hold": 25.0,
+          "segment": "recovery",
+          "segment_ms": 57.0,
+          "measured": {
+            "Grip_Main": [
+              164,
+              148
+            ],
+            "Grip_Off": [
+              157,
+              145
+            ],
+            "Guard": [
+              168,
+              150
+            ],
+            "Tip": [
+              219,
+              174
+            ]
+          },
+          "main": [
+            164.5,
+            148.5
+          ],
+          "off": [
+            157.5,
+            145.5
+          ],
+          "guard": [
+            168.5,
+            150.5
+          ],
+          "tip": [
+            219.5,
+            174.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/477.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/477/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/477/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/477/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/477/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_502",
+          "ms": 502.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 82.0,
+          "measured": {
+            "Grip_Main": [
+              161,
+              147
+            ],
+            "Grip_Off": [
+              154,
+              144
+            ],
+            "Guard": [
+              165,
+              148
+            ],
+            "Tip": [
+              217,
+              171
+            ]
+          },
+          "main": [
+            161.5,
+            147.5
+          ],
+          "off": [
+            154.5,
+            144.5
+          ],
+          "guard": [
+            165.5,
+            148.5
+          ],
+          "tip": [
+            217.5,
+            171.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/502.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/502/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/502/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/502/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/502/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_526",
+          "ms": 526.0,
+          "hold": 24.0,
+          "segment": "recovery",
+          "segment_ms": 106.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              145
+            ],
+            "Grip_Off": [
+              151,
+              142
+            ],
+            "Guard": [
+              162,
+              147
+            ],
+            "Tip": [
+              214,
+              168
+            ]
+          },
+          "main": [
+            157.5,
+            145.5
+          ],
+          "off": [
+            151.5,
+            142.5
+          ],
+          "guard": [
+            162.5,
+            147.5
+          ],
+          "tip": [
+            214.5,
+            168.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/526.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/526/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/526/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/526/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/526/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_550",
+          "ms": 550.0,
+          "hold": 25.0,
+          "segment": "recovery",
+          "segment_ms": 130.0,
+          "measured": {
+            "Grip_Main": [
+              154,
+              143
+            ],
+            "Grip_Off": [
+              148,
+              141
+            ],
+            "Guard": [
+              159,
+              145
+            ],
+            "Tip": [
+              211,
+              165
+            ]
+          },
+          "main": [
+            154.5,
+            143.5
+          ],
+          "off": [
+            148.5,
+            141.5
+          ],
+          "guard": [
+            159.5,
+            145.5
+          ],
+          "tip": [
+            211.5,
+            165.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/550.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/550/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/550/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/550/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/550/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            768,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H9_B1_575",
+          "ms": 575.0,
+          "hold": 25.0,
+          "segment": "recovery",
+          "segment_ms": 155.0,
+          "measured": {
+            "Grip_Main": [
+              152,
+              141
+            ],
+            "Grip_Off": [
+              145,
+              138
+            ],
+            "Guard": [
+              156,
+              142
+            ],
+            "Tip": [
+              208,
+              162
+            ]
+          },
+          "main": [
+            152.5,
+            141.5
+          ],
+          "off": [
+            145.5,
+            138.5
+          ],
+          "guard": [
+            156.5,
+            142.5
+          ],
+          "tip": [
+            208.5,
+            162.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H9/clean-b/frames/575.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/575/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/575/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/575/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H9/clean-b/pixel/575/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            768,
+            256,
+            192
+          ]
+        }
+      ],
+      "layers": {
+        "back": "layers/S-back.png",
+        "front": "layers/S-front.png"
+      }
+    },
+    "D": {
+      "skill": "swordsman_guard",
+      "segments": [
+        {
+          "id": "perfect",
+          "start": 0,
+          "end": 150.0
+        },
+        {
+          "id": "guard",
+          "start": 150.0,
+          "end": 310.0
+        },
+        {
+          "id": "recovery",
+          "start": 310.0,
+          "end": 410.0
+        }
+      ],
+      "event": null,
+      "stop": 0,
+      "end": 410.0,
+      "poses": [
+        {
+          "pose_id": "H10-B1-D-00",
+          "ms": 0,
+          "hold": 20,
+          "segment": "perfect",
+          "segment_ms": 0,
+          "measured": {
+            "Grip_Main": [
+              156,
+              130
+            ],
+            "Grip_Off": [
+              152,
+              137
+            ],
+            "Guard": [
+              159,
+              126
+            ],
+            "Tip": [
+              191,
+              75
+            ]
+          },
+          "main": [
+            156.5,
+            130.5
+          ],
+          "off": [
+            152.5,
+            137.5
+          ],
+          "guard": [
+            159.5,
+            126.5
+          ],
+          "tip": [
+            191.5,
+            75.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/000.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/000/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/000/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/000/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/000/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-01",
+          "ms": 20,
+          "hold": 20,
+          "segment": "perfect",
+          "segment_ms": 20,
+          "measured": {
+            "Grip_Main": [
+              159,
+              128
+            ],
+            "Grip_Off": [
+              155,
+              135
+            ],
+            "Guard": [
+              161,
+              123
+            ],
+            "Tip": [
+              187,
+              68
+            ]
+          },
+          "main": [
+            159.5,
+            128.5
+          ],
+          "off": [
+            155.5,
+            135.5
+          ],
+          "guard": [
+            161.5,
+            123.5
+          ],
+          "tip": [
+            187.5,
+            68.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/020.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/020/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/020/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/020/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/020/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-02",
+          "ms": 40,
+          "hold": 20,
+          "segment": "perfect",
+          "segment_ms": 40,
+          "measured": {
+            "Grip_Main": [
+              162,
+              125
+            ],
+            "Grip_Off": [
+              160,
+              133
+            ],
+            "Guard": [
+              163,
+              120
+            ],
+            "Tip": [
+              179,
+              62
+            ]
+          },
+          "main": [
+            162.5,
+            125.5
+          ],
+          "off": [
+            160.5,
+            133.5
+          ],
+          "guard": [
+            163.5,
+            120.5
+          ],
+          "tip": [
+            179.5,
+            62.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/040.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/040/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/040/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/040/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/040/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-03",
+          "ms": 60,
+          "hold": 20,
+          "segment": "perfect",
+          "segment_ms": 60,
+          "measured": {
+            "Grip_Main": [
+              163,
+              124
+            ],
+            "Grip_Off": [
+              162,
+              132
+            ],
+            "Guard": [
+              164,
+              119
+            ],
+            "Tip": [
+              172,
+              59
+            ]
+          },
+          "main": [
+            163.5,
+            124.5
+          ],
+          "off": [
+            162.5,
+            132.5
+          ],
+          "guard": [
+            164.5,
+            119.5
+          ],
+          "tip": [
+            172.5,
+            59.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/060.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/060/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/060/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/060/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/060/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-04",
+          "ms": 80,
+          "hold": 30,
+          "segment": "perfect",
+          "segment_ms": 80,
+          "measured": {
+            "Grip_Main": [
+              163,
+              124
+            ],
+            "Grip_Off": [
+              163,
+              132
+            ],
+            "Guard": [
+              164,
+              119
+            ],
+            "Tip": [
+              169,
+              59
+            ]
+          },
+          "main": [
+            163.5,
+            124.5
+          ],
+          "off": [
+            163.5,
+            132.5
+          ],
+          "guard": [
+            164.5,
+            119.5
+          ],
+          "tip": [
+            169.5,
+            59.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/080.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/080/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/080/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/080/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/080/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-05",
+          "ms": 110,
+          "hold": 20,
+          "segment": "perfect",
+          "segment_ms": 110,
+          "measured": {
+            "Grip_Main": [
+              162,
+              125
+            ],
+            "Grip_Off": [
+              161,
+              133
+            ],
+            "Guard": [
+              162,
+              120
+            ],
+            "Tip": [
+              168,
+              60
+            ]
+          },
+          "main": [
+            162.5,
+            125.5
+          ],
+          "off": [
+            161.5,
+            133.5
+          ],
+          "guard": [
+            162.5,
+            120.5
+          ],
+          "tip": [
+            168.5,
+            60.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/110.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/110/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/110/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/110/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/110/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            0,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-06",
+          "ms": 130,
+          "hold": 20,
+          "segment": "perfect",
+          "segment_ms": 130,
+          "measured": {
+            "Grip_Main": [
+              161,
+              125
+            ],
+            "Grip_Off": [
+              160,
+              133
+            ],
+            "Guard": [
+              161,
+              120
+            ],
+            "Tip": [
+              168,
+              60
+            ]
+          },
+          "main": [
+            161.5,
+            125.5
+          ],
+          "off": [
+            160.5,
+            133.5
+          ],
+          "guard": [
+            161.5,
+            120.5
+          ],
+          "tip": [
+            168.5,
+            60.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/130.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/130/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/130/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/130/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/130/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-07",
+          "ms": 150,
+          "hold": 30,
+          "segment": "guard",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              159,
+              126
+            ],
+            "Grip_Off": [
+              158,
+              134
+            ],
+            "Guard": [
+              160,
+              121
+            ],
+            "Tip": [
+              169,
+              61
+            ]
+          },
+          "main": [
+            159.5,
+            126.5
+          ],
+          "off": [
+            158.5,
+            134.5
+          ],
+          "guard": [
+            160.5,
+            121.5
+          ],
+          "tip": [
+            169.5,
+            61.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/150.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/150/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/150/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/150/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/150/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-08",
+          "ms": 180,
+          "hold": 30,
+          "segment": "guard",
+          "segment_ms": 30.0,
+          "measured": {
+            "Grip_Main": [
+              158,
+              126
+            ],
+            "Grip_Off": [
+              157,
+              134
+            ],
+            "Guard": [
+              159,
+              122
+            ],
+            "Tip": [
+              169,
+              62
+            ]
+          },
+          "main": [
+            158.5,
+            126.5
+          ],
+          "off": [
+            157.5,
+            134.5
+          ],
+          "guard": [
+            159.5,
+            122.5
+          ],
+          "tip": [
+            169.5,
+            62.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/180.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/180/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/180/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/180/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/180/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-09",
+          "ms": 210,
+          "hold": 30,
+          "segment": "guard",
+          "segment_ms": 60.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              127
+            ],
+            "Grip_Off": [
+              156,
+              135
+            ],
+            "Guard": [
+              158,
+              122
+            ],
+            "Tip": [
+              169,
+              62
+            ]
+          },
+          "main": [
+            157.5,
+            127.5
+          ],
+          "off": [
+            156.5,
+            135.5
+          ],
+          "guard": [
+            158.5,
+            122.5
+          ],
+          "tip": [
+            169.5,
+            62.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/210.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/210/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/210/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/210/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/210/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-10",
+          "ms": 240,
+          "hold": 30,
+          "segment": "guard",
+          "segment_ms": 90.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              128
+            ],
+            "Grip_Off": [
+              156,
+              135
+            ],
+            "Guard": [
+              158,
+              123
+            ],
+            "Tip": [
+              170,
+              63
+            ]
+          },
+          "main": [
+            157.5,
+            128.5
+          ],
+          "off": [
+            156.5,
+            135.5
+          ],
+          "guard": [
+            158.5,
+            123.5
+          ],
+          "tip": [
+            170.5,
+            63.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/240.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/240/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/240/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/240/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/240/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-11",
+          "ms": 270,
+          "hold": 40,
+          "segment": "guard",
+          "segment_ms": 120.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              128
+            ],
+            "Grip_Off": [
+              156,
+              136
+            ],
+            "Guard": [
+              158,
+              123
+            ],
+            "Tip": [
+              170,
+              63
+            ]
+          },
+          "main": [
+            157.5,
+            128.5
+          ],
+          "off": [
+            156.5,
+            136.5
+          ],
+          "guard": [
+            158.5,
+            123.5
+          ],
+          "tip": [
+            170.5,
+            63.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/270.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/270/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/270/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/270/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/270/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1280,
+            192,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-12",
+          "ms": 310,
+          "hold": 20,
+          "segment": "recovery",
+          "segment_ms": 0.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              128
+            ],
+            "Grip_Off": [
+              156,
+              136
+            ],
+            "Guard": [
+              158,
+              123
+            ],
+            "Tip": [
+              170,
+              63
+            ]
+          },
+          "main": [
+            157.5,
+            128.5
+          ],
+          "off": [
+            156.5,
+            136.5
+          ],
+          "guard": [
+            158.5,
+            123.5
+          ],
+          "tip": [
+            170.5,
+            63.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/310.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/310/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/310/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/310/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/310/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            0,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-13",
+          "ms": 330,
+          "hold": 20,
+          "segment": "recovery",
+          "segment_ms": 20.0,
+          "measured": {
+            "Grip_Main": [
+              157,
+              128
+            ],
+            "Grip_Off": [
+              154,
+              136
+            ],
+            "Guard": [
+              158,
+              124
+            ],
+            "Tip": [
+              176,
+              66
+            ]
+          },
+          "main": [
+            157.5,
+            128.5
+          ],
+          "off": [
+            154.5,
+            136.5
+          ],
+          "guard": [
+            158.5,
+            124.5
+          ],
+          "tip": [
+            176.5,
+            66.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/330.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/330/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/330/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/330/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/330/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            256,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-14",
+          "ms": 350,
+          "hold": 20,
+          "segment": "recovery",
+          "segment_ms": 40.0,
+          "measured": {
+            "Grip_Main": [
+              156,
+              130
+            ],
+            "Grip_Off": [
+              152,
+              137
+            ],
+            "Guard": [
+              158,
+              125
+            ],
+            "Tip": [
+              187,
+              72
+            ]
+          },
+          "main": [
+            156.5,
+            130.5
+          ],
+          "off": [
+            152.5,
+            137.5
+          ],
+          "guard": [
+            158.5,
+            125.5
+          ],
+          "tip": [
+            187.5,
+            72.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/350.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/350/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/350/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/350/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/350/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            512,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-15",
+          "ms": 370,
+          "hold": 20,
+          "segment": "recovery",
+          "segment_ms": 60.0,
+          "measured": {
+            "Grip_Main": [
+              155,
+              132
+            ],
+            "Grip_Off": [
+              150,
+              138
+            ],
+            "Guard": [
+              159,
+              129
+            ],
+            "Tip": [
+              199,
+              85
+            ]
+          },
+          "main": [
+            155.5,
+            132.5
+          ],
+          "off": [
+            150.5,
+            138.5
+          ],
+          "guard": [
+            159.5,
+            129.5
+          ],
+          "tip": [
+            199.5,
+            85.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/370.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/370/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/370/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/370/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/370/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            768,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-16",
+          "ms": 390,
+          "hold": 20,
+          "segment": "recovery",
+          "segment_ms": 80.0,
+          "measured": {
+            "Grip_Main": [
+              155,
+              134
+            ],
+            "Grip_Off": [
+              149,
+              138
+            ],
+            "Guard": [
+              159,
+              131
+            ],
+            "Tip": [
+              207,
+              99
+            ]
+          },
+          "main": [
+            155.5,
+            134.5
+          ],
+          "off": [
+            149.5,
+            138.5
+          ],
+          "guard": [
+            159.5,
+            131.5
+          ],
+          "tip": [
+            207.5,
+            99.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/390.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/390/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/390/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/390/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/390/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": [
+            1024,
+            384,
+            256,
+            192
+          ]
+        },
+        {
+          "pose_id": "H10-B1-D-17",
+          "ms": 410,
+          "hold": 0,
+          "segment": "end",
+          "segment_ms": 0,
+          "measured": {
+            "Grip_Main": [
+              155,
+              135
+            ],
+            "Grip_Off": [
+              148,
+              138
+            ],
+            "Guard": [
+              159,
+              133
+            ],
+            "Tip": [
+              210,
+              108
+            ]
+          },
+          "main": [
+            155.5,
+            135.5
+          ],
+          "off": [
+            148.5,
+            138.5
+          ],
+          "guard": [
+            159.5,
+            133.5
+          ],
+          "tip": [
+            210.5,
+            108.5
+          ],
+          "image": ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/410.png",
+          "masks": [
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/410/masks/Head.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/410/masks/Expression.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/410/masks/UpperBody.png",
+            ".agents/art/swordsman/2026-12-25/H10/clean-b/pixel/410/masks/LowerBody.png"
+          ],
+          "available": true,
+          "rect": null
+        }
+      ],
+      "layers": {
+        "back": "layers/D-back.png",
+        "front": "layers/D-front.png"
+      }
+    }
+  }
+}

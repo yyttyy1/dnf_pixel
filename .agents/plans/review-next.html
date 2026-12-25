@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮铃镇 · 试玩与送审</title>
+<style>
+:root{color-scheme:dark;--bg:#101b24;--warm:#ffd497;--mist:#b6c8cf;--line:#38515a;--ice:#8be0db}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf1ed;font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1140px;margin:auto;padding:0 4vw 48px}nav,footer,.row{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}nav,footer{padding:20px 0;font-size:14px}nav b{color:var(--warm);margin-right:auto;letter-spacing:.16em}a{color:var(--ice);text-underline-offset:5px}a:hover{color:white}nav a{text-decoration:none}header{position:relative;overflow:hidden;isolation:isolate;border:1px solid #516668;background:#172634;padding:clamp(16px,4vw,44px);border-radius:8px}header:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#14232c 0%,#14232cf9 38%,#14232c99 68%,#14232c40),url('../art/maps/dusk-town-rework-v1/production-a/districts-v02/world.png') right center/cover;image-rendering:pixelated;z-index:-1}h1,h2,h3{margin:0;line-height:1.35}h1{font-size:clamp(30px,5vw,52px);margin:5px 0 10px}h2{font-size:23px}h3{font-size:17px}small{color:var(--warm);font-weight:650;letter-spacing:.07em}p{color:var(--mist);margin:7px 0 12px}header p{color:#e2e9ec;max-width:36em}code{display:block;width:fit-content;font-size:14px;overflow-wrap:anywhere;background:#091620e6;padding:9px 13px;border-left:3px solid var(--warm);user-select:all;margin:16px 0}.cta{display:inline-block;padding:7px 16px;background:var(--warm);color:#10202a;font-weight:700;border-radius:4px;text-decoration:none}.cta:hover{color:#10202a;background:#ffebc6}section{margin-top:35px}section>.row{justify-content:space-between;margin-bottom:14px}.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.moves{grid-template-columns:repeat(4,minmax(0,1fr))}article,figure{margin:0;border:1px solid var(--line);border-radius:6px;background:#182833;overflow:hidden}article,figcaption{padding:15px 18px}article p:last-child,figcaption p:last-child{margin-bottom:0}.art{display:grid;place-items:center;background:#0d1620;overflow:hidden}img{display:block;max-width:100%;image-rendering:pixelated}.moves img{width:100%;height:clamp(145px,16vw,193px);object-fit:contain}.moves figcaption{padding:12px 14px}figcaption,.details{color:var(--mist);font-size:14px}figcaption b{color:white;display:block;font-size:16px}figure+.grid{margin-top:14px}kbd{font:600 14px monospace;color:#eef3f1;background:#263e49;border:1px solid #506878;border-bottom-width:2px;padding:1px 6px;border-radius:4px}footer{border-top:1px solid var(--line);margin-top:36px;color:var(--mist)}footer a{margin-left:auto}section{scroll-margin-top:14px}a:focus-visible{outline:3px solid var(--warm);outline-offset:-2px}strong{color:var(--warm)}@media(max-width:760px){.grid{grid-template-columns:1fr}.moves{grid-template-columns:repeat(2,minmax(0,1fr))}nav b{width:100%}nav{gap:6px 16px}.moves figcaption{padding:10px}header:before{opacity:.53}code{font-size:13px}}
+</style>
+<main id="top">
+<nav><b>暮铃镇 · 2026.12.25</b><a href="#play">试玩</a><a href="#demos">离线演示</a><a href="#items">物品图标</a><a href="#hero">剑士</a><a href="#outfit">换装</a><a href="#fx">技能特效</a><a href="#town">城镇</a><a href="#rules">规则</a><a href="../../docs/版本详细计划书-v1.md">版本计划书</a></nav>
+<header id="play"><small>M4　／　Windows 64 位 · 20:15:34 构建</small><h1>铃庭环街与战场提示</h1><p>从南门出发，沿街探索九处地标。想直接开打，按 <kbd>Z</kbd> 看路线，再按 <kbd>Z</kbd> 进入山道。首章可走<a href="#routes">普通山道、修桥或修钟</a>，之后还能<a href="#journal">回访旧塔</a>、参加<a href="#practice">舟册练习</a>。</p>
+<p>完整解压到可写目录，双击 <b>Player\Campaign.exe</b>。存档和键位保存在程序旁的 CampaignProfile 文件夹。本机可将下方整个 Player 文件夹复制到可写目录后启动。</p>
+<code>D:\dnf\.agents\tmp\m4-play-world-join\Player\Campaign.exe</code>
+<div class="row"><a class="cta" href="../backups/m4-play-20261225-201534/M4-play-20261225-201534-win64.zip" download>保存试玩包 · 32.1 MB</a><a href="../tmp/m4-play-world-join/Player/">本机文件夹</a><a href="m4/play-world-join/玩法说明.txt">玩法说明</a><a href="m4/play-world-join/progress.md">启动与回归记录</a><a href="../backups/m4-play-20261225-201534/VERIFY.txt">验包记录</a><a href="../backups/m4-play-20261225-201534/Player.sha256" download>文件清单</a><a href="../backups/m4-play-20261225-201534/M4-play-20261225-201534-win64.sha256" download>ZIP SHA-256</a></div></header>
+<p class="row"><strong>本版真人验收 · 20 项待测</strong><a href="m4/m4-human-acceptance/acceptance-matrix.csv" download>下载验收表</a><a href="m4/m4-human-acceptance/README.md">如何记录试玩结果</a></p>
+<article id="sound-candidate" style="scroll-margin-top:14px">
+<small>M4-B　／　Windows 64 位 · 独立候选版</small>
+<div class="row"><h2>音乐、音效与游戏设置</h2><a class="cta" href="../backups/m4-sound-20261225-231118/M4-sound-20261225-231118-win64.zip" download>下载声音候选包 · 76.2 MB</a><a href="m4/sound-win64/玩法说明.txt">操作说明</a></div>
+<p>完整解压到新的可写文件夹，双击 <b>Player\Campaign.exe</b>。与上方<a href="#play">普通试玩版</a>分开存档。镇内点右上角「游戏设置」，或按 <kbd>Esc</kbd> 暂停后打开。</p>
+<p><strong>3 首配乐，44 个音效</strong>　声音页可分别调节音乐和音效，点「试听音效」听短音。回镇、出战、挑战首领或试炼时，留意配乐切换和混战中的预警声。<kbd>M</kbd> 只切换音效，不影响音乐。</p>
+<p class="details">无可用音频设备时游戏会静音。本机三次启动均无可用设备，实际听感待真人验证。</p>
+<details><summary style="cursor:pointer;color:var(--ice)">设置怎么保存 · 下载校验</summary>
+<p>上下选行，左右切页或调节，<kbd>Z</kbd> 确认，<kbd>Esc</kbd> 取消。试用显示模式时，15 秒内点「保留」，超时或切出窗口会还原。声音和显示需要点「保存并返回」，改键即时保存。</p>
+<div class="row"><a href="m4/sound-win64/progress.md">启动与声音核对</a><a href="../backups/m4-sound-20261225-231118/VERIFY.txt">验包记录</a><a href="../backups/m4-sound-20261225-231118/Player.sha256" download>文件清单</a><a href="../backups/m4-sound-20261225-231118/M4-sound-20261225-231118-win64.sha256" download>ZIP SHA-256</a></div></details>
+</article>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ice)">旧版回看 · 19:42:55 旧塔回访与冒险手记</summary>
+<div class="row"><a href="../backups/m4-play-20261225-194255/M4-play-20261225-194255-win64.zip" download>保存旧版 · 26.8 MB</a><a href="../tmp/m4-play-build-next/Player/">旧版文件夹</a><a href="m4/play-build-next/玩法说明.txt">玩法说明</a><a href="m4/play-build-next/progress.md">启动与回归记录</a><a href="../backups/m4-play-20261225-194255/VERIFY.txt">验包清单</a><a href="../backups/m4-play-20261225-194255/M4-play-20261225-194255-win64.sha256" download>SHA-256</a></div></details>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ice)">旧版回看 · 19:23:44 首章三线与舟册练习</summary>
+<div class="row"><a href="../backups/m4-play-20261225-192344/M4-play-20261225-192344-win64.zip" download>保存旧版 · 26.8 MB</a><a href="../tmp/m4-play-build/Player/">旧版文件夹</a><a href="m4/play-build/玩法说明.txt">玩法说明</a><a href="m4/play-build/progress.md">启动与回归记录</a><a href="../backups/m4-play-20261225-192344/VERIFY.txt">验包清单</a><a href="../backups/m4-play-20261225-192344/M4-play-20261225-192344-win64.sha256" download>SHA-256</a></div></details>
+<div class="grid" style="margin-top:14px"><article><h3>逛街、交任务、换外观</h3><p>方向键行走，点右上角「改跑步」或「街区图」。青色方块是你，金色标记是地标。靠近后按 <kbd>Z</kbd> 或点右下角提示，按 <kbd>Esc</kbd> 返回。</p><p>到公告栏交任务，在仓库切换四套城镇外观。外观只在本次运行中生效，不影响<a href="#gear">装备属性</a>。镇内按 <kbd>F5</kbd> 快速保存。</p></article>
+<article><h3>第一场战斗</h3><p>南门选路时用 <kbd>↑</kbd> <kbd>↓</kbd> 选择，<kbd>Z</kbd> 确认。进房后用方向键与敌人对齐，<kbd>X</kbd> 普攻命中后按 <kbd>A</kbd> 追斩。<kbd>S</kbd> 破势，<kbd>D</kbd> 回风守，<kbd>C</kbd> 跳跃。</p><p>按 <kbd>Esc</kbd> 暂停，<kbd>M</kbd> 切换音效。战败按 <kbd>R</kbd> 重试或 <kbd>Z</kbd> 回镇。改键后以画面为准。</p></article>
+<article><h3>看懂战场提示</h3><p>矿区出现青色裂盾时进攻，看到青色 1 和箭头先打后排。裂隙的绿色干岸只免汲能，仍要躲扫掠。看到「汲能 · 可破」时用破势打断，青闪不可破。</p><p>镜庭中蓝色无影的是倒像，封墙前沿箭头找缺口。终局试炼看脚下提示躲脉冲，换位后回中线攻核心。</p></article>
+<article><h3>解锁后，在镇内换招</h3><p>打开「技能 · 装配」，先选 <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> 中的一格，再选技能。章节技能在 20、40、60、80 级陆续解锁，终局试炼只使用基础技能和跳跃。</p><p class="details">本版仍待真人试玩。下方美术单独送审，请在 dnf 项目对应的<a href="selections/README.md">「待选稿」聊天</a>回复。</p></article>
+<article id="journal"><h3>翻手记，回访旧塔</h3><p>点「冒险手记」查看已到达章节的委托、首胜和传闻。按 <kbd>Esc</kbd> 返回上一层，按 <kbd>↑</kbd> <kbd>↓</kbd> 可跨页选行动。</p><p>击败守门人后，若旧塔仍有微光，在列表末尾选「C1-04 回访 · 旧塔微光」。回访不会重复发放首胜奖励。</p></article>
+<article id="gear"><h3>比装备，查工坊缺料</h3><p>在「装备 · 预设」选一个槽，用「上一件 / 下一件」对比整套属性变化。遇到同名装备，看 # 编号就能在工坊找到同一件。</p><p>在「制作 · 升阶」点材料，查看缺口、保底和随机来源。多套预设共用的装备会一起升阶，确认后才扣材料。</p></article></div>
+<section id="demos"><div class="row"><h2>离线演示</h2><a href="#items">试换武器和上衣图标 ↓</a></div>
+<article id="gm-practice"><small>Win64 · 仅供本机开发练习</small><h3>GM 练习版 · 临时角色</h3>
+<p>与上方<a href="#play">普通试玩版</a>分开运行。保留完整的 Player 文件夹和启动配置，双击其中的 Campaign.exe。进入暮铃镇后，点左上角「GM 窗口 · 临时角色」。</p>
+<code>D:\dnf\.agents\tmp\m4-gm-build\Player\Campaign.exe</code>
+<div class="row"><a class="cta" href="../tmp/m4-gm-build/Player/">打开 GM 练习版文件夹</a><a href="m4/gm-build/GM练习说明.txt">GM 练习说明</a><a href="m4/gm-build/progress.md">启动记录与待验项</a></div>
+<p>可以调等级、发物品、选关或预览掉落。点「进入练习」后，胜负都不结算。角色进度和改键只在本次运行中有效，不写入普通试玩存档。</p>
+<p class="details">两次启动均因音频设备初始化失败而静音。窗口遮挡、实际操作、修改后重启清空和听感仍待真人验证。</p></article>
+<p>下方是独立的浏览器演示，不写入游戏存档，也不包含在上方 Win64 试玩包里。</p>
+<div class="grid">
+<article style="grid-column:1/-1"><h3><a class="cta" href="../tmp/m5-lobby-join/index.html">从创角到双人大厅 →</a></h3><p>新建或选择剑士，创建或加入房间，准备后模拟开局。联机和队友均由本机模拟，刷新即重置。</p>
+<div class="row"><span class="details">单独体验</span><a href="../tmp/m5-character-create-ui/index.html">创角与选角</a><a href="../tmp/m5-m5-room-create-ui/index.html">双人创房</a></div></article>
+<article><h3><a href="m4/gm-window/index.html">GM 窗口 · 浏览器演示 →</a></h3><p>选练习关卡、调等级、发装备材料或模拟掉落。练习角色只存在内存中，刷新清空。</p></article>
+<article><h3><a href="v1/settings-preview/index.html">游戏设置 →</a></h3><p>调音量、试用显示模式，或改键并处理冲突。保存只在本页生效，刷新还原。</p></article>
+<article><h3><a href="m4/bgm-demo/index.html">原创音乐试听 →</a></h3><p>切换暮铃镇、普通战斗和首领战三首配乐。点「试听接缝」听循环衔接。</p></article>
+<article><h3><a href="m4/sfx-demo/index.html">音效试听 →</a></h3><p>单独试听 44 个声音，或播放 4 段叠播样例，听听混战时预警是否清楚。</p></article>
+</div><p class="details">音乐和音效仍待真人听感验收。</p></section>
+<section id="items"><div class="row"><h2>物品 I1 v02 · 六件当前阶段通过，可再改</h2><a class="cta" href="../tmp/m4-i1-runtime-preview/index.html">试换装备 · 单姿预览 →</a></div>
+<p>切换四把武器，对比同一待机姿势下的刃形和长度。两件上衣只能切换图标。六件均未接入游戏。</p>
+<p class="details">下方原图保留送审时的标注，六件均以<a href="selections/items/progress.md">最新通过记录</a>为准。</p>
+<figure><a class="art" href="../art/production-v1/I1/rework-v02/blades/checks/overview.png"><img src="../art/production-v1/I1/rework-v02/blades/checks/overview.png" alt="同一剑士待机手持对照：原待机剑、旧制短剑、巡林人短刃、暮铁长剑和断门锋"></a><figcaption><b>四把武器 · 同姿手持对照</b>最左是原待机剑，仅作参照。右侧依次是旧制短剑、巡林人短刃、暮铁长剑和断门锋。下排对比战斗与城镇中的显示比例。</figcaption></figure>
+<div class="grid"><figure><a class="art" href="../art/production-v1/I1/rework-v02/blades/checks/compare.png"><img src="../art/production-v1/I1/rework-v02/blades/checks/compare.png" alt="四把武器沿用原品质框，按原尺寸、五倍放大和灰度对照新旧图标"></a><figcaption><b>武器图标 · 原框新旧对照</b>每行左旧右新，放大五倍看剑尖和护手，最右是新稿灰度图。</figcaption></figure>
+<figure><a class="art" href="../art/production-v1/I1/rework-v02/tops/checks/compare.png"><img src="../art/production-v1/I1/rework-v02/tops/checks/compare.png" alt="山行短衣与灰铸胸甲的原框新旧图标，含六倍放大和去框灰度对照"></a><figcaption><b>上衣图标 · 原框新旧对照</b>上排看山行短衣的交领，下排看灰铸胸甲的肩甲。左旧右新。</figcaption></figure></div>
+<p>其余待定：2 件鞋靴、3 件饰品、4 种材料、4 个空槽和 3 种品质框。<a href="codex://threads/01a2ad01-3abd-7763-b585-be9b5074562d">到原物品聊天回复 →</a></p>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ice)">回看首批图标 · 11 件装备、材料、空槽与品质框</summary>
+<div class="grid"><figure><a class="art" href="../art/production-v1/I1/checks/index.png"><img src="../art/production-v1/I1/checks/index.png" alt="铃庭工坊首批物品图标名称总览，含巡林人短刃选中和饰品空位锁定示例"></a><figcaption><b>名称总览 · 点图放大</b>前三排是武器、上衣、鞋和饰品，第四排是材料。下方列出空槽和品质框。</figcaption></figure>
+<figure><a class="art" href="../art/production-v1/I1/checks/slots-4x.png"><img style="max-height:360px" src="../art/production-v1/I1/checks/slots-4x.png" alt="物品和空槽四倍放大对照，末行依次为普通单扣、稀有双扣、史诗冠扣"></a><figcaption><b>槽位细节 · 点图看四倍图</b>末行从左到右是普通单扣、稀有双扣、史诗冠扣。</figcaption></figure></div></details></section>
+<section id="hero"><div class="row"><h2>剑士 · B1 鬓角与动作 v06 展示稿已通过</h2><a class="cta" href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/index.html">进镇试走跑与换装 →</a></div>
+<p>浏览器离线试玩：用方向键慢走，按住 <kbd>Shift</kbd> 跑步，松开方向键停步，反向移动看转身。<a href="#town">查看城镇操作</a></p>
+<p><a href="../art/swordsman/2026-12-25/motion-v06/index.html">回看已通过的单手持剑慢走、跑步、拔刀斩和大拔刀</a>。小拔刀的 A「缓收」与 B「定势」均可回看，正式版尚未指定，游戏时钟不变。</p>
+<div class="grid moves">
+<figure><a class="art" href="../art/swordsman/2026-12-25/motion-v06/walk/real.gif"><img alt="单手持剑慢走" src="../art/swordsman/2026-12-25/motion-v06/walk/real.gif"></a><figcaption><b>慢走</b>剑尖斜垂</figcaption></figure>
+<figure><a class="art" href="../art/swordsman/2026-12-25/motion-v06/run/real.gif"><img alt="单手持剑跑步" src="../art/swordsman/2026-12-25/motion-v06/run/real.gif"></a><figcaption><b>跑步</b>前倾带剑</figcaption></figure>
+<figure><a class="art" href="../art/swordsman/2026-12-25/motion-v06/draw/snap/real.gif"><img alt="拔刀斩 B 快速入架后蓄力" src="../art/swordsman/2026-12-25/motion-v06/draw/snap/real.gif"></a><figcaption><b>拔刀斩 · 图示 B</b><a href="../art/swordsman/2026-12-25/motion-v06/draw/real.gif">A 缓收</a>　<a href="../art/swordsman/2026-12-25/motion-v06/draw/snap/real.gif">B 定势</a></figcaption></figure>
+<figure><a class="art" href="../art/swordsman/2026-12-25/motion-v06/grand/real.gif"><img alt="大拔刀蓄力横扫" src="../art/swordsman/2026-12-25/motion-v06/grand/real.gif"></a><figcaption><b>大拔刀</b>腰肩再蓄力</figcaption></figure>
+</div>
+<details id="b1" style="margin-top:14px"><summary style="cursor:pointer;color:var(--ice)">B1 鬓角 · 已通过　／　耳前收短 6 像素，展开对照 B 与 B1</summary><a class="art" href="../art/swordsman/2026-12-25/H7/v02/B1/review/compare.png"><img alt="剑士鬓角修改前后" src="../art/swordsman/2026-12-25/H7/v02/B1/review/compare.png"></a></details>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ice)">旧稿对照 · 原行走、横斩、破势与回风守</summary>
+<p>剑士 B 方向与横斩 v05 已通过。<a href="../art/swordsman/2026-12-25/B1-recovery/progress.md">旧版动作记录</a></p>
+<div class="grid moves">
+<figure><a class="art" href="../art/swordsman/2026-12-25/B1-recovery/H4/real.apng"><img alt="侧身行走原速" src="../art/swordsman/2026-12-25/B1-recovery/H4/real.apng"></a><figcaption><b>行走</b>支撑脚落地　<a href="../art/swordsman/2026-12-25/B1-recovery/H4/slow.apng">慢放</a></figcaption></figure>
+<figure><a class="art" href="../art/swordsman/2026-12-25/B1-recovery/H7/hit.apng"><img alt="双手横斩" src="../art/swordsman/2026-12-25/B1-recovery/H7/hit.apng"></a><figcaption><b>横斩</b>右腰收剑　<a href="../art/swordsman/2026-12-25/B1-recovery/H7/hit-slow.apng">慢放</a></figcaption></figure>
+<figure><a class="art" href="../art/swordsman/2026-12-25/B1-f1-review/hit.apng"><img alt="破势命中与刀光停顿" src="../art/swordsman/2026-12-25/B1-f1-review/hit.apng"></a><figcaption><b>破势</b>刀光同步　<a href="../art/swordsman/2026-12-25/B1-f1-review/compare.png">修补前后</a></figcaption></figure>
+<figure><a class="art" href="../art/swordsman/2026-12-25/H10/clean-b/real.gif"><img alt="回风守格挡动作" src="../art/swordsman/2026-12-25/H10/clean-b/real.gif"></a><figcaption><b>回风守</b>格挡回正　<a href="../art/swordsman/2026-12-25/H10/clean-b/left-right-slow.gif">双向慢放</a></figcaption></figure>
+</div></details></section>
+<section id="outfit"><div class="row"><h2>换装 H11 · 阔袖与宽脊剑效果已通过</h2><div class="row"><a href="../art/swordsman/2026-12-25/H11/walk.gif">旧版行走对照</a><a href="../art/swordsman/2026-12-25/H11/slash-hit.apng">横斩命中</a></div></div>
+<p>浏览器演示：<a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/index.html">在镇里试穿四种搭配</a>：按 <kbd>Q</kbd> 换袖、<kbd>E</kbd> 换剑，再按一次还原。也可点画面下方的按钮。<a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/views/08-run.png">跑步截图</a> · <a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/views/09-turn.png">转身截图</a></p>
+<figure><a class="art" href="../art/swordsman/2026-12-25/H11/overview.png"><img loading="lazy" src="../art/swordsman/2026-12-25/H11/overview.png" alt="原装、换袖、换剑和两件同换，比较行走、横斩、回风守与城镇比例"></a><figcaption>从左至右为原装、只换袖、只换剑和两件同换。末行按旧版城镇的 0.44 倍比例合成，供对照换装效果。</figcaption></figure></section>
+<section id="fx"><div class="row"><h2>四招特效 · 视觉样片已通过</h2><a href="../art/production-v1/fx-four-review/index.html">对照空挥与全中，切换底色 →</a></div>
+<p>已确认轮廓、亮度和节奏。人物、数值与实机联调不在本次范围内。</p>
+<div class="grid moves">
+<figure><a class="art" href="../art/production-v1/fx-four-review/F5-whirlwind/hit.png"><img loading="lazy" alt="旋风双击" src="../art/production-v1/fx-four-review/F5-whirlwind/hit.png"></a><figcaption><b>旋风</b>双击 · 690 ms</figcaption></figure>
+<figure><a class="art" href="../art/production-v1/fx-four-review/F6-parry/hit.png"><img loading="lazy" alt="招架" src="../art/production-v1/fx-four-review/F6-parry/hit.png"></a><figcaption><b>招架</b>反击 · 345 ms</figcaption></figure>
+<figure><a class="art" href="../art/production-v1/fx-four-review/F7-skyfall/hit.png"><img loading="lazy" alt="天落" src="../art/production-v1/fx-four-review/F7-skyfall/hit.png"></a><figcaption><b>天落</b>落击 · 845 ms</figcaption></figure>
+<figure><a class="art" href="../art/production-v1/fx-four-review/F8-edge-storm/hit.png"><img loading="lazy" alt="刃风三击" src="../art/production-v1/fx-four-review/F8-edge-storm/hit.png"></a><figcaption><b>刃风</b>三击 · 955 ms</figcaption></figure>
+</div><p class="details">离线透明动画，时长含全中顿帧。浏览器短帧播放可能有偏差，精确节拍见<a href="../art/production-v1/fx-four-review/progress.md">时序记录</a>。</p></section>
+<section id="town"><div class="row"><h2>铃庭环街 · A 案多屏布局 v02 已通过</h2><a class="cta" href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/index.html">从南门出发 · 离线试玩 →</a></div>
+<p>多屏铃庭环街已加入<a href="#play">M4 独立 Windows 试玩版</a>。在游戏里点右上角按钮切换跑步或查看街区图，到仓库换外观；修桥或修钟时，需下移选中「确认修复」。</p>
+<p>上方「从南门出发」打开的是<strong>浏览器独立演示</strong>。全镇 1536×864，640×360 视窗跟随剑士移动。演示可逛九处地标，刷新即重置。</p>
+<p>演示操作：方向键行走，按住 <kbd>Shift</kbd> 跑步，<kbd>Q</kbd> 换袖，<kbd>E</kbd> 换剑。按 <kbd>M</kbd> 开关<a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/views/02-map.png">街图</a>，<kbd>L</kbd> 切换镇口与<a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/views/06-lamps.png">全街灯景预览</a>。</p>
+<p>靠近地标按 <kbd>Z</kbd> 查看。西边的<a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/views/04-bridge.png">断桥</a>和东北的<a href="../art/maps/dusk-town-rework-v1/production-a/stroll-v02/views/07-clock.png">钟楼</a>只能修一处：再按 <kbd>Z</kbd> 确认修复，或按 <kbd>Esc</kbd> 取消。</p>
+<p class="details">只看地图可打开<a href="../art/maps/dusk-town-rework-v1/production-a/camera-v02/index.html">九站自动游览</a>：拖动地图或点站名直达，按 <kbd>空格</kbd> 播放或暂停。</p>
+<figure><a class="art" href="../art/maps/dusk-town-rework-v1/production-a/districts-v02/world.png"><img loading="lazy" src="../art/maps/dusk-town-rework-v1/production-a/districts-v02/world.png" alt="多屏铃庭环街全景：圆庭与主街连接西岸断桥、东钟楼和南门"></a>
+<figcaption><b>全镇原图 · 点图放大</b>沿用已选 A 案的圆庭和主街，拉开建筑间距，增添荷塘、花车和南门双旗。城镇大小、街区间距和装饰方案已确认。
+<div class="row"><a href="../art/maps/dusk-town-rework-v1/production-a/camera-v02/stations.png">九站原尺寸对照</a><a href="../art/maps/dusk-town-rework-v1/production-a/camera-v02/tour.gif">环线动图 · 20 秒，15.2 MB</a><a href="#gate">旧版南门提示 · 待定 ↓</a></div></figcaption></figure>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ice)">历史对照 · 两张单幅旧稿均未获选</summary>
+<div class="grid">
+<figure><a class="art" href="../art/maps/dusk-town-rework-v1/production-a/roomier-v01/town-2x.png"><img loading="lazy" src="../art/maps/dusk-town-rework-v1/production-a/roomier-v01/town-2x.png" alt="扩镇稿一：圆庭铜嵌铺石、花车与两处休息角"></a><figcaption><b>① 花车与休息角</b>重排河湾与街区，圆庭外圈增加铜嵌铺石。<a href="../art/maps/dusk-town-rework-v1/production-a/roomier-v01/town.png">原生 768 × 432</a></figcaption></figure>
+<figure><a class="art" href="../art/maps/dusk-town-rework-v1/production-a/iterations/roomier-v1/town_roomier_1280x720.png"><img loading="lazy" src="../art/maps/dusk-town-rework-v1/production-a/iterations/roomier-v1/town_roomier_1280x720.png" alt="扩镇稿二：拉开街区间距、增加临河长椅和花木"></a><figcaption><b>② 宽街与临河长椅</b>拉开建筑间距，在空地增添路灯、花木和长椅。预览 1280 × 720。</figcaption></figure>
+</div></details></section>
+<section id="gate"><div class="row"><h2>旧版南门提示 · 待定</h2><a href="../art/maps/dusk-town-rework-v1/production-a/hud-review/progress.md">画面复查记录</a></div>
+<p>以下为扩镇前的地图和界面实拍，供单独确认提示框位置。多屏游览中未加入这项提示。</p>
+<div class="grid"><figure><a class="art" href="../art/maps/dusk-town-rework-v1/production-a/assembly/town_preview_1280x720.png"><img loading="lazy" src="../art/maps/dusk-town-rework-v1/production-a/assembly/town_preview_1280x720.png" alt="扩镇前铃庭环街全景"></a><figcaption><b>A 案 · 扩镇前全景</b>圆形广场与主街。点图查看原尺寸。</figcaption></figure>
+<figure><a class="art" href="../art/maps/dusk-town-rework-v1/production-a/hud-visible/captures/1280x720/town.png"><img loading="lazy" src="../art/maps/dusk-town-rework-v1/production-a/hud-visible/captures/1280x720/town.png" alt="旧版城镇 HUD 实拍"></a><figcaption><b>城镇隔离播放器 · 旧版 HUD 实拍</b><a href="../art/maps/dusk-town-rework-v1/production-a/hud-visible/captures/640x360/town.png">640 × 360</a>　<a href="../art/maps/dusk-town-rework-v1/production-a/hud-visible/captures/1280x720/gate34.png">南门提示</a>　<a href="../art/maps/dusk-town-rework-v1/production-a/hud-visible/captures/1280x720/workshop.png">工坊</a></figcaption></figure></div>
+<figure style="margin-top:14px"><a class="art" href="../art/maps/dusk-town-rework-v1/production-a/hud-review/gate.png"><img loading="lazy" src="../art/maps/dusk-town-rework-v1/production-a/hud-review/gate.png" alt="南门提示从脚下移到头顶，离开范围后隐藏，两档分辨率对照"></a><figcaption><b>南门 · 同一路段的四个位置</b>两档截图中，提示框与人物最近相隔 5 / 9 像素。<a href="../art/maps/dusk-town-rework-v1/production-a/hud-review/index.html">查看全部 29 组实拍对照</a>。道场、裂墙、工坊另有<a href="../art/maps/dusk-town-rework-v1/production-a/hud-copy/progress.md">换行修订稿</a>，尚未重拍。</figcaption></figure></section>
+<section id="rules"><div class="row"><h2>成长与结算 · 试玩与独立实验</h2><a href="m4/balance-review/README.md">数值联审</a></div><div class="grid">
+<article id="practice"><small>本版试玩 · 51–60 级</small><h3>第三章首领前的舟册练习</h3><p>通过「潮眼」并交完舟册后、首次打赢「逆潮闸心」前，按 <kbd>↓</kbd> 选「舟册练习」，再按 <kbd>Z</kbd>。也可直接出战。</p><p>按 <kbd>F</kbd> 练旋风双扫；练反击时先按 <kbd>D</kbd> 完美格挡，再按 <kbd>G</kbd>。每轮 2.5 秒，按 <kbd>R</kbd> 重练，不发奖励。</p><a href="m4/growth-choice/report.json">查看独立模拟结果</a></article>
+<article><small>120 Hz</small><h3>首层切房时间</h3><p>原版第 103 刻切房，约 858.3 毫秒。隔离修正后第 102 刻切房，正好 <strong>850 毫秒</strong>。测试覆盖直接结算、读档恢复、满包和写入失败。</p><a href="../art/production-v1/F4/room-timing/progress.md">查看测试记录</a></article>
+</div></section>
+<section><div class="grid"><article><small>桥路与钟路</small><h3>补一块木料能多试一次强化</h3><p>48 条模拟旅程组成 24 对。首次冲 +2 失败的 6 对，补木后全都能再试，其中 4 对成功、2 对仍失败。定向种子只检验材料是否够用。</p><a href="m4/shortcut-upgrade/progress.md">强化实扣记录</a></article>
+<article id="routes"><small>本版试玩 · 首章三线</small><h3>走山道、修桥或修钟</h3><p>交完巡山记录后，首项继续走普通山道。也可用 1 根暮铃铜丝绳修桥走哨塔侧路，或修钟走钟楼旧门。两处只能修一处。钟路遇到守门人，等它预警或出招时按 <kbd>Z</kbd> 敲钟打断，每场一次。</p><p>主线共 16 房。第四章首领战后完成交付，再挑战 90 级试炼。通关按 <kbd>Z</kbd> 保存结局。</p><a href="m4/growth-choice/progress.md">独立演练说明</a></article></div></section>
+<details style="margin-top:20px"><summary style="cursor:pointer;color:var(--ice)">策划参考 · 城镇往返与事件线索</summary><p>出发前标明缺少的材料，回镇后让修复过的地标直接显示变化，事件簿记录新路线。<a href="m4/video-review-6/comparison.md">六集对照与分集时间码</a>区分了画面证据、讲解和本作的设计取舍。</p></details>
+<footer>离线送审 · 原速图可单独打开<a href="review-b1.html">上一版验收页</a><a href="#top">回到顶部 ↑</a></footer>
+</main></html>

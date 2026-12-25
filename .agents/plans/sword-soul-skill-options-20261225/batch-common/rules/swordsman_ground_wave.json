@@ -1,0 +1,65 @@
+{
+  "skillId": "swordsman_ground_wave",
+  "name": "地裂·波动剑",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "cast",
+      "anim": "lab_ground_wave_cast",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "launch",
+      "anim": "lab_ground_wave_launch",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "recover",
+      "anim": "lab_ground_wave_recover",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "projectile",
+      "at": 0.35,
+      "ref": "wave_runner"
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面朝向施放",
+    "离手后沿地前行，遇墙销毁，单目标仅命中一次；无本体命中框。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "skillId": "swordsman_flow_leap",
+  "name": "流心·跃",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "crouch",
+      "anim": "flow_leap_crouch",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 2,
+      "id": "leap",
+      "anim": "flow_leap_leap",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 3,
+      "id": "descend",
+      "anim": "flow_leap_descend",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 4,
+      "id": "recovery",
+      "anim": "flow_leap_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 100
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "sfx",
+      "ref": "blade.skill.windup.swordsman_flow_leap"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "lunge",
+      "ref": "flow_leap_leap"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "at": 0.8,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_flow_leap"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "active": true,
+      "at": 0.8,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_flow_leap"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 4,
+      "active": true,
+      "at": 0.8,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 74,
+      "sizeH": 60,
+      "offsetX": 39,
+      "offsetY": -46,
+      "damage": 0,
+      "hitstopMs": 55
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "batch-flow-mid/candidates.csv",
+    "batch-flow-mid/timelines.csv",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "节奏占位；伤害为零，未定消耗和冷却。",
+    "动作名仅表示时长，位移与声光仅为候选钩子。"
+  ]
+}

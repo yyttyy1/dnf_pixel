@@ -1,0 +1,350 @@
+{
+  "frames": [
+    {
+      "filename": "parry-0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 0,
+      "segment": "draw",
+      "event": null,
+      "hitSource": null
+    },
+    {
+      "filename": "parry-1",
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 20,
+      "segment": "draw",
+      "event": null,
+      "hitSource": null
+    },
+    {
+      "filename": "parry-2",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 15,
+      "activeMs": 40,
+      "segment": "draw",
+      "event": null,
+      "hitSource": null
+    },
+    {
+      "filename": "parry-3",
+      "frame": {
+        "x": 480,
+        "y": 0,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 15,
+      "activeMs": 55,
+      "segment": "draw",
+      "event": null,
+      "hitSource": null
+    },
+    {
+      "filename": "parry-4",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 15,
+      "activeMs": 70,
+      "segment": "riposte",
+      "event": null,
+      "hitSource": null
+    },
+    {
+      "filename": "parry-5",
+      "frame": {
+        "x": 800,
+        "y": 0,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 15,
+      "activeMs": 85,
+      "segment": "riposte",
+      "event": null,
+      "hitSource": null
+    },
+    {
+      "filename": "parry-6",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 100,
+      "segment": "riposte",
+      "event": 1,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-7",
+      "frame": {
+        "x": 160,
+        "y": 128,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 120,
+      "segment": "riposte",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-8",
+      "frame": {
+        "x": 320,
+        "y": 128,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 15,
+      "activeMs": 140,
+      "segment": "riposte",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-9",
+      "frame": {
+        "x": 480,
+        "y": 128,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 15,
+      "activeMs": 155,
+      "segment": "riposte",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-10",
+      "frame": {
+        "x": 640,
+        "y": 128,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 170,
+      "segment": "recovery",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-11",
+      "frame": {
+        "x": 800,
+        "y": 128,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 190,
+      "segment": "recovery",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-12",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 22,
+      "activeMs": 210,
+      "segment": "recovery",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-13",
+      "frame": {
+        "x": 160,
+        "y": 256,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 26,
+      "activeMs": 232,
+      "segment": "recovery",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-14",
+      "frame": {
+        "x": 320,
+        "y": 256,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 22,
+      "activeMs": 258,
+      "segment": "recovery",
+      "event": null,
+      "hitSource": 1
+    },
+    {
+      "filename": "parry-15",
+      "frame": {
+        "x": 480,
+        "y": 256,
+        "w": 160,
+        "h": 128
+      },
+      "duration": 20,
+      "activeMs": 280,
+      "segment": "recovery",
+      "event": null,
+      "hitSource": 1
+    }
+  ],
+  "meta": {
+    "image": "atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 960,
+      "h": 384
+    },
+    "scale": "1",
+    "pixelfx": {
+      "id": "swordsman_parry",
+      "name": "折光 · 招架",
+      "frames": 16,
+      "frameSize": [
+        160,
+        128
+      ],
+      "pivot": [
+        42,
+        105
+      ],
+      "columns": 6,
+      "loop": false,
+      "fps": null,
+      "variableFrameMs": true
+    }
+  },
+  "skillId": "swordsman_parry",
+  "name": "招架",
+  "source": "source/parry.mjs",
+  "status": "review",
+  "direction": "正面精准挡、回风守完整结束后 [0,300) 有效 ms 内手动发动，100 ms 只有一次短刺。",
+  "ppu": 32,
+  "palette": [
+    "#152d52",
+    "#295692",
+    "#2685bf",
+    "#49c4ec",
+    "#9eebff",
+    "#e0f8ff",
+    "#ffffff"
+  ],
+  "pivot": [
+    42,
+    105
+  ],
+  "frameSize": [
+    160,
+    128
+  ],
+  "segments": [
+    {
+      "id": "draw",
+      "atMs": 0,
+      "duration": 70,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "riposte",
+      "atMs": 70,
+      "duration": 100,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "recovery",
+      "atMs": 170,
+      "duration": 130,
+      "carrier": "actor",
+      "cancelWindow": 0
+    }
+  ],
+  "events": [
+    {
+      "at": 0.3,
+      "type": "hitbox",
+      "active": true,
+      "shape": "rect",
+      "size": [
+        84,
+        52
+      ],
+      "offset": [
+        38,
+        -29
+      ],
+      "damage": 16,
+      "hitstopMs": 45,
+      "activeMs": 100,
+      "wallMsIfAllHit": 100
+    }
+  ],
+  "activeMs": 300,
+  "allHitMs": 345,
+  "samples": [
+    40,
+    85,
+    100,
+    140,
+    210
+  ],
+  "layers": {
+    "back": "layers/back.png",
+    "front": "layers/front.png",
+    "hit": "layers/hit.png"
+  },
+  "placement": {
+    "anchor": "actor foot root",
+    "coords": "px; +x right, +y down; left: reflect around foot root",
+    "unityPivot": [
+      0.2625,
+      0.1796875
+    ],
+    "direction": "Facing at each event; hold that facing throughout its stop",
+    "onInterrupted": "drop all layers and remaining events immediately",
+    "onHit": "freeze current frame for absolute hitstopMs; hit.png only for the last confirmed event",
+    "onMiss": "skip hit.png and freeze; atlas.png is back + front only",
+    "guardWindowMs": [
+      0,
+      300
+    ]
+  }
+}

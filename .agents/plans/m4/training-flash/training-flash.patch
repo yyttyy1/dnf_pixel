@@ -1,0 +1,31 @@
+diff --git a/Assets/Scripts/Training/TrainingHud.cs b/Assets/Scripts/Training/TrainingHud.cs
+--- a/Assets/Scripts/Training/TrainingHud.cs
++++ b/Assets/Scripts/Training/TrainingHud.cs
+@@ -156,7 +156,8 @@ namespace DnfPixel.Training
+             resumeKeyBinding.text = router.KeyLabel(InputActionId.Pause);
+             resultRetryKeyBinding.text = router.KeyLabel(InputActionId.Retry);
+ 
+-            for (int i = 0; i < targets.Length; i++) targets[i].Draw(i < room.Targets.Length ? room.Targets[i] : null);
++            for (int i = 0; i < targets.Length; i++)
++                targets[i].Draw(i < room.Targets.Length ? room.Targets[i] : null, room.Phase == RoomPhase.Fighting);
+             for (int i = 0; i < hearts.Length; i++) hearts[i].SetActive(i < room.Hearts);
+             int seconds = (int)(room.ElapsedMs / 1000);
+             if (lastSecond != seconds)
+@@ -209,7 +210,7 @@ namespace DnfPixel.Training
+                 shadow.effectDistance = new Vector2(0, -2);
+             }
+ 
+-            public void Draw(TrainingTarget target)
++            public void Draw(TrainingTarget target, bool fighting)
+             {
+                 bool alive = target != null && target.Health > 0;
+                 bar.gameObject.SetActive(alive);
+@@ -218,7 +219,7 @@ namespace DnfPixel.Training
+                     bar.anchoredPosition = new Vector2(target.X - 38, 105 - target.Y);
+                     health.sizeDelta = new Vector2(72 * target.Health / target.MaxHealth, 6);
+                 }
+-                bool show = target != null && target.FlashMs > 0;
++                bool show = fighting && target != null && target.FlashMs > 0;
+                 damage.gameObject.SetActive(show);
+                 if (!show) return;
+                 if (target.Damage != lastDamage)

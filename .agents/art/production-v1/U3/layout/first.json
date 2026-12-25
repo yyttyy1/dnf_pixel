@@ -1,0 +1,370 @@
+{
+  "id": "first",
+  "title": "一层首通 · 自动过房",
+  "preview": "preview/first.png",
+  "layers": {
+    "base": "layers/base-2e956947c210.png",
+    "border": "layers/border-237ac9f68604.png",
+    "state": "layers/state-774258723ef6.png",
+    "icons": "layers/icons-1dee0ecee931.png"
+  },
+  "nineSlice": [
+    [
+      "panel",
+      228,
+      116,
+      824,
+      216
+    ],
+    [
+      "well",
+      256,
+      208,
+      248,
+      96
+    ],
+    [
+      "well",
+      516,
+      208,
+      248,
+      96
+    ],
+    [
+      "well",
+      776,
+      208,
+      248,
+      96
+    ]
+  ],
+  "icons": [
+    {
+      "key": "iron_ore",
+      "frame": "frame_common",
+      "xy": [
+        268,
+        224
+      ]
+    },
+    {
+      "key": "bell_cord",
+      "frame": "frame_rare",
+      "xy": [
+        528,
+        224
+      ]
+    },
+    {
+      "key": "windstep_boots",
+      "frame": "frame_common",
+      "xy": [
+        788,
+        224
+      ]
+    }
+  ],
+  "targets": {},
+  "type": [
+    {
+      "text": "巡山偶教学 · 首通",
+      "box": [
+        256,
+        144,
+        568,
+        188
+      ],
+      "ink": [
+        256,
+        155,
+        434,
+        178
+      ],
+      "units": [
+        256,
+        144,
+        312,
+        44
+      ],
+      "type": "heading",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "经验 +60",
+      "box": [
+        570,
+        144,
+        782,
+        188
+      ],
+      "ink": [
+        706,
+        157,
+        782,
+        175
+      ],
+      "units": [
+        570,
+        144,
+        212,
+        44
+      ],
+      "type": "body",
+      "fill": "success",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "Lv.1  →  Lv.2",
+      "box": [
+        800,
+        144,
+        1024,
+        188
+      ],
+      "ink": [
+        884,
+        157,
+        1024,
+        174
+      ],
+      "units": [
+        800,
+        144,
+        224,
+        44
+      ],
+      "type": "heading",
+      "fill": "aqua",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "保底",
+      "box": [
+        344,
+        224,
+        492,
+        252
+      ],
+      "ink": [
+        344,
+        230,
+        376,
+        245
+      ],
+      "units": [
+        344,
+        224,
+        148,
+        28
+      ],
+      "type": "small",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "暮铁矿石",
+      "box": [
+        344,
+        254,
+        448,
+        282
+      ],
+      "ink": [
+        344,
+        259,
+        416,
+        277
+      ],
+      "units": [
+        344,
+        254,
+        104,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×3",
+      "box": [
+        452,
+        254,
+        488,
+        282
+      ],
+      "ink": [
+        464,
+        260,
+        488,
+        274
+      ],
+      "units": [
+        452,
+        254,
+        36,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "保底",
+      "box": [
+        604,
+        224,
+        752,
+        252
+      ],
+      "ink": [
+        604,
+        230,
+        636,
+        245
+      ],
+      "units": [
+        604,
+        224,
+        148,
+        28
+      ],
+      "type": "small",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "暮铃铜丝绳",
+      "box": [
+        604,
+        254,
+        708,
+        282
+      ],
+      "ink": [
+        604,
+        259,
+        694,
+        277
+      ],
+      "units": [
+        604,
+        254,
+        104,
+        28
+      ],
+      "type": "body",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×1",
+      "box": [
+        712,
+        254,
+        748,
+        282
+      ],
+      "ink": [
+        724,
+        260,
+        748,
+        274
+      ],
+      "units": [
+        712,
+        254,
+        36,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "随机掉落",
+      "box": [
+        864,
+        224,
+        1012,
+        252
+      ],
+      "ink": [
+        864,
+        230,
+        928,
+        246
+      ],
+      "units": [
+        864,
+        224,
+        148,
+        28
+      ],
+      "type": "small",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "轻履",
+      "box": [
+        864,
+        254,
+        968,
+        282
+      ],
+      "ink": [
+        864,
+        259,
+        900,
+        277
+      ],
+      "units": [
+        864,
+        254,
+        104,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×1",
+      "box": [
+        972,
+        254,
+        1008,
+        282
+      ],
+      "ink": [
+        984,
+        260,
+        1008,
+        274
+      ],
+      "units": [
+        972,
+        254,
+        36,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    }
+  ]
+}

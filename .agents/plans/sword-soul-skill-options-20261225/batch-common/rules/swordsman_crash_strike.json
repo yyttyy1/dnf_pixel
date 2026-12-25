@@ -1,0 +1,96 @@
+{
+  "skillId": "swordsman_crash_strike",
+  "name": "崩山击",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "leap",
+      "anim": "lab_crash_strike_leap",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "descend",
+      "anim": "lab_crash_strike_descend",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "impact",
+      "anim": "lab_crash_strike_impact",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "brace",
+      "anim": "lab_crash_strike_brace",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "type": "lunge",
+      "at": 0.2,
+      "ref": "forward_44"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "type": "vfx",
+      "at": 0.12,
+      "ref": "stone_dust"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.12,
+      "shape": "circle",
+      "offsetX": 12,
+      "offsetY": -9,
+      "sizeW": 116,
+      "sizeH": 116,
+      "damage": 0,
+      "hitstopMs": 46
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面按下起跳",
+    "朝前跃起后下砸，确认着地再发冲击；不可击退只记命中。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

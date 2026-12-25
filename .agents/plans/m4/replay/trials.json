@@ -1,0 +1,51 @@
+{
+  "seed": 20261225,
+  "rooms": [
+    {
+      "layer": 1, "preset": "build_a", "expect": "RoomCleared",
+      "inputs": [
+        {"ticks":123, "x":1},
+        {"ticks":80, "press":"Break"},
+        {"ticks":60, "press":"BasicAttack"},
+        {"ticks":60, "press":"BasicAttack"},
+        {"ticks":60, "press":"BasicAttack"},
+        {"ticks":71, "press":"BasicAttack"}
+      ]
+    },
+    {
+      "layer": 2, "preset": "build_a", "expect": "RoomCleared",
+      "inputs": [
+        {"ticks":245, "x":1},
+        {"ticks":85, "press":"Break"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":76, "press":"BasicAttack"},
+        {"ticks":50, "x":-1, "y":1},
+        {"ticks":65, "x":-1},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":40, "press":"BasicAttack"},
+        {"ticks":70, "press":"Chase"},
+        {"ticks":18, "x":-1, "y":-1},
+        {"ticks":71, "press":"BasicAttack"}
+      ]
+    },
+    {
+      "layer": 3, "preset": "build_b", "craftWeapon": "tempered_blade", "expect": "Completed",
+      "inputs": [
+        {"ticks":134, "x":1},
+        {"ticks":80, "press":"Break"},
+        {"ticks":1, "x":-1},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":61, "press":"BasicAttack"},
+        {"ticks":90, "press":"BasicAttack"},
+        {"ticks":70, "x":1},
+        {"ticks":174, "press":"BasicAttack"}
+      ]
+    }
+  ]
+}

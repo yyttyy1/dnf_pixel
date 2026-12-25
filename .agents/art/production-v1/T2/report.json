@@ -1,0 +1,3014 @@
+{
+  "summary": {
+    "regressions": 0,
+    "existing": 41,
+    "draft": 12,
+    "reviewGroups": 7,
+    "images": 73,
+    "duplicateGroups": 6,
+    "missingFrames": {
+      "existing": 16,
+      "draft": 12,
+      "regression": 0
+    }
+  },
+  "baseline": "2026-12-25 ffbfc53 + skill-drafts",
+  "samples": {
+    "good": [],
+    "bad": [
+      {
+        "level": "regression",
+        "code": "EDGE",
+        "key": ".agents/art/production-v1/T1/samples/bad/frames/swordsman_walk_0.png",
+        "detail": [
+          40,
+          38,
+          128,
+          116
+        ]
+      }
+    ],
+    "missing": [
+      {
+        "level": "regression",
+        "code": "MISSING_PNG",
+        "key": ".agents/art/production-v1/T1/samples/good/frames/missing.png",
+        "detail": null
+      }
+    ],
+    "case": [
+      {
+        "level": "regression",
+        "code": "CASE_MISMATCH",
+        "key": ".agents/art/production-v1/T1/samples/good/Frames/swordsman_walk_1.png",
+        "detail": [
+          "frames"
+        ]
+      }
+    ],
+    "duplicate": [
+      {
+        "level": "regression",
+        "code": "DUPLICATE_ID",
+        "key": ".agents/art/production-v1/T1/samples/good",
+        "detail": [
+          "swordsman_walk_1",
+          "swordsman_walk_1"
+        ]
+      }
+    ],
+    "license": [
+      {
+        "level": "regression",
+        "code": "SOURCE_OR_LICENSE",
+        "key": ".agents/art/production-v1/T1/samples/good",
+        "detail": null
+      }
+    ]
+  },
+  "runtime": {
+    "idle": [
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png"
+    ],
+    "combatFallback": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+    "unusedEnemyParameter": "Assets/Art/Training/TrainingDummy.png"
+  },
+  "town": [
+    {
+      "state": null,
+      "enabled": null,
+      "field": "townBase",
+      "scene": "Assets/Art/World/DuskTown/town_base.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_base.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "bridge_open",
+      "enabled": "World.Facility(\"town.bridge\") == \"repaired\"",
+      "field": "bridgeOpen",
+      "scene": "Assets/Art/World/DuskTown/town_bridge_open.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_bridge_open.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "clock_stopped",
+      "enabled": "!clockOn",
+      "field": "clockStopped",
+      "scene": "Assets/Art/World/DuskTown/town_clock_stopped.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_clock_stopped.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "clock_ringing",
+      "enabled": "clockOn",
+      "field": "clockRinging",
+      "scene": "Assets/Art/World/DuskTown/town_clock_ringing.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_clock_ringing.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "lamp_gate",
+      "enabled": "gate",
+      "field": "lampGateOn",
+      "scene": "Assets/Art/World/DuskTown/town_lamp_gate_on.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamp_gate_on.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "lamps_all",
+      "enabled": "all",
+      "field": "lampsAllOn",
+      "scene": "Assets/Art/World/DuskTown/town_lamps_all_on.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamps_all_on.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "inn_open",
+      "enabled": "World.Facility(\"town.inn\") == \"open\"",
+      "field": "innOpen",
+      "scene": "Assets/Art/World/DuskTown/town_inn_open.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_inn_open.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": "lamplighter",
+      "enabled": "World.Facility(\"town.lamplighter\") == \"rescued\"",
+      "field": "lamplighterRescued",
+      "scene": "Assets/Art/World/DuskTown/town_lamplighter_rescued.png",
+      "candidate": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamplighter_rescued.png",
+      "status": "review-only",
+      "samePixels": false
+    },
+    {
+      "state": null,
+      "enabled": null,
+      "field": "battleMountain",
+      "scene": "Assets/Art/World/DuskTown/battle_mountain.png"
+    },
+    {
+      "state": null,
+      "enabled": null,
+      "field": "battleTower",
+      "scene": "Assets/Art/World/DuskTown/battle_tower.png"
+    }
+  ],
+  "m4": {
+    "checks": 32,
+    "passed": 25,
+    "blockers": 0,
+    "dependencies": 7,
+    "unverifiedDependencies": 3
+  },
+  "node": {
+    "live": {
+      "checked": true,
+      "issues": [
+        {
+          "severity": "info",
+          "code": "NA",
+          "file": "Quest.csv",
+          "line": 0,
+          "field": "",
+          "message": "尚无任务/奖励表，本次未检验任务"
+        },
+        {
+          "severity": "info",
+          "code": "NA",
+          "file": "Reward.csv",
+          "line": 0,
+          "field": "",
+          "message": "尚无任务/奖励表，本次未检验任务"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 3,
+          "field": "Frames",
+          "message": "swordsman_walk_0.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 3,
+          "field": "Frames",
+          "message": "swordsman_walk_1.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 3,
+          "field": "Frames",
+          "message": "swordsman_walk_2.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 3,
+          "field": "Frames",
+          "message": "swordsman_walk_3.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 4,
+          "field": "Frames",
+          "message": "swordsman_atk_windup.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 5,
+          "field": "Frames",
+          "message": "swordsman_atk_strike.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 6,
+          "field": "Frames",
+          "message": "swordsman_atk_recovery.png 缺失"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 7,
+          "field": "Frames",
+          "message": "swordsman_chase_dash.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 8,
+          "field": "Frames",
+          "message": "swordsman_chase_strike.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 9,
+          "field": "Frames",
+          "message": "swordsman_chase_recovery.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 10,
+          "field": "Frames",
+          "message": "swordsman_break_windup.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 11,
+          "field": "Frames",
+          "message": "swordsman_break_strike.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 12,
+          "field": "Frames",
+          "message": "swordsman_break_recovery.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 13,
+          "field": "Frames",
+          "message": "swordsman_guard_perfect.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 14,
+          "field": "Frames",
+          "message": "swordsman_guard_hold.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 15,
+          "field": "Frames",
+          "message": "swordsman_guard_recovery.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "NO_SOURCE",
+          "file": "Item.csv",
+          "line": 5,
+          "field": "Id",
+          "message": "gatebreaker_edge 无新档、有效掉落、可用配方或任务来源"
+        }
+      ],
+      "tables": {
+        "Animation": 14,
+        "Skill": 4,
+        "SkillSegment": 12,
+        "SkillEvent": 3,
+        "Enemy": 3,
+        "EnemyAttack": 5,
+        "CharacterProgression": 10,
+        "Item": 15,
+        "Modifier": 7,
+        "Recipe": 3,
+        "Enhancement": 3,
+        "DungeonRoom": 3,
+        "DropTable": 16,
+        "WorldArea": 3,
+        "WorldInteractable": 9,
+        "WorldRoute": 3,
+        "Quest": "not-applicable",
+        "Reward": "not-applicable"
+      }
+    },
+    "draft": {
+      "checked": true,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 16,
+          "field": "Frames",
+          "message": "swordsman_whirlwind_windup.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 17,
+          "field": "Frames",
+          "message": "swordsman_whirlwind_sweep.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 18,
+          "field": "Frames",
+          "message": "swordsman_whirlwind_recovery.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 19,
+          "field": "Frames",
+          "message": "swordsman_parry_draw.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 20,
+          "field": "Frames",
+          "message": "swordsman_parry_riposte.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 21,
+          "field": "Frames",
+          "message": "swordsman_parry_recovery.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 22,
+          "field": "Frames",
+          "message": "swordsman_skyfall_windup.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 23,
+          "field": "Frames",
+          "message": "swordsman_skyfall_strike.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 24,
+          "field": "Frames",
+          "message": "swordsman_skyfall_recovery.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 25,
+          "field": "Frames",
+          "message": "swordsman_edge_storm_windup.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 26,
+          "field": "Frames",
+          "message": "swordsman_edge_storm_wave.png 缺失（显式占位）"
+        },
+        {
+          "severity": "warning",
+          "code": "FRAME_MISSING",
+          "file": "Animation.csv",
+          "line": 27,
+          "field": "Frames",
+          "message": "swordsman_edge_storm_recovery.png 缺失（显式占位）"
+        }
+      ]
+    }
+  },
+  "research": {
+    ".agents/art/swordsman/2026-12-25/walk-v3": {
+      "action": "walk",
+      "source": "walk-v3/frames.csv + samples.json",
+      "license": "Project original / H4 study"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action": {
+      "action": "swordsman_basic_attack",
+      "source": "H0 188bedc / rig-check.json + preview.py; H3 readback/samples.json",
+      "license": "Project original / H0 study"
+    }
+  },
+  "frames": [
+    {
+      "animation": "idle",
+      "name": "swordsman_idle_0",
+      "placeholder": false,
+      "paths": [
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_0.png"
+      ],
+      "draft": false,
+      "skills": [],
+      "study": [],
+      "runtime": [
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png"
+      ]
+    },
+    {
+      "animation": "idle",
+      "name": "swordsman_idle_1",
+      "placeholder": false,
+      "paths": [
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_1.png"
+      ],
+      "draft": false,
+      "skills": [],
+      "study": [],
+      "runtime": [
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png"
+      ]
+    },
+    {
+      "animation": "idle",
+      "name": "swordsman_idle_2",
+      "placeholder": false,
+      "paths": [
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_2.png"
+      ],
+      "draft": false,
+      "skills": [],
+      "study": [],
+      "runtime": [
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png"
+      ]
+    },
+    {
+      "animation": "idle",
+      "name": "swordsman_idle_3",
+      "placeholder": false,
+      "paths": [
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_3.png"
+      ],
+      "draft": false,
+      "skills": [],
+      "study": [],
+      "runtime": [
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png"
+      ]
+    },
+    {
+      "animation": "walk",
+      "name": "swordsman_walk_0",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_0.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "walk",
+      "name": "swordsman_walk_1",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_1.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "walk",
+      "name": "swordsman_walk_2",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_2.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "walk",
+      "name": "swordsman_walk_3",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_3.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "atk_windup",
+      "name": "swordsman_atk_windup",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_basic_attack:windup"
+      ],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/000.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/032.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/056.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/080.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/104.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/128.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/145.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/160.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/176.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/190.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "atk_strike",
+      "name": "swordsman_atk_strike",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_basic_attack:strike"
+      ],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/200.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/210.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/220.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/235.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/249.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/260.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/270.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/285.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/300.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/315.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/328.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "atk_recovery",
+      "name": "swordsman_atk_recovery",
+      "placeholder": false,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_basic_attack:recovery"
+      ],
+      "study": [
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/340.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/368.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/373.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/392.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/420.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/448.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/472.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/490.png"
+      ],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "chase_dash",
+      "name": "swordsman_chase_dash",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_chase:dash"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "chase_strike",
+      "name": "swordsman_chase_strike",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_chase:strike"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "chase_recovery",
+      "name": "swordsman_chase_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_chase:recovery"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "break_windup",
+      "name": "swordsman_break_windup",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_break:windup"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "break_strike",
+      "name": "swordsman_break_strike",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_break:strike"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "break_recovery",
+      "name": "swordsman_break_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_break:recovery"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "guard_perfect",
+      "name": "swordsman_guard_perfect",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_guard:perfect"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "guard_hold",
+      "name": "swordsman_guard_hold",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_guard:guard"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "guard_recovery",
+      "name": "swordsman_guard_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": false,
+      "skills": [
+        "swordsman_guard:recovery"
+      ],
+      "study": [],
+      "runtime": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png"
+    },
+    {
+      "animation": "whirlwind_windup",
+      "name": "swordsman_whirlwind_windup",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_whirlwind:windup"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "whirlwind_sweep",
+      "name": "swordsman_whirlwind_sweep",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_whirlwind:sweep"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "whirlwind_recovery",
+      "name": "swordsman_whirlwind_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_whirlwind:recovery"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "parry_draw",
+      "name": "swordsman_parry_draw",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_parry:draw"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "parry_riposte",
+      "name": "swordsman_parry_riposte",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_parry:riposte"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "parry_recovery",
+      "name": "swordsman_parry_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_parry:recovery"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "skyfall_windup",
+      "name": "swordsman_skyfall_windup",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_skyfall:windup"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "skyfall_strike",
+      "name": "swordsman_skyfall_strike",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_skyfall:strike"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "skyfall_recovery",
+      "name": "swordsman_skyfall_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_skyfall:recovery"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "edge_storm_windup",
+      "name": "swordsman_edge_storm_windup",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_edge_storm:windup"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "edge_storm_wave",
+      "name": "swordsman_edge_storm_wave",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_edge_storm:wave"
+      ],
+      "study": [],
+      "runtime": null
+    },
+    {
+      "animation": "edge_storm_recovery",
+      "name": "swordsman_edge_storm_recovery",
+      "placeholder": true,
+      "paths": [],
+      "draft": true,
+      "skills": [
+        "swordsman_edge_storm:recovery"
+      ],
+      "study": [],
+      "runtime": null
+    }
+  ],
+  "items": [
+    {
+      "id": "worn_sword",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "watchman_blade",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "tempered_blade",
+      "iconCandidates": [],
+      "outputOf": [
+        "tempered_blade"
+      ]
+    },
+    {
+      "id": "gatebreaker_edge",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "scout_jacket",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "ashguard_mail",
+      "iconCandidates": [],
+      "outputOf": [
+        "ashguard_mail"
+      ]
+    },
+    {
+      "id": "windstep_boots",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "reckless_boots",
+      "iconCandidates": [],
+      "outputOf": [
+        "reckless_boots"
+      ]
+    },
+    {
+      "id": "watch_charm",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "echo_charm",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "duelist_charm",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "iron_ore",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "ash_wood",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "gate_shard",
+      "iconCandidates": [],
+      "outputOf": []
+    },
+    {
+      "id": "bell_cord",
+      "iconCandidates": [],
+      "outputOf": []
+    }
+  ],
+  "enemies": [
+    {
+      "id": "watcher_guard",
+      "bodyCandidates": [],
+      "attacks": [
+        {
+          "id": "watcher_charge",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "id": "stone_thrower",
+      "bodyCandidates": [],
+      "attacks": [
+        {
+          "id": "thrower_stone",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "id": "gatekeeper",
+      "bodyCandidates": [],
+      "attacks": [
+        {
+          "id": "gate_charge",
+          "candidates": []
+        },
+        {
+          "id": "gate_slam",
+          "candidates": []
+        },
+        {
+          "id": "gate_wall_charge",
+          "candidates": []
+        }
+      ]
+    }
+  ],
+  "duplicates": [
+    [
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+      "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_0.png"
+    ],
+    [
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+      "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_1.png"
+    ],
+    [
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+      "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_2.png"
+    ],
+    [
+      "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png",
+      "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_3.png"
+    ],
+    [
+      "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_0.png",
+      "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_3.png"
+    ],
+    [
+      "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_1.png",
+      "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_2.png"
+    ]
+  ],
+  "records": [
+    {
+      "record": "Assets/Art/Characters/Swordsman/IdleV2/provenance.json",
+      "license": null,
+      "claim": null,
+      "images": [
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png"
+      ]
+    },
+    {
+      "record": ".agents/art/maps/2026-12-25-dusk-town-m3/provenance.json",
+      "license": null,
+      "claim": "Original project pixel art generated from primitives in make_dusk_town_assets.py; no reference frames, tilesets, layouts, characters or icons were copied.",
+      "images": [
+        "Assets/Art/World/DuskTown/battle_mountain.png",
+        "Assets/Art/World/DuskTown/battle_tower.png",
+        "Assets/Art/World/DuskTown/town_base.png",
+        "Assets/Art/World/DuskTown/town_bridge_open.png",
+        "Assets/Art/World/DuskTown/town_clock_ringing.png",
+        "Assets/Art/World/DuskTown/town_clock_stopped.png",
+        "Assets/Art/World/DuskTown/town_inn_open.png",
+        "Assets/Art/World/DuskTown/town_lamp_gate_on.png",
+        "Assets/Art/World/DuskTown/town_lamplighter_rescued.png",
+        "Assets/Art/World/DuskTown/town_lamps_all_on.png"
+      ]
+    },
+    {
+      "record": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/provenance.json",
+      "license": null,
+      "claim": null,
+      "images": [
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_base.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_bridge_open.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_clock_ringing.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_clock_stopped.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_inn_open.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamp_gate_on.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamplighter_rescued.png",
+        ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamps_all_on.png"
+      ]
+    },
+    {
+      "record": ".agents/art/production-v1/T1/sources.py",
+      "license": "Project original / H4 study",
+      "claim": null,
+      "images": [
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_0.png",
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_1.png",
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_2.png",
+        ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_3.png"
+      ]
+    },
+    {
+      "record": ".agents/art/production-v1/T1/sources.py",
+      "license": "Project original / H0 study",
+      "claim": null,
+      "images": [
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/000.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/032.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/056.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/080.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/104.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/128.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/145.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/160.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/176.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/190.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/200.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/210.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/220.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/235.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/249.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/260.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/270.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/285.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/300.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/315.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/328.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/340.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/368.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/373.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/392.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/420.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/448.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/472.png",
+        ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/490.png"
+      ]
+    },
+    {
+      "record": null,
+      "license": null,
+      "claim": null,
+      "images": [
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_0.png",
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_1.png",
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_2.png",
+        "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_0.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_1.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_2.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_3.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_4.png",
+        "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_5.png",
+        "Assets/Art/Training/DuskDojo.png",
+        "Assets/Art/Training/TrainingDummy.png"
+      ]
+    },
+    {
+      "record": ".agents/art/swordsman/2026-12-22/aseprite-shoulder-idle-v1/provenance.json",
+      "license": null,
+      "claim": null,
+      "images": [
+        "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_0.png",
+        "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_1.png",
+        "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_2.png",
+        "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_3.png"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "level": "existing",
+      "code": "BACKGROUND_ALPHA",
+      "key": "Assets/Art/World/DuskTown/town_base.png",
+      "detail": 189
+    },
+    {
+      "level": "existing",
+      "code": "EDGE",
+      "key": "Assets/Art/Training/TrainingDummy.png",
+      "detail": [
+        1,
+        0,
+        64,
+        88
+      ]
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_walk_0",
+      "detail": 1
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_walk_1",
+      "detail": 1
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_walk_2",
+      "detail": 1
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_walk_3",
+      "detail": 1
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_atk_windup",
+      "detail": 10
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_atk_strike",
+      "detail": 11
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_atk_recovery",
+      "detail": 8
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_chase_dash",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_chase_strike",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_chase_recovery",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_break_windup",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_break_strike",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_break_recovery",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_guard_perfect",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_guard_hold",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_guard_recovery",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_whirlwind_windup",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_whirlwind_sweep",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_whirlwind_recovery",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_parry_draw",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_parry_riposte",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_parry_recovery",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_skyfall_windup",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_skyfall_strike",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_skyfall_recovery",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_edge_storm_windup",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_edge_storm_wave",
+      "detail": 0
+    },
+    {
+      "level": "draft",
+      "code": "FRAME_MISSING",
+      "key": "swordsman_edge_storm_recovery",
+      "detail": 0
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "worn_sword",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "watchman_blade",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "tempered_blade",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "gatebreaker_edge",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "scout_jacket",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "ashguard_mail",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "windstep_boots",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "reckless_boots",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "watch_charm",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "echo_charm",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "duelist_charm",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "iron_ore",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "ash_wood",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "gate_shard",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ITEMS_PNG",
+      "key": "bell_cord",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ENEMIES_PNG",
+      "key": "watcher_guard",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ATTACKS_PNG",
+      "key": "watcher_charge",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ENEMIES_PNG",
+      "key": "stone_thrower",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ATTACKS_PNG",
+      "key": "thrower_stone",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ENEMIES_PNG",
+      "key": "gatekeeper",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ATTACKS_PNG",
+      "key": "gate_charge",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ATTACKS_PNG",
+      "key": "gate_slam",
+      "detail": null
+    },
+    {
+      "level": "existing",
+      "code": "NO_ATTACKS_PNG",
+      "key": "gate_wall_charge",
+      "detail": null
+    },
+    {
+      "level": "review",
+      "code": "NO_LICENSE_FIELD",
+      "key": "Assets/Art/Characters/Swordsman/IdleV2/provenance.json",
+      "detail": 6
+    },
+    {
+      "level": "review",
+      "code": "NO_LICENSE_FIELD",
+      "key": ".agents/art/maps/2026-12-25-dusk-town-m3/provenance.json",
+      "detail": 10
+    },
+    {
+      "level": "review",
+      "code": "NO_LICENSE_FIELD",
+      "key": ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/provenance.json",
+      "detail": 8
+    },
+    {
+      "level": "review",
+      "code": "STUDY_ONLY",
+      "key": ".agents/art/swordsman/2026-12-25/walk-v3",
+      "detail": 4
+    },
+    {
+      "level": "review",
+      "code": "STUDY_ONLY",
+      "key": ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action",
+      "detail": 29
+    },
+    {
+      "level": "review",
+      "code": "NO_LINKED_RECORD",
+      "key": "Assets/Art",
+      "detail": 12
+    },
+    {
+      "level": "review",
+      "code": "NO_LICENSE_FIELD",
+      "key": ".agents/art/swordsman/2026-12-22/aseprite-shoulder-idle-v1/provenance.json",
+      "detail": 4
+    }
+  ],
+  "images": {
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+      "rgba": "a6df6a780670506c33af4c09398238bbc3247287539431f99a9f79255afe0d2f"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_1.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12343,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "671e7c42d4ca0fd81baac7ed1928281259f03c65390bdd5d2cceca0a7a55cf9c",
+      "rgba": "f68ec868976e8856b0ddd1832fe5d1f290cac6621915eaa26f78764ecdb80dd8"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_2.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12377,
+      "bbox": [
+        35,
+        9,
+        92,
+        121
+      ],
+      "sha256": "1e54ec88c9fbd7b6fdf554085ba940f18fd2f3ebc30315d024cc9c3cdda1a978",
+      "rgba": "a0305e5b6df436355e95ec71d0a7282b5b3bd4998f5b01ee566d847c2d2ea121"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_3.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12377,
+      "bbox": [
+        35,
+        9,
+        92,
+        121
+      ],
+      "sha256": "b410b48891ba7328d59f989dff8fb1599d3d047820023129d089007e6bc1153c",
+      "rgba": "a26e4ecdc51aab0c818702d7a32ebc3deefe1e79dbf023fb9056fd76e468499c"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_4.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12377,
+      "bbox": [
+        35,
+        9,
+        92,
+        121
+      ],
+      "sha256": "2dac0acf1d58ea61a6e3a53e3f062b99a0c7845bccf51df82dbe7ad66037b096",
+      "rgba": "653c6d1bba0a01273a8147a492c8364d3d77e34b744cb635227216c0e824c019"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_5.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12378,
+      "bbox": [
+        35,
+        9,
+        92,
+        121
+      ],
+      "sha256": "145e530b727eb83af0212cb0ad1d2139823b6a69ea9ccc6a96afd8c6ca3b8769",
+      "rgba": "7792fea5813470a62df787a41677033e001c569af2269871470acfb1358e54d6"
+    },
+    "Assets/Art/World/DuskTown/town_base.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        180,
+        255
+      ],
+      "nonOpaque": 189,
+      "bbox": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "sha256": "c18dce36e44178deed5196241c89b1582add81d6c823527db30dc87bffe065de",
+      "rgba": "1ef8410e0082f75f7c9ca28d8a4cbeccf08ce91df65dcafe31419887cec067e6"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_base.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        255,
+        255
+      ],
+      "nonOpaque": 0,
+      "bbox": [
+        0,
+        0,
+        640,
+        360
+      ],
+      "sha256": "733492d35911f9f1b95ec0febdfbbeafe4793ae200e2804dd29d83de16baee81",
+      "rgba": "1cb76eff462a514afb1e4ddd386a2638bfb1d092ed15ee66e3e3510c22a128fd"
+    },
+    "Assets/Art/World/DuskTown/town_bridge_open.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229039,
+      "bbox": [
+        67,
+        235,
+        117,
+        263
+      ],
+      "sha256": "0e7a553d37286b9691bb1e5c57d4baa053941d1f234b4c02a197ff108774d524",
+      "rgba": "a8e86fd250e2b291ed6ba3c5a4cdc6bc77ddf991c266635c127790ceae16c70a"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_bridge_open.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229488,
+      "bbox": [
+        55,
+        237,
+        93,
+        264
+      ],
+      "sha256": "b6140b6051564044e118587eb67c79fc01920b3b400607335c8367e284a85f60",
+      "rgba": "f2a95ee32fb0a06fad14fb63d7c9fc5e129458057f6e776618eb68af7bb3a7d1"
+    },
+    "Assets/Art/World/DuskTown/town_clock_stopped.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229837,
+      "bbox": [
+        567,
+        65,
+        595,
+        111
+      ],
+      "sha256": "c156536be2a0955fa4b5ce888e1c395c11ebaf1aeaa3d627d5eef8ef696b7e6a",
+      "rgba": "38d09af529fa1604b94609e886ba573b8b6c3c6f66e09bead96991d0270eff8f"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_clock_stopped.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 230231,
+      "bbox": [
+        576,
+        68,
+        591,
+        111
+      ],
+      "sha256": "735e5e9b1bc6fd69789a5467e791fc16ab1cb686c70a2364e3b04c762e587402",
+      "rgba": "0ff0b1afd647f3cb30e5de3f548dda7b0d3713ff5dd132e4d98b8c7834177620"
+    },
+    "Assets/Art/World/DuskTown/town_clock_ringing.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229758,
+      "bbox": [
+        558,
+        65,
+        604,
+        111
+      ],
+      "sha256": "1367fd5fdbfc3136f73df476ae6325b52b8e34347d002130c35fd67947152813",
+      "rgba": "3eeb288883a49f8a71486588859c0ac33a246a1833e53335b8d23eb7f500c5ba"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_clock_ringing.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 230212,
+      "bbox": [
+        570,
+        68,
+        597,
+        106
+      ],
+      "sha256": "4bd8a33b255157720096a252b16e12c814dc88cbf5c2eecc7d581b5dc90ac335",
+      "rgba": "facc52ff61c7a63060513cc055ce98228f13bad73b78827e0950aa353f8101d0"
+    },
+    "Assets/Art/World/DuskTown/town_lamp_gate_on.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 230340,
+      "bbox": [
+        294,
+        216,
+        343,
+        265
+      ],
+      "sha256": "25ef9110a8600e3329fe2ac317dddaa8df30b7c61fdf6e31a5830811fcd265c8",
+      "rgba": "b265905be94f1508ffaf14243f4d70e304d84648ec7c9a2cb473b7650fa7b471"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamp_gate_on.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 230256,
+      "bbox": [
+        258,
+        287,
+        379,
+        308
+      ],
+      "sha256": "0d4a3a182a10248933439d1ede82c0151b96281bc7008bf358e71716718fea63",
+      "rgba": "29ce4999b69d6c32dc3470d62b6f43b3917072a24b2d92a42fc377f9fbb25ee9"
+    },
+    "Assets/Art/World/DuskTown/town_lamps_all_on.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 230040,
+      "bbox": [
+        161,
+        128,
+        541,
+        265
+      ],
+      "sha256": "e4626fc392dd4d4f5f92c67b04ba5269e3c8f302fda7c59ed620fe6a581381be",
+      "rgba": "df1d323a9c9b02fdfb5ac5cdff8ee888619da4466b8b45e4a669c82e069b1339"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamps_all_on.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229896,
+      "bbox": [
+        71,
+        105,
+        618,
+        214
+      ],
+      "sha256": "99712d92ed6ddbb8bcd75033d25de715f56a66a2ccb97c963022394d74e1884f",
+      "rgba": "5b696b5c99206b28cfb2f47b1dd6ad449b4160d82292b3f9131b8bba89c233e0"
+    },
+    "Assets/Art/World/DuskTown/town_inn_open.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229707,
+      "bbox": [
+        477,
+        175,
+        580,
+        233
+      ],
+      "sha256": "6c46b0432dcfa36829e24e63b2b26e56be9ec3537e4f3d9aa478f8e01a53c326",
+      "rgba": "ce0bcba1cc1917bee55703a9746aa10764a0ababe2623da7c80df2ebf2ea7821"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_inn_open.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229130,
+      "bbox": [
+        487,
+        141,
+        556,
+        229
+      ],
+      "sha256": "389d187098825ecfd95dfe3872c3e23d30373c39034bd6fb01c6f90b0b2ee0d2",
+      "rgba": "bfe0923f1ba08cea94a38be3e2121de2ce383fa69c8972d3217256f3eff704d3"
+    },
+    "Assets/Art/World/DuskTown/town_lamplighter_rescued.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 229607,
+      "bbox": [
+        461,
+        233,
+        513,
+        286
+      ],
+      "sha256": "adbc04b4662ee20152415d0a41184537e52f1aac4da0fdb18a07efe4058cfbf8",
+      "rgba": "59d0692a0c2a329717efd4419abcb46a85722fca1c1f828f2c219eadb5b721c0"
+    },
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/exports/town_lamplighter_rescued.png": {
+      "size": [
+        640,
+        360
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 230192,
+      "bbox": [
+        538,
+        243,
+        570,
+        263
+      ],
+      "sha256": "2cc2525a0d68fc3a080f31b378fc5ce310739e354cf3500dacc76e044833f8d1",
+      "rgba": "164b5e6e53979a5f09759680a8b93cd5d486e49631802fe4f75fc13fa3ca0003"
+    },
+    "Assets/Art/World/DuskTown/battle_mountain.png": {
+      "size": [
+        1194,
+        672
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        255,
+        255
+      ],
+      "nonOpaque": 0,
+      "bbox": [
+        0,
+        0,
+        1194,
+        672
+      ],
+      "sha256": "f7d52f86c59876451d85ea1a1c7e1fd48cd448fa366cd87073ecb640f9f3709d",
+      "rgba": "e03e3ec9969305408427575a1be4f02f25c63691bcf08d28473f4521f0a8338d"
+    },
+    "Assets/Art/World/DuskTown/battle_tower.png": {
+      "size": [
+        1194,
+        672
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        255,
+        255
+      ],
+      "nonOpaque": 0,
+      "bbox": [
+        0,
+        0,
+        1194,
+        672
+      ],
+      "sha256": "d84e01e05b1711f22c90cbbd8d9540f75268c45418453f64594a9036a28d5d46",
+      "rgba": "8114015231198207c675891985ac4225bbee63e96a1a6e0852a82a6b9109e53d"
+    },
+    ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_0.png": {
+      "size": [
+        256,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 45554,
+      "bbox": [
+        93,
+        75,
+        210,
+        181
+      ],
+      "sha256": "35bf9b90c6917b43c2440049b285ead0ca205d389fb9c6d868c42e1d4138bd47",
+      "rgba": "a016b6c9ebe4ecff9c6e30305291bbbc1aff92964da95d2f429b9fcf0c90613f"
+    },
+    ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_1.png": {
+      "size": [
+        256,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 45733,
+      "bbox": [
+        102,
+        71,
+        209,
+        181
+      ],
+      "sha256": "a2b1885312cfc76b6430d7f0aec644f71a2b842f102928baf23dddd45a15072e",
+      "rgba": "f74d984fe4dcf3bf5fa9f705ed524fd9b57ae723a9e8990065ab4eb676cf12da"
+    },
+    ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_2.png": {
+      "size": [
+        256,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 45595,
+      "bbox": [
+        93,
+        75,
+        213,
+        181
+      ],
+      "sha256": "c98f59691083e98d4d146d9f12ee16e8fc6dc9a4764fc4efd89f4bf08996792f",
+      "rgba": "333f5f059beaddd219afa91b68339a82eb1112079efbbbf17ccc5b1aeb173238"
+    },
+    ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_3.png": {
+      "size": [
+        256,
+        192
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 45748,
+      "bbox": [
+        102,
+        71,
+        213,
+        180
+      ],
+      "sha256": "2c75873ee6f0336bec0760586e495454c26488012b5a5a86207715aea694a8de",
+      "rgba": "725df397e0aa2a2c6365e37cd27b29dd455535f44154802ad2d03fccf16a71e3"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/000.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410462,
+      "bbox": [
+        258,
+        198,
+        472,
+        541
+      ],
+      "sha256": "c1e4631639a65fef7e949d1c0ea94301d4b700ed907fb7d8be2d900c0879884f",
+      "rgba": "aa603e4bc1c7322867fe831c5e96de0d69234fbca6b78b8494bd62fd877ac8d8"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/032.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410489,
+      "bbox": [
+        256,
+        199,
+        473,
+        541
+      ],
+      "sha256": "6f5c3f4d73ede1236e4b49686bb5fe4f5a6495d5b995b94030a89960cf697a9a",
+      "rgba": "5423e5a3d82c27e919a3ea678f988e318f9a37fdf9526e44de714e3132d24dc1"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/056.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410522,
+      "bbox": [
+        251,
+        200,
+        472,
+        541
+      ],
+      "sha256": "3bae1ef84f71dbbcb3a9fd3ada9e8bb59ab1cdfa1e0689a14bfdd33e9787cf0b",
+      "rgba": "6d76f6f6c136b77eaf9299e437c17ae4354563cbac5ff55942a4e18d86ee1e91"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/080.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410506,
+      "bbox": [
+        250,
+        201,
+        472,
+        541
+      ],
+      "sha256": "ef5ea6e44e3bfb107dd8a3c9ef8e6795e1cb14f2430852bb771d3577b16d412e",
+      "rgba": "ee52cbbb21c2432b020c5969a68ea5a04980f8d40605bfd6a228033cc0a35da2"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/104.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410421,
+      "bbox": [
+        247,
+        203,
+        474,
+        541
+      ],
+      "sha256": "4c5e8934c831c2cac18ea9c5d676e079f588f71ed89de215db4c5d59c525b3cd",
+      "rgba": "b6e22463ec6ffd9182ef2e5318c0a065e2c10d992b0772e806c9def27d9b456f"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/128.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410347,
+      "bbox": [
+        246,
+        205,
+        475,
+        541
+      ],
+      "sha256": "b361d7b9319ee35f12a89aabec56581443f3205379b9fa5bc7ab02f543e66aff",
+      "rgba": "c0a0fe934976b72c33fe4fb93c694360ae06704255ef27fc954bae60c99c56d0"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/145.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410235,
+      "bbox": [
+        245,
+        205,
+        475,
+        541
+      ],
+      "sha256": "5b3ab0c5e05620ea93623bdc9682bff20447ab6ae25371a358a7d55ab0472c80",
+      "rgba": "a96a09e350fbfac03e30e0f8b7152237947012807dc7f1612f7e313ec684b74d"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/160.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410034,
+      "bbox": [
+        249,
+        205,
+        476,
+        541
+      ],
+      "sha256": "15a9b41b9c7d78d3e3d5223e4261131d54cf8c2b017d834d83b409b9a7472ac5",
+      "rgba": "5ae1358eb4cf71752abf0980c9daaad0fa6b48471593a45a544ab6e825d83475"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/176.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409798,
+      "bbox": [
+        261,
+        205,
+        478,
+        541
+      ],
+      "sha256": "3cc7e8188bd572d270d713005d61b0e1938d23f47f40b1f3137b38ebdd5af633",
+      "rgba": "dc869a1a268d9cdb5abac943db4cd460a6983a41f5537b2138b055eb22c8d388"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/190.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409878,
+      "bbox": [
+        296,
+        205,
+        482,
+        541
+      ],
+      "sha256": "fd2459d1aed297412adc348c1e06423e36b3379791fdcbb04a85272f59680050",
+      "rgba": "15a58974dba20f111dfea230cc3259a0c22b0f83d661ab38820d00d547e163d3"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/200.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410493,
+      "bbox": [
+        312,
+        205,
+        484,
+        541
+      ],
+      "sha256": "361f199ff7608f64bc5bc6ed0f09baa0b5b510ca6177a7835c829a1b2a6fd2cd",
+      "rgba": "fed7cb3a315e112dbbbb00fbccd1e401a1e38bbab3a3907e5023314174d6ce41"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/210.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410440,
+      "bbox": [
+        315,
+        204,
+        520,
+        541
+      ],
+      "sha256": "719a68f37585e6c733cc5e70938260079239ddb719d86fb524d06075d9c58acb",
+      "rgba": "d63bbc8f653e6f68d14be02692e001f4b44639c5bb44fe4559f4bbefa2c28ad7"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/220.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409777,
+      "bbox": [
+        317,
+        203,
+        617,
+        541
+      ],
+      "sha256": "3d7084f2b8975242baba6c07506c78349e1d78d65559298066e86f258f366fd9",
+      "rgba": "1dd853612da41a695c7f7694fbe785358a189bef3067d5c5c0f296b015289000"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/235.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409523,
+      "bbox": [
+        320,
+        203,
+        670,
+        541
+      ],
+      "sha256": "a9ad294d881ca527b15834f9332abdaa08ecf80ee908d7f235531fbf8dc4193d",
+      "rgba": "798ac0e1b8f091ec2c46afd50834a8e5b9687f3ad361dd1e083a2ce4f2a9f0bf"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/249.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409705,
+      "bbox": [
+        322,
+        203,
+        678,
+        541
+      ],
+      "sha256": "2f12a034c7a3a718255898f02ee1fc80a972bc0ea7e5ee6c239810dee1870f7b",
+      "rgba": "aaef95db346fa5fbff53f443b503b3f4455ded7ae55d1f17a6b4b6ea2b555fdf"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/260.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409663,
+      "bbox": [
+        324,
+        203,
+        657,
+        541
+      ],
+      "sha256": "50ad9acf215a9b12a78ab4c52fbedd437a0d9724b2c76d60c4fbf3b31ecd82bc",
+      "rgba": "ff918dd49577ee8c30af638bfb00b8c93d57016c2deea18e39f6ac61e37bf3b8"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/270.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409841,
+      "bbox": [
+        326,
+        203,
+        624,
+        541
+      ],
+      "sha256": "ea9a1500a71b31145370fcad4b6b72e080d07eb80fb7f1e8f7a0f4f6df116810",
+      "rgba": "39d24517c8b0d79833891fb705f061aadc3fa19444150d454517e6acc9d86678"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/285.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410153,
+      "bbox": [
+        327,
+        203,
+        555,
+        541
+      ],
+      "sha256": "71b5530305cfd6b64a5429b6990c9d800b3e4846f65652c65acddcf4b29143b1",
+      "rgba": "ecc7bfd44a605c645be93d9df0c06ee2e9dc215587b569942d7d4d84569299af"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/300.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410407,
+      "bbox": [
+        327,
+        202,
+        495,
+        541
+      ],
+      "sha256": "dd77c4eaa7e1898ad2e7dc2ba54adec942f5d4673882439784fd5c0962a10364",
+      "rgba": "f426e4467da8f6fdfa3722815a1e2ca46b45ef1db63ce6d23d2fda1c7aef2777"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/315.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410341,
+      "bbox": [
+        327,
+        202,
+        491,
+        541
+      ],
+      "sha256": "49449abc6a794c7a0f0ea521f6559fef38b2f055848005327bc3fc5b4a650536",
+      "rgba": "a0563071f08b09a9d748b74bc2776d110d1e85e051f8977818a6f46b35266d57"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/328.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410223,
+      "bbox": [
+        327,
+        201,
+        491,
+        541
+      ],
+      "sha256": "1a515c4a94fa654694e8eeff7c1d148de8ead93d709e3f8b983edb8540b7e3b9",
+      "rgba": "e8247f91ea21a9382101c2f45ddd3ce7fb6ebb68c423ff9cc27303ccaab30213"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/340.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 410136,
+      "bbox": [
+        328,
+        201,
+        491,
+        541
+      ],
+      "sha256": "db91508e870b2b6776ae85d0d4b506aa102c3fe45e322691a9acd2d34042d1e1",
+      "rgba": "e0da3ca83506ad3343322dfaacbacdd2bf9e0d30a2d6a3761a8b55b4dac10c27"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/368.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409995,
+      "bbox": [
+        327,
+        201,
+        490,
+        541
+      ],
+      "sha256": "351b4d8a893c2a7da9c3ce1654df8203ceeb8cafcc20ab12ac16b5136c3db623",
+      "rgba": "7ac35f2a8717258f0316371d812c00db37926e18b7c92ebf45703754eac676bb"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/373.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409966,
+      "bbox": [
+        327,
+        201,
+        490,
+        541
+      ],
+      "sha256": "5aa67f9bef5ca2bf994084108a4cd489ccea1e3fe4d82c0b1823bdff2677d198",
+      "rgba": "3a54ce043240ac438b226232a6fe84f024ff360b93befce2cff4b8f08e5a7adc"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/392.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409803,
+      "bbox": [
+        320,
+        201,
+        489,
+        541
+      ],
+      "sha256": "df8722ca59cfe219b95800e6b87e2d5b9f2265157b75c34e472f5df4d5516d2a",
+      "rgba": "1ddf1b82568e6b6676535a4ab10748fbdc4c4e53d985465dc1669a0b59ed715b"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/420.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409653,
+      "bbox": [
+        305,
+        201,
+        488,
+        541
+      ],
+      "sha256": "f0186bf82a12d78b8a3b4dd1a3e3c07d475416c2d4bc43bc3540430e2383330f",
+      "rgba": "82bc94065d60def79ad9b3631e0ccc785b6bc69c844a647b3d2ee1ff77617aa2"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/448.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409466,
+      "bbox": [
+        297,
+        200,
+        487,
+        541
+      ],
+      "sha256": "ca423d2a8ae038681258428cd35a4160faa8f92eb69c7d399baf5a0e60c1e6b7",
+      "rgba": "8d9f494479b46eaa64a3be17b0f4b2ffafee2b2e5018d7c436c12c57825dfab6"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/472.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409288,
+      "bbox": [
+        291,
+        199,
+        486,
+        541
+      ],
+      "sha256": "a1190fc6a5a8617ce44abfa376b50232c9e1b5e4ce0345dbcc80b0595077539f",
+      "rgba": "071ae0048e2bb6fb51299811e7dc253e6a445de752eb658a235ab712f633a95b"
+    },
+    ".agents/art/swordsman/2026-12-25/horizontal-draw-v2/action/frames/main/490.png": {
+      "size": [
+        768,
+        576
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 409208,
+      "bbox": [
+        291,
+        198,
+        485,
+        541
+      ],
+      "sha256": "a446bad2f7cfd8841f7afebe30b38aa6ae0d94fddc107327322109c21f19d297",
+      "rgba": "9812092fa48aced44270be1b2834f702990047c9db633390ed4d21f4815edb98"
+    },
+    "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_0.png": {
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 2396,
+      "bbox": [
+        8,
+        4,
+        63,
+        59
+      ],
+      "sha256": "40b8d809a1d26d51c007a0ab2bd9ff8ed65aec6e161cd3b89a3d98cf538b27f7",
+      "rgba": "1d33e12e290aa78c3a0386d46e15974a888128e5ebb3e160bfdaa1906d914ea2"
+    },
+    "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_1.png": {
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 2413,
+      "bbox": [
+        8,
+        5,
+        63,
+        60
+      ],
+      "sha256": "d7ee5ad0987d686847a1464058bda319165a03d854164145a1fa5ab309ee3d77",
+      "rgba": "0b35121e6a8b6a9480d32c0518adde7711fb55ff367532e01ba1c7313dd4cf4e"
+    },
+    "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_2.png": {
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 2413,
+      "bbox": [
+        8,
+        5,
+        63,
+        60
+      ],
+      "sha256": "d7ee5ad0987d686847a1464058bda319165a03d854164145a1fa5ab309ee3d77",
+      "rgba": "0b35121e6a8b6a9480d32c0518adde7711fb55ff367532e01ba1c7313dd4cf4e"
+    },
+    "Assets/Art/Characters/Swordsman/Idle/swordsman_idle_3.png": {
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 2396,
+      "bbox": [
+        8,
+        4,
+        63,
+        59
+      ],
+      "sha256": "40b8d809a1d26d51c007a0ab2bd9ff8ed65aec6e161cd3b89a3d98cf538b27f7",
+      "rgba": "1d33e12e290aa78c3a0386d46e15974a888128e5ebb3e160bfdaa1906d914ea2"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_0.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "053de91286e16513761c3135de132c3ce9b83588ad421128420c1642d7e8969a",
+      "rgba": "2c1003c936279eb1a5ba83572dc80f1867812e58d228fe085c32e9db38d23351"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_1.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "e6405a20a50e8c97c5b444a4b3197dfab7ec32af8e26d6bbad1f9cf80683a89f",
+      "rgba": "5c339a3663dd56f72afd813187056897fc26f62f5998d2eb90265781fda97f14"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_2.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "1c8ca231b4e21d3c14a5915e3bbd898678eced23584c8756b20f9653954c23c1",
+      "rgba": "4c46c9bcc43654ba20f6df5a28a4126246bd0592fde7adfadd6d362a1d8e71ea"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_3.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "1f63dced15eb64ee21da1b1eb858a7f23b3f849bce5121aa8afa014b90c80160",
+      "rgba": "1604e3b881d6e4b6b7ab31bbb4affd0afbd6920c9d8b30a36451dfa9ef1f7a43"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_4.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "dafa62ac2f6739197c0da46a0fe4b65df8f17b412cc6b47af298e548ed6ee028",
+      "rgba": "8361cd8577c95777fcf45d89beb9d545a535d39722d0976bd16a1b6f1dfaf60b"
+    },
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_glint_5.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "c77756b82f77c32e0badc58cbb9146d987747a8c27d1d71632926216f877ac36",
+      "rgba": "52b5595ba553e282b81e4e7c8885d0a9f5d9f022920ada303d22a2f2d09017eb"
+    },
+    "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_0.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12346,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+      "rgba": "a6df6a780670506c33af4c09398238bbc3247287539431f99a9f79255afe0d2f"
+    },
+    "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_1.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12343,
+      "bbox": [
+        35,
+        8,
+        92,
+        120
+      ],
+      "sha256": "671e7c42d4ca0fd81baac7ed1928281259f03c65390bdd5d2cceca0a7a55cf9c",
+      "rgba": "f68ec868976e8856b0ddd1832fe5d1f290cac6621915eaa26f78764ecdb80dd8"
+    },
+    "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_2.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12377,
+      "bbox": [
+        35,
+        9,
+        92,
+        121
+      ],
+      "sha256": "1e54ec88c9fbd7b6fdf554085ba940f18fd2f3ebc30315d024cc9c3cdda1a978",
+      "rgba": "a0305e5b6df436355e95ec71d0a7282b5b3bd4998f5b01ee566d847c2d2ea121"
+    },
+    "Assets/Art/Characters/Swordsman/ShoulderIdleV1/hero_shoulder_3.png": {
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 12378,
+      "bbox": [
+        35,
+        9,
+        92,
+        121
+      ],
+      "sha256": "145e530b727eb83af0212cb0ad1d2139823b6a69ea9ccc6a96afd8c6ca3b8769",
+      "rgba": "7792fea5813470a62df787a41677033e001c569af2269871470acfb1358e54d6"
+    },
+    "Assets/Art/Training/DuskDojo.png": {
+      "size": [
+        600,
+        338
+      ],
+      "mode": "RGB",
+      "alpha": [
+        255,
+        255
+      ],
+      "nonOpaque": 0,
+      "bbox": [
+        0,
+        0,
+        600,
+        338
+      ],
+      "sha256": "a03c5c05f5330623c471538c8db49fd861f36c6ca2a4f85d1d585ce5c9ee7489",
+      "rgba": "dcce005ea7d6c81320a21078e3dce5bf1eaee77779e415aca1071a30c74dfc8e"
+    },
+    "Assets/Art/Training/TrainingDummy.png": {
+      "size": [
+        64,
+        88
+      ],
+      "mode": "RGBA",
+      "alpha": [
+        0,
+        255
+      ],
+      "nonOpaque": 2187,
+      "bbox": [
+        1,
+        0,
+        64,
+        88
+      ],
+      "sha256": "a9eaaceb3b8ff882b63341a2ee82a557f6991e24666fff52e7b1f72a2e98c764",
+      "rgba": "1f8b5fb437c09c2156df757fae931f0d4e5cc00b25d9452999a6a58b2a6cc899"
+    }
+  }
+}

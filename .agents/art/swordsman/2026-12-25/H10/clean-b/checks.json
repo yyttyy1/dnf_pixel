@@ -1,0 +1,384 @@
+{
+  "recompose": "all exact",
+  "alpha": [
+    0,
+    255
+  ],
+  "canvas": [
+    256,
+    192
+  ],
+  "clip_ms": 410,
+  "closed_holes_px": 0,
+  "guard_ms": {
+    "perfect": 150,
+    "guard": 160,
+    "recovery": 100,
+    "exit": 0
+  },
+  "max_weapon_anchor_delta_px": 0.642969,
+  "stored_outputs": {
+    "native.gif": {
+      "stored_frames": 16,
+      "durations_ms": [
+        20,
+        20,
+        20,
+        20,
+        30,
+        20,
+        20,
+        30,
+        30,
+        30,
+        30,
+        60,
+        20,
+        20,
+        20,
+        20
+      ],
+      "total_ms": 410,
+      "sha256": "c79f3dfe88caf152048c6b8bec2cc4ac1ea9a88ff7ba53d4e8ec17daa735bec9"
+    },
+    "real.gif": {
+      "stored_frames": 16,
+      "durations_ms": [
+        20,
+        20,
+        20,
+        20,
+        30,
+        20,
+        20,
+        30,
+        30,
+        30,
+        30,
+        60,
+        20,
+        20,
+        20,
+        20
+      ],
+      "total_ms": 410,
+      "sha256": "f9564729f031b8c6d014a5cf473616a9ece8d12e204927983b5518e19c0e2aa2"
+    },
+    "slow.gif": {
+      "stored_frames": 16,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        120,
+        80,
+        80,
+        120,
+        120,
+        120,
+        120,
+        240,
+        80,
+        80,
+        80,
+        80
+      ],
+      "total_ms": 1640,
+      "sha256": "bb4569b4a7ed4119a43c521748113bbd4ed81807e9c660c0d2bee3dd316fa1cf"
+    },
+    "left-right.gif": {
+      "stored_frames": 16,
+      "durations_ms": [
+        20,
+        20,
+        20,
+        20,
+        30,
+        20,
+        20,
+        30,
+        30,
+        30,
+        30,
+        60,
+        20,
+        20,
+        20,
+        20
+      ],
+      "total_ms": 410,
+      "sha256": "b2e0151c966b58c61dfcc408893e4d7debe305b0bda30b34c17e3006014f7e7b"
+    },
+    "left-right-slow.gif": {
+      "stored_frames": 16,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        120,
+        80,
+        80,
+        120,
+        120,
+        120,
+        120,
+        240,
+        80,
+        80,
+        80,
+        80
+      ],
+      "total_ms": 1640,
+      "sha256": "c9d720d63002d690381146cc0c91c7c058a1fd68ad0d2294842a79547c2b05ac"
+    }
+  },
+  "frames": [
+    {
+      "ms": 0,
+      "bbox": [
+        86,
+        50,
+        192,
+        180
+      ],
+      "wrist_anchor_max_error": 0.43778,
+      "file_sha256": "b4d5a5243337119ca753f67bbb0c95c3ff50c1a1c3a4ee7aa2ec98e735d760fd",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 20,
+      "bbox": [
+        83,
+        50,
+        188,
+        180
+      ],
+      "wrist_anchor_max_error": 0.47557,
+      "file_sha256": "5650711ed05b6d2b3c59d6fb960167df34a98955ca36fbb7f60bd24d4827274c",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 40,
+      "bbox": [
+        81,
+        51,
+        181,
+        180
+      ],
+      "wrist_anchor_max_error": 0.48212,
+      "file_sha256": "94659f50e1120f046abedf3810daa46228a88057c2d6c0a08ca8423aef3c0df2",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 60,
+      "bbox": [
+        80,
+        52,
+        175,
+        180
+      ],
+      "wrist_anchor_max_error": 0.53747,
+      "file_sha256": "07e7da93df1c16f223a4c42932eae7c7f51ea78710ffbae6946e84a022295caf",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 80,
+      "bbox": [
+        79,
+        52,
+        172,
+        180
+      ],
+      "wrist_anchor_max_error": 0.46676,
+      "file_sha256": "156253c426059ec78fe9af0369ab0ae541e48cd482483d8bc6084dbb7e247d72",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 110,
+      "bbox": [
+        78,
+        52,
+        171,
+        180
+      ],
+      "wrist_anchor_max_error": 0.55903,
+      "file_sha256": "8c5732aac576627a1491e97fe2912649952ddf768d16b74625ae62b4a433ae91",
+      "recomposition_delta_px": 0,
+      "palette_count": 44
+    },
+    {
+      "ms": 130,
+      "bbox": [
+        77,
+        52,
+        171,
+        180
+      ],
+      "wrist_anchor_max_error": 0.64297,
+      "file_sha256": "d4bba6a4473d0222afe6d6435cb75978099c8bb65b57ff208dcad7d9c9dfa1b2",
+      "recomposition_delta_px": 0,
+      "palette_count": 44
+    },
+    {
+      "ms": 150,
+      "bbox": [
+        76,
+        52,
+        172,
+        180
+      ],
+      "wrist_anchor_max_error": 0.61177,
+      "file_sha256": "c6581431a37a15d7dab706c059e0e475b921041b138ce26cd121735a98221325",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 180,
+      "bbox": [
+        76,
+        52,
+        171,
+        180
+      ],
+      "wrist_anchor_max_error": 0.48403,
+      "file_sha256": "654cf3878e6bdefdb716d0cd55531a2c911d38b28c2cfabe55bafecd3f28ac00",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 210,
+      "bbox": [
+        76,
+        52,
+        171,
+        180
+      ],
+      "wrist_anchor_max_error": 0.41975,
+      "file_sha256": "d9f0a6b7bd79b21200f7e7421e0ce914db6967399ec9065989580b544b829dcd",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 240,
+      "bbox": [
+        76,
+        52,
+        172,
+        180
+      ],
+      "wrist_anchor_max_error": 0.60659,
+      "file_sha256": "849d53cf8f30d9a07f22c6399f14b48ae46f656976bb8c016897a5dba0125aba",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 270,
+      "bbox": [
+        76,
+        52,
+        172,
+        180
+      ],
+      "wrist_anchor_max_error": 0.4927,
+      "file_sha256": "72fa93d7ded5776ec5b7cc56b8b18396f3d9840f99c9d6f5b04e65eceb6183c4",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 310,
+      "bbox": [
+        76,
+        52,
+        172,
+        180
+      ],
+      "wrist_anchor_max_error": 0.4927,
+      "file_sha256": "72fa93d7ded5776ec5b7cc56b8b18396f3d9840f99c9d6f5b04e65eceb6183c4",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 330,
+      "bbox": [
+        78,
+        51,
+        177,
+        180
+      ],
+      "wrist_anchor_max_error": 0.57141,
+      "file_sha256": "e02c63c6dba19f69751a28f031c1c53af599f231f8b56885392d8695364476bb",
+      "recomposition_delta_px": 0,
+      "palette_count": 44
+    },
+    {
+      "ms": 350,
+      "bbox": [
+        81,
+        51,
+        188,
+        180
+      ],
+      "wrist_anchor_max_error": 0.61626,
+      "file_sha256": "8fd414a18b31ee2ac58acb1905033a5e49afda730ce373bd01df6febeae31dd4",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 370,
+      "bbox": [
+        84,
+        50,
+        200,
+        180
+      ],
+      "wrist_anchor_max_error": 0.62943,
+      "file_sha256": "45404c5ccdbbac4949af9ed5f1d40692e235cb982f23d169eb769f64ccaa91b4",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    },
+    {
+      "ms": 390,
+      "bbox": [
+        86,
+        50,
+        208,
+        180
+      ],
+      "wrist_anchor_max_error": 0.50342,
+      "file_sha256": "2db0f142e2da6f54c2a1f04dd71aa2be17c8eb4dad34d8ff7f628ca4bd8c77ad",
+      "recomposition_delta_px": 0,
+      "palette_count": 44
+    },
+    {
+      "ms": 410,
+      "bbox": [
+        86,
+        50,
+        211,
+        180
+      ],
+      "wrist_anchor_max_error": 0.46279,
+      "file_sha256": "4a202326f059eea16e16a301f82fe2f6d72e716f567b96a3cb8ace102f58deea",
+      "recomposition_delta_px": 0,
+      "palette_count": 43
+    }
+  ],
+  "source_hashes": {
+    ".agents/art/swordsman/2026-12-25/H10/samples.json": "a2b7f349e18d14fd1cee624181d1381f586c7c045d3bc49363b91249f8564cf5",
+    ".agents/art/swordsman/2026-12-25/H10/frames.csv": "9dd94226486fb8fcf042c7637285fcbf8bca7e6d767d27802c257d7d43462473",
+    ".agents/art/swordsman/2026-12-25/H10/ticks.csv": "aff6a743e0ee6d8154603b68744edbd55a8c83b2a8f8d44a710eb43ffe79ccce",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B/source/draw.py": "031fb8445f198ebbcd44812a7a0f39d063fd4638993ae2847c2b0d54dcef2360",
+    ".agents/art/swordsman/2026-12-25/H7/v02/source/art.py": "b4768973701e9a41aefa40147b595356c194d391a765467d184e71a3166f94d7",
+    ".agents/art/swordsman/2026-12-25/H7/v02/palette.csv": "a1c16b6523c8f0ecd7187e37fccebb66f132e06c2edad433822cc5a6b17dfed1",
+    "Config/Animation.csv": "aa4584b3c9551d97608fb18667a67ff2e69a791b5ffaed511e9bdb6111a39561",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B1/pixel/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    ".agents/art/swordsman/2026-12-25/H7/v02/B1/pixel/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0"
+  }
+}

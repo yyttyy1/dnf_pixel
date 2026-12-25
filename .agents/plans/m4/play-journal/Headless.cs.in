@@ -1,0 +1,58 @@
+// Offline only. Actual Update, TownHud and journal partial inserted by verify.py.
+using System;
+using System.Collections.Generic;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using static DnfPixel.Input.InputActionId;
+
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        internal readonly Campaign game;
+        internal readonly InputRouter keys;
+        readonly CampaignControls controls;
+        public int tab, page;
+        string error = null, click;
+        const int small = 20, body = 23, title = 31;
+        readonly List<string> lines = new List<string>();
+        static class Time { internal static float unscaledDeltaTime => CombatFrameClock.TickMs/1000f; }
+        static class bindings { public static bool IsOpen => false; public static void OpenSettings() => throw new Exception(); }
+        void Skills() => throw new Exception("Skills");
+        void Workshop() => throw new Exception("Workshop");
+        void Confirm() => throw new Exception("An action fired in the journal");
+        void DrawStage() {}
+        string Key(InputActionId action) => keys.KeyLabel(action);
+        void Panel(int x, int y, int w, int h) {}
+        void Label(int x, int y, int w, string text, int style = body, int h = 42) => lines.Add(text);
+        bool Button(int x, int y, int width, string text, bool selected = false)
+        {
+            lines.Add(text);
+            if (click == null || !text.StartsWith(click, StringComparison.Ordinal)) return false;
+            click = null;
+            return true;
+        }
+        internal M4Game(Campaign session, InputRouter router)
+        {
+            game = session; keys = router; controls = new CampaignControls(game,keys);
+            controls.ToggleSound = () => {};
+        }
+        internal void Press(InputKey key = InputKey.None, int x = 0, int y = 0)
+        {
+            UnityKeyboardAdapter.Down = key;
+            UnityKeyboardAdapter.X = x;
+            UnityKeyboardAdapter.Y = y;
+            Update();
+        }
+        internal string Draw(string target = null)
+        {
+            click = target;
+            lines.Clear();
+            TownHud();
+            if (click != null) throw new Exception("Missing button: " + click);
+            return string.Join("\n", lines);
+        }
+        // UPDATE
+        // TOWN
+    }
+}

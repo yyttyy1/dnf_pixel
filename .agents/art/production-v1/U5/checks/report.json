@@ -1,0 +1,745 @@
+{
+  "originals": 13,
+  "corner_and_center_checks": 27,
+  "version": "U5.1",
+  "kit": "U1.1",
+  "listed": {
+    "MoveUp": {
+      "id": "move.up",
+      "label": "向上移动",
+      "group": "移动",
+      "key": "UpArrow"
+    },
+    "MoveDown": {
+      "id": "move.down",
+      "label": "向下移动",
+      "group": "移动",
+      "key": "DownArrow"
+    },
+    "MoveLeft": {
+      "id": "move.left",
+      "label": "向左移动",
+      "group": "移动",
+      "key": "LeftArrow"
+    },
+    "MoveRight": {
+      "id": "move.right",
+      "label": "向右移动",
+      "group": "移动",
+      "key": "RightArrow"
+    },
+    "BasicAttack": {
+      "id": "combat.basic",
+      "label": "普通攻击",
+      "group": "战斗",
+      "key": "X"
+    },
+    "Jump": {
+      "id": "combat.jump",
+      "label": "跳跃",
+      "group": "战斗",
+      "key": "C"
+    },
+    "Chase": {
+      "id": "combat.chase",
+      "label": "追斩",
+      "group": "战斗",
+      "key": "A"
+    },
+    "Break": {
+      "id": "combat.break",
+      "label": "破势",
+      "group": "战斗",
+      "key": "S"
+    },
+    "Guard": {
+      "id": "combat.guard",
+      "label": "回风守",
+      "group": "战斗",
+      "key": "D"
+    },
+    "Interact": {
+      "id": "world.interact",
+      "label": "拾取 / 交互",
+      "group": "通用",
+      "key": "Z"
+    },
+    "Pause": {
+      "id": "system.pause",
+      "label": "暂停",
+      "group": "系统",
+      "key": "Escape"
+    },
+    "Retry": {
+      "id": "system.retry",
+      "label": "重练当前房",
+      "group": "系统",
+      "key": "R"
+    },
+    "Mute": {
+      "id": "system.mute",
+      "label": "音效开关",
+      "group": "系统",
+      "key": "M"
+    },
+    "QuickSave": {
+      "id": "system.save",
+      "label": "快速保存",
+      "group": "系统",
+      "key": "F5"
+    }
+  },
+  "reserved": [
+    "Digit1",
+    "Digit2",
+    "Digit3",
+    "Digit4",
+    "Digit5",
+    "Digit6",
+    "F",
+    "G",
+    "H"
+  ],
+  "windows": {
+    "1280x720": {
+      "keys": {
+        "n": 81,
+        "widest": "左Shift",
+        "ink": 54,
+        "limit": 108
+      },
+      "prompts": {
+        "n": 14,
+        "widest": "正在录入「拾取 / 交互」：请按新键，Esc 取消本次录入",
+        "ink": 550,
+        "limit": 890
+      },
+      "pages": {
+        "default": {
+          "focus": [
+            "combat.basic"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "rebound": {
+          "focus": [
+            "world.interact"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "waiting": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "cancelled": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "reserved": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "swapped": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "overwritten": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "write-failed": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 51
+        },
+        "restored": {
+          "focus": [
+            "restore"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "restore-failed": {
+          "focus": [
+            "restore"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "conflict": {
+          "focus": [
+            "cancel"
+          ],
+          "controls": 3,
+          "runs": 14
+        },
+        "pause-m3-default": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 4,
+          "runs": 9
+        },
+        "pause-m3-rebound": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 4,
+          "runs": 9
+        },
+        "pause-m2": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 3,
+          "runs": 8
+        },
+        "pause-combat": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 1,
+          "runs": 6
+        },
+        "pause-training": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 1,
+          "runs": 6
+        },
+        "confirm-first": {
+          "focus": [
+            "delete"
+          ],
+          "controls": 3,
+          "runs": 5
+        },
+        "confirm-armed": {
+          "focus": [
+            "delete"
+          ],
+          "controls": 3,
+          "runs": 5
+        },
+        "controls": {
+          "focus": [],
+          "controls": 0,
+          "runs": 22
+        }
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "view": [
+        1280,
+        720
+      ]
+    },
+    "1024x768": {
+      "keys": {
+        "n": 81,
+        "widest": "左Shift",
+        "ink": 43,
+        "limit": 86
+      },
+      "prompts": {
+        "n": 14,
+        "widest": "正在录入「拾取 / 交互」：请按新键，Esc 取消本次录入",
+        "ink": 448,
+        "limit": 712
+      },
+      "pages": {
+        "default": {
+          "focus": [
+            "combat.basic"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "rebound": {
+          "focus": [
+            "world.interact"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "waiting": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "cancelled": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "reserved": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "swapped": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "overwritten": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "write-failed": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 51
+        },
+        "restored": {
+          "focus": [
+            "restore"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "restore-failed": {
+          "focus": [
+            "restore"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "conflict": {
+          "focus": [
+            "cancel"
+          ],
+          "controls": 3,
+          "runs": 14
+        },
+        "pause-m3-default": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 4,
+          "runs": 9
+        },
+        "pause-m3-rebound": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 4,
+          "runs": 9
+        },
+        "pause-m2": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 3,
+          "runs": 8
+        },
+        "pause-combat": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 1,
+          "runs": 6
+        },
+        "pause-training": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 1,
+          "runs": 6
+        },
+        "confirm-first": {
+          "focus": [
+            "delete"
+          ],
+          "controls": 3,
+          "runs": 5
+        },
+        "confirm-armed": {
+          "focus": [
+            "delete"
+          ],
+          "controls": 3,
+          "runs": 5
+        },
+        "controls": {
+          "focus": [],
+          "controls": 0,
+          "runs": 22
+        }
+      },
+      "offset": [
+        0,
+        96
+      ],
+      "view": [
+        1024,
+        576
+      ]
+    },
+    "800x450": {
+      "keys": {
+        "n": 81,
+        "widest": "左Shift",
+        "ink": 33,
+        "limit": 68
+      },
+      "prompts": {
+        "n": 14,
+        "widest": "正在录入「拾取 / 交互」：请按新键，Esc 取消本次录入",
+        "ink": 349,
+        "limit": 556
+      },
+      "pages": {
+        "default": {
+          "focus": [
+            "combat.basic"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "rebound": {
+          "focus": [
+            "world.interact"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "waiting": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "cancelled": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "reserved": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "swapped": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "overwritten": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "write-failed": {
+          "focus": [
+            "system.retry"
+          ],
+          "controls": 16,
+          "runs": 51
+        },
+        "restored": {
+          "focus": [
+            "restore"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "restore-failed": {
+          "focus": [
+            "restore"
+          ],
+          "controls": 16,
+          "runs": 50
+        },
+        "conflict": {
+          "focus": [
+            "cancel"
+          ],
+          "controls": 3,
+          "runs": 14
+        },
+        "pause-m3-default": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 4,
+          "runs": 9
+        },
+        "pause-m3-rebound": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 4,
+          "runs": 9
+        },
+        "pause-m2": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 3,
+          "runs": 8
+        },
+        "pause-combat": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 1,
+          "runs": 6
+        },
+        "pause-training": {
+          "focus": [
+            "settings"
+          ],
+          "controls": 1,
+          "runs": 6
+        },
+        "confirm-first": {
+          "focus": [
+            "delete"
+          ],
+          "controls": 3,
+          "runs": 5
+        },
+        "confirm-armed": {
+          "focus": [
+            "delete"
+          ],
+          "controls": 3,
+          "runs": 5
+        },
+        "controls": {
+          "focus": [],
+          "controls": 0,
+          "runs": 22
+        }
+      },
+      "offset": [
+        0,
+        0
+      ],
+      "view": [
+        800,
+        450
+      ]
+    }
+  },
+  "runs": 1755,
+  "unique_glyphs": 243,
+  "pages": 57,
+  "fonts": [
+    {
+      "face": "Microsoft YaHei Regular",
+      "file": "msyh.ttc",
+      "index": 0,
+      "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+      "missing": ""
+    },
+    {
+      "face": "Microsoft YaHei Bold",
+      "file": "msyhbd.ttc",
+      "index": 0,
+      "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6",
+      "missing": ""
+    }
+  ],
+  "inputs_sha256": {
+    ".agents/art/maps/dusk-town-rework-v1/production-a/assembly/variants/initial.png": "86b81bcc506a0e5709a0372a5668bf7afebc0577b7dae680d8dfd6a8821eff97",
+    "Assets/Art/World/DuskTown/battle_mountain.png": "f7d52f86c59876451d85ea1a1c7e1fd48cd448fa366cd87073ecb640f9f3709d",
+    ".agents/art/production-v1/U1/ui.json": "833806fb46cbaf4fd69d011010b8ddee0799ddf14c647b0c9ba397e4be968d18",
+    ".agents/art/production-v1/U1/CONTRACT.md": "a432753dbed3360d5c5b3ba6ff3b6ce5c392b875d16bf0fed2290669fdc83991",
+    ".agents/art/production-v1/U1/source/audit.py": "c04ddf92486eb55374f838ae3056219c5ac92fc04861857aced5533f3737d755",
+    ".agents/art/production-v1/U1/source/kit.py": "892daa2d325cd61fa3fef71894fad264c3ab871b8edfdf8fd405983bb89a3339",
+    ".agents/art/production-v1/U1/source/proof.py": "eaf91e56ad34f1768cc91e66d7e89cfce3c31e10685dee897eb91d3736def3d3",
+    ".agents/art/production-v1/U1/png/bell-clasp.png": "aae477e92ad955893d814e37046f5f2d5a124dcca897f4c0c71c91b60afb8a59",
+    ".agents/art/production-v1/U1/png/button-danger.png": "17b97d812f568d68e7f64d47e883e93461759dc24fb720f6f4529f76985ce1dd",
+    ".agents/art/production-v1/U1/png/button-disabled.png": "601f4e8acb250731250d0600d759fed931215bed28619be0cd399a01a5cdae87",
+    ".agents/art/production-v1/U1/png/button-focus.png": "de80dd7e35140b926e2d26f57d561c00e3e0f13ef3d25a8bf223f80ca2254e6e",
+    ".agents/art/production-v1/U1/png/button-hover.png": "0178698c8af3feb2c071934df5aafc06bdf833e6a1576b25d4557572ba603af2",
+    ".agents/art/production-v1/U1/png/button-normal.png": "5e41a803533c05e2995af26ceaec414aad27a0e5abd7fe9647bcdd501e501109",
+    ".agents/art/production-v1/U1/png/button-pressed.png": "7577c3b42d38524ab4456f1619024fd03812d7433d47690e00e93693a0824ff6",
+    ".agents/art/production-v1/U1/png/caret.png": "6c4a9bc5cb1abc5ac158a00249ae36620c5032799efb067cf98d76a898597cd3",
+    ".agents/art/production-v1/U1/png/cursor.png": "a639e24a02d5186b7e2196b055074d222c23f647c59a5aaa70ea3f844aba35e5",
+    ".agents/art/production-v1/U1/png/focus.png": "441257de94fe54f43ef35f1aa3cc8d86d92dab36faac583b7ffe0741cd2383aa",
+    ".agents/art/production-v1/U1/png/keycap.png": "4a90abfa6ef44d09401dd22d38570af9b9e7a11252348ad9b6c359f9a16fafc0",
+    ".agents/art/production-v1/U1/png/lock.png": "d22bc8ab0a37f699b987c0f3e18c80aa42eeadda1982169d067ce673d876d83f",
+    ".agents/art/production-v1/U1/png/panel.png": "95b5edc2d1d4a252d648ce01e4d8bd70287e42ef8bf66c7b240a8390829bc21d",
+    ".agents/art/production-v1/U1/png/scroll-thumb.png": "1fea4f8b31bb94e396f2467a6acfe8d122d0c2adea027ea2d254fce12f1839f1",
+    ".agents/art/production-v1/U1/png/scroll-track.png": "17d559b84a0bbe25f0ed80a6935f5d3c82f2bd06c89403455beffc57bc46f2c4",
+    ".agents/art/production-v1/U1/png/selected.png": "36e31089ac60fcc39a040e61a6524377d11802e469811987f02b49e1c720004e",
+    ".agents/art/production-v1/U1/png/tooltip.png": "41e2ed87e68775a4339949a56770f3b0780677d71a0fe0131665fdede86604c8",
+    ".agents/art/production-v1/U1/png/well.png": "174adf8bc0f1138f14b21aadf37ff773aa4725c4c491c698aa6c721665b5079f",
+    "Assets/Scripts/Input/ActionInputBuffer.cs": "deaa7f8d6076db43c4ca9859d7a1624c6c98223d86f055d2404d041c48f99797",
+    "Assets/Scripts/Input/InputActionCatalog.cs": "c182a9980030fd789df3f14ad82d2ba8638e8a861e8e2391fc3601dc3dcb9fa9",
+    "Assets/Scripts/Input/InputKey.cs": "835c414561577174d84d251741a8212fc2868cc4211a833842e9e3b350a746a5",
+    "Assets/Scripts/Input/InputProfile.cs": "e430b6ac529f73f3e7c476b8c474e954476db3af1ebc345c923e3c4f8a08ba56",
+    "Assets/Scripts/Input/InputRouter.cs": "fdc948de206b2caeb0628f9dc3a5dad441f87cdf58604777d1ba620eb65c09e7",
+    "Assets/Scripts/Input/InputSettingsCodec.cs": "590de8d486e269acb5d4431957bdbae15bc404925e9d034f8825718d5a12bc8a",
+    "Assets/Scripts/Input/InputSettingsStore.cs": "dc0424f8770fbf8f3d3360d8229225fd08deb60eb69ef4c8bacd0e879eab19b7",
+    "Assets/Scripts/Input/KeyBindingCapturePolicy.cs": "3f7be3b64565016a316af409a3f806710e45307efd188e32f891eef099852cc5",
+    "Assets/Scripts/Input/KeyBindingOverlay.cs": "b00a5fe92f84a94d61e96adfcc952c7d942954ef12f78f3302037749a3c4ff2e",
+    "Assets/Scripts/Input/UnityKeyboardAdapter.cs": "35bb1746865f5b4a683d28da1bca0dbeaa99045593d4df117a14a4f97408e896",
+    "Assets/Scripts/Adventure/CombatSliceHud.cs": "564efb5831982b7e30cf2ca9c9b7ad27b9442cb54754e67b381d3b20e60512a6",
+    "Assets/Scripts/Adventure/M2AdventureHud.cs": "bdd45f93bc66bb4403411674aba89ea7d587949f40f3f291cd4780c8e73d01fe",
+    "Assets/Scripts/Adventure/M3TownHud.cs": "8a2f2645c20689616e579e482aca3d8de6dab21483dc302b07b6b4e68d907a1c",
+    "Assets/Scripts/Training/TrainingHud.cs": "152536356b220e13b1e5367d012636b15664a3f449cd4d5601a5c1c3d09cd0a3"
+  },
+  "outputs_sha256": {
+    "source/art.py": "b6e98f2b1ac71cb6aaaff53c546bdfe984028bd7be6c62de4b389a1a28809114",
+    "source/build.py": "75e05723ed995ad1029ccbf17b16bc4a8700ba56d2fcfba4e87b585121b74940",
+    "source/catalog.py": "9e087d9dffaf48ed7d69b740b64fafe2e6f8d0ac98846a40f96626ef462c8507",
+    "source/screens.py": "28c7965ec3019b020541a0a26cf9965a84658141cf06d405261801f75319f44a",
+    "png/alert.png": "3d1c2dbe0b5ac4b9fc8091bbe076cc91aaaae717a22508999cf3b3afc18f0946",
+    "png/combat.png": "07262278b37a44016bb86d953347063b4588ed43eaa7293163d9b4fe13527cc6",
+    "png/empty.png": "9e68dd5a80b11de466f8edcbd8e483a950146705b2d593656915fb413f4ce08c",
+    "png/interact.png": "bbaf6ae56956a9207f883da2b78e6c72481ef0d265c50a04d47106c8ab0e6209",
+    "png/keyboard.png": "6033e5a6b5fc66e3dbc201bec2c5110f7b4272c619dbd8abe9b2e5dec48bbc7c",
+    "png/listening.png": "508710f045fc83635f3471a5ea6f446e0b2facf41f218a7be99872500f6f86b7",
+    "png/move.png": "4c822999d6da3951adc1ff3df5127d66a41b7a2b19edfce487da6be6dba61592",
+    "png/occupied.png": "c7f6f0fb0bc9d2e03fedd3394577dcc2b4395ff50a73e496eca596d3d7ea7da8",
+    "png/pause.png": "80e49b257bef67d441835622003322fb24730e79c619bf454527e66e395e0060",
+    "png/record.png": "5c0b6978f5dca44d7efcc7ac6ff0175aac9119220132a7a2ed6b937746f306d6",
+    "png/saved.png": "38cf0b4cda4621eb978236555b7305e22d83d8ceca3a85cd7a53b18571ac4dc5",
+    "png/swap.png": "306e87f15b96a45a70399369673492407b28b4b553b7749a81e812e2c9cbedad",
+    "png/system.png": "7277a03b5c5bd23a27511c62a837931a4482618ed517cfcb1c0c017126beb85c",
+    "layers/cancelled.json": "405259782c5e3d3f155580201383d0c0de5b1b41656f9dfc4e547de6dd7b5aed",
+    "layers/cancelled.png": "3485e619ee503818e1c6f808389097916bc9a3ac8a2991af735fad6c152cf6f1",
+    "layers/confirm-armed.json": "9fad674aab5af1d9101c41593724c68b158e243fc740536a04b686ba78c77c9c",
+    "layers/confirm-armed.png": "377f847b44165334b6a6263bb51b85f3b6b0b5a8fc7b9fcf7d53b36bab5edaa3",
+    "layers/confirm-first.json": "798970ccdc2615b0fe125388c7a0585895cebfa2aa756ce5be3eb7b68fd556ce",
+    "layers/confirm-first.png": "377f847b44165334b6a6263bb51b85f3b6b0b5a8fc7b9fcf7d53b36bab5edaa3",
+    "layers/conflict.json": "5880fff256f03ec3ffbce5c19c70102d3a19bad801f90c438f2c3c798ce70ba6",
+    "layers/conflict.png": "bc8db1ddfa69b467adb170d06407e1c05a7fdb0f7fde6fbb58b2e171ff47cc81",
+    "layers/controls.json": "5e6d539bd448b2b4fa8d18e3a1586d02d0618f92a53e1a1261eb41a66b060671",
+    "layers/controls.png": "48bc14bd639c285b7eceac0d1cea114e9c2bbce5604db613adc4f9425f990153",
+    "layers/default.json": "0e4b9a29ba5f42a840c8a603ccb7478d5b4cbb7f4205779f94e5f575707c70b6",
+    "layers/default.png": "b38ad8f8089106f9086186ba3465ac96dd241ca6bec674a3a2a480eb5ad37811",
+    "layers/overwritten.json": "e2f9ea2c763998b315f50dd32e8940b84ce3667dfae8ddc2a2fab00dde9a6a48",
+    "layers/overwritten.png": "13ac8bb3e1171d4e0d1fbb2831d68768af7c9e01b621944a41bb6595d3a8301e",
+    "layers/pause-combat.json": "fae9715b1bb59a75d2b458ad759f6b71ae6a294f97b0235f7baa75f829793dda",
+    "layers/pause-combat.png": "5595428b04c62be7fb392ec457a41019a942a9fd4158849aa23021434b9e136e",
+    "layers/pause-m2.json": "60e414f0769cf0f4c7d4a543eb48e6de1ff02cdda9797e13d225b09befc5f690",
+    "layers/pause-m2.png": "783f6cca95797afb2c14682930c3983c75d142067368b2593363527a7f90a659",
+    "layers/pause-m3-default.json": "b94880eb79fd3afcde8dbe551d52355ac6afd864d396af7f13c6fe839a35e449",
+    "layers/pause-m3-default.png": "41a48f43089d783bde0704da8a892dd9746b81de3c63d9516c81d9b2d75fdd2d",
+    "layers/pause-m3-rebound.json": "2e6bc94c6daa7589e8614a077a179f31957552d0dd507f150f6980ab0d20374c",
+    "layers/pause-m3-rebound.png": "41a48f43089d783bde0704da8a892dd9746b81de3c63d9516c81d9b2d75fdd2d",
+    "layers/pause-training.json": "9bff29417cc75832758b5ce11259bb46c406e29a55ad801689d88d6336c368cf",
+    "layers/pause-training.png": "c229ff7d79e4b6c4451149333ff00f4458a1c789522929d5dd7c9c8f4f601efa",
+    "layers/rebound.json": "e3a1a9b7f36e448d1b137d20ecde2d73d90a099a7e2bd769d3af8337d60f2c86",
+    "layers/rebound.png": "98965b3f3626dbf72e9395bd6e8505191fa3a09ff25182d56f80808b67e00076",
+    "layers/reserved.json": "05c9f84143da077924731ff7b5e006c2fdb2a98700c432086480687cc5db5fd8",
+    "layers/reserved.png": "c57f9b0b203dca0f54580aba4753b35800f65660f2a66f16cb0e523f5e39b029",
+    "layers/restore-failed.json": "df7b1c95c2fc59cd5544306d2a4eabd5c6dc3e78ffc5dcf656b8ab0d0c16bb4c",
+    "layers/restore-failed.png": "b8b18687afb4ce0afa5324abbc777b38456d9dd8333d81873fbd7f47cceb5635",
+    "layers/restored.json": "97af245d8124fb7e8f510420e1bb0652a625b64f265fa87e16e93273c27ebd50",
+    "layers/restored.png": "b0cb8fb30251db9df8827d211453b9a13cf3abb3687388a07cce9877101c6d12",
+    "layers/swapped.json": "8275171265b3889990f6b3d8e1f63b41495018e3b0c3f60aa91a9b7015395b0c",
+    "layers/swapped.png": "c5b91f2e6327e742136a5a7cc7b202175a3869de472eb2b9a8dc20b5d46b9981",
+    "layers/waiting.json": "f087298afd6008e31fe44f50c15fceafe243d8e04ba62a325c3881a688ae8f9f",
+    "layers/waiting.png": "c7a829770e12a3a921e30aa20689447776d58f14254492d513b7588a66e44cd4",
+    "layers/write-failed.json": "38039816fa7e5ea60d8d868586bf721d4db4bedac4e15493ed44104cf0165e3e",
+    "layers/write-failed.png": "eab067c5b8168f94469f54c8cf608e7b8a20a3ce17e1195c86f1493419001736",
+    "checks/pixels-4x.png": "2a7b7b48db566f41f9b9a3bdf8cb48efc9a7809985ff51fa560b483b31dd2a0a",
+    "checks/default-1280x720.png": "73226525caa78d551a3a980c68fa0b1a8578d73f787ba2cba0788de12476190e",
+    "checks/default-1024x768.png": "aa67ccc28b16f7b455d995a469f3894f17671bfae13d2124b2ed10a23d02ae5f",
+    "checks/default-800x450.png": "33a3e148a63dea6e3b5e8d1b6b21082e90ca4bb5dfb87dd81d528c1fb8ac971a",
+    "checks/rebound-1280x720.png": "57c21b5a671ba62e4777d50cc34cbd3439a0b5712917194c14bcd9af06b47cbc",
+    "checks/rebound-1024x768.png": "69ab3e4be22eb67c561b66314d666ca1300384db6d46af6ea9aab546f3234d4e",
+    "checks/rebound-800x450.png": "0cd8a026f18bb14cb19b98f5122ef53f1263850a2e66c54764f64e6e187c62cc",
+    "checks/waiting-1280x720.png": "8fe2f1cf6669ef1983d985efbcc81d53047cb25bb9c5a7f161e94218a7af69a7",
+    "checks/waiting-1024x768.png": "baa7142971c4637849dc180c0c83eeced6ef6d18ae72cdfd7ee1417cb8b650f5",
+    "checks/waiting-800x450.png": "0e6b92a9a91e9e0e30c43be4198f2e88549b18de4c5bcdc0c7d4abaa06ceb2a0",
+    "checks/cancelled-1280x720.png": "73af8ee2abc0a33cd11a4116840afba79fb8eace4ceecc12e2b0163b7d856e69",
+    "checks/cancelled-1024x768.png": "0e22e11c2a1653705fc700ed04703bbb8aaf94ce31b272721ce65df985b379bd",
+    "checks/cancelled-800x450.png": "cf617a209ec08c6fc781a036a6473dd53a6f9e809a53f3636e79201b4cc0b16c",
+    "checks/reserved-1280x720.png": "c8377fa5d1af56b58d92399713c3051fb5d4d895c21c5391c9eb37176e0661a5",
+    "checks/reserved-1024x768.png": "736f0b6dd12beab0793994195d3150c5e51e7422aa9903d2e62e1428ea9c3025",
+    "checks/reserved-800x450.png": "98eef92bd87b40d6e1e421d4b9f651c02a3a1bdba93c2a74936493e195b0067d",
+    "checks/swapped-1280x720.png": "66258d6019b9a9cd782487bb4706cb5fb99607647b63a771d006435b5f36b8b4",
+    "checks/swapped-1024x768.png": "49d6342b049f5796aecc13b30d6d8e91aa3712dd2839e6a510c0f925efa39169",
+    "checks/swapped-800x450.png": "0b1b55622803e04d5c7454913c6a5df484c119f28b594548438c7672e636a343",
+    "checks/overwritten-1280x720.png": "c8c40594255f4bd45fe3a422117f75a962ff1ffdf0f4e095b876cc7b0e2ab8b6",
+    "checks/overwritten-1024x768.png": "aed529756213cde0e1382d1131d2921e2a5b12a547067311997a9e19973dc369",
+    "checks/overwritten-800x450.png": "1703b21e4277d587b7edfe9b2f44cf25e5d9bfe8a0c8d0e0ee5326e8236f9387",
+    "checks/write-failed-1280x720.png": "4b1d740d98410c0f1e674fcd873de62dcecb617f9920724d589b8d249bb1cdd5",
+    "checks/write-failed-1024x768.png": "815eb37acdd712d8f8110899f51c43ffd71d042b5db8d989b6a80d552a0e78a3",
+    "checks/write-failed-800x450.png": "8d490cc6c5fc4f31a42729bedeca5519976666bfd9bfc78834c6f88a11dcd122",
+    "checks/restored-1280x720.png": "643012663743a8d3ba43d15fe648cfc31590ef492bf643263ab74852e550460b",
+    "checks/restored-1024x768.png": "48979c7925bfa1ab761c56d8b395b288918636ce6d98940feaa07ed489f6332a",
+    "checks/restored-800x450.png": "c39e4f34f2873bca19b0cd08ded3abd13cad27bb75f1af8dfc8855dea7d1fba4",
+    "checks/restore-failed-1280x720.png": "c18136da4e11567c3df3d7a90a2aaff0e86788ec57879721ab95afe80910a9a0",
+    "checks/restore-failed-1024x768.png": "695e7c9ef6cd308f1aa7322b245a5bfdae33ffd55c771bb2a35b59ccd9f14460",
+    "checks/restore-failed-800x450.png": "3e356d112de3f0e83031420a43c6f701650847d3971f1388921965d261c7007c",
+    "checks/conflict-1280x720.png": "418ea49a09a076af0c4cc0c614b4dbcc0345636d77073a5dceedf5b856b3c970",
+    "checks/conflict-1024x768.png": "80233a585a5fdfa051b1be2ac353db9c4b205ed6b17f99de8a50a0a7a6dafef9",
+    "checks/conflict-800x450.png": "f6aa0896623e9e2e399b9e3404764435f0b8c8d347e046acc6e729acde8a0762",
+    "checks/pause-m3-default-1280x720.png": "d1c557881ed066ddf11875e1c43dd27442ff5402487f2d92abf06c790b2296a7",
+    "checks/pause-m3-default-1024x768.png": "cdec5acbf46c146e07357459f81aa1d97350afacc487bb8bda46a07efd5e2ba6",
+    "checks/pause-m3-default-800x450.png": "f3a98984ec516005a836e477ca41d60264e4cba5251c35c63c265853a428535d",
+    "checks/pause-m3-rebound-1280x720.png": "6bf97ccc9e52142f91d5ad805f6c326861f2886eced7fc7976aa827f8e498285",
+    "checks/pause-m3-rebound-1024x768.png": "5bdf546ff9953662daf3c640e16e6bbc32673f0784c469fb700d2c10eac42a7a",
+    "checks/pause-m3-rebound-800x450.png": "b6905fc69afc125cb826d80a8e339da13d28fa87ad29695e183e918a88af8569",
+    "checks/pause-m2-1280x720.png": "d2fe40e1643bd5c1e7f077803016fe757e46f4de67222f2942941f757c59c2da",
+    "checks/pause-m2-1024x768.png": "50452fc963436be9543856f0fb561d05f1e4c67892769722aa0aee10ec9c56be",
+    "checks/pause-m2-800x450.png": "b79cc5118ec46f75a9d7448fac639979ca1bde463f00268a6b5dfca28796cf30",
+    "checks/pause-combat-1280x720.png": "e8afa6832df5fa9866bf1c2b91086efada14e349ea71b89faddd13cb588d5e93",
+    "checks/pause-combat-1024x768.png": "f850c350a8688b21bd1904fd50c63bc490a97fefe090562a96c59164c9245fdb",
+    "checks/pause-combat-800x450.png": "16369bc0d4163f4f55cfccd88d9e4fefe5a7cd5938094340d76a587d30cdae6b",
+    "checks/pause-training-1280x720.png": "4c42e8c1cd493a8a42f2f929d290de81217fed66b07ef1917de2b7aa8d718a1a",
+    "checks/pause-training-1024x768.png": "63d0555a5ca5b09402ed244f8b9905972f773dd1f5dbd20147ba974f6f209bec",
+    "checks/pause-training-800x450.png": "b23a5b1dde1daf7e4edfed17b439a6eafc79bc93603da95ecc02a6a66093f566",
+    "checks/confirm-first-1280x720.png": "f8f4265a36786709825abee18db914f08b5204424e78f9bda37d8648051c0c86",
+    "checks/confirm-first-1024x768.png": "6d148607b35985b9851f56c01ca056e46f74ff80ffb860fbf2c39939ed1d7acb",
+    "checks/confirm-first-800x450.png": "f024f1ded66e320532ed6eb82cd7e84df7ad1a60a97e22627f0536fb755952a1",
+    "checks/confirm-armed-1280x720.png": "f5b9a10829885f5ceb22b0c0d04b58b462598d59e803b09264296627e45bb04e",
+    "checks/confirm-armed-1024x768.png": "ef5a7184fd7dbd075cb919ad4b11c6d54c6921cee709ad3edc7eb6480d21088e",
+    "checks/confirm-armed-800x450.png": "5ad124b2bb030673d1d7dd5d05b045baceb15d6faa067cf379700781f012dabb",
+    "checks/controls-1280x720.png": "10baebd4c3fca189ab4f9a74a3791e65166e17b78566827b7ca1ca6ed8a02a2c",
+    "checks/controls-1024x768.png": "e80d237ff4c15a456ab92050c7378b8e55917061bf508f27ba50d2490a668702",
+    "checks/controls-800x450.png": "dde03bbce7aa9fef8c356b4f7517e1c9b2f6b561418e6848a0bed7b30ed0cc25"
+  }
+}

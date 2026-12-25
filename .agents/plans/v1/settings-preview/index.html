@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file:; connect-src 'none'">
+  <title>暮铃镇 · 游戏设置</title>
+  <link rel="stylesheet" href="menu.css">
+  <script defer src="menu.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="bell" viewBox="0 0 16 16">
+        <path fill="#915032" d="M7 0h2v2h3v2h2v6h2v4h-6v2H6v-2H0v-4h2V4h2V2h3z"/>
+        <path fill="#f6b853" d="M7 0h2v2H7zM5 2h6v2h2v6h1v1H2v-1h1V4h2zM1 12h14v1H1zM7 14h2v2H7z"/>
+        <path fill="#fff3a1" d="M5 3h3v1H6v2H5v3H4V5h1zM2 12h6v1H2z"/><path fill="#bf6738" d="M11 5h2v5h-2zM9 9h2v2H9z"/>
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 16 16"><path d="M1 6h3V5h2V3h2V2h1v12H8v-1H6v-2H4v-1H1zM10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 2h1v1h1v2h1v6h-1v2h-1v1h-1v-2h1v-2h1V6h-1V4h-1z"/></symbol>
+      <symbol id="screen" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 2h16v10H9v1h3v1H4v-1h3v-1H0zM2 4v6h12V4z"/></symbol>
+      <symbol id="keyboard" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 3h16v10H0zM2 5v1h2V5zm3 0v1h2V5zm3 0v1h2V5zm3 0v1h3V5zM2 7v1h3V7zm4 0v1h2V7zm3 0v1h2V7zm3 0v1h2V7zM2 10v1h2v-1zm3 0v1h6v-1zm7 0v1h2v-1z"/></symbol>
+      <symbol id="play" viewBox="0 0 16 16"><path d="M4 2h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H8v2H6v1H4z"/></symbol>
+    </defs>
+  </svg>
+  <main id="stage" aria-label="暮铃镇">
+    <div id="surface"></div>
+    <div id="shade" hidden></div>
+  </main>
+  <noscript>请启用 JavaScript 后打开设置。</noscript>
+</body>
+</html>

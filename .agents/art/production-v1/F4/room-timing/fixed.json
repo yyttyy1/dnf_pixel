@@ -1,0 +1,86 @@
+{
+  "variant": "fixed",
+  "expectedTick": 102,
+  "expectedMs": 850,
+  "missedBoundaries": 0,
+  "passed": true,
+  "rows": [
+    {
+      "service": "M2",
+      "result": {
+        "scenario": "normal",
+        "blockedTicks": 0,
+        "grants": 1,
+        "reentryClean": true,
+        "phaseAt102": "Fighting",
+        "firstChange": 102,
+        "milliseconds": 850.0,
+        "exact850ms": true
+      }
+    },
+    {
+      "service": "M2",
+      "result": {
+        "scenario": "saveRetry",
+        "blockedTicks": 204,
+        "grants": 1,
+        "reentryClean": true,
+        "phaseAt102": "Fighting",
+        "firstChange": 102,
+        "milliseconds": 850.0,
+        "exact850ms": true
+      }
+    },
+    {
+      "service": "M2",
+      "result": {
+        "scenario": "inventoryFull",
+        "blockedTicks": 204,
+        "grants": 0,
+        "reentryClean": true,
+        "grantsBeforeExit": 0
+      }
+    },
+    {
+      "service": "M3",
+      "result": {
+        "scenario": "normal",
+        "blockedTicks": 0,
+        "grants": 1,
+        "reentryClean": true,
+        "phaseAt102": "Fighting",
+        "firstChange": 102,
+        "milliseconds": 850.0,
+        "exact850ms": true
+      }
+    },
+    {
+      "service": "M3",
+      "result": {
+        "scenario": "saveRetry",
+        "blockedTicks": 204,
+        "grants": 1,
+        "reentryClean": true,
+        "phaseAt102": "Fighting",
+        "firstChange": 102,
+        "milliseconds": 850.0,
+        "exact850ms": true
+      }
+    },
+    {
+      "service": "M3",
+      "result": {
+        "scenario": "inventoryFull",
+        "blockedTicks": 204,
+        "grants": 0,
+        "reentryClean": true,
+        "grantsBeforeExit": 0
+      }
+    }
+  ],
+  "sourceHashes": {
+    "upstreamBattle": "B796772092F54B7048C486E8B9FE6C4FA120AB1215B9C1D73F4324DA424C8980",
+    "config": "E453F18477B2E7C7006CA453BC302C92B3039CE818CD28503DD7292DC252CC7C",
+    "adventure": "FA249F99C9813CAFD5073F52AC1DDAFF3F3BF36AD28CAE65652F89CA5478D171"
+  }
+}

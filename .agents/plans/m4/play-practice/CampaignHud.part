@@ -1,0 +1,39 @@
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        void PracticeHud(TideDrill drill)
+        {
+            if (drill.Done)
+            {
+                Panel(236,156,808,350);
+                Label(280,188,700,drill.Passed ? "练习达成" : "再试一次",title);
+                Label(280,245,730,drill.Summary,body,60);
+                string feedback = drill.Passed ? "练习结束，不消耗道具、不发奖励。" : !drill.CounterMode ?
+                    $"约 1.00 秒按 {Key(drill.Slot)}，让两道旋风分别扫中身前与身后的目标。" :
+                    drill.Perfect == 0 ? $"落石前一刻（约 1.18 秒）按 {Key(Guard)} 完美格挡。" :
+                    $"已经完美格挡！等到约 1.70 秒，按 {Key(drill.Slot)} 还击。";
+                Label(280,312,730,feedback,small,60);
+                if (Button(280,402,330,Key(Retry)+"    再练一次",!drill.Passed))
+                { game.Retry(); controls.Flush(); DrawStage(); return; }
+                if (Button(650,402,343,Key(Interact)+"    返回出发页",drill.Passed)) Confirm();
+                return;
+            }
+            int t = drill.Time;
+            string skillKey = Key(drill.Slot);
+            string action = drill.CounterMode ? $"1.18 秒  {Key(Guard)} 精挡     1.70 秒  {skillKey} 反击" :
+                $"1.00 秒  {skillKey} 旋风双扫，前后各命中一次";
+            string cue = drill.Casts > 0 ? $"命中 {drill.Hits} 次" : !drill.CounterMode ?
+                t < 98 ? "准备旋风" : t <= 135 ? skillKey + "  旋风" : "目标已靠近" :
+                t < 120 ? "落石将至" : t < 150 ? Key(Guard) + "  精挡" : drill.Perfect == 0 ? "错过精挡" :
+                t < 180 ? "完美格挡" : t < 230 ? skillKey + "  反击" : "已过反击时机";
+            Panel(22,18,1236,132);
+            Label(46,30,1160,$"舟册练习 · {drill.Name}     {t/120f:0.00} / 2.50 秒      {cue}",title);
+            Label(46,89,1160,action+"      仅本场试装，不消耗道具、不发奖励。",small);
+            var b = drill.Arena;
+            Panel(22,614,1236,86);
+            Label(46,636,930,$"生命 {b.Hp:0}    蓝量 {b.Mp:0}/{b.MaxMp:0}    {config.Skill(drill.Skill).name} 冷却 {b.GetSkillCooldownMs(drill.Skill)/1000f:0.0} 秒     {Key(Pause)} 暂停");
+            if (Button(986,632,243,Key(Interact)+"    返回出发页")) Confirm();
+        }
+    }
+}

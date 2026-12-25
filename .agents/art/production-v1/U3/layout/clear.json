@@ -1,0 +1,438 @@
+{
+  "id": "clear",
+  "title": "三层首通 · 完成",
+  "preview": "preview/clear.png",
+  "layers": {
+    "base": "layers/base-0849ad559046.png",
+    "border": "layers/border-da2f4ca9a0e6.png",
+    "state": "layers/state-062c4927efbd.png",
+    "icons": "layers/icons-4d9481eb3552.png"
+  },
+  "nineSlice": [
+    [
+      "panel",
+      228,
+      136,
+      824,
+      448
+    ],
+    [
+      "well",
+      256,
+      300,
+      376,
+      96
+    ],
+    [
+      "well",
+      648,
+      300,
+      376,
+      96
+    ]
+  ],
+  "icons": [
+    {
+      "key": "gate_shard",
+      "frame": "frame_rare",
+      "xy": [
+        268,
+        316
+      ]
+    },
+    {
+      "key": "duelist_charm",
+      "frame": "frame_rare",
+      "xy": [
+        660,
+        316
+      ]
+    }
+  ],
+  "targets": {
+    "settings": {
+      "hit": [
+        256,
+        512,
+        424,
+        556
+      ],
+      "units": [
+        256,
+        512,
+        168,
+        44
+      ],
+      "state": "normal",
+      "enabled": true
+    },
+    "return": {
+      "hit": [
+        748,
+        512,
+        1024,
+        556
+      ],
+      "units": [
+        748,
+        512,
+        276,
+        44
+      ],
+      "state": "focus",
+      "enabled": true
+    }
+  },
+  "type": [
+    {
+      "text": "首通奖励",
+      "box": [
+        320,
+        164,
+        656,
+        208
+      ],
+      "ink": [
+        320,
+        170,
+        448,
+        201
+      ],
+      "units": [
+        320,
+        164,
+        336,
+        44
+      ],
+      "type": "title",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "第 3 层    /    守门人深处",
+      "box": [
+        660,
+        164,
+        1024,
+        208
+      ],
+      "ink": [
+        829,
+        176,
+        1024,
+        195
+      ],
+      "units": [
+        660,
+        164,
+        364,
+        44
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "经验 +120",
+      "box": [
+        256,
+        240,
+        516,
+        284
+      ],
+      "ink": [
+        256,
+        251,
+        366,
+        272
+      ],
+      "units": [
+        256,
+        240,
+        260,
+        44
+      ],
+      "type": "heading",
+      "fill": "success",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "Lv.3   →   Lv.4",
+      "box": [
+        520,
+        240,
+        772,
+        284
+      ],
+      "ink": [
+        569,
+        253,
+        723,
+        270
+      ],
+      "units": [
+        520,
+        240,
+        252,
+        44
+      ],
+      "type": "heading",
+      "fill": "aqua",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "奖励已保存",
+      "box": [
+        780,
+        240,
+        1024,
+        284
+      ],
+      "ink": [
+        934,
+        253,
+        1024,
+        271
+      ],
+      "units": [
+        780,
+        240,
+        244,
+        44
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "保底",
+      "box": [
+        344,
+        316,
+        620,
+        344
+      ],
+      "ink": [
+        344,
+        322,
+        376,
+        337
+      ],
+      "units": [
+        344,
+        316,
+        276,
+        28
+      ],
+      "type": "small",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "守门残片",
+      "box": [
+        344,
+        346,
+        576,
+        374
+      ],
+      "ink": [
+        344,
+        351,
+        416,
+        369
+      ],
+      "units": [
+        344,
+        346,
+        232,
+        28
+      ],
+      "type": "body",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×1",
+      "box": [
+        580,
+        346,
+        616,
+        374
+      ],
+      "ink": [
+        592,
+        352,
+        616,
+        366
+      ],
+      "units": [
+        580,
+        346,
+        36,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "随机掉落",
+      "box": [
+        736,
+        316,
+        1012,
+        344
+      ],
+      "ink": [
+        736,
+        322,
+        800,
+        338
+      ],
+      "units": [
+        736,
+        316,
+        276,
+        28
+      ],
+      "type": "small",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "守势徽记",
+      "box": [
+        736,
+        346,
+        968,
+        374
+      ],
+      "ink": [
+        736,
+        351,
+        808,
+        368
+      ],
+      "units": [
+        736,
+        346,
+        232,
+        28
+      ],
+      "type": "body",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×1",
+      "box": [
+        972,
+        346,
+        1008,
+        374
+      ],
+      "ink": [
+        984,
+        352,
+        1008,
+        366
+      ],
+      "units": [
+        972,
+        346,
+        36,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "三层试炼完成",
+      "box": [
+        256,
+        420,
+        1024,
+        464
+      ],
+      "ink": [
+        574,
+        431,
+        706,
+        454
+      ],
+      "units": [
+        256,
+        420,
+        768,
+        44
+      ],
+      "type": "heading",
+      "fill": "brass",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        276,
+        512,
+        404,
+        556
+      ],
+      "ink": [
+        304,
+        525,
+        376,
+        543
+      ],
+      "units": [
+        276,
+        512,
+        128,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "保存并返回城镇",
+      "box": [
+        768,
+        512,
+        1004,
+        556
+      ],
+      "ink": [
+        823,
+        525,
+        949,
+        543
+      ],
+      "units": [
+        768,
+        512,
+        236,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    }
+  ]
+}

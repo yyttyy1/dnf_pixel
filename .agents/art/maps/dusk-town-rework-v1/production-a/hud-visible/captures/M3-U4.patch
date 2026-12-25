@@ -1,0 +1,704 @@
+--- a/Assets/Scripts/Adventure/M3TownHud.cs
++++ b/Assets/Scripts/Adventure/M3TownHud.cs
+@@ -20,7 +20,7 @@
+         private Font font;
+         private GUIStyle title, heading, body, small, footer, button, panelStyle, boxStyle, redButton;
+         private Texture2D inkTexture, panelTexture, buttonTexture, brassTexture;
+-        private Vector2 inventoryScroll;
++
+         private string selectedInstanceId;
+         private string modal = "";
+         private WorldInteractableDefinition current;
+@@ -71,6 +71,7 @@
+         {
+             current = row;
+             selectedInstanceId = null;
++            page = 0;
+             if (row.kind == "repair") modal = "repair";
+             else if (row.kind == "clue") modal = "clue";
+             else modal = row.outcomeValue ?? "";
+@@ -88,271 +89,432 @@
+             float scale = Mathf.Min(Screen.width / W, Screen.height / H);
+             float offsetX = (Screen.width - W * scale) * .5f;
+             float offsetY = (Screen.height - H * scale) * .5f;
++            if (Game.Mode == M3Mode.Town) { DrawTown(scale,offsetX,offsetY); return; }
++            var original = GUI.matrix;
+             GUI.matrix = Matrix4x4.TRS(new Vector3(offsetX, offsetY, 0), Quaternion.identity,
+                 new Vector3(scale, scale, 1));
+-            if (Game.Mode == M3Mode.Town)
+-            {
++            try { DrawDungeon(); } finally { GUI.matrix = original; }
++        }
++
++        // U4.1: resolve design coordinates in physical pixels BEFORE IMGUI rasterizes type.
++        // Original PNGs are TextAssets under Resources/TownU4, never flattened UI screenshots.
++        private readonly Dictionary<string, Texture2D> parts = new Dictionary<string, Texture2D>();
++        private readonly Dictionary<int, GUIStyle> faces = new Dictionary<int, GUIStyle>();
++        private readonly Color cream = new Color32(255,243,225,255), muted = new Color32(205,206,217,255),
++            honey = new Color32(240,213,153,255), aqua = new Color32(113,218,208,255),
++            danger = new Color32(255,187,149,255), success = new Color32(177,220,131,255);
++        private float zoom, left, top;
++        private bool Compact => zoom < .75f;
++        private Rect Pixel(float x, float y, float w, float h) => Rect.MinMaxRect(
++            Mathf.Round(left + zoom*x), Mathf.Round(top + zoom*y),
++            Mathf.Round(left + zoom*(x+w)), Mathf.Round(top + zoom*(y+h)));
++
++        private Texture2D Part(string key)
++        {
++            if (parts.TryGetValue(key, out var loaded)) return loaded;
++            var bytes = Resources.Load<TextAsset>("TownU4/" + key);
++            if (!bytes) throw new System.InvalidOperationException("Missing TownU4/" + key);
++            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
++            if (!tex.LoadImage(bytes.bytes, true)) throw new System.InvalidOperationException(key);
++            tex.filterMode = FilterMode.Point;
++            tex.wrapMode = TextureWrapMode.Clamp;
++            return parts[key] = tex;
++        }
++
++        private void Icon(string key, float x, float y, bool flip = false)
++        {
++            var tex = Part(key);
++            GUI.DrawTextureWithTexCoords(Pixel(x,y,tex.width*2,tex.height*2), tex,
++                flip ? new Rect(1,0,-1,1) : new Rect(0,0,1,1));
++        }
++
++        private void Tile(string key, float x, float y, float w, float h)
++        {
++            if (Event.current.type != EventType.Repaint) return;
++            var tex = Part(key);
++            // U1.1 frames have a one-pixel center, with equal borders on every side.
++            float size = tex.width, b = size - 1, uv = (size - 1) / (2*size);
++            for (int j=0; j<3; ++j)
++            for (int i=0; i<3; ++i)
++            {
++                var r = Pixel(x+(i==0 ? 0 : i==1 ? b : w-b), y+(j==0 ? 0 : j==1 ? b : h-b),
++                    i==1 ? w-2*b : b, j==1 ? h-2*b : b);
++                GUI.DrawTextureWithTexCoords(r, tex, new Rect(i==0 ? 0 : i==1 ? uv : 1-uv,
++                    j==0 ? 1-uv : j==1 ? uv : 0, i==1 ? 1/size : uv, j==1 ? 1/size : uv));
++            }
++        }
++
++        private GUIStyle Face(int pt, bool wrap=false, TextAnchor anchor=TextAnchor.MiddleLeft)
++        {
++            bool bold = pt >= 22;
++            int size = Mathf.Max(pt>=18 ? 12 : 11, Mathf.RoundToInt(pt*zoom));
++            int key = size*64 + (int)anchor + (wrap ? 16:0) + (bold ? 32:0);
++            if (!faces.TryGetValue(key, out var face))
++            {
++                face = new GUIStyle {font=font, fontSize=size, fontStyle=bold ? FontStyle.Bold : FontStyle.Normal,
++                    wordWrap=wrap, richText=false, alignment=anchor, clipping=TextClipping.Clip};
++                faces.Add(key, face);
++            }
++            return face;
++        }
++
++        private float Measure(string s, int pt=18) => Mathf.Ceil(Face(pt).CalcSize(new GUIContent(s)).x / zoom);
++
++        private void Text(float x, float y, float w, float h, string s, int pt=18, Color? tint=null,
++                          TextAnchor anchor=TextAnchor.MiddleLeft, bool wrap=false)
++        {
++            var r=Pixel(x,y,w,h);
++            var face=Face(pt,wrap,anchor);
++            face.normal.textColor=tint ?? cream;
++#if TOWN_U4_PROBE
++            if (Event.current.type==EventType.Repaint) VisibleTrial.Observe(font,face,r,s,wrap);
++#endif
++            GUI.Label(r, s, face);
++        }
++
++        private const TextAnchor Center = TextAnchor.MiddleCenter, Right = TextAnchor.MiddleRight;
++        private bool Press(float x, float y, float w, string caption, bool enabled=true, string state="normal")
++        {
++            Rect r=Pixel(x,y,w,44);
++            bool active=enabled && GUI.enabled;
++            bool hover=active && r.Contains(Event.current.mousePosition);
++            bool clicked=active && GUI.Button(r,GUIContent.none,GUIStyle.none);
++            if (hover && GUIUtility.hotControl!=0) state="pressed";
++            else if (hover && state!="danger") state="hover";
++            Tile("button-"+(enabled ? state : "disabled"),x,y,w,44);
++            if (state=="focus" && active) Tile("focus",x-4,y-4,w+8,52);
++            if (!enabled) Icon("lock",x+12,y+10);
++            int indent=enabled ? 0:28;
++            Text(x+indent,y+(state=="pressed" ? 2:0),w-indent,44,caption,18,enabled ? cream:muted,Center);
++            return clicked;
++        }
++
++        private float Keycap(float x,float y,string key)
++        {
++            float w=Mathf.Max(38,Measure(key,16)+20);
++            Tile("keycap",x,y,w,32);
++            Text(x,y,w,32,key,16,new Color32(36,35,51,255),Center);
++            return w;
++        }
++        private void DrawTown(float scale,float offsetX,float offsetY)
++        {
++            zoom=scale; left=offsetX; top=offsetY;
++            var saved=GUI.matrix;
++            bool enabled=GUI.enabled;
++            try
++            {
++                GUI.matrix=Matrix4x4.identity;
++                GUI.enabled=enabled && !Game.KeyBindings.IsOpen && !HasModal;
+                 DrawTownChrome();
++                GUI.enabled=enabled && !Game.KeyBindings.IsOpen;
+                 if (HasModal) DrawModal();
+             }
+-            else DrawDungeon();
++            finally { GUI.matrix=saved; GUI.enabled=enabled; }
+         }
+ 
+         private void DrawTownChrome()
+         {
+-            var profile = Game.Service.Profile;
+-            Box(new Rect(0, 0, W, 68), inkTexture);
+-            Label(new Rect(28, 13, 320, 36), "暮铃镇 · 山城入口", title);
+-            Label(new Rect(340, 18, 500, 34),
+-                $"剑士 Lv.{profile.level}  经验 {profile.experience}/{Game.Service.LevelData.expToNext}   " +
+-                Materials(profile), body);
+-            if (GUI.Button(new Rect(1024, 14, 112, 38), Game.Input.KeyLabel(InputActionId.QuickSave) + " 保存", button))
+-                Game.SaveNow();
+-            if (GUI.Button(new Rect(1144, 14, 112, 38), "按键设置", button)) Game.OpenInputSettings();
+-
+-            Box(new Rect(0, 674, W, 46), inkTexture);
+-            string directions = InputKeyCatalog.DisplayName(Game.Input.Profile.GetKey(InputActionId.MoveLeft)) +
+-                                InputKeyCatalog.DisplayName(Game.Input.Profile.GetKey(InputActionId.MoveUp)) +
+-                                InputKeyCatalog.DisplayName(Game.Input.Profile.GetKey(InputActionId.MoveDown)) +
+-                                InputKeyCatalog.DisplayName(Game.Input.Profile.GetKey(InputActionId.MoveRight));
+-            Label(new Rect(24, 684, 750, 28),
+-                $"[{directions}] 行走与纵深换位   [{Game.Input.KeyLabel(InputActionId.Interact)}] 靠近后交互   " +
+-                $"[{Game.Input.KeyLabel(InputActionId.Pause)}] 返回/关闭", footer);
+-            Label(new Rect(774, 684, 486, 28), Game.Message ?? "", footer);
+-            if (!HasModal && !string.IsNullOrEmpty(Game.InteractionPrompt))
+-            {
+-                Box(new Rect(386, 616, 508, 46), panelStyle);
+-                Label(new Rect(402, 624, 476, 30), Game.InteractionPrompt, body);
+-            }
+-        }
+-
++            var p=Game.Service.Profile;
++            GUI.DrawTexture(Pixel(0,0,W,68),Part("top"));
++            GUI.DrawTexture(Pixel(0,674,W,46),Part("bottom"));
++            Icon("roof",24,6);
++            Text(84,0,110,64,"暮铃镇",32,honey);
++            if (!Compact) Text(200,0,84,68,"山城入口",16,muted);
++            Icon("knot",Compact ? 208:292,22);
++            Text(Compact ? 260:350,0,120,66,$"剑士 Lv.{p.level}",22);
++            Icon("experience",Compact ? 388:468,16);
++            Text(Compact ? 430:510,0,Compact ? 192:144,66,$"经验 {p.experience}/{Game.Service.LevelData.expToNext}",18,aqua);
++            int i=0;
++            foreach (var stack in p.materials)
++            {
++                float x=638+168*(i%2), y=p.materials.Count>2 ? 5+27*(i/2):19;
++                string label=Game.World.ItemName(stack.itemId)+" ×"+stack.quantity;
++                Text(x,y,166,28,label,16,stack.itemId==WorldService.KeyMaterial ? honey:muted);
++                i++;
++            }
++            if (i==0) Text(650,0,160,66,"无材料",16,muted);
++            string saveKey=Game.Input.KeyLabel(InputActionId.QuickSave);
++            if (Press(984,10,144,saveKey+" 保存")) Game.SaveNow();
++            if (Press(1140,10,116,"按键设置")) Game.OpenInputSettings();
++            string key=Game.Input.KeyLabel(InputActionId.Interact);
++            string directions=Game.Input.KeyLabel(InputActionId.MoveLeft)+Game.Input.KeyLabel(InputActionId.MoveUp)+
++                Game.Input.KeyLabel(InputActionId.MoveDown)+Game.Input.KeyLabel(InputActionId.MoveRight);
++            float at=24;
++            void Hint(string cap,string text)
++            {
++                at+=Keycap(at,681,cap)+8;
++                float width=Measure(text,16)+2;
++                Text(at,674,width,46,text,16);
++                at+=width+20;
++            }
++            Hint(directions, Compact ? "移动":"行走与纵深换位");
++            Hint(key, Compact ? "交互":"靠近后交互");
++            Hint(Game.Input.KeyLabel(InputActionId.Pause), Compact ? "关闭":"返回 / 关闭");
++            string msg=Game.Message ?? "";
++            int path=msg.IndexOf("  ·  存档：",System.StringComparison.Ordinal);
++            if (path>=0) msg=msg.Substring(0,path);
++            if (msg=="新档") msg="新档 · 靠近地标即可交互";
++            if (msg.StartsWith("旅店药炉重新营业")) msg="休整完成，生命与 MP 已恢复。";
++            float available=1280-at-88/zoom;
++            if (Measure(msg,16)>available)
++            {
++                int cut=msg.Length;
++                while (cut>0 && Measure(msg.Substring(0,cut)+"…",16)>available) --cut;
++                msg=msg.Substring(0,cut)+"…";
++            }
++            if (available>0) Text(at,674,available,46,msg,16,aqua,Right);
++            if (HasModal || string.IsNullOrEmpty(Game.InteractionPrompt)) return;
++            string prompt=Game.InteractionPrompt;
++            prompt=prompt.Substring(prompt.IndexOf("] ",System.StringComparison.Ordinal)+2);
++            const float halfHero=128f*.44f*.5f;
++            bool raise=Game.PlayerY<=52 && Game.PlayerX+halfHero>193 && Game.PlayerX-halfHero<447;
++            float py=raise ? 444:616;
++            Tile("tooltip",386,py,508,46);
++            Icon("hook",386,py); Icon("hook",874,py,true);
++            float keyWidth=Mathf.Max(38,Measure(key,16)+20);
++            float width=Measure(prompt)+2;
++            float px=640-(keyWidth+16+width)/2;
++            Keycap(px,py+7,key);
++            Text(px+keyWidth+16,py,width,46,prompt);
++        }
+         private void DrawModal()
+         {
+-            GUI.color = new Color(1, 1, 1, .55f);
+-            Box(new Rect(0, 68, W, 606), inkTexture);
+-            GUI.color = Color.white;
++            var color=GUI.color;
++            GUI.color=new Color32(15,21,47,142);
++            GUI.DrawTexture(Pixel(0,68,W,606),Texture2D.whiteTexture);
++            GUI.color=color;
+             switch (modal)
+             {
+                 case "repair": DrawRepair(); break;
+-                case "clue": DrawClue(); break;
+                 case "notice_board": DrawNoticeBoard(); break;
++                case "gate": DrawGate(); break;
++                case "clue":
++                    if (Frame(current.name,736,320)) break;
++                    Text(300,302,680,86,current.description,18,wrap:true);
++                    if (Press(738,448,242,"记下线索并关闭",true,"focus")) CloseModal();
++                    break;
+                 case "dojo": DrawDojo(); break;
++                case "inn": DrawInn(); break;
+                 case "workshop": DrawWorkshop(); break;
+                 case "storage": DrawStorage(); break;
+-                case "inn": DrawInn(); break;
+-                case "gate": DrawGate(); break;
+                 default: CloseModal(); break;
+             }
+         }
+ 
+-        private void Frame(string headingText, float height = 508)
+-        {
+-            float y = (720 - height) * .5f;
+-            Box(new Rect(170, y, 940, height), panelStyle);
+-            Label(new Rect(198, y + 18, 760, 42), headingText, title);
+-            if (GUI.Button(new Rect(1006, y + 18, 76, 36), "关闭", button)) CloseModal();
++        private bool Frame(string caption,float w,float h)
++        {
++            float x=(W-w)/2,y=(H-h)/2;
++            Tile("panel",x,y,w,h);
++            Icon("bell-clasp",x+28,y+26);
++            Text(x+92,y+28,w-260,44,caption,32,honey);
++            Icon("knot",x+28,y+77); Icon("knot",x+w-62,y+77,true);
++            var color=GUI.color;
++            GUI.color=new Color32(73,90,129,255);
++            GUI.DrawTexture(Pixel(x+58,y+84,w-116,4),Texture2D.whiteTexture);
++            GUI.color=color;
++            if (!Press(x+w-140,y+28,112,"关闭")) return false;
++            CloseModal(); return true;
+         }
+ 
+         private void DrawRepair()
+         {
+-            Frame(current.name);
+-            var preview = Game.World.PreviewRepair(current.id);
+-            Label(new Rect(206, 220, 360, 32), preview.Cost, heading);
+-            Label(new Rect(206, 266, 820, 76), preview.Consequence, body);
+-            Label(new Rect(206, 354, 820, 48), current.confirmText, small);
+-            Label(new Rect(206, 414, 820, 48),
+-                preview.CanConfirm ? "确认后将原子完成：检查、扣除、写标记、开放路线与保存。" : preview.Reason, small);
+-            if (preview.CanConfirm &&
+-                GUI.Button(new Rect(394, 542, 220, 46), "确认修复并交付", button))
+-                Game.ConfirmRepair(current);
+-            if (GUI.Button(new Rect(666, 542, 220, 46), "取消，不扣材料", button)) CloseModal();
+-        }
+-
+-        private void DrawClue()
+-        {
+-            Frame(current.name, 420);
+-            Label(new Rect(206, 230, 820, 72), current.description, body);
+-            if (GUI.Button(new Rect(206, 386, 260, 44), "记下线索并关闭", button)) CloseModal();
+-        }
+-
++            if (Frame("修复"+current.name,860,464)) return;
++            var preview=Game.World.PreviewRepair(current.id);
++            string choice=Game.World.State.landmarkChoice;
++            bool chosen=choice!="unselected", own=choice==current.outcomeValue;
++            bool bridge=current.id=="bridge";
++            var n=Game.World.MaterialCount(current.requirementValue);
++            Icon(bridge ? "sentry_route":"bell_gate",238,232);
++            Text(282,232,750,32,bridge ? "哨塔侧路":"钟楼旧门",22,aqua);
++            Text(238,266,804,50,preview.Consequence,18,wrap:true);
++            Tile("well",238,324,804,68);
++            Text(258,324,540,68,preview.Cost,22);
++            Text(810,324,212,68,"持有 "+n,18,n>0 ? aqua:muted,Right);
++            Text(238,410,804,44,own ? current.successText : chosen ? preview.Reason : current.confirmText,18,own ? success:danger);
++            string status=own ? "已完成修复，传送点保留。" : chosen ? "已选择："+Game.World.Interactable(choice).name :
++                preview.CanConfirm ? "确认后扣除材料，开放路线与传送点，并保存本次选择。" : preview.Reason;
++            Text(238,456,804,40,status,16,chosen || preview.CanConfirm ? muted:danger);
++            if (Press(582,520,220,"取消，不扣材料",true,"focus")) { CloseModal(); return; }
++            if (Press(822,520,220,"确认修复并交付",preview.CanConfirm,"danger")) Game.ConfirmRepair(current);
++        }
++
++        private void DrawGate()
++        {
++            var routes=new List<WorldRouteDefinition>(Game.World.AvailableRoutes());
++            float height=336+144*Mathf.Max(0,routes.Count-1);
++            if (Frame("山门与路牌 · 当前可进入的地区",956,height)) return;
++            float y=(H-height)/2+104;
++            Text(190,y,900,40,"普通试炼按等级和装备开放。修通的路线可从山门直接进入。",18,muted);
++            if (routes.Count==0) Text(190,y+76,900,40,"当前没有可进入的路线。");
++            y+=52;
++            foreach (var r in routes)
++            {
++                Tile("well",190,y,900,128);
++                Icon(r.id,208,y+18);
++                Text(252,y+12,650,40,r.name+"  ·  "+Game.World.Area(r.area).name,22);
++                Text(252,y+50,650,68,r.description.Replace(" M2 ",""),18,muted,wrap:true);
++                bool focus=!string.IsNullOrEmpty(r.requiredChoice) || routes.Count==1;
++                if (focus) Icon("selected",908,y+56);
++                if (Press(940,y+42,128,"进入",true,focus ? "focus":"normal")) { Game.OpenRoute(r.id); return; }
++                if (Game.World.State.teleports.Contains("teleport."+r.area) && !string.IsNullOrEmpty(r.requiredChoice))
++                    Text(924,y+88,160,34,"传送点已开放",16,aqua,Center);
++                y+=144;
++            }
++        }
+         private void DrawNoticeBoard()
+         {
+-            Frame("公告栏 · 主线、线索与世界变化", 520);
+-            var world = Game.World;
+-            float y = 208;
+-            string[] lines = {
+-                Game.Service.MaterialCount(WorldService.KeyMaterial) > 0
+-                    ? "山道首通已带回唯一材料：暮铃铜丝绳。断桥与钟楼只能选择一处。"
+-                    : "主线：从山门进入山道，完成第一趟巡山偶战斗；首通必得暮铃铜丝绳。",
+-                world.State.landmarkChoice == "bridge"
+-                    ? "已完成：断桥接通，哨塔侧路可直达守门人。"
+-                    : world.State.landmarkChoice == "clock"
+-                        ? "已完成：钟楼恢复摆动，旧门后可在首领预警时敲铃。"
+-                        : "未选择：查看断桥/钟楼时先读用途、代价和后果，确认才会扣除。",
+-                world.HasEvent(WorldService.HiddenEventId)
+-                    ? "传闻已解：守门人撞开裂墙，点灯人获救，整条街灯火恢复。"
+-                    : "线索：钟楼南侧裂墙与守门人盾沿齐高；战斗中留意他撞墙后的异常。",
+-                world.Facility("town.inn") == "open"
+-                    ? "旅店药铺：已经完成过一次明确休整，营业窗灯已点亮。"
+-                    : "旅店药铺：可进入完成休整；恢复后窗灯和药炉状态会改变。",
+-            };
+-            foreach (var line in lines)
+-            {
+-                Box(new Rect(202, y, 876, 72), boxStyle);
+-                Label(new Rect(220, y + 14, 840, 48), line, body);
+-                y += 82;
+-            }
++            if (Frame("公告栏 · 主线、线索与世界变化",976,524)) return;
++            var world=Game.World;
++            string choice=world.State.landmarkChoice;
++            bool hidden=world.HasEvent(WorldService.HiddenEventId);
++            void Row(int i,string label,string text)
++            {
++                float y=202+i*100;
++                Tile("well",180,y,920,88);
++                Text(204,y,86,88,label,22,honey);
++                Text(304,y+8,776,72,text,18,hidden && i==2 ? success:cream,wrap:true);
++            }
++            Row(0,"山道",choice!="unselected" ? "山道首通带回的暮铃铜丝绳已用于修复"+world.Interactable(choice).name+"。" :
++                world.MaterialCount(WorldService.KeyMaterial)>0 ? "山道首通已带回暮铃铜丝绳。断桥与钟楼只能选择一处。" :
++                "主线：从山门进入山道，打败巡山偶；首通必得暮铃铜丝绳。");
++            Row(1,"地标",choice=="bridge" ? "已完成：断桥接通，哨塔侧路可直达守门人。" :
++                choice=="clock" ? "已完成：钟楼恢复摆动，旧门后可在首领预警时敲铃。" :
++                "未选择：可先查看断桥与钟楼的用途和代价，确认才会扣除材料。");
++            Row(2,"传闻",hidden ? "传闻已解：守门人撞开裂墙，点灯人获救，整条街灯火恢复。" :
++                "线索：钟楼南侧裂墙与守门人盾沿齐高；留意他撞墙后的异常。");
++            Row(3,"营业",world.Facility("town.inn")=="open" ? "旅店药铺：已休整，营业窗灯已点亮。" :
++                "旅店药铺：可前往休整；恢复后窗灯和药炉状态会改变。");
+         }
+ 
+         private void DrawDojo()
+         {
+-            Frame("暮铃道场 · 训练与已开放试炼", 520);
+-            var profile = Game.Service.Profile;
+-            Label(new Rect(206, 202, 860, 54),
+-                "沿用 M1/M2 的手动战斗、房间重练、首通幂等与装备构筑；不提供自动讨伐、托管或扫荡。", body);
+-            float y = 270;
+-            for (int layer = 1; layer <= 3; layer++)
+-            {
+-                bool open = Game.Service.CanEnterLayer(layer, out string reason);
+-                var room = Game.Service.Catalog.Dungeon(layer);
+-                if (layer == 1)
+-                {
+-                    if (GUI.Button(new Rect(206, y, 860, 48),
+-                        "进入山道训练房 · 巡山偶教学（手动战斗）", button))
+-                        Game.EnterLayer(1);
+-                    y += 58;
+-                    continue;
+-                }
+-                if (!open) continue;
+-                if (GUI.Button(new Rect(206, y, 860, 48),
+-                    $"进入第 {layer} 层 · {room.name}（当前可进入）", button))
+-                    Game.EnterLayer(layer);
+-                y += 58;
+-            }
+-            Label(new Rect(206, 456, 860, 44),
+-                $"当前四槽与强化直接生效；武器强化标记：{FlagText(profile, "weapon.enhancement.1")}", small);
+-        }
+-
+-        private void DrawGate()
+-        {
+-            Frame("山门与路牌 · 当前可进入的地区", 540);
+-            Label(new Rect(206, 202, 860, 44),
+-                "只列出当前实际可进入的路线。普通试炼遵守 M2 等级/装备门槛；修通路线改变进入或处理方式。", small);
+-            float y = 266;
+-            foreach (var route in Game.World.AvailableRoutes())
+-            {
+-                Box(new Rect(202, y, 876, 76), boxStyle);
+-                var area = Game.World.Area(route.area);
+-                Label(new Rect(220, y + 8, 620, 28), $"{route.name}  ·  {area.name}", heading);
+-                Label(new Rect(220, y + 40, 650, 26), route.description, small);
+-                if (GUI.Button(new Rect(936, y + 18, 126, 40), "进入", button))
+-                    Game.OpenRoute(route.id);
+-                y += 86;
+-            }
+-            if (y == 266) Label(new Rect(206, 286, 840, 40), "当前没有可进入的路线。", body);
+-        }
+-
++            if (Frame("暮铃道场 · 训练与已开放试炼",864,468)) return;
++            Text(236,230,808,64,"手动战斗，可重练当前房间。四槽装备与强化直接生效，首通奖励仅发放一次。",18,wrap:true);
++            float y=298;
++            for (int layer=1; layer<=3; ++layer)
++            {
++                if (layer!=1 && !Game.Service.CanEnterLayer(layer,out _)) continue;
++                var room=Game.Service.Catalog.Dungeon(layer);
++                string label=layer==1 ? "进入山道训练房 · 巡山偶教学（手动战斗）" : $"进入第 {layer} 层 · {room.name}（当前可进入）";
++                if (Press(236,y,808,label,true,layer==1 ? "focus":"normal")) { Game.EnterLayer(layer); return; }
++                y+=64;
++            }
++            Text(236,514,808,40,"武器强化标记："+FlagText(Game.Service.Profile,"weapon.enhancement.1"),16,muted);
++        }
++
++        private void DrawInn()
++        {
++            if (Frame("旅馆与药铺 · 休整",796,384)) return;
++            bool open=Game.World.Facility("town.inn")=="open";
++            Text(270,272,740,68,open ? "药炉与客房正在营业；休整可补满生命与 MP，下一次战斗从满状态开始。" :
++                "客房与药炉正在整理。休整后营业窗灯会点亮，生命与 MP 恢复到满值。",18,wrap:true);
++            Tile("well",270,352,740,72);
++            for (int i=0;i<2;++i)
++            {
++                int x=294+i*360;
++                Icon(i==0 ? "hp":"mp",x,372);
++                Text(x+48,352,104,72,i==0 ? "生命":"MP",22);
++                Text(x+140,352,166,72,open ? "已恢复":"休整后恢复",18,open ? success:muted,Right);
++            }
++            Text(270,480,476,44,open ? "地图状态：旅店营业窗灯已点亮":"地图状态：整理 / 尚未营业",18,aqua);
++            if (Press(778,480,232,open ? "再次休整并恢复":"休整并恢复",true,"focus")) Game.RestAtInn();
++        }
+         private void DrawWorkshop()
+         {
+-            Frame("工坊 · M2 配方、强化与材料", 560);
+-            var profile = Game.Service.Profile;
+-            Label(new Rect(206, 202, 860, 34), "材料：" + Materials(profile), heading);
+-            float y = 252;
+-            foreach (var recipe in Game.Service.Catalog.Config.recipes)
+-            {
+-                var output = Game.Service.Catalog.Item(recipe.outputItem);
+-                bool unlocked = string.IsNullOrEmpty(recipe.unlockFlag) ||
+-                                profile.unlockedFeatures.Contains(recipe.unlockFlag);
+-                bool made = profile.recipes.Exists(mark => mark.recipeId == recipe.id);
+-                bool can = unlocked && (!made || recipe.repeatable);
+-                Box(new Rect(202, y, 876, 68), boxStyle);
+-                Label(new Rect(220, y + 8, 600, 30),
+-                    $"{output.name}  ·  {CostText(recipe.materialCosts)}", body);
+-                Label(new Rect(220, y + 40, 590, 22),
+-                    !unlocked ? "尚未达到解锁条件" : made && !recipe.repeatable ? "该图纸已制作" :
+-                    "点击制作；材料不足时整次事务不扣费", small);
+-                if (can && GUI.Button(new Rect(962, y + 14, 96, 40), "制作", button))
+-                    Game.Craft(recipe.id);
+-                y += 78;
+-            }
+-            var preset = CombatBuildFactory.ActivePreset(profile);
+-            var weapon = Game.Find(preset.weapon);
+-            if (weapon != null)
+-            {
+-                string weaponName = Game.Service.Catalog.Item(weapon.itemId).name;
+-                if (GUI.Button(new Rect(202, 500, 876, 42),
+-                    $"强化当前武器：{weaponName} +{weapon.enhancement}（只消耗本次材料，失败不碎装）", button))
+-                    Game.EnhanceSelected(weapon.instanceId);
+-            }
+-        }
+-
++            if (Frame("工坊 · 制作与强化",1208,588)) return;
++            var p=Game.Service.Profile;
++            Tile("well",64,180,320,452);
++            Text(84,194,280,44,"持有材料",22,honey);
++            int y=248;
++            foreach (var item in Game.Service.Catalog.Config.items)
++            {
++                if (item.kind!="material") continue;
++                Icon(item.id,84,y);
++                Text(150,y,204,48,item.name+" ×"+Game.World.MaterialCount(item.id),16);
++                y+=80;
++            }
++            Text(402,180,380,38,"制作图纸",22,honey);
++            y=224;
++            foreach (var r in Game.Service.Catalog.Config.recipes)
++            {
++                var output=Game.Service.Catalog.Item(r.outputItem);
++                bool unlocked=string.IsNullOrEmpty(r.unlockFlag) || p.unlockedFeatures.Contains(r.unlockFlag);
++                bool made=!r.repeatable && p.recipes.Exists(mark=>mark.recipeId==r.id);
++                bool enough=p.gold>=r.goldCost;
++                foreach (var cost in r.materialCosts) enough &= Game.World.MaterialCount(cost.itemId)>=cost.quantity;
++                string reason=made ? "已制作" : !unlocked ? "图纸未解锁" : !enough ? "材料不足" :
++                    p.inventory.Count>=ProgressionService.InventoryCapacity ? "背包已满" :
++                    p.level<output.requiredLevel ? $"需要 Lv.{output.requiredLevel}" : "";
++                Tile("well",400,y,384,128);
++                Icon(output.id,414,y+10);
++                Text(478,y+8,288,40,output.name,22);
++                Text(416,y+58,246,64,CostText(r.materialCosts),16,muted,wrap:true);
++                if (reason!="") Text(624,y+8,144,40,reason,16,danger,Right);
++                if (Press(668,y+64,100,"制作",reason=="")) { Game.Craft(r.id); return; }
++                y+=140;
++            }
++            Tile("well",800,180,416,452);
++            Text(824,194,368,44,"当前武器",22,honey);
++            var weapon=Game.Find(CombatBuildFactory.ActivePreset(p).weapon);
++            if (weapon==null) { Text(824,264,360,50,"未装备武器"); return; }
++            Icon(weapon.itemId,824,258);
++            Text(894,258,298,48,ItemLabel(weapon.instanceId),22);
++            if (weapon.enhancement>=3) { Text(824,330,360,44,"已达强化上限",18,success); return; }
++            var rule=Game.Service.Catalog.Enhancement(weapon.enhancement);
++            Text(824,320,360,74,CostText(rule.materialCosts),18,wrap:true);
++            Text(824,410,360,94,$"成功率 {rule.successChance:0%}。失败只消耗本次材料，不碎装，不掉级。",18,muted,wrap:true);
++            if (Press(824,556,368,"强化当前武器")) Game.EnhanceSelected(weapon.instanceId);
++        }
++
++        private int page;
+         private void DrawStorage()
+         {
+-            Frame("仓库与装备架 · 四槽、背包、双预设", 560);
+-            var profile = Game.Service.Profile;
+-            Box(new Rect(202, 202, 210, 70), boxStyle);
+-            if (GUI.Button(new Rect(212, 216, 92, 40),
+-                (profile.activePresetId == "build_a" ? "● " : "") + "预设 A", button))
+-                Game.SwitchPreset("build_a");
+-            if (GUI.Button(new Rect(310, 216, 92, 40),
+-                (profile.activePresetId == "build_b" ? "● " : "") + "预设 B", button))
+-                Game.SwitchPreset("build_b");
+-            var active = CombatBuildFactory.ActivePreset(profile);
+-            string[] slots = { "武器", "上衣", "鞋", "饰品" };
+-            string[] ids = { active.weapon, active.top, active.boots, active.accessory };
+-            for (int i = 0; i < 4; i++)
+-                Label(new Rect(202, 286 + i * 48, 250, 34), slots[i] + "  " + ItemLabel(ids[i]), body);
+-            Box(new Rect(470, 202, 370, 382), boxStyle);
+-            Label(new Rect(486, 212, 330, 30), $"背包 {profile.inventory.Count}/{ProgressionService.InventoryCapacity}", heading);
+-            Rect view = new Rect(486, 250, 334, 320);
+-            inventoryScroll = GUI.BeginScrollView(view, inventoryScroll,
+-                new Rect(0, 0, 316, profile.inventory.Count * 38 + 6));
+-            for (int i = 0; i < profile.inventory.Count; i++)
+-            {
+-                var item = profile.inventory[i];
+-                if (GUI.Button(new Rect(0, i * 38, 312, 34),
+-                    (item.instanceId == selectedInstanceId ? "▶ " : "") + ItemLabel(item.instanceId), button))
+-                    selectedInstanceId = item.instanceId;
+-            }
+-            GUI.EndScrollView();
+-            var selected = Game.Find(selectedInstanceId);
+-            if (selected != null)
+-            {
+-                var definition = Game.Service.Catalog.Item(selected.itemId);
+-                Box(new Rect(858, 202, 224, 382), boxStyle);
+-                Label(new Rect(872, 216, 196, 150),
+-                    definition.name + "\n" + Rarity(definition.rarity) + "\n" + Stats(definition) +
+-                    "\n" + EffectDescription(definition), small);
+-                if (!Game.IsEquipped(selected.instanceId) &&
+-                    GUI.Button(new Rect(874, 382, 192, 42), "装备", button))
+-                    Game.EquipSelected(selected.instanceId);
+-                if (Game.IsEquipped(selected.instanceId) &&
+-                    GUI.Button(new Rect(874, 430, 192, 42), "卸下", button))
+-                    Game.UnequipSelected(selected.instanceId);
+-                if (definition.slot == "weapon" && selected.enhancement < 3 &&
+-                    GUI.Button(new Rect(874, 478, 192, 42), "送至工坊强化", button))
+-                    Game.EnhanceSelected(selected.instanceId);
+-            }
+-        }
+-
+-        private void DrawInn()
+-        {
+-            Frame("旅馆与药铺 · 明确休整", 430);
+-            var open = Game.World.Facility("town.inn") == "open";
+-            Label(new Rect(206, 220, 820, 64),
+-                open ? "药炉与客房正在营业；休整会把生命与 MP 恢复到安全满值，下一次战斗从满状态开始。"
+-                    : "客房与药炉正在整理。提交一次休整后，营业窗灯会点亮，生命与 MP 恢复到安全满值。", body);
+-            if (GUI.Button(new Rect(206, 340, 260, 46), open ? "再次休整并恢复" : "休整并恢复", button))
+-                Game.RestAtInn();
+-            Label(new Rect(486, 348, 520, 32),
+-                open ? "地图状态：旅店营业窗灯已点亮" : "地图状态：整理 / 尚未营业", jadeText());
+-        }
+-
+-        private GUIStyle jadeText()
+-        {
+-            var style = new GUIStyle(body);
+-            style.normal.textColor = jade;
+-            return style;
++            if (Frame("仓库与装备架",1208,588)) return;
++            var p=Game.Service.Profile;
++            var active=CombatBuildFactory.ActivePreset(p);
++            bool a=p.activePresetId=="build_a";
++            if (Press(64,184,152,"预设 A",true,a ? "focus":"normal")) Game.SwitchPreset("build_a");
++            if (Press(232,184,152,"预设 B",true,a ? "normal":"focus")) Game.SwitchPreset("build_b");
++            void Slot(int y,string slot,string name,string id)
++            {
++                Tile("well",64,y,320,86);
++                Icon(Game.Find(id)?.itemId ?? "empty_"+slot,80,y+18);
++                Text(144,y+6,224,34,name,16,honey);
++                Text(144,y+40,224,40,ItemLabel(id));
++            }
++            Slot(246,"weapon","武器",active.weapon);
++            Slot(342,"top","上衣",active.top);
++            Slot(438,"boots","鞋",active.boots);
++            Slot(534,"accessory","饰品",active.accessory);
++            Text(400,176,384,36,$"背包 {p.inventory.Count}/{ProgressionService.InventoryCapacity}",22,honey);
++            if (p.inventory.Count==0) return;
++            int last=(p.inventory.Count-1)/5;
++            page=Mathf.Clamp(page,0,last);
++            if (Game.Find(selectedInstanceId)==null) selectedInstanceId=p.inventory[page*5].instanceId;
++            for (int i=0; i<5 && i+page*5<p.inventory.Count; ++i)
++            {
++                var it=p.inventory[i+page*5];
++                int y=216+i*72;
++                Tile("well",400,y,384,64);
++                Icon(it.itemId,416,y+8);
++                if (it.instanceId==selectedInstanceId) Icon("selected",466,y+24);
++                if (Press(496,y+10,272,ItemLabel(it.instanceId))) selectedInstanceId=it.instanceId;
++            }
++            if (Press(400,584,128,"上一页",page>0)) { --page; selectedInstanceId=null; return; }
++            Text(530,584,124,44,$"{page+1} / {last+1}",18,muted,Center);
++            if (Press(656,584,128,"下一页",page<last)) { ++page; selectedInstanceId=null; return; }
++            var selected=Game.Find(selectedInstanceId);
++            var d=Game.Service.Catalog.Item(selected.itemId);
++            Tile("well",800,180,416,452);
++            Text(824,194,368,48,ItemLabel(selectedInstanceId)+" · "+Rarity(d.rarity),22,honey);
++            Text(824,256,368,70,Stats(d),18,wrap:true);
++            Text(824,332,368,108,EffectDescription(d),18,aqua,wrap:true);
++            bool equipped=Game.IsEquipped(selectedInstanceId);
++            if (Press(824,480,368,equipped ? "卸下":"装备"))
++            {
++                if (equipped) Game.UnequipSelected(selectedInstanceId); else Game.EquipSelected(selectedInstanceId);
++            }
++            if (d.slot=="weapon" && selected.enhancement<3 && Press(824,556,368,"送至工坊强化")) Game.EnhanceSelected(selectedInstanceId);
+         }
+ 
+         private void DrawDungeon()
+@@ -486,6 +648,7 @@
+ 
+         private void OnDestroy()
+         {
++            foreach (var part in parts.Values) Destroy(part);
+             if (font) Destroy(font);
+             if (inkTexture) Destroy(inkTexture);
+             if (panelTexture) Destroy(panelTexture);
+--- a/Assets/Scripts/Adventure/M3TownGame.cs
++++ b/Assets/Scripts/Adventure/M3TownGame.cs
+@@ -169,6 +169,12 @@
+                 SaveNow();
+                 Input.Consume(InputActionId.QuickSave);
+             }
++            if (hud.HasModal && Input.IsPressed(InputActionId.Pause))
++            {
++                hud.CloseModal();
++                Input.ClearUnconsumed();
++                return;
++            }
+             bool blocked = hud.HasModal || Paused;
+             int x = Input.Axis(InputActionId.MoveLeft, InputActionId.MoveRight);
+             int y = Input.Axis(InputActionId.MoveUp, InputActionId.MoveDown);

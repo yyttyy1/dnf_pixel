@@ -1,0 +1,66 @@
+{
+  "clips": 19,
+  "frames": 216,
+  "unique_pngs": 147,
+  "alpha": [
+    0,
+    255
+  ],
+  "min_margin_px": 10,
+  "wall_edge_margin_px": 2,
+  "gif_totals_verified": 40,
+  "nominal_ms": {
+    "p1_idle": 800,
+    "p1_move": 800,
+    "p1_hurt": 320,
+    "p1_break": 900,
+    "p1_bell": 1800,
+    "p1_death": 600,
+    "p1_gate_charge": 2270,
+    "p1_gate_slam": 1530,
+    "p2_idle": 800,
+    "p2_move": 800,
+    "p2_hurt": 320,
+    "p2_break": 900,
+    "p2_bell": 1800,
+    "p2_death": 600,
+    "p2_phase": 900,
+    "p2_wall_stun": 1400,
+    "p2_gate_charge": 2270,
+    "p2_gate_slam": 1530,
+    "p2_gate_wall_charge": 1940
+  },
+  "config_verified": {
+    "p1_gate_charge": [
+      820,
+      500,
+      950
+    ],
+    "p1_gate_slam": [
+      520,
+      130,
+      880
+    ],
+    "p2_gate_charge": [
+      820,
+      500,
+      950
+    ],
+    "p2_gate_slam": [
+      520,
+      130,
+      880
+    ],
+    "p2_gate_wall_charge": [
+      720,
+      500,
+      720
+    ]
+  },
+  "checks": [
+    "reopened RGBA, binary alpha, nonempty, uncropped",
+    "all frames bottom exclusive 212; grip and shield tip opaque",
+    "viewport x=106 / 1088, both facings",
+    "configured attack stages and decoded GIF total durations"
+  ]
+}

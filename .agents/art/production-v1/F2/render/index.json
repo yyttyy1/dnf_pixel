@@ -1,0 +1,363 @@
+[
+  {
+    "id": "hit",
+    "trigger": "Hit",
+    "name": "命中",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "skill / facing",
+    "offset": [
+      40,
+      -45
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 240,
+    "files": [
+      "hit_00.png",
+      "hit_01.png",
+      "hit_02.png",
+      "hit_03.png",
+      "hit_04.png",
+      "hit_05.png"
+    ]
+  },
+  {
+    "id": "hurt",
+    "trigger": "PlayerHurt",
+    "name": "受击",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "knockback / jump height",
+    "offset": [
+      0,
+      -57
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 280,
+    "files": [
+      "hurt_00.png",
+      "hurt_01.png",
+      "hurt_02.png",
+      "hurt_03.png",
+      "hurt_04.png",
+      "hurt_05.png",
+      "hurt_06.png"
+    ]
+  },
+  {
+    "id": "block",
+    "trigger": "Blocked",
+    "name": "普通挡",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "facing",
+    "offset": [
+      24,
+      -45
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 280,
+    "files": [
+      "block_00.png",
+      "block_01.png",
+      "block_02.png",
+      "block_03.png",
+      "block_04.png",
+      "block_05.png",
+      "block_06.png"
+    ]
+  },
+  {
+    "id": "perfect",
+    "trigger": "PerfectBlocked",
+    "name": "精准挡",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "facing",
+    "offset": [
+      24,
+      -45
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 360,
+    "files": [
+      "perfect_00.png",
+      "perfect_01.png",
+      "perfect_02.png",
+      "perfect_03.png",
+      "perfect_04.png",
+      "perfect_05.png",
+      "perfect_06.png",
+      "perfect_07.png",
+      "perfect_08.png"
+    ]
+  },
+  {
+    "id": "repel",
+    "trigger": "BreakFailed",
+    "name": "破势失败",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "facing",
+    "offset": [
+      42,
+      -45
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 320,
+    "files": [
+      "repel_00.png",
+      "repel_01.png",
+      "repel_02.png",
+      "repel_03.png",
+      "repel_04.png",
+      "repel_05.png",
+      "repel_06.png",
+      "repel_07.png"
+    ]
+  },
+  {
+    "id": "interrupt",
+    "trigger": "Interrupted",
+    "name": "打断",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "target chest",
+    "offset": [
+      0,
+      -40
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 360,
+    "files": [
+      "interrupt_00.png",
+      "interrupt_01.png",
+      "interrupt_02.png",
+      "interrupt_03.png",
+      "interrupt_04.png",
+      "interrupt_05.png",
+      "interrupt_06.png",
+      "interrupt_07.png",
+      "interrupt_08.png"
+    ]
+  },
+  {
+    "id": "stun",
+    "trigger": "WallStunned",
+    "name": "撞晕",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "source crown",
+    "offset": [
+      0,
+      -101
+    ],
+    "loop": false,
+    "frame_ms": 50,
+    "play_ms": 700,
+    "files": [
+      "stun_00.png",
+      "stun_01.png",
+      "stun_02.png",
+      "stun_03.png",
+      "stun_04.png",
+      "stun_05.png",
+      "stun_06.png",
+      "stun_07.png",
+      "stun_08.png",
+      "stun_09.png",
+      "stun_10.png",
+      "stun_11.png",
+      "stun_12.png",
+      "stun_13.png"
+    ]
+  },
+  {
+    "id": "vanish",
+    "trigger": "EnemyDied",
+    "name": "消亡",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      112
+    ],
+    "ppu": 32,
+    "anchor": "death ground",
+    "offset": [
+      0,
+      0
+    ],
+    "loop": false,
+    "frame_ms": 50,
+    "play_ms": 600,
+    "files": [
+      "vanish_00.png",
+      "vanish_01.png",
+      "vanish_02.png",
+      "vanish_03.png",
+      "vanish_04.png",
+      "vanish_05.png",
+      "vanish_06.png",
+      "vanish_07.png",
+      "vanish_08.png",
+      "vanish_09.png",
+      "vanish_10.png",
+      "vanish_11.png"
+    ]
+  },
+  {
+    "id": "phase",
+    "trigger": "EnteredPhase",
+    "name": "转阶段",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      64
+    ],
+    "ppu": 32,
+    "anchor": "source chest",
+    "offset": [
+      0,
+      -46
+    ],
+    "loop": false,
+    "frame_ms": 50,
+    "play_ms": 600,
+    "files": [
+      "phase_00.png",
+      "phase_01.png",
+      "phase_02.png",
+      "phase_03.png",
+      "phase_04.png",
+      "phase_05.png",
+      "phase_06.png",
+      "phase_07.png",
+      "phase_08.png",
+      "phase_09.png",
+      "phase_10.png",
+      "phase_11.png"
+    ]
+  },
+  {
+    "id": "launch",
+    "trigger": "IsJumping:rise",
+    "name": "起跳尘",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      104
+    ],
+    "ppu": 32,
+    "anchor": "takeoff ground / facing",
+    "offset": [
+      0,
+      0
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 240,
+    "files": [
+      "launch_00.png",
+      "launch_01.png",
+      "launch_02.png",
+      "launch_03.png",
+      "launch_04.png",
+      "launch_05.png"
+    ]
+  },
+  {
+    "id": "land",
+    "trigger": "IsJumping:fall",
+    "name": "落地尘",
+    "frameSize": [
+      128,
+      128
+    ],
+    "origin": [
+      64,
+      104
+    ],
+    "ppu": 32,
+    "anchor": "landing ground",
+    "offset": [
+      0,
+      0
+    ],
+    "loop": false,
+    "frame_ms": 40,
+    "play_ms": 280,
+    "files": [
+      "land_00.png",
+      "land_01.png",
+      "land_02.png",
+      "land_03.png",
+      "land_04.png",
+      "land_05.png",
+      "land_06.png"
+    ]
+  }
+]

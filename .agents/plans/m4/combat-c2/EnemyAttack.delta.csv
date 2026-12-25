@@ -1,0 +1,4 @@
+EnemyId,Id,Name,Shape,WarningMs,ActiveMs,RecoveryMs,Damage,RangeX,RangeDepth,Speed,Interruptible,Phase,WallStun,Note
+mine_shield,mine_cart,车盾横冲,line,880,500,1050,46,300,40,600,1,1,0,预警锁横向与纵深；沿轨道扫过只判一次；停下露出盾背
+mine_slinger,mine_ore,提斗抛石,circle,920,100,740,39,96,48,0,1,1,0,预警起点锁定脚底；亮黄转红后只结算一次
+mine_overseer,mine_hammer,铜轨落锤,circle,1020,150,1580,72,340,44,0,1,1,0,铜线在预警前段保护后排；后段锁轨断线；长椭圆锤区生效一次

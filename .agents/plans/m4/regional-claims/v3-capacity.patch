@@ -1,0 +1,24 @@
+diff --git a/Assets/Scripts/Progression/ChapterClaims.cs b/Assets/Scripts/Progression/ChapterClaims.cs
+--- a/Assets/Scripts/Progression/ChapterClaims.cs
++++ b/Assets/Scripts/Progression/ChapterClaims.cs
+@@ -134,7 +134,7 @@
+                     if (trigger == "clear:C1-03")
+                     {
+                         int added = mixedItems.Count(i => i.kind == "equipment");
+-                        if (added > 0 && added > ProgressionService.InventoryCapacity - p.inventory.Count)
++                        if (added > 0 && added > p.inventoryCapacity - p.inventory.Count)
+                             return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+                         foreach (var item in mixedItems) GrantItem(p, item, summary);
+                     }
+diff --git a/Assets/Scripts/Progression/RegionalClaims.cs b/Assets/Scripts/Progression/RegionalClaims.cs
+--- a/Assets/Scripts/Progression/RegionalClaims.cs
++++ b/Assets/Scripts/Progression/RegionalClaims.cs
+@@ -100,7 +100,7 @@
+                             p.world.worldFlags.Contains(row.Trigger))
+                             return Reject(ProgressionCode.Locked, "未确认本房首次胜利");
+                         var bundle = bundles[step.NodeId];
+-                        if (bundle.Slots > 0 && bundle.Slots > ProgressionService.InventoryCapacity - p.inventory.Count)
++                        if (bundle.Slots > 0 && bundle.Slots > p.inventoryCapacity - p.inventory.Count)
+                             return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+                         foreach (var grant in bundle.Grants) GrantItem(p, grant.item, summary, grant.quantity);
+                         // The workshop reads clear:<node> + FirstClear.blueprints; no second writable entitlement.

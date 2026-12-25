@@ -1,0 +1,102 @@
+{
+  "skillId": "swordsman_cross_cut",
+  "name": "十字刃",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "prepare",
+      "anim": "lab_cross_cut_prepare",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "horizontal",
+      "anim": "lab_cross_cut_horizontal",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "vertical",
+      "anim": "lab_cross_cut_vertical",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "recover",
+      "anim": "lab_cross_cut_recover",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.52,
+      "shape": "rect",
+      "offsetX": 38,
+      "offsetY": -29,
+      "sizeW": 72,
+      "sizeH": 22,
+      "damage": 0,
+      "hitstopMs": 20
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.45,
+      "shape": "rect",
+      "offsetX": 37,
+      "offsetY": -36,
+      "sizeW": 28,
+      "sizeH": 68,
+      "damage": 0,
+      "hitstopMs": 29
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "active": true,
+      "type": "vfx",
+      "at": 0.54,
+      "ref": "cross_joint"
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面按下",
+    "水平切接竖切；交点闪光不生成第三次命中。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

@@ -1,0 +1,146 @@
+// Offline test-only hardware, rendering and audio adapters. Run actual world, input, Update and GM methods.
+using System;
+using System.IO;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using DnfPixel.Progression;
+using UnityEngine;
+using static DnfPixel.Input.InputActionId;
+using static GmProbe;
+
+namespace UnityEngine
+{
+    public class GUIStyle { public object font; public int fontSize; public TextAnchor alignment; public GUIStyle(object s) {} }
+    public enum TextAnchor { MiddleCenter }
+    public struct Rect { public Rect(int x,int y,int w,int h) {} }
+    public static class GUI
+    {
+        public static class skin { public static object textField; }
+        public static string TextField(Rect rect, string value, int limit, GUIStyle style) => value;
+    }
+}
+
+namespace DnfPixel.Input
+{
+    public static class UnityKeyboardAdapter
+    {
+        internal static InputKey Down, Hold;
+        public static bool IsDown(InputKey key) => key != InputKey.None && key == Down;
+        public static bool IsHeld(InputKey key) => key != InputKey.None && key == Hold;
+    }
+}
+
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        Campaign game;
+        InputRouter keys;
+        CampaignControls controls;
+        CombatConfig config;
+        WorldDriver world;
+        int tab, page;
+        string error, click;
+        int clickY;
+        bool focused = true;
+        object font;
+        const int small = 20, body = 23, title = 31;
+        static class Time { internal static float unscaledDeltaTime => CombatFrameClock.TickMs/1000f; }
+        static class TownCanvas
+        {
+            public static string Folder;
+            public static byte[] Bytes(string name) => File.ReadAllBytes(Path.Combine(Folder, "Resources/TownV02/" + name + ".bytes"));
+        }
+        static class bindings { public static bool IsOpen; public static Action Opened; public static void OpenSettings() => throw new Exception(); }
+        static class sound { public static bool Muted; }
+        void PlaySound(CombatEvent e) {}
+        void TouchSite() => throw new Exception();
+        void OpenJournal() => throw new Exception();
+        void Shortcut(int i) => throw new Exception();
+        void DrawStage() => world.Sync();
+        string Key(InputActionId action) => keys.KeyLabel(action);
+        void Panel(int x, int y, int w, int h) {}
+        void Label(int x, int y, int w, string text, int style = body, int h = 42) {}
+        bool Button(int x, int y, int width, string text, bool selected = false)
+        {
+            if (click == null || !text.Contains(click) || clickY != 0 && clickY != y) return false;
+            click = null;
+            return true;
+        }
+        void Click(string target, int y = 0)
+        {
+            click = target; clickY = y;
+            if (!DrawGm()) TownHud();
+            Check(click == null, "missing button: " + target);
+        }
+        void Press(InputKey key = InputKey.None, InputKey hold = InputKey.None)
+        {
+            UnityKeyboardAdapter.Down = key;
+            UnityKeyboardAdapter.Hold = hold;
+            Update();
+        }
+        // UPDATE
+        // FOCUS
+        // TOWN
+        public void Test(CombatConfig source, string assets)
+        {
+            TownCanvas.Folder = assets;
+            config = source;
+            gm = new CampaignGm(config); game = gm.Game;
+            keys = new InputRouter(); controls = new CampaignControls(game, keys);
+            world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+            var start = ProfileCodec.Encode(game.P);
+            var x = world.Nav.X;
+            Check(keys.Assign(Pause, InputKey.Q).Changed,"rebind pause");
+            controls.SetPaused(true); OpenGm(); Check(!gmOpen,"paused"); controls.SetPaused(false);
+            bindings.IsOpen = true; OpenGm(); Check(!gmOpen,"rebinding"); bindings.IsOpen = false;
+            world.Shortcut(1); OpenGm(); Check(!gmOpen,"shortcut"); world.Close();
+            game.OpenSite("gate"); OpenGm(); Check(!gmOpen,"site"); game.CloseSite();
+            Click("GM 窗口");
+            Press(InputKey.Z,InputKey.RightArrow); Press(InputKey.X,InputKey.RightArrow);
+            Check(gmOpen && game.Walking && world.Nav.X == x && !keys.IsPressed(BasicAttack),"blocked");
+            gmLevel = "90"; Click("设置等级"); Press(InputKey.Z); Check(game.P.level == 1,"Z applied");
+            Press(InputKey.Q); Check(gmOpen && gmApply == null,"cancel by rebound key");
+            Click("设置等级"); OnApplicationFocus(false); OnApplicationFocus(true);
+            Check(gmApply == null && game.P.level == 1,"focus cancellation");
+            Click("设置等级"); Click("确认执行"); Check(game.P.level == 90,"set level");
+            gmCount = "2"; Click("发放物品"); Click("确认执行"); Check(game.P.inventory.Count == 3,"gear");
+            for (int n=0;n<11;n++) Click("下一",314);
+            Click("发放物品"); Click("确认执行"); Check(game.Service.MaterialCount("iron_ore") == 2,"material");
+            Click("标为已发现"); Click("确认执行"); Check(world.Visual.ClueHidden,"discovery");
+            Click("取消发现"); Click("确认执行"); Check(!world.Visual.ClueHidden,"undo");
+            gmSeed = "bad"; Click("预览掉落"); Check(gmNotice.Contains("整数"),"invalid seed");
+            gmSeed = "411"; Click("预览掉落"); Check(gmNotice.Contains("经验 ×600"),gmNotice);
+            Click("首次通关"); Click("预览掉落"); Check(gmNotice.Contains("已领无掉落 ×10"),gmNotice);
+            for(int n=0;n<6;n++) Click("下一",110);
+            Click("支路 A"); Click("进入练习"); Click("确认执行");
+            Check(game.Running && game.Battle.EncounterBranch == "C2-B" && !gmOpen,"jump");
+            OpenGm(); Check(!gmOpen,"battle access");
+            Press(InputKey.X,InputKey.RightArrow); Press(InputKey.Z,InputKey.RightArrow); Press();
+            Check(game.Battle.ElapsedMs == 0 && !keys.IsPressed(BasicAttack),"held through menu");
+            Press(); Check(game.Battle.ElapsedMs > 0,"simulation did not resume");
+            game.Leave(); Press(); Click("GM 窗口"); Click("重置测试角色"); Click("取消");
+            Check(game.P.level == 90,"cancel reset"); Click("重置测试角色"); Click("确认执行");
+            Check(ProfileCodec.Encode(game.P) == start && gm.Game == game && page == 0,"new character");
+            Click("返回街上"); Press(); Press(InputKey.Z); Press(InputKey.Z);
+            Check(game.Running && game.First.Active && !game.GmPractice,"normal admission");
+            Console.WriteLine("PASS real town launcher, six GM actions, focus, cancellation, key remap, held-input release, normal gate after reset");
+            game.Leave(); Press();
+            Check(gm.SetLevel(90) && gm.Give("worn_sword",game.P.inventoryCapacity - game.P.inventory.Count),"fill inventory");
+            var full = ProfileCodec.Encode(game.P);
+            Press(InputKey.Z); Press(InputKey.Z);
+            for (int n=0;n<12000 && game.Running;n++) game.Tick(BattlePilot.Next(game.Battle,n));
+            Check(game.Pending && !gm.Reset() && !gm.Give("iron_ore",1) && ProfileCodec.Encode(game.P)==full,"pending lock");
+            Click("放弃待结算"); Click("取消"); DrawGm(); Press();
+            Check(!gmOpen && game.Pending,"cancel discard");
+            string oldFolder = TownCanvas.Folder;
+            TownCanvas.Folder = Path.Combine(oldFolder,"missing");
+            Click("放弃待结算"); Click("确认执行");
+            Check(game.Pending && gm.Game == game && ProfileCodec.Encode(game.P) == full,"failed world reset changed character");
+            TownCanvas.Folder = oldFolder;
+            Click("放弃待结算"); Click("确认执行");
+            Check(gmOpen && game.Walking && ProfileCodec.Encode(game.P)==start,"full bag recovery");
+            Console.WriteLine("PASS ordinary reward blocked by full bag, cancellation, missing mask rollback, explicit discard and clean restart");
+        }
+    }
+}

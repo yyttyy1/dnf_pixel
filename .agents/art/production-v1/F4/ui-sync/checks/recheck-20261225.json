@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-12-25T16:35:00+08:00",
+  "scope": "F4/ui-sync",
+  "script": "source/events.ps1",
+  "parserErrors": 0,
+  "fixture": {
+    "candidate": true,
+    "modes": [
+      "M2",
+      "M3"
+    ],
+    "checks": [
+      {
+        "name": "U3 coordinates/settings/remap/old controls",
+        "status": "pass",
+        "modes": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "name": "failed save, simultaneous input, one recovered retry, floor 2, town",
+        "status": "pass",
+        "modes": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "name": "full inventory denies retry before store; abandon preserves no reward",
+        "status": "pass",
+        "modes": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "name": "failed save on exit; abandon returns without stale grant",
+        "status": "pass",
+        "modes": [
+          "M2",
+          "M3"
+        ]
+      },
+      {
+        "name": "AI defeat restart without reward",
+        "status": "pass",
+        "modes": [
+          "M2",
+          "M3"
+        ]
+      }
+    ],
+    "stdout": "PASS M2 x4; PASS M3 x4"
+  },
+  "boundaries": {
+    "rewardRetryButton": {
+      "x": 256,
+      "y": 512,
+      "w": 376,
+      "h": 44,
+      "designWidth": 1280,
+      "designHeight": 720
+    },
+    "abandonButton": {
+      "x": 648,
+      "y": 512,
+      "w": 376,
+      "h": 44
+    },
+    "transitionAndEntry": "validated by candidate fixture; this candidate does not expose a literal 850 ms assertion"
+  },
+  "limitations": [
+    "events.ps1 dynamically compiles the candidate fixture; it validates interaction and save/reward behavior rather than a standalone timing counter.",
+    "No formal 850 ms assertion is present in source/events.ps1 or the candidate Probe; transition behavior is covered by the existing fixture flow."
+  ],
+  "filesRead": [
+    "source/events.ps1",
+    "../../../../plans/m4/reward-controls/Probe.cs",
+    "../../../../plans/m4/reward-controls/Host.cs",
+    "progress.md"
+  ],
+  "pathsWritten": [
+    "checks/recheck-20261225.json",
+    "progress.md"
+  ]
+}

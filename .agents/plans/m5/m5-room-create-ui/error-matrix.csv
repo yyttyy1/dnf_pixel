@@ -1,0 +1,22 @@
+case_id,trigger,expected_state,expected_message,recover_to
+R01,创建空房间名,error,请输入房间名,create-form
+R02,房间名含非法字符或超长,error,请用 1–16 个汉字、字母、数字、空格、短横线或下划线,create-form
+R03,成功创建,lobby,房间已创建,lobby
+R04,密码房间加入未填密码,error,请输入房间密码,join-password
+R05,密码错误,error,密码错误，请重试,join-password
+R06,房间不存在,error,房间已关闭或不存在,room-list
+R07,满员后加入（按钮禁用且适配器拒绝）,blocked,房间已满,room-list
+R08,重复加入（适配器拒绝）,blocked,你已在该房间中,lobby
+R09,连接失败,error,连接失败，请重试,room-list
+R10,房主关闭后客机收到通知,error,房主已关闭房间,room-list
+R11,未满员开始（按钮禁用且适配器拒绝）,blocked,等待另一名玩家加入,lobby
+R12,双方未准备（按钮禁用且适配器拒绝）,blocked,双方准备后才能开始,lobby
+R13,准备成功,lobby,已准备,lobby
+R14,取消准备,lobby,已取消准备,lobby
+R15,客机退出大厅,room-list,已退出房间,room-list
+R16,房主开始成功,started,模拟开始,started
+R17,客机开始或改房（仅演示适配器校验）,blocked,仅房主可以操作,lobby
+R18,已开始后再次开始或修改状态,blocked,房间已开始,started
+R19,未选角色或职业不支持,error,请先选择剑士角色,room-list
+R20,重复 RoomId（仅演示适配器校验）,blocked,房间编号冲突，请刷新列表,room-list
+R21,密码含空格或超长,error,密码限 1–12 位英文、数字或半角符号，不能有空格,create-form

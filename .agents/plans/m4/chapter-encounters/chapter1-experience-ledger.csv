@@ -1,0 +1,11 @@
+RewardId,Trigger,Kind,XP,Required,RepeatPolicy,Notes
+c1_c01_clear,clear:C1-01,encounter,60,1,once,沿用第一层首通量及必给 bell_cord×1
+c1_q01_patrol_report,claim:patrol_report,story,90,1,once,完成C1-01后回公告栏交巡山记录
+c1_c02_clear,clear:C1-02,encounter,120,1,once,现行 M2 第二层 90 XP 调整为 M4 碎石坡 120 XP
+c1_q02_slope_survey,claim:slope_survey,story,150,1,once,完成C1-02并回报碎石坡落点记录
+c1_c03_clear,clear:C1-03,encounter,190,1,once,提案新增首通经验
+c1_q03_tower_route,claim:tower_route,story,230,1,once,完成C1-03并提交哨塔侧路勘察记录
+c1_q04_tower_briefing,claim:tower_briefing,story,340,1,once,三线在首领入口前领取一次；独立于路线勘察补领
+c1_c04_boss,clear:C1-04,encounter,280,1,once,三线共享守门人首通经验；替代现行 M2 第三层 120 XP
+c1_q05_chapter_close,claim:chapter_close,story,420,1,once,首领胜利后领取章末结算；不要求隐藏救援
+c1_h01_lamplighter,resolve:C1-H1,hidden,80,0,once,可选额外经验；不能计入主线Lv10预算

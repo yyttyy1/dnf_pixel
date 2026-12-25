@@ -1,0 +1,149 @@
+diff --git a/Assets/Scripts/Progression/AdventureSession.cs b/Assets/Scripts/Progression/AdventureSession.cs
+--- a/Assets/Scripts/Progression/AdventureSession.cs
++++ b/Assets/Scripts/Progression/AdventureSession.cs
+@@ -28,7 +28,7 @@
+             private set
+             {
+                 if (active == value) return;
+-                progression.ActiveAdventures += value ? 1 : -1;
++                progression.SetBattleActive(value);
+                 active = value;
+             }
+         }
+diff --git a/Assets/Scripts/Progression/ChapterSession.cs b/Assets/Scripts/Progression/ChapterSession.cs
+--- a/Assets/Scripts/Progression/ChapterSession.cs
++++ b/Assets/Scripts/Progression/ChapterSession.cs
+@@ -54,9 +54,13 @@
+             if (Active || chapter == null) { message = "请先在镇上进入章节"; return false; }
+             if (!chapter.CanEnter(route, nodeId, out message) ||
+                 !chapterRooms.CanEnter(progression, route, nodeId, out message)) return false;
+-            var battle = new BattleSimulation(combatConfig, enableEnemyAi, progression.CreateBuild());
++            var build = progression.CreateBuild();
++            var skills = progression.Profile.skillLoadout;
++            var battle = new BattleSimulation(combatConfig, enableEnemyAi, build, skills.Snapshot(build));
+             chapterRooms.Start(battle, nodeId);
+             if (!chapterRooms.IsCurrent(battle, nodeId)) { message = "房间与节点不符"; return false; }
++            entryBuild = build;
++            entryLoadout = skills;
+             Battle = battle;
+             ChapterNode = nodeId;
+             chapterRoute = route;
+@@ -84,7 +88,7 @@
+                 LastMessage = "房间已改变，请回镇重新进入";
+                 return;
+             }
+-            Battle.Tick(command);
++            Battle.Tick(Battle.Enemies.Any(e => e.IsAlive) ? command : default);
+             while (Battle.TryDrainEvent(out var signal))
+             {
+                 bool rescue = WorldBoss && !HiddenEventResolved && signal.Type == CombatEventType.WallStunned &&
+diff --git a/Assets/Scripts/Progression/LegacyBridge.cs b/Assets/Scripts/Progression/LegacyBridge.cs
+--- a/Assets/Scripts/Progression/LegacyBridge.cs
++++ b/Assets/Scripts/Progression/LegacyBridge.cs
+@@ -18,6 +18,8 @@
+             return service.TryCommitAtomic(p => {
+                 if (!p.world.worldFlags.Contains(ProgressionService.ChapterFlag))
+                     p.world.worldFlags.Add(ProgressionService.ChapterFlag);
++                if (!p.presets.Any(row => row.id == "build_c"))
++                    p.presets.Add(new EquipmentPreset { id = "build_c", name = "预设 C" });
+                 p.itemSequence = LastItem(p);
+                 void Credit(string trigger, int paid)
+                 {
+@@ -31,7 +33,27 @@
+                 {
+                     if (!p.claimedRewards.Contains("floor:" + floor)) return;
+                     Credit(trigger, paid);
+-                    if (!p.world.worldFlags.Contains(trigger)) p.world.worldFlags.Add(trigger);
++                    if (p.world.worldFlags.Contains(trigger)) return;
++                    // A floor receipt proves the original guaranteed quantities, even if the
++                    // player has consumed them. Do not reimburse spending or reroll bonus loot.
++                    var clear = service.Catalog.Config.firstClears.Single(row => "clear:" + row.nodeId == trigger);
++                    if (clear.rewardId != ledger.Single(row => row.Trigger == trigger).RewardId)
++                        throw new InvalidOperationException("历史首胜台账不一致：" + trigger);
++                    var summary = new RewardSummary();
++                    foreach (var grant in clear.grants)
++                    {
++                        int old = floor == 1 && grant.itemId == "iron_ore" ? 3 :
++                            floor == 1 && grant.itemId == "bell_cord" ? 1 :
++                            floor == 2 && grant.itemId == "ash_wood" ? 2 :
++                            floor == 3 && grant.itemId == "gate_shard" ? 1 : 0;
++                        if (grant.quantity <= old) continue;
++                        var item = service.Catalog.Item(grant.itemId);
++                        int due = grant.quantity - old;
++                        if (item.kind == "equipment" && due > p.inventoryCapacity - p.inventory.Count)
++                            throw new InvalidOperationException("背包已满，未迁移首胜差额");
++                        ChapterClaims.GrantItem(p, item, summary, due);
++                    }
++                    p.world.worldFlags.Add(trigger);
+                 }
+                 Cleared(1, "clear:C1-01", 60);
+                 Cleared(2, "clear:C1-02", 90);
+@@ -45,7 +67,8 @@
+                 bool Unpaid(string key) => !p.claimedRewards.Contains(ledger.Single(r => r.Trigger == key).RewardId);
+                 bool Floor(int n, string key) => p.claimedRewards.Contains("floor:" + n) &&
+                     (Unpaid(key) || !p.world.worldFlags.Contains(key));
+-                return p.itemSequence != LastItem(p) || Floor(1, "clear:C1-01") || Floor(2, "clear:C1-02") ||
++                return !p.presets.Any(row => row.id == "build_c") || p.itemSequence != LastItem(p) ||
++                    Floor(1, "clear:C1-01") || Floor(2, "clear:C1-02") ||
+                     Floor(3, "clear:C1-04") || (p.world.discoveredEvents.Contains(WorldService.HiddenEventId) && Unpaid("resolve:C1-H1"));
+             }
+         }
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -82,7 +82,11 @@
+         public CharacterLevelData LevelData => catalog.Level(Profile.level);
+         public CombatBuild CreateBuild() => buildFactory.Create(Profile);
+ 
+-        internal int ActiveAdventures { get; set; }
++        internal int ActiveAdventures { get; private set; }
++        internal void SetBattleActive(bool entering)
++        {
++            lock (this) ActiveAdventures += entering ? 1 : -1;
++        }
+ 
+         // Only the session lifecycle controls the lock; a caller cannot pass a false combat flag.
+         public bool TrySetSkill(DnfPixel.Input.InputActionId action, string expected, string next, out string message)
+@@ -104,9 +108,9 @@
+ 
+         public ProgressionResult Equip(string instanceId, string slot, string requestId = null)
+         {
+-            if (!string.IsNullOrEmpty(requestId) && Processed(Profile, requestId))
+-                return Result(ProgressionCode.DuplicateRequest, "重复装备请求已忽略");
+             return Commit(candidate => {
++                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复装备请求已忽略");
++                if (ActiveAdventures != 0) return Result(ProgressionCode.Locked, "请先离开战斗再更换装备");
+                 var item = CombatBuildFactory.Find(candidate, instanceId);
+                 if (item == null) return Result(ProgressionCode.NotFound, "背包里没有这件装备");
+                 var definition = catalog.Item(item.itemId);
+@@ -123,9 +127,9 @@
+ 
+         public ProgressionResult Unequip(string slot, string requestId = null)
+         {
+-            if (!string.IsNullOrEmpty(requestId) && Processed(Profile, requestId))
+-                return Result(ProgressionCode.DuplicateRequest, "重复卸装请求已忽略");
+             return Commit(candidate => {
++                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复卸装请求已忽略");
++                if (ActiveAdventures != 0) return Result(ProgressionCode.Locked, "请先离开战斗再卸下装备");
+                 if (!catalog.TrySlot(slot, out _)) return Result(ProgressionCode.InvalidSlot, "未知装备槽");
+                 CombatBuildFactory.ActivePreset(candidate).Set(slot, null);
+                 MarkRequest(candidate, requestId);
+@@ -136,6 +140,7 @@
+         public ProgressionResult SwitchPreset(string presetId)
+         {
+             return Commit(candidate => {
++                if (ActiveAdventures != 0) return Result(ProgressionCode.Locked, "请先离开战斗再切换装备预设");
+                 foreach (var preset in candidate.presets)
+                 {
+                     if (preset.id != presetId) continue;
+diff --git a/Assets/Scripts/World/WorldService.cs b/Assets/Scripts/World/WorldService.cs
+--- a/Assets/Scripts/World/WorldService.cs
++++ b/Assets/Scripts/World/WorldService.cs
+@@ -42,6 +42,7 @@
+             this.progression = progression ?? throw new ArgumentNullException(nameof(progression));
+         }
+ 
++        internal ProgressionService Progression => progression;
+         public GameProfile Profile => progression.Profile;
+         public WorldState State => progression.Profile.world;
+         public WorldAreaDefinition[] Areas => progression.Catalog.Config.worldAreas ??

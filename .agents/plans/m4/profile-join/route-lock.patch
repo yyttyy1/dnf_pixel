@@ -1,0 +1,23 @@
+diff --git a/Assets/Scripts/World/ChapterRoute.cs b/Assets/Scripts/World/ChapterRoute.cs
+--- a/Assets/Scripts/World/ChapterRoute.cs
++++ b/Assets/Scripts/World/ChapterRoute.cs
+@@ -34,7 +34,18 @@
+         private ChapterPhase returnTo;
+         private BattleSimulation battle;
+ 
+-        public ChapterPhase Phase { get; private set; } = ChapterPhase.Town;
++        private ChapterPhase phase = ChapterPhase.Town;
++        private static bool InBattle(ChapterPhase state) => state == ChapterPhase.Fighting ||
++            state == ChapterPhase.Defeated || state == ChapterPhase.Trial;
++        public ChapterPhase Phase
++        {
++            get => phase;
++            private set
++            {
++                if (InBattle(phase) != InBattle(value)) world.Progression.SetBattleActive(InBattle(value));
++                phase = value;
++            }
++        }
+         public ChapterStep Current { get; private set; }
+         public ChapterOptions Options => graph.Read(world.Profile);
+         public string PendingNode => pending?.NodeId;

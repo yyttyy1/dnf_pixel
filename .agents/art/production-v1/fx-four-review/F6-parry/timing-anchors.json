@@ -1,0 +1,93 @@
+{
+  "skillId": "swordsman_parry",
+  "name": "招架",
+  "frameSize": [
+    160,
+    128
+  ],
+  "pivot": [
+    42,
+    105
+  ],
+  "durationMs": 300,
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "segments": [
+    {
+      "id": "draw",
+      "atMs": 0,
+      "duration": 70,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "riposte",
+      "atMs": 70,
+      "duration": 100,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "recovery",
+      "atMs": 170,
+      "duration": 130,
+      "carrier": "actor",
+      "cancelWindow": 0
+    }
+  ],
+  "events": [
+    {
+      "at": 0.3,
+      "type": "hitbox",
+      "active": true,
+      "shape": "rect",
+      "size": [
+        84,
+        52
+      ],
+      "offset": [
+        38,
+        -29
+      ],
+      "damage": 16,
+      "hitstopMs": 45,
+      "activeMs": 100.0,
+      "wallMsIfAllHit": 100.0
+    }
+  ],
+  "allHitMs": 345,
+  "effectOnly": true,
+  "hitstopTimeline": [
+    {
+      "event": 1,
+      "activeMs": 100.0,
+      "hitstopMs": 45,
+      "freezeStartMs": 100.0,
+      "freezeEndMs": 145.0,
+      "allHitWallMs": 100.0
+    }
+  ],
+  "clock": "freezeStartMs/EndMs: elapsed wall ms if all hit; activeMs excludes all freezes",
+  "allHitTicks": [
+    13
+  ],
+  "endTick": 42,
+  "placement": {
+    "anchor": "actor foot root",
+    "coords": "px; +x right, +y down; left: reflect around foot root",
+    "unityPivot": [
+      0.2625,
+      0.1796875
+    ],
+    "direction": "Facing at each event; hold that facing throughout its stop",
+    "onInterrupted": "drop all layers and remaining events immediately",
+    "onHit": "freeze current frame for absolute hitstopMs; hit.png only for the last confirmed event",
+    "onMiss": "skip hit.png and freeze; atlas.png is back + front only",
+    "guardWindowMs": [
+      0,
+      300
+    ]
+  },
+  "ppu": 32
+}

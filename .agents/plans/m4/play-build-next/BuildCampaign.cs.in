@@ -1,0 +1,35 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+public static class BuildCampaign
+{
+    public static void Build()
+    {
+        var project = Directory.GetParent(Application.dataPath);
+        var work = project.Parent;
+        if (project.Name != "Project" || work.Name != "m4-play-build-next" || work.Parent.Name != "tmp" ||
+            work.Parent.Parent.Name != ".agents" || work.FullName != Environment.GetEnvironmentVariable("M4_PRIVATE_OUTPUT"))
+            throw new InvalidOperationException("Expected the isolated play-build-next project");
+        for (var dir = new DirectoryInfo(Application.dataPath); dir != null; dir = dir.Parent)
+            if ((dir.Attributes & FileAttributes.ReparsePoint) != 0)
+                throw new InvalidOperationException("Linked build directory: " + dir);
+        if (work.GetFileSystemInfos("Player").Length > 0)
+            throw new InvalidOperationException("Refusing to overwrite an existing Player");
+
+        PlayerSettings.companyName = "CampaignPlay";
+        PlayerSettings.productName = "DuskTownPlayBuildNext";
+        PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+        PlayerSettings.defaultScreenWidth = 1280;
+        PlayerSettings.defaultScreenHeight = 720;
+        string output = Path.Combine(work.FullName, "Player", "Campaign.exe");
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+            scenes = new[] { "Assets/Scenes/Campaign.unity" }, locationPathName = output,
+            target = BuildTarget.StandaloneWindows64, options = BuildOptions.None
+        });
+        if (report.summary.result != BuildResult.Succeeded) throw new Exception("Build: " + report.summary.result);
+        Debug.Log("M4 player ready: " + output);
+    }
+}

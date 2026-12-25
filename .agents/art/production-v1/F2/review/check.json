@@ -1,0 +1,105 @@
+{
+  "status": "pass",
+  "events": 16,
+  "clips": 11,
+  "frames": 97,
+  "checks": [
+    "event map matches enum",
+    "quarters of frames including end",
+    "both facings with 24px overscan",
+    "deterministic colour + light",
+    "no blank production frames",
+    "end empty",
+    "median pure draw < 2ms"
+  ],
+  "results": [
+    {
+      "id": "hit",
+      "n": 6,
+      "frame_ms": 40,
+      "tested_both_directions": 12,
+      "min_free_border_px": 13,
+      "median_draw_ms": 0.0739
+    },
+    {
+      "id": "hurt",
+      "n": 7,
+      "frame_ms": 40,
+      "tested_both_directions": 14,
+      "min_free_border_px": 24,
+      "median_draw_ms": 0.0971
+    },
+    {
+      "id": "block",
+      "n": 7,
+      "frame_ms": 40,
+      "tested_both_directions": 14,
+      "min_free_border_px": 23,
+      "median_draw_ms": 0.1184
+    },
+    {
+      "id": "perfect",
+      "n": 9,
+      "frame_ms": 40,
+      "tested_both_directions": 18,
+      "min_free_border_px": 15,
+      "median_draw_ms": 0.3357
+    },
+    {
+      "id": "repel",
+      "n": 8,
+      "frame_ms": 40,
+      "tested_both_directions": 16,
+      "min_free_border_px": 15,
+      "median_draw_ms": 0.1432
+    },
+    {
+      "id": "interrupt",
+      "n": 9,
+      "frame_ms": 40,
+      "tested_both_directions": 18,
+      "min_free_border_px": 20,
+      "median_draw_ms": 0.1239
+    },
+    {
+      "id": "stun",
+      "n": 14,
+      "frame_ms": 50,
+      "tested_both_directions": 28,
+      "min_free_border_px": 23,
+      "median_draw_ms": 0.0543
+    },
+    {
+      "id": "vanish",
+      "n": 12,
+      "frame_ms": 50,
+      "tested_both_directions": 24,
+      "min_free_border_px": 21,
+      "median_draw_ms": 0.1085
+    },
+    {
+      "id": "phase",
+      "n": 12,
+      "frame_ms": 50,
+      "tested_both_directions": 24,
+      "min_free_border_px": 6,
+      "median_draw_ms": 0.3356
+    },
+    {
+      "id": "launch",
+      "n": 6,
+      "frame_ms": 40,
+      "tested_both_directions": 12,
+      "min_free_border_px": 17,
+      "median_draw_ms": 0.1271
+    },
+    {
+      "id": "land",
+      "n": 7,
+      "frame_ms": 40,
+      "tested_both_directions": 14,
+      "min_free_border_px": 10,
+      "median_draw_ms": 0.1341
+    }
+  ]
+}

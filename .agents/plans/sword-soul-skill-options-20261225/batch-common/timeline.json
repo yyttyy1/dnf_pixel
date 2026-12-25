@@ -1,0 +1,479 @@
+[
+  {
+    "skillId": "swordsman_uppercut",
+    "name": "上挑",
+    "alias": "",
+    "gate": "地面按下",
+    "branch": "近身挑高；抗浮空目标仅受接触，不抬升。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_uppercut_dip",
+        "phase": "dip",
+        "startMs": 0,
+        "durationMs": 100
+      },
+      {
+        "anim": "lab_uppercut_lift",
+        "phase": "lift",
+        "startMs": 100,
+        "durationMs": 160
+      },
+      {
+        "anim": "lab_uppercut_recover",
+        "phase": "recover",
+        "startMs": 260,
+        "durationMs": 140
+      }
+    ],
+    "totalMs": 400
+  },
+  {
+    "skillId": "swordsman_triple_slash",
+    "name": "三段斩",
+    "alias": "三段刃",
+    "gate": "地面按下，后续两段分别追按",
+    "branch": "限位后仍挥击；漏按进入收招。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_triple_slash_step1",
+        "phase": "step1",
+        "startMs": 0,
+        "durationMs": 180
+      },
+      {
+        "anim": "lab_triple_slash_step2",
+        "phase": "step2",
+        "startMs": 180,
+        "durationMs": 160
+      },
+      {
+        "anim": "lab_triple_slash_step3",
+        "phase": "step3",
+        "startMs": 340,
+        "durationMs": 210
+      },
+      {
+        "anim": "lab_triple_slash_brake",
+        "phase": "brake",
+        "startMs": 550,
+        "durationMs": 160
+      }
+    ],
+    "totalMs": 710
+  },
+  {
+    "skillId": "swordsman_silver_airdrop",
+    "name": "银光落刃",
+    "alias": "",
+    "gate": "已在空中再按",
+    "branch": "俯冲触地才发冲击；提前中断不生成落地波。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_silver_airdrop_tuck",
+        "phase": "tuck",
+        "startMs": 0,
+        "durationMs": 60
+      },
+      {
+        "anim": "lab_silver_airdrop_drop",
+        "phase": "drop",
+        "startMs": 60,
+        "durationMs": 240
+      },
+      {
+        "anim": "lab_silver_airdrop_land",
+        "phase": "land",
+        "startMs": 300,
+        "durationMs": 180
+      }
+    ],
+    "totalMs": 480
+  },
+  {
+    "skillId": "swordsman_block",
+    "name": "格挡",
+    "alias": "",
+    "gate": "地面按住",
+    "branch": "仅 hold 段挡正面；松开或受背击失效，无精挡、无回蓝。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_block_raise",
+        "phase": "raise",
+        "startMs": 0,
+        "durationMs": 60
+      },
+      {
+        "anim": "lab_block_hold",
+        "phase": "hold",
+        "startMs": 60,
+        "durationMs": 340
+      },
+      {
+        "anim": "lab_block_lower",
+        "phase": "lower",
+        "startMs": 400,
+        "durationMs": 120
+      }
+    ],
+    "totalMs": 520
+  },
+  {
+    "skillId": "swordsman_air_combo",
+    "name": "空中连斩",
+    "alias": "空之连刃",
+    "gate": "已在空中追按普攻",
+    "branch": "落地或中断清除后续空斩资格；二击需再次输入。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_air_combo_reach",
+        "phase": "reach",
+        "startMs": 0,
+        "durationMs": 60
+      },
+      {
+        "anim": "lab_air_combo_slash1",
+        "phase": "slash1",
+        "startMs": 60,
+        "durationMs": 100
+      },
+      {
+        "anim": "lab_air_combo_slash2",
+        "phase": "slash2",
+        "startMs": 160,
+        "durationMs": 120
+      },
+      {
+        "anim": "lab_air_combo_land",
+        "phase": "land",
+        "startMs": 280,
+        "durationMs": 140
+      }
+    ],
+    "totalMs": 420
+  },
+  {
+    "skillId": "swordsman_backstep_slash",
+    "name": "后跳斩",
+    "alias": "",
+    "gate": "后跳中向前反切",
+    "branch": "向后限位，不转身或追踪；后跳动作另需输入适配。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_backstep_slash_recoil",
+        "phase": "recoil",
+        "startMs": 0,
+        "durationMs": 120
+      },
+      {
+        "anim": "lab_backstep_slash_counter",
+        "phase": "counter",
+        "startMs": 120,
+        "durationMs": 110
+      },
+      {
+        "anim": "lab_backstep_slash_land",
+        "phase": "land",
+        "startMs": 230,
+        "durationMs": 130
+      }
+    ],
+    "totalMs": 360
+  },
+  {
+    "skillId": "swordsman_thrust",
+    "name": "连突刺",
+    "alias": "",
+    "gate": "前冲中追按",
+    "branch": "首刺与复刺分开去重；窄线不自动纠偏。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_thrust_align",
+        "phase": "align",
+        "startMs": 0,
+        "durationMs": 90
+      },
+      {
+        "anim": "lab_thrust_pierce",
+        "phase": "pierce",
+        "startMs": 90,
+        "durationMs": 210
+      },
+      {
+        "anim": "lab_thrust_withdraw",
+        "phase": "withdraw",
+        "startMs": 300,
+        "durationMs": 130
+      }
+    ],
+    "totalMs": 430
+  },
+  {
+    "skillId": "swordsman_ghost_slash",
+    "name": "鬼斩",
+    "alias": "",
+    "gate": "地面按下",
+    "branch": "短蓄力仅为动作前摇；中断不释放暗弧，不保证破招。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_ghost_slash_gather",
+        "phase": "gather",
+        "startMs": 0,
+        "durationMs": 210
+      },
+      {
+        "anim": "lab_ghost_slash_release",
+        "phase": "release",
+        "startMs": 210,
+        "durationMs": 160
+      },
+      {
+        "anim": "lab_ghost_slash_recover",
+        "phase": "recover",
+        "startMs": 370,
+        "durationMs": 200
+      }
+    ],
+    "totalMs": 570
+  },
+  {
+    "skillId": "swordsman_moon_slash",
+    "name": "月光斩",
+    "alias": "",
+    "gate": "地面起手，追按上弧",
+    "branch": "先横切再向上；首段未追按则直接收招。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_moon_slash_draw",
+        "phase": "draw",
+        "startMs": 0,
+        "durationMs": 80
+      },
+      {
+        "anim": "lab_moon_slash_side",
+        "phase": "side",
+        "startMs": 80,
+        "durationMs": 120
+      },
+      {
+        "anim": "lab_moon_slash_arc",
+        "phase": "arc",
+        "startMs": 200,
+        "durationMs": 160
+      },
+      {
+        "anim": "lab_moon_slash_settle",
+        "phase": "settle",
+        "startMs": 360,
+        "durationMs": 170
+      }
+    ],
+    "totalMs": 530
+  },
+  {
+    "skillId": "swordsman_wave_grab",
+    "name": "裂波斩",
+    "alias": "",
+    "gate": "地面近身按下",
+    "branch": "试探命中且允许抓取才进旋转；空挥或免疫直接收招。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_wave_grab_reach",
+        "phase": "reach",
+        "startMs": 0,
+        "durationMs": 110
+      },
+      {
+        "anim": "lab_wave_grab_check",
+        "phase": "check",
+        "startMs": 110,
+        "durationMs": 90
+      },
+      {
+        "anim": "lab_wave_grab_rotate",
+        "phase": "rotate",
+        "startMs": 200,
+        "durationMs": 260
+      },
+      {
+        "anim": "lab_wave_grab_recover",
+        "phase": "recover",
+        "startMs": 460,
+        "durationMs": 150
+      }
+    ],
+    "totalMs": 610
+  },
+  {
+    "skillId": "swordsman_ground_wave",
+    "name": "地裂·波动剑",
+    "alias": "地裂波动剑",
+    "gate": "地面朝向施放",
+    "branch": "离手后沿地前行，遇墙销毁，单目标仅命中一次；无本体命中框。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_ground_wave_cast",
+        "phase": "cast",
+        "startMs": 0,
+        "durationMs": 150
+      },
+      {
+        "anim": "lab_ground_wave_launch",
+        "phase": "launch",
+        "startMs": 150,
+        "durationMs": 80
+      },
+      {
+        "anim": "lab_ground_wave_recover",
+        "phase": "recover",
+        "startMs": 230,
+        "durationMs": 180
+      }
+    ],
+    "totalMs": 410
+  },
+  {
+    "skillId": "swordsman_crash_strike",
+    "name": "崩山击",
+    "alias": "",
+    "gate": "地面按下起跳",
+    "branch": "朝前跃起后下砸，确认着地再发冲击；不可击退只记命中。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_crash_strike_leap",
+        "phase": "leap",
+        "startMs": 0,
+        "durationMs": 170
+      },
+      {
+        "anim": "lab_crash_strike_descend",
+        "phase": "descend",
+        "startMs": 170,
+        "durationMs": 120
+      },
+      {
+        "anim": "lab_crash_strike_impact",
+        "phase": "impact",
+        "startMs": 290,
+        "durationMs": 110
+      },
+      {
+        "anim": "lab_crash_strike_brace",
+        "phase": "brace",
+        "startMs": 400,
+        "durationMs": 200
+      }
+    ],
+    "totalMs": 600
+  },
+  {
+    "skillId": "swordsman_kazan_field",
+    "name": "刀魂之卡赞",
+    "alias": "",
+    "gate": "地面定点施放",
+    "branch": "单个领域；进入附状态，退出、替换、超时、重试均清除，不叠层。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_kazan_field_plant",
+        "phase": "plant",
+        "startMs": 0,
+        "durationMs": 160
+      },
+      {
+        "anim": "lab_kazan_field_mark",
+        "phase": "mark",
+        "startMs": 160,
+        "durationMs": 120
+      },
+      {
+        "anim": "lab_kazan_field_release",
+        "phase": "release",
+        "startMs": 280,
+        "durationMs": 160
+      }
+    ],
+    "totalMs": 440
+  },
+  {
+    "skillId": "swordsman_cross_cut",
+    "name": "十字刃",
+    "alias": "十字斩",
+    "gate": "地面按下",
+    "branch": "水平切接竖切；交点闪光不生成第三次命中。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_cross_cut_prepare",
+        "phase": "prepare",
+        "startMs": 0,
+        "durationMs": 100
+      },
+      {
+        "anim": "lab_cross_cut_horizontal",
+        "phase": "horizontal",
+        "startMs": 100,
+        "durationMs": 110
+      },
+      {
+        "anim": "lab_cross_cut_vertical",
+        "phase": "vertical",
+        "startMs": 210,
+        "durationMs": 140
+      },
+      {
+        "anim": "lab_cross_cut_recover",
+        "phase": "recover",
+        "startMs": 350,
+        "durationMs": 160
+      }
+    ],
+    "totalMs": 510
+  },
+  {
+    "skillId": "swordsman_soul_grip",
+    "name": "嗜魂之手",
+    "alias": "",
+    "gate": "跨职资格通过，地面近身按下",
+    "branch": "仅允许抓取时释放喷发；空挥、免疫、未取得资格均不派生。",
+    "placeholder": true,
+    "phases": [
+      {
+        "anim": "lab_soul_grip_reach",
+        "phase": "reach",
+        "startMs": 0,
+        "durationMs": 100
+      },
+      {
+        "anim": "lab_soul_grip_check",
+        "phase": "check",
+        "startMs": 100,
+        "durationMs": 110
+      },
+      {
+        "anim": "lab_soul_grip_burst",
+        "phase": "burst",
+        "startMs": 210,
+        "durationMs": 170
+      },
+      {
+        "anim": "lab_soul_grip_settle",
+        "phase": "settle",
+        "startMs": 380,
+        "durationMs": 180
+      }
+    ],
+    "totalMs": 560
+  }
+]

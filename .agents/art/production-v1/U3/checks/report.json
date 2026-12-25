@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "window": [
+        1280,
+        720
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "view": [
+        1280,
+        720
+      ],
+      "layouts": 26,
+      "text": 989,
+      "targets": 152,
+      "slots": 187,
+      "extraDrops": 9
+    },
+    {
+      "window": [
+        1024,
+        768
+      ],
+      "offset": [
+        0,
+        96
+      ],
+      "view": [
+        1024,
+        576
+      ],
+      "layouts": 26,
+      "text": 989,
+      "targets": 152,
+      "slots": 187,
+      "extraDrops": 9
+    },
+    {
+      "window": [
+        1920,
+        1200
+      ],
+      "offset": [
+        0,
+        60
+      ],
+      "view": [
+        1920,
+        1080
+      ],
+      "layouts": 26,
+      "text": 989,
+      "targets": 152,
+      "slots": 187,
+      "extraDrops": 9
+    }
+  ],
+  "ui": "U1.1",
+  "glyphs": 303,
+  "fonts": [
+    {
+      "face": "Microsoft YaHei Regular",
+      "file": "msyh.ttc",
+      "index": 0,
+      "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+      "missing": ""
+    },
+    {
+      "face": "Microsoft YaHei Bold",
+      "file": "msyhbd.ttc",
+      "index": 0,
+      "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6",
+      "missing": ""
+    }
+  ],
+  "icons": [
+    "ash_wood",
+    "ashguard_mail",
+    "bell_cord",
+    "duelist_charm",
+    "echo_charm",
+    "empty_accessory",
+    "empty_boots",
+    "empty_top",
+    "empty_weapon",
+    "frame_common",
+    "frame_epic",
+    "frame_rare",
+    "gate_shard",
+    "gatebreaker_edge",
+    "iron_ore",
+    "reckless_boots",
+    "scout_jacket",
+    "tempered_blade",
+    "watch_charm",
+    "watchman_blade",
+    "windstep_boots",
+    "worn_sword"
+  ],
+  "inputs": {
+    "Config/Item.csv": "8ae90561a10ae25a77848b94b4a6287e89079c869b200352c225e2ffc9d829e8",
+    "Config/Recipe.csv": "bda35a0bf815cb266fc9c1a7dd64c66b61fe24426e004803c2412abe79471448",
+    "Config/Enhancement.csv": "58b1223dea6183fa55e2b4cc2070249f298fdc59474b1fb7533005b92293f6da",
+    "Config/DropTable.csv": "42042e2ea4d3514bc1ebea3ceeff0592adb6b49d152e89f9299f578288764d6f",
+    "Config/Modifier.csv": "fe4a749b4a513c26bbfbc993e88eac782c49782d171272e78b196b7bc04afbb7",
+    "Config/CharacterProgression.csv": "6e8d2f73c3eeec2da97f4d1d367042d50a0294ecf9dbbda25355fcbc841e1b1b",
+    "Config/DungeonRoom.csv": "1e4b4f416077802bd82b9ba56d9b9066ad973896840b21ed534a1cb182a5fe1e",
+    "Assets/Scripts/Adventure/M2AdventureHud.cs": "bdd45f93bc66bb4403411674aba89ea7d587949f40f3f291cd4780c8e73d01fe",
+    "Assets/Scripts/Adventure/M3TownHud.cs": "8a2f2645c20689616e579e482aca3d8de6dab21483dc302b07b6b4e68d907a1c",
+    "Assets/Scripts/Progression/ProgressionService.cs": "e1645e2c9811bc3d4e3ddaee38ef74a887d03fefb36b2ef1600e5d0b8513cce6",
+    "Assets/Scripts/Progression/AdventureSession.cs": "fd5bcf40dda80d18b4adc80ed4f7dec9e422c3d0f24b43e0716eb04584e24e55",
+    "Assets/Scripts/Progression/CombatBuildFactory.cs": "cfae8ee03fdb11a49cf9597165199ed4650a389721911a965b8a86559b1a1ec1",
+    ".agents/art/production-v1/U1/ui.json": "833806fb46cbaf4fd69d011010b8ddee0799ddf14c647b0c9ba397e4be968d18",
+    ".agents/art/production-v1/U1/CONTRACT.md": "a432753dbed3360d5c5b3ba6ff3b6ce5c392b875d16bf0fed2290669fdc83991",
+    ".agents/art/production-v1/U1/png/bell-clasp.png": "aae477e92ad955893d814e37046f5f2d5a124dcca897f4c0c71c91b60afb8a59",
+    ".agents/art/production-v1/U1/png/button-danger.png": "17b97d812f568d68e7f64d47e883e93461759dc24fb720f6f4529f76985ce1dd",
+    ".agents/art/production-v1/U1/png/button-disabled.png": "601f4e8acb250731250d0600d759fed931215bed28619be0cd399a01a5cdae87",
+    ".agents/art/production-v1/U1/png/button-focus.png": "de80dd7e35140b926e2d26f57d561c00e3e0f13ef3d25a8bf223f80ca2254e6e",
+    ".agents/art/production-v1/U1/png/button-hover.png": "0178698c8af3feb2c071934df5aafc06bdf833e6a1576b25d4557572ba603af2",
+    ".agents/art/production-v1/U1/png/button-normal.png": "5e41a803533c05e2995af26ceaec414aad27a0e5abd7fe9647bcdd501e501109",
+    ".agents/art/production-v1/U1/png/button-pressed.png": "7577c3b42d38524ab4456f1619024fd03812d7433d47690e00e93693a0824ff6",
+    ".agents/art/production-v1/U1/png/caret.png": "6c4a9bc5cb1abc5ac158a00249ae36620c5032799efb067cf98d76a898597cd3",
+    ".agents/art/production-v1/U1/png/cursor.png": "a639e24a02d5186b7e2196b055074d222c23f647c59a5aaa70ea3f844aba35e5",
+    ".agents/art/production-v1/U1/png/focus.png": "441257de94fe54f43ef35f1aa3cc8d86d92dab36faac583b7ffe0741cd2383aa",
+    ".agents/art/production-v1/U1/png/keycap.png": "4a90abfa6ef44d09401dd22d38570af9b9e7a11252348ad9b6c359f9a16fafc0",
+    ".agents/art/production-v1/U1/png/lock.png": "d22bc8ab0a37f699b987c0f3e18c80aa42eeadda1982169d067ce673d876d83f",
+    ".agents/art/production-v1/U1/png/panel.png": "95b5edc2d1d4a252d648ce01e4d8bd70287e42ef8bf66c7b240a8390829bc21d",
+    ".agents/art/production-v1/U1/png/scroll-thumb.png": "1fea4f8b31bb94e396f2467a6acfe8d122d0c2adea027ea2d254fce12f1839f1",
+    ".agents/art/production-v1/U1/png/scroll-track.png": "17d559b84a0bbe25f0ed80a6935f5d3c82f2bd06c89403455beffc57bc46f2c4",
+    ".agents/art/production-v1/U1/png/selected.png": "36e31089ac60fcc39a040e61a6524377d11802e469811987f02b49e1c720004e",
+    ".agents/art/production-v1/U1/png/tooltip.png": "41e2ed87e68775a4339949a56770f3b0780677d71a0fe0131665fdede86604c8",
+    ".agents/art/production-v1/U1/png/well.png": "174adf8bc0f1138f14b21aadf37ff773aa4725c4c491c698aa6c721665b5079f",
+    ".agents/art/production-v1/U1/source/audit.py": "c04ddf92486eb55374f838ae3056219c5ac92fc04861857aced5533f3737d755",
+    ".agents/art/production-v1/U1/source/kit.py": "892daa2d325cd61fa3fef71894fad264c3ab871b8edfdf8fd405983bb89a3339",
+    ".agents/art/production-v1/U1/source/proof.py": "eaf91e56ad34f1768cc91e66d7e89cfce3c31e10685dee897eb91d3736def3d3",
+    ".agents/art/production-v1/I1/png/ash_wood.png": "5dff6b8d89d8e74faef8937fc5e24fb9e1731c5d1f9b5194c967a602ea0c73c2",
+    ".agents/art/production-v1/I1/png/ashguard_mail.png": "239a6210ef11bef740b41380035e6a271fa04a54ed8f1c2b78194e3de7ea4da1",
+    ".agents/art/production-v1/I1/png/bell_cord.png": "88938ca2f54f990ad169c82209bacc37ae5f1c99c47d87d447afb32f69384af5",
+    ".agents/art/production-v1/I1/png/duelist_charm.png": "5f409fef0d48c60ae7441545100aba8cbe8813f4b1b4b015f7ebfee441eaadac",
+    ".agents/art/production-v1/I1/png/echo_charm.png": "542c651a81b895c60558ff819dd56a5e46cee2f52a63f8708acb33b0cedbf3e9",
+    ".agents/art/production-v1/I1/png/empty_accessory.png": "bb1c45f3945a5e09b122669588e670ca2c526c08b76b8fdf429cf31a1713e946",
+    ".agents/art/production-v1/I1/png/empty_boots.png": "abe184c2e2243884643e9a00268af59508e79e66f61d6d83a32857bef376f071",
+    ".agents/art/production-v1/I1/png/empty_top.png": "94713e74780cd38b0f00fc16f75ca9fc5b6568c98a94ecff988f9bf33d576fcc",
+    ".agents/art/production-v1/I1/png/empty_weapon.png": "42dac31f0f3fa3ded21ea38243e73951d01665e7e1b504d2ca18044cdb9b17cc",
+    ".agents/art/production-v1/I1/png/frame_common.png": "c998777085fc77f259c773b73d930536d6040cb8cddbc13f7427df49e8f965f3",
+    ".agents/art/production-v1/I1/png/frame_epic.png": "479456b67bc38d214296ea6aa99dfff8c41939e8189e44c0080e8f4bd8fc7b44",
+    ".agents/art/production-v1/I1/png/frame_rare.png": "f90ef315a13d5d527dfe081cc654ff8865959483abac0c8f48f647bc129f2303",
+    ".agents/art/production-v1/I1/png/gate_shard.png": "eed9dbb17c28e052490cf7c552884442c1ff8b87fb6fb944b4d8b3ef49dd6a35",
+    ".agents/art/production-v1/I1/png/gatebreaker_edge.png": "d7ab6b2de791df520d0491cf78583c0b1efda4b82b09e369fe954cd869d86151",
+    ".agents/art/production-v1/I1/png/iron_ore.png": "8ba738dc4fdd318a94b912daf543c023ad2096597b4699d5053afb459dcd4bb2",
+    ".agents/art/production-v1/I1/png/reckless_boots.png": "0562a1594bf57c2f996f9255eca8bcba2a8bd9934fb3ddf6669593da0838e762",
+    ".agents/art/production-v1/I1/png/scout_jacket.png": "fa0b222dbef7715a9634b8065cebf96a69aaf8a3c8f2adbb0b96fffdabf05781",
+    ".agents/art/production-v1/I1/png/tempered_blade.png": "205e962dbd2870d6844b7874e85ccf071ee018724523de9b5fd6db6f19933105",
+    ".agents/art/production-v1/I1/png/watch_charm.png": "b429a21abd4f4c97fe349b320611f71f6fcb3caff153c03e88ba9101acea93b3",
+    ".agents/art/production-v1/I1/png/watchman_blade.png": "fd3996dfe5e9ce0d7639cd3df1f279600de6d8a3285d7a2d0cfaaf9976eedd6d",
+    ".agents/art/production-v1/I1/png/windstep_boots.png": "6a48cb01289f6601cdd8d0a56a5b24504051bbbeecc251a292a1b6ab805e90c2",
+    ".agents/art/production-v1/I1/png/worn_sword.png": "c4dd0f2ff63aebec64211d82a3bdb4b8fecbccaf0aff75c10886b8df443f3bd9"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slots": ["A", "B", "C", "team"],
+  "rosters": {
+    "run1": {"host": "A", "guest": "B"},
+    "run2": {"host": "A", "guest": "B"},
+    "run3": {"host": "A", "guest": "C"}
+  },
+  "authority": [
+    {"key":["run1","host","clear"], "type":"first", "clear":"clear:C1-02", "xp":"xp:survey02", "items":["ore","gear:first"]},
+    {"key":["run1","guest","clear"], "type":"first", "clear":"clear:C1-02", "xp":"xp:survey02", "items":["ore","gear:first"]},
+    {"key":["run1","guest","clear-again"], "type":"first", "clear":"clear:C1-02", "xp":"xp:survey02", "items":["ore","gear:first"]},
+    {"key":["run1","host","phase"], "type":"stage", "items":["shard"]},
+    {"key":["run1","guest","phase"], "type":"stage", "items":["shard"]},
+    {"key":["run1","host","drop"], "type":"drop", "items":["gear:red"]},
+    {"key":["run1","guest","drop"], "type":"drop", "items":["gear:blue"]},
+    {"key":["run1","host","use-A"], "type":"facility", "facility":"bench"},
+    {"key":["run1","guest","use-B"], "type":"facility", "facility":"bench"},
+    {"key":["run2","host","phase"], "type":"stage", "items":["shard"]},
+    {"key":["run2","guest","phase"], "type":"stage", "items":["shard"]},
+    {"key":["run2","guest","clear"], "type":"first", "clear":"clear:C1-02", "xp":"xp:survey02", "items":["ore","gear:first"]},
+    {"key":["run2","host","use-A"], "type":"facility", "facility":"bench"},
+    {"key":["run2","guest","use-B"], "type":"facility", "facility":"bench"},
+    {"key":["run3","guest","clear"], "type":"first", "clear":"clear:C1-02", "xp":"xp:survey02", "items":["ore","gear:first"]}
+  ],
+  "initial":"a0 b0 c0 t0",
+  "snapshots": {
+    "a0":["owner:A","xp:survey02"],
+    "a1":["owner:A","xp:survey02","clear:C1-02","ore","gear:first"],
+    "a2":["owner:A","xp:survey02","clear:C1-02","ore","gear:first","shard"],
+    "a3":["owner:A","xp:survey02","clear:C1-02","ore","gear:first","shard","gear:red"],
+    "a4":["owner:A","xp:survey02","clear:C1-02","ore","gear:first","shard","gear:red","shard"],
+    "b0":["owner:B"],
+    "b1":["owner:B","xp:survey02","clear:C1-02","ore","gear:first"],
+    "b2":["owner:B","xp:survey02","clear:C1-02","ore","gear:first","shard"],
+    "b3":["owner:B","xp:survey02","clear:C1-02","ore","gear:first","shard","gear:blue"],
+    "b4":["owner:B","xp:survey02","clear:C1-02","ore","gear:first","shard","gear:blue","shard"],
+    "c0":["owner:C"],
+    "c1":["owner:C","xp:survey02","clear:C1-02","ore","gear:first"],
+    "t0":["owner:team","supply","supply","supply"],
+    "t1":["owner:team","open:run1:bench","supply","supply"],
+    "t2":["owner:team","open:run1:bench","open:run2:bench","supply"],
+    "extraXP":["owner:A","xp:survey02","xp:survey02","clear:C1-02","ore","gear:first"],
+    "extraGear":["owner:A","xp:survey02","clear:C1-02","ore","gear:first","shard","gear:red","gear:red"],
+    "extraClear":["owner:B","xp:survey02","clear:C1-02","ore","gear:first","ore","gear:first"],
+    "extraCost":["owner:team","open:run1:bench","supply"],
+    "noCost":["owner:team","open:run1:bench","supply","supply","supply"],
+    "partial":["owner:B","ore"],
+    "wrongB":["owner:B","xp:survey02","clear:C1-02","ore","gear:first","shard","gear:blue","shard","ore","gear:first"]
+  }
+}

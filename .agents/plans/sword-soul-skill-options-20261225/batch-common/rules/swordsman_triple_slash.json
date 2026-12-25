@@ -1,0 +1,132 @@
+{
+  "skillId": "swordsman_triple_slash",
+  "name": "三段斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "step1",
+      "anim": "lab_triple_slash_step1",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "step2",
+      "anim": "lab_triple_slash_step2",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "step3",
+      "anim": "lab_triple_slash_step3",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "brake",
+      "anim": "lab_triple_slash_brake",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "type": "lunge",
+      "at": 0.17,
+      "ref": "forward_38"
+    },
+    {
+      "segmentIndex": 1,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.58,
+      "shape": "rect",
+      "offsetX": 36,
+      "offsetY": -27,
+      "sizeW": 64,
+      "sizeH": 40,
+      "damage": 0,
+      "hitstopMs": 17
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "lunge",
+      "at": 0.12,
+      "ref": "forward_34"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.58,
+      "shape": "rect",
+      "offsetX": 35,
+      "offsetY": -29,
+      "sizeW": 60,
+      "sizeH": 44,
+      "damage": 0,
+      "hitstopMs": 17
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "type": "lunge",
+      "at": 0.15,
+      "ref": "forward_40"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.55,
+      "shape": "rect",
+      "offsetX": 40,
+      "offsetY": -30,
+      "sizeW": 76,
+      "sizeH": 46,
+      "damage": 0,
+      "hitstopMs": 38
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面按下，后续两段分别追按",
+    "限位后仍挥击；漏按进入收招。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白发剑士 · 横向步法</title>
+<style>
+*{box-sizing:border-box}body{background:#101825;color:#e8effa;margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(964px,100%);margin:4vh auto;padding:0 2px}header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}h1{font-size:24px;letter-spacing:2px;margin:0 auto 0 0}small,p,footer{color:#abbcd2}small{font-size:13px;letter-spacing:2px}canvas{display:block;margin:18px auto 0;image-rendering:pixelated}section{overflow:auto;background:#253753;box-shadow:0 0 0 1px #364967;border-radius:6px;margin-top:16px}footer{padding:11px 18px;background:#1c293f;font-variant-numeric:tabular-nums}strong{color:#ffd790;min-width:7em}button,select,kbd{font:inherit;color:inherit;border:1px solid #50627d;border-radius:5px;background:#202e46;padding:6px 12px}kbd{padding:1px 7px}button,select,label{cursor:pointer}button:hover,button:focus-visible,select:focus-visible{border-color:#e5c687}nav{margin:18px 0}input{accent-color:#f3c87d}#demo{color:#ffd790;border-color:#ba9052}p{margin:12px 0}b{color:#84dbd2}a{color:#d5e7ff}output{margin-left:auto}summary{cursor:pointer}
+</style>
+<main>
+  <header><h1>白发剑士 · 横向步法</h1><small>B1　/　动作衔接 01</small></header>
+  <p><kbd>←</kbd> <kbd>→</kbd> 慢走　按住 <kbd>Shift</kbd> 加速跑　松开方向键停步　反向键转身</p>
+  <section>
+    <canvas width="480" height="224" aria-label="剑士横向动作，地面短刻度相隔 24 像素"></canvas>
+    <footer><strong id="pose">载入中</strong><span id="frame"></span><output id="travel"></output></footer>
+  </section>
+  <nav>
+    <button id="demo">演示一轮</button><button id="pause">暂停</button><button id="single">进一帧</button><button id="reset">回到原点</button>
+    <select id="speed" aria-label="速度"><option value="1">原速</option><option value="0.5">半速</option><option value="0.25">四分之一速</option></select>
+    <label><input type="checkbox" id="pins" checked> 脚点</label>
+    <select id="scale" aria-label="显示比例"><option value="1">1×</option><option value="2">2×</option></select>
+  </nav>
+  <p>金色标近脚，<b>青色标远脚</b>。每小格 24 px。按方向键可接管演示，空格暂停，句号逐帧。</p>
+  <details><summary>节拍和制动距离</summary><p>慢走 48 px / 1.2 s，跑步 140 px / 0.42 s。持续支撑时鞋底与地面刻度一起移动。慢走松键后原地收脚；跑步若已蹬离，会先落地，最多再前行 48 px。仅供观察原速样片。<a href="keys.png">关键姿势</a></p></details>
+</main>
+<script src="motion.js"></script>
+<script src="preview.js"></script>
+</html>

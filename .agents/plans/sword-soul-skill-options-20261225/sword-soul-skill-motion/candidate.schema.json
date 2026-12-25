@@ -1,0 +1,19 @@
+{
+  "schema": "sword-soul-skill-motion-candidate-v1",
+  "group_id": "pending-inventory",
+  "skill_name": "pending",
+  "awakening": false,
+  "fps": 30,
+  "states": [
+    {"name": "precheck", "frames": 0},
+    {"name": "startup", "frames": 0},
+    {"name": "active", "frames": 0},
+    {"name": "recovery", "frames": 0},
+    {"name": "finish", "frames": 0}
+  ],
+  "contacts": {"foot": [], "hand": [], "bladeTip": []},
+  "cancel_windows": [],
+  "vfx_hooks": [],
+  "audio_hooks": [],
+  "limits": ["等待技能盘点清单"]
+}

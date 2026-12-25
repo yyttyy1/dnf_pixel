@@ -1,0 +1,79 @@
+{
+  "skillId": "swordsman_backstep_slash",
+  "name": "后跳斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "recoil",
+      "anim": "lab_backstep_slash_recoil",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "counter",
+      "anim": "lab_backstep_slash_counter",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "land",
+      "anim": "lab_backstep_slash_land",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "type": "lunge",
+      "at": 0.1,
+      "ref": "back_30"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.42,
+      "shape": "rect",
+      "offsetX": 38,
+      "offsetY": -24,
+      "sizeW": 76,
+      "sizeH": 36,
+      "damage": 0,
+      "hitstopMs": 21
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "后跳中向前反切",
+    "向后限位，不转身或追踪；后跳动作另需输入适配。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

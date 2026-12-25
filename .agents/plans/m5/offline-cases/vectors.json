@@ -1,0 +1,178 @@
+{
+  "format": "m5-offline-v1",
+  "cases": [
+    {
+      "id": "commands",
+      "given": "两名剑士 H（房主）、G（客机）已开始。两人各自的下一条命令序号都是 1。采样以进入权威输入消费点为准，命令被消费不表示技能一定成功。",
+      "steps": [
+        {
+          "id": "reordered",
+          "drive": ["同一批次按 G:2:combat.guard、H:1:move.left、G:1:move.right、G:2:combat.guard、G:3:combat.basic 的顺序交付。全部到齐后再消费。"],
+          "expect": {"H":["1:move.left"],"G":["1:move.right","2:combat.guard","3:combat.basic"]}
+        },
+        {
+          "id": "late",
+          "drive": ["再次送达 G:1:move.right 与 G:3:combat.basic，然后交付 H:2:combat.jump、G:4:combat.chase。只采样本段新增消费。"],
+          "expect": {"H":["2:combat.jump"],"G":["4:combat.chase"]}
+        },
+        {
+          "id": "authority",
+          "drive": ["客机本地展示临时变更了伤害与冷却，但房主未产生对应事件；采样权威状态的变更来源。"],
+          "expect": {"guestDamageWrites":0,"guestCooldownWrites":0}
+        }
+      ]
+    },
+    {
+      "id": "correction",
+      "given": "双方均处首领阶段 P1。A、B、C、D 是不同位置的标签。预测开启，房主的初始位置样本为 A，客机预测到 B。只比较位置与事件标签，不演算坐标或伤害。",
+      "steps": [
+        {
+          "id": "prediction",
+          "drive": ["延迟旧样本 A，丢弃一次中间更新。客机预测必杀命中，房主尚未确认。"],
+          "expect": {"guestView":"B","hostConfirmed":[],"guestConfirmed":[]}
+        },
+        {
+          "id": "rollback",
+          "drive": ["交付房主较新的位置 C、阶段 P2，随后才到旧样本 A。客机没有尚待重放的移动。"],
+          "expect": {"hostPosition":"C","guestView":"C","hostPhase":"P2","guestPhase":"P2","guestConfirmed":[]}
+        },
+        {
+          "id": "finish",
+          "drive": ["房主在 D 确认必杀 F1。丢弃首次通知，补齐权威结果，再重复送达 F1；等待双端收敛。"],
+          "expect": {"hostPosition":"D","guestView":"D","hostConfirmed":["F1"],"guestConfirmed":["F1"],"hostResult":"clear","guestResult":"clear"}
+        }
+      ]
+    },
+    {
+      "id": "reconnect",
+      "given": "同一房间同一局，H、G 各占一个席位，G 的席位为 S2，阶段 P1。采样席位为在线名单与已保留的空位。",
+      "steps": [
+        {
+          "id": "offline",
+          "drive": ["G 断线，暂时保留 S2。H 继续行动并推进到 P2。"],
+          "expect": {"online":["H"],"reserved":["S2"],"hostAdvanced":true,"hostPhase":"P2"}
+        },
+        {
+          "id": "restore",
+          "drive": ["仍在保留期内。G 从原 P1 画面重连，重复一次恢复请求，再收到断线前的 P1 样本，等待校正。"],
+          "expect": {"online":["H","G"],"reserved":[],"guestSeat":"S2","guestPhase":"P2","sameRun":true,"canControl":true}
+        },
+        {
+          "id": "release",
+          "drive": ["G 再次断线；外部明确给出保留期结束条件。H 继续，检查客机名额能否释放。"],
+          "expect": {"online":["H"],"reserved":[],"freeSeats":1,"hostAdvanced":true}
+        },
+        {
+          "id": "expired",
+          "drive": ["原局已关闭，G 再试恢复旧局，随后选择返回房间列表。"],
+          "expect": {"reason":"run-closed","guestScreen":"room-list","pending":false,"canSelectRoom":true}
+        }
+      ]
+    },
+    {
+      "id": "host-exit",
+      "given": "H、G 双人局。G 在设置页，仍保持连接。",
+      "steps": [
+        {
+          "id": "lost",
+          "drive": ["H 确认离场，G 收到房间关闭结果。检查错误页可见、可操作。"],
+          "expect": {"guestScreen":"error","reason":"host-left","canReturn":true,"pending":false,"guestAdvanced":false}
+        },
+        {
+          "id": "recover",
+          "drive": ["G 选择返回列表；旧房间的延迟更新到达。"],
+          "expect": {"guestScreen":"room-list","activeRoom":null,"canSelectRoom":true,"pending":false}
+        },
+        {
+          "id": "new-room",
+          "drive": ["G 选择同名但 RoomId 不同的新房间 R2。加入成功，采样新大厅。"],
+          "expect": {"guestScreen":"lobby","activeRoom":"R2","guestReady":false,"oldRunActive":false}
+        }
+      ]
+    },
+    {
+      "id": "guest-menu",
+      "given": "双人战斗，双方没有请求全队暂停；打开本机设置前 G 有待消费输入。",
+      "steps": [
+        {
+          "id": "local",
+          "drive": ["G 打开本机设置，操作声音、显示与改键，在菜单里按攻击。H 保持行动并产生新的位置样本。"],
+          "expect": {"paused":false,"hostAdvanced":true,"guestReceivesUpdates":true,"guestBattleInputs":[],"hostSettingsChanged":false}
+        },
+        {
+          "id": "close",
+          "drive": ["G 关闭菜单，放开所有按键，采样首个可操作时段；检查菜单前及菜单内的按键没有带出。"],
+          "expect": {"paused":false,"guestBattleInputs":[],"guestCaughtUp":true}
+        },
+        {
+          "id": "fresh",
+          "drive": ["G 再次主动按下普攻并松开。"],
+          "expect": {"guestBattleInputs":["combat.basic"],"hostAdvanced":true}
+        }
+      ]
+    },
+    {
+      "id": "team-pause",
+      "given": "双人战斗，无暂停。每个检查点都提供推进机会，采样权威战斗规则是否推进，不要求画面停刷。",
+      "steps": [
+        {
+          "id": "single",
+          "drive": ["H 确认暂停，同一确认重复送达。G 尚未确认。"],
+          "expect": {"paused":false,"hostAdvanced":true}
+        },
+        {
+          "id": "declined",
+          "drive": ["G 拒绝，结束本次请求；G 随后另发一次暂停请求，H 尚未再次确认。"],
+          "expect": {"paused":false,"hostAdvanced":true}
+        },
+        {
+          "id": "both",
+          "drive": ["H 确认本次 G 发起的暂停，双方暂停状态同步完成后开始采样。两人均按攻击。"],
+          "expect": {"paused":true,"guestPaused":true,"hostAdvanced":false,"H":[],"G":[]}
+        },
+        {
+          "id": "resume",
+          "drive": ["双方放开按键并同意继续，采样首次规则推进，确认暂停中输入未积压。"],
+          "expect": {"paused":false,"guestPaused":false,"hostAdvanced":true,"H":[],"G":[]}
+        },
+        {
+          "id": "host-lost",
+          "drive": ["再次全队暂停，房主意外离线。外部确认连接已终止且无法恢复。"],
+          "expect": {"guestScreen":"error","canReturn":true,"pending":false,"guestAdvanced":false}
+        }
+      ]
+    },
+    {
+      "id": "contribution",
+      "given": "H、G 同一局。G 本段无直接伤害；以事件编号、参与者与类型记录贡献，不给权重或排名。双方观察到的明细按事件编号排序，保留重复行。",
+      "steps": [
+        {
+          "id": "roles",
+          "drive": ["房主依次确认 C1:G:interrupt 打断、C2:H:shield 破盾、C3:G:clear 解场、C4:G:support 资源支援、C5:H:phase 首领阶段推进。G 另有未获确认的 C6 预测。"],
+          "expect": {"H":["C2:shield","C5:phase"],"G":["C1:interrupt","C3:clear","C4:support"]}
+        },
+        {
+          "id": "replayed",
+          "drive": ["G 重连，重复交付 C5、C1、C4 及完整明细；H 新确认 C7:G:interrupt。同一玩家相同类别的不同事件都要保留。等待双方归属一致。"],
+          "expect": {"H":["C2:shield","C5:phase"],"G":["C1:interrupt","C3:clear","C4:support","C7:interrupt"],"guestMatchesHost":true}
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "given": "一次首领尝试 T1，双方处于 P2。T1、T2 只表示先后两次尝试，不要求重试更换 RunId。",
+      "steps": [
+        {
+          "id": "failed",
+          "drive": ["房主确认全队失败；等双方收到失败结果。"],
+          "expect": {"hostResult":"failed","guestResult":"failed","canRetry":true}
+        },
+        {
+          "id": "restart",
+          "drive": ["双方开始从 P1 重试 T2，延迟的 T1 失败、P2 和战斗命令随后到达。"],
+          "expect": {"hostPhase":"P1","guestPhase":"P1","oldInputs":[],"oldFailureShown":false,"hostAdvanced":true,"canControl":true}
+        }
+      ]
+    }
+  ]
+}

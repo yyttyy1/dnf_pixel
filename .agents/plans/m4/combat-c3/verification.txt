@@ -1,0 +1,23 @@
+PASS C3-04 pre-XP [36869, 36949, 38319, 38399] < skyfall 38906 <= post-XP 42769
+✓ 导表完成：动画 26 条 / 技能 8 条 / 段 24 条 / 事件 10 条 / 敌人 6 条 / 招式 10 条 / 等级 90 条 / 装备 11 件 / 配方 3 条 / 强化 3 段 / 区域 3 个 / 交互 9 个 / 路线 3 条
+→ prototype/data/config.json（工具/服务端用）
+→ prototype/data/config.js（浏览器 file:// 直接 <script> 加载用）
+→ Assets/Data/CombatConfig.json（Unity TextAsset）
+PASS C3-01 1350 ms tell: stand HP/MP=65/64; S=100/75; exit=100/100; open=1100 ms
+PASS MP=19 -> 0 (actual drain 19) -> X=8; A and S rejected; no interrupted X
+PASS C3-02 front D / rear D / sidestep HP=100/18/100; pulse after D HP/MP=65/64
+PASS C3-03 C3-A Y=437.7 MP=279, drains=0
+PASS C3-03 C3-A Y=562.3 MP=243, drains=1
+PASS C3-03 C3-B Y=437.7 MP=243, drains=1
+PASS C3-03 C3-B Y=562.3 MP=279, drains=0
+PASS C3-04 feint resists S, refunds MP/CD; long tell interrupted HP/MP=633/280, open=1800 ms
+PASS simultaneous S + half HP: one phase change, full 1800 ms stagger
+PASS C3-04 D on wet lane HP/MP=517/235, single pulse
+PASS C3-04 C3-A Y=440.5 HP/MP=633/305
+PASS C3-04 C3-A Y=559.5 HP/MP=517/235
+PASS C3-04 C3-B Y=440.5 HP/MP=517/235
+PASS C3-04 C3-B Y=559.5 HP/MP=633/305
+PASS invalid branches rejected before mutation; cast/defeat retries clear events, MP/CD, sequence and queue; C1 clean
+PASS 4 pre-C3-04 snapshots: skyfall command ignored + equip rejected; Lv60 control casts (-46 MP)
+Replay: player HP=305, MP=291, boss HP=0; X=310.7493, boss X=398
+PASS C3-04 Lv58 D/S/X, half phase once, clear/victory once, elapsed=20483 ms

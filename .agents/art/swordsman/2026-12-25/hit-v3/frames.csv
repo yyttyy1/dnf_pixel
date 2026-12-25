@@ -1,0 +1,13 @@
+clip,source_ms,hold_ms,stage,path,root_dx,root_dy,ground_x,ground_y,hand_R_x,hand_R_y,sword_tip_x,sword_tip_y,contacts
+hurt,0,20,触发,native/000.png,0,0,128,179.5,110.5,149.49999,136.5,183.49999,heel.R|ball.R|heel.L|ball.L
+hurt,20,30,惊缩,native/020.png,0,0,128,179.5,108.49999,148.16879,140.49999,179.16878,heel.R|ball.R|heel.L|ball.L
+hurt,50,30,反折,native/050.png,0,0,128,179.5,102.50004,149.9361,145.49999,172.93587,heel.R|ball.R|heel.L|ball.L
+hurt,80,30,后仰,native/080.png,0,0,128,179.5,100.50003,148.41624,150.49999,162.41501,heel.R|ball.R|heel.L|ball.L
+hurt,110,40,转折,native/110.png,0,0,128,179.5,97.49954,147.28045,145.5,159.27969,heel.R|ball.R|heel.L|ball.L
+hurt,150,40,收腹,native/150.png,0,0,128,179.5,101.49875,149.94048,139.49999,166.93891,heel.R|ball.R|heel.L|ball.L
+hurt,190,40,压低,native/190.png,0,0,128,179.5,106.49933,155.85648,134.49999,177.85542,heel.R|ball.R|heel.L|ball.L
+hurt,230,60,稳住,native/230.png,0,0,128,179.5,108.49959,154.63642,129.49999,178.63546,heel.R|ball.R|heel.L|ball.L
+hurt,290,40,起身,native/290.png,0,0,128,179.5,110.49999,150.33308,132.5,182.33308,heel.R|ball.R|heel.L|ball.L
+hurt,330,30,回正,native/330.png,0,0,128,179.5,110.8,149.50203,135.8,183.50203,heel.R|ball.R|heel.L|ball.L
+hurt,360,0,待机,native/360.png,0,0,128,179.5,110.5,149.49999,136.5,183.49999,heel.R|ball.R|heel.L|ball.L
+defeat,,until_retry,战败定格,native/defeat.png,0,0,128,179.5,109.49909,159.10659,130.49999,178.10444,heel.R|ball.R|heel.L|ball.L

@@ -1,0 +1,87 @@
+{
+  "sourceTerrainPreviewSHA256": "ec58d75f6ed3fe8ae9be39e86d16173eff373f6d7c6e65c6743ce1388e271e09",
+  "parts": {
+    "bridge-shadow.png": {
+      "bboxExclusive": [
+        28,
+        238,
+        121,
+        267
+      ],
+      "pixels": 263
+    },
+    "bridge-bollards.png": {
+      "bboxExclusive": [
+        26,
+        227,
+        118,
+        240
+      ],
+      "pixels": 325
+    },
+    "bridge-decks.png": {
+      "bboxExclusive": [
+        26,
+        239,
+        118,
+        261
+      ],
+      "pixels": 1185
+    },
+    "bridge-break.png": {
+      "bboxExclusive": [
+        55,
+        237,
+        93,
+        261
+      ],
+      "pixels": 168
+    },
+    "bridge-fittings.png": {
+      "bboxExclusive": [
+        26,
+        235,
+        118,
+        266
+      ],
+      "pixels": 301
+    },
+    "town_bridge_open.png": {
+      "bboxExclusive": [
+        55,
+        237,
+        93,
+        264
+      ],
+      "pixels": 1002
+    }
+  },
+  "checks": {
+    "broken": {
+      "reachable": 71862,
+      "triggers": 9,
+      "nearestBridge": [
+        124,
+        248
+      ],
+      "standingPostOverlap": 0,
+      "insetHardwareOnWalkable": 0
+    },
+    "open": {
+      "reachable": 74894,
+      "triggers": 9,
+      "nearestBridge": [
+        108,
+        248
+      ],
+      "standingPostOverlap": 0,
+      "insetHardwareOnWalkable": 163
+    },
+    "addedReachable": 3032,
+    "waterVisibleWhenBroken": 476,
+    "fullyCoveredGapWithEdges": 644,
+    "fullyReplacedSplinters": 168,
+    "fixedHardwareInFootStrip": 0,
+    "continuousDeck": 1530
+  }
+}

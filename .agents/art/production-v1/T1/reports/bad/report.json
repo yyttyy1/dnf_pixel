@@ -1,0 +1,100 @@
+{
+  "source": "T1/fixtures.py",
+  "action": "walk",
+  "count": 4,
+  "config": {
+    "segments": [
+      {
+        "id": "walk",
+        "start": 0,
+        "duration": 440.0,
+        "frames": [
+          "swordsman_walk_0",
+          "swordsman_walk_1",
+          "swordsman_walk_2",
+          "swordsman_walk_3"
+        ],
+        "frame_ms": 110.0,
+        "loop": true
+      }
+    ],
+    "duration": 440.0,
+    "events": [],
+    "loop": true
+  },
+  "measured": {
+    "segments_ms": {
+      "walk": 460
+    },
+    "total_ms": 460,
+    "hit_ms": [],
+    "grip_px": 7.0,
+    "ground_y_px": 4,
+    "planted_drift_px": 6.403124,
+    "native_ms": 460,
+    "slow_ms": 1840
+  },
+  "issues": [
+    {
+      "level": "error",
+      "code": "ORDER",
+      "detail": "swordsman_walk_3: source=330, play=220 ms"
+    },
+    {
+      "level": "error",
+      "code": "FRAME_NAME",
+      "detail": "#2: swordsman_walk_3 / frames/swordsman_walk_3.png"
+    },
+    {
+      "level": "error",
+      "code": "FRAME_HOLD",
+      "detail": "swordsman_walk_3: 130 vs 110.0 ms"
+    },
+    {
+      "level": "error",
+      "code": "ORDER",
+      "detail": "swordsman_walk_2: source=220, play=350 ms"
+    },
+    {
+      "level": "error",
+      "code": "SEGMENT_WINDOW",
+      "detail": "swordsman_walk_2: walk [350,460)"
+    },
+    {
+      "level": "error",
+      "code": "FRAME_NAME",
+      "detail": "#3: swordsman_walk_2 / frames/swordsman_walk_2.png"
+    },
+    {
+      "level": "error",
+      "code": "SEGMENT_DURATION",
+      "detail": "walk: 460 vs 440.0 ms"
+    },
+    {
+      "level": "error",
+      "code": "EDGE",
+      "detail": "swordsman_walk_0.png: less than 1 transparent px, raw bbox=(40, 38, 128, 116)"
+    },
+    {
+      "level": "error",
+      "code": "GROUND",
+      "detail": "swordsman_walk_1.R: 4.000 px"
+    },
+    {
+      "level": "error",
+      "code": "GRIP",
+      "detail": "swordsman_walk_2.R: 7.000 px"
+    },
+    {
+      "level": "error",
+      "code": "SLIP",
+      "detail": "#1.R: 6.403 px"
+    }
+  ],
+  "status": "fail",
+  "manual_review": [
+    "剪影、手指贴柄及遮挡",
+    "过渡与手感、实机位移、规则顿帧",
+    "五件清稿与换装"
+  ]
+}

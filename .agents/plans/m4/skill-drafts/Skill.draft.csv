@@ -1,0 +1,5 @@
+Id,Name,Class,Kind,Cooldown,Mp,Charges,Target,Facing,MoveAllowed,Interruptible,Guard,OverrideSlots,Note
+swordsman_whirlwind,旋风,swordsman,active,6,32,1,self,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,草案：原地前后双扫；不回蓝不追击
+swordsman_parry,招架,swordsman,active,5,12,1,direction,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,草案：仅回风守精准挡后手动还击；门槛待实现
+swordsman_skyfall,天落,swordsman,active,10,46,1,direction,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,草案：地面隔位重击；不跳跃不打断
+swordsman_edge_storm,刃风,swordsman,active,14,60,1,direction,input,0,1,0,segments[].durationScale|segments[].carrier|segments[].events[].active,草案：三次瞬时判定递远；非脱手投射物

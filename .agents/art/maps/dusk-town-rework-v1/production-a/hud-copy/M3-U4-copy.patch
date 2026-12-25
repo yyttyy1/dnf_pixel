@@ -1,0 +1,23 @@
+--- a/Assets/Scripts/Adventure/M3TownHud.cs
++++ b/Assets/Scripts/Adventure/M3TownHud.cs
+@@ -291,5 +291,5 @@
+                 case "clue":
+                     if (Frame(current.name,736,320)) break;
+-                    Text(300,302,680,86,current.description,18,wrap:true);
++                    Text(300,302,680,86,Compact && current.id=="cracked_wall" ? current.description?.Replace("；","；\n") : current.description,18,wrap:true);
+                     if (Press(738,448,242,"记下线索并关闭",true,"focus")) CloseModal();
+                     break;
+@@ -390,5 +390,5 @@
+         {
+             if (Frame("暮铃道场 · 训练与已开放试炼",864,468)) return;
+-            Text(236,230,808,64,"手动战斗，可重练当前房间。四槽装备与强化直接生效，首通奖励仅发放一次。",18,wrap:true);
++            Text(236,230,808,64,"手动战斗，可重练本房。四槽装备与强化生效，首通只奖励一次。",18,wrap:true);
+             float y=298;
+             for (int layer=1; layer<=3; ++layer)
+@@ -463,5 +463,5 @@
+             var rule=Game.Service.Catalog.Enhancement(weapon.enhancement);
+             Text(824,320,360,74,CostText(rule.materialCosts),18,wrap:true);
+-            Text(824,410,360,94,$"成功率 {rule.successChance:0%}。失败只消耗本次材料，不碎装，不掉级。",18,muted,wrap:true);
++            Text(824,410,360,94,$"成功率 {rule.successChance:0%}\n失败只耗材料，不碎装不掉级。",18,muted,wrap:true);
+             if (Press(824,556,368,"强化当前武器")) Game.EnhanceSelected(weapon.instanceId);
+         }

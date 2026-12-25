@@ -1,0 +1,27 @@
+        void ChangeOutfit()
+        {
+            int next = (world.Look + 1) % 4;
+            canvas.Outfit(next);
+            world.Look = next;
+            game.Message = "城镇外观 · " + new[]{"原装", "换上衣", "换剑", "上衣与剑"}[next]+"    仅本次显示，装备属性不变。";
+        }
+        void StreetMap()
+        {
+            Panel(136,12,1008,696);
+            Label(166,29,470,"暮铃镇   /   街区图",title);
+            if (Button(928,25,181,Key(Pause)+"   返回")) { world.Close(); SyncPanel(); return; }
+            canvas.Overview(world);
+            int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+            foreach(var site in mapSites)
+            {
+                if (site.id == "cracked_wall" && world.Visual.ClueHidden) continue;
+                int x=160+(int)Math.Round(site.x*.625), y=90+(int)Math.Round(site.y*.625);
+                int labelY=Math.Abs(px-x)<76 && Math.Abs(py-y+26)<23 ? y+10 : y-46;
+                Panel(x-58,labelY,116,38);
+                Label(x-47,labelY,112,site.name,small,38);
+                TrialLine(x-4,y-4,9,9,Gold);
+            }
+            TrialLine(px-10,py-10,21,21,Ink);
+            TrialLine(px-7,py-7,15,15,Jade);
+            Label(166,646,935,"青色方块是你的位置。靠近金色地标后按 "+Key(Interact)+" 互动，南门可选择出战路线。",body);
+        }

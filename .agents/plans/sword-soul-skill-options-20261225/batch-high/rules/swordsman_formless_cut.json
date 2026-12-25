@@ -1,0 +1,167 @@
+{
+  "skillId": "swordsman_formless_cut",
+  "name": "极·神剑术（无形斩）",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "aim",
+      "anim": "opt_c_formless_cut_aim",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "cross",
+      "anim": "opt_c_formless_cut_cross",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "seal",
+      "anim": "opt_c_formless_cut_seal",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "recovery",
+      "anim": "opt_c_formless_cut_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "at": 0.0,
+      "active": true,
+      "type": "sfx",
+      "ref": "formless_cut_prepare"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "at": 0.0,
+      "active": true,
+      "type": "vfx",
+      "ref": "cross_mark"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "at": 0.2,
+      "active": true,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 100,
+      "sizeH": 58,
+      "offsetX": 56,
+      "offsetY": -29,
+      "damage": 0,
+      "hitstopMs": 15
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "at": 0.2,
+      "active": true,
+      "type": "vfx",
+      "ref": "formless_cut_arc_2_60"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 4,
+      "at": 0.2,
+      "active": true,
+      "type": "sfx",
+      "ref": "formless_cut_swing"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 5,
+      "at": 0.6,
+      "active": true,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 100,
+      "sizeH": 58,
+      "offsetX": 88,
+      "offsetY": -29,
+      "damage": 0,
+      "hitstopMs": 15
+    },
+    {
+      "segmentIndex": 2,
+      "index": 6,
+      "at": 0.6,
+      "active": true,
+      "type": "vfx",
+      "ref": "formless_cut_arc_2_180"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 7,
+      "at": 0.6,
+      "active": true,
+      "type": "sfx",
+      "ref": "formless_cut_swing"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "at": 0.6,
+      "active": true,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 164,
+      "sizeH": 58,
+      "offsetX": 72,
+      "offsetY": -29,
+      "damage": 0,
+      "hitstopMs": 55
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "at": 0.6,
+      "active": true,
+      "type": "vfx",
+      "ref": "formless_cut_arc_3_144"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 3,
+      "at": 0.6,
+      "active": true,
+      "type": "sfx",
+      "ref": "formless_cut_swing"
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "https://seicing.com/html/dnfclass/剑魂.html",
+    "https://www.dfoneople.com/news/updates/1682/SLAYER%28M%29-NEO%3A-AWAKENING/NEO%3A-BLADE-MASTER"
+  ],
+  "limitations": [
+    "隔离节奏稿；无正式伤害、MP、冷却、完整动画、音效或无敌。",
+    "95 参考，跨版本，无 90 级成长解锁。"
+  ]
+}

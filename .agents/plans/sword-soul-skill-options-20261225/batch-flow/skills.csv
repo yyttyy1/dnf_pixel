@@ -1,0 +1,8 @@
+priority,skill_id,name,kind,segments,event_types,notes
+P0,swordsman_li_gui,里·鬼剑术,combo,5,hitbox|chain,普攻替换连段；防止与普通攻击重复结算
+P1,swordsman_flow_stance,流心,stance,3,state|cancel,共享架势入口
+P0,swordsman_flow_thrust,流心·刺,active,3,hitbox,窄直线单体
+P1,swordsman_flow_leap,流心·跃,active,4,lunge|hitbox,斜向跃进
+P1,swordsman_flow_rise,流心·升,control,3,lunge|hitbox|control,上挑控制；Boss降级
+P0,swordsman_rising_dragon,破军升龙击,active,4,lunge|hitbox|control,突进上挑
+P0,swordsman_draw_slash,拔刀斩,active,3,hitbox|vfx|sfx,宽横单次峰值

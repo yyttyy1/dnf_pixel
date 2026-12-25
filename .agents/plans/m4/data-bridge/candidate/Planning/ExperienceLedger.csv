@@ -1,0 +1,41 @@
+RewardId,Trigger,Kind,XP,Required,RepeatPolicy,Notes
+c1_c01_clear,clear:C1-01,encounter,60,1,once,沿用第一层首通量及必给 bell_cord×1
+c1_q01_patrol_report,claim:patrol_report,story,90,1,once,完成C1-01后回公告栏交巡山记录
+c1_c02_clear,clear:C1-02,encounter,120,1,once,现行 M2 第二层 90 XP 调整为 M4 碎石坡 120 XP
+c1_q02_slope_survey,claim:slope_survey,story,150,1,once,完成C1-02并回报碎石坡落点记录
+c1_c03_clear,clear:C1-03,encounter,190,1,once,提案新增首通经验
+c1_q03_tower_route,claim:tower_route,story,230,1,once,完成C1-03并提交哨塔侧路勘察记录
+c1_q04_tower_briefing,claim:tower_briefing,story,340,1,once,三线在首领入口前领取一次；独立于路线勘察补领
+c1_c04_boss,clear:C1-04,encounter,280,1,once,三线共享守门人首通经验；替代现行 M2 第三层 120 XP
+c1_q05_chapter_close,claim:chapter_close,story,420,1,once,首领胜利后领取章末结算；不要求隐藏救援
+c1_h01_lamplighter,resolve:C1-H1,hidden,80,0,once,可选额外经验；不能计入主线Lv10预算
+c2_c01_clear,clear:C2-01,encounter,1524,1,once,清出入矿轨道
+c2_q01_signal,claim:mine_signal,story,1056,1,once,在矿灯架挂回脱落的行车旗
+c2_c02_clear,clear:C2-02,encounter,1630,1,once,击破提斗台的护送队
+c2_q02_dispatch,claim:mine_dispatch,story,1162,1,once,向调度牌交还空车签并取得一枚道岔销
+c2_q03_switch,claim:mine_switch,story,1783,1,once,从任一道岔给提升井送风
+c2_c03_clear,clear:C2-03,encounter,2240,1,once,击倒提升井的双盾班
+c2_q04_bell,claim:mine_bell,story,2255,1,once,复位井口行车铃并读出空班号
+c2_c04_boss,clear:C2-04,encounter,3100,1,once,战胜铜轨督工
+c2_q05_close,claim:mine_close,story,413,1,once,将首车铜料送回暮铃镇工坊
+c2_h01_shift,resolve:C2-H1,hidden,1450,0,once,找回最后一块工牌并点亮夜班灯
+c3_c01_clear,clear:C3-01,encounter,2580,1,once,打断滩头的第一根潮桩
+c3_q01_tide,claim:rift_tide,story,1200,1,once,在退潮木尺拓下安全水位
+c3_c02_clear,clear:C3-02,encounter,3010,1,once,解开回流堤的双重封锁
+c3_q02_sluice,claim:rift_sluice,story,1901,1,once,从堤口取下唯一活动闸柄
+c3_q03_gate,claim:rift_gate,story,3512,1,once,任开一道泄水闸排掉积潮
+c3_c03_clear,clear:C3-03,encounter,4100,1,once,拆除潮眼的汲能阵
+c3_q04_record,claim:rift_record,story,3523,1,once,收起潮汐刻盘并查阅舟册
+c3_c04_boss,clear:C3-04,encounter,5900,1,once,战胜逆潮司闸
+c3_q05_close,claim:rift_close,story,1467,1,once,将潮汐刻盘交给镇口渡船站
+c3_h01_ferry,resolve:C3-H1,hidden,2590,0,once,为迟归小舟补挂船灯
+c4_c01_clear,clear:C4-01,encounter,3100,1,once,在廊下打碎第一面月镜
+c4_q01_dial,claim:court_dial,story,2581,1,once,按影长重设外廊月晷
+c4_c02_clear,clear:C4-02,encounter,3500,1,once,熄灭庭心复写阵
+c4_q02_prism,claim:court_prism,story,3800,1,once,从天井取下一片分光镜
+c4_q03_beam,claim:court_beam,story,5171,1,once,任取一座镜台把月光引至深庭
+c4_c03_clear,clear:C4-03,encounter,4500,1,once,击破镜廊的联防
+c4_q04_map,claim:court_map,story,924,1,once,对齐门上三道刻痕并抄下缺失的一星
+c4_c04_boss,clear:C4-04,encounter,7080,1,once,战胜守晷人
+c4_q05_close,claim:court_close,story,1541,1,once,向暮铃镇交还月晷并开启单人终局试炼入口
+c4_h01_star,resolve:C4-H1,hidden,3000,0,once,把遗星送回天井

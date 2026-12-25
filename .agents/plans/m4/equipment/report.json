@@ -1,0 +1,770 @@
+{
+  "routes": 24,
+  "core": [
+    "ashguard_mail",
+    "dial_compass",
+    "duelist_charm",
+    "echo_charm",
+    "gatebreaker_edge",
+    "moon_earring",
+    "pulley_bracelet",
+    "rail_shoulders",
+    "rail_trousers",
+    "reckless_boots",
+    "reflection_stone",
+    "signal_belt",
+    "tempered_blade",
+    "tide_ring",
+    "watchman_blade",
+    "windstep_boots"
+  ],
+  "equipment": 20,
+  "slots": 12,
+  "recipes": 14,
+  "capacityCurrent": 20,
+  "capacityDraft": 24,
+  "optionalEnhancement": [
+    {
+      "FromLevel": "0",
+      "ToLevel": "1",
+      "AttackBonus": "2",
+      "MaterialCosts": "iron_ore:1|ash_wood:1",
+      "GoldCost": "0",
+      "SuccessChance": "1.00",
+      "FailureLoss": "materials_only"
+    },
+    {
+      "FromLevel": "1",
+      "ToLevel": "2",
+      "AttackBonus": "4",
+      "MaterialCosts": "iron_ore:2|ash_wood:1",
+      "GoldCost": "0",
+      "SuccessChance": "0.75",
+      "FailureLoss": "materials_only"
+    },
+    {
+      "FromLevel": "2",
+      "ToLevel": "3",
+      "AttackBonus": "7",
+      "MaterialCosts": "gate_shard:1|iron_ore:2",
+      "GoldCost": "0",
+      "SuccessChance": "0.50",
+      "FailureLoss": "materials_only"
+    }
+  ],
+  "oneAttemptEach": {
+    "iron_ore": 5,
+    "ash_wood": 2,
+    "gate_shard": 1
+  },
+  "reservedOnFirstClear": {
+    "iron_ore": 6,
+    "ash_wood": 5
+  },
+  "examples": {
+    "standard": {
+      "xp": 76433,
+      "earned": {
+        "iron_ore": 12,
+        "ash_wood": 10,
+        "bell_cord": 1,
+        "gate_shard": 2,
+        "tower_seal": 2,
+        "rail_copper": 9,
+        "rail_core": 1,
+        "rift_salt": 6,
+        "tide_core": 1,
+        "moon_quartz": 9,
+        "dial_core": 1
+      },
+      "spent": {
+        "iron_ore": 6,
+        "ash_wood": 5,
+        "gate_shard": 1,
+        "tower_seal": 2,
+        "rail_copper": 9,
+        "rail_core": 1,
+        "rift_salt": 6,
+        "tide_core": 1,
+        "moon_quartz": 9,
+        "dial_core": 1
+      },
+      "remaining": {
+        "iron_ore": 6,
+        "ash_wood": 5,
+        "bell_cord": 1,
+        "gate_shard": 1
+      },
+      "milestones": [
+        {
+          "after": "C1-04",
+          "level": 9,
+          "earned": {
+            "iron_ore": 7,
+            "ash_wood": 8,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "gate_shard": 1,
+            "tower_seal": 2
+          },
+          "remaining": {
+            "iron_ore": 1,
+            "ash_wood": 3,
+            "bell_cord": 1
+          },
+          "instances": 9,
+          "maxOptional": 4,
+          "rank": 0
+        },
+        {
+          "after": "C2-04",
+          "level": 34,
+          "earned": {
+            "iron_ore": 12,
+            "ash_wood": 10,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9
+          },
+          "remaining": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "rail_core": 1
+          },
+          "instances": 14,
+          "maxOptional": 4,
+          "rank": 0
+        },
+        {
+          "after": "C3-04",
+          "level": 63,
+          "earned": {
+            "iron_ore": 12,
+            "ash_wood": 10,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6
+          },
+          "remaining": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tide_core": 1
+          },
+          "instances": 15,
+          "maxOptional": 4,
+          "rank": 1
+        },
+        {
+          "after": "C4-04",
+          "level": 88,
+          "earned": {
+            "iron_ore": 12,
+            "ash_wood": 10,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1,
+            "moon_quartz": 9,
+            "dial_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1,
+            "moon_quartz": 9,
+            "dial_core": 1
+          },
+          "remaining": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1
+          },
+          "instances": 18,
+          "maxOptional": 4,
+          "rank": 2
+        }
+      ],
+      "instances": 18,
+      "maxBag": 22
+    },
+    "bridge": {
+      "xp": 76433,
+      "earned": {
+        "iron_ore": 11,
+        "ash_wood": 7,
+        "bell_cord": 1,
+        "gate_shard": 2,
+        "tower_seal": 2,
+        "rail_copper": 9,
+        "rail_core": 1,
+        "rift_salt": 6,
+        "tide_core": 1,
+        "moon_quartz": 9,
+        "dial_core": 1
+      },
+      "spent": {
+        "iron_ore": 6,
+        "ash_wood": 5,
+        "bell_cord": 1,
+        "gate_shard": 1,
+        "tower_seal": 2,
+        "rail_copper": 9,
+        "rail_core": 1,
+        "rift_salt": 6,
+        "tide_core": 1,
+        "moon_quartz": 9,
+        "dial_core": 1
+      },
+      "remaining": {
+        "iron_ore": 5,
+        "ash_wood": 2,
+        "gate_shard": 1
+      },
+      "milestones": [
+        {
+          "after": "C1-04",
+          "level": 9,
+          "earned": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2
+          },
+          "remaining": {},
+          "instances": 9,
+          "maxOptional": 2,
+          "rank": 0
+        },
+        {
+          "after": "C2-04",
+          "level": 34,
+          "earned": {
+            "iron_ore": 11,
+            "ash_wood": 7,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9
+          },
+          "remaining": {
+            "iron_ore": 5,
+            "ash_wood": 2,
+            "gate_shard": 1,
+            "rail_core": 1
+          },
+          "instances": 14,
+          "maxOptional": 2,
+          "rank": 0
+        },
+        {
+          "after": "C3-04",
+          "level": 63,
+          "earned": {
+            "iron_ore": 11,
+            "ash_wood": 7,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6
+          },
+          "remaining": {
+            "iron_ore": 5,
+            "ash_wood": 2,
+            "gate_shard": 1,
+            "tide_core": 1
+          },
+          "instances": 15,
+          "maxOptional": 2,
+          "rank": 1
+        },
+        {
+          "after": "C4-04",
+          "level": 88,
+          "earned": {
+            "iron_ore": 11,
+            "ash_wood": 7,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1,
+            "moon_quartz": 9,
+            "dial_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1,
+            "moon_quartz": 9,
+            "dial_core": 1
+          },
+          "remaining": {
+            "iron_ore": 5,
+            "ash_wood": 2,
+            "gate_shard": 1
+          },
+          "instances": 18,
+          "maxOptional": 2,
+          "rank": 2
+        }
+      ],
+      "instances": 18,
+      "maxBag": 20
+    },
+    "clock": {
+      "xp": 76433,
+      "earned": {
+        "iron_ore": 11,
+        "ash_wood": 7,
+        "bell_cord": 1,
+        "gate_shard": 2,
+        "tower_seal": 2,
+        "rail_copper": 9,
+        "rail_core": 1,
+        "rift_salt": 6,
+        "tide_core": 1,
+        "moon_quartz": 9,
+        "dial_core": 1
+      },
+      "spent": {
+        "iron_ore": 6,
+        "ash_wood": 5,
+        "bell_cord": 1,
+        "gate_shard": 1,
+        "tower_seal": 2,
+        "rail_copper": 9,
+        "rail_core": 1,
+        "rift_salt": 6,
+        "tide_core": 1,
+        "moon_quartz": 9,
+        "dial_core": 1
+      },
+      "remaining": {
+        "iron_ore": 5,
+        "ash_wood": 2,
+        "gate_shard": 1
+      },
+      "milestones": [
+        {
+          "after": "C1-04",
+          "level": 9,
+          "earned": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2
+          },
+          "remaining": {},
+          "instances": 9,
+          "maxOptional": 2,
+          "rank": 0
+        },
+        {
+          "after": "C2-04",
+          "level": 34,
+          "earned": {
+            "iron_ore": 11,
+            "ash_wood": 7,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9
+          },
+          "remaining": {
+            "iron_ore": 5,
+            "ash_wood": 2,
+            "gate_shard": 1,
+            "rail_core": 1
+          },
+          "instances": 14,
+          "maxOptional": 2,
+          "rank": 0
+        },
+        {
+          "after": "C3-04",
+          "level": 63,
+          "earned": {
+            "iron_ore": 11,
+            "ash_wood": 7,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6
+          },
+          "remaining": {
+            "iron_ore": 5,
+            "ash_wood": 2,
+            "gate_shard": 1,
+            "tide_core": 1
+          },
+          "instances": 15,
+          "maxOptional": 2,
+          "rank": 1
+        },
+        {
+          "after": "C4-04",
+          "level": 88,
+          "earned": {
+            "iron_ore": 11,
+            "ash_wood": 7,
+            "bell_cord": 1,
+            "gate_shard": 2,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1,
+            "moon_quartz": 9,
+            "dial_core": 1
+          },
+          "spent": {
+            "iron_ore": 6,
+            "ash_wood": 5,
+            "bell_cord": 1,
+            "gate_shard": 1,
+            "tower_seal": 2,
+            "rail_copper": 9,
+            "rail_core": 1,
+            "rift_salt": 6,
+            "tide_core": 1,
+            "moon_quartz": 9,
+            "dial_core": 1
+          },
+          "remaining": {
+            "iron_ore": 5,
+            "ash_wood": 2,
+            "gate_shard": 1
+          },
+          "instances": 18,
+          "maxOptional": 2,
+          "rank": 2
+        }
+      ],
+      "instances": 18,
+      "maxBag": 20
+    }
+  },
+  "comparisons": [
+    {
+      "before": "C1-04",
+      "level": 8,
+      "preset": "chase",
+      "lowAttack": 25,
+      "recommendedAttack": 30,
+      "gapPercent": 20.0
+    },
+    {
+      "before": "C2-04",
+      "level": 30,
+      "preset": "chase",
+      "lowAttack": 59,
+      "recommendedAttack": 71,
+      "gapPercent": 20.34
+    },
+    {
+      "before": "C2-04",
+      "level": 30,
+      "preset": "guard",
+      "lowAttack": 66,
+      "recommendedAttack": 78,
+      "gapPercent": 18.18
+    },
+    {
+      "before": "C2-04",
+      "level": 30,
+      "preset": "flow",
+      "lowAttack": 55,
+      "recommendedAttack": 67,
+      "gapPercent": 21.82
+    },
+    {
+      "before": "C3-04",
+      "level": 58,
+      "preset": "chase",
+      "lowAttack": 103,
+      "recommendedAttack": 123,
+      "gapPercent": 19.42
+    },
+    {
+      "before": "C3-04",
+      "level": 58,
+      "preset": "guard",
+      "lowAttack": 110,
+      "recommendedAttack": 130,
+      "gapPercent": 18.18
+    },
+    {
+      "before": "C3-04",
+      "level": 58,
+      "preset": "flow",
+      "lowAttack": 99,
+      "recommendedAttack": 119,
+      "gapPercent": 20.2
+    },
+    {
+      "before": "C4-04",
+      "level": 84,
+      "preset": "chase",
+      "lowAttack": 152,
+      "recommendedAttack": 182,
+      "gapPercent": 19.74
+    },
+    {
+      "before": "C4-04",
+      "level": 84,
+      "preset": "guard",
+      "lowAttack": 159,
+      "recommendedAttack": 189,
+      "gapPercent": 18.87
+    },
+    {
+      "before": "C4-04",
+      "level": 84,
+      "preset": "flow",
+      "lowAttack": 148,
+      "recommendedAttack": 178,
+      "gapPercent": 20.27
+    }
+  ],
+  "builds": {
+    "chase": {
+      "instances": {
+        "weapon": "item_0003",
+        "top": "item_0004",
+        "shoulder": "item_0014",
+        "bottom": "item_0011",
+        "belt": "item_0012",
+        "boots": "item_0002",
+        "bracelet": "item_0013",
+        "necklace": "item_0008",
+        "ring": "item_0015",
+        "sub_equipment": "item_0016",
+        "magic_stone": "item_0017",
+        "earring": "item_0018"
+      },
+      "stats": {
+        "Attack": 69,
+        "MaxHp": 110,
+        "Defense": 16,
+        "MaxMp": 95
+      },
+      "effects": {
+        "RefundCooldownMs": 1000,
+        "DamageTakenPercent": 20,
+        "CooldownReductionPercent": 30,
+        "RestoreMpHpAbove:70": 8,
+        "RestoreMp": 2,
+        "EmpowerNextBreakPercent": 10
+      }
+    },
+    "guard": {
+      "instances": {
+        "weapon": "item_0007",
+        "top": "item_0004",
+        "shoulder": "item_0014",
+        "bottom": "item_0011",
+        "belt": "item_0012",
+        "boots": "item_0005",
+        "bracelet": "item_0013",
+        "necklace": "item_0009",
+        "ring": "item_0015",
+        "sub_equipment": "item_0016",
+        "magic_stone": "item_0017",
+        "earring": "item_0018"
+      },
+      "stats": {
+        "Attack": 76,
+        "MaxHp": 125,
+        "Defense": 16,
+        "MaxMp": 80
+      },
+      "effects": {
+        "EmpowerNextBreakPercent": 100,
+        "RefundCooldownMs": 200,
+        "RestoreMp": 2,
+        "CooldownReductionPercent": 5,
+        "RestoreMpHpAbove:70": 2
+      }
+    },
+    "flow": {
+      "instances": {
+        "weapon": "item_0006",
+        "top": "item_0004",
+        "shoulder": "item_0014",
+        "bottom": "item_0011",
+        "belt": "item_0012",
+        "boots": "item_0005",
+        "bracelet": "item_0013",
+        "necklace": "item_0008",
+        "ring": "item_0015",
+        "sub_equipment": "item_0016",
+        "magic_stone": "item_0017",
+        "earring": "item_0018"
+      },
+      "stats": {
+        "Attack": 65,
+        "MaxHp": 125,
+        "Defense": 16,
+        "MaxMp": 105
+      },
+      "effects": {
+        "RestoreMp": 6,
+        "RefundCooldownMs": 200,
+        "RestoreMpHpAbove:70": 8,
+        "CooldownReductionPercent": 5,
+        "EmpowerNextBreakPercent": 10
+      }
+    }
+  },
+  "craftedOnStandard": {
+    "reckless_boots": "c1_c01_clear",
+    "tempered_blade": "c1_q01_patrol_report",
+    "ashguard_mail": "c1_q02_slope_survey",
+    "gatebreaker_edge": "c1_c04_boss",
+    "echo_charm": "c1_c04_boss",
+    "duelist_charm": "c1_c04_boss",
+    "rail_trousers": "c2_c01_clear",
+    "signal_belt": "c2_q02_dispatch",
+    "pulley_bracelet": "c2_q04_bell",
+    "rail_shoulders": "c2_q04_bell",
+    "tide_ring": "c3_q03_gate",
+    "rift_temper": "c3_c03_clear",
+    "dial_compass": "c4_q01_dial",
+    "reflection_stone": "c4_c02_clear",
+    "moon_temper": "c4_c03_clear",
+    "moon_earring": "c4_c04_boss"
+  },
+  "rejected": {
+    "originalGatebreaker": "NO_SOURCE: gatebreaker_edge",
+    "twoRecipes": "RECIPE_CYCLE: gatebreaker_edge -> echo_charm -> gatebreaker_edge",
+    "missingBlueprint": "NO_BLUEPRINT: tide_ring",
+    "sealsSpentTwice": "NOT_OBTAINED: standard: duelist_charm, Lv.30, stock=Counter({'ash_wood': 3, 'iron_ore': 1, 'bell_cord': 1})",
+    "shortcutNoWood": "NOT_OBTAINED: bridge: ashguard_mail, Lv.8, stock=Counter({'iron_ore': 3, 'ash_wood': 1})",
+    "currentCapacity": "FULL_BAG: ('c4_c02_clear', 21, 20)",
+    "hugeGap": "POWER_GAP: ('C4-04', 'chase', 59.21052631578947)"
+  },
+  "legacy": {
+    "fixture": "synthetic",
+    "original": 20,
+    "after": 22,
+    "granted": {
+      "iron_ore": 4,
+      "ash_wood": 4,
+      "gate_shard": 1,
+      "tower_seal": 1
+    },
+    "fullRollback": true,
+    "failedWriteRollback": true,
+    "replay": "already",
+    "unknownFloor": "no grants",
+    "draftLegacyCapacity": 48
+  }
+}

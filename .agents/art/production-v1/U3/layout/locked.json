@@ -1,0 +1,1448 @@
+{
+  "id": "locked",
+  "title": "等级不足",
+  "preview": "preview/locked.png",
+  "layers": {
+    "base": "layers/base-864da07f1c49.png",
+    "border": "layers/border-a531dffc81ca.png",
+    "state": "layers/state-c347bb9a541f.png",
+    "icons": "layers/icons-0517348082a8.png"
+  },
+  "nineSlice": [
+    [
+      "panel",
+      36,
+      76,
+      1208,
+      588
+    ],
+    [
+      "well",
+      64,
+      228,
+      320,
+      408
+    ],
+    [
+      "well",
+      800,
+      216,
+      416,
+      132
+    ],
+    [
+      "well",
+      800,
+      356,
+      416,
+      132
+    ]
+  ],
+  "icons": [
+    {
+      "key": "worn_sword",
+      "frame": "frame_common",
+      "xy": [
+        76,
+        240
+      ]
+    },
+    {
+      "key": "empty_top",
+      "frame": null,
+      "xy": [
+        76,
+        312
+      ]
+    },
+    {
+      "key": "empty_boots",
+      "frame": null,
+      "xy": [
+        76,
+        384
+      ]
+    },
+    {
+      "key": "empty_accessory",
+      "frame": null,
+      "xy": [
+        76,
+        456
+      ]
+    },
+    {
+      "key": "worn_sword",
+      "frame": "frame_common",
+      "xy": [
+        404,
+        216
+      ]
+    },
+    {
+      "key": "gatebreaker_edge",
+      "frame": "frame_epic",
+      "xy": [
+        404,
+        288
+      ]
+    },
+    {
+      "key": "worn_sword",
+      "frame": "frame_common",
+      "xy": [
+        820,
+        232
+      ]
+    },
+    {
+      "key": "gatebreaker_edge",
+      "frame": "frame_epic",
+      "xy": [
+        820,
+        372
+      ]
+    }
+  ],
+  "targets": {
+    "close": {
+      "hit": [
+        1104,
+        104,
+        1216,
+        148
+      ],
+      "units": [
+        1104,
+        104,
+        112,
+        44
+      ],
+      "state": "normal",
+      "enabled": true
+    },
+    "build_a": {
+      "hit": [
+        64,
+        176,
+        220,
+        220
+      ],
+      "units": [
+        64,
+        176,
+        156,
+        44
+      ],
+      "state": "pressed",
+      "enabled": true
+    },
+    "build_b": {
+      "hit": [
+        228,
+        176,
+        384,
+        220
+      ],
+      "units": [
+        228,
+        176,
+        156,
+        44
+      ],
+      "state": "normal",
+      "enabled": true
+    },
+    "item_0": {
+      "hit": [
+        400,
+        216,
+        784,
+        280
+      ],
+      "units": [
+        400,
+        216,
+        384,
+        64
+      ],
+      "state": "normal",
+      "enabled": true
+    },
+    "item_1": {
+      "hit": [
+        400,
+        288,
+        784,
+        352
+      ],
+      "units": [
+        400,
+        288,
+        384,
+        64
+      ],
+      "state": "selected",
+      "enabled": true
+    },
+    "equip": {
+      "hit": [
+        800,
+        592,
+        1000,
+        636
+      ],
+      "units": [
+        800,
+        592,
+        200,
+        44
+      ],
+      "state": "disabled",
+      "enabled": false
+    },
+    "enhance": {
+      "hit": [
+        1016,
+        592,
+        1216,
+        636
+      ],
+      "units": [
+        1016,
+        592,
+        200,
+        44
+      ],
+      "state": "normal",
+      "enabled": true
+    }
+  },
+  "type": [
+    {
+      "text": "仓库与装备架",
+      "box": [
+        128,
+        104,
+        384,
+        148
+      ],
+      "ink": [
+        128,
+        109,
+        320,
+        141
+      ],
+      "units": [
+        128,
+        104,
+        256,
+        44
+      ],
+      "type": "title",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "剑士    Lv.3",
+      "box": [
+        400,
+        104,
+        572,
+        148
+      ],
+      "ink": [
+        400,
+        115,
+        517,
+        138
+      ],
+      "units": [
+        400,
+        104,
+        172,
+        44
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "经验",
+      "box": [
+        576,
+        104,
+        628,
+        148
+      ],
+      "ink": [
+        576,
+        117,
+        612,
+        135
+      ],
+      "units": [
+        576,
+        104,
+        52,
+        44
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "0 / 120",
+      "box": [
+        936,
+        104,
+        1068,
+        148
+      ],
+      "ink": [
+        1006,
+        118,
+        1068,
+        134
+      ],
+      "units": [
+        936,
+        104,
+        132,
+        44
+      ],
+      "type": "body",
+      "fill": "aqua",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "关闭",
+      "box": [
+        1124,
+        104,
+        1196,
+        148
+      ],
+      "ink": [
+        1142,
+        117,
+        1178,
+        135
+      ],
+      "units": [
+        1124,
+        104,
+        72,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "预设 A",
+      "box": [
+        84,
+        178,
+        200,
+        222
+      ],
+      "ink": [
+        115,
+        192,
+        169,
+        209
+      ],
+      "units": [
+        84,
+        178,
+        116,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "预设 B",
+      "box": [
+        248,
+        176,
+        364,
+        220
+      ],
+      "ink": [
+        280,
+        190,
+        332,
+        207
+      ],
+      "units": [
+        248,
+        176,
+        116,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "武器",
+      "box": [
+        152,
+        244,
+        212,
+        268
+      ],
+      "ink": [
+        152,
+        247,
+        184,
+        263
+      ],
+      "units": [
+        152,
+        244,
+        60,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "旧制短剑",
+      "box": [
+        152,
+        268,
+        336,
+        296
+      ],
+      "ink": [
+        152,
+        273,
+        224,
+        290
+      ],
+      "units": [
+        152,
+        268,
+        184,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "上衣",
+      "box": [
+        152,
+        316,
+        212,
+        340
+      ],
+      "ink": [
+        152,
+        319,
+        184,
+        335
+      ],
+      "units": [
+        152,
+        316,
+        60,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "未装备",
+      "box": [
+        152,
+        340,
+        336,
+        368
+      ],
+      "ink": [
+        152,
+        345,
+        206,
+        362
+      ],
+      "units": [
+        152,
+        340,
+        184,
+        28
+      ],
+      "type": "body",
+      "fill": "disabled",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "鞋",
+      "box": [
+        152,
+        388,
+        212,
+        412
+      ],
+      "ink": [
+        152,
+        392,
+        168,
+        407
+      ],
+      "units": [
+        152,
+        388,
+        60,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "未装备",
+      "box": [
+        152,
+        412,
+        336,
+        440
+      ],
+      "ink": [
+        152,
+        417,
+        206,
+        434
+      ],
+      "units": [
+        152,
+        412,
+        184,
+        28
+      ],
+      "type": "body",
+      "fill": "disabled",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "饰品",
+      "box": [
+        152,
+        460,
+        212,
+        484
+      ],
+      "ink": [
+        152,
+        464,
+        184,
+        479
+      ],
+      "units": [
+        152,
+        460,
+        60,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "未装备",
+      "box": [
+        152,
+        484,
+        336,
+        512
+      ],
+      "ink": [
+        152,
+        489,
+        206,
+        506
+      ],
+      "units": [
+        152,
+        484,
+        184,
+        28
+      ],
+      "type": "body",
+      "fill": "disabled",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "生命",
+      "box": [
+        80,
+        544,
+        212,
+        568
+      ],
+      "ink": [
+        80,
+        548,
+        112,
+        563
+      ],
+      "units": [
+        80,
+        544,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "120",
+      "box": [
+        80,
+        544,
+        212,
+        568
+      ],
+      "ink": [
+        185,
+        549,
+        212,
+        561
+      ],
+      "units": [
+        80,
+        544,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "MP",
+      "box": [
+        236,
+        544,
+        368,
+        568
+      ],
+      "ink": [
+        236,
+        549,
+        262,
+        561
+      ],
+      "units": [
+        236,
+        544,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "110",
+      "box": [
+        236,
+        544,
+        368,
+        568
+      ],
+      "ink": [
+        341,
+        549,
+        368,
+        561
+      ],
+      "units": [
+        236,
+        544,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "攻击",
+      "box": [
+        80,
+        572,
+        212,
+        596
+      ],
+      "ink": [
+        80,
+        576,
+        112,
+        591
+      ],
+      "units": [
+        80,
+        572,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×1.40",
+      "box": [
+        80,
+        572,
+        212,
+        596
+      ],
+      "ink": [
+        169,
+        577,
+        212,
+        589
+      ],
+      "units": [
+        80,
+        572,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "冷却",
+      "box": [
+        236,
+        572,
+        368,
+        596
+      ],
+      "ink": [
+        236,
+        576,
+        268,
+        591
+      ],
+      "units": [
+        236,
+        572,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "×1.00",
+      "box": [
+        236,
+        572,
+        368,
+        596
+      ],
+      "ink": [
+        325,
+        577,
+        368,
+        589
+      ],
+      "units": [
+        236,
+        572,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "减伤",
+      "box": [
+        80,
+        600,
+        212,
+        624
+      ],
+      "ink": [
+        80,
+        604,
+        112,
+        620
+      ],
+      "units": [
+        80,
+        600,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "0%",
+      "box": [
+        80,
+        600,
+        212,
+        624
+      ],
+      "ink": [
+        189,
+        605,
+        212,
+        617
+      ],
+      "units": [
+        80,
+        600,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "额外承伤",
+      "box": [
+        236,
+        600,
+        368,
+        624
+      ],
+      "ink": [
+        236,
+        604,
+        300,
+        619
+      ],
+      "units": [
+        236,
+        600,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "0%",
+      "box": [
+        236,
+        600,
+        368,
+        624
+      ],
+      "ink": [
+        345,
+        605,
+        368,
+        617
+      ],
+      "units": [
+        236,
+        600,
+        132,
+        24
+      ],
+      "type": "small",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "背包",
+      "box": [
+        400,
+        176,
+        512,
+        208
+      ],
+      "ink": [
+        400,
+        181,
+        444,
+        203
+      ],
+      "units": [
+        400,
+        176,
+        112,
+        32
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "2 / 20",
+      "box": [
+        560,
+        176,
+        784,
+        208
+      ],
+      "ink": [
+        733,
+        184,
+        784,
+        200
+      ],
+      "units": [
+        560,
+        176,
+        224,
+        32
+      ],
+      "type": "body",
+      "fill": "aqua",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "旧制短剑",
+      "box": [
+        500,
+        222,
+        678,
+        250
+      ],
+      "ink": [
+        500,
+        227,
+        572,
+        244
+      ],
+      "units": [
+        500,
+        222,
+        178,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "武器   ·   普通",
+      "box": [
+        500,
+        250,
+        672,
+        274
+      ],
+      "ink": [
+        500,
+        253,
+        598,
+        269
+      ],
+      "units": [
+        500,
+        250,
+        172,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "已装备",
+      "box": [
+        678,
+        216,
+        768,
+        280
+      ],
+      "ink": [
+        720,
+        240,
+        768,
+        255
+      ],
+      "units": [
+        678,
+        216,
+        90,
+        64
+      ],
+      "type": "small",
+      "fill": "success",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "断门锋",
+      "box": [
+        500,
+        294,
+        678,
+        322
+      ],
+      "ink": [
+        500,
+        299,
+        554,
+        317
+      ],
+      "units": [
+        500,
+        294,
+        178,
+        28
+      ],
+      "type": "body",
+      "fill": "epic",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "武器   ·   史诗",
+      "box": [
+        500,
+        322,
+        672,
+        346
+      ],
+      "ink": [
+        500,
+        325,
+        598,
+        342
+      ],
+      "units": [
+        500,
+        322,
+        172,
+        24
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "已穿戴的装备也占用背包位置。",
+      "box": [
+        400,
+        592,
+        784,
+        636
+      ],
+      "ink": [
+        480,
+        606,
+        704,
+        622
+      ],
+      "units": [
+        400,
+        592,
+        384,
+        44
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "装备对比",
+      "box": [
+        800,
+        176,
+        980,
+        208
+      ],
+      "ink": [
+        800,
+        180,
+        888,
+        203
+      ],
+      "units": [
+        800,
+        176,
+        180,
+        32
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "武器    /    Lv.6",
+      "box": [
+        992,
+        176,
+        1216,
+        208
+      ],
+      "ink": [
+        1099,
+        183,
+        1216,
+        200
+      ],
+      "units": [
+        992,
+        176,
+        224,
+        32
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "穿戴中",
+      "box": [
+        900,
+        230,
+        976,
+        258
+      ],
+      "ink": [
+        900,
+        236,
+        948,
+        252
+      ],
+      "units": [
+        900,
+        230,
+        76,
+        28
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "旧制短剑",
+      "box": [
+        980,
+        230,
+        1190,
+        258
+      ],
+      "ink": [
+        980,
+        235,
+        1052,
+        252
+      ],
+      "units": [
+        980,
+        230,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "攻击 +2",
+      "box": [
+        900,
+        266,
+        1190,
+        294
+      ],
+      "ink": [
+        900,
+        271,
+        965,
+        288
+      ],
+      "units": [
+        900,
+        266,
+        290,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "无额外规则效果",
+      "box": [
+        820,
+        304,
+        1196,
+        332
+      ],
+      "ink": [
+        820,
+        308,
+        946,
+        327
+      ],
+      "units": [
+        820,
+        304,
+        376,
+        28
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "已选",
+      "box": [
+        900,
+        370,
+        976,
+        398
+      ],
+      "ink": [
+        900,
+        377,
+        932,
+        391
+      ],
+      "units": [
+        900,
+        370,
+        76,
+        28
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "断门锋",
+      "box": [
+        980,
+        370,
+        1190,
+        398
+      ],
+      "ink": [
+        980,
+        375,
+        1034,
+        393
+      ],
+      "units": [
+        980,
+        370,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "epic",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "攻击 +12",
+      "box": [
+        900,
+        406,
+        1190,
+        434
+      ],
+      "ink": [
+        900,
+        411,
+        976,
+        428
+      ],
+      "units": [
+        900,
+        406,
+        290,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "精准格挡后，下次破势伤害 +75%",
+      "box": [
+        820,
+        444,
+        1196,
+        472
+      ],
+      "ink": [
+        820,
+        448,
+        1092,
+        467
+      ],
+      "units": [
+        820,
+        444,
+        376,
+        28
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "装备后    攻击 +10",
+      "box": [
+        800,
+        502,
+        1216,
+        530
+      ],
+      "ink": [
+        800,
+        507,
+        950,
+        524
+      ],
+      "units": [
+        800,
+        502,
+        416,
+        28
+      ],
+      "type": "body",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "需要 Lv.6 才能装备",
+      "box": [
+        800,
+        542,
+        1216,
+        570
+      ],
+      "ink": [
+        800,
+        548,
+        935,
+        564
+      ],
+      "units": [
+        800,
+        542,
+        416,
+        28
+      ],
+      "type": "small",
+      "fill": "danger",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "装备",
+      "box": [
+        846,
+        592,
+        980,
+        636
+      ],
+      "ink": [
+        895,
+        605,
+        931,
+        622
+      ],
+      "units": [
+        846,
+        592,
+        134,
+        44
+      ],
+      "type": "button",
+      "fill": "disabled",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "强化详情",
+      "box": [
+        1036,
+        592,
+        1196,
+        636
+      ],
+      "ink": [
+        1080,
+        605,
+        1152,
+        623
+      ],
+      "units": [
+        1036,
+        592,
+        160,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    }
+  ]
+}

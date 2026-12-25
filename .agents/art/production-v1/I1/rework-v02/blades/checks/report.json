@@ -1,0 +1,274 @@
+{
+  "inputs": {
+    "Config/Item.csv": "8ae90561a10ae25a77848b94b4a6287e89079c869b200352c225e2ffc9d829e8",
+    ".agents/art/production-v1/U1/ui.json": "833806fb46cbaf4fd69d011010b8ddee0799ddf14c647b0c9ba397e4be968d18",
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    ".agents/art/swordsman/2026-12-25/outfit-motion-v01/manifest.json": "c7d0670161970e64a7f089f583af09a45b8d0cdf970f079698bc977a01ae47bd",
+    ".agents/art/swordsman/2026-12-25/outfit-motion-v01/base.png": "b3c0a209d39247b86749e2804119e8b608e1338a2e42ef7536c16189d38be1b4",
+    ".agents/art/swordsman/2026-12-25/outfit-motion-v01/masks/Weapon.png": "7a7a2b17e930f587ae85f0f6fbbaa8767695ffc9e84f94006fe90ccef7985bc0",
+    ".agents/art/swordsman/2026-12-25/outfit-motion-v01/masks/UpperBody.png": "a3f45b9b5c8feae5b3d7934d02a9ae0a4c6e7eb84ad029db2c7dd707afb0eb20"
+  },
+  "original": {
+    "slot": 38,
+    "anchors": {
+      "Grip_Main": [
+        111,
+        149
+      ],
+      "Grip_Off": null,
+      "Guard": [
+        114,
+        154
+      ],
+      "Tip": [
+        136,
+        183
+      ],
+      "Pommel": [
+        103,
+        143
+      ],
+      "shoulder.R": [
+        119,
+        128
+      ],
+      "elbow.R": [
+        114,
+        138
+      ],
+      "neck": [
+        131,
+        124
+      ],
+      "waist": [
+        128,
+        145
+      ],
+      "heel.R": [
+        116,
+        180
+      ],
+      "ball.R": [
+        121,
+        180
+      ],
+      "heel.L": [
+        139,
+        179
+      ],
+      "ball.L": [
+        145,
+        179
+      ]
+    },
+    "contacts": [
+      "heel.R",
+      "heel.L"
+    ],
+    "hold_ms": 700,
+    "dx": 0,
+    "source": "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png",
+    "start_ms": 0
+  },
+  "original_guard_tip_px": 36.4,
+  "old_sword_mask": 331,
+  "reveal_px": 105,
+  "items": {
+    "worn_sword": {
+      "name": "旧制短剑",
+      "quality": "common",
+      "tip": [
+        142,
+        181
+      ],
+      "pommel": [
+        100,
+        141
+      ],
+      "guard_tip_px": 38.9,
+      "full_bounds": [
+        97,
+        72,
+        156,
+        182
+      ],
+      "mirrored_bounds": [
+        100,
+        72,
+        159,
+        182
+      ],
+      "visible_weapon_px": 420,
+      "hidden_by_hand_px": 31,
+      "old_orphan_px": 0,
+      "hand_conflict_px": 0,
+      "rebuild_difference_px": 0,
+      "changed_at_native_px": 498,
+      "changed_at_town_px": 93
+    },
+    "watchman_blade": {
+      "name": "巡林人短刃",
+      "quality": "common",
+      "tip": [
+        154,
+        161
+      ],
+      "pommel": [
+        103,
+        143
+      ],
+      "guard_tip_px": 40.61,
+      "full_bounds": [
+        99,
+        72,
+        156,
+        180
+      ],
+      "mirrored_bounds": [
+        100,
+        72,
+        157,
+        180
+      ],
+      "visible_weapon_px": 549,
+      "hidden_by_hand_px": 41,
+      "old_orphan_px": 0,
+      "hand_conflict_px": 0,
+      "rebuild_difference_px": 0,
+      "changed_at_native_px": 652,
+      "changed_at_town_px": 126
+    },
+    "tempered_blade": {
+      "name": "暮铁长剑",
+      "quality": "rare",
+      "tip": [
+        159,
+        171
+      ],
+      "pommel": [
+        104,
+        140
+      ],
+      "guard_tip_px": 48.1,
+      "full_bounds": [
+        94,
+        72,
+        160,
+        180
+      ],
+      "mirrored_bounds": [
+        96,
+        72,
+        162,
+        180
+      ],
+      "visible_weapon_px": 429,
+      "hidden_by_hand_px": 51,
+      "old_orphan_px": 0,
+      "hand_conflict_px": 0,
+      "rebuild_difference_px": 0,
+      "changed_at_native_px": 629,
+      "changed_at_town_px": 120
+    },
+    "gatebreaker_edge": {
+      "name": "断门锋",
+      "quality": "epic",
+      "tip": [
+        156,
+        183
+      ],
+      "pommel": [
+        102,
+        140
+      ],
+      "guard_tip_px": 51.04,
+      "full_bounds": [
+        98,
+        72,
+        157,
+        184
+      ],
+      "mirrored_bounds": [
+        99,
+        72,
+        158,
+        184
+      ],
+      "visible_weapon_px": 793,
+      "hidden_by_hand_px": 42,
+      "old_orphan_px": 0,
+      "hand_conflict_px": 0,
+      "rebuild_difference_px": 0,
+      "changed_at_native_px": 928,
+      "changed_at_town_px": 180
+    }
+  },
+  "pairs": [
+    {
+      "a": "worn_sword",
+      "b": "watchman_blade",
+      "icons_shape_px": 98,
+      "icons_luma_ge32_px": 124,
+      "town_pose_px": 120
+    },
+    {
+      "a": "worn_sword",
+      "b": "tempered_blade",
+      "icons_shape_px": 55,
+      "icons_luma_ge32_px": 82,
+      "town_pose_px": 124
+    },
+    {
+      "a": "worn_sword",
+      "b": "gatebreaker_edge",
+      "icons_shape_px": 115,
+      "icons_luma_ge32_px": 152,
+      "town_pose_px": 170
+    },
+    {
+      "a": "watchman_blade",
+      "b": "tempered_blade",
+      "icons_shape_px": 109,
+      "icons_luma_ge32_px": 126,
+      "town_pose_px": 125
+    },
+    {
+      "a": "watchman_blade",
+      "b": "gatebreaker_edge",
+      "icons_shape_px": 73,
+      "icons_luma_ge32_px": 144,
+      "town_pose_px": 168
+    },
+    {
+      "a": "tempered_blade",
+      "b": "gatebreaker_edge",
+      "icons_shape_px": 110,
+      "icons_luma_ge32_px": 135,
+      "town_pose_px": 148
+    }
+  ],
+  "output_sha256": {
+    "checks/compare.png": "b09776b26eee5df91a1c82c5bec64f0f229f6007d00c2e4f646e31aebe7e9f04",
+    "checks/overview.png": "5b095af09543efb30cccc7e01509f9c6d1abf3c2effc82953bbd347c576b27b4",
+    "held/gatebreaker_edge.png": "7c4675142c02feae521c8d77026d0080c69e3ee5583d35bccae84f6de04ab5ff",
+    "held/tempered_blade.png": "d8a26a63ed346bba78e1bdf7f2a9c8556e18e44997175068dd409b68068cdc6a",
+    "held/watchman_blade.png": "1dccce6a637133636918c996e430dec802a94dc2b9857a83e347a85604116a17",
+    "held/worn_sword.png": "2b1d5d04eaf395d422b76d5caa31f946e199784beb6d2ff70e78cfd7b79497d5",
+    "manifest.csv": "ffb971297d24adbf7fab81fbd21b2260de4c7876405d1d805ae63b2616074785",
+    "masks/gatebreaker_edge.png": "780b8eca28831e44102feafd1be2771bcd06b7f47ac9539f27adb0115bacacc2",
+    "masks/tempered_blade.png": "010847b09301cfe47f6b3974fb2da4e21286023976753437a515f57e34538ac2",
+    "masks/watchman_blade.png": "9b09d6625a7ad80b5ac808dd9824a02f2d977fe32f799d4ef2b475241bb0c5ca",
+    "masks/worn_sword.png": "e8e1cd01da19d8b82c475e4c4556924da70a9a5f5a0ebb7bada170976afec168",
+    "parts/gatebreaker_edge.png": "f22589ca4bd95c4ad60c017cfd186e79a4a440de7a7b772d8c0c5b25b49504c8",
+    "parts/reveal.png": "04daf8c7cbaf47233f8898b4895f185a2dd05eceb06b266991cc9331ceece45b",
+    "parts/tempered_blade.png": "1e3d0f094d0a906150551498f05da061b57ec5eddc853a2b3200d468b73d8e2c",
+    "parts/watchman_blade.png": "565444650d64e0c543295cd61948ec4723e44dbc593509107261875aa4a319b3",
+    "parts/worn_sword.png": "44367baf7f4fb1951b9760abe2e56015f0a8af658975ea9f6baeb1eee8eb08b0",
+    "png/gatebreaker_edge.png": "f4aecdd961256f46477e68136b5762265d4bfd38fb18b8263ff53dc481a88034",
+    "png/tempered_blade.png": "5a901edf8863a96bda7b17ac4495625bb2a4d1c502dbb6bffad755cdb424bd61",
+    "png/watchman_blade.png": "f400818881fc773d6f1bc4a445b46c2dce4dc69d1fce2f9397571d99d365ba5f",
+    "png/worn_sword.png": "73816469f58a35ba8c1786e214dabb09824a7f7a61188ccfb2bfe9af989f502b",
+    "source/held.aseprite": "bf7e4f0cc1186bbc4d78a0648bc0ba581d04e968f662c3305db1c1a4e287e7a9",
+    "source/icons.aseprite": "e51c59acdda1d583381a318352faccc1d0e418cc4dd64529b6c6af431f7e253e"
+  }
+}

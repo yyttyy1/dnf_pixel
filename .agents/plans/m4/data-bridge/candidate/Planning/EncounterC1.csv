@@ -1,0 +1,6 @@
+NodeId,LevelBand,AreaId,EncounterKind,Enemies,TeachingPurpose,Warnings,PlayerSolutions,FailureRetry,RewardSource,VisibleReturn
+C1-01,1-2,mountain_road,teaching,watcher_guard,识别冲锋线与恢复窗口,watcher_charge line 900/500/1100ms,上下换位；S破势；X后接A,当前节点重练并恢复HP/MP/冷却,首通XP60+iron_ore+保底bell_cord×1+watchman池,公告栏记录山道入口
+C1-02,2-4,mountain_road,combination,stone_thrower|stone_thrower,识别两个落点并选择先后,thrower_stone circle 750/1/350ms,离开落点；A近身；S打断；D正面格挡,当前节点重练；不回滚前节点奖励,首通XP120+ash_wood+scout池,碎石坡路标与已探明地块
+C1-03,4-6,mountain_road,mixed,watcher_guard|stone_thrower,同时处理冲锋线与落点,两类预警可重叠且各自独立,纵深错位；先远程或先冲锋；X/A输出；S/D按窗口使用,当前节点重练；固定种子回放,首通XP190+材料补缺+前节点装备补缺,哨塔侧路标记
+C1-04,6-10,old_tower,boss,gatekeeper,两阶段资源循环与撞墙/破势选择,gate_charge 820/500/950ms；gate_slam 520/130/880ms；gate_wall_charge 720/500/720ms,躲线；S破势；D正面格挡；引导撞墙；修钟线Z敲铃一次,当前首领房重练；未提交奖励不保留,首通XP280+gate_shard+终局池,普通通关镇口灯；隐藏后全街灯
+C1-H1,6-10,old_tower,hidden,gatekeeper,把场景线索与首领行为连接,Phase2 gate_wall_charge撞墙触发WallStunned,引导撞墙；失败可重练；重复请求幂等,不结算则重练；成功仅提交一次,隐藏XP80+世界状态奖励,点灯人获救且NPC/灯层改变

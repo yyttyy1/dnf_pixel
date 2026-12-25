@@ -1,0 +1,17 @@
+event,owner,clip,anchor,condition_and_limits
+ActionStarted,H4-H10 动作 / F1 招式 / U2 状态,,玩家,用实际动作和段驱动；Detail 可能是 basic 或动作名称；未命中也发生
+Swing,动作 / 音效 / F1,,无坐标,普通攻击起招音；缺省 XY 不能定位；不触发命中
+Hit,F2 / U2 飘字,hit,玩家技能前方,仅实际命中；按一次判定合并；TargetId 为空；击杀和破势也可伴随；不得对所有敌人各播一次
+PlayerHurt,F2 / H6 动作 / U2 血量,hurt,击退后的玩家胸部,SourceId 为攻击者；空中需随触发时 JumpHeight 上移；不能拿 Damage 充当减免后失血
+Blocked,F2 / H10 动作 / U2 回蓝,block,玩家正面护点,事件触发才播；TargetId 是来敌；未挡住只看 PlayerHurt
+PerfectBlocked,F2 / H10 动作 / U2 回蓝与强化,perfect,玩家正面护点,与普通挡互斥；精准挡不自动代表获得装备增益；持续护光归 F1
+BreakFailed,F2 / U2 返还状态,repel,玩家破势前方,Detail=armored；只有撞上霸体且没有成功目标；不是空挥；返还按后续真实冷却及 MP 状态
+EnemyWarning,F3 / E1-E3 动作,,敌方预警挂点,按敌人当前预警数据画范围；F2 不画判定圈
+EnemyAttack,F3 / E1-E3 动作,,敌方攻击挂点,出招不等于造成伤害；仅 PlayerHurt 或两种挡触发玩家反馈
+Interrupted,F2 / E1-E3 动作 / F3 铃波,interrupt,敌人上身,TargetId 定位；SourceId=player 表示破势成功且目标存活；world.bell 为机关打断且不配玩家命中；Detail 可空
+WallStunned,F2 / E3 动作 / F3 撞墙提示,stun,敌人头顶,SourceId 定位；只在实际撞晕后播一次；墙侧提示归 F3
+EnemyDied,F2 / E1-E3 消亡,vanish,敌人死亡点,TargetId 定位；一次；死亡后身体可立即隐藏；保留事件坐标播完残屑
+EnteredPhase,F2 / E3 动作 / U2 阶段,phase,首领躯干,SourceId 为首领；TargetId=player 不是挂点；Detail=2；同次打断时保留两者语义
+RoomCleared,结算 / U2 过房,,房间,清场与动作结束后触发；不重复死亡效果
+Defeated,结算 / U2 重试 / H6 动作,,玩家,清掉跨局效果和跳跃观测；末次受击仍由 PlayerHurt 负责
+Victory,结算 / U2 胜利 / F4 奖励,,房间,末房清场过渡后触发；掉落依实际结算；无额外战斗命中

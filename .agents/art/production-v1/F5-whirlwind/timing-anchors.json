@@ -1,0 +1,98 @@
+{
+  "skillId": "swordsman_whirlwind",
+  "name": "旋风",
+  "frameSize": [
+    224,
+    128
+  ],
+  "pivot": [
+    112,
+    103
+  ],
+  "durationMs": 620,
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "segments": [
+    {
+      "id": "windup",
+      "atMs": 0,
+      "duration": 150,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "sweep",
+      "atMs": 150,
+      "duration": 300,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "recovery",
+      "atMs": 450,
+      "duration": 170,
+      "carrier": "actor",
+      "cancelWindow": 0
+    }
+  ],
+  "events": [
+    {
+      "at": 0.2,
+      "type": "hitbox",
+      "active": true,
+      "shape": "rect",
+      "size": [
+        152,
+        52
+      ],
+      "offset": [
+        0,
+        -30
+      ],
+      "damage": 10,
+      "hitstopMs": 30,
+      "activeMs": 210,
+      "wallMsIfAllHit": 210
+    },
+    {
+      "at": 0.8,
+      "type": "hitbox",
+      "active": true,
+      "shape": "rect",
+      "size": [
+        152,
+        52
+      ],
+      "offset": [
+        0,
+        -30
+      ],
+      "damage": 12,
+      "hitstopMs": 40,
+      "activeMs": 390,
+      "wallMsIfAllHit": 420
+    }
+  ],
+  "hitstopTimeline": [
+    {
+      "event": 1,
+      "activeMs": 210,
+      "hitstopMs": 30,
+      "freezeStartMs": 210,
+      "freezeEndMs": 240,
+      "allHitWallMs": 210
+    },
+    {
+      "event": 2,
+      "activeMs": 390,
+      "hitstopMs": 40,
+      "freezeStartMs": 390,
+      "freezeEndMs": 430,
+      "allHitWallMs": 420
+    }
+  ],
+  "allHitMs": 690,
+  "effectOnly": true,
+  "role": "back/front/hit effect layers; actor supplied by runtime"
+}

@@ -1,0 +1,369 @@
+{
+  "round": 1,
+  "at": 1798197958,
+  "elapsedMin": 7.91,
+  "budgetMin": 10,
+  "pct": 79,
+  "phase": "rounds",
+  "verdict": "NOT DONE at 79 %: 6 open, first: look view-drawn: not ticked; 1 min of look rounds left, capture from min 8",
+  "nextRoundAt": 8,
+  "clock": "D:\\dnf\\.agents\\art\\swordsman\\2026-12-25\\outfit-motion-v01\\.t0",
+  "kind": "character",
+  "kindFrom": "DECISIONS.md",
+  "open": [
+    {
+      "id": "view-drawn",
+      "text": "look view-drawn: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "view-drawn not ticked"
+    },
+    {
+      "id": "side-parts",
+      "text": "look side-parts: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "side-parts not ticked"
+    },
+    {
+      "id": "limb-split",
+      "text": "look limb-split: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "limb-split not ticked"
+    },
+    {
+      "id": "marks-hold",
+      "text": "look marks-hold: not ticked",
+      "ref": "ref.mjs characters 19",
+      "short": "marks-hold not ticked"
+    },
+    {
+      "id": "whole-px",
+      "text": "look whole-px: not ticked",
+      "ref": "ref.mjs motion 8",
+      "short": "whole-px not ticked"
+    },
+    {
+      "id": "floor",
+      "text": "look floor: not ticked",
+      "ref": "ref.mjs characters 19.1",
+      "short": "floor not ticked"
+    }
+  ],
+  "shares": {},
+  "look": {
+    "rows": [
+      {
+        "id": "lone-px",
+        "ok": true,
+        "measure": "specks 0.01 % (limit 0.15 %), dither field 0.00 % (limit 0.25 %); all px with no equal 4-neighbour 5.7 %, not judged"
+      }
+    ],
+    "items": [
+      {
+        "id": "lone-px",
+        "state": "ok",
+        "measure": "specks 0.01 % (limit 0.15 %), dither field 0.00 % (limit 0.25 %); all px with no equal 4-neighbour 5.7 %, not judged"
+      },
+      {
+        "id": "view-drawn",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "side-parts",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "limb-split",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "marks-hold",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "whole-px",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "floor",
+        "state": "open",
+        "measure": ""
+      }
+    ]
+  },
+  "complete": null,
+  "converged": null,
+  "change": null,
+  "lever": {
+    "id": "views",
+    "title": "a real silhouette per view",
+    "how": "front: both eyes, both legs, symmetric; back: no face, back-mounted parts in front; three-quarter: near limbs on the near side; each view fills 60–80 % of its cell height; never a side view squeezed narrow (pose.yaw, turnaroundView, sheetEnv)",
+    "ref": "characters.md (views and model sheets)",
+    "why": ""
+  },
+  "levers": {
+    "open": [
+      "views",
+      "figures",
+      "timing",
+      "cloth",
+      "carried"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {},
+  "value": {
+    "now": {
+      "dark": 0,
+      "p5": 23.5,
+      "p50": 34.1,
+      "p95": 90.1,
+      "edge": 29.94
+    },
+    "ref": null,
+    "against": "no reference",
+    "gated": false,
+    "advice": false,
+    "off": false,
+    "washed": false,
+    "items": []
+  },
+  "planes": null,
+  "planeHints": [],
+  "cover": null,
+  "bands": null,
+  "palettes": null,
+  "rows": {
+    "repetition": {
+      "on": "final",
+      "cells": 0,
+      "share": 100,
+      "shapes": 46,
+      "rows": 96,
+      "ref": null,
+      "limit": 14,
+      "gap": 8.6,
+      "planes": [],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 1,
+          "repeated": 1,
+          "share": 100
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 3,
+          "repeated": 3,
+          "share": 100
+        },
+        {
+          "name": "upper-right",
+          "shapes": 2,
+          "repeated": 2,
+          "share": 100
+        },
+        {
+          "name": "middle-left",
+          "shapes": 5,
+          "repeated": 5,
+          "share": 100
+        },
+        {
+          "name": "centre",
+          "shapes": 10,
+          "repeated": 10,
+          "share": 100
+        },
+        {
+          "name": "middle-right",
+          "shapes": 5,
+          "repeated": 5,
+          "share": 100
+        },
+        {
+          "name": "lower-left",
+          "shapes": 5,
+          "repeated": 5,
+          "share": 100
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 9,
+          "repeated": 9,
+          "share": 100
+        },
+        {
+          "name": "lower-right",
+          "shapes": 6,
+          "repeated": 6,
+          "share": 100
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 100,
+          "shapes": 46,
+          "rows": 96,
+          "gap": 8.6,
+          "text": "the frame: 100 % of its 46 shapes are one silhouette repeated 4 times or more, 96 % of them in rows on a shared baseline"
+        }
+      ],
+      "ruled": []
+    },
+    "objects": {
+      "share": 27.5,
+      "ref": null,
+      "offsets": 1,
+      "copies": 2,
+      "flagged": false,
+      "gap": -1,
+      "text": "",
+      "where": "",
+      "groups": []
+    },
+    "regions": null,
+    "layout": null,
+    "farBand": null,
+    "mid": null,
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 8,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": null,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": null,
+    "name": "none",
+    "why": "the Anchor line of DECISIONS.md says none",
+    "auto": false,
+    "scale": null,
+    "width": null,
+    "height": null
+  },
+  "photo": null,
+  "key": null,
+  "frame": {
+    "width": 868,
+    "height": 964
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @48,297",
+      "x": 48,
+      "y": 297,
+      "w": 96,
+      "h": 54,
+      "edges": 0.6954089506172839,
+      "lum": 0.7034154943130152,
+      "dark": 0.005208333333333333,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @480,297",
+      "x": 480,
+      "y": 297,
+      "w": 96,
+      "h": 54,
+      "edges": 0.6948302469135802,
+      "lum": 0.7029892617684249,
+      "dark": 0.005208333333333333,
+      "black": 0
+    },
+    {
+      "label": "now calm @0,702",
+      "x": 0,
+      "y": 702,
+      "w": 96,
+      "h": 54,
+      "edges": 0.010416666666666666,
+      "lum": 0.2110671286160747,
+      "dark": 0.041666666666666664,
+      "black": 0
+    },
+    {
+      "label": "now dark @288,0",
+      "x": 288,
+      "y": 0,
+      "w": 96,
+      "h": 54,
+      "edges": 0,
+      "lum": 0.11330509930849075,
+      "dark": 1,
+      "black": 0
+    }
+  ],
+  "anchorCrops": [],
+  "boxes": [],
+  "figures": [],
+  "lightStats": null,
+  "lightRange": null,
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "planNotes": [],
+  "numbers": {
+    "flat": {
+      "now": 43.611712873938124,
+      "anchor": null
+    },
+    "contrast": {
+      "now": 0.12685257196426392,
+      "anchor": null
+    },
+    "palette": {
+      "now": 3748,
+      "anchor": null
+    },
+    "planeDark": {
+      "now": 22.097706369390213,
+      "anchor": null
+    },
+    "planeMid": {
+      "now": 43.41453620666577,
+      "anchor": null
+    },
+    "planeLight": {
+      "now": 34.48775742394401,
+      "anchor": null
+    },
+    "lumP50": {
+      "now": 0.21531765162944794,
+      "anchor": null
+    },
+    "satP50": {
+      "now": 0.5185185074806213,
+      "anchor": null
+    }
+  },
+  "sheet": "D:\\dnf\\.agents\\art\\swordsman\\2026-12-25\\outfit-motion-v01\\shots\\rounds\\r01\\sheet.png",
+  "warnings": [],
+  "advice": [],
+  "notes": [],
+  "next": [
+    "LOOK at shots\\rounds\\r01\\sheet.png, then: round.mjs --note \"…\" \"…\" \"…\" (the 3 biggest differences from the spec and the plan, biggest first, each with where and its lever; they go under round 1 in shots\\LOG.md)",
+    "DO: fix open item 1 — look view-drawn: not ticked (ref.mjs characters 19): front: both eyes, both legs, feet; back: no face. Look at each view cell at 4×; fix what breaks it, then round.mjs --tick view-drawn \"what shows it\"",
+    "LEVER: READ characters.md (views and model sheets) — a real silhouette per view: front: both eyes, both legs, symmetric; back: no face, back-mounted parts in front; three-quarter: near limbs on the near side; each view fills 60–80 % of its cell height; never a side view squeezed narrow (pose.yaw, turnaroundView, sheetEnv). Tag notes [views]; round.mjs --done views \"why\" when spent.",
+    "LIST: 6 of 7 look items open (view-drawn, side-parts, limb-split, marks-hold, …): round.mjs --look",
+    "TIME: next round ~min 8; final capture from min 8 (time it once: record.mjs … --dry-estimate). Never wait for the clock: spare minutes go to the lever. CLOCK: started 19:18, read from D:\\dnf\\.agents\\art\\swordsman\\2026-12-25\\outfit-motion-v01\\.t0. Hand over only through round.mjs --handover."
+  ]
+}

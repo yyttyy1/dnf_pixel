@@ -1,0 +1,59 @@
+{
+  "skillId": "swordsman_flow_stance",
+  "name": "流心起式",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "self",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "enter",
+      "anim": "flow_stance_enter",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 2,
+      "id": "stance",
+      "anim": "flow_stance_stance",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 3,
+      "id": "exit",
+      "anim": "flow_stance_exit",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 80
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "sfx",
+      "ref": "blade.skill.windup.swordsman_flow_stance"
+    }
+  ],
+  "resourceHook": "none",
+  "sources": [
+    "batch-flow-mid/candidates.csv",
+    "batch-flow-mid/timelines.csv",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "节奏占位；伤害为零，未定消耗和冷却。",
+    "动作名仅表示时长，位移与声光仅为候选钩子。"
+  ]
+}

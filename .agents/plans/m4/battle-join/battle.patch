@@ -1,0 +1,255 @@
+--- a/Assets/Scripts/Combat/BattleSimulation.cs
++++ b/Assets/Scripts/Combat/BattleSimulation.cs
+@@ -291,8 +291,8 @@
+             {
+                 if (command.Horizontal != 0) Facing = command.Horizontal;
+                 float dt = activeMs * (command.Horizontal != 0 && command.Depth != 0 ? .707107f : 1);
+-                X = Clamp(X + command.Horizontal * dt * .29f, Left, Right);
+-                Y = Clamp(Y + command.Depth * dt * .17f, Back, Front);
++                CourtMove(Clamp(X + command.Horizontal * dt * .29f, Left, Right),
++                    Clamp(Y + command.Depth * dt * .17f, Back, Front));
+             }
+ 
+             UpdateEnemies(activeMs);
+@@ -323,6 +323,9 @@
+                     Enemy("stone_thrower", 760, 560, "thrower-2")
+                 };
+             else enemies = new[] { Enemy("gatekeeper", 830, 500, "gatekeeper-1") };
++            BeginMineRoom();
++            InitializeRift();
++            ResetCourt();
+         }
+ 
+         private CombatEnemy Enemy(string id, float x, float y, string instanceId)
+@@ -465,7 +468,7 @@
+                     current.SegmentId == "strike" && !chaseLunged)
+                 {
+                     chaseLunged = true;
+-                    X = Clamp(X + Facing * 90, Left, Right);
++                    CourtMove(Clamp(X + Facing * 90, Left, Right), Y);
+                 }
+                 if (!current.IsCasting)
+                 {
+@@ -503,10 +506,16 @@
+             float damage = hit.damage * Math.Max(0, build.attackScale);
+             if (action == CombatAction.Break) damage *= breakDamageScale;
+             bool interrupted = false, blockedBreak = false;
++            if (inCourt) StrikeCourtProps(centerX, reach);
+             foreach (var enemy in enemies)
+             {
+                 if (!enemy.IsAlive || Math.Abs(Y - enemy.Y) > 32) continue;
+-                if (Math.Abs(centerX - enemy.X) > reach + enemy.Radius) continue;
++                if (Math.Abs(centerX - enemy.X) > reach + enemy.Radius || MineBlocked(enemy)) continue;
++                if (inCourt)
++                {
++                    CourtPlayerHit(enemy, damage, ref landed, ref interrupted, ref blockedBreak);
++                    continue;
++                }
+                 if (action == CombatAction.Break)
+                 {
+                     if (enemy.Definition.kind == "boss" && !enemy.IsInterruptible)
+@@ -515,10 +524,13 @@
+                         continue;
+                     }
+                     string interruptedAttack = enemy.CurrentAttack == null ? null : enemy.CurrentAttack.id;
++                    // Crossing half HP may clear CurrentAttack. Capture its opening first.
++                    float openingMs = InMine ? enemy.Attacks[0].recoveryMs :
++                        RiftOpenMs(enemy, enemy.Definition.kind == "watcher" ? 1100 : 900);
+                     DamageEnemy(enemy, Math.Min(damage, enemy.Health), "break");
+                     if (enemy.IsAlive)
+                     {
+-                        EnemyBrain.Interrupt(enemy, enemy.Definition.kind == "watcher" ? 1100 : 900);
++                        EnemyBrain.Interrupt(enemy, openingMs);
+                         Emit(CombatEventType.Interrupted, "player", enemy.InstanceId, damage,
+                             enemy.X, enemy.Y, interruptedAttack);
+                     }
+@@ -583,10 +595,11 @@
+ 
+         private void UpdateEnemies(float deltaMs)
+         {
++            if (inCourt) { AdvanceCourt(deltaMs); return; }
+             foreach (var enemy in enemies)
+             {
+                 enemy.FlashMs = Math.Max(0, enemy.FlashMs - deltaMs);
+-                if (!enemyAi) continue;
++                if (!enemyAi || TryUpdateMine(enemy, deltaMs) || TryUpdateRift(enemy, deltaMs)) continue;
+                 EnemyBrain.Update(enemy, X, Y, deltaMs, ResolveCharge, ResolveArea,
+                     (item, attack) => Emit(CombatEventType.EnemyWarning, item.InstanceId, null,
+                         0, item.X, item.Y, attack.id),
+@@ -662,7 +675,7 @@
+             }
+             int away = Math.Sign(X - enemy.X);
+             if (away == 0) away = -enemy.Facing;
+-            X = Clamp(X + away * 34, Left, Right);
++            CourtMove(Clamp(X + away * 34, Left, Right), Y);
+             Emit(CombatEventType.PlayerHurt, enemy.InstanceId, "player", attack.damage, X, Y, attack.id);
+         }
+ 
+--- a/Assets/Scripts/Combat/ChapterRoom.cs
++++ b/Assets/Scripts/Combat/ChapterRoom.cs
+@@ -28,15 +28,24 @@
+     public sealed partial class BattleSimulation
+     {
+         private ChapterRoomDefinition encounter;
++        private string branch;
+         public string EncounterId => encounter?.nodeId ?? "";
++        public string EncounterBranch => encounter == null ? "" : branch;
+ 
+         // 入场检查由世界/会话层完成。本入口只启动单个节点，绝不推进到下一层。
+-        public void StartEncounter(string nodeId)
++        public void StartEncounter(string nodeId, string branchId = null)
+         {
+             var room = Array.Find(config.chapterRooms ?? Array.Empty<ChapterRoomDefinition>(),
+                 candidate => candidate.nodeId == nodeId);
+             if (room == null || room.spawns == null || room.spawns.Length == 0)
+                 throw new ArgumentException("Unknown or empty chapter room: " + nodeId, nameof(nodeId));
++            string chapter = nodeId.Substring(0, 2);
++            bool needsFork = chapter != "C1" && (nodeId == chapter + "-03" || nodeId == chapter + "-04");
++            if (needsFork ? branchId != chapter + "-A" && branchId != chapter + "-B" : !string.IsNullOrEmpty(branchId))
++                throw new ArgumentException("Invalid branch for " + nodeId, nameof(branchId));
++            BindRiftBranch(nodeId, branchId);
++            SetCourtRoute(nodeId, branchId);
++            branch = branchId ?? "";
+             encounter = room;
+             Room = room.roomIndex;
+             RetryRoom();
+--- a/Assets/Scripts/Combat/CombatConfig.cs
++++ b/Assets/Scripts/Combat/CombatConfig.cs
+@@ -18,6 +18,7 @@
+         public DropTableEntry[] dropTable;
+         public DungeonRoomDefinition[] dungeons;
+         public ChapterRoomDefinition[] chapterRooms;
++        public RiftRule[] riftRules;
+         public EnhancementDefinition[] enhancements;
+         public WorldAreaDefinition[] worldAreas;
+         public WorldInteractableDefinition[] worldInteractables;
+--- a/Assets/Scripts/Combat/CombatEvents.cs
++++ b/Assets/Scripts/Combat/CombatEvents.cs
+@@ -19,7 +19,8 @@
+         EnteredPhase,
+         RoomCleared,
+         Defeated,
+-        Victory
++        Victory,
++        MpDrained
+     }
+ 
+     // 表现层只消费离散事件；所有战斗结果已在同一固定 tick 内结算。
+--- a/Assets/Scripts/Combat/MineEncounter.cs
++++ b/Assets/Scripts/Combat/MineEncounter.cs
+@@ -7,26 +7,15 @@
+     {
+         private const string MineArea = "echo_mine";
+         private const string Rail = "mine_shield", Ore = "mine_slinger", Foreman = "mine_overseer";
+-        private string mineFork;
+         private CombatEnemy mineBoss, mineRear;
+-
+-        public void StartMineEncounter(string nodeId, string selectedFork = null)
+-        {
+-            if (nodeId != "C2-01" && nodeId != "C2-02" && nodeId != "C2-03" && nodeId != "C2-04")
+-                throw new ArgumentException("Expected a mine combat node", nameof(nodeId));
+-            if (nodeId == "C2-03" && selectedFork != "C2-A" && selectedFork != "C2-B")
+-                throw new ArgumentException("Select the upper or lower switch first", nameof(selectedFork));
+-            mineFork = nodeId == "C2-03" ? selectedFork : null;
+-            StartEncounter(nodeId);
+-        }
+ 
+         private bool InMine => encounter?.areaId == MineArea;
+ 
+         private void BeginMineRoom()
+         {
+             mineBoss = mineRear = null;
+-            if (!InMine) { mineFork = null; return; }
+-            if (EncounterId == "C2-03") Y = mineFork == "C2-B" ? 544 : 458;
++            if (!InMine) return;
++            if (EncounterId == "C2-03") Y = EncounterBranch == "C2-B" ? 544 : 458;
+             foreach (var e in enemies)
+             {
+                 switch (e.Definition.id)
+--- a/Assets/Scripts/World/ChapterRoute.cs
++++ b/Assets/Scripts/World/ChapterRoute.cs
+@@ -64,7 +64,7 @@
+             if (step.Action == ChapterAction.Fight)
+             {
+                 var room = startRoom(nodeId, step.Branch);
+-                if (room == null || room.EncounterId != nodeId || !room.RoomActive) return false;
++                if (room == null || room.EncounterId != nodeId || room.EncounterBranch != step.Branch || !room.RoomActive) return false;
+                 battle = room;
+                 Phase = ChapterPhase.Fighting;
+             }
+@@ -103,7 +103,7 @@
+                 else if (signal.Type == CombatEventType.RoomCleared)
+                 {
+                     if (room.Phase == BattlePhase.RoomCleared && signal.Detail == Current.NodeId &&
+-                        room.EncounterId == Current.NodeId && StillOpen()) Dispatch(signal);
++                        room.EncounterId == Current.NodeId && room.EncounterBranch == Current.Branch && StillOpen()) Dispatch(signal);
+                     else
+                     {
+                         ReturnToTown();
+--- a/Tools/campaign.mjs
++++ b/Tools/campaign.mjs
+@@ -129,7 +129,7 @@
+   check(regions.size === 3 && nodes.size === 21 && foes.size === 9 && ledger.size === 40 && clearByNode.size === 16, '章节覆盖不足');
+   for (const [id, region] of regions) check(nodes.get(region.EntryId)?.AreaId === id && !worldAreas.some(a => a.id === id), `地区入口或重名 ${id}`);
+   for (const [id, foe] of foes) {
+-    check(regions.has(foe.AreaId) && !Object.hasOwn(enemies, id), `敌人地区或重名 ${id}`);
++    check(regions.has(foe.AreaId) && Object.hasOwn(enemies, id), `敌人地区或实战定义缺失 ${id}`);
+     for (const key of ['MaxHp', 'MainTellMs', 'OpenMs']) uint(foe[key], id);
+   }
+   for (const [id, r] of nodes) {
+@@ -145,5 +145,5 @@
+     }
+   }
+   for (const key of ledger.keys()) if (!key.startsWith('c1_')) check(referenced.has(key), `无节点引用 ${key}`);
+-  return {firstClears, ascensions};
++  return {firstClears, ascensions, nodes, foes};
+ }
+--- a/Tools/export-config.mjs
++++ b/Tools/export-config.mjs
+@@ -14,6 +14,7 @@
+  *   - 校验全部通过后一次性写出
+  */
+ import fs from 'node:fs';
++import {addRegions} from './regional.mjs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ 
+@@ -159,8 +160,8 @@
+ const CHAINS = ['next', 'end'];
+ const EVENT_TYPES = ['hitbox', 'vfx', 'sfx', 'lunge', 'invuln', 'projectile'];
+ const SHAPES = ['rect', 'circle'];
+-const ENEMY_KINDS = ['watcher', 'thrower', 'boss'];
+-const ENEMY_SHAPES = ['circle', 'line'];
++const ENEMY_KINDS = ['watcher', 'thrower', 'boss', 'area_lock', 'charge', 'front_guard', 'summon'];
++const ENEMY_SHAPES = ['circle', 'line', 'arc', 'court_wall'];
+ const ITEM_KINDS = ['equipment', 'material'];
+ import { EQUIPMENT_SLOTS, buildEquipmentSlots, validatePresets } from './slot-schema.mjs';
+ import { buildCampaign } from './campaign.mjs';
+@@ -908,8 +909,9 @@
+   const chapterRooms = buildChapterRooms(enemies, dungeons, worldAreas, worldRoutes);
+   const equipmentSlots = buildEquipmentSlots(loadTable, progression, fail);
+   validatePresets(loadTable, items, fail);
+-  const { firstClears, ascensions } = buildCampaign({ loadTable, parseCost, splitList, fail,
++  const { firstClears, ascensions, nodes, foes } = buildCampaign({ loadTable, parseCost, splitList, fail,
+       progression, items, recipes, equipmentSlots, dropTable, worldAreas, worldRoutes, enemies, skills });
++  const riftRules = addRegions(loadTable, toInt, fail, chapterRooms, nodes, foes, enemies, enemyAttacks);
+   const blueprints = new Set(firstClears.flatMap(r => r.blueprints));
+ 
+   // 引用完整性：段引用的 Anim 必须存在；段 id 在技能内唯一
+@@ -977,7 +979,7 @@
+   return {
+     animations, skills, enemies, enemyAttacks,
+     progression, items, recipes, modifiers, dropTable, dungeons, enhancements, equipmentSlots, firstClears, ascensions,
+-    worldAreas, worldInteractables, worldRoutes, chapterRooms,
++    worldAreas, worldInteractables, worldRoutes, chapterRooms, riftRules,
+   };
+ }
+ 
+@@ -1022,6 +1024,7 @@
+     worldInteractables: config.worldInteractables,
+     worldRoutes: config.worldRoutes,
+     chapterRooms: config.chapterRooms,
++    riftRules: config.riftRules,
+   }, null, 2) + '\n';
+ 
+   const animCount = Object.keys(config.animations).length;

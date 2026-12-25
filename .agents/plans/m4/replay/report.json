@@ -1,0 +1,131 @@
+{
+  "scope": "current trials only",
+  "seed": 20261225,
+  "tickMs": 8.333333,
+  "inputSha256": "30CF6DC2C789021D256F53883203023A7CC848304F43C59D00FF30CA1EE2D6B4",
+  "traceSha256": "B0A138F7EB905F86502C523D719CBE01A6A097071E87F18EBD42D20372CF3681",
+  "identicalRepeat": true,
+  "identicalAfterRetryWithPerTickDrain": true,
+  "pendingEventProbe": {
+    "withoutPerTickDrain": true,
+    "staleSessionEvents": [
+      "ActionStarted",
+      "Swing"
+    ]
+  },
+  "rooms": [
+    {
+      "layer": 1,
+      "preset": "build_a",
+      "loadout": {
+        "weapon": "worn_sword+0"
+      },
+      "startLevel": 1,
+      "ticks": 454,
+      "inputRuns": 6,
+      "clearTick": 454,
+      "eventCount": 15,
+      "counts": {
+        "ActionStarted": 5,
+        "EnemyAttack": 1,
+        "Interrupted": 1,
+        "Hit": 5,
+        "Swing": 1,
+        "EnemyDied": 1,
+        "RoomCleared": 1
+      },
+      "result": "RoomCleared",
+      "Hp": 100,
+      "Mp": 100,
+      "reward": {
+        "experience": 60,
+        "levelBefore": 1,
+        "levelAfter": 2,
+        "materials": [
+          "暮铁矿石 ×3",
+          "暮铃铜丝绳 ×1"
+        ],
+        "items": [
+          "巡林人短刃"
+        ]
+      }
+    },
+    {
+      "layer": 2,
+      "preset": "build_a",
+      "loadout": {
+        "weapon": "worn_sword+0"
+      },
+      "startLevel": 2,
+      "ticks": 842,
+      "inputRuns": 11,
+      "clearTick": 842,
+      "eventCount": 23,
+      "counts": {
+        "EnemyAttack": 2,
+        "ActionStarted": 7,
+        "Interrupted": 1,
+        "Hit": 7,
+        "Swing": 3,
+        "EnemyDied": 2,
+        "RoomCleared": 1
+      },
+      "result": "RoomCleared",
+      "Hp": 110,
+      "Mp": 93,
+      "reward": {
+        "experience": 90,
+        "levelBefore": 2,
+        "levelAfter": 3,
+        "materials": [
+          "灰纹木料 ×2"
+        ],
+        "items": [
+          "回响佩饰"
+        ]
+      }
+    },
+    {
+      "layer": 3,
+      "preset": "build_b",
+      "loadout": {
+        "weapon": "tempered_blade+1"
+      },
+      "startLevel": 3,
+      "ticks": 1037,
+      "inputRuns": 14,
+      "clearTick": 934,
+      "eventCount": 32,
+      "counts": {
+        "ActionStarted": 11,
+        "EnemyAttack": 2,
+        "BreakFailed": 1,
+        "PlayerHurt": 2,
+        "Swing": 2,
+        "Hit": 10,
+        "EnteredPhase": 1,
+        "EnemyDied": 1,
+        "RoomCleared": 1,
+        "Victory": 1
+      },
+      "result": "Completed",
+      "Hp": 62,
+      "Mp": 110,
+      "reward": {
+        "experience": 120,
+        "levelBefore": 3,
+        "levelAfter": 4,
+        "materials": [
+          "守门残片 ×1"
+        ],
+        "items": [
+          "灰铸胸甲"
+        ]
+      }
+    }
+  ],
+  "m4CampaignBuildsVerified": 0,
+  "m4RaidBuildsVerified": 0,
+  "inputMutationProbe": "first difference #2: expected layer=1 tick=124 ActionStarted {\"SourceId\":\"player\",\"TargetId\":null,\"Detail\":\"Break\",\"Damage\":0,\"X\":577.2496,\"Y\":500}; actual layer=1 tick=124 ActionStarted {\"SourceId\":\"player\",\"TargetId\":null,\"Detail\":\"Guard\",\"Damage\":0,\"X\":577.2496,\"Y\":500}",
+  "configSha256": "E453F18477B2E7C7006CA453BC302C92B3039CE818CD28503DD7292DC252CC7C"
+}

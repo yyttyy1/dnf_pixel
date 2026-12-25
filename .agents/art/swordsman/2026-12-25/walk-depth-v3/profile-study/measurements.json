@@ -1,0 +1,154 @@
+{
+  "frame": "swordsman_walk_0",
+  "t_ms": 0,
+  "pivot": [
+    128,
+    192
+  ],
+  "ppu": 32,
+  "root_delta": [
+    0,
+    0
+  ],
+  "source_crop": [
+    108,
+    67,
+    165,
+    122
+  ],
+  "head_bbox": [
+    103,
+    74,
+    160,
+    129
+  ],
+  "whole_bbox": [
+    93,
+    74,
+    211,
+    180
+  ],
+  "front_right": true,
+  "head_anchors": {
+    "neck": [
+      131,
+      127
+    ],
+    "ear": [
+      128,
+      113
+    ],
+    "eye": [
+      147,
+      116
+    ],
+    "nose": [
+      155,
+      118
+    ],
+    "chin": [
+      143,
+      128
+    ],
+    "clip": [
+      130,
+      104
+    ]
+  },
+  "pose_anchors": {
+    "heel.R": [
+      157,
+      180
+    ],
+    "ball.L": [
+      104,
+      179
+    ],
+    "Grip_Main": [
+      150,
+      147
+    ],
+    "Grip_Off": [
+      143,
+      145
+    ],
+    "Guard": [
+      154,
+      149
+    ],
+    "Tip": [
+      210,
+      164
+    ],
+    "knee.R": [
+      147,
+      160
+    ],
+    "knee.L": [
+      114,
+      164
+    ],
+    "elbow.R": [
+      134,
+      146
+    ],
+    "elbow.L": [
+      147,
+      142
+    ],
+    "shoulder.R": [
+      128,
+      132
+    ],
+    "shoulder.L": [
+      135,
+      130
+    ],
+    "Pelvis": [
+      128,
+      153
+    ],
+    "Chest": [
+      132,
+      131
+    ],
+    "toe.R": [
+      164,
+      171
+    ],
+    "toe.L": [
+      105,
+      176
+    ]
+  },
+  "distance_to_projection": {
+    "heel.R": 0.1057,
+    "ball.L": 0.10567,
+    "Grip_Main": 0.30502,
+    "Grip_Off": 0.49153,
+    "Guard": 0.6291,
+    "Tip": 0.09753,
+    "knee.R": 0.20893,
+    "knee.L": 0.37697,
+    "elbow.R": 0.41599,
+    "elbow.L": 0.28141,
+    "shoulder.R": 0.32185,
+    "shoulder.L": 0.26026,
+    "Pelvis": 0.40299,
+    "Chest": 0.502,
+    "toe.R": 0.49542,
+    "toe.L": 0.49086
+  },
+  "max_anchor_error": 0.6290978814143297,
+  "idle_alpha_and_rgb_identical": true,
+  "near_sole_bottom": 180,
+  "far_sole_bottom": 179,
+  "source_hashes": {
+    ".agents/art/swordsman/2026-12-25/walk-v3/samples.json": "bd1f7b4af3990a6ba06d40b1ec6281a345b6ea6797dc395f63521340c7bf7598",
+    ".agents/art/swordsman/2026-12-25/walk-v3/frames/swordsman_walk_0.png": "35bf9b90c6917b43c2440049b285ead0ca205d389fb9c6d868c42e1d4138bd47",
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    ".agents/art/swordsman/2026-12-25/H7/palette.csv": "a1c16b6523c8f0ecd7187e37fccebb66f132e06c2edad433822cc5a6b17dfed1",
+    ".agents/art/swordsman/2026-12-25/walk-depth-v3/profile-study/head-A/Head.png": "5a8a99fae676ca0487d5d4563c857843759b2f352564b761c4d847bf8626f453",
+    ".agents/art/swordsman/2026-12-25/walk-depth-v3/profile-study/head-A/Expression.png": "d42b6be85fd391560eba5dd2689b55b3786069ae6660ff48a7c6941e2644255f"
+  }
+}

@@ -1,0 +1,137 @@
+using System;
+using System.IO;
+using System.Linq;
+using DnfPixel.Audio;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using DnfPixel.Progression;
+using M4.SoloTrial;
+using UnityEngine;
+using static DnfPixel.Input.InputActionId;
+
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game : MonoBehaviour
+    {
+        [SerializeField] TextAsset combatConfig;
+        [SerializeField] GameObject heroPrefab;
+        [SerializeField] Sprite townBase, enemySprite, battleMountain, battleTower, lampGateOn, lampsAllOn;
+        Campaign game;
+        CampaignControls controls;
+        CombatConfig config;
+        InputRouter keys;
+        KeyBindingOverlay bindings;
+        CombatAudio sound;
+        CombatSliceView view;
+        Camera stage;
+        GameObject town, trial;
+        Transform target, hero, townHero;
+        SpriteRenderer gateLamp, lamps;
+        Font font;
+        string error;
+        int tab, page;
+        internal static string DataFolder => Path.GetFullPath(Path.Combine(Application.dataPath, "../CampaignProfile"));
+
+        void Awake()
+        {
+            font = Font.CreateDynamicFontFromOSFont(new[]{ "Microsoft YaHei", "SimHei", "Arial" }, 24);
+            try
+            {
+                stage = GetComponent<Camera>();
+                config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
+                game = new Campaign(config, Path.Combine(DataFolder, "save.json"));
+                keys = new InputRouter(new InputSettingsStore(Path.Combine(DataFolder, "input.json")));
+                controls = new CampaignControls(game, keys);
+                bindings = gameObject.AddComponent<KeyBindingOverlay>();
+                bindings.Initialize(keys);
+                bindings.Opened += controls.Flush;
+                sound = gameObject.AddComponent<CombatAudio>();
+                game.Signal = PlaySound;
+                controls.ToggleSound = () => sound.Muted = !sound.Muted;
+                town = new GameObject("暮铃镇 · 出发大厅");
+                Layer(town, townBase, -100);
+                gateLamp = Layer(town, lampGateOn, -99);
+                lamps = Layer(town, lampsAllOn, -98);
+                townHero = Instantiate(heroPrefab, town.transform).transform;
+                townHero.localPosition = new Vector3((410 - 320) / 32f, (180 - 208) / 32f, 0);
+                townHero.localScale = new Vector3(.65f, .65f, 1);
+                foreach (var sprite in townHero.GetComponentsInChildren<SpriteRenderer>()) sprite.sortingOrder = 1000;
+                view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+                trial = new GameObject("单人试炼");
+                var background = Layer(trial, battleTower, -100);
+                background.transform.localScale = new Vector3(BattleSimulation.Width / battleTower.rect.width,
+                    BattleSimulation.Height / battleTower.rect.height, 1);
+                hero = Instantiate(heroPrefab, trial.transform).transform;
+                target = Layer(trial, enemySprite, 5).transform;
+                DrawStage();
+                Debug.Log("M4 campaign ready: " + game.Objective + " · Lv." + game.P.level);
+            }
+            catch (Exception e) { Debug.LogException(e); error = e.Message; }
+        }
+
+        SpriteRenderer Layer(GameObject root, Sprite sprite, int order)
+        {
+            var renderer = new GameObject(sprite.name).AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(root.transform, false);
+            renderer.sprite = sprite;
+            renderer.sortingOrder = order;
+            return renderer;
+        }
+
+        void PlaySound(CombatEvent item)
+        {
+            switch (item.Type)
+            {
+                case CombatEventType.Swing: sound.Swing(); break;
+                case CombatEventType.Hit: case CombatEventType.Blocked: sound.Hit(); break;
+                case CombatEventType.EnemyWarning: sound.WarningCue(); break;
+                case CombatEventType.PlayerHurt: sound.Hurt(); break;
+                case CombatEventType.PerfectBlocked: sound.PerfectCheer(); break;
+                case CombatEventType.Interrupted: case CombatEventType.WallStunned: sound.Interrupt(); break;
+                case CombatEventType.RoomCleared: sound.ClearRoom(); break;
+                case CombatEventType.Defeated: sound.Defeat(); break;
+            }
+        }
+
+        void Update()
+        {
+            if (error != null || bindings.IsOpen) return;
+            if (tab == 0) controls.Frame(Time.unscaledDeltaTime * 1000f);
+            else
+            {
+                keys.Poll();
+                if (keys.IsPressed(Pause)) tab = page = 0;
+                keys.ClearUnconsumed();
+            }
+            DrawStage();
+        }
+
+        void DrawStage()
+        {
+            town.SetActive(!game.InRoom);
+            gateLamp.enabled = game.P.world.worldFlags.Contains("clear:C1-04");
+            lamps.enabled = game.P.claimedRewards.Contains("c1_h01_lamplighter");
+            trial.SetActive(game.InTrial);
+            view.SetVisible(game.Battle != null);
+            stage.orthographicSize = game.InRoom ? Mathf.Max(BattleSimulation.Height, BattleSimulation.Width / stage.aspect) / 64f :
+                Mathf.Max(360, 640 / stage.aspect) / 64f;
+            if (game.Battle != null)
+            {
+                view.SetBackdrop(game.Battle.EncounterId.EndsWith("04") ? battleTower : battleMountain);
+                view.Draw(game.Battle, controls.Paused || !game.Running);
+            }
+            if (game.InTrial)
+            {
+                var gate = game.Trial;
+                hero.localPosition = CombatSliceView.Position(gate.X, gate.Y);
+                target.localPosition = CombatSliceView.Position(gate.TargetX, gate.TargetY);
+            }
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused && game != null && game.Running) controls.SetPaused(true);
+        }
+        void OnDestroy() => view?.Dispose();
+    }
+}

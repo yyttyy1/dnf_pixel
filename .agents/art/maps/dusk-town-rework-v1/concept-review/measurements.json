@@ -1,0 +1,814 @@
+{
+  "concept": "A",
+  "pngSha256": "920c4d29a4ccebb109407512fd84c1d46bd45a43566b517ff22ca2081ca147e7",
+  "space": "Top left, y down. Point bboxes inclusive, HUD rectangles exclusive right/bottom.",
+  "spawn": [
+    320,
+    250
+  ],
+  "anchors": {
+    "dojo": [
+      118,
+      149
+    ],
+    "notice_board": [
+      232,
+      186
+    ],
+    "workshop": [
+      334,
+      149
+    ],
+    "storage": [
+      432,
+      180
+    ],
+    "inn": [
+      520,
+      238
+    ],
+    "gate": [
+      318,
+      286
+    ],
+    "bridge": [
+      108,
+      248
+    ],
+    "clock": [
+      580,
+      164
+    ],
+    "cracked_wall": [
+      562,
+      274
+    ]
+  },
+  "hud": {
+    "hud_top": [
+      0,
+      0,
+      640,
+      34
+    ],
+    "hud_bottom": [
+      0,
+      337,
+      640,
+      360
+    ],
+    "interaction_prompt_safe": [
+      193,
+      308,
+      447,
+      331
+    ]
+  },
+  "maskIds": {
+    "0": "ground",
+    "1": "dojo",
+    "2": "workshop",
+    "3": "storage",
+    "4": "inn",
+    "5": "notice_board",
+    "6": "clock",
+    "7": "bridge",
+    "8": "cracked_wall",
+    "9": "gate_w",
+    "10": "gate_e",
+    "11": "bench",
+    "12": "cask",
+    "13": "flag",
+    "14": "lantern",
+    "15": "stump",
+    "16": "plants",
+    "17": "riverbank"
+  },
+  "states": {
+    "broken": {
+      "reached": 71862,
+      "nearest": {
+        "dojo": [
+          118,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "gate": [
+          318,
+          286
+        ],
+        "bridge": [
+          124,
+          248
+        ],
+        "clock": [
+          586,
+          164
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ]
+      },
+      "gatePromptOverFeet": 874,
+      "gatePromptFootBounds": [
+        286,
+        308,
+        350,
+        325
+      ],
+      "buildingOnWalk": 2333,
+      "placeholderOnWalk": 6472,
+      "alsoInPlaceholder": 325,
+      "parts": {
+        "dojo": {
+          "visible": 9432,
+          "bbox": [
+            53,
+            40,
+            189,
+            137
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "workshop": {
+          "visible": 6581,
+          "bbox": [
+            273,
+            42,
+            371,
+            138
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "storage": {
+          "visible": 5355,
+          "bbox": [
+            372,
+            100,
+            477,
+            172
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "inn": {
+          "visible": 7674,
+          "bbox": [
+            472,
+            132,
+            577,
+            229
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "notice_board": {
+          "visible": 1772,
+          "bbox": [
+            206,
+            131,
+            258,
+            175
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "clock": {
+          "visible": 5102,
+          "bbox": [
+            550,
+            27,
+            613,
+            152
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 57,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "bridge": {
+          "visible": 1902,
+          "bbox": [
+            26,
+            230,
+            116,
+            264
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "cracked_wall": {
+          "visible": 1265,
+          "bbox": [
+            529,
+            239,
+            593,
+            263
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "gate_w": {
+          "visible": 1725,
+          "bbox": [
+            237,
+            242,
+            291,
+            309
+          ],
+          "onWalk": 1149,
+          "onWalkBounds": [
+            237,
+            242,
+            291,
+            303
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 38
+          }
+        },
+        "gate_e": {
+          "visible": 1764,
+          "bbox": [
+            343,
+            242,
+            399,
+            309
+          ],
+          "onWalk": 1184,
+          "onWalkBounds": [
+            343,
+            242,
+            399,
+            303
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 45
+          }
+        },
+        "bench": {
+          "visible": 567,
+          "bbox": [
+            148,
+            200,
+            182,
+            217
+          ],
+          "onWalk": 567,
+          "onWalkBounds": [
+            148,
+            200,
+            182,
+            217
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "cask": {
+          "visible": 1120,
+          "bbox": [
+            358,
+            114,
+            507,
+            222
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "flag": {
+          "visible": 1343,
+          "bbox": [
+            56,
+            94,
+            398,
+            307
+          ],
+          "onWalk": 62,
+          "onWalkBounds": [
+            238,
+            270,
+            398,
+            272
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "lantern": {
+          "visible": 2682,
+          "bbox": [
+            73,
+            99,
+            613,
+            304
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "stump": {
+          "visible": 2384,
+          "bbox": [
+            88,
+            259,
+            238,
+            294
+          ],
+          "onWalk": 2098,
+          "onWalkBounds": [
+            88,
+            259,
+            238,
+            294
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "plants": {
+          "visible": 76998,
+          "bbox": [
+            0,
+            0,
+            639,
+            359
+          ],
+          "onWalk": 21372,
+          "onWalkBounds": [
+            68,
+            139,
+            612,
+            326
+          ],
+          "hud": {
+            "hud_top": 19114,
+            "hud_bottom": 10852,
+            "interaction_prompt_safe": 3046
+          }
+        },
+        "riverbank": {
+          "visible": 18048,
+          "bbox": [
+            0,
+            0,
+            98,
+            359
+          ],
+          "onWalk": 144,
+          "onWalkBounds": [
+            68,
+            207,
+            72,
+            309
+          ],
+          "hud": {
+            "hud_top": 1667,
+            "hud_bottom": 1028,
+            "interaction_prompt_safe": 0
+          }
+        }
+      }
+    },
+    "repaired": {
+      "reached": 74894,
+      "nearest": {
+        "dojo": [
+          118,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "gate": [
+          318,
+          286
+        ],
+        "bridge": [
+          108,
+          248
+        ],
+        "clock": [
+          586,
+          164
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ]
+      },
+      "gatePromptOverFeet": 874,
+      "gatePromptFootBounds": [
+        286,
+        308,
+        350,
+        325
+      ],
+      "buildingOnWalk": 2333,
+      "placeholderOnWalk": 6472,
+      "alsoInPlaceholder": 325,
+      "parts": {
+        "dojo": {
+          "visible": 9432,
+          "bbox": [
+            53,
+            40,
+            189,
+            137
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "workshop": {
+          "visible": 6581,
+          "bbox": [
+            273,
+            42,
+            371,
+            138
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "storage": {
+          "visible": 5355,
+          "bbox": [
+            372,
+            100,
+            477,
+            172
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "inn": {
+          "visible": 7674,
+          "bbox": [
+            472,
+            132,
+            577,
+            229
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "notice_board": {
+          "visible": 1772,
+          "bbox": [
+            206,
+            131,
+            258,
+            175
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "clock": {
+          "visible": 5102,
+          "bbox": [
+            550,
+            27,
+            613,
+            152
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 57,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "bridge": {
+          "visible": 1902,
+          "bbox": [
+            26,
+            230,
+            116,
+            264
+          ],
+          "onWalk": 1521,
+          "onWalkBounds": [
+            28,
+            230,
+            116,
+            262
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "cracked_wall": {
+          "visible": 1265,
+          "bbox": [
+            529,
+            239,
+            593,
+            263
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "gate_w": {
+          "visible": 1725,
+          "bbox": [
+            237,
+            242,
+            291,
+            309
+          ],
+          "onWalk": 1149,
+          "onWalkBounds": [
+            237,
+            242,
+            291,
+            303
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 38
+          }
+        },
+        "gate_e": {
+          "visible": 1764,
+          "bbox": [
+            343,
+            242,
+            399,
+            309
+          ],
+          "onWalk": 1184,
+          "onWalkBounds": [
+            343,
+            242,
+            399,
+            303
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 45
+          }
+        },
+        "bench": {
+          "visible": 567,
+          "bbox": [
+            148,
+            200,
+            182,
+            217
+          ],
+          "onWalk": 567,
+          "onWalkBounds": [
+            148,
+            200,
+            182,
+            217
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "cask": {
+          "visible": 1120,
+          "bbox": [
+            358,
+            114,
+            507,
+            222
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "flag": {
+          "visible": 1343,
+          "bbox": [
+            56,
+            94,
+            398,
+            307
+          ],
+          "onWalk": 62,
+          "onWalkBounds": [
+            238,
+            270,
+            398,
+            272
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "lantern": {
+          "visible": 2682,
+          "bbox": [
+            73,
+            99,
+            613,
+            304
+          ],
+          "onWalk": 0,
+          "onWalkBounds": null,
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "stump": {
+          "visible": 2384,
+          "bbox": [
+            88,
+            259,
+            238,
+            294
+          ],
+          "onWalk": 2384,
+          "onWalkBounds": [
+            88,
+            259,
+            238,
+            294
+          ],
+          "hud": {
+            "hud_top": 0,
+            "hud_bottom": 0,
+            "interaction_prompt_safe": 0
+          }
+        },
+        "plants": {
+          "visible": 76998,
+          "bbox": [
+            0,
+            0,
+            639,
+            359
+          ],
+          "onWalk": 21372,
+          "onWalkBounds": [
+            68,
+            139,
+            612,
+            326
+          ],
+          "hud": {
+            "hud_top": 19114,
+            "hud_bottom": 10852,
+            "interaction_prompt_safe": 3046
+          }
+        },
+        "riverbank": {
+          "visible": 18048,
+          "bbox": [
+            0,
+            0,
+            98,
+            359
+          ],
+          "onWalk": 802,
+          "onWalkBounds": [
+            59,
+            207,
+            98,
+            309
+          ],
+          "hud": {
+            "hud_top": 1667,
+            "hud_bottom": 1028,
+            "interaction_prompt_safe": 0
+          }
+        }
+      }
+    }
+  }
+}

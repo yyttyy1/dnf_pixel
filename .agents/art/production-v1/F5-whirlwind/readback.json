@@ -1,0 +1,170 @@
+{
+  "folder": "F5-whirlwind",
+  "skillId": "swordsman_whirlwind",
+  "passed": false,
+  "errors": [
+    "atlas size differs from metadata",
+    "back size differs from atlas",
+    "front size differs from atlas",
+    "hit size differs from atlas"
+  ],
+  "configMatch": false,
+  "artFiles": {
+    "atlas": {
+      "size": [
+        1344,
+        640
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "c59738c896240c94d6fbd61720efc9f5e3ad33f56b813cc8a7a16a46b4877eb9"
+    },
+    "back": {
+      "size": [
+        1344,
+        640
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "a16fc4ac3c595695b5ce6e28d9ac695901bad990490b0f552f4f5b3a13db8463"
+    },
+    "front": {
+      "size": [
+        1344,
+        640
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "bfa4b3d5a1d4f9ae350c253027362e7350bbc9eb444f410de2afc0d624e0e129"
+    },
+    "hit": {
+      "size": [
+        1344,
+        640
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "67678f134eabb4db32474e50978a75f1eea38727f26d03e1b878a9fc95697f15"
+    }
+  },
+  "frameCount": 25,
+  "durationSumMs": 620.0,
+  "timing": {
+    "skillId": "swordsman_whirlwind",
+    "name": "旋风",
+    "frameSize": [
+      224,
+      128
+    ],
+    "pivot": [
+      112,
+      103
+    ],
+    "durationMs": 620,
+    "facing": "input",
+    "moveAllowed": false,
+    "interruptible": true,
+    "segments": [
+      {
+        "id": "windup",
+        "atMs": 0,
+        "duration": 150,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "sweep",
+        "atMs": 150,
+        "duration": 300,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "recovery",
+        "atMs": 450,
+        "duration": 170,
+        "carrier": "actor",
+        "cancelWindow": 0
+      }
+    ],
+    "events": [
+      {
+        "at": 0.2,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          152,
+          52
+        ],
+        "offset": [
+          0,
+          -30
+        ],
+        "damage": 10,
+        "hitstopMs": 30,
+        "activeMs": 210,
+        "wallMsIfAllHit": 210
+      },
+      {
+        "at": 0.8,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          152,
+          52
+        ],
+        "offset": [
+          0,
+          -30
+        ],
+        "damage": 12,
+        "hitstopMs": 40,
+        "activeMs": 390,
+        "wallMsIfAllHit": 420
+      }
+    ],
+    "hitstopTimeline": [
+      {
+        "event": 1,
+        "activeMs": 210,
+        "hitstopMs": 30,
+        "freezeStartMs": 210,
+        "freezeEndMs": 240,
+        "allHitWallMs": 210
+      },
+      {
+        "event": 2,
+        "activeMs": 390,
+        "hitstopMs": 40,
+        "freezeStartMs": 390,
+        "freezeEndMs": 430,
+        "allHitWallMs": 420
+      }
+    ],
+    "allHitMs": 690,
+    "effectOnly": true,
+    "role": "back/front/hit effect layers; actor supplied by runtime"
+  },
+  "sourceForbiddenTokens": [],
+  "sourceContainsActorLayer": false,
+  "notes": [
+    "Facing is applied by runtime mirror around actor foot root.",
+    "onInterrupted clears remaining layers/events.",
+    "onMiss omits hit.png.",
+    "hitstop values are absolute milliseconds."
+  ]
+}

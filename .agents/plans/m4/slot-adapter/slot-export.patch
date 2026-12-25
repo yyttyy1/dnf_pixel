@@ -1,0 +1,68 @@
+diff --git a/Tools/export-config.mjs b/Tools/export-config.mjs
+--- a/Tools/export-config.mjs
++++ b/Tools/export-config.mjs
+@@ -16,6 +16,7 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
++import { EQUIPMENT_SLOTS, buildEquipmentSlots, validatePresets } from './slot-schema.mjs';
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+ const ROOT = path.resolve(HERE, '..');
+@@ -162,8 +163,7 @@
+ const ENEMY_KINDS = ['watcher', 'thrower', 'boss'];
+ const ENEMY_SHAPES = ['circle', 'line'];
+ const ITEM_KINDS = ['equipment', 'material'];
+-const EQUIPMENT_SLOTS = ['weapon', 'top', 'boots', 'accessory'];
+-const RARITIES = ['common', 'rare', 'epic'];
++const RARITIES = ['common', 'rare', 'artifact', 'legendary', 'epic'];
+ const STAT_NAMES = ['MaxHp', 'MaxMp', 'Attack', 'Defense'];
+ const MODIFIER_TRIGGERS = ['Build', 'BasicHit', 'ChaseHit', 'PerfectBlock'];
+ const MODIFIER_OPERATIONS = [
+@@ -521,8 +521,8 @@
+     }
+   }
+   const equipment = items.filter((item) => item.kind === 'equipment');
+-  if (equipment.length < 8 || equipment.length > 12) {
+-    fail(`Config/Item.csv：M2 装备应为 8~12 件，当前 ${equipment.length} 件`);
++  if (equipment.length < 15) {
++    fail(`Config/Item.csv：M4 至少需要 15 件装备，当前 ${equipment.length} 件`);
+   }
+   for (const slot of EQUIPMENT_SLOTS) {
+     if (!equipment.some((item) => item.slot === slot)) fail(`Config/Item.csv：缺少 ${slot} 槽装备`);
+@@ -819,7 +819,9 @@
+   const enemies = buildEnemies();
+   const enemyAttacks = buildEnemyAttacks(enemies);
+   const progression = buildProgression();
++  const equipmentSlots = buildEquipmentSlots(loadTable, progression, fail);
+   const items = buildItems();
++  validatePresets(loadTable, items, fail);
+   const recipes = buildRecipes(items);
+   const modifiers = buildModifiers();
+   const enhancements = buildEnhancements(items);
+@@ -852,7 +854,7 @@
+       if (!skillIds.has(unlock.slice('skill.'.length))) fail(`CharacterProgression 引用了不存在的技能解锁 "${unlock}"`);
+     } else if (unlock.startsWith('recipe.')) {
+       if (!recipeIds.has(unlock.slice('recipe.'.length))) fail(`CharacterProgression 引用了不存在的配方解锁 "${unlock}"`);
+-    } else if (unlock !== 'equipment.accessory') {
++    } else if (!equipmentSlots.some(slot => slot.unlock === unlock)) {
+       fail(`CharacterProgression 含未知解锁词 "${unlock}"`);
+     }
+   }
+@@ -893,7 +895,7 @@
+ 
+   return {
+     animations, skills, enemies, enemyAttacks,
+-    progression, items, recipes, modifiers, dropTable, dungeons, enhancements,
++    progression, equipmentSlots, items, recipes, modifiers, dropTable, dungeons, enhancements,
+     worldAreas, worldInteractables, worldRoutes,
+   };
+ }
+@@ -926,6 +928,7 @@
+     enemies: Object.entries(config.enemies).map(([id, enemy]) => ({ id, ...enemy })),
+     enemyAttacks: Object.entries(config.enemyAttacks).map(([id, attack]) => ({ id, ...attack })),
+     progression: config.progression,
++    equipmentSlots: config.equipmentSlots,
+     items: config.items,
+     recipes: config.recipes,
+     modifiers: config.modifiers,

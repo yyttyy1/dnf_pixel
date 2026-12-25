@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮铃镇 · 角色选择</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><div><span class="stamp">暮</span> 暮铃镇 <span class="muted"> / 剑士名册</span></div><small>本次预览 · 刷新后重置</small></header>
+  <div class="book">
+    <section class="stage" aria-label="外观预览">
+      <div class="location">✦　钟楼前庭</div>
+      <img id="hero" alt="" src="base.png" width="192" height="272">
+      <div class="legend"><strong id="heroName"></strong><span id="heroLook"></span></div>
+    </section>
+    <section class="folio">
+      <h1 id="title"></h1>
+      <div id="view"></div>
+      <div id="status" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer><span><kbd>Tab</kbd> 切换　<kbd>Enter</kbd> 确认　<kbd>Esc</kbd> 返回</span>
+    <label class="test"><input id="fail" type="checkbox"> 模拟写入失败</label>
+  </footer>
+</main>
+<script src="ui.js"></script>
+</html>

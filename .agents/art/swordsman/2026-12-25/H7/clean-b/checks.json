@@ -1,0 +1,1375 @@
+{
+  "cels": 36,
+  "visible_recompose_errors": 0,
+  "holes_px": 0,
+  "max_anchor_error_px": 0.69283,
+  "original_315_rgba_delta_px": 0,
+  "exit_490_520_rgba_delta_px": 0,
+  "source_hashes": {
+    "B1/315": "2608d2666d21023ecd3488491277a82c1c4044607d7512290dd5928fa25c2d29",
+    "v05/readback": "b784f058f9960cf3d2417a782ab27b902358987adca61aac7fe42f5c94256fef",
+    "v05/timing": "2192f0a466f8ad8011fc5ce96f81ddb859ba85cee19f9855f3390be5b2ecef94"
+  },
+  "manifest": {
+    "poses": "b0bb714b6f7837fc99b84f1df7603eeca930688e8f5182014808242ab93cbc0e",
+    "timing": "4b3d244f81b6694a7a0b2d7dbb4255a9e1a105fee34cd625fc306091c9855000"
+  },
+  "file_sha256": {
+    "pixel/000/Body.png": "fd02f617a47cc32ee57c23ea1253aa98fb06d9e535d63b1ad5aa7ac814eb36e5",
+    "pixel/000/Expression.png": "92fb7cdbd8ea6d32ec558e6d5f2e71a440bc7077a8e003bd7b564bd6922f4dde",
+    "pixel/000/Full.png": "8412b4887efb6900fe7ad08443fdfa667d0d0d2819ff3ff310a9af5fa29c80b4",
+    "pixel/000/Head.png": "507c31c0e972250a63db1b97720a632a0dc637620eb9193c49c49463a34993c4",
+    "pixel/000/LowerBody.png": "3339988e88692bfadfe72d869223f8c61f1f7d418b731e12ad1555823fc65f75",
+    "pixel/000/masks/Expression.png": "aa98c276a929244a0b701090c423d62e6ce44ffc2efda7a2b93dea128f2f958e",
+    "pixel/000/masks/Head.png": "6119c71f0e08f3df36be841fdf2d7eaad5e9f1f4c0d1d984fba941ad14f821a5",
+    "pixel/000/masks/LowerBody.png": "6447c75f086c6a82e6f5f0a831958ef5c69e99c4f520069d3362ab70e497b282",
+    "pixel/000/masks/UpperBody.png": "0844bbf5f5e4138833d812bafbfd34ccd08c706eb21b84864feec0e26c0b9e62",
+    "pixel/000/masks/Weapon.png": "fb0b876710410a0abac2feef89f562b46b12516cb82f01493ba15dbc4566d183",
+    "pixel/000/UpperBody.png": "7aaf2b0e2decfe58002f0f3590e6b83923168be3d29219fd5a6e18a32037c95f",
+    "pixel/000/Weapon.png": "699104ac0c8419f3038f811948f1332ca965b1efaa6b2dc0e038877173858012",
+    "pixel/032/Body.png": "35e49119ad6d11225b4b1d70ebc2377543010f675c2235e1afbef30a1b0a62ae",
+    "pixel/032/Expression.png": "92fb7cdbd8ea6d32ec558e6d5f2e71a440bc7077a8e003bd7b564bd6922f4dde",
+    "pixel/032/Full.png": "9b4540a229cdd115f035d2bf813597c8fa027409d35fd7e961d9eb9b2adb64ed",
+    "pixel/032/Head.png": "507c31c0e972250a63db1b97720a632a0dc637620eb9193c49c49463a34993c4",
+    "pixel/032/LowerBody.png": "3339988e88692bfadfe72d869223f8c61f1f7d418b731e12ad1555823fc65f75",
+    "pixel/032/masks/Expression.png": "aa98c276a929244a0b701090c423d62e6ce44ffc2efda7a2b93dea128f2f958e",
+    "pixel/032/masks/Head.png": "6119c71f0e08f3df36be841fdf2d7eaad5e9f1f4c0d1d984fba941ad14f821a5",
+    "pixel/032/masks/LowerBody.png": "6447c75f086c6a82e6f5f0a831958ef5c69e99c4f520069d3362ab70e497b282",
+    "pixel/032/masks/UpperBody.png": "872e7aa0510ca1062c7fed2f6e324c4ae3b4a228e01202de9d19f3cac003aa17",
+    "pixel/032/masks/Weapon.png": "cf4f0fa61b096dfc068cecea4608d07747b0d3d1dc12aab90c26f41e219c3b52",
+    "pixel/032/UpperBody.png": "5a7f8bd8bb955b0750abba1c946b38c9884c5de8ade583425d5473f13509771a",
+    "pixel/032/Weapon.png": "9de31f4ef8e357379d0f6ff2cd5602aaebcf906ff582a07fa90dbf04c4d98ea3",
+    "pixel/056/Body.png": "0b4029125b82c7574b3aeb33d74804ba628e3266ebd5d3bb55dcc2ad6b52247f",
+    "pixel/056/Expression.png": "e099af256d4b609e195856cf5f4edbfefc0871e58212905fad4def8f21789647",
+    "pixel/056/Full.png": "83e569db2db8a32e1f0dbe59235ff02ab29a025a6aa1e4e9397c1e904cd79dc2",
+    "pixel/056/Head.png": "d4178a940f05e44e34401d1c302a3de23d8ac7938d902524bafafb48ab134e8e",
+    "pixel/056/LowerBody.png": "a518712747327fcdb98b6431022ae6577ee569fd6c63e024fbb6e4a6d3a75bed",
+    "pixel/056/masks/Expression.png": "7a0d8611f6423437d023b1c572f80787a348366be6828a6b5d2847f1587c1d45",
+    "pixel/056/masks/Head.png": "322cd733d07bb0f938104989466852fa89b41e0d5e319e9377a6e94b0d9f67a7",
+    "pixel/056/masks/LowerBody.png": "2911ad1ff0f3e5c188ea524c1fd6a996e59d5890d075bd85b27e07f68ba15429",
+    "pixel/056/masks/UpperBody.png": "c118bdc022d354e0fa3fe4e9f4d6afb16d30489411848845991a6230da42aca1",
+    "pixel/056/masks/Weapon.png": "136ae15c4a9734e01826ef02b1c71b850c82ecf4a611b2ecf7f18c980ebcd2d8",
+    "pixel/056/UpperBody.png": "411fe0738567b445dd0e79a6a889ee75f26a1b452222b02720410fa004adb8dd",
+    "pixel/056/Weapon.png": "ed9766baea5e106219ebf4febd383fc1044ac1eb85163bd91bc433c1b0f5356e",
+    "pixel/080/Body.png": "e5a639fc293bf4929111ddcdc50668a44d7311760a2dd05995829cd4089612c8",
+    "pixel/080/Expression.png": "e099af256d4b609e195856cf5f4edbfefc0871e58212905fad4def8f21789647",
+    "pixel/080/Full.png": "b2f1def7c3521220412b2cafb7cbd57fc7a0b5d61809165e6680c537ea5d839a",
+    "pixel/080/Head.png": "d4178a940f05e44e34401d1c302a3de23d8ac7938d902524bafafb48ab134e8e",
+    "pixel/080/LowerBody.png": "90f2778a36d5ace9b42231d37481455f5db5f42278127dab95933dbbc02699e4",
+    "pixel/080/masks/Expression.png": "7a0d8611f6423437d023b1c572f80787a348366be6828a6b5d2847f1587c1d45",
+    "pixel/080/masks/Head.png": "322cd733d07bb0f938104989466852fa89b41e0d5e319e9377a6e94b0d9f67a7",
+    "pixel/080/masks/LowerBody.png": "de1d4d5e8560422a580d3eb1989b21144f067bbedfb3f665e8b38f3c3649dee9",
+    "pixel/080/masks/UpperBody.png": "a1fe0c1df4282ca4bbfd545a067b731992e82f4e581918ac08c5db8637dcc7f0",
+    "pixel/080/masks/Weapon.png": "fb78216f5635548994fc60146fcd3be4d342089d0982071ecb8dbc92650d8ab4",
+    "pixel/080/UpperBody.png": "9e57f6ead2dc79ffec7805d37bc806edc2b18e32655b4ff9c722baf01500ea30",
+    "pixel/080/Weapon.png": "3ce469db003456829f713f58c3641b0cf7939eec37594c61203169b216f8e686",
+    "pixel/104/Body.png": "fa1eade3085a50f6467da6aad9e1184d159210bed6d496111cbe5f8702a780ba",
+    "pixel/104/Expression.png": "886667bd2ac1b1c7507df8ff9a9cefad204be5592b6a8ea839a5a3f822c7e51c",
+    "pixel/104/Full.png": "adff005fab87cbdc203b85d38c5cf58901b12fbab8b3ebbee4bd2bda98071f10",
+    "pixel/104/Head.png": "e49b33e43541b9736f8a6ce73bdf23628c1ad7e793c59ddbe175804392a28810",
+    "pixel/104/LowerBody.png": "7539bf6e0d25fcdee94c0ff86b5164588e121c41f115f2a390584ad87c307571",
+    "pixel/104/masks/Expression.png": "61c04bbe16530f92f52b63ed02cc41ebfd983b09050b4d37937f6d0277900907",
+    "pixel/104/masks/Head.png": "c265acd3c7da6abeb3f654e4428d520c34bf2099c760f1eb05119196752aefa9",
+    "pixel/104/masks/LowerBody.png": "d31cde2310050c3fd2c53a340aae378195d1579a4dcb3c0b34eeb2ef837c9bba",
+    "pixel/104/masks/UpperBody.png": "ed54d5486f098c2c60ca2846e65d7cf23103801a7ff638b4e4475183052e3998",
+    "pixel/104/masks/Weapon.png": "5e5cbe60ccb95ad15b02d66e89ca5a0b3d961ff6eec0ebedf45aeb56a5f94f0a",
+    "pixel/104/UpperBody.png": "d26ac03b1c4838bfc8532c5830c89ea3b4c7e4bb7b0915ae98ba2b3cf826d24f",
+    "pixel/104/Weapon.png": "4b29b5bcb108be6a6befbc3255158293aed33388c09880057a8ac4de3406f835",
+    "pixel/128/Body.png": "a675d3ee186f09e3b0ce3a7d3ffc19f616867bfc7a95583058281d5fb8f176d2",
+    "pixel/128/Expression.png": "9c328cb93ed15e7f895d222e2649f96072de870e332e7e682be34a0ec2bcc511",
+    "pixel/128/Full.png": "a5e1625b9389af808d343be5437229ddf151477de567a79c7f6eb8cebb2ae440",
+    "pixel/128/Head.png": "5cad211ca0c3a00343dbc8cb37aaf56dd245f9eb48ed4e059e73abb941aa42b4",
+    "pixel/128/LowerBody.png": "76a9e9b1673f80c4986fab5dafe9ba343c5b18da1261f0320e56cd4a74159b69",
+    "pixel/128/masks/Expression.png": "e4e856de6cfba7926d743984c9a0503e47ae0eb4ab7b4821aa5facd4883d150d",
+    "pixel/128/masks/Head.png": "721db1985fd6510918a47e2280f87390ace896994b616f5751d8f6a92ebf6e4f",
+    "pixel/128/masks/LowerBody.png": "5f2222a2b7f7eb0a27fde6c6a919448d73d624fc23cb5f14ebec0ec6210e92f4",
+    "pixel/128/masks/UpperBody.png": "6ebebe5f4e7fb6f64a6cc25317df716b4407cbdcea4a0fabbfdd3a241df6c9b9",
+    "pixel/128/masks/Weapon.png": "ae5d784cb2f30a330dff9d6b5489ba5bb78b131fc191789f17ad73378e4a2f74",
+    "pixel/128/UpperBody.png": "ebced0e9d0a6e84862f043fde25e518e9635ccbd30e587cc1cb0a45b530dd9b3",
+    "pixel/128/Weapon.png": "8ec7923a727400b68c3749d3c633f0f7c32dff80009c83ff647395b186dbbc4e",
+    "pixel/145/Body.png": "f674f8b09c26c792b336c5484ad71b2f9b852f436ee981419e68ba4753bc6605",
+    "pixel/145/Expression.png": "9c328cb93ed15e7f895d222e2649f96072de870e332e7e682be34a0ec2bcc511",
+    "pixel/145/Full.png": "ccb72ae8f27d663b497ea1704ed2b74b3c3f3aa415fdef2e0365c1064d1e938c",
+    "pixel/145/Head.png": "5cad211ca0c3a00343dbc8cb37aaf56dd245f9eb48ed4e059e73abb941aa42b4",
+    "pixel/145/LowerBody.png": "4f4103dccb7103c7f773d28223a628e64d393d9d7afda80011fee1627795943a",
+    "pixel/145/masks/Expression.png": "e4e856de6cfba7926d743984c9a0503e47ae0eb4ab7b4821aa5facd4883d150d",
+    "pixel/145/masks/Head.png": "721db1985fd6510918a47e2280f87390ace896994b616f5751d8f6a92ebf6e4f",
+    "pixel/145/masks/LowerBody.png": "2dd3d048ddea46142576408a34f42244e13e72dd59da670410199ebaa1e8a651",
+    "pixel/145/masks/UpperBody.png": "94192f598ec14802878993ba7b0f7e4aeb31a1ddb88759138e0775cade6f282e",
+    "pixel/145/masks/Weapon.png": "c34e8f96906cbaa98109d7eb36b479c03bcf776ba0e1771044cb43a3a1ae9498",
+    "pixel/145/UpperBody.png": "e8d5f83f668618fcb855a0e6a92467b6f3260a7c6f40622c8e2fa937cb770b6c",
+    "pixel/145/Weapon.png": "8ec7923a727400b68c3749d3c633f0f7c32dff80009c83ff647395b186dbbc4e",
+    "pixel/160/Body.png": "3bc944e65d53c699bc9d45bbd43c163a44c56e69d420bf2b1631888d594c40c5",
+    "pixel/160/Expression.png": "9c328cb93ed15e7f895d222e2649f96072de870e332e7e682be34a0ec2bcc511",
+    "pixel/160/Full.png": "d5bb66b1d19e43f5d4dd8941b6f7cc6429905aa173da9b6d0e30043bdce52425",
+    "pixel/160/Head.png": "5cad211ca0c3a00343dbc8cb37aaf56dd245f9eb48ed4e059e73abb941aa42b4",
+    "pixel/160/LowerBody.png": "637bc687aea9ecaf101474565c52195ea3bfaf434293e52163a837f297e33188",
+    "pixel/160/masks/Expression.png": "e4e856de6cfba7926d743984c9a0503e47ae0eb4ab7b4821aa5facd4883d150d",
+    "pixel/160/masks/Head.png": "721db1985fd6510918a47e2280f87390ace896994b616f5751d8f6a92ebf6e4f",
+    "pixel/160/masks/LowerBody.png": "965f9e7b90d258301be7135887ce211041b8ce24b3d46d720e79c39da9714930",
+    "pixel/160/masks/UpperBody.png": "5b469ca6e6351efec059b4d79f656cc8ed34c5b505eb5bea20463653dc064cd6",
+    "pixel/160/masks/Weapon.png": "38d7f4ecba877abbeebf49710de451ab5fcf90878c627a1b6b6ce86fb100f93c",
+    "pixel/160/UpperBody.png": "40a62eb94da0f9cee54ebe3728a3aaf19bea3de1ef3219016e36406dca90b162",
+    "pixel/160/Weapon.png": "d9fe7693d50581a4b9958431d91ea1a099ddccca54b8135981d79ebb886b9bc0",
+    "pixel/176/Body.png": "b157207297e999b309d87047c386ec2140110caca0d1ac4e9e113f97b7212e6c",
+    "pixel/176/Expression.png": "c7d917de6fb2f7eb0230a120aee0a859d653fa76d83dda3a7628bc640ee849c9",
+    "pixel/176/Full.png": "d836cd39972b9952f6b559e1f1c35059ff05f0053d055632086771a313102def",
+    "pixel/176/Head.png": "853eb53c0da2ac3668a8d77b281997636e2f7bb67e197969cadc0a5b155172c8",
+    "pixel/176/LowerBody.png": "585b50baa627b0278833850fbc66c2005729c9eddfb7ee7015926ec7496935c2",
+    "pixel/176/masks/Expression.png": "25170e519662b8acfc3066903c8a70293378bdfda91d129ee9f9edf16b292de5",
+    "pixel/176/masks/Head.png": "101c556ce2582d5db6a019c8ba08f6b7a0b26ae36ed8a2a7b54fd3f731cc4546",
+    "pixel/176/masks/LowerBody.png": "64be327048a3e0026a1891e2601e3fcd40c6ac920f6c2ba4509a95f8bc7919ae",
+    "pixel/176/masks/UpperBody.png": "1883c7200a4b7637705ba8ad274ae3c08e333749b4bb25b703e00665cd32f5b6",
+    "pixel/176/masks/Weapon.png": "1c5931b4834effccb4b7d8885522a45b3259a477bda3dfa07dd0a6ba741e45b9",
+    "pixel/176/UpperBody.png": "c8c23a424b1153831455e429fd21c11eac58c6b02bf4ac083e56c4edafb46004",
+    "pixel/176/Weapon.png": "5ce1dc8c8c5a9106903920722e4e3694fde2aa318593a48a762b68534b889322",
+    "pixel/190/Body.png": "85b8d8a5b63eb03f0f0b7905a1210ed1d9d741a030c71aa504fac05d66da7877",
+    "pixel/190/Expression.png": "574d28ce68a2595d05a40de4e118558e9d65ce926c3b68d97cbba193ef1eb40e",
+    "pixel/190/Full.png": "3cea61105f019cb2359d6f154f84ff52b4558f8edf059ca9e8b4956c6cda8099",
+    "pixel/190/Head.png": "ec2043cf2b704636c6649bb9003104b1c0115115714d9eab5baa69eb4beef766",
+    "pixel/190/LowerBody.png": "70546e9c9dbd5c9357bbca54ef003112f6058bc783d4b414969f9701c63b625d",
+    "pixel/190/masks/Expression.png": "8c51e7bcdec214e72849fd25d09f2f508ad7b52d56a820f1135bac9d539dd7eb",
+    "pixel/190/masks/Head.png": "54206303705cea298e8b1ce178cc71174e6e38938eda56074eaf85267fd91170",
+    "pixel/190/masks/LowerBody.png": "c1be6ef3130a20606b299c5d81bc44c9d50004a22e8add603dd5ad931668fd17",
+    "pixel/190/masks/UpperBody.png": "53ccd93871645f56880f783400ec75d58e0c01eba025b7471fb6c80f5cc44a3c",
+    "pixel/190/masks/Weapon.png": "7284ba60341ab9cf1a11060cb24bf913ce7beca13b4b1e3c1589a2b0eb67dc00",
+    "pixel/190/UpperBody.png": "a50b23a88cb01b1d824eefa3005637de34f9ecea74d1eebd72a42aed4f307500",
+    "pixel/190/Weapon.png": "a6ff35a6f0ad4a132782f72271ce5d81b87977bdf3c555a6e1a12ba2a978cc8a",
+    "pixel/200/Body.png": "2a1615f0eb4e15f5e955b3b7957680e2b89a3c046169aac66a6a47518408be39",
+    "pixel/200/Expression.png": "574d28ce68a2595d05a40de4e118558e9d65ce926c3b68d97cbba193ef1eb40e",
+    "pixel/200/Full.png": "77d06f736e2780f25d6c6b6a2f111d6c9ad423ba9f04383505b1b163b36f6e66",
+    "pixel/200/Head.png": "ec2043cf2b704636c6649bb9003104b1c0115115714d9eab5baa69eb4beef766",
+    "pixel/200/LowerBody.png": "e739ccad0be99830b0ff93c93ba9ad76fbde1aef5a36442f703c8aaed9290836",
+    "pixel/200/masks/Expression.png": "8c51e7bcdec214e72849fd25d09f2f508ad7b52d56a820f1135bac9d539dd7eb",
+    "pixel/200/masks/Head.png": "54206303705cea298e8b1ce178cc71174e6e38938eda56074eaf85267fd91170",
+    "pixel/200/masks/LowerBody.png": "f7d6f98fa564e0df39865f66cb914c3bb91c5e82fc62ec1d55657c760bc2eede",
+    "pixel/200/masks/UpperBody.png": "f126b7e224b9279baa335aec73ca236aad75062c7051738edad35a33ca8928e7",
+    "pixel/200/masks/Weapon.png": "51e9adf892b30d359e06aefdc8116f60042af132817e2abc1b6a580e17e2e79a",
+    "pixel/200/UpperBody.png": "5d2d70dd514c382970630f3fb8b00a3efe4602073b21b4715d33c4116a28b9c0",
+    "pixel/200/Weapon.png": "3a14edd4a74e728991924c6b1ff6436703b0b940cd5f4905d0c7c026c95ec3da",
+    "pixel/205/Body.png": "5935031f8c1019424f92e2374ea67f2de98d071a7de53fb8d3254b5a590a2d68",
+    "pixel/205/Expression.png": "7dcf99f0f85133b32c31ba48fd034d119925c82351b7980812fe77259624804f",
+    "pixel/205/Full.png": "988b8bd773513bd30697ef2e18dc2f48e2eb69b169f32c7871d8c0a6468dfa72",
+    "pixel/205/Head.png": "55fb4b64469f67ba4bbc79a80dc22eea7d7564808b07fa5164322cd5be928d21",
+    "pixel/205/LowerBody.png": "2550ac3444980417514dd556b8bb0cf1fcaed4c35ecd9cb2aa6e4c6f40c9ddfb",
+    "pixel/205/masks/Expression.png": "84b37f5f3c6b8c599f25f52478278e9e6ab3d7cddc5182f03c247366df093a47",
+    "pixel/205/masks/Head.png": "52149b4dc586b2acc317b44a801bccc5d7c223ebf17aac16ec4acd85bb35d94c",
+    "pixel/205/masks/LowerBody.png": "9d17cd57b77bf5471f8c9ebf62757b6a859fc32036f4e881da39b4d48ff027c9",
+    "pixel/205/masks/UpperBody.png": "969de56723c5a471c90add10c7b4d632c63cbd4b977cf7c5676455d0c8a135ee",
+    "pixel/205/masks/Weapon.png": "349c7cac4a45c2d0b66104007f75440ef1ff37ef2b1778ae58abb9a904389988",
+    "pixel/205/UpperBody.png": "9c63b0cf92155692633d3ad9ed7fc32e4aab289fa193a2fdbfd48af6a48c2727",
+    "pixel/205/Weapon.png": "3938176e22b363bdd104d5b581da653f8cbab5c64d44b7ac89f1d6875f9cab04",
+    "pixel/210/Body.png": "2e82cd9bae5607230c739d6ce7cb0b868f79e75fe8844f5716ba3aef7e915d09",
+    "pixel/210/Expression.png": "7dcf99f0f85133b32c31ba48fd034d119925c82351b7980812fe77259624804f",
+    "pixel/210/Full.png": "4168752d3732ead6d5ae4d371ae999ddfa7bf98c10109e2407b9c67adf72d1af",
+    "pixel/210/Head.png": "55fb4b64469f67ba4bbc79a80dc22eea7d7564808b07fa5164322cd5be928d21",
+    "pixel/210/LowerBody.png": "b2dc83667273ddeb829d347d78a9ec05cb297528006039f0eea8438c177f6a5d",
+    "pixel/210/masks/Expression.png": "84b37f5f3c6b8c599f25f52478278e9e6ab3d7cddc5182f03c247366df093a47",
+    "pixel/210/masks/Head.png": "52149b4dc586b2acc317b44a801bccc5d7c223ebf17aac16ec4acd85bb35d94c",
+    "pixel/210/masks/LowerBody.png": "d63f51ce9c896e23d57e8139c6de54c769282ec10f0665d6cd2e4e973dc1e962",
+    "pixel/210/masks/UpperBody.png": "680c3db890d4a2953778650a38b01f2040f816e4623c764909aaf336a171f5f1",
+    "pixel/210/masks/Weapon.png": "ff8410a7d7b3d9c0b6795bffdf56429dc9fa7fd7bec7a68b112f46b6ee6da173",
+    "pixel/210/UpperBody.png": "27f645669f7c51e32b85741a2e87f709ffc0f6739846a189b43037d39c8b2df9",
+    "pixel/210/Weapon.png": "7425e3c39bb9a4447a60ff69e8c14ef62e98a1d6829c6b8b6dccdab706c2dea1",
+    "pixel/215/Body.png": "74d636ad934b1c2f1f1dc19989ca334e021f98a8b4c17a6031cd249b9b0b6611",
+    "pixel/215/Expression.png": "7dcf99f0f85133b32c31ba48fd034d119925c82351b7980812fe77259624804f",
+    "pixel/215/Full.png": "7516cfbc61cf17d211c3c2f420d7a662f54413225720da8695ddcf9ede77025f",
+    "pixel/215/Head.png": "55fb4b64469f67ba4bbc79a80dc22eea7d7564808b07fa5164322cd5be928d21",
+    "pixel/215/LowerBody.png": "b2dc83667273ddeb829d347d78a9ec05cb297528006039f0eea8438c177f6a5d",
+    "pixel/215/masks/Expression.png": "84b37f5f3c6b8c599f25f52478278e9e6ab3d7cddc5182f03c247366df093a47",
+    "pixel/215/masks/Head.png": "52149b4dc586b2acc317b44a801bccc5d7c223ebf17aac16ec4acd85bb35d94c",
+    "pixel/215/masks/LowerBody.png": "d63f51ce9c896e23d57e8139c6de54c769282ec10f0665d6cd2e4e973dc1e962",
+    "pixel/215/masks/UpperBody.png": "df6783341c5bf9f0d3cddcc5553bdbae4f310308ce2fe554332a20b283b9dc3f",
+    "pixel/215/masks/Weapon.png": "f88567291bc5e784910b24ca43b5be506a0394d4bbf656d10b7689b95f6a2e98",
+    "pixel/215/UpperBody.png": "fb1eaf3ada5ecdae6a2653ce3573ce19bf86468fdcac7cd81770694002424437",
+    "pixel/215/Weapon.png": "a8a53696f1124caaa60bfbcd8984cc5d4ea5b1c13e266382754bf5daa5a9f1e0",
+    "pixel/220/Body.png": "2fec05a39d5a206c5f95a3f69d10b96c385a0a8d5934e274e632abd00bae1ad7",
+    "pixel/220/Expression.png": "05bb3ab87f299ca5928e8a63629fe8add746c84b8c1211e8dd22bcecc252cf41",
+    "pixel/220/Full.png": "bab9b364d5453a56da4e9b7b52a49a8119feb4a0c941c4e8e31d2ad8dcd49b59",
+    "pixel/220/Head.png": "58d31244b58da12852ec54816baf43d76047dc81cba5d9726d6c6b285985e5c5",
+    "pixel/220/LowerBody.png": "9e8a8de6d0416de5385dbc86532354c012e92282ea45ebc52b5e1a09c0a13af6",
+    "pixel/220/masks/Expression.png": "4a1e91d248042f1aec082e7b525f8806237e94c6eb753ef5de4299e9d38f5ba5",
+    "pixel/220/masks/Head.png": "c61c7142ee225ac96efd7e139e902fcebda6f9e10d9841ed856198f0d2d06727",
+    "pixel/220/masks/LowerBody.png": "9c5b3dee521dddee5ce3e3d8d2974f06968e259b35d0832b76acb434f2c9b062",
+    "pixel/220/masks/UpperBody.png": "7391658970feb7a1174aaffddb803d877e17ffa99ca3d11457c0f59a97920a69",
+    "pixel/220/masks/Weapon.png": "40aa21fed192b3404714a6e4dcbc3c9e5b0a82532c43e41f757a4dc59ddeec58",
+    "pixel/220/UpperBody.png": "0927caaed0a9c83af8f061511299f160b033fa521828a772acdbe97168369cf2",
+    "pixel/220/Weapon.png": "f3205f7731621da20160565f5d0d4e6cf72eda4153c0e687be0714b57eec28cb",
+    "pixel/225/Body.png": "96ae5d4e0fc8b68fb9e28e7ac2567052ae5f6f702601e5239b3c0c06af612eae",
+    "pixel/225/Expression.png": "05bb3ab87f299ca5928e8a63629fe8add746c84b8c1211e8dd22bcecc252cf41",
+    "pixel/225/Full.png": "7392cc62de0416de557b12ea11729e20a339b1503532d14cf5dbe8dfc10c801a",
+    "pixel/225/Head.png": "58d31244b58da12852ec54816baf43d76047dc81cba5d9726d6c6b285985e5c5",
+    "pixel/225/LowerBody.png": "4ceed9b3ba1ffbe4c37dc0b933451b625d1bcb025175963b02b8cb37a7adb1f4",
+    "pixel/225/masks/Expression.png": "4a1e91d248042f1aec082e7b525f8806237e94c6eb753ef5de4299e9d38f5ba5",
+    "pixel/225/masks/Head.png": "c61c7142ee225ac96efd7e139e902fcebda6f9e10d9841ed856198f0d2d06727",
+    "pixel/225/masks/LowerBody.png": "0bdc0c7b1203901de45db35972c27f5fd46a948171bae4800babfd025c19c27e",
+    "pixel/225/masks/UpperBody.png": "92ca877eedb5d67143347cbf5040b903bcc01461e6e8bd61c071c2b41159444c",
+    "pixel/225/masks/Weapon.png": "898176ef55e3676498aac3487243cea723c2db8384f6e9d3db0f07fb1a9e9478",
+    "pixel/225/UpperBody.png": "fa0ec76c81970b35a363a138bb00e471624909fb94e61365bc74fa1fa75b2951",
+    "pixel/225/Weapon.png": "10e5a47b88c4965cb1b7030e8fea0cc5b5eea2b240075b9cd070b64ee5df70f7",
+    "pixel/235/Body.png": "a2c826f5e8ed366a18df7ce2398cbe9d60976b6f2538c69b13c84ddddca9d40f",
+    "pixel/235/Expression.png": "05bb3ab87f299ca5928e8a63629fe8add746c84b8c1211e8dd22bcecc252cf41",
+    "pixel/235/Full.png": "7ec063bb4a6962187b5173d4c44eca8547112a287fcffbdc3254c14032f1b830",
+    "pixel/235/Head.png": "58d31244b58da12852ec54816baf43d76047dc81cba5d9726d6c6b285985e5c5",
+    "pixel/235/LowerBody.png": "fb6fb992e6bbbb24835c6317904c13e0f8465fe61ba5b537d2814e8ef285e9f7",
+    "pixel/235/masks/Expression.png": "4a1e91d248042f1aec082e7b525f8806237e94c6eb753ef5de4299e9d38f5ba5",
+    "pixel/235/masks/Head.png": "c61c7142ee225ac96efd7e139e902fcebda6f9e10d9841ed856198f0d2d06727",
+    "pixel/235/masks/LowerBody.png": "b8358858394914a976d449f43be6b6f2c4588259e9a3ee24e8fbbfa209f3ed10",
+    "pixel/235/masks/UpperBody.png": "e4ae6326f03e36ed868755544bd587e7af88ef4082432ef21cfb7f739d896cec",
+    "pixel/235/masks/Weapon.png": "9d06908dcd37fbc69ef63eec50808341d2034cc69d2dec81f7f77535cd74bb7e",
+    "pixel/235/UpperBody.png": "528658c2bb2f9c0e8644ee733253bcd5faae7f4e71e245eabe10e68a76110053",
+    "pixel/235/Weapon.png": "7b7a03d368cbf7e163609a47b4822844d6ed4c414b1e821607c58d285f6bde0a",
+    "pixel/249/Body.png": "88ebf8b44cfedb39c6d16ecd29c0f02a7e75182360b19d3bc3e874767009d223",
+    "pixel/249/Expression.png": "9a908bbf9a7d39e219543d89ef38ffac7d4dae396009b0a7ef765b365f3d354d",
+    "pixel/249/Full.png": "e8154116e2461b93d56e323ce93413d177152999509fa9c5e9330408ead9ba12",
+    "pixel/249/Head.png": "ca652d101a85d5a19e636e801ee4dcbcadfe8b0f40bd7ca957c57758f9b3bbff",
+    "pixel/249/LowerBody.png": "ff4a341f801037777000c7c4d1f98deef7a03448fdb8c7c416a4292320d0b107",
+    "pixel/249/masks/Expression.png": "731369a42a306586051ec304cfc9e3308134dbac32d3eaf4356bb6cf5f199801",
+    "pixel/249/masks/Head.png": "d25c81cb82f50fc4b84fd750b832c830cb883a8924bfc8422f12717be4513914",
+    "pixel/249/masks/LowerBody.png": "30ac93be616dc191f54ec128878d1fb39d956a14520ed7d8176ad34b28b34fe4",
+    "pixel/249/masks/UpperBody.png": "916d340e57dd782792bc45e6f8221b2b2fd315cb7a58dcc220d65c465b73baab",
+    "pixel/249/masks/Weapon.png": "536846dd8c2e4b57363f24556361890a2063b3988b75a21d34a3164625e4c5e1",
+    "pixel/249/UpperBody.png": "3b609785596ce870c487affaa86299c5da001477d17f9d1c30ec5931578e493a",
+    "pixel/249/Weapon.png": "b21a479bb259ccc709705265a5ea69fe78d7670b11c0af69ef514fe76c8197d5",
+    "pixel/260/Body.png": "01e8f7cb7599f1ddb036ada1027a5dc3a61ff0822d343d40877dc105002253a9",
+    "pixel/260/Expression.png": "9a908bbf9a7d39e219543d89ef38ffac7d4dae396009b0a7ef765b365f3d354d",
+    "pixel/260/Full.png": "3c90f351ac0953f4c5eaf590bf747221ca6ddb2233317f2e9c13059aa099e849",
+    "pixel/260/Head.png": "ca652d101a85d5a19e636e801ee4dcbcadfe8b0f40bd7ca957c57758f9b3bbff",
+    "pixel/260/LowerBody.png": "23c364c69af60ffa7e7f042d8e81eea6abb371fc1e3749f7f92891965593d5d5",
+    "pixel/260/masks/Expression.png": "731369a42a306586051ec304cfc9e3308134dbac32d3eaf4356bb6cf5f199801",
+    "pixel/260/masks/Head.png": "d25c81cb82f50fc4b84fd750b832c830cb883a8924bfc8422f12717be4513914",
+    "pixel/260/masks/LowerBody.png": "9216696576fb0614528b04f0e609f8530e98aef9bcc1745505fdb3499a3b4ac5",
+    "pixel/260/masks/UpperBody.png": "50f2bbab5eca4bf04215602e4ff498d163347cd5a48e550d01d1e03ddee9c2be",
+    "pixel/260/masks/Weapon.png": "9963e907494c25f47c0ca8028da7c7409cf75cb85448caaefa1547ed6f18741f",
+    "pixel/260/UpperBody.png": "849f6b33df02d7060bac37acdadcc69b7960525b7d132029286633cbaa8ead94",
+    "pixel/260/Weapon.png": "71d0ca25d64a7c039ec68646d0eabf2d78b6a63d1a685f193e652f14be5a80c8",
+    "pixel/270/Body.png": "6771fee841ccaadecd65771968b5d6765b85dcd82b21d99c54199f5ee7e82c32",
+    "pixel/270/Expression.png": "8c2b9722a446edc25e2e5ad7687e6af83ce3b2d3c7f65b1d70a76b11a4888a5a",
+    "pixel/270/Full.png": "2a1a43a008e92bfa4f8e6c75fc466cc2a4bf20ba7be2a6c5a8c5482d6cfdc199",
+    "pixel/270/Head.png": "c80711a1968cde0f3b9853d486433bff0a86415fe7fcb09ffd669b8b3dceb5b9",
+    "pixel/270/LowerBody.png": "23c364c69af60ffa7e7f042d8e81eea6abb371fc1e3749f7f92891965593d5d5",
+    "pixel/270/masks/Expression.png": "08ebe8d3cbc5e38c600943dd15240f85c0d974c64a97705e544fe9cab21e20fd",
+    "pixel/270/masks/Head.png": "628988b42b55b836367fbf0da983d97b6dc97f97e17a3d0fae06e8cb081d2d2e",
+    "pixel/270/masks/LowerBody.png": "9216696576fb0614528b04f0e609f8530e98aef9bcc1745505fdb3499a3b4ac5",
+    "pixel/270/masks/UpperBody.png": "faac290bdd92a78afa20fd5937b9d05753f7bf0a57e546a49bdaada711aa5a3e",
+    "pixel/270/masks/Weapon.png": "917d1f5fedff5ea6d77234fd4578eed2cc8440e4996d40b8a44329574a7a9283",
+    "pixel/270/UpperBody.png": "0f59f9a3fe5258b9535822dd1bf42ede372a4b0adda10f9f17dc3670a17eb291",
+    "pixel/270/Weapon.png": "630b166a671ffaa5cecd7c473e394da01cb05b323550c154d55d3a930fe9e144",
+    "pixel/285/Body.png": "a535e6b4cede03bce63255654f71874fab9aa317fc121953bc8af4d3ca1e768c",
+    "pixel/285/Expression.png": "8c2b9722a446edc25e2e5ad7687e6af83ce3b2d3c7f65b1d70a76b11a4888a5a",
+    "pixel/285/Full.png": "d45baa46bcc589b9710ff101aa4a6b7a5d325dc659522100c63f3d66f7451377",
+    "pixel/285/Head.png": "c80711a1968cde0f3b9853d486433bff0a86415fe7fcb09ffd669b8b3dceb5b9",
+    "pixel/285/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/285/masks/Expression.png": "08ebe8d3cbc5e38c600943dd15240f85c0d974c64a97705e544fe9cab21e20fd",
+    "pixel/285/masks/Head.png": "628988b42b55b836367fbf0da983d97b6dc97f97e17a3d0fae06e8cb081d2d2e",
+    "pixel/285/masks/LowerBody.png": "34ff76ca5f2fc8795451f01f28b73a82a7aa1eefc1f6612295876f3a8ff1b832",
+    "pixel/285/masks/UpperBody.png": "a6478f3a4aa251cc7c1c636d673a587b442045dc382bb75c8a615def370e61c4",
+    "pixel/285/masks/Weapon.png": "4007ec7863ad09bc05534ad181d1c8758ece3fcf5c2d58209ce903883535b154",
+    "pixel/285/UpperBody.png": "20bacee386dca8a53aab4f94fef8b7a638a6e102e449af3ee735ee967f6c1c8a",
+    "pixel/285/Weapon.png": "07646dd6480c9afaee238ffcde66a8f76f2dfdbcb74efc6e32ac1f6ba3ef10b7",
+    "pixel/300/Body.png": "58cf1d165fe274dd6262e74587151bdfaee6fbbd8f66c416479fde739889cc87",
+    "pixel/300/Expression.png": "9a908bbf9a7d39e219543d89ef38ffac7d4dae396009b0a7ef765b365f3d354d",
+    "pixel/300/Full.png": "b292e81a0636c35f6f2ca69f44bd485dc3a7dc9d1cfefc42b0578c85ed00beed",
+    "pixel/300/Head.png": "ca652d101a85d5a19e636e801ee4dcbcadfe8b0f40bd7ca957c57758f9b3bbff",
+    "pixel/300/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/300/masks/Expression.png": "731369a42a306586051ec304cfc9e3308134dbac32d3eaf4356bb6cf5f199801",
+    "pixel/300/masks/Head.png": "d25c81cb82f50fc4b84fd750b832c830cb883a8924bfc8422f12717be4513914",
+    "pixel/300/masks/LowerBody.png": "34ff76ca5f2fc8795451f01f28b73a82a7aa1eefc1f6612295876f3a8ff1b832",
+    "pixel/300/masks/UpperBody.png": "2a5033dd01836bd396bea02f981316cd01539fbb6956ed75235c76fdbfec3a24",
+    "pixel/300/masks/Weapon.png": "4d1050a21401b0c63391bed51c4f70652c56e757a46718a0e02d84db63236e4a",
+    "pixel/300/UpperBody.png": "94dc5eacf72b7d4bff6f21b9b54c49496a4e819e9195c5fe4ac3db4dece48b3c",
+    "pixel/300/Weapon.png": "a9ef240c683dd2d68805e859097e00b0bcde9680894f333cb358967f0615f7aa",
+    "pixel/315/Body.png": "c46165058316ffedea9620025cd98e55c1366be31be0661b9a74557947c8c15b",
+    "pixel/315/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/315/Full.png": "2608d2666d21023ecd3488491277a82c1c4044607d7512290dd5928fa25c2d29",
+    "pixel/315/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/315/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/315/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/315/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/315/masks/LowerBody.png": "34ff76ca5f2fc8795451f01f28b73a82a7aa1eefc1f6612295876f3a8ff1b832",
+    "pixel/315/masks/UpperBody.png": "bb37834de3987387c42df767586ea67765d71d3a316740f45bf945eccfbbc80e",
+    "pixel/315/masks/Weapon.png": "f24bff43857bd45a6e309edd03ca6ef2416687ef1f819dd32bda8d9eb9f2b698",
+    "pixel/315/UpperBody.png": "6ad0df25cdfbf3c6947a4dc3b42f3f93b10664dd563a7ad9921d9feee6b255da",
+    "pixel/315/Weapon.png": "e599e8bb8df8023fb96864f71502aa7c7f75a345fecc13657b9ae0603d017919",
+    "pixel/328/Body.png": "68e893843a28389af19708e27b0c166e28899f214b83829d59878bc2cf19074f",
+    "pixel/328/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/328/Full.png": "003325f856a013ec5724ccc2ac2e6d941994fec081b47b2369d1280081a67440",
+    "pixel/328/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/328/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/328/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/328/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/328/masks/LowerBody.png": "34ff76ca5f2fc8795451f01f28b73a82a7aa1eefc1f6612295876f3a8ff1b832",
+    "pixel/328/masks/UpperBody.png": "81dab529c1ef4889315217c81680d1baf0243711d65f65eba1cf3c21a277aea2",
+    "pixel/328/masks/Weapon.png": "639c3a9b2b85339e13d1d30525d83ab3b46d620a851a67a53dac00dca6631b10",
+    "pixel/328/UpperBody.png": "43f9829d383d49379a227e4982fd5e965923cc2a6369e0724d7c9e2682ef09e5",
+    "pixel/328/Weapon.png": "3b5b7112b2c0eca3df7322b1ee51661bbe948db3ef6cf3a4319be7764f7910cb",
+    "pixel/340/Body.png": "0a8f1f28d2381e8d483178a652fc9de6436b32aca446a92f3720f822a5c9a87d",
+    "pixel/340/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/340/Full.png": "d1c8d6e1feb39207f501d28c3059c666b5a8dd39a7d6676f131149c51a2b481c",
+    "pixel/340/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/340/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/340/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/340/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/340/masks/LowerBody.png": "34ff76ca5f2fc8795451f01f28b73a82a7aa1eefc1f6612295876f3a8ff1b832",
+    "pixel/340/masks/UpperBody.png": "76123bc17bf23e11d820c73b117da2a6b45178d1f026167208b026472f5aa1f1",
+    "pixel/340/masks/Weapon.png": "0bdba1ebdf962bd7cfd1ad898c2f3672e5fee44bf826655ef05c58f600e3e84b",
+    "pixel/340/UpperBody.png": "50dc9d7abffecdf8a13e4d8f46198776ec4adbadc871acda16a24e691f54ed8a",
+    "pixel/340/Weapon.png": "95b5551e8c9a6f0863d987472a34006064dbb9de0d10d9e4f6695ef5670f416f",
+    "pixel/350/Body.png": "aaec892f963a0a13ad145f9b4597be06bf6c4df94f7921c0df6f753b8b60fd5a",
+    "pixel/350/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/350/Full.png": "c50c5098cfa2946dcbf6826f36d83dbaf72bd48e9605675b11c364b73acfcd66",
+    "pixel/350/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/350/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/350/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/350/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/350/masks/LowerBody.png": "729b5a448835ea453e7d663a8c04207497ee2922efcdad240eb8d9972086780b",
+    "pixel/350/masks/UpperBody.png": "9736e59182a4f59591c3dfe715a57212e23ca55ce7c9679e800eb1c6d3279f44",
+    "pixel/350/masks/Weapon.png": "1d989c1fc701a2333d85f3ed24711213948fca4e1d11ad47b8154147525fa69b",
+    "pixel/350/UpperBody.png": "c8bef6498064c6e6aa073213bd5d3eb2031fff242f8e025e3370ecf1f07c825a",
+    "pixel/350/Weapon.png": "b76a44ad6a0324c54bb13da8cfbf56f90d00b950c586f7d1f935a754563fe3a9",
+    "pixel/356/Body.png": "e18feb53abcb176a62a3aa28e877edfbe75591b8ca2312a50291ca998ebbd8c1",
+    "pixel/356/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/356/Full.png": "cfc759073aa10be33129ba663906e8d91cb01a29e65bae4e8452fe75a4f3c8f1",
+    "pixel/356/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/356/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/356/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/356/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/356/masks/LowerBody.png": "b0cffabe9f76989f82b7580883abf3b3a4b8da909501a34450c3cdc48fc6b586",
+    "pixel/356/masks/UpperBody.png": "152056f9dfdf707520a23cf2c2da615022260aba6e923bee10d507d022b30888",
+    "pixel/356/masks/Weapon.png": "0cd868037664b7818c5f096d4a8e17baf036c55bd11785b90ea1bf2751c14c34",
+    "pixel/356/UpperBody.png": "2389e6491813a8fbcee2ff737bc741dc91225a7ba5372aa6c982dbfd56fd986c",
+    "pixel/356/Weapon.png": "4e9ddabcd6a85abc5a96c2d0aa48d2bebda9b2ac8637f0c4f0da749a1446060e",
+    "pixel/362/Body.png": "86d044b9d49089ecb301a078e8a8b3a07568869fcb6e4bbbdeb99e370ae896f6",
+    "pixel/362/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/362/Full.png": "c61203f10088b0fc53aec8afd3710ec474a30de7f34e5da83dbe0ed945a9a652",
+    "pixel/362/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/362/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/362/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/362/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/362/masks/LowerBody.png": "e60e8f3c9dae5bf353a54e5e7e194bf49c4f163de191cd50aebd061cf495a58e",
+    "pixel/362/masks/UpperBody.png": "139133535175d1e92f51c3d10419da33fea3d5bb9a0d6cb5cdab77acbf9bd12e",
+    "pixel/362/masks/Weapon.png": "6f09ca554281deeef9b400729660bc2289f47dce87b9acb5d0253f550158fb85",
+    "pixel/362/UpperBody.png": "51c51bc2fda36b09e99f99f1f597516d8cb31f7cd87a2da3e4fc9547fcd1cb06",
+    "pixel/362/Weapon.png": "d0bfbcc55cf89146e5470ab57a0209188f561c65f53dd84aae5982e1ad481a24",
+    "pixel/368/Body.png": "432a1449556095cd3d25b261b4c51fa7aa910ab8073a70c9e464009ea1ef49e2",
+    "pixel/368/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/368/Full.png": "b9a64e79fdd11dac64324986b168bc1faed8d77203fb438766ec9ca04fcfa0a8",
+    "pixel/368/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/368/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/368/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/368/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/368/masks/LowerBody.png": "03083af7967963b106e0691e80b92e2289aef4fbf05131cf5701770f459e3ee5",
+    "pixel/368/masks/UpperBody.png": "190d234246943fa7c47d7cae9e252dbf7245f70790ebe7b3d6e5e64e02fefb45",
+    "pixel/368/masks/Weapon.png": "f557c103539a3563648ee4b68156c01c8d5a222e16fef1f3a19d01db177fde5f",
+    "pixel/368/UpperBody.png": "2ca6cae5565140f86e30144265e338e228eabae7512f1f08f060a0ac07bccb82",
+    "pixel/368/Weapon.png": "09e7eb75b7369eaa4a794885917901d891cabef07e24c06b106bd5e93e606ccf",
+    "pixel/373/Body.png": "677dd6f870b1054201d4159076e19e91983d0acd60b64f3dc689b528012e02c7",
+    "pixel/373/Expression.png": "c226d4dddd5655e2ba7f6416bc95e45f672612d5998155920fa0964f43c602b0",
+    "pixel/373/Full.png": "255587e52f69e8074bbb5ecfb4c03b791ea602a929c9d0f10a999aa375dfb9e8",
+    "pixel/373/Head.png": "52a2919ab0169b6da62e18fc7da938da76b9533eb86ec453f0b531e49b10af4d",
+    "pixel/373/LowerBody.png": "d0c0579dc442de175c4cdc8fe77db0c42a5934eff916227e96a27c2d51704516",
+    "pixel/373/masks/Expression.png": "501d0979f995eaf3f34b91a7223403d50a70911233169cd4d0c5ce535d9f7f26",
+    "pixel/373/masks/Head.png": "1102e6173adc245f44abb21ca9ce7db58c420937e3d49bfa6026dd506c7f0096",
+    "pixel/373/masks/LowerBody.png": "104316f316d6f92ca94fb1977bbfcec3900ecdaf6310f7f3c4c209da07a8d39f",
+    "pixel/373/masks/UpperBody.png": "18b17141ad83b114b2b75f412f8db5cf682b1b290d45564dee69c5e99167b546",
+    "pixel/373/masks/Weapon.png": "9c720580009e21ce455f295536b3b480de3e7e3693850a7cc5533dbdb414d652",
+    "pixel/373/UpperBody.png": "f544b16e94a4d7c627afab4bd6062bc77375ef5ae55308b749fc9e3b399683ba",
+    "pixel/373/Weapon.png": "f13d4fa938089d8c6518ed1b0234ee07e5dd8671f1b3baaeee4d8951fb47c6b0",
+    "pixel/392/Body.png": "80e0e150b6ca8a8d1ec9fc2cafb6cd2b63a9d8c4d83008f03a3002405a7a4f15",
+    "pixel/392/Expression.png": "1889bb233f741f81ca4262166249407c198f5669aa4c1d64598484789dd49ffc",
+    "pixel/392/Full.png": "39dc900d57a1c015f7156d8f85e822df386faff090475d7fcdbaa9e6f70ed574",
+    "pixel/392/Head.png": "0f6645f7848faebb9cadd2cc31ee1a5a3085d437f81ae15642b1e682530150e4",
+    "pixel/392/LowerBody.png": "dba4442b99486fcf331339ccbe0de732b8a56c15acd1db4c08fe291de3feeaa2",
+    "pixel/392/masks/Expression.png": "27b38427554e2ad7d53289059a526a3d7fa2871a5627cc68460e928f26151721",
+    "pixel/392/masks/Head.png": "09b8aa5a27d5f2f1c5fc005c88175688d8da834d145d44409b119302e54a5577",
+    "pixel/392/masks/LowerBody.png": "1a7474d151f2d03f9e27e332fb9a752bc1df54b5acad6b84236e7304b096ade6",
+    "pixel/392/masks/UpperBody.png": "19bbd93de5f5913a3febf3c8ba18e57e1080ac2aa6f5a0a69bf7d241ccaa7fa9",
+    "pixel/392/masks/Weapon.png": "f839042c008acf5eee359a04baf1b5efff79b72e06a6f3ce5c823b0a5f952e49",
+    "pixel/392/UpperBody.png": "b9520f21c232fbbae211949646a62437a498ce126ff9361003fa38d1058f4e36",
+    "pixel/392/Weapon.png": "5813a1625df1a3c20436bc5ca70aa797e46896d43edc907cc2212ad4f41be238",
+    "pixel/420/Body.png": "dcc05eb756e80d5dea252248aa6349978e6ad2ef5d348d8306e135158d9bab07",
+    "pixel/420/Expression.png": "1889bb233f741f81ca4262166249407c198f5669aa4c1d64598484789dd49ffc",
+    "pixel/420/Full.png": "2c490b8f4b8f8b8c71be77276450fba642946134348d8bffaebaa5685178e07a",
+    "pixel/420/Head.png": "0f6645f7848faebb9cadd2cc31ee1a5a3085d437f81ae15642b1e682530150e4",
+    "pixel/420/LowerBody.png": "23c364c69af60ffa7e7f042d8e81eea6abb371fc1e3749f7f92891965593d5d5",
+    "pixel/420/masks/Expression.png": "27b38427554e2ad7d53289059a526a3d7fa2871a5627cc68460e928f26151721",
+    "pixel/420/masks/Head.png": "09b8aa5a27d5f2f1c5fc005c88175688d8da834d145d44409b119302e54a5577",
+    "pixel/420/masks/LowerBody.png": "4c34d7d3b2c45e67d8ff936132c41fb01ddf2bd3e43d79837e5c1a22b3a0545b",
+    "pixel/420/masks/UpperBody.png": "88ff77ba65f559511f81a2e433d4d577bbc502380e5ae84178001f41bb824d37",
+    "pixel/420/masks/Weapon.png": "5a9ecd57d14a3fab90961cbdb638c0a1043e82335942c18fbebe570db49cae5c",
+    "pixel/420/UpperBody.png": "cfd1fa7fd489dff5bef1e1cef7ec7b197e46776523fab2467b8eb2f8f00dc120",
+    "pixel/420/Weapon.png": "884f9ca360ed56da4c4f50c1cb370d0ac36477d72ce54f6ee251a8ca929d85a3",
+    "pixel/448/Body.png": "a974cadf7e1c967a70d5438ea2e64dbbf8b8cfa45d5767cdd7fb8823dd04939b",
+    "pixel/448/Expression.png": "fadcf3f6fa1d2af87e4290d795aae6e1063655e4a7f5a2b3d0cf2dfba920f45c",
+    "pixel/448/Full.png": "b8b1e58061dd5732ce33ffc03d4d2d6841f6c08aa1bf094605ca0fa20f79d10e",
+    "pixel/448/Head.png": "f5ddfef0e8449f6129a655b4e6e9376f301639b2c1b7b5ba2fde0828d21d1e53",
+    "pixel/448/LowerBody.png": "84f7dd510ab908c763253d31ea116998a0f6f091952a4a5d532afc7688e249c7",
+    "pixel/448/masks/Expression.png": "d788499355f9b3bd9d3385884f4b7be25375f3110d9038f1b0dd4129b63c4c3e",
+    "pixel/448/masks/Head.png": "dc368551dfcf8acc3eca2a2491a6a89a6bfe6494274c518d100193b15564bd95",
+    "pixel/448/masks/LowerBody.png": "99db69658e91e2ef92a5514d0012ad760183ae66d06e10fefe27508e5849b939",
+    "pixel/448/masks/UpperBody.png": "e153019135d9feaa579f7c396047d835262d978514f41b16073b9c1c8c4d41dd",
+    "pixel/448/masks/Weapon.png": "ccd9582347cbf5b601dc3ade691babfe79115547cff72291cf5fc8debde70aa6",
+    "pixel/448/UpperBody.png": "0ad3544768c0cc9d2557e516ae513f3e7a98391262d2d1844b43cd1be0c4aa24",
+    "pixel/448/Weapon.png": "9ce2a96149d9cc8d6ac8b0e047c88efb795c964ac91f2ce15a431a50db12d6bb",
+    "pixel/472/Body.png": "9cfffde719fbd5491112f84e601271ec7bddc863bef63eb5cdfb560caf2547b7",
+    "pixel/472/Expression.png": "295f62d901631c355c692c1cd4ec2002cb1e380d264646ea5aeb84188452d64c",
+    "pixel/472/Full.png": "cdb5113967ca6c1b7259a860cbba4ac09eb55f33845e0f006cdcc9f8a482175f",
+    "pixel/472/Head.png": "d50a3e0ae41691258c294a6bcffb48eaa30e9fa50c2d83d4758230b563fc61e9",
+    "pixel/472/LowerBody.png": "9b7232cc235ca1d5c5645603a21bf038a41afe54b9f803653bbfbdfc2fe73567",
+    "pixel/472/masks/Expression.png": "fabf8d401ef04984fc07af06a47d11859c86affdc9bb6ad17b8907374df2c243",
+    "pixel/472/masks/Head.png": "fd0508ca0127cf8b404c326c4fa6e60f706122c22ef3ac1323ee8728a419ac54",
+    "pixel/472/masks/LowerBody.png": "33a30951e20694e66bda6a978e6516cb809b2d42373d7096924f0b98aea71b0c",
+    "pixel/472/masks/UpperBody.png": "561102e37f0d2b50f92396da0b5e3413f8739e8b12f894f5376e8f28cbd2e99e",
+    "pixel/472/masks/Weapon.png": "9e9c472c465982a7eef67e819155845acec78d99babda39800b256ad390d0ca5",
+    "pixel/472/UpperBody.png": "218e473fefc4af0f2c2ffda77edeec158c9aa9720547666c753b50da137e1b9e",
+    "pixel/472/Weapon.png": "cce74ad52c0fdb2aba6ef7d94b1825c07b5f70c696cfb202b2aba525c7930393",
+    "pixel/490/Body.png": "ab4e67ef6ef2d52cbf23b85693d67f48fa1735fdea7bce31d2e49f609da190e3",
+    "pixel/490/Expression.png": "295f62d901631c355c692c1cd4ec2002cb1e380d264646ea5aeb84188452d64c",
+    "pixel/490/Full.png": "c33644338b5195f43eaf8433010b7ef4746574a17cabb7b6c081b3cd2a765d61",
+    "pixel/490/Head.png": "d50a3e0ae41691258c294a6bcffb48eaa30e9fa50c2d83d4758230b563fc61e9",
+    "pixel/490/LowerBody.png": "9b7232cc235ca1d5c5645603a21bf038a41afe54b9f803653bbfbdfc2fe73567",
+    "pixel/490/masks/Expression.png": "fabf8d401ef04984fc07af06a47d11859c86affdc9bb6ad17b8907374df2c243",
+    "pixel/490/masks/Head.png": "fd0508ca0127cf8b404c326c4fa6e60f706122c22ef3ac1323ee8728a419ac54",
+    "pixel/490/masks/LowerBody.png": "33a30951e20694e66bda6a978e6516cb809b2d42373d7096924f0b98aea71b0c",
+    "pixel/490/masks/UpperBody.png": "b3ddf24b3485d909ed2a5c24d22a90cfa6c18219f9fefbef15ef97ae9a449142",
+    "pixel/490/masks/Weapon.png": "9e9c472c465982a7eef67e819155845acec78d99babda39800b256ad390d0ca5",
+    "pixel/490/UpperBody.png": "f2791fdca26d26426c2b0423545772b261c80f8c2f7473056ec4c19b0d2f2e6c",
+    "pixel/490/Weapon.png": "cce74ad52c0fdb2aba6ef7d94b1825c07b5f70c696cfb202b2aba525c7930393",
+    "pixel/520/Body.png": "ab4e67ef6ef2d52cbf23b85693d67f48fa1735fdea7bce31d2e49f609da190e3",
+    "pixel/520/Expression.png": "295f62d901631c355c692c1cd4ec2002cb1e380d264646ea5aeb84188452d64c",
+    "pixel/520/Full.png": "c33644338b5195f43eaf8433010b7ef4746574a17cabb7b6c081b3cd2a765d61",
+    "pixel/520/Head.png": "d50a3e0ae41691258c294a6bcffb48eaa30e9fa50c2d83d4758230b563fc61e9",
+    "pixel/520/LowerBody.png": "9b7232cc235ca1d5c5645603a21bf038a41afe54b9f803653bbfbdfc2fe73567",
+    "pixel/520/masks/Expression.png": "fabf8d401ef04984fc07af06a47d11859c86affdc9bb6ad17b8907374df2c243",
+    "pixel/520/masks/Head.png": "fd0508ca0127cf8b404c326c4fa6e60f706122c22ef3ac1323ee8728a419ac54",
+    "pixel/520/masks/LowerBody.png": "33a30951e20694e66bda6a978e6516cb809b2d42373d7096924f0b98aea71b0c",
+    "pixel/520/masks/UpperBody.png": "b3ddf24b3485d909ed2a5c24d22a90cfa6c18219f9fefbef15ef97ae9a449142",
+    "pixel/520/masks/Weapon.png": "9e9c472c465982a7eef67e819155845acec78d99babda39800b256ad390d0ca5",
+    "pixel/520/UpperBody.png": "f2791fdca26d26426c2b0423545772b261c80f8c2f7473056ec4c19b0d2f2e6c",
+    "pixel/520/Weapon.png": "cce74ad52c0fdb2aba6ef7d94b1825c07b5f70c696cfb202b2aba525c7930393"
+  },
+  "previews": {
+    "empty": {
+      "frames": 35,
+      "total_ms": 520,
+      "sha256": "87560dd16bba5b7bb303ef512f07f593bc5a33ec78dad2e4782f8d815698de79"
+    },
+    "hit": {
+      "frames": 35,
+      "total_ms": 590,
+      "sha256": "2942f5be5d4f1403a2285af6c4bf48858600f92c39e55cba6c1198bf861d4d9f"
+    },
+    "hit-slow": {
+      "frames": 35,
+      "total_ms": 2360,
+      "sha256": "3c65b661fe940f99c3b9701e585bc8329147b7dae750c5f5d036c89f2c929bf4"
+    },
+    "empty-slow-left": {
+      "frames": 35,
+      "total_ms": 2080,
+      "sha256": "ae6bf010018e4a56678a448befe73960802df619c32cd0ecebbad93e0a7ce8e5"
+    }
+  },
+  "metrics": {
+    "0": {
+      "bbox_exclusive": [
+        87,
+        49,
+        169,
+        180
+      ],
+      "visible_px": 6210,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 158,
+        "LowerBody": 0,
+        "Weapon": 184
+      },
+      "max_anchor_error_px": 0.47253,
+      "tip": [
+        87,
+        131
+      ],
+      "guard": [
+        139,
+        131
+      ]
+    },
+    "32": {
+      "bbox_exclusive": [
+        85,
+        49,
+        169,
+        180
+      ],
+      "visible_px": 6217,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 155,
+        "LowerBody": 0,
+        "Weapon": 182
+      },
+      "max_anchor_error_px": 0.5236,
+      "tip": [
+        85,
+        131
+      ],
+      "guard": [
+        138,
+        131
+      ]
+    },
+    "56": {
+      "bbox_exclusive": [
+        84,
+        50,
+        169,
+        180
+      ],
+      "visible_px": 6200,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 170,
+        "LowerBody": 0,
+        "Weapon": 183
+      },
+      "max_anchor_error_px": 0.56337,
+      "tip": [
+        84,
+        132
+      ],
+      "guard": [
+        137,
+        132
+      ]
+    },
+    "80": {
+      "bbox_exclusive": [
+        83,
+        50,
+        169,
+        180
+      ],
+      "visible_px": 6174,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 161,
+        "LowerBody": 0,
+        "Weapon": 178
+      },
+      "max_anchor_error_px": 0.49897,
+      "tip": [
+        83,
+        132
+      ],
+      "guard": [
+        137,
+        132
+      ]
+    },
+    "104": {
+      "bbox_exclusive": [
+        83,
+        51,
+        169,
+        180
+      ],
+      "visible_px": 6180,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 181,
+        "LowerBody": 0,
+        "Weapon": 185
+      },
+      "max_anchor_error_px": 0.69283,
+      "tip": [
+        83,
+        133
+      ],
+      "guard": [
+        137,
+        133
+      ]
+    },
+    "128": {
+      "bbox_exclusive": [
+        82,
+        51,
+        170,
+        180
+      ],
+      "visible_px": 6180,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 170,
+        "LowerBody": 0,
+        "Weapon": 187
+      },
+      "max_anchor_error_px": 0.45584,
+      "tip": [
+        82,
+        133
+      ],
+      "guard": [
+        138,
+        133
+      ]
+    },
+    "145": {
+      "bbox_exclusive": [
+        82,
+        51,
+        170,
+        180
+      ],
+      "visible_px": 6181,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 155,
+        "LowerBody": 0,
+        "Weapon": 187
+      },
+      "max_anchor_error_px": 0.55749,
+      "tip": [
+        82,
+        133
+      ],
+      "guard": [
+        138,
+        133
+      ]
+    },
+    "160": {
+      "bbox_exclusive": [
+        83,
+        51,
+        170,
+        180
+      ],
+      "visible_px": 6224,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 155,
+        "LowerBody": 0,
+        "Weapon": 189
+      },
+      "max_anchor_error_px": 0.50072,
+      "tip": [
+        83,
+        133
+      ],
+      "guard": [
+        139,
+        133
+      ]
+    },
+    "176": {
+      "bbox_exclusive": [
+        87,
+        51,
+        171,
+        180
+      ],
+      "visible_px": 6256,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 151,
+        "LowerBody": 0,
+        "Weapon": 190
+      },
+      "max_anchor_error_px": 0.55091,
+      "tip": [
+        87,
+        133
+      ],
+      "guard": [
+        141,
+        133
+      ]
+    },
+    "190": {
+      "bbox_exclusive": [
+        91,
+        51,
+        172,
+        180
+      ],
+      "visible_px": 6278,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 157,
+        "LowerBody": 0,
+        "Weapon": 192
+      },
+      "max_anchor_error_px": 0.51278,
+      "tip": [
+        99,
+        134
+      ],
+      "guard": [
+        145,
+        134
+      ]
+    },
+    "200": {
+      "bbox_exclusive": [
+        91,
+        51,
+        172,
+        180
+      ],
+      "visible_px": 6269,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 158,
+        "LowerBody": 0,
+        "Weapon": 149
+      },
+      "max_anchor_error_px": 0.6056,
+      "tip": [
+        126,
+        137
+      ],
+      "guard": [
+        151,
+        137
+      ]
+    },
+    "205": {
+      "bbox_exclusive": [
+        92,
+        51,
+        173,
+        180
+      ],
+      "visible_px": 6241,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 149,
+        "LowerBody": 0,
+        "Weapon": 61
+      },
+      "max_anchor_error_px": 0.67845,
+      "tip": [
+        149,
+        138
+      ],
+      "guard": [
+        155,
+        138
+      ]
+    },
+    "210": {
+      "bbox_exclusive": [
+        92,
+        51,
+        174,
+        180
+      ],
+      "visible_px": 6334,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 172,
+        "LowerBody": 0,
+        "Weapon": 47
+      },
+      "max_anchor_error_px": 0.51156,
+      "tip": [
+        173,
+        138
+      ],
+      "guard": [
+        159,
+        138
+      ]
+    },
+    "215": {
+      "bbox_exclusive": [
+        92,
+        51,
+        194,
+        180
+      ],
+      "visible_px": 6403,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 181,
+        "LowerBody": 0,
+        "Weapon": 50
+      },
+      "max_anchor_error_px": 0.64258,
+      "tip": [
+        193,
+        137
+      ],
+      "guard": [
+        163,
+        137
+      ]
+    },
+    "220": {
+      "bbox_exclusive": [
+        93,
+        51,
+        207,
+        180
+      ],
+      "visible_px": 6435,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 189,
+        "LowerBody": 0,
+        "Weapon": 52
+      },
+      "max_anchor_error_px": 0.46802,
+      "tip": [
+        206,
+        137
+      ],
+      "guard": [
+        165,
+        137
+      ]
+    },
+    "225": {
+      "bbox_exclusive": [
+        93,
+        51,
+        215,
+        180
+      ],
+      "visible_px": 6462,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 202,
+        "LowerBody": 0,
+        "Weapon": 52
+      },
+      "max_anchor_error_px": 0.50578,
+      "tip": [
+        214,
+        137
+      ],
+      "guard": [
+        165,
+        137
+      ]
+    },
+    "235": {
+      "bbox_exclusive": [
+        93,
+        51,
+        224,
+        180
+      ],
+      "visible_px": 6425,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 195,
+        "LowerBody": 0,
+        "Weapon": 50
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        223,
+        134
+      ],
+      "guard": [
+        166,
+        134
+      ]
+    },
+    "249": {
+      "bbox_exclusive": [
+        94,
+        51,
+        227,
+        180
+      ],
+      "visible_px": 6394,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 200,
+        "LowerBody": 0,
+        "Weapon": 50
+      },
+      "max_anchor_error_px": 0.46619,
+      "tip": [
+        226,
+        130
+      ],
+      "guard": [
+        165,
+        130
+      ]
+    },
+    "260": {
+      "bbox_exclusive": [
+        94,
+        51,
+        225,
+        180
+      ],
+      "visible_px": 6378,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 195,
+        "LowerBody": 0,
+        "Weapon": 50
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        224,
+        131
+      ],
+      "guard": [
+        164,
+        131
+      ]
+    },
+    "270": {
+      "bbox_exclusive": [
+        95,
+        51,
+        221,
+        180
+      ],
+      "visible_px": 6359,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 195,
+        "LowerBody": 0,
+        "Weapon": 50
+      },
+      "max_anchor_error_px": 0.4662,
+      "tip": [
+        220,
+        132
+      ],
+      "guard": [
+        162,
+        132
+      ]
+    },
+    "285": {
+      "bbox_exclusive": [
+        95,
+        51,
+        213,
+        180
+      ],
+      "visible_px": 6303,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 211,
+        "LowerBody": 0,
+        "Weapon": 50
+      },
+      "max_anchor_error_px": 0.49246,
+      "tip": [
+        212,
+        133
+      ],
+      "guard": [
+        159,
+        133
+      ]
+    },
+    "300": {
+      "bbox_exclusive": [
+        94,
+        51,
+        205,
+        180
+      ],
+      "visible_px": 6270,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 233,
+        "LowerBody": 0,
+        "Weapon": 52
+      },
+      "max_anchor_error_px": 0.4662,
+      "tip": [
+        204,
+        134
+      ],
+      "guard": [
+        155,
+        134
+      ]
+    },
+    "315": {
+      "bbox_exclusive": [
+        94,
+        50,
+        194,
+        180
+      ],
+      "visible_px": 6256,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 205,
+        "LowerBody": 0,
+        "Weapon": 52
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        193,
+        135
+      ],
+      "guard": [
+        152,
+        135
+      ]
+    },
+    "328": {
+      "bbox_exclusive": [
+        94,
+        50,
+        183,
+        180
+      ],
+      "visible_px": 6215,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 197,
+        "LowerBody": 0,
+        "Weapon": 54
+      },
+      "max_anchor_error_px": 0.54287,
+      "tip": [
+        182,
+        136
+      ],
+      "guard": [
+        148,
+        136
+      ]
+    },
+    "340": {
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        180
+      ],
+      "visible_px": 6198,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 245,
+        "LowerBody": 0,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.51788,
+      "tip": [
+        170,
+        137
+      ],
+      "guard": [
+        145,
+        137
+      ]
+    },
+    "350": {
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        180
+      ],
+      "visible_px": 6164,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 223,
+        "LowerBody": 5,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.54278,
+      "tip": [
+        156,
+        138
+      ],
+      "guard": [
+        141,
+        138
+      ]
+    },
+    "356": {
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        180
+      ],
+      "visible_px": 6242,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 208,
+        "LowerBody": 10,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        146,
+        138
+      ],
+      "guard": [
+        139,
+        138
+      ]
+    },
+    "362": {
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        180
+      ],
+      "visible_px": 6237,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 204,
+        "LowerBody": 14,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        137,
+        138
+      ],
+      "guard": [
+        137,
+        138
+      ]
+    },
+    "368": {
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        180
+      ],
+      "visible_px": 6248,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 202,
+        "LowerBody": 17,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.49074,
+      "tip": [
+        129,
+        138
+      ],
+      "guard": [
+        135,
+        138
+      ]
+    },
+    "373": {
+      "bbox_exclusive": [
+        94,
+        50,
+        175,
+        180
+      ],
+      "visible_px": 6259,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 211,
+        "LowerBody": 18,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        125,
+        138
+      ],
+      "guard": [
+        134,
+        138
+      ]
+    },
+    "392": {
+      "bbox_exclusive": [
+        93,
+        50,
+        174,
+        180
+      ],
+      "visible_px": 6292,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 231,
+        "LowerBody": 12,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.59809,
+      "tip": [
+        112,
+        138
+      ],
+      "guard": [
+        130,
+        138
+      ]
+    },
+    "420": {
+      "bbox_exclusive": [
+        93,
+        50,
+        174,
+        180
+      ],
+      "visible_px": 6349,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 226,
+        "LowerBody": 26,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.49659,
+      "tip": [
+        102,
+        139
+      ],
+      "guard": [
+        126,
+        139
+      ]
+    },
+    "448": {
+      "bbox_exclusive": [
+        92,
+        50,
+        173,
+        180
+      ],
+      "visible_px": 6362,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 231,
+        "LowerBody": 36,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.4662,
+      "tip": [
+        99,
+        139
+      ],
+      "guard": [
+        125,
+        139
+      ]
+    },
+    "472": {
+      "bbox_exclusive": [
+        92,
+        49,
+        173,
+        180
+      ],
+      "visible_px": 6403,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 224,
+        "LowerBody": 39,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.46621,
+      "tip": [
+        97,
+        139
+      ],
+      "guard": [
+        124,
+        139
+      ]
+    },
+    "490": {
+      "bbox_exclusive": [
+        92,
+        49,
+        173,
+        180
+      ],
+      "visible_px": 6404,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 227,
+        "LowerBody": 39,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.52036,
+      "tip": [
+        97,
+        139
+      ],
+      "guard": [
+        124,
+        139
+      ]
+    },
+    "520": {
+      "bbox_exclusive": [
+        92,
+        49,
+        173,
+        180
+      ],
+      "visible_px": 6404,
+      "hidden_slot_px": {
+        "Head": 80,
+        "Expression": 0,
+        "UpperBody": 227,
+        "LowerBody": 39,
+        "Weapon": 0
+      },
+      "max_anchor_error_px": 0.52036,
+      "tip": [
+        97,
+        139
+      ],
+      "guard": [
+        124,
+        139
+      ]
+    }
+  }
+}

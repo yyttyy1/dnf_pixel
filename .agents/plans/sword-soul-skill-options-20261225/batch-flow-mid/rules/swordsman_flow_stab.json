@@ -1,0 +1,97 @@
+{
+  "skillId": "swordsman_flow_stab",
+  "name": "流心·刺",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "enter",
+      "anim": "flow_stab_enter",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 2,
+      "id": "thrust",
+      "anim": "flow_stab_thrust",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 3,
+      "id": "recovery",
+      "anim": "flow_stab_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 90
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "sfx",
+      "ref": "blade.skill.windup.swordsman_flow_stab"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "lunge",
+      "ref": "flow_stab_thrust"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "at": 0.5,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_flow_stab"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "active": true,
+      "at": 0.5,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_flow_stab"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 4,
+      "active": true,
+      "at": 0.5,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 106,
+      "sizeH": 24,
+      "offsetX": 58,
+      "offsetY": -30,
+      "damage": 0,
+      "hitstopMs": 45
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "batch-flow-mid/candidates.csv",
+    "batch-flow-mid/timelines.csv",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "节奏占位；伤害为零，未定消耗和冷却。",
+    "动作名仅表示时长，位移与声光仅为候选钩子。"
+  ]
+}

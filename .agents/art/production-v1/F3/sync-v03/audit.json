@@ -1,0 +1,65 @@
+{
+  "stats": {
+    "samples": 6700,
+    "warningSamples": 1883,
+    "windows": 23,
+    "ends": {
+      "Attacking": 17,
+      "Staggered": 4,
+      "sampleEnd": 2
+    },
+    "frozen": 32,
+    "geometry": 624,
+    "bellCancels": 2,
+    "movie": {
+      "frames": 50,
+      "durationMs": 1250,
+      "sha256": "c1cd8ea1afe541a6448e7344bdd9bd93fdea51cbdea2f4b9b4f71292f67bcdd3"
+    }
+  },
+  "inputs": {
+    ".agents/art/production-v1/F3/atlas/armor.png": "864d92f5885c7422a0630dec9a8ba032c880f1cb03dcaff74e5f7be1cf21075d",
+    ".agents/art/production-v1/F3/atlas/break_window.png": "a622c3fb0486b1a84b475f2cf56bd5bca2771ca38981205f3ad82e4f26346e9d",
+    ".agents/art/production-v1/F3/atlas/gate_charge.png": "f5b95605e51022d4faa785df23e82105cd8fd1d11cfee586343e44b67439c645",
+    ".agents/art/production-v1/F3/atlas/gate_slam.png": "13b59be7a08292aaee06bbe1ec8404ff047c99739baee85ed5fda61a98a66d57",
+    ".agents/art/production-v1/F3/atlas/gate_wall_charge.png": "9b580f761ff98087c82e84964089ca3630ac37fbe636d5230b6f5639d5b4a6e8",
+    ".agents/art/production-v1/F3/atlas/thrower_stone.png": "6264beda50a26588fe655854965abd25c13422cb27fdea2f9f6ec9478579e39f",
+    ".agents/art/production-v1/F3/atlas/wall_target.png": "f578eb19899ac78c44f599586c0e7796f3c9782bf09b2f6182da7a05f2d8d217",
+    ".agents/art/production-v1/F3/atlas/watcher_charge.png": "c5557236976aee616716e84495380ef1ae48173fd7b08fafa236a1a8d12e88d3",
+    ".agents/art/production-v1/F3/manifest.json": "2959a92f01f6ab4840289fed21a1e5faff261d5c8a0e5e63b708635f3193dcdf",
+    ".agents/art/production-v1/S1/preview/battle_mountain.png": "b6bd6ed3f11792403b0d5b1e4fc41aa00b905b60aa599aa77862bdb01431a3f4",
+    ".agents/art/production-v1/S1/preview/battle_mountain_pair.png": "c15abff8df95d4815d68ef50597deee378530b3e9e35b3151286dd126a715e8b",
+    ".agents/art/production-v1/S2/preview/available.png": "2006ebdc9ccd4e0d547336b9721aff7be2b51de84f207c004a63ba563dd92068",
+    ".agents/plans/m4/enemy-turns/after-bell.csv": "6b484742df1348cf3c008e6b96ec969a3a0989b61f90ee78ea2e5e68a2501f7d",
+    ".agents/plans/m4/enemy-turns/after.csv": "28485e668e36dce4db1b573c638173496b6f4bbc0e128120ff30cc875b8a4dc4",
+    ".agents/plans/m4/enemy-turns/BellTurnsTests.cs": "1a168bef489447f13fa147f4d3ca3b2c5fd20ba99eca50bce62bbb8489f98abe",
+    ".agents/plans/m4/enemy-turns/edit/Assets/Scripts/Combat/EnemyBrain.cs": "ec10254b99aa2a5852a9f6c1454329303d5ce7b4536398acc7477b672127fc4d",
+    ".agents/plans/m4/enemy-turns/EnemyTurnsTests.cs": "3fb07504c740be932f83ec32393fc14cb4623feef30e66baad0be2550d1a2834",
+    "Assets/Data/CombatConfig.json": "e453f18477b2e7c7006ca453bc302c92b3039ce818cd28503dd7292dc252cc7c",
+    "Assets/Scripts/Combat/BattleSimulation.cs": "b796772092f54b7048c486e8b9fe6c4fa120ab1215b9c1d73f4324da424c8980",
+    "Assets/Scripts/Combat/CombatActor.cs": "32944a9d944ba0d9376b5468e954a7ce965a959a4ae6daefaff38014906fc0af",
+    "Assets/Scripts/Combat/CombatBuild.cs": "80b7e40aa3bf8597ccfc4cf9329625da47453c2389c40040b9d00a5590506f7b",
+    "Assets/Scripts/Combat/CombatConfig.cs": "e62bf22f812ce4383f6c2112a0901c449c23bf296fe96a447cd5196bca5bf736",
+    "Assets/Scripts/Combat/CombatEvents.cs": "c91c8f7bc91c3e6a361d5426c792164518bdd6ae73e813d921fdc491acc44491",
+    "Assets/Scripts/Combat/SkillTimeline.cs": "5953c52e2f017cce2afc2e6c5efb9a6b0513327a48add00d5bd27f621c854165",
+    "Assets/Scripts/Progression/AdventureSession.cs": "fd5bcf40dda80d18b4adc80ed4f7dec9e422c3d0f24b43e0716eb04584e24e55",
+    "Assets/Scripts/Progression/CombatBuildFactory.cs": "cfae8ee03fdb11a49cf9597165199ed4650a389721911a965b8a86559b1a1ec1",
+    "Assets/Scripts/Progression/DeterministicRng.cs": "6664f3bd4251a4712acb02e3684b032f6fb7883c1b76da05a3f2305770c9257d",
+    "Assets/Scripts/Progression/ProfileCodec.cs": "921ddf747328408a45c56a2fd37bdc681a8530a30f2d18068289cc3270798269",
+    "Assets/Scripts/Progression/ProfileModels.cs": "a11489f0ec2ad1dc4a6be707f3430be32785571822329c32cb6c5178730f670b",
+    "Assets/Scripts/Progression/ProfileStorage.cs": "51bf5072b116e842a00e6415a1d2346e2721e57261f016840ef76387f0792d90",
+    "Assets/Scripts/Progression/ProgressionCatalog.cs": "1a5a9c4abcd6eddd663b34e783c985c63196d5fe4702001814115fa51aec304f",
+    "Assets/Scripts/Progression/ProgressionService.cs": "e1645e2c9811bc3d4e3ddaee38ef74a887d03fefb36b2ef1600e5d0b8513cce6",
+    "Assets/Scripts/Progression/SaveJson.cs": "96753b5426bb2cab0d9301b1fe8de3525b2830c52f779859ede40a7b4482d918",
+    "Assets/Scripts/World/WorldDefinition.cs": "be8b401e7f5e2cebaf9ee4020c5e67288096c1af0d146b76a6acf3f8022161e0",
+    "Assets/Scripts/World/WorldService.cs": "e2e466064c570e766fd064e286dad2ee9879e03de452343e659e7ca31622a2f2",
+    "Config/Enemy.csv": "825e8a5a9d29912de627226459bd0a634dc0bca7006325ac07f62f7cb90269cd",
+    "Config/EnemyAttack.csv": "d06c828f7b5f75de0ab8f590765c7d1c8811bd490f0da80c4f81e38a69ee0d1b"
+  },
+  "output": {
+    "contacts.png": "6375ce618478114b87eb3dc35b949822daef2133a75e5cbcd19c2d33bd66aaf0",
+    "cancel.png": "8973ca3f01fd4a24356bec61e99478f68d7a2210ae0342c551a302aee60dcfa7",
+    "mapping.json": "29b5d8b6d0ff93378753b78bc2c6d64f718e5be4a3f394db832c5fc496734387",
+    "samples.json": "7f9d79eef064a700e10e0249c3dc057c72ecd6e4527bc49a4329670c6138359b"
+  }
+}

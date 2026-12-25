@@ -1,0 +1,200 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using DnfPixel.Adventure;
+using DnfPixel.Combat;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+public static class Replay
+{
+    static BattleSimulation b;
+    static int tick;
+    static RiftCues cues;
+    static List<CombatEvent> events = new List<CombatEvent>();
+    static int samples;
+    static void Check(bool ok, string problem)
+    {
+        if (!ok) throw new Exception($"{b.EncounterId}/{b.RiftBranch} tick={tick}: {problem}");
+    }
+    static SpriteRenderer[] Layers(string name) => Component.Active<SpriteRenderer>()
+        .Where(r => r.enabled && r.gameObject.name == "Rift " + name).ToArray();
+    static bool Label(string text) => Component.Active<TextMesh>().Any(r => r.text == text);
+    static float Left(SpriteRenderer r) => BattleSimulation.Width / 2 + r.transform.position.x * 32;
+    static float Top(SpriteRenderer r) => BattleSimulation.Height / 2 - r.transform.position.y * 32;
+    static void Begin(string id, string branch = null)
+    {
+        b.StartEncounter(id, branch);
+        tick = 0;
+        events.Clear();
+        cues.Draw(b, true);
+        Check(Layers("water").Length == 0 && Layers("tell").Length == 0, "stale room");
+        Check(Layers("bank").Length == (branch == null ? 0 : 1), "wrong bank count");
+    }
+    static void Until(int end, CombatCommand cmd = default)
+    {
+        while (tick < end)
+        {
+            b.Tick(cmd);
+            ++tick;
+            cues.Draw(b, false);
+            while (b.TryDrainEvent(out var e)) events.Add(e);
+        }
+    }
+    static void ComparePixels(int count)
+    {
+        var water = Layers("water");
+        var targets = b.Enemies.Where(e => cues.ReplacesWarning(e)).ToArray();
+        Check(water.Length == count && targets.Length == count, "replacement count");
+        for (int i = 0; i < count; i++)
+        {
+            var e = targets[i];
+            var a = e.CurrentAttack;
+            var t = water[i].sprite.texture;
+            float left = Left(water[i]), top = Top(water[i]);
+            Check(left >= 68 && top >= 424 && left + t.width <= 1126 && top + t.height <= 582, "outside field");
+            int visible = 0;
+            for (int y = 424; y < 582; ++y)
+            for (int x = 68; x < 1126; ++x)
+            {
+                int tx = x - (int)left, ty = y - (int)top;
+                bool ink = tx >= 0 && tx < t.width && ty >= 0 && ty < t.height &&
+                    t.pixels[(t.height - 1 - ty) * t.width + tx].a != 0;
+                float dx = (x + .5f - e.TargetX) / (a.rangeX / 2);
+                float dy = (y + .5f - e.TargetY) / (a.rangeDepth / 2);
+                bool hit = !b.OnDryBank(y + .5f) && dx*dx + dy*dy <= 1;
+                if (ink != hit) Check(false, $"{a.id} mask at {x},{y}");
+                if (ink) ++visible;
+                ++samples;
+            }
+            Check(visible > 0, "empty warning");
+        }
+    }
+    static void Pause()
+    {
+        int n = Object.Objects.Count;
+        float stamp = b.ElapsedMs;
+        string Snapshot() => string.Join("|", Component.Active<SpriteRenderer>().Select(r =>
+            $"{r.enabled} {r.transform.position} {r.transform.localScale} {r.color}")) +
+            string.Join("|", Component.Active<TextMesh>().Select(r => r.text));
+        string before = Snapshot();
+        for (int i=0; i<150; i++) cues.Draw(b, true);
+        Check(before == Snapshot() && b.ElapsedMs == stamp && Object.Objects.Count == n, "pause drift");
+    }
+    static void Banks(string route, int dir)
+    {
+        Begin("C3-03", route);
+        var bank = Layers("bank").Single();
+        bool back = route == "C3-A";
+        float boundary = back ? 458 : 548;
+        Check(Top(bank) == (back ? 424 : 548) && bank.transform.localScale.y == 34 &&
+              Left(bank) == 68 && bank.transform.localScale.x == 1058, "bank bounds");
+        Check(b.OnDryBank(boundary) && !b.OnDryBank(boundary + (back ? .01f : -.01f)), "bank equality");
+        Until(24, new CombatCommand(horizontal:1));
+        Until(68, new CombatCommand(depth:dir));
+        Until(175);
+        ComparePixels(2);
+        Pause();
+        Check(!cues.ReplacesWarning(b.Enemies[1]), "generic hammer hidden");
+        var meters = Layers("time");
+        Check(meters.Length == 2 && meters[0].transform.localScale.x < meters[1].transform.localScale.x, "near tell not earlier");
+        Until(305);
+        Until(306, new CombatCommand(guard:true));
+        Until(336);
+        bool dry = back == (dir < 0);
+        Check(dry == b.OnDryBank(b.Y) && dry == (b.Mp == b.MaxMp) &&
+            dry == !events.Any(e => e.Type == CombatEventType.MpDrained), "dry bank drain");
+        Console.WriteLine($"PASS 03 {route} Y={b.Y:F1} MP={b.Mp} 2 waters, meters ordered, pause stable");
+    }
+
+    static void Gate(string route, int side, bool returnToCenter)
+    {
+        Begin("C3-04", route);
+        Until(48);
+        Check(b.Enemies[0].CurrentAttack?.id == "rift_flash" && !cues.ReplacesWarning(b.Enemies[0]) &&
+            Label("青闪 · 不可破") && !Label("汲能 · 可破") && Layers("water").Length == 0, "flash mislabelled");
+        Until(90, new CombatCommand(depth:side));
+        Until(115);
+        if (returnToCenter) Until(157, new CombatCommand(depth:-side));
+        Until(180);
+        Check(b.Enemies[0].CurrentAttack?.id == "rift_reflux" && Label("汲能 · 可破"), "missing long tell");
+        ComparePixels(1);
+        Pause();
+    }
+
+    public static void Run(CombatConfig config)
+    {
+        cues = new RiftCues(new GameObject("Root").transform);
+        b = new BattleSimulation(config);
+        Begin("C3-01");
+        Until(48);
+        ComparePixels(1);
+        var first = Layers("water").Single().sprite;
+        Until(195);
+        Check(first == Layers("water").Single().sprite, "danger shape changed during tell");
+        Until(260);
+        Check(b.Mp == 64 && b.Hp == 65 && !cues.ReplacesWarning(b.Enemies[0]) &&
+            events.Count(e => e.Type == CombatEventType.MpDrained) == 1, "01 resource/event");
+        Begin("C3-02");
+        Until(92);
+        Check(b.Enemies[1].IsWarning && b.Enemies[1].CurrentAttack?.id == "rift_hammer" &&
+            !cues.ReplacesWarning(b.Enemies[1]), "hammer should stay generic");
+        ComparePixels(1);
+        Until(106);
+        Until(107, new CombatCommand(horizontal:1,guard:true));
+        Until(245);
+        Check(b.Hp == 65 && b.Mp == 64 && events.Any(e => e.Type == CombatEventType.PerfectBlocked), "02 block/pulse");
+        Console.WriteLine("PASS 01/02 fixed mask, full hammer + independent water, block then HP/MP=65/64");
+        b = new BattleSimulation(config, true, new CombatBuild { maxHp=560, maxMp=279, attackScale=7.5f });
+        foreach (string route in new[]{"C3-A","C3-B"}) foreach (int dir in new[]{-1,1}) Banks(route, dir);
+        b = new BattleSimulation(config, true, new CombatBuild { maxHp=633, maxMp=305, attackScale=8.4f });
+        Begin("C3-04", "C3-A");
+        Until(48);
+        Until(49, new CombatCommand(@break:true));
+        Until(150);
+        Check(b.Mp == 305 && b.BreakCooldownMs == 0 && events.Any(e => e.Type == CombatEventType.BreakFailed) &&
+            !Label("破绽 · 追击"), "flash failure misreported");
+        Gate("C3-A", -1, true);
+        Until(181, new CombatCommand(@break:true));
+        Until(300);
+        Check(b.Mp == 280 && Label("破绽 · 追击") && events.Any(e => e.Type == CombatEventType.Interrupted &&
+            e.Detail == "rift_reflux") && Layers("water").Length == 0, "missing opening");
+        Pause();
+        Console.WriteLine("PASS 04 short flash S failed/refunded MP=305; long water S stagger MP=280; no stale tell");
+        foreach (string route in new[]{"C3-A","C3-B"}) foreach (int side in new[]{-1,1})
+        {
+            Gate(route, side, false);
+            Until(410);
+            bool dry = (route == "C3-A") == (side < 0);
+            Check(b.Hp == (dry ? 633 : 517) && b.Mp == (dry ? 305 : 235) &&
+                Layers("water").Length == 0 && !Label("破绽 · 追击"), "04 dry or recovery");
+            Console.WriteLine($"PASS 04 {route} Y={b.Y:F1} HP/MP={b.Hp}/{b.Mp}");
+        }
+        Gate("C3-B", 1, true);
+        var prior = b.Enemies[0];
+        var stale = Layers("water").Single().sprite;
+        b.RetryRoom();
+        tick = 0;
+        cues.Draw(b, true);
+        Check(stale.destroyed && stale.texture.destroyed && !cues.ReplacesWarning(prior) &&
+              Layers("water").Length == 0 && Top(Layers("bank").Single()) == 548, "retry stale");
+        Until(48);
+        Check(Label("青闪 · 不可破"), "retry flash");
+        Until(5000);
+        Check(b.Phase == BattlePhase.Defeated && !Component.Active<SpriteRenderer>().Any(), "defeat stale");
+        b.RetryRoom();
+        cues.Draw(b, false);
+        Check(Top(Layers("bank").Single()) == 548, "defeat retry");
+        Begin("C1-01");
+        Check(!Component.Active<TextMesh>().Any() && !Component.Active<SpriteRenderer>().Any(), "C1 stale");
+        cues.Clear();
+        cues.Clear();
+        Gate("C3-A", -1, false);
+        cues.Dispose();
+        cues.Dispose();
+        cues.Draw(b, false);
+        Check(!Object.Objects.Any(o => (o is Sprite || o is Texture2D || o is Font) && !o.destroyed) &&
+            !Component.Active<TextMesh>().Any() && !Component.Active<SpriteRenderer>().Any(), "native lifetime");
+        Console.WriteLine($"PASS retry/defeat/C1/Clear/Dispose, {samples} field pixel samples, 0 mask mismatches");
+    }
+}

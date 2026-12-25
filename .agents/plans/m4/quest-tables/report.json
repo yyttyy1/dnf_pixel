@@ -1,0 +1,243 @@
+{
+  "counts": {
+    "Config/Quest.csv": 40,
+    "Config/Reward.csv": 40,
+    "Planning/QuestSource.csv": 74,
+    "Planning/LegacyCredit.csv": 4
+  },
+  "xp": {
+    "scope": "merged XP and branch gates, not combat",
+    "upstream": {},
+    "routes": 384,
+    "noHidden": 24,
+    "requiredXP": 76433,
+    "optionalXP": 7120,
+    "nominalMax": 83553,
+    "preC3BossXP": [
+      36869,
+      36949,
+      38319,
+      38399
+    ],
+    "skyfallThreshold": 38906,
+    "standardAAA": [
+      {
+        "node": "C2-01",
+        "entry": 10,
+        "exit": 15,
+        "delta": 2580,
+        "cumulative": 4460
+      },
+      {
+        "node": "C2-02",
+        "entry": 15,
+        "exit": 20,
+        "delta": 2792,
+        "cumulative": 7252
+      },
+      {
+        "node": "C2-A",
+        "entry": 20,
+        "exit": 23,
+        "delta": 1783,
+        "cumulative": 9035
+      },
+      {
+        "node": "C2-03",
+        "entry": 23,
+        "exit": 30,
+        "delta": 4495,
+        "cumulative": 13530
+      },
+      {
+        "node": "C2-04",
+        "entry": 30,
+        "exit": 35,
+        "delta": 3513,
+        "cumulative": 17043
+      },
+      {
+        "node": "C3-01",
+        "entry": 35,
+        "exit": 40,
+        "delta": 3780,
+        "cumulative": 20823
+      },
+      {
+        "node": "C3-02",
+        "entry": 40,
+        "exit": 46,
+        "delta": 4911,
+        "cumulative": 25734
+      },
+      {
+        "node": "C3-A",
+        "entry": 46,
+        "exit": 50,
+        "delta": 3512,
+        "cumulative": 29246
+      },
+      {
+        "node": "C3-03",
+        "entry": 50,
+        "exit": 58,
+        "delta": 7623,
+        "cumulative": 36869
+      },
+      {
+        "node": "C3-04",
+        "entry": 58,
+        "exit": 65,
+        "delta": 7367,
+        "cumulative": 44236
+      },
+      {
+        "node": "C4-01",
+        "entry": 65,
+        "exit": 70,
+        "delta": 5681,
+        "cumulative": 49917
+      },
+      {
+        "node": "C4-02",
+        "entry": 70,
+        "exit": 76,
+        "delta": 7300,
+        "cumulative": 57217
+      },
+      {
+        "node": "C4-A",
+        "entry": 76,
+        "exit": 80,
+        "delta": 5171,
+        "cumulative": 62388
+      },
+      {
+        "node": "C4-03",
+        "entry": 80,
+        "exit": 84,
+        "delta": 5424,
+        "cumulative": 67812
+      },
+      {
+        "node": "C4-04",
+        "entry": 84,
+        "exit": 90,
+        "delta": 8621,
+        "cumulative": 76433
+      }
+    ]
+  },
+  "surveyByOwnedMask": {
+    "bridge": [
+      690,
+      570,
+      540,
+      420,
+      500,
+      380,
+      350,
+      230,
+      460,
+      340,
+      310,
+      190,
+      270,
+      150,
+      120,
+      0
+    ],
+    "clock": [
+      690,
+      570,
+      540,
+      420,
+      500,
+      380,
+      350,
+      230,
+      460,
+      340,
+      310,
+      190,
+      270,
+      150,
+      120,
+      0
+    ]
+  },
+  "chapterRejected": {
+    "wrongFirstClear": "c2_c03_clear: FirstClear link",
+    "extraRoll": "C4-04: regional optional pool",
+    "earlyRescue": "C3 hidden unreachable",
+    "secondChoiceKey": "C2 split entitlement",
+    "wrongStory": "bridge/3: trigger",
+    "hiddenRequired": "c4_h01_star: ledger policy",
+    "wrongPanel": "gate: not a world panel",
+    "fakeSurveyClear": "bridge: false clear or side effect"
+  },
+  "contentRejected": {
+    "emptyQuest": {
+      "severity": "error",
+      "code": "EMPTY",
+      "file": "Quest.csv",
+      "line": 1,
+      "field": "",
+      "message": "缺少表头或数据行"
+    },
+    "unknownHub": {
+      "severity": "error",
+      "code": "UNKNOWN",
+      "file": "Quest.csv",
+      "line": 2,
+      "field": "EntryId",
+      "message": "“unknown” 未定义于 WorldInteractable.csv"
+    },
+    "duplicateResult": {
+      "severity": "error",
+      "code": "DUPLICATE",
+      "file": "Quest.csv",
+      "line": 3,
+      "field": "ResultFlag",
+      "message": "claimedRewards:c1_c01_clear 与第 2 行重复"
+    },
+    "missingOutput": {
+      "severity": "error",
+      "code": "NO_REWARD",
+      "file": "Quest.csv",
+      "line": 2,
+      "field": "RewardId",
+      "message": "quest_c1_c01_clear 无完整有效的奖励包 “c1_c01_clear_lost”"
+    },
+    "orphan": {
+      "severity": "error",
+      "code": "UNKNOWN",
+      "file": "Reward.csv",
+      "line": 2,
+      "field": "RewardId",
+      "message": "“c1_c01_clear_lost” 未定义于 Quest.csv"
+    },
+    "zeroXp": {
+      "severity": "error",
+      "code": "POSITIVE",
+      "file": "Reward.csv",
+      "line": 2,
+      "field": "Quantity",
+      "message": "“0” 应为正整数"
+    },
+    "fakeItem": {
+      "severity": "error",
+      "code": "UNKNOWN",
+      "file": "Reward.csv",
+      "line": 2,
+      "field": "Entry",
+      "message": "“unknown” 未定义于 Item.csv"
+    }
+  },
+  "strictExit": 1,
+  "remaining": {
+    "FRAME_MISSING": 28
+  },
+  "sourceCount": 31,
+  "unchangedItemSources": true
+}

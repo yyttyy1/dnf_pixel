@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剑技 · 声画接线样例</title>
+<style>
+body{color:#e6f3fb;background:#0c161f;font:16px/1.6 system-ui;margin:5vh auto;padding:0 4vw;max-width:800px}
+h1{font-size:24px}p{color:#afc4d4}strong{color:#f2ce96}select{background:#25384a;color:inherit;font:inherit;border:1px solid #58758b;border-radius:5px;padding:6px}
+#stage{margin:16px auto 0}label{margin-right:10px}option{font-size:16px}
+#stage button{background:#1b3040;border:1px solid #30485c}#stage button:hover{filter:brightness(1.3)}
+</style>
+<h1>剑技 · 声画接线样例</h1>
+<label for="case">复验场景</label><select id="case">
+<option>嗜魂之手 · 空挥</option><option>嗜魂之手 · 注入命中</option>
+<option>大拔刀 · 四事件同刻</option><option>幻影剑舞 · 连续出刀</option><option>上挑 · 通用提示</option>
+</select>
+<div id="stage"></div><p><strong id="tag"></strong>　<span id="detail"></span></p>
+<p>切换后定格在检查点。按「重播」看整段，点击「声音」开启短音并重播。「特效」只控制画面。结果来自测试输入，未运行战斗判定。</p>
+<script src="fx.js"></script><script src="../motion-runtime/runtime.js"></script>
+<script src="../preview-bindings/bind.js"></script><script src="sample-data.js"></script>
+<script>
+const checked=SwordBindings(fixture.subset);
+const scenarios=[
+  ['ss_soul_grip',309,'没有命中记录，292 ms 不画释放碎光。'],
+  ['ss_soul_grip',309,'143 ms 注入 Hit，292 ms 才出现释放碎光。',[{ms:143,type:'Hit'}]],
+  ['ss_air_break_draw',846,'829 ms 远波、判定、声音和特效重合，出刀只响一次。'],
+  ['ss_phantom_sword_dance',897,'末刀在 880 ms。六次出刀使用同一音效名，按段号和事件序号分辨。'],
+  ['ss_uppercut',181,'没有显式音效或特效，164 ms 只补通用上挑提示。']
+];
+const choose=document.querySelector('select');
+let player;
+async function show(){
+  const [id,t,description,previewResults=[]]=scenarios[choose.selectedIndex];
+  player?.destroy();
+  const skill={...fixture.skills.find(s=>s.id===id),previewResults};
+  const active=player=checked.mount(document.querySelector('#stage'),{id,skill});
+  await active.ready;
+  if(player!==active)return;
+  player.seek(t);
+  document.querySelector('#tag').textContent=skill.name+' · '+t+' ms';
+  document.querySelector('#detail').textContent=description;
+}
+choose.onchange=show; show();
+</script></html>

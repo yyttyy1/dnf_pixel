@@ -1,0 +1,17 @@
+        internal void Overview(WorldDriver world)
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            var s=world.Visual;
+            var r=new Rect(160,90,960,540);
+            void Paint(int i) => GUI.DrawTexture(r,maps[i]);
+            Paint(0);
+            if(s.BridgeOpen) Paint(1);
+            Paint(s.ClockRinging ? 3 : 2);
+            if(s.GateLit) Paint(4);
+            if(s.AllLit) Paint(5);
+            if(s.InnOpen) Paint(6);
+            if(s.LamplighterRescued) Paint(7);
+            GUI.color=new Color32(22,29,42,91);
+            GUI.DrawTexture(r,Texture2D.whiteTexture);
+            GUI.color=Color.white;
+        }

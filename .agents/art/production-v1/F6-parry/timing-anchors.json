@@ -1,0 +1,72 @@
+{
+  "skillId": "swordsman_parry",
+  "name": "招架",
+  "frameSize": [
+    160,
+    128
+  ],
+  "pivot": [
+    42,
+    105
+  ],
+  "durationMs": 300,
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "segments": [
+    {
+      "id": "draw",
+      "atMs": 0,
+      "duration": 70,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "riposte",
+      "atMs": 70,
+      "duration": 100,
+      "carrier": "actor",
+      "cancelWindow": 0
+    },
+    {
+      "id": "recovery",
+      "atMs": 170,
+      "duration": 130,
+      "carrier": "actor",
+      "cancelWindow": 0
+    }
+  ],
+  "events": [
+    {
+      "at": 0.3,
+      "type": "hitbox",
+      "active": true,
+      "shape": "rect",
+      "size": [
+        84,
+        52
+      ],
+      "offset": [
+        38,
+        -29
+      ],
+      "damage": 16,
+      "hitstopMs": 45,
+      "activeMs": 100,
+      "wallMsIfAllHit": 100
+    }
+  ],
+  "hitstopTimeline": [
+    {
+      "event": 1,
+      "activeMs": 100,
+      "hitstopMs": 45,
+      "freezeStartMs": 100,
+      "freezeEndMs": 145,
+      "allHitWallMs": 100
+    }
+  ],
+  "allHitMs": 345,
+  "effectOnly": true,
+  "role": "back/front/hit effect layers; actor supplied by runtime"
+}

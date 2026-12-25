@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sword Soul Non-Awakening Skill Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["skillId", "name", "awakeningExcluded", "placeholder", "kind", "target", "facing", "segments", "events", "resourceHook", "sources", "limitations"],
+  "properties": {
+    "skillId": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "awakeningExcluded": {"const": true},
+    "placeholder": {"type": "boolean"},
+    "kind": {"enum": ["active", "passive", "buff", "summon"]},
+    "target": {"enum": ["direction", "enemy", "self", "ground"]},
+    "facing": {"enum": ["cursor", "target", "input"]},
+    "moveAllowed": {"type": "boolean"},
+    "interruptible": {"type": "boolean"},
+    "guard": {"type": "boolean"},
+    "cooldownSeconds": {"type": "number", "minimum": 0},
+    "mpCost": {"type": "number", "minimum": 0},
+    "charges": {"type": "integer", "minimum": 1},
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "id", "durationScale", "chain"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "id": {"type": "string", "minLength": 1},
+          "anim": {"type": "string"},
+          "durationScale": {"type": "number", "exclusiveMinimum": 0},
+          "carrier": {"type": "string"},
+          "chain": {"enum": ["next", "end"]},
+          "cancelWindowMs": {"type": "number", "minimum": 0}
+        }
+      },
+      "minItems": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["segmentIndex", "index", "at", "type", "active"],
+        "properties": {
+          "segmentIndex": {"type": "integer", "minimum": 1},
+          "index": {"type": "integer", "minimum": 1},
+          "at": {"type": "number", "minimum": 0, "maximum": 1},
+          "type": {"enum": ["hitbox", "vfx", "sfx", "lunge", "invuln", "projectile"]},
+          "shape": {"enum": ["rect", "circle"]},
+          "sizeW": {"type": "number", "exclusiveMinimum": 0},
+          "sizeH": {"type": "number", "exclusiveMinimum": 0},
+          "offsetX": {"type": "number"},
+          "offsetY": {"type": "number"},
+          "damage": {"type": "number", "minimum": 0},
+          "hitstopMs": {"type": "number", "minimum": 0},
+          "active": {"type": "boolean"},
+          "ref": {"type": "string"}
+        }
+      }
+    },
+    "resourceHook": {"type": "string", "minLength": 1},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

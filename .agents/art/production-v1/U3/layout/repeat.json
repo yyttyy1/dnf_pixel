@@ -1,0 +1,214 @@
+{
+  "id": "repeat",
+  "title": "重返 · 无新增",
+  "preview": "preview/repeat.png",
+  "layers": {
+    "base": "layers/base-0831b1a9a64b.png",
+    "border": "layers/border-252da09735ab.png",
+    "state": "layers/state-eec1d395af22.png",
+    "icons": "layers/icons-fa21bbec79ef.png"
+  },
+  "nineSlice": [
+    [
+      "panel",
+      228,
+      136,
+      824,
+      448
+    ],
+    [
+      "well",
+      256,
+      260,
+      768,
+      188
+    ]
+  ],
+  "icons": [],
+  "targets": {
+    "settings": {
+      "hit": [
+        256,
+        512,
+        424,
+        556
+      ],
+      "units": [
+        256,
+        512,
+        168,
+        44
+      ],
+      "state": "normal",
+      "enabled": true
+    },
+    "return": {
+      "hit": [
+        748,
+        512,
+        1024,
+        556
+      ],
+      "units": [
+        748,
+        512,
+        276,
+        44
+      ],
+      "state": "focus",
+      "enabled": true
+    }
+  },
+  "type": [
+    {
+      "text": "再次通关",
+      "box": [
+        320,
+        164,
+        656,
+        208
+      ],
+      "ink": [
+        320,
+        170,
+        448,
+        202
+      ],
+      "units": [
+        320,
+        164,
+        336,
+        44
+      ],
+      "type": "title",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "第 3 层    /    守门人深处",
+      "box": [
+        660,
+        164,
+        1024,
+        208
+      ],
+      "ink": [
+        829,
+        176,
+        1024,
+        195
+      ],
+      "units": [
+        660,
+        164,
+        364,
+        44
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "该层首通奖励已经领取",
+      "box": [
+        288,
+        304,
+        992,
+        348
+      ],
+      "ink": [
+        530,
+        315,
+        750,
+        338
+      ],
+      "units": [
+        288,
+        304,
+        704,
+        44
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "本次没有新增经验、材料或装备。",
+      "box": [
+        288,
+        364,
+        992,
+        396
+      ],
+      "ink": [
+        505,
+        370,
+        775,
+        389
+      ],
+      "units": [
+        288,
+        364,
+        704,
+        32
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        276,
+        512,
+        404,
+        556
+      ],
+      "ink": [
+        304,
+        525,
+        376,
+        543
+      ],
+      "units": [
+        276,
+        512,
+        128,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "保存并返回城镇",
+      "box": [
+        768,
+        512,
+        1004,
+        556
+      ],
+      "ink": [
+        823,
+        525,
+        949,
+        543
+      ],
+      "units": [
+        768,
+        512,
+        236,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    }
+  ]
+}

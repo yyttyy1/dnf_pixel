@@ -1,0 +1,47 @@
+t_ms,hold_ms,frame,a_ms,phase,v05_cel_ms,v05_event,kind
+0,20,../frames/000.png,0,enter,0,left load,reference
+20,20,../frames/030.png,30,enter,32,,redraw
+40,20,../frames/060.png,60,enter,56,,redraw
+60,20,../frames/090.png,90,enter,80,coil,redraw
+80,20,../frames/120.png,120,enter,104,,redraw
+100,20,../frames/150.png,150,enter,104,,insert
+120,20,../frames/180.png,180,enter,104,,insert
+140,20,../frames/210.png,210,enter,104,,insert
+160,20,../frames/250.png,250,enter,104,,insert
+180,20,../frames/290.png,290,enter,104,,insert
+200,100,../frames/330.png,330,compress,104,,insert
+300,60,../frames/380.png,380,compress,104,,insert
+360,50,../frames/430.png,430,compress,104,,insert
+410,170,../frames/470.png,470,lock,104,,insert
+580,8,../frames/500.png,500,strike,104,,insert
+588,17,../frames/508.png,508,strike,128,,redraw
+605,15,../frames/525.png,525,strike,145,set,redraw
+620,16,../frames/540.png,540,strike,160,,redraw
+636,14,../frames/556.png,556,strike,176,drive,redraw
+650,10,../frames/570.png,570,strike,190,turn,reference
+660,5,../frames/580.png,580,strike,200,,reference
+665,5,../frames/585.png,585,strike,205,,reference
+670,5,../frames/590.png,590,strike,210,,reference
+675,5,../frames/595.png,595,strike,215,,reference
+680,5,../frames/600.png,600,strike,220,draw,reference
+685,10,../frames/605.png,605,strike,225,,reference
+695,14,../frames/615.png,615,strike,235,,reference
+709,11,../frames/629.png,629,carry,249,hit,reference
+720,10,../frames/640.png,640,carry,260,,reference
+730,15,../frames/650.png,650,carry,270,carry,reference
+745,15,../frames/665.png,665,carry,285,pass,reference
+760,15,../frames/680.png,680,carry,300,,reference
+775,13,../frames/695.png,695,carry,315,follow through,reference
+788,12,../frames/708.png,708,carry,328,carry grip,reference
+800,10,../frames/720.png,720,carry,340,turn,reference
+810,6,../frames/730.png,730,carry,350,,reference
+816,6,../frames/736.png,736,carry,356,,reference
+822,6,../frames/742.png,742,carry,362,foreshortening,reference
+828,5,../frames/748.png,748,carry,368,,reference
+833,19,../frames/753.png,753,settle,373,brake,reference
+852,28,../frames/772.png,772,settle,392,,reference
+880,28,../frames/800.png,800,settle,420,right hip,reference
+908,24,../frames/828.png,828,settle,448,,reference
+932,18,../frames/852.png,852,settle,472,,reference
+950,30,../frames/870.png,870,settle,490,settle,reference
+980,0,../frames/900.png,900,exit,520,stop,reference

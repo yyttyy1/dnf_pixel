@@ -1,0 +1,144 @@
+{
+  "status": "blockers_found",
+  "root": "D:\\dnf",
+  "summary": {
+    "checks": 22,
+    "passed": 14,
+    "blockers": 1,
+    "dependencies": 7
+  },
+  "findings": [
+    {
+      "code": "growth.levels_contiguous",
+      "severity": "blocker",
+      "ok": true,
+      "message": "成长草案应连续覆盖 Lv.1–90。"
+    },
+    {
+      "code": "growth.ids_unique",
+      "severity": "blocker",
+      "ok": true,
+      "message": "成长草案 Id 必须唯一。"
+    },
+    {
+      "code": "growth.ids_match_levels",
+      "severity": "blocker",
+      "ok": true,
+      "message": "成长草案 Id 必须与等级对应。"
+    },
+    {
+      "code": "growth.cap_cost_zero",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.90 终点 ExpToNext 必须为 0。"
+    },
+    {
+      "code": "growth.total_xp",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.1→90 累计升级经验应为 76,433；实际 76,433。"
+    },
+    {
+      "code": "growth.lv10_budget",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.1→10 门槛应为 1,880 XP；实际 1,880。"
+    },
+    {
+      "code": "growth.m2_rows_preserved",
+      "severity": "blocker",
+      "ok": true,
+      "message": "候选 Lv.1–9 应与正式 M2 成长表逐字段一致。"
+    },
+    {
+      "code": "growth.lv10_cap_change",
+      "severity": "dependency",
+      "ok": false,
+      "message": "Lv.10 从当前封顶行 ExpToNext=0 改为候选 500；必须同步升级上限语义和回归测试。"
+    },
+    {
+      "code": "growth.skill_refs_exist",
+      "severity": "dependency",
+      "ok": false,
+      "message": "草案技能引用必须先在正式 Skill/Animation/Segment/Event 配置中建立；缺少：swordsman_edge_storm, swordsman_parry, swordsman_skyfall, swordsman_whirlwind"
+    },
+    {
+      "code": "ledger.ids_unique",
+      "severity": "blocker",
+      "ok": true,
+      "message": "经验台账 RewardId 必须唯一。"
+    },
+    {
+      "code": "ledger.once_only",
+      "severity": "blocker",
+      "ok": true,
+      "message": "本提案所有 XP 奖励都应为一次性，不能靠重复刷房补足。"
+    },
+    {
+      "code": "ledger.values_valid",
+      "severity": "blocker",
+      "ok": true,
+      "message": "经验台账的 XP 必须非负，Required 必须为 0/1。"
+    },
+    {
+      "code": "ledger.matches_lv10_budget",
+      "severity": "blocker",
+      "ok": true,
+      "message": "必经奖励应与 Lv.10 门槛相等；台账 1,880 XP，成长门槛 1,880 XP。"
+    },
+    {
+      "code": "ledger.hidden_separate",
+      "severity": "dependency",
+      "ok": true,
+      "message": "隐藏奖励须独立于主线预算；当前可选奖励合计 80 XP（目标 80）。"
+    },
+    {
+      "code": "chapter.encounter_xp_matches_ledger",
+      "severity": "blocker",
+      "ok": false,
+      "message": "章節遭遇摘要與機器可讀台賬存在數值漂移。；C1-02: 遭遇表寫 首通XP90+ash_wood+scout池，台賬對應 120 XP；C1-03: 遭遇表寫 首通XP120+材料补缺+前节点装备补缺，台賬對應 190 XP；C1-04: 遭遇表寫 首通XP180-240+gate_shard+终局池，台賬對應 280 XP"
+    },
+    {
+      "code": "chapter.enemy_refs_exist",
+      "severity": "blocker",
+      "ok": true,
+      "message": "遭遇引用必须使用当前敌人 ID；未知引用：无。"
+    },
+    {
+      "code": "routes.shortcuts_exist",
+      "severity": "dependency",
+      "ok": true,
+      "message": "M3 现有修桥直达和修钟敲铃路线应继续受测。"
+    },
+    {
+      "code": "routes.skipped_rewards_reachable",
+      "severity": "dependency",
+      "ok": false,
+      "message": "桥/钟路线直接进入同一首领房，会跳过 C1-02/C1-03；当前提案没有可执行的路线前置委托发放/领取接口，需保证必经 XP 可达且不能要求重刷跳过节点。"
+    },
+    {
+      "code": "runtime.chapter_graph",
+      "severity": "dependency",
+      "ok": false,
+      "message": "当前 DungeonRoom.csv 仅表示连续 1–3 层，AdventureSession/GrantRoomClear 也按三层与 floor:<n> 结算；接入章节节点图、支线和稳定 RewardId 前需扩展数据/API。"
+    },
+    {
+      "code": "runtime.quest_claim_api",
+      "severity": "dependency",
+      "ok": false,
+      "message": "现有 ProgressionService 有 floor 首通 claim 和 processed request 幂等，但没有通用 story/quest RewardId claim API；必须把 XP、物品、claim 和请求号放入同一原子事务。"
+    },
+    {
+      "code": "runtime.hidden_xp_atomic",
+      "severity": "dependency",
+      "ok": false,
+      "message": "WorldService.DiscoverHiddenEvent 当前原子写入世界状态/已领标记，但没有 XP 奖励；隐藏经验必须并入同一原子结算，不能分两次写档。"
+    },
+    {
+      "code": "runtime.level_cap",
+      "severity": "dependency",
+      "ok": false,
+      "message": "ProgressionService.AddExperience 当前 while 条件限制 level < 10，且 level>=10 时清零经验；只换成长 CSV 不能实际升级到 Lv.90。"
+    }
+  ]
+}

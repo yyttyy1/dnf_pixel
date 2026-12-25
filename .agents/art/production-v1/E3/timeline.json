@@ -1,0 +1,8474 @@
+{
+  "size": [
+    256,
+    224
+  ],
+  "ppu": 32,
+  "orientation": "left",
+  "units": "px, top-left; origin & foot y exclusive",
+  "shadow": "shadow.png",
+  "clips": {
+    "p1_idle": [
+      {
+        "clip": "p1_idle",
+        "segment": "loop",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 170,
+        "file": "frames/p1_idle/loop_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_idle",
+        "segment": "loop",
+        "index": 1,
+        "clip_ms": 170,
+        "segment_ms": 170,
+        "hold_ms": 130,
+        "file": "frames/p1_idle/loop_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          71,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          116
+        ],
+        "grip": [
+          82,
+          153
+        ],
+        "tip": [
+          79,
+          201
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_idle",
+        "segment": "loop",
+        "index": 2,
+        "clip_ms": 300,
+        "segment_ms": 300,
+        "hold_ms": 100,
+        "file": "frames/p1_idle/loop_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          70,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          115
+        ],
+        "grip": [
+          82,
+          152
+        ],
+        "tip": [
+          79,
+          200
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_idle",
+        "segment": "loop",
+        "index": 3,
+        "clip_ms": 400,
+        "segment_ms": 400,
+        "hold_ms": 170,
+        "file": "frames/p1_idle/loop_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          69,
+          212,
+          212
+        ],
+        "eye": [
+          117,
+          114
+        ],
+        "grip": [
+          82,
+          151
+        ],
+        "tip": [
+          79,
+          199
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_idle",
+        "segment": "loop",
+        "index": 4,
+        "clip_ms": 570,
+        "segment_ms": 570,
+        "hold_ms": 130,
+        "file": "frames/p1_idle/loop_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          70,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          115
+        ],
+        "grip": [
+          82,
+          152
+        ],
+        "tip": [
+          79,
+          200
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_idle",
+        "segment": "loop",
+        "index": 5,
+        "clip_ms": 700,
+        "segment_ms": 700,
+        "hold_ms": 100,
+        "file": "frames/p1_idle/loop_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          71,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          116
+        ],
+        "grip": [
+          82,
+          153
+        ],
+        "tip": [
+          79,
+          201
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p1_move": [
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          105,
+          212
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 1,
+        "clip_ms": 100,
+        "segment_ms": 100,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          70,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          115
+        ],
+        "grip": [
+          82,
+          152
+        ],
+        "tip": [
+          79,
+          200
+        ],
+        "front": [
+          114,
+          212
+        ],
+        "rear": [
+          142,
+          204
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 2,
+        "clip_ms": 200,
+        "segment_ms": 200,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          68,
+          213,
+          212
+        ],
+        "eye": [
+          117,
+          113
+        ],
+        "grip": [
+          82,
+          150
+        ],
+        "tip": [
+          79,
+          198
+        ],
+        "front": [
+          124,
+          212
+        ],
+        "rear": [
+          132,
+          201
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 3,
+        "clip_ms": 300,
+        "segment_ms": 300,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          70,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          115
+        ],
+        "grip": [
+          82,
+          152
+        ],
+        "tip": [
+          79,
+          200
+        ],
+        "front": [
+          134,
+          212
+        ],
+        "rear": [
+          122,
+          204
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 4,
+        "clip_ms": 400,
+        "segment_ms": 400,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          143,
+          212
+        ],
+        "rear": [
+          113,
+          212
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 5,
+        "clip_ms": 500,
+        "segment_ms": 500,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          70,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          115
+        ],
+        "grip": [
+          82,
+          152
+        ],
+        "tip": [
+          79,
+          200
+        ],
+        "front": [
+          134,
+          204
+        ],
+        "rear": [
+          122,
+          212
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 6,
+        "clip_ms": 600,
+        "segment_ms": 600,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          68,
+          213,
+          212
+        ],
+        "eye": [
+          117,
+          113
+        ],
+        "grip": [
+          82,
+          150
+        ],
+        "tip": [
+          79,
+          198
+        ],
+        "front": [
+          124,
+          201
+        ],
+        "rear": [
+          132,
+          212
+        ]
+      },
+      {
+        "clip": "p1_move",
+        "segment": "loop",
+        "index": 7,
+        "clip_ms": 700,
+        "segment_ms": 700,
+        "hold_ms": 100,
+        "file": "frames/p1_move/loop_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          70,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          115
+        ],
+        "grip": [
+          82,
+          152
+        ],
+        "tip": [
+          79,
+          200
+        ],
+        "front": [
+          114,
+          204
+        ],
+        "rear": [
+          142,
+          212
+        ]
+      }
+    ],
+    "p1_hurt": [
+      {
+        "clip": "p1_hurt",
+        "segment": "flash",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 50,
+        "file": "frames/p1_hurt/flash_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          59,
+          73,
+          222,
+          212
+        ],
+        "eye": [
+          124,
+          117
+        ],
+        "grip": [
+          90,
+          151
+        ],
+        "tip": [
+          95,
+          199
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_hurt",
+        "segment": "flash",
+        "index": 1,
+        "clip_ms": 50,
+        "segment_ms": 50,
+        "hold_ms": 60,
+        "file": "frames/p1_hurt/flash_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          57,
+          73,
+          219,
+          212
+        ],
+        "eye": [
+          122,
+          117
+        ],
+        "grip": [
+          88,
+          152
+        ],
+        "tip": [
+          90,
+          200
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_hurt",
+        "segment": "flash",
+        "index": 2,
+        "clip_ms": 110,
+        "segment_ms": 110,
+        "hold_ms": 90,
+        "file": "frames/p1_hurt/flash_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          54,
+          72,
+          214,
+          212
+        ],
+        "eye": [
+          119,
+          117
+        ],
+        "grip": [
+          84,
+          153
+        ],
+        "tip": [
+          83,
+          201
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p1_hurt",
+        "segment": "flash",
+        "index": 3,
+        "clip_ms": 200,
+        "segment_ms": 200,
+        "hold_ms": 120,
+        "file": "frames/p1_hurt/flash_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p1_break": [
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 80,
+        "file": "frames/p1_break/stagger_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 1,
+        "clip_ms": 80,
+        "segment_ms": 80,
+        "hold_ms": 80,
+        "file": "frames/p1_break/stagger_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          81,
+          228,
+          212
+        ],
+        "eye": [
+          132,
+          123
+        ],
+        "grip": [
+          89,
+          153
+        ],
+        "tip": [
+          60,
+          192
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 2,
+        "clip_ms": 160,
+        "segment_ms": 160,
+        "hold_ms": 110,
+        "file": "frames/p1_break/stagger_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          85,
+          226,
+          212
+        ],
+        "eye": [
+          129,
+          128
+        ],
+        "grip": [
+          91,
+          160
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 3,
+        "clip_ms": 270,
+        "segment_ms": 270,
+        "hold_ms": 120,
+        "file": "frames/p1_break/stagger_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 4,
+        "clip_ms": 390,
+        "segment_ms": 390,
+        "hold_ms": 240,
+        "file": "frames/p1_break/stagger_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 5,
+        "clip_ms": 630,
+        "segment_ms": 630,
+        "hold_ms": 120,
+        "file": "frames/p1_break/stagger_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          84,
+          221,
+          212
+        ],
+        "eye": [
+          125,
+          128
+        ],
+        "grip": [
+          90,
+          161
+        ],
+        "tip": [
+          61,
+          199
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 6,
+        "clip_ms": 750,
+        "segment_ms": 750,
+        "hold_ms": 90,
+        "file": "frames/p1_break/stagger_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          54,
+          77,
+          214,
+          212
+        ],
+        "eye": [
+          119,
+          122
+        ],
+        "grip": [
+          85,
+          157
+        ],
+        "tip": [
+          71,
+          203
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p1_break",
+        "segment": "stagger",
+        "index": 7,
+        "clip_ms": 840,
+        "segment_ms": 840,
+        "hold_ms": 60,
+        "file": "frames/p1_break/stagger_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p1_bell": [
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 80,
+        "file": "frames/p1_bell/stagger_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 1,
+        "clip_ms": 80,
+        "segment_ms": 80,
+        "hold_ms": 80,
+        "file": "frames/p1_bell/stagger_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          81,
+          228,
+          212
+        ],
+        "eye": [
+          132,
+          123
+        ],
+        "grip": [
+          89,
+          153
+        ],
+        "tip": [
+          60,
+          192
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 2,
+        "clip_ms": 160,
+        "segment_ms": 160,
+        "hold_ms": 110,
+        "file": "frames/p1_bell/stagger_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          85,
+          226,
+          212
+        ],
+        "eye": [
+          129,
+          128
+        ],
+        "grip": [
+          91,
+          160
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 3,
+        "clip_ms": 270,
+        "segment_ms": 270,
+        "hold_ms": 120,
+        "file": "frames/p1_bell/stagger_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 4,
+        "clip_ms": 390,
+        "segment_ms": 390,
+        "hold_ms": 180,
+        "file": "frames/p1_bell/stagger_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 5,
+        "clip_ms": 570,
+        "segment_ms": 570,
+        "hold_ms": 180,
+        "file": "frames/p1_bell/stagger_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          85,
+          224,
+          212
+        ],
+        "eye": [
+          127,
+          129
+        ],
+        "grip": [
+          92,
+          161
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 6,
+        "clip_ms": 750,
+        "segment_ms": 750,
+        "hold_ms": 180,
+        "file": "frames/p1_bell/stagger_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 7,
+        "clip_ms": 930,
+        "segment_ms": 930,
+        "hold_ms": 180,
+        "file": "frames/p1_bell/stagger_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          85,
+          224,
+          212
+        ],
+        "eye": [
+          127,
+          129
+        ],
+        "grip": [
+          92,
+          161
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 8,
+        "clip_ms": 1110,
+        "segment_ms": 1110,
+        "hold_ms": 180,
+        "file": "frames/p1_bell/stagger_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          86,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          130
+        ],
+        "grip": [
+          92,
+          162
+        ],
+        "tip": [
+          58,
+          196
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 9,
+        "clip_ms": 1290,
+        "segment_ms": 1290,
+        "hold_ms": 180,
+        "file": "frames/p1_bell/stagger_09.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 10,
+        "clip_ms": 1470,
+        "segment_ms": 1470,
+        "hold_ms": 60,
+        "file": "frames/p1_bell/stagger_10.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 11,
+        "clip_ms": 1530,
+        "segment_ms": 1530,
+        "hold_ms": 120,
+        "file": "frames/p1_bell/stagger_11.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          84,
+          221,
+          212
+        ],
+        "eye": [
+          125,
+          128
+        ],
+        "grip": [
+          90,
+          161
+        ],
+        "tip": [
+          61,
+          199
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 12,
+        "clip_ms": 1650,
+        "segment_ms": 1650,
+        "hold_ms": 90,
+        "file": "frames/p1_bell/stagger_12.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          54,
+          77,
+          214,
+          212
+        ],
+        "eye": [
+          119,
+          122
+        ],
+        "grip": [
+          85,
+          157
+        ],
+        "tip": [
+          71,
+          203
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p1_bell",
+        "segment": "stagger",
+        "index": 13,
+        "clip_ms": 1740,
+        "segment_ms": 1740,
+        "hold_ms": 60,
+        "file": "frames/p1_bell/stagger_13.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p1_death": [
+      {
+        "clip": "p1_death",
+        "segment": "candidate",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 70,
+        "file": "frames/p1_death/candidate_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_death",
+        "segment": "candidate",
+        "index": 1,
+        "clip_ms": 70,
+        "segment_ms": 70,
+        "hold_ms": 80,
+        "file": "frames/p1_death/candidate_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          84,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          122
+        ],
+        "grip": [
+          92,
+          154
+        ],
+        "tip": [
+          59,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p1_death",
+        "segment": "candidate",
+        "index": 2,
+        "clip_ms": 150,
+        "segment_ms": 150,
+        "hold_ms": 100,
+        "file": "frames/p1_death/candidate_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          95,
+          231,
+          212
+        ],
+        "eye": [
+          133,
+          129
+        ],
+        "grip": [
+          101,
+          167
+        ],
+        "tip": [
+          57,
+          185
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p1_death",
+        "segment": "candidate",
+        "index": 3,
+        "clip_ms": 250,
+        "segment_ms": 250,
+        "hold_ms": 110,
+        "file": "frames/p1_death/candidate_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          58,
+          104,
+          231,
+          212
+        ],
+        "eye": [
+          133,
+          133
+        ],
+        "grip": [
+          107,
+          178
+        ],
+        "tip": [
+          59,
+          182
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p1_death",
+        "segment": "candidate",
+        "index": 4,
+        "clip_ms": 360,
+        "segment_ms": 360,
+        "hold_ms": 240,
+        "file": "frames/p1_death/candidate_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          61,
+          107,
+          231,
+          212
+        ],
+        "eye": [
+          133,
+          136
+        ],
+        "grip": [
+          110,
+          182
+        ],
+        "tip": [
+          62,
+          179
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p1_gate_charge": [
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 100,
+        "file": "frames/p1_gate_charge/warning_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          53,
+          74,
+          212,
+          212
+        ],
+        "eye": [
+          119,
+          119
+        ],
+        "grip": [
+          83,
+          155
+        ],
+        "tip": [
+          78,
+          203
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 1,
+        "clip_ms": 100,
+        "segment_ms": 100,
+        "hold_ms": 120,
+        "file": "frames/p1_gate_charge/warning_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          77,
+          214,
+          212
+        ],
+        "eye": [
+          121,
+          122
+        ],
+        "grip": [
+          86,
+          157
+        ],
+        "tip": [
+          80,
+          205
+        ],
+        "front": [
+          107,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 2,
+        "clip_ms": 220,
+        "segment_ms": 220,
+        "hold_ms": 120,
+        "file": "frames/p1_gate_charge/warning_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          58,
+          81,
+          218,
+          212
+        ],
+        "eye": [
+          126,
+          126
+        ],
+        "grip": [
+          89,
+          159
+        ],
+        "tip": [
+          80,
+          206
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 3,
+        "clip_ms": 340,
+        "segment_ms": 340,
+        "hold_ms": 180,
+        "file": "frames/p1_gate_charge/warning_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          59,
+          83,
+          220,
+          212
+        ],
+        "eye": [
+          129,
+          128
+        ],
+        "grip": [
+          90,
+          160
+        ],
+        "tip": [
+          80,
+          207
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 4,
+        "clip_ms": 520,
+        "segment_ms": 520,
+        "hold_ms": 170,
+        "file": "frames/p1_gate_charge/warning_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          59,
+          83,
+          220,
+          212
+        ],
+        "eye": [
+          129,
+          128
+        ],
+        "grip": [
+          90,
+          160
+        ],
+        "tip": [
+          80,
+          207
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 5,
+        "clip_ms": 690,
+        "segment_ms": 690,
+        "hold_ms": 80,
+        "file": "frames/p1_gate_charge/warning_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          53,
+          83,
+          217,
+          212
+        ],
+        "eye": [
+          122,
+          129
+        ],
+        "grip": [
+          84,
+          158
+        ],
+        "tip": [
+          74,
+          205
+        ],
+        "front": [
+          103,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "warning",
+        "index": 6,
+        "clip_ms": 770,
+        "segment_ms": 770,
+        "hold_ms": 50,
+        "file": "frames/p1_gate_charge/warning_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          43,
+          82,
+          210,
+          212
+        ],
+        "eye": [
+          112,
+          128
+        ],
+        "grip": [
+          74,
+          156
+        ],
+        "tip": [
+          63,
+          203
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 0,
+        "clip_ms": 820,
+        "segment_ms": 0,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          81,
+          199,
+          212
+        ],
+        "eye": [
+          98,
+          127
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          89,
+          212
+        ],
+        "rear": [
+          167,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 1,
+        "clip_ms": 860,
+        "segment_ms": 40,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          77,
+          196,
+          212
+        ],
+        "eye": [
+          98,
+          123
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          111,
+          212
+        ],
+        "rear": [
+          145,
+          199
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 2,
+        "clip_ms": 900,
+        "segment_ms": 80,
+        "hold_ms": 45,
+        "file": "frames/p1_gate_charge/active_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          78,
+          197,
+          212
+        ],
+        "eye": [
+          98,
+          124
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          134,
+          212
+        ],
+        "rear": [
+          122,
+          198
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 3,
+        "clip_ms": 945,
+        "segment_ms": 125,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          81,
+          197,
+          212
+        ],
+        "eye": [
+          98,
+          127
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          159,
+          212
+        ],
+        "rear": [
+          97,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 4,
+        "clip_ms": 985,
+        "segment_ms": 165,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          77,
+          196,
+          212
+        ],
+        "eye": [
+          98,
+          123
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          137,
+          199
+        ],
+        "rear": [
+          119,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 5,
+        "clip_ms": 1025,
+        "segment_ms": 205,
+        "hold_ms": 45,
+        "file": "frames/p1_gate_charge/active_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          78,
+          197,
+          212
+        ],
+        "eye": [
+          98,
+          124
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          114,
+          198
+        ],
+        "rear": [
+          142,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 6,
+        "clip_ms": 1070,
+        "segment_ms": 250,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          81,
+          199,
+          212
+        ],
+        "eye": [
+          98,
+          127
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          89,
+          212
+        ],
+        "rear": [
+          167,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 7,
+        "clip_ms": 1110,
+        "segment_ms": 290,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          77,
+          196,
+          212
+        ],
+        "eye": [
+          98,
+          123
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          111,
+          212
+        ],
+        "rear": [
+          145,
+          199
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 8,
+        "clip_ms": 1150,
+        "segment_ms": 330,
+        "hold_ms": 45,
+        "file": "frames/p1_gate_charge/active_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          78,
+          197,
+          212
+        ],
+        "eye": [
+          98,
+          124
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          134,
+          212
+        ],
+        "rear": [
+          122,
+          198
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 9,
+        "clip_ms": 1195,
+        "segment_ms": 375,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_09.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          81,
+          197,
+          212
+        ],
+        "eye": [
+          98,
+          127
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          159,
+          212
+        ],
+        "rear": [
+          97,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 10,
+        "clip_ms": 1235,
+        "segment_ms": 415,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_charge/active_10.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          77,
+          196,
+          212
+        ],
+        "eye": [
+          98,
+          123
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          137,
+          199
+        ],
+        "rear": [
+          119,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "active",
+        "index": 11,
+        "clip_ms": 1275,
+        "segment_ms": 455,
+        "hold_ms": 45,
+        "file": "frames/p1_gate_charge/active_11.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          78,
+          197,
+          212
+        ],
+        "eye": [
+          98,
+          124
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          114,
+          198
+        ],
+        "rear": [
+          142,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "recovery",
+        "index": 0,
+        "clip_ms": 1320,
+        "segment_ms": 0,
+        "hold_ms": 90,
+        "file": "frames/p1_gate_charge/recovery_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          81,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          127
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "recovery",
+        "index": 1,
+        "clip_ms": 1410,
+        "segment_ms": 90,
+        "hold_ms": 130,
+        "file": "frames/p1_gate_charge/recovery_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          31,
+          80,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          126
+        ],
+        "grip": [
+          62,
+          152
+        ],
+        "tip": [
+          52,
+          199
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "recovery",
+        "index": 2,
+        "clip_ms": 1540,
+        "segment_ms": 220,
+        "hold_ms": 180,
+        "file": "frames/p1_gate_charge/recovery_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          34,
+          79,
+          206,
+          212
+        ],
+        "eye": [
+          109,
+          125
+        ],
+        "grip": [
+          65,
+          152
+        ],
+        "tip": [
+          55,
+          199
+        ],
+        "front": [
+          101,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "recovery",
+        "index": 3,
+        "clip_ms": 1720,
+        "segment_ms": 400,
+        "hold_ms": 200,
+        "file": "frames/p1_gate_charge/recovery_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          42,
+          76,
+          210,
+          212
+        ],
+        "eye": [
+          113,
+          121
+        ],
+        "grip": [
+          72,
+          153
+        ],
+        "tip": [
+          65,
+          201
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "recovery",
+        "index": 4,
+        "clip_ms": 1920,
+        "segment_ms": 600,
+        "hold_ms": 200,
+        "file": "frames/p1_gate_charge/recovery_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          50,
+          73,
+          211,
+          212
+        ],
+        "eye": [
+          117,
+          118
+        ],
+        "grip": [
+          80,
+          154
+        ],
+        "tip": [
+          76,
+          202
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_charge",
+        "segment": "recovery",
+        "index": 5,
+        "clip_ms": 2120,
+        "segment_ms": 800,
+        "hold_ms": 150,
+        "file": "frames/p1_gate_charge/recovery_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p1_gate_slam": [
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 60,
+        "file": "frames/p1_gate_slam/warning_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          43,
+          74,
+          210,
+          212
+        ],
+        "eye": [
+          115,
+          119
+        ],
+        "grip": [
+          74,
+          134
+        ],
+        "tip": [
+          60,
+          180
+        ],
+        "front": [
+          107,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 1,
+        "clip_ms": 60,
+        "segment_ms": 60,
+        "hold_ms": 70,
+        "file": "frames/p1_gate_slam/warning_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          60,
+          210,
+          212
+        ],
+        "eye": [
+          113,
+          122
+        ],
+        "grip": [
+          63,
+          106
+        ],
+        "tip": [
+          36,
+          146
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 2,
+        "clip_ms": 130,
+        "segment_ms": 130,
+        "hold_ms": 60,
+        "file": "frames/p1_gate_slam/warning_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          38,
+          30,
+          218,
+          212
+        ],
+        "eye": [
+          120,
+          115
+        ],
+        "grip": [
+          83,
+          68
+        ],
+        "tip": [
+          39,
+          88
+        ],
+        "front": [
+          103,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 3,
+        "clip_ms": 190,
+        "segment_ms": 190,
+        "hold_ms": 180,
+        "file": "frames/p1_gate_slam/warning_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          48,
+          10,
+          224,
+          212
+        ],
+        "eye": [
+          127,
+          110
+        ],
+        "grip": [
+          97,
+          41
+        ],
+        "tip": [
+          49,
+          41
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 4,
+        "clip_ms": 370,
+        "segment_ms": 370,
+        "hold_ms": 60,
+        "file": "frames/p1_gate_slam/warning_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          46,
+          16,
+          223,
+          212
+        ],
+        "eye": [
+          126,
+          111
+        ],
+        "grip": [
+          95,
+          47
+        ],
+        "tip": [
+          47,
+          51
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 5,
+        "clip_ms": 430,
+        "segment_ms": 430,
+        "hold_ms": 50,
+        "file": "frames/p1_gate_slam/warning_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          44,
+          45,
+          215,
+          212
+        ],
+        "eye": [
+          119,
+          120
+        ],
+        "grip": [
+          86,
+          84
+        ],
+        "tip": [
+          45,
+          108
+        ],
+        "front": [
+          101,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "warning",
+        "index": 6,
+        "clip_ms": 480,
+        "segment_ms": 480,
+        "hold_ms": 40,
+        "file": "frames/p1_gate_slam/warning_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          42,
+          83,
+          207,
+          212
+        ],
+        "eye": [
+          110,
+          131
+        ],
+        "grip": [
+          74,
+          131
+        ],
+        "tip": [
+          53,
+          174
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "active",
+        "index": 0,
+        "clip_ms": 520,
+        "segment_ms": 0,
+        "hold_ms": 70,
+        "file": "frames/p1_gate_slam/active_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          201,
+          212
+        ],
+        "eye": [
+          104,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "active",
+        "index": 1,
+        "clip_ms": 590,
+        "segment_ms": 70,
+        "hold_ms": 60,
+        "file": "frames/p1_gate_slam/active_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          200,
+          212
+        ],
+        "eye": [
+          105,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "recovery",
+        "index": 0,
+        "clip_ms": 650,
+        "segment_ms": 0,
+        "hold_ms": 120,
+        "file": "frames/p1_gate_slam/recovery_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          201,
+          212
+        ],
+        "eye": [
+          104,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "recovery",
+        "index": 1,
+        "clip_ms": 770,
+        "segment_ms": 120,
+        "hold_ms": 120,
+        "file": "frames/p1_gate_slam/recovery_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          198,
+          212
+        ],
+        "eye": [
+          104,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "recovery",
+        "index": 2,
+        "clip_ms": 890,
+        "segment_ms": 240,
+        "hold_ms": 140,
+        "file": "frames/p1_gate_slam/recovery_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          39,
+          88,
+          204,
+          212
+        ],
+        "eye": [
+          107,
+          134
+        ],
+        "grip": [
+          69,
+          161
+        ],
+        "tip": [
+          66,
+          209
+        ],
+        "front": [
+          101,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "recovery",
+        "index": 3,
+        "clip_ms": 1030,
+        "segment_ms": 380,
+        "hold_ms": 170,
+        "file": "frames/p1_gate_slam/recovery_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          46,
+          79,
+          210,
+          212
+        ],
+        "eye": [
+          113,
+          125
+        ],
+        "grip": [
+          76,
+          157
+        ],
+        "tip": [
+          73,
+          205
+        ],
+        "front": [
+          106,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "recovery",
+        "index": 4,
+        "clip_ms": 1200,
+        "segment_ms": 550,
+        "hold_ms": 180,
+        "file": "frames/p1_gate_slam/recovery_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          51,
+          74,
+          210,
+          212
+        ],
+        "eye": [
+          115,
+          119
+        ],
+        "grip": [
+          81,
+          155
+        ],
+        "tip": [
+          78,
+          203
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p1_gate_slam",
+        "segment": "recovery",
+        "index": 5,
+        "clip_ms": 1380,
+        "segment_ms": 730,
+        "hold_ms": 150,
+        "file": "frames/p1_gate_slam/recovery_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          52,
+          72,
+          210,
+          212
+        ],
+        "eye": [
+          117,
+          117
+        ],
+        "grip": [
+          82,
+          154
+        ],
+        "tip": [
+          79,
+          202
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p2_idle": [
+      {
+        "clip": "p2_idle",
+        "segment": "loop",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 170,
+        "file": "frames/p2_idle/loop_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_idle",
+        "segment": "loop",
+        "index": 1,
+        "clip_ms": 170,
+        "segment_ms": 170,
+        "hold_ms": 130,
+        "file": "frames/p2_idle/loop_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          78,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          124
+        ],
+        "grip": [
+          76,
+          157
+        ],
+        "tip": [
+          63,
+          203
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_idle",
+        "segment": "loop",
+        "index": 2,
+        "clip_ms": 300,
+        "segment_ms": 300,
+        "hold_ms": 100,
+        "file": "frames/p2_idle/loop_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          77,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          123
+        ],
+        "grip": [
+          76,
+          156
+        ],
+        "tip": [
+          63,
+          202
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_idle",
+        "segment": "loop",
+        "index": 3,
+        "clip_ms": 400,
+        "segment_ms": 400,
+        "hold_ms": 170,
+        "file": "frames/p2_idle/loop_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          76,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          122
+        ],
+        "grip": [
+          76,
+          155
+        ],
+        "tip": [
+          63,
+          201
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_idle",
+        "segment": "loop",
+        "index": 4,
+        "clip_ms": 570,
+        "segment_ms": 570,
+        "hold_ms": 130,
+        "file": "frames/p2_idle/loop_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          77,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          123
+        ],
+        "grip": [
+          76,
+          156
+        ],
+        "tip": [
+          63,
+          202
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_idle",
+        "segment": "loop",
+        "index": 5,
+        "clip_ms": 700,
+        "segment_ms": 700,
+        "hold_ms": 100,
+        "file": "frames/p2_idle/loop_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          78,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          124
+        ],
+        "grip": [
+          76,
+          157
+        ],
+        "tip": [
+          63,
+          203
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_move": [
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          212
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 1,
+        "clip_ms": 100,
+        "segment_ms": 100,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          77,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          123
+        ],
+        "grip": [
+          76,
+          156
+        ],
+        "tip": [
+          63,
+          202
+        ],
+        "front": [
+          114,
+          212
+        ],
+        "rear": [
+          142,
+          204
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 2,
+        "clip_ms": 200,
+        "segment_ms": 200,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          75,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          121
+        ],
+        "grip": [
+          76,
+          154
+        ],
+        "tip": [
+          63,
+          200
+        ],
+        "front": [
+          124,
+          212
+        ],
+        "rear": [
+          132,
+          201
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 3,
+        "clip_ms": 300,
+        "segment_ms": 300,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          77,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          123
+        ],
+        "grip": [
+          76,
+          156
+        ],
+        "tip": [
+          63,
+          202
+        ],
+        "front": [
+          134,
+          212
+        ],
+        "rear": [
+          122,
+          204
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 4,
+        "clip_ms": 400,
+        "segment_ms": 400,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          143,
+          212
+        ],
+        "rear": [
+          113,
+          212
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 5,
+        "clip_ms": 500,
+        "segment_ms": 500,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          77,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          123
+        ],
+        "grip": [
+          76,
+          156
+        ],
+        "tip": [
+          63,
+          202
+        ],
+        "front": [
+          134,
+          204
+        ],
+        "rear": [
+          122,
+          212
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 6,
+        "clip_ms": 600,
+        "segment_ms": 600,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          75,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          121
+        ],
+        "grip": [
+          76,
+          154
+        ],
+        "tip": [
+          63,
+          200
+        ],
+        "front": [
+          124,
+          201
+        ],
+        "rear": [
+          132,
+          212
+        ]
+      },
+      {
+        "clip": "p2_move",
+        "segment": "loop",
+        "index": 7,
+        "clip_ms": 700,
+        "segment_ms": 700,
+        "hold_ms": 100,
+        "file": "frames/p2_move/loop_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          77,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          123
+        ],
+        "grip": [
+          76,
+          156
+        ],
+        "tip": [
+          63,
+          202
+        ],
+        "front": [
+          114,
+          204
+        ],
+        "rear": [
+          142,
+          212
+        ]
+      }
+    ],
+    "p2_hurt": [
+      {
+        "clip": "p2_hurt",
+        "segment": "flash",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 50,
+        "file": "frames/p2_hurt/flash_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          59,
+          73,
+          222,
+          212
+        ],
+        "eye": [
+          124,
+          117
+        ],
+        "grip": [
+          90,
+          151
+        ],
+        "tip": [
+          95,
+          199
+        ],
+        "front": [
+          110,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      },
+      {
+        "clip": "p2_hurt",
+        "segment": "flash",
+        "index": 1,
+        "clip_ms": 50,
+        "segment_ms": 50,
+        "hold_ms": 60,
+        "file": "frames/p2_hurt/flash_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          75,
+          217,
+          212
+        ],
+        "eye": [
+          119,
+          119
+        ],
+        "grip": [
+          86,
+          153
+        ],
+        "tip": [
+          85,
+          201
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p2_hurt",
+        "segment": "flash",
+        "index": 2,
+        "clip_ms": 110,
+        "segment_ms": 110,
+        "hold_ms": 90,
+        "file": "frames/p2_hurt/flash_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          49,
+          77,
+          211,
+          212
+        ],
+        "eye": [
+          113,
+          122
+        ],
+        "grip": [
+          80,
+          156
+        ],
+        "tip": [
+          71,
+          203
+        ],
+        "front": [
+          106,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p2_hurt",
+        "segment": "flash",
+        "index": 3,
+        "clip_ms": 200,
+        "segment_ms": 200,
+        "hold_ms": 120,
+        "file": "frames/p2_hurt/flash_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_break": [
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 80,
+        "file": "frames/p2_break/stagger_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 1,
+        "clip_ms": 80,
+        "segment_ms": 80,
+        "hold_ms": 80,
+        "file": "frames/p2_break/stagger_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          81,
+          228,
+          212
+        ],
+        "eye": [
+          132,
+          123
+        ],
+        "grip": [
+          89,
+          153
+        ],
+        "tip": [
+          60,
+          192
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 2,
+        "clip_ms": 160,
+        "segment_ms": 160,
+        "hold_ms": 110,
+        "file": "frames/p2_break/stagger_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          85,
+          226,
+          212
+        ],
+        "eye": [
+          129,
+          128
+        ],
+        "grip": [
+          91,
+          160
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 3,
+        "clip_ms": 270,
+        "segment_ms": 270,
+        "hold_ms": 120,
+        "file": "frames/p2_break/stagger_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 4,
+        "clip_ms": 390,
+        "segment_ms": 390,
+        "hold_ms": 240,
+        "file": "frames/p2_break/stagger_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 5,
+        "clip_ms": 630,
+        "segment_ms": 630,
+        "hold_ms": 120,
+        "file": "frames/p2_break/stagger_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          54,
+          86,
+          220,
+          212
+        ],
+        "eye": [
+          124,
+          130
+        ],
+        "grip": [
+          89,
+          162
+        ],
+        "tip": [
+          58,
+          199
+        ],
+        "front": [
+          107,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 6,
+        "clip_ms": 750,
+        "segment_ms": 750,
+        "hold_ms": 90,
+        "file": "frames/p2_break/stagger_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          49,
+          82,
+          211,
+          212
+        ],
+        "eye": [
+          114,
+          127
+        ],
+        "grip": [
+          81,
+          160
+        ],
+        "tip": [
+          60,
+          203
+        ],
+        "front": [
+          106,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_break",
+        "segment": "stagger",
+        "index": 7,
+        "clip_ms": 840,
+        "segment_ms": 840,
+        "hold_ms": 60,
+        "file": "frames/p2_break/stagger_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_bell": [
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 80,
+        "file": "frames/p2_bell/stagger_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 1,
+        "clip_ms": 80,
+        "segment_ms": 80,
+        "hold_ms": 80,
+        "file": "frames/p2_bell/stagger_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          81,
+          228,
+          212
+        ],
+        "eye": [
+          132,
+          123
+        ],
+        "grip": [
+          89,
+          153
+        ],
+        "tip": [
+          60,
+          192
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 2,
+        "clip_ms": 160,
+        "segment_ms": 160,
+        "hold_ms": 110,
+        "file": "frames/p2_bell/stagger_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          85,
+          226,
+          212
+        ],
+        "eye": [
+          129,
+          128
+        ],
+        "grip": [
+          91,
+          160
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 3,
+        "clip_ms": 270,
+        "segment_ms": 270,
+        "hold_ms": 120,
+        "file": "frames/p2_bell/stagger_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 4,
+        "clip_ms": 390,
+        "segment_ms": 390,
+        "hold_ms": 180,
+        "file": "frames/p2_bell/stagger_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 5,
+        "clip_ms": 570,
+        "segment_ms": 570,
+        "hold_ms": 180,
+        "file": "frames/p2_bell/stagger_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          85,
+          224,
+          212
+        ],
+        "eye": [
+          127,
+          129
+        ],
+        "grip": [
+          92,
+          161
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 6,
+        "clip_ms": 750,
+        "segment_ms": 750,
+        "hold_ms": 180,
+        "file": "frames/p2_bell/stagger_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 7,
+        "clip_ms": 930,
+        "segment_ms": 930,
+        "hold_ms": 180,
+        "file": "frames/p2_bell/stagger_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          85,
+          224,
+          212
+        ],
+        "eye": [
+          127,
+          129
+        ],
+        "grip": [
+          92,
+          161
+        ],
+        "tip": [
+          58,
+          195
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 8,
+        "clip_ms": 1110,
+        "segment_ms": 1110,
+        "hold_ms": 180,
+        "file": "frames/p2_bell/stagger_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          86,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          130
+        ],
+        "grip": [
+          92,
+          162
+        ],
+        "tip": [
+          58,
+          196
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 9,
+        "clip_ms": 1290,
+        "segment_ms": 1290,
+        "hold_ms": 180,
+        "file": "frames/p2_bell/stagger_09.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 10,
+        "clip_ms": 1470,
+        "segment_ms": 1470,
+        "hold_ms": 60,
+        "file": "frames/p2_bell/stagger_10.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 11,
+        "clip_ms": 1530,
+        "segment_ms": 1530,
+        "hold_ms": 120,
+        "file": "frames/p2_bell/stagger_11.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          54,
+          86,
+          220,
+          212
+        ],
+        "eye": [
+          124,
+          130
+        ],
+        "grip": [
+          89,
+          162
+        ],
+        "tip": [
+          58,
+          199
+        ],
+        "front": [
+          107,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 12,
+        "clip_ms": 1650,
+        "segment_ms": 1650,
+        "hold_ms": 90,
+        "file": "frames/p2_bell/stagger_12.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          49,
+          82,
+          211,
+          212
+        ],
+        "eye": [
+          114,
+          127
+        ],
+        "grip": [
+          81,
+          160
+        ],
+        "tip": [
+          60,
+          203
+        ],
+        "front": [
+          106,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_bell",
+        "segment": "stagger",
+        "index": 13,
+        "clip_ms": 1740,
+        "segment_ms": 1740,
+        "hold_ms": 60,
+        "file": "frames/p2_bell/stagger_13.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_death": [
+      {
+        "clip": "p2_death",
+        "segment": "candidate",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 70,
+        "file": "frames/p2_death/candidate_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_death",
+        "segment": "candidate",
+        "index": 1,
+        "clip_ms": 70,
+        "segment_ms": 70,
+        "hold_ms": 80,
+        "file": "frames/p2_death/candidate_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          84,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          122
+        ],
+        "grip": [
+          92,
+          154
+        ],
+        "tip": [
+          59,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_death",
+        "segment": "candidate",
+        "index": 2,
+        "clip_ms": 150,
+        "segment_ms": 150,
+        "hold_ms": 100,
+        "file": "frames/p2_death/candidate_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          95,
+          231,
+          212
+        ],
+        "eye": [
+          133,
+          129
+        ],
+        "grip": [
+          101,
+          167
+        ],
+        "tip": [
+          57,
+          185
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          149,
+          212
+        ]
+      },
+      {
+        "clip": "p2_death",
+        "segment": "candidate",
+        "index": 3,
+        "clip_ms": 250,
+        "segment_ms": 250,
+        "hold_ms": 110,
+        "file": "frames/p2_death/candidate_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          58,
+          104,
+          231,
+          212
+        ],
+        "eye": [
+          133,
+          133
+        ],
+        "grip": [
+          107,
+          178
+        ],
+        "tip": [
+          59,
+          182
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p2_death",
+        "segment": "candidate",
+        "index": 4,
+        "clip_ms": 360,
+        "segment_ms": 360,
+        "hold_ms": 240,
+        "file": "frames/p2_death/candidate_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          61,
+          107,
+          231,
+          212
+        ],
+        "eye": [
+          133,
+          136
+        ],
+        "grip": [
+          110,
+          182
+        ],
+        "tip": [
+          62,
+          179
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          147,
+          212
+        ]
+      }
+    ],
+    "p2_phase": [
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 60,
+        "file": "frames/p2_phase/stagger_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          53,
+          74,
+          218,
+          212
+        ],
+        "eye": [
+          122,
+          118
+        ],
+        "grip": [
+          84,
+          152
+        ],
+        "tip": [
+          74,
+          199
+        ],
+        "front": [
+          109,
+          211
+        ],
+        "rear": [
+          148,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 1,
+        "clip_ms": 60,
+        "segment_ms": 60,
+        "hold_ms": 90,
+        "file": "frames/p2_phase/stagger_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          77,
+          229,
+          212
+        ],
+        "eye": [
+          132,
+          119
+        ],
+        "grip": [
+          87,
+          149
+        ],
+        "tip": [
+          65,
+          192
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 2,
+        "clip_ms": 150,
+        "segment_ms": 150,
+        "hold_ms": 120,
+        "file": "frames/p2_phase/stagger_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          55,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          88,
+          148
+        ],
+        "tip": [
+          62,
+          189
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 3,
+        "clip_ms": 270,
+        "segment_ms": 270,
+        "hold_ms": 100,
+        "file": "frames/p2_phase/stagger_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 4,
+        "clip_ms": 370,
+        "segment_ms": 370,
+        "hold_ms": 130,
+        "file": "frames/p2_phase/stagger_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          87,
+          223,
+          212
+        ],
+        "eye": [
+          127,
+          131
+        ],
+        "grip": [
+          92,
+          163
+        ],
+        "tip": [
+          58,
+          197
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 5,
+        "clip_ms": 500,
+        "segment_ms": 500,
+        "hold_ms": 90,
+        "file": "frames/p2_phase/stagger_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          53,
+          85,
+          218,
+          212
+        ],
+        "eye": [
+          122,
+          129
+        ],
+        "grip": [
+          88,
+          162
+        ],
+        "tip": [
+          59,
+          200
+        ],
+        "front": [
+          107,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 6,
+        "clip_ms": 590,
+        "segment_ms": 590,
+        "hold_ms": 100,
+        "file": "frames/p2_phase/stagger_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          49,
+          82,
+          211,
+          212
+        ],
+        "eye": [
+          114,
+          127
+        ],
+        "grip": [
+          81,
+          160
+        ],
+        "tip": [
+          60,
+          203
+        ],
+        "front": [
+          106,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 7,
+        "clip_ms": 690,
+        "segment_ms": 690,
+        "hold_ms": 110,
+        "file": "frames/p2_phase/stagger_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_phase",
+        "segment": "stagger",
+        "index": 8,
+        "clip_ms": 800,
+        "segment_ms": 800,
+        "hold_ms": 100,
+        "file": "frames/p2_phase/stagger_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_wall_stun": [
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 60,
+        "file": "frames/p2_wall_stun/stagger_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          92,
+          190,
+          212
+        ],
+        "eye": [
+          91,
+          138
+        ],
+        "grip": [
+          74,
+          164
+        ],
+        "tip": [
+          26,
+          161
+        ],
+        "front": [
+          96,
+          211
+        ],
+        "rear": [
+          161,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 1,
+        "clip_ms": 60,
+        "segment_ms": 60,
+        "hold_ms": 90,
+        "file": "frames/p2_wall_stun/stagger_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          78,
+          232,
+          212
+        ],
+        "eye": [
+          135,
+          119
+        ],
+        "grip": [
+          74,
+          159
+        ],
+        "tip": [
+          26,
+          165
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 2,
+        "clip_ms": 150,
+        "segment_ms": 150,
+        "hold_ms": 80,
+        "file": "frames/p2_wall_stun/stagger_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          33,
+          83,
+          226,
+          212
+        ],
+        "eye": [
+          131,
+          127
+        ],
+        "grip": [
+          82,
+          167
+        ],
+        "tip": [
+          34,
+          170
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 3,
+        "clip_ms": 230,
+        "segment_ms": 230,
+        "hold_ms": 110,
+        "file": "frames/p2_wall_stun/stagger_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          43,
+          91,
+          222,
+          212
+        ],
+        "eye": [
+          128,
+          137
+        ],
+        "grip": [
+          92,
+          177
+        ],
+        "tip": [
+          44,
+          176
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 4,
+        "clip_ms": 340,
+        "segment_ms": 340,
+        "hold_ms": 170,
+        "file": "frames/p2_wall_stun/stagger_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          96,
+          218,
+          212
+        ],
+        "eye": [
+          126,
+          141
+        ],
+        "grip": [
+          96,
+          182
+        ],
+        "tip": [
+          48,
+          179
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 5,
+        "clip_ms": 510,
+        "segment_ms": 510,
+        "hold_ms": 150,
+        "file": "frames/p2_wall_stun/stagger_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          94,
+          219,
+          212
+        ],
+        "eye": [
+          126,
+          139
+        ],
+        "grip": [
+          96,
+          180
+        ],
+        "tip": [
+          48,
+          177
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 6,
+        "clip_ms": 660,
+        "segment_ms": 660,
+        "hold_ms": 150,
+        "file": "frames/p2_wall_stun/stagger_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          96,
+          218,
+          212
+        ],
+        "eye": [
+          126,
+          141
+        ],
+        "grip": [
+          96,
+          182
+        ],
+        "tip": [
+          48,
+          179
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 7,
+        "clip_ms": 810,
+        "segment_ms": 810,
+        "hold_ms": 150,
+        "file": "frames/p2_wall_stun/stagger_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          94,
+          219,
+          212
+        ],
+        "eye": [
+          126,
+          139
+        ],
+        "grip": [
+          96,
+          180
+        ],
+        "tip": [
+          48,
+          177
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 8,
+        "clip_ms": 960,
+        "segment_ms": 960,
+        "hold_ms": 150,
+        "file": "frames/p2_wall_stun/stagger_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          96,
+          218,
+          212
+        ],
+        "eye": [
+          126,
+          141
+        ],
+        "grip": [
+          96,
+          182
+        ],
+        "tip": [
+          48,
+          179
+        ],
+        "front": [
+          108,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 9,
+        "clip_ms": 1110,
+        "segment_ms": 1110,
+        "hold_ms": 100,
+        "file": "frames/p2_wall_stun/stagger_09.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          44,
+          92,
+          216,
+          212
+        ],
+        "eye": [
+          123,
+          138
+        ],
+        "grip": [
+          92,
+          177
+        ],
+        "tip": [
+          45,
+          187
+        ],
+        "front": [
+          107,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 10,
+        "clip_ms": 1210,
+        "segment_ms": 1210,
+        "hold_ms": 100,
+        "file": "frames/p2_wall_stun/stagger_10.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          83,
+          209,
+          212
+        ],
+        "eye": [
+          114,
+          129
+        ],
+        "grip": [
+          81,
+          164
+        ],
+        "tip": [
+          53,
+          203
+        ],
+        "front": [
+          106,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_wall_stun",
+        "segment": "stagger",
+        "index": 11,
+        "clip_ms": 1310,
+        "segment_ms": 1310,
+        "hold_ms": 90,
+        "file": "frames/p2_wall_stun/stagger_11.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_gate_charge": [
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 100,
+        "file": "frames/p2_gate_charge/warning_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          47,
+          80,
+          206,
+          212
+        ],
+        "eye": [
+          109,
+          126
+        ],
+        "grip": [
+          78,
+          158
+        ],
+        "tip": [
+          66,
+          205
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 1,
+        "clip_ms": 100,
+        "segment_ms": 100,
+        "hold_ms": 120,
+        "file": "frames/p2_gate_charge/warning_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          51,
+          81,
+          209,
+          212
+        ],
+        "eye": [
+          112,
+          127
+        ],
+        "grip": [
+          82,
+          159
+        ],
+        "tip": [
+          70,
+          206
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 2,
+        "clip_ms": 220,
+        "segment_ms": 220,
+        "hold_ms": 120,
+        "file": "frames/p2_gate_charge/warning_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          56,
+          82,
+          212,
+          212
+        ],
+        "eye": [
+          117,
+          128
+        ],
+        "grip": [
+          87,
+          160
+        ],
+        "tip": [
+          76,
+          207
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 3,
+        "clip_ms": 340,
+        "segment_ms": 340,
+        "hold_ms": 180,
+        "file": "frames/p2_gate_charge/warning_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          59,
+          83,
+          219,
+          212
+        ],
+        "eye": [
+          118,
+          129
+        ],
+        "grip": [
+          90,
+          160
+        ],
+        "tip": [
+          80,
+          207
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 4,
+        "clip_ms": 520,
+        "segment_ms": 520,
+        "hold_ms": 170,
+        "file": "frames/p2_gate_charge/warning_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          59,
+          83,
+          219,
+          212
+        ],
+        "eye": [
+          118,
+          129
+        ],
+        "grip": [
+          90,
+          160
+        ],
+        "tip": [
+          80,
+          207
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 5,
+        "clip_ms": 690,
+        "segment_ms": 690,
+        "hold_ms": 80,
+        "file": "frames/p2_gate_charge/warning_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          53,
+          83,
+          214,
+          212
+        ],
+        "eye": [
+          113,
+          129
+        ],
+        "grip": [
+          84,
+          158
+        ],
+        "tip": [
+          74,
+          205
+        ],
+        "front": [
+          103,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "warning",
+        "index": 6,
+        "clip_ms": 770,
+        "segment_ms": 770,
+        "hold_ms": 50,
+        "file": "frames/p2_gate_charge/warning_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          43,
+          83,
+          205,
+          212
+        ],
+        "eye": [
+          107,
+          129
+        ],
+        "grip": [
+          74,
+          156
+        ],
+        "tip": [
+          63,
+          203
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 0,
+        "clip_ms": 820,
+        "segment_ms": 0,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          83,
+          199,
+          212
+        ],
+        "eye": [
+          99,
+          129
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          89,
+          212
+        ],
+        "rear": [
+          167,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 1,
+        "clip_ms": 860,
+        "segment_ms": 40,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          79,
+          196,
+          212
+        ],
+        "eye": [
+          99,
+          125
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          111,
+          212
+        ],
+        "rear": [
+          145,
+          199
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 2,
+        "clip_ms": 900,
+        "segment_ms": 80,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_charge/active_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          80,
+          196,
+          212
+        ],
+        "eye": [
+          99,
+          126
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          134,
+          212
+        ],
+        "rear": [
+          122,
+          198
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 3,
+        "clip_ms": 945,
+        "segment_ms": 125,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          83,
+          197,
+          212
+        ],
+        "eye": [
+          99,
+          129
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          159,
+          212
+        ],
+        "rear": [
+          97,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 4,
+        "clip_ms": 985,
+        "segment_ms": 165,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          79,
+          195,
+          212
+        ],
+        "eye": [
+          99,
+          125
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          137,
+          199
+        ],
+        "rear": [
+          119,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 5,
+        "clip_ms": 1025,
+        "segment_ms": 205,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_charge/active_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          80,
+          196,
+          212
+        ],
+        "eye": [
+          99,
+          126
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          114,
+          198
+        ],
+        "rear": [
+          142,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 6,
+        "clip_ms": 1070,
+        "segment_ms": 250,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          83,
+          199,
+          212
+        ],
+        "eye": [
+          99,
+          129
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          89,
+          212
+        ],
+        "rear": [
+          167,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 7,
+        "clip_ms": 1110,
+        "segment_ms": 290,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          79,
+          196,
+          212
+        ],
+        "eye": [
+          99,
+          125
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          111,
+          212
+        ],
+        "rear": [
+          145,
+          199
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 8,
+        "clip_ms": 1150,
+        "segment_ms": 330,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_charge/active_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          80,
+          196,
+          212
+        ],
+        "eye": [
+          99,
+          126
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          134,
+          212
+        ],
+        "rear": [
+          122,
+          198
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 9,
+        "clip_ms": 1195,
+        "segment_ms": 375,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_09.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          83,
+          197,
+          212
+        ],
+        "eye": [
+          99,
+          129
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          159,
+          212
+        ],
+        "rear": [
+          97,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 10,
+        "clip_ms": 1235,
+        "segment_ms": 415,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_charge/active_10.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          79,
+          195,
+          212
+        ],
+        "eye": [
+          99,
+          125
+        ],
+        "grip": [
+          60,
+          148
+        ],
+        "tip": [
+          49,
+          195
+        ],
+        "front": [
+          137,
+          199
+        ],
+        "rear": [
+          119,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "active",
+        "index": 11,
+        "clip_ms": 1275,
+        "segment_ms": 455,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_charge/active_11.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          80,
+          196,
+          212
+        ],
+        "eye": [
+          99,
+          126
+        ],
+        "grip": [
+          60,
+          149
+        ],
+        "tip": [
+          49,
+          196
+        ],
+        "front": [
+          114,
+          198
+        ],
+        "rear": [
+          142,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "recovery",
+        "index": 0,
+        "clip_ms": 1320,
+        "segment_ms": 0,
+        "hold_ms": 90,
+        "file": "frames/p2_gate_charge/recovery_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          83,
+          205,
+          212
+        ],
+        "eye": [
+          109,
+          129
+        ],
+        "grip": [
+          60,
+          152
+        ],
+        "tip": [
+          49,
+          199
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "recovery",
+        "index": 1,
+        "clip_ms": 1410,
+        "segment_ms": 90,
+        "hold_ms": 130,
+        "file": "frames/p2_gate_charge/recovery_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          30,
+          83,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          129
+        ],
+        "grip": [
+          61,
+          153
+        ],
+        "tip": [
+          50,
+          200
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "recovery",
+        "index": 2,
+        "clip_ms": 1540,
+        "segment_ms": 220,
+        "hold_ms": 180,
+        "file": "frames/p2_gate_charge/recovery_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          33,
+          82,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          128
+        ],
+        "grip": [
+          64,
+          153
+        ],
+        "tip": [
+          53,
+          200
+        ],
+        "front": [
+          100,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "recovery",
+        "index": 3,
+        "clip_ms": 1720,
+        "segment_ms": 400,
+        "hold_ms": 200,
+        "file": "frames/p2_gate_charge/recovery_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          37,
+          81,
+          205,
+          212
+        ],
+        "eye": [
+          109,
+          127
+        ],
+        "grip": [
+          68,
+          155
+        ],
+        "tip": [
+          56,
+          202
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "recovery",
+        "index": 4,
+        "clip_ms": 1920,
+        "segment_ms": 600,
+        "hold_ms": 200,
+        "file": "frames/p2_gate_charge/recovery_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          43,
+          79,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          74,
+          157
+        ],
+        "tip": [
+          61,
+          203
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_charge",
+        "segment": "recovery",
+        "index": 5,
+        "clip_ms": 2120,
+        "segment_ms": 800,
+        "hold_ms": 150,
+        "file": "frames/p2_gate_charge/recovery_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_gate_slam": [
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 60,
+        "file": "frames/p2_gate_slam/warning_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          40,
+          78,
+          207,
+          212
+        ],
+        "eye": [
+          110,
+          123
+        ],
+        "grip": [
+          71,
+          136
+        ],
+        "tip": [
+          52,
+          180
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 1,
+        "clip_ms": 60,
+        "segment_ms": 60,
+        "hold_ms": 70,
+        "file": "frames/p2_gate_slam/warning_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          60,
+          210,
+          212
+        ],
+        "eye": [
+          113,
+          122
+        ],
+        "grip": [
+          63,
+          106
+        ],
+        "tip": [
+          36,
+          146
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 2,
+        "clip_ms": 130,
+        "segment_ms": 130,
+        "hold_ms": 60,
+        "file": "frames/p2_gate_slam/warning_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          38,
+          30,
+          218,
+          212
+        ],
+        "eye": [
+          120,
+          115
+        ],
+        "grip": [
+          83,
+          68
+        ],
+        "tip": [
+          39,
+          88
+        ],
+        "front": [
+          103,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 3,
+        "clip_ms": 190,
+        "segment_ms": 190,
+        "hold_ms": 180,
+        "file": "frames/p2_gate_slam/warning_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          48,
+          10,
+          224,
+          212
+        ],
+        "eye": [
+          127,
+          110
+        ],
+        "grip": [
+          97,
+          41
+        ],
+        "tip": [
+          49,
+          41
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 4,
+        "clip_ms": 370,
+        "segment_ms": 370,
+        "hold_ms": 60,
+        "file": "frames/p2_gate_slam/warning_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          46,
+          16,
+          223,
+          212
+        ],
+        "eye": [
+          126,
+          111
+        ],
+        "grip": [
+          95,
+          47
+        ],
+        "tip": [
+          47,
+          51
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 5,
+        "clip_ms": 430,
+        "segment_ms": 430,
+        "hold_ms": 50,
+        "file": "frames/p2_gate_slam/warning_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          44,
+          45,
+          215,
+          212
+        ],
+        "eye": [
+          119,
+          120
+        ],
+        "grip": [
+          86,
+          84
+        ],
+        "tip": [
+          45,
+          108
+        ],
+        "front": [
+          101,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "warning",
+        "index": 6,
+        "clip_ms": 480,
+        "segment_ms": 480,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_slam/warning_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          42,
+          83,
+          207,
+          212
+        ],
+        "eye": [
+          110,
+          131
+        ],
+        "grip": [
+          74,
+          131
+        ],
+        "tip": [
+          53,
+          174
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "active",
+        "index": 0,
+        "clip_ms": 520,
+        "segment_ms": 0,
+        "hold_ms": 70,
+        "file": "frames/p2_gate_slam/active_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          201,
+          212
+        ],
+        "eye": [
+          104,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "active",
+        "index": 1,
+        "clip_ms": 590,
+        "segment_ms": 70,
+        "hold_ms": 60,
+        "file": "frames/p2_gate_slam/active_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          200,
+          212
+        ],
+        "eye": [
+          105,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "recovery",
+        "index": 0,
+        "clip_ms": 650,
+        "segment_ms": 0,
+        "hold_ms": 120,
+        "file": "frames/p2_gate_slam/recovery_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          201,
+          212
+        ],
+        "eye": [
+          104,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "recovery",
+        "index": 1,
+        "clip_ms": 770,
+        "segment_ms": 120,
+        "hold_ms": 120,
+        "file": "frames/p2_gate_slam/recovery_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          93,
+          198,
+          212
+        ],
+        "eye": [
+          104,
+          138
+        ],
+        "grip": [
+          66,
+          163
+        ],
+        "tip": [
+          63,
+          211
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "recovery",
+        "index": 2,
+        "clip_ms": 890,
+        "segment_ms": 240,
+        "hold_ms": 140,
+        "file": "frames/p2_gate_slam/recovery_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          38,
+          89,
+          202,
+          212
+        ],
+        "eye": [
+          105,
+          135
+        ],
+        "grip": [
+          68,
+          162
+        ],
+        "tip": [
+          62,
+          210
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "recovery",
+        "index": 3,
+        "clip_ms": 1030,
+        "segment_ms": 380,
+        "hold_ms": 170,
+        "file": "frames/p2_gate_slam/recovery_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          41,
+          84,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          130
+        ],
+        "grip": [
+          72,
+          160
+        ],
+        "tip": [
+          62,
+          207
+        ],
+        "front": [
+          103,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "recovery",
+        "index": 4,
+        "clip_ms": 1200,
+        "segment_ms": 550,
+        "hold_ms": 180,
+        "file": "frames/p2_gate_slam/recovery_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          44,
+          80,
+          206,
+          212
+        ],
+        "eye": [
+          108,
+          126
+        ],
+        "grip": [
+          75,
+          158
+        ],
+        "tip": [
+          63,
+          205
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_slam",
+        "segment": "recovery",
+        "index": 5,
+        "clip_ms": 1380,
+        "segment_ms": 730,
+        "hold_ms": 150,
+        "file": "frames/p2_gate_slam/recovery_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ],
+    "p2_gate_wall_charge": [
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 0,
+        "clip_ms": 0,
+        "segment_ms": 0,
+        "hold_ms": 90,
+        "file": "frames/p2_gate_wall_charge/warning_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          81,
+          207,
+          212
+        ],
+        "eye": [
+          110,
+          127
+        ],
+        "grip": [
+          77,
+          159
+        ],
+        "tip": [
+          56,
+          202
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          152,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 1,
+        "clip_ms": 90,
+        "segment_ms": 90,
+        "hold_ms": 100,
+        "file": "frames/p2_gate_wall_charge/warning_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          44,
+          85,
+          209,
+          212
+        ],
+        "eye": [
+          113,
+          131
+        ],
+        "grip": [
+          80,
+          160
+        ],
+        "tip": [
+          45,
+          193
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          156,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 2,
+        "clip_ms": 190,
+        "segment_ms": 190,
+        "hold_ms": 130,
+        "file": "frames/p2_gate_wall_charge/warning_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          37,
+          89,
+          212,
+          212
+        ],
+        "eye": [
+          116,
+          135
+        ],
+        "grip": [
+          84,
+          162
+        ],
+        "tip": [
+          38,
+          176
+        ],
+        "front": [
+          100,
+          211
+        ],
+        "rear": [
+          161,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 3,
+        "clip_ms": 320,
+        "segment_ms": 320,
+        "hold_ms": 140,
+        "file": "frames/p2_gate_wall_charge/warning_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          91,
+          213,
+          212
+        ],
+        "eye": [
+          117,
+          137
+        ],
+        "grip": [
+          85,
+          163
+        ],
+        "tip": [
+          37,
+          169
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          163,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 4,
+        "clip_ms": 460,
+        "segment_ms": 460,
+        "hold_ms": 140,
+        "file": "frames/p2_gate_wall_charge/warning_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          36,
+          91,
+          213,
+          212
+        ],
+        "eye": [
+          117,
+          137
+        ],
+        "grip": [
+          85,
+          163
+        ],
+        "tip": [
+          37,
+          169
+        ],
+        "front": [
+          99,
+          211
+        ],
+        "rear": [
+          163,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 5,
+        "clip_ms": 600,
+        "segment_ms": 600,
+        "hold_ms": 70,
+        "file": "frames/p2_gate_wall_charge/warning_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          34,
+          91,
+          210,
+          212
+        ],
+        "eye": [
+          112,
+          137
+        ],
+        "grip": [
+          83,
+          163
+        ],
+        "tip": [
+          35,
+          168
+        ],
+        "front": [
+          98,
+          211
+        ],
+        "rear": [
+          163,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "warning",
+        "index": 6,
+        "clip_ms": 670,
+        "segment_ms": 670,
+        "hold_ms": 50,
+        "file": "frames/p2_gate_wall_charge/warning_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          29,
+          92,
+          198,
+          212
+        ],
+        "eye": [
+          101,
+          138
+        ],
+        "grip": [
+          78,
+          164
+        ],
+        "tip": [
+          30,
+          164
+        ],
+        "front": [
+          97,
+          211
+        ],
+        "rear": [
+          162,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 0,
+        "clip_ms": 720,
+        "segment_ms": 0,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          92,
+          190,
+          212
+        ],
+        "eye": [
+          91,
+          138
+        ],
+        "grip": [
+          74,
+          164
+        ],
+        "tip": [
+          26,
+          161
+        ],
+        "front": [
+          85,
+          212
+        ],
+        "rear": [
+          171,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 1,
+        "clip_ms": 760,
+        "segment_ms": 40,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          88,
+          188,
+          212
+        ],
+        "eye": [
+          91,
+          134
+        ],
+        "grip": [
+          74,
+          160
+        ],
+        "tip": [
+          26,
+          157
+        ],
+        "front": [
+          110,
+          212
+        ],
+        "rear": [
+          146,
+          199
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 2,
+        "clip_ms": 800,
+        "segment_ms": 80,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_wall_charge/active_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          89,
+          189,
+          212
+        ],
+        "eye": [
+          91,
+          135
+        ],
+        "grip": [
+          74,
+          161
+        ],
+        "tip": [
+          26,
+          158
+        ],
+        "front": [
+          135,
+          212
+        ],
+        "rear": [
+          121,
+          198
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 3,
+        "clip_ms": 845,
+        "segment_ms": 125,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          92,
+          190,
+          212
+        ],
+        "eye": [
+          91,
+          138
+        ],
+        "grip": [
+          74,
+          164
+        ],
+        "tip": [
+          26,
+          161
+        ],
+        "front": [
+          163,
+          212
+        ],
+        "rear": [
+          93,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 4,
+        "clip_ms": 885,
+        "segment_ms": 165,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          88,
+          188,
+          212
+        ],
+        "eye": [
+          91,
+          134
+        ],
+        "grip": [
+          74,
+          160
+        ],
+        "tip": [
+          26,
+          157
+        ],
+        "front": [
+          138,
+          199
+        ],
+        "rear": [
+          118,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 5,
+        "clip_ms": 925,
+        "segment_ms": 205,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_wall_charge/active_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          89,
+          189,
+          212
+        ],
+        "eye": [
+          91,
+          135
+        ],
+        "grip": [
+          74,
+          161
+        ],
+        "tip": [
+          26,
+          158
+        ],
+        "front": [
+          113,
+          198
+        ],
+        "rear": [
+          143,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 6,
+        "clip_ms": 970,
+        "segment_ms": 250,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_06.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          92,
+          190,
+          212
+        ],
+        "eye": [
+          91,
+          138
+        ],
+        "grip": [
+          74,
+          164
+        ],
+        "tip": [
+          26,
+          161
+        ],
+        "front": [
+          85,
+          212
+        ],
+        "rear": [
+          171,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 7,
+        "clip_ms": 1010,
+        "segment_ms": 290,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_07.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          88,
+          188,
+          212
+        ],
+        "eye": [
+          91,
+          134
+        ],
+        "grip": [
+          74,
+          160
+        ],
+        "tip": [
+          26,
+          157
+        ],
+        "front": [
+          110,
+          212
+        ],
+        "rear": [
+          146,
+          199
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 8,
+        "clip_ms": 1050,
+        "segment_ms": 330,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_wall_charge/active_08.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          89,
+          189,
+          212
+        ],
+        "eye": [
+          91,
+          135
+        ],
+        "grip": [
+          74,
+          161
+        ],
+        "tip": [
+          26,
+          158
+        ],
+        "front": [
+          135,
+          212
+        ],
+        "rear": [
+          121,
+          198
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 9,
+        "clip_ms": 1095,
+        "segment_ms": 375,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_09.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          92,
+          190,
+          212
+        ],
+        "eye": [
+          91,
+          138
+        ],
+        "grip": [
+          74,
+          164
+        ],
+        "tip": [
+          26,
+          161
+        ],
+        "front": [
+          163,
+          212
+        ],
+        "rear": [
+          93,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 10,
+        "clip_ms": 1135,
+        "segment_ms": 415,
+        "hold_ms": 40,
+        "file": "frames/p2_gate_wall_charge/active_10.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          88,
+          188,
+          212
+        ],
+        "eye": [
+          91,
+          134
+        ],
+        "grip": [
+          74,
+          160
+        ],
+        "tip": [
+          26,
+          157
+        ],
+        "front": [
+          138,
+          199
+        ],
+        "rear": [
+          118,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "active",
+        "index": 11,
+        "clip_ms": 1175,
+        "segment_ms": 455,
+        "hold_ms": 45,
+        "file": "frames/p2_gate_wall_charge/active_11.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          89,
+          189,
+          212
+        ],
+        "eye": [
+          91,
+          135
+        ],
+        "grip": [
+          74,
+          161
+        ],
+        "tip": [
+          26,
+          158
+        ],
+        "front": [
+          113,
+          198
+        ],
+        "rear": [
+          143,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "recovery",
+        "index": 0,
+        "clip_ms": 1220,
+        "segment_ms": 0,
+        "hold_ms": 100,
+        "file": "frames/p2_gate_wall_charge/recovery_00.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          92,
+          190,
+          212
+        ],
+        "eye": [
+          91,
+          138
+        ],
+        "grip": [
+          74,
+          164
+        ],
+        "tip": [
+          26,
+          161
+        ],
+        "front": [
+          96,
+          211
+        ],
+        "rear": [
+          161,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "recovery",
+        "index": 1,
+        "clip_ms": 1320,
+        "segment_ms": 100,
+        "hold_ms": 140,
+        "file": "frames/p2_gate_wall_charge/recovery_01.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          25,
+          90,
+          192,
+          212
+        ],
+        "eye": [
+          94,
+          136
+        ],
+        "grip": [
+          74,
+          163
+        ],
+        "tip": [
+          26,
+          170
+        ],
+        "front": [
+          97,
+          211
+        ],
+        "rear": [
+          159,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "recovery",
+        "index": 2,
+        "clip_ms": 1460,
+        "segment_ms": 240,
+        "hold_ms": 140,
+        "file": "frames/p2_gate_wall_charge/recovery_02.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          33,
+          86,
+          197,
+          212
+        ],
+        "eye": [
+          100,
+          132
+        ],
+        "grip": [
+          75,
+          161
+        ],
+        "tip": [
+          34,
+          187
+        ],
+        "front": [
+          100,
+          211
+        ],
+        "rear": [
+          156,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "recovery",
+        "index": 3,
+        "clip_ms": 1600,
+        "segment_ms": 380,
+        "hold_ms": 150,
+        "file": "frames/p2_gate_wall_charge/recovery_03.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          40,
+          83,
+          202,
+          212
+        ],
+        "eye": [
+          104,
+          129
+        ],
+        "grip": [
+          75,
+          160
+        ],
+        "tip": [
+          45,
+          198
+        ],
+        "front": [
+          102,
+          211
+        ],
+        "rear": [
+          153,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "recovery",
+        "index": 4,
+        "clip_ms": 1750,
+        "segment_ms": 530,
+        "hold_ms": 120,
+        "file": "frames/p2_gate_wall_charge/recovery_04.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          46,
+          80,
+          204,
+          212
+        ],
+        "eye": [
+          106,
+          126
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          59,
+          203
+        ],
+        "front": [
+          104,
+          211
+        ],
+        "rear": [
+          151,
+          212
+        ]
+      },
+      {
+        "clip": "p2_gate_wall_charge",
+        "segment": "recovery",
+        "index": 5,
+        "clip_ms": 1870,
+        "segment_ms": 650,
+        "hold_ms": 70,
+        "file": "frames/p2_gate_wall_charge/recovery_05.png",
+        "origin": [
+          128,
+          212
+        ],
+        "bbox": [
+          45,
+          79,
+          205,
+          212
+        ],
+        "eye": [
+          108,
+          125
+        ],
+        "grip": [
+          76,
+          158
+        ],
+        "tip": [
+          63,
+          204
+        ],
+        "front": [
+          105,
+          211
+        ],
+        "rear": [
+          150,
+          212
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "run": "1798187291732337700",
+  "inputCount": 206,
+  "components": 44,
+  "mapManifest": "2516b7cbf7b7e6dc4331a261e3dfbbaa1bfab2e7c52f58be0186007c95c37f87",
+  "probe": "b23ed3908643a63f8d6fddc040020ac9bb9f22a1ec2e7728d85d70cbc7a52572",
+  "hud": "8eb64968a0ff1d1d9626415336c3cf78570349259327b6064bb689eee13d4203",
+  "game": "01ab37d94e7282bd623d12107581ccaaeb93d4cf284c54720b45e0b3e9d991f7",
+  "source": "65ce86681db2fcbeb4f91eabd61008c4ba359b4d6c05126970776d0379422f4a",
+  "patch": "8c996b018d330491fad523a16f814bcd7e839318ca91096b2d88b55b28ff1851",
+  "resolutions": {
+    "640x360": {
+      "log": [
+        "HUD_FONT Microsoft YaHei,Microsoft YaHei UI,SimHei,PingFang SC,Noto Sans CJK SC,Arial",
+        "HUD_PASS size=640x360 paint=310 font=596 Unity=2022.3.62f3 graphics=Direct3D11"
+      ],
+      "checks": 100,
+      "rows": 596,
+      "missing": [],
+      "bounds": [],
+      "overflow": [],
+      "promptY": {
+        "gate53": 308,
+        "gate52": 222,
+        "gate36": 222,
+        "gate34": null
+      },
+      "fontPixels": [
+        11,
+        12,
+        16
+      ],
+      "uniqueNonSpaceCharacters": 348,
+      "checksSha256": "2afa62bc84b6a6063edc2ce39b5cee4da89b9394a923f51e096a6d0775da8ff1",
+      "textSha256": "144f36634cae2c624443782997a3a6b63cc2baf0385c8c626b655b0ccab68f95",
+      "images": {
+        "town.png": "ad980cf3996690846f4f30becd0a1a8d5ba787c8de13e8cdb295d57e369fb592",
+        "gate53.png": "2df7bff0de9eb4b9d04eb71a5b045a983ac91d83b18278f814044f91edfed926",
+        "gate52.png": "4f3569ec1f5c7679267ae85fd950031f1484be5e2e8e235bb1fe3effa72da00f",
+        "gate36.png": "df9c0c7c2b5b363044eca29ee5bf56e45e3781d383059f6a6dd5fcf913dd6794",
+        "gate34.png": "8abd3eb8016a278bb5a6a2d6cd378f91375503fef0befe9a5e078eccb4228e2e",
+        "routes-unselected.png": "09bea9e7b543f6f145ed050fb236180c38c417ed5cf1f21a2078ce756b67fc85",
+        "storage.png": "01c8810ac63463e7c60aaa4390907bc22f6dc2b9b264f3afab33cb245b20d4d8",
+        "workshop.png": "270aed60af1cd929c6f9237d8a9f2e3c68a69cfd78c8f94a839594184670f107",
+        "dojo.png": "8b69ca8fb86937a40a49d6dc4e6b20565f753282f62c8f0e6776512741f88dfa",
+        "board-new.png": "e46228637569a0a12b14b2bcbfcd522cb49dfa9bbc591415bf6ff9f2128aa346",
+        "clue.png": "e1795cc20db4eb7f63038718701d67b3943deb80afd860120507676e1a26af5d",
+        "inn-before.png": "e81bd3069713c4211048f526f9d5c7e5f0d8a45ce1eee597008de2e4d0e9c459",
+        "inn-open.png": "e02aaf9c23d4b4aaff7c170048ea8896bf7eb1a005b8a360ffd40f78696b1efc",
+        "bridge-short.png": "08b7f334f597edb5a43a00c3e346583748561a9bcbc6e23d720b0feed29878ca",
+        "bridge-confirm.png": "5f15ee6d1c55eb764bdeb17cec818ddd82eff39ff0925d2e129d174d8f156b8d",
+        "bridge-confirm-again.png": "9fb792663a07ea914c2a8de7ba40431825b49958cc3972ee8916752133b7e32d",
+        "bridge-done.png": "2ef253006286222047af169e02d9a252c6aa65f8cc7b77b541530fdebb5da409",
+        "clock-locked.png": "c99f9f48e6d9529d6e5d9a8bf4fa656c08da36609b97cf5d16392f60f5f7af85",
+        "long-key.png": "9c6aff1e7899ff67b3eeabff79b70f20b875292c4452197369da80f46100c4ec",
+        "routes-bridge.png": "025257cd1421df9b08667e68a30fcce038e10ad2367dc052f92b7ad167976f1c",
+        "ordinary.png": "56006037fe3b7fd33b798679045f72bb669546ac1091495f145eb9ad4bc4336a",
+        "board-ordinary.png": "1b46b5d9327bece2738ecc2dc32d0c2f7b3b2c03df2f654a09b0068c43c4c266",
+        "clock-confirm.png": "53a05ae719dad342a5e142ccf42d69165f7b75a9e5b0b02d9caaf311d096e7cc",
+        "bridge-locked.png": "db38c242b2efe3048ccb96db949b062d4c8f45e1a3e76a84420ea6f3bb0ad9a0",
+        "routes-clock.png": "3fa81893a2e86ddc7df327c7431765ede272a6a3cba5c64e73fbcc6210dc50bf",
+        "hidden.png": "97b969a921ae573f1c00b5b0d2790f35ddf6ad7fae4db019a4d4fa4dfde840df",
+        "no-clue.png": "dfbb28bc99c816753816159a044c7d4a131851bf606ce0dfb650b60f23d2aac2",
+        "board-hidden.png": "f097d360bf55b2a4f6156953f711c704f7d79c14ec3373608f08584a90fc1293",
+        "keys.png": "cb1462dbc8acb951c6d7e83cea156b5c53d502922634f049848aa6a75fa6988d"
+      }
+    },
+    "1280x720": {
+      "log": [
+        "HUD_FONT Microsoft YaHei,Microsoft YaHei UI,SimHei,PingFang SC,Noto Sans CJK SC,Arial",
+        "HUD_PASS size=1280x720 paint=314 font=625 Unity=2022.3.62f3 graphics=Direct3D11"
+      ],
+      "checks": 100,
+      "rows": 625,
+      "missing": [],
+      "bounds": [],
+      "overflow": [],
+      "promptY": {
+        "gate53": 616,
+        "gate52": 444,
+        "gate36": 444,
+        "gate34": null
+      },
+      "fontPixels": [
+        16,
+        18,
+        22,
+        32
+      ],
+      "uniqueNonSpaceCharacters": 352,
+      "checksSha256": "2afa62bc84b6a6063edc2ce39b5cee4da89b9394a923f51e096a6d0775da8ff1",
+      "textSha256": "090fca7b01480e12c14bbfcc0f9ebad868e36dab76d36a588b68663675732f5e",
+      "images": {
+        "town.png": "1821b488d8d0544e728264b5cbb22294fc96f067c44677d8f0ad4c352f3d27d8",
+        "gate53.png": "c21146068f5042805324d69a6ba4925fe0613d823956e48a8ee4ff5a819bd1b3",
+        "gate52.png": "92a45525e60148d810775c92af84a7dfcf2ad4d61feb3173b6d006f051d524c6",
+        "gate36.png": "dffb185c6502e5ffd777b4f4c833fea6c211c9dba3e06ade284c145a4e67e3b2",
+        "gate34.png": "316e875646d6532816b274fc8dba4a83dc9edb9d19b3230329142a66a4c5d24c",
+        "routes-unselected.png": "ce80188975a690d16deb42c87d47361f3a2325f8fddf0e744f47e2ad4c7736f3",
+        "storage.png": "923d6ed59da5b4179b52daf8e00bbeb7f8e11f784f7fb675bf5b8831dc52a996",
+        "workshop.png": "0cfed1ea55032de234aea049872bbabd09a8422b2f3ee64e73f1cf75f32933da",
+        "dojo.png": "10bc6f4f6b361a0720553c60833294ed61b3df5c4eba8da92f4be40a00b517f4",
+        "board-new.png": "b4f76e7d6628e00aca74076cc696626e92baeca057f55576856f236bf28b8dce",
+        "clue.png": "28974d115481aeec35ef161536068ea97796027450dfe1094bbda4ddb7e8fa0a",
+        "inn-before.png": "d36f9dcd134a5fa99b6e8cdb72f11481d5dbc08b23631ecb04847dcb57fc881e",
+        "inn-open.png": "2d4bc47c3211679a37270a253f0c6316218fc023b6155d7477f1ff6478ec5dd6",
+        "bridge-short.png": "4e8536d61b68c18682e1a5cf63516d89d6f6652ceee540809f7ac82fa93d4cdd",
+        "bridge-confirm.png": "585dd2e0e31938f63380317ae5d1f3880ea7d8d2526ddcfec173d0b4904ab5c0",
+        "bridge-confirm-again.png": "4dac5da2d45d8ba392c3c80c0db7b5bf4607edd7d0130d91f4b5bf64ae7e9973",
+        "bridge-done.png": "ae4df1bc36f98dbf6ce1fe0b8e1172c165509f9a254cb25fc3f5b78fa028f116",
+        "clock-locked.png": "1c09891e870019dbd9a264e98aee036e173ae05d3822f5f07a71c37639fe6d32",
+        "long-key.png": "18e8f3b0209fcc792a08c7fd8ec80fedebf66bbbd6ffbe74738e7bc1dec83aaf",
+        "routes-bridge.png": "0e8192e0e478fde27e73872607e9c46f2b65b3f82ac598a68a4416de58dbddf2",
+        "ordinary.png": "fec7f10216f572d32648685fe0ea02c6b2d9bba07f2532280a6799529ae46ee7",
+        "board-ordinary.png": "a9afa9a721a4e1eb7c041673c757e3e361fbb878ca1afb15acb642cb232cbf96",
+        "clock-confirm.png": "70cb30f51b20d6a75122c549ace6ffb06acf5e0dda94b56d6faee42da9a7d285",
+        "bridge-locked.png": "b15856b67912410c35eb92ab89b069593ae0213167c08ee0f4d384e36bd6a44a",
+        "routes-clock.png": "40cbcb0adbca29f58f48cb7f80f335e87b142bce53cd6cffde9ff414629bfb1a",
+        "hidden.png": "9fb22e5a8194bdd4fc685f4af886f595f71d31050f164fb960cbdcdbb6153f93",
+        "no-clue.png": "0604bdce9af8d54892c82222a45be33fff324b039179704f73866fdd5642cc62",
+        "board-hidden.png": "4360af7b3d7970f64a470eb32842887be613b6a36f61e13aa29d50dc79832996",
+        "keys.png": "b1e09554136a7bf99bfaa2501a06c56ce0151846098ab764643a88d110814dfb"
+      }
+    }
+  },
+  "mono": {
+    "engine": "Unity 2022.3.62f3",
+    "build": "Cached isolated Mono player; runtime C# recompiled with Unity Roslyn",
+    "originalPlayer": "f5f73d8616a2500e0fb0223d83774e2d7f6a74c1bbdad772f4fefc9bf5812036",
+    "assembly": "2fc9cabaaa8b3500631e89dc3a783a7d26fe52d448420b7b4395901f4bc73888",
+    "runtimeInit": "9e5e44197cff2f6958d638f3459cffae7d6f7ab712791b842135cca97592ab0f",
+    "compiler": "ea9a1028a70517e38ff4bbd1b0f07c44a4706aad442475da548e7170cadd89b6",
+    "response": "dbb77a070c8099c971f054690182f09e91e49eb30ddb5014929e26f03e66945e",
+    "resources": "1ce63edb8923add27cacdc8287df1dffde14759dc7cc218c4214de180f45899c",
+    "scene": "ed6fba396b2df130b8dbc61e106facd636f9019704b383148948a8784d6d4eed"
+  }
+}

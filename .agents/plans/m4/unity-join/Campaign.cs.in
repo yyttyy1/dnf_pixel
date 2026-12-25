@@ -1,0 +1,207 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using DnfPixel.Progression;
+using DnfPixel.World;
+using M4.SoloTrial;
+using static DnfPixel.Adventure.CampaignTables;
+
+namespace DnfPixel.Adventure
+{
+    // One owner of the live room. A town action only expresses intent; the original services
+    // recheck evidence, settle atomically and decide which node can be exposed next.
+    internal sealed class Campaign
+    {
+        internal readonly ProgressionService Service;
+        internal readonly TrialGate Trial;
+        internal readonly List<(string name, string hint, Action go)> Options = new List<(string,string,Action)>();
+        internal readonly AdventureSession First;
+        readonly ChapterRoute route;
+        readonly CombatConfig config;
+        CombatBuild regionalBuild;
+        string[] regionalSkills;
+        internal BattleSimulation Battle { get; private set; }
+        internal string Message = "";
+        internal int Selected;
+        internal bool InTrial => Trial.State != TrialState.Town;
+        internal bool InRoom => InTrial || Battle != null;
+        internal bool Pending => First.RewardBlocked || route.PendingNode != null;
+        internal bool Defeated => Battle?.Phase == BattlePhase.Defeated || Trial.State == TrialState.Failed;
+        internal bool Cleared => InTrial ? Trial.State == TrialState.Cleared : First.Active ?
+            First.Completed || First.GateReached : Battle != null && route.Phase != ChapterPhase.Fighting && !Defeated && !Pending;
+        internal bool Running => InRoom && !Defeated && !Cleared && !Pending;
+        internal GameProfile P => Service.Profile;
+        internal bool Ended => P.world.worldFlags.Contains(TrialGate.CompletionFlag);
+        internal Action<CombatEvent> Signal;
+        internal string LastSignal = "";
+        internal string Objective => Options.Count > 0 ? Options[Selected].name : "暂无可用路线";
+        internal readonly (SkillDefinition skill, int level)[] SkillChoices;
+        internal static readonly InputActionId[] Slots = {
+            InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+        };
+
+        internal Campaign(CombatConfig config, string path)
+        {
+            this.config = config;
+            SkillChoices = config.progression.Where(row => row.level > 1)
+                .SelectMany(row => row.unlocks.Where(key => key.StartsWith("skill.", StringComparison.Ordinal))
+                    .Select(key => (config.Skill(key.Substring(6)), row.level))).ToArray();
+            Service = new ProgressionService(config, new ProfileStorage(path));
+            First = new AdventureSession(config, Service, true, new WorldService(Service));
+            if (!First.OpenChapter(Ledger.Where(r => r.RewardId.StartsWith("c1_")).ToArray(), Routes,
+                new ChapterRoomAdapter(), Array.Empty<string>(), out string reason)) throw new InvalidOperationException(reason);
+            route = RegionalClaims.Open(Service, Regions, Nodes, Ledger, StartRegional);
+            Trial = new TrialGate(Service, route, config, Rules.Single(), Cues);
+            Message = Service.LoadMessage;
+            Refresh();
+        }
+
+        internal bool SetSkill(InputActionId slot, string expected, string next)
+        {
+            if (InRoom || Pending) { Message = "请先完成结算并回镇"; return false; }
+            if (!Service.TrySetSkill(slot, expected, next, out Message)) return false;
+            Message = next == null ? "已卸下技能" : "已装配 · " + config.Skill(next).name;
+            return true;
+        }
+
+        BattleSimulation StartRegional(string id, string branch)
+        {
+            Battle = ChapterBattle.Start(Service, id, branch);
+            regionalBuild = Battle.Build;
+            regionalSkills = P.skillLoadout.Snapshot(regionalBuild);
+            return Battle;
+        }
+
+        internal CombatCommand Command(int x, int y, Func<InputActionId, bool> pressed)
+        {
+            if (InTrial) return new CombatCommand(x, y, pressed(InputActionId.BasicAttack),
+                pressed(InputActionId.Chase), pressed(InputActionId.Break), pressed(InputActionId.Guard),
+                pressed(InputActionId.Jump));
+            if (First.Active) return First.BuildCommand(x, y, pressed);
+            string Resolve(InputActionId id, int slot) => pressed(id) && regionalSkills != null && slot < regionalSkills.Length
+                ? regionalSkills[slot] : null;
+            return new CombatCommand(x, y, pressed(InputActionId.BasicAttack), pressed(InputActionId.Chase),
+                pressed(InputActionId.Break), pressed(InputActionId.Guard), pressed(InputActionId.Jump),
+                Resolve(InputActionId.SkillSlotF, 0), Resolve(InputActionId.SkillSlotG, 1),
+                Resolve(InputActionId.SkillSlotH, 2));
+        }
+
+        internal void Refresh()
+        {
+            if (InRoom) return;
+            Options.Clear();
+            Selected = 0;
+            var step = Routes.Where(r => r.Route == "standard").OrderBy(r => r.Step)
+                .FirstOrDefault(r => !P.claimedRewards.Contains(r.RewardId));
+            if (step != null)
+            {
+                if (step.Trigger.StartsWith("clear:"))
+                {
+                    var node = step.Trigger.Substring(6);
+                    var title = config.chapterRooms.Single(r => r.nodeId == node).name;
+                    Options.Add((node + "   出发 · " + title, Hint(node), () => {
+                        if (First.EnterChapter(step.Route, node, out Message)) Battle = First.Battle;
+                    }));
+                }
+                else
+                {
+                    var title = new Dictionary<string, string> {
+                        { "claim:patrol_report", "交巡山记录" }, { "claim:slope_survey", "回报碎石坡" },
+                        { "claim:tower_route", "提交哨塔勘察" }, { "claim:tower_briefing", "听取守门人简报" },
+                        { "claim:chapter_close", "交付首章委托" }
+                    }[step.Trigger];
+                    int xp = Ledger.Single(r => r.RewardId == step.RewardId).XP;
+                    Options.Add(("公告栏 · " + title, "交付后获得 " + xp + " 经验", () => {
+                        var result = First.ClaimChapter(step.Route, step.Trigger, "town:" + step.RewardId);
+                        Message = result.Ok ? title + "  +" + xp + " 经验" : result.Message;
+                        Refresh();
+                    }));
+                }
+                return;
+            }
+            var options = route.Options;
+            if (options.Main.Count == 0) Message = options.LockedReason;
+            foreach (var next in options.Main.Concat(options.Side))
+            {
+                if (next.Action == ChapterAction.EnterTrial)
+                {
+                    Options.Add(((Ended ? "已通关 · 再战" : "终局试炼") + " · 抹平者", "原有技能与跳跃 · 额外技能槽待审", () => {
+                        if (!Trial.Enter((ulong)P.seed)) Message = "试炼未开放";
+                        else DrainTrial();
+                    }));
+                    continue;
+                }
+                string verb = next.Action == ChapterAction.Fight ? "出发" : next.Action == ChapterAction.Deliver ?
+                    "交付" : next.Action == ChapterAction.Choose ? "选路" : "调查";
+                string hint = next.Action == ChapterAction.Deliver ? Nodes.Single(x => x.NodeId == next.NodeId).VisibleReturn : Hint(next.NodeId);
+                Options.Add((next.NodeId + "   " + verb + " · " + next.Name, hint, () => {
+                    if (!route.Enter(next.NodeId)) { Message = "当前路线已变化"; Battle = null; Refresh(); return; }
+                    if (next.Action == ChapterAction.Fight) { Message = next.Name; return; }
+                    route.OnInteraction(next.NodeId, next.Trigger);
+                    Message = route.Message;
+                    if (!Pending) { route.ReturnToTown(); Refresh(); }
+                }));
+            }
+        }
+
+        internal void Confirm()
+        {
+            if (Pending)
+            {
+                if (First.RewardBlocked) First.RetryReward(out Message);
+                else { route.RetrySettlement(); Message = route.Message; }
+                if (!InRoom && !Pending) { route.ReturnToTown(); Refresh(); }
+                return;
+            }
+            if (!InRoom) { if (Options.Count > 0) Options[Selected].go(); return; }
+            if (Cleared || Defeated) Leave();
+        }
+
+        internal void Leave()
+        {
+            if (Pending) return;
+            if (InTrial)
+            {
+                if (Cleared && !Ended && !Trial.TryRecordEnding(Trial.PendingEndingId, out Message)) return;
+                Trial.ReturnToTown();
+            }
+            else if (First.Active)
+            {
+                var reward = First.LastReward;
+                if (!First.LeaveDungeon(out Message)) return;
+                if (reward != null) Message = reward.Describe();
+            }
+            else route.ReturnToTown();
+            Battle = null;
+            regionalBuild = null;
+            regionalSkills = null;
+            Refresh();
+        }
+
+        internal void Retry()
+        {
+            if (!Defeated || Pending) return;
+            if (InTrial) { Trial.Retry(); DrainTrial(); }
+            else if (First.Active) First.RetryRoom();
+            else route.RetryRoom();
+            Message = "重新挑战";
+        }
+
+        internal void Tick(CombatCommand command)
+        {
+            if (!Running) return;
+            if (InTrial) { Trial.Tick(command); DrainTrial(); return; }
+            if (First.Active)
+            {
+                First.Tick(command);
+                while (First.TryDrainEvent(out var signal)) Signal?.Invoke(signal);
+                Message = First.LastMessage;
+            }
+            else { route.Tick(command, Signal); Message = route.Message; }
+        }
+
+        void DrainTrial() { while (Trial.TryDrain(out string signal)) LastSignal = signal; }
+    }
+}

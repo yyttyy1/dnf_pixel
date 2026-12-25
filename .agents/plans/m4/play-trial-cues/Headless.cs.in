@@ -1,0 +1,83 @@
+// Tests only. Use the real decision branches with draw calls captured as text and rectangles.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using DnfPixel.Progression;
+using M4.SoloTrial;
+using UnityEngine;
+using static DnfPixel.Input.InputActionId;
+
+namespace UnityEngine
+{
+    internal struct Color {}
+    internal struct Color32
+    {
+        internal Color32(int r,int g,int b,int a) {}
+        public static implicit operator Color(Color32 value) => default;
+    }
+    internal static class Mathf { internal static int RoundToInt(float f) => (int)Math.Round(f); }
+    internal static class Texture2D { internal static object whiteTexture => null; }
+    internal record struct Rect(int x, int y, int w, int h);
+    internal static class GUI
+    {
+        internal static Color color;
+        internal static readonly List<Rect> Lines = new List<Rect>();
+        internal static void DrawTexture(Rect rect, object texture) => Lines.Add(rect);
+    }
+}
+
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        readonly Campaign game;
+        readonly InputRouter keys;
+        readonly CampaignControls controls;
+        readonly CombatConfig config;
+        const int small = 20, body = 23, title = 31;
+        readonly Color Jade = default, Ink = default, Gold = default;
+        readonly List<string> labels = new List<string>();
+        readonly List<Rect> boxes = new List<Rect>();
+        string click;
+        internal M4Game(Campaign game, InputRouter keys, CampaignControls controls, CombatConfig config)
+        { this.game = game; this.keys = keys; this.controls = controls; this.config = config; }
+        string Key(InputActionId action) => keys.KeyLabel(action);
+        void DrawStage() {}
+        void Confirm() { game.Confirm(); controls.Flush(); DrawStage(); }
+        static void Panel(int x, int y, int w, int h)
+        {
+            if (x < 0 || x+w > 1280 || y < 0 || y+h > 720) throw new Exception("Out of bounds");
+        }
+        void Label(int x, int y, int w, string text, int style = body, int h = 42)
+        {
+            Panel(x,y,w,h);
+            if (boxes.Any(b => x < b.x+b.w && x+w > b.x && y < b.y+b.h && y+h > b.y))
+                throw new Exception("Overlapping text boxes: " + text);
+            if (game.InTrial && !game.Cleared)
+            {
+                float units = text.Sum(c => c > 127 ? 1 : c == ' ' ? .32f : c == '.' ? .33f : .68f);
+                if (units * style > w-4) throw new Exception("Review width: " + text);
+            }
+            boxes.Add(new Rect(x,y,w,h));
+            labels.Add(text);
+        }
+        bool Button(int x, int y, int width, string text, bool selected = false)
+        {
+            Label(x,y,width,text,22,50);
+            if (click != text) return false;
+            click = null;
+            return true;
+        }
+        internal string Draw(string button = null)
+        {
+            labels.Clear(); boxes.Clear(); GUI.Lines.Clear(); click = button;
+            if (game.Cleared || game.Defeated || game.Pending) ResultMenu(); else FightHud();
+            if (click != null) throw new Exception("Missing button " + click);
+            foreach (var r in GUI.Lines) Panel(r.x,r.y,r.w,r.h);
+            return string.Join(" | ",labels);
+        }
+        // ACTIONS
+    }
+}

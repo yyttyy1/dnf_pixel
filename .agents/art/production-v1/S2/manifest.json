@@ -1,0 +1,186 @@
+{
+  "pack": "S2 v01 · 2026-12-25",
+  "status": "candidate · no Unity integration or user sign-off",
+  "source": "battle_tower.aseprite",
+  "route": "bell_gate",
+  "area": "old_tower",
+  "backdrop": "battle_tower",
+  "room": "trial_3",
+  "size": [
+    1194,
+    672
+  ],
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "filter": "Point",
+  "coordinates": "px top left +Y down / image bbox right and bottom exclusive",
+  "base": [
+    "00-dusk",
+    "01-hillside",
+    "02-blue-ashlar",
+    "03-portal",
+    "04-piers",
+    "05-winding",
+    "06-glazed-roof",
+    "07-yoke",
+    "08-ivy",
+    "09-flags",
+    "10-sun-dial",
+    "11-abutments",
+    "12-fissures",
+    "13-foreground"
+  ],
+  "exclusive_by_BellAvailable": {
+    "true": "14-bell-available",
+    "false": "15-bell-used"
+  },
+  "bell_anchor": [
+    597,
+    202
+  ],
+  "bell_diff_bbox": [
+    540,
+    144,
+    654,
+    310
+  ],
+  "player_bounds": [
+    68,
+    424,
+    1126,
+    582
+  ],
+  "boss_bounds": [
+    106,
+    442,
+    1088,
+    564
+  ],
+  "attacks_from_rules": {
+    "gate_charge": {
+      "travel": 280,
+      "warning": 820,
+      "bounds": [
+        -38,
+        -41,
+        318,
+        41
+      ]
+    },
+    "gate_slam": {
+      "travel": 0,
+      "warning": 520,
+      "bounds": [
+        -87,
+        -47,
+        87,
+        47
+      ]
+    },
+    "gate_wall_charge": {
+      "travel": 310,
+      "warning": 720,
+      "bounds": [
+        -38,
+        -43,
+        348,
+        43
+      ]
+    }
+  },
+  "colors": {
+    "available": 92,
+    "used": 99
+  },
+  "floor_luma_minmax": [
+    98,
+    168
+  ],
+  "floor_luma_stddev": 8.46,
+  "central_luma_minmax": [
+    140,
+    168
+  ],
+  "central_luma_stddev": 6.26,
+  "verified": [
+    "16 native cels = 16 binary RGBA layers",
+    "state and static composites match byte for byte",
+    "opaque flat PNGs",
+    "no foreground, cracks or cheeks in [68,1126) x [424,583)",
+    "F3 metadata matches combat formulas"
+  ],
+  "sha256": {
+    ".agents/art/maps/dusk-town-rework-v1/concepts-v2/concept-a.png": "920c4d29a4ccebb109407512fd84c1d46bd45a43566b517ff22ca2081ca147e7",
+    ".agents/art/production-v1/E3/frames/p1_bell/stagger_02.png": "91653e85cce70ef84fd86d4b12abc16f70f8e614270be2173057a6746e58c27b",
+    ".agents/art/production-v1/E3/frames/p1_gate_charge/warning_04.png": "15eae5e3515a1b83847faa1e8e0690b72f3e2721e04717e6f67c8a7e1041ead7",
+    ".agents/art/production-v1/E3/frames/p1_gate_slam/warning_03.png": "2554ba9f53cda0a65214caf291b17a8b5dde68119cbf38bd8915c0f7c211a489",
+    ".agents/art/production-v1/E3/frames/p2_gate_wall_charge/warning_04.png": "ea656756c80d8051133f32abd27a31345d0ed0cc8f5c8cc306ab6edc3f6ff897",
+    ".agents/art/production-v1/E3/frames/p2_wall_stun/stagger_00.png": "3303177725c187345032c5a2a81ead11d7887d560af25043cf5907f4f3b702b9",
+    ".agents/art/production-v1/E3/shadow.png": "ab58914acdd7452b8a9a2900c2893a65063cf04b092bada10033d80286aae6ce",
+    ".agents/art/production-v1/E3/timeline.json": "cef816a1e29e795fc6c7eba6558446cffc6c0da745dc2dff98c64208d07f4a60",
+    ".agents/art/production-v1/F3/atlas/bell_break.png": "13c364b49a99a36dcaa0787d69547cb4a6e3b89db69078968610095918ad469a",
+    ".agents/art/production-v1/F3/atlas/bell_source.png": "53e848646a7ecd1f4db7b2c882424be582141aa85b6239b863de2197967816a0",
+    ".agents/art/production-v1/F3/atlas/gate_charge.png": "f5b95605e51022d4faa785df23e82105cd8fd1d11cfee586343e44b67439c645",
+    ".agents/art/production-v1/F3/atlas/gate_slam.png": "13b59be7a08292aaee06bbe1ec8404ff047c99739baee85ed5fda61a98a66d57",
+    ".agents/art/production-v1/F3/atlas/gate_wall_charge.png": "9b580f761ff98087c82e84964089ca3630ac37fbe636d5230b6f5639d5b4a6e8",
+    ".agents/art/production-v1/F3/atlas/wall_target.png": "f578eb19899ac78c44f599586c0e7796f3c9782bf09b2f6182da7a05f2d8d217",
+    ".agents/art/production-v1/F3/manifest.json": "2959a92f01f6ab4840289fed21a1e5faff261d5c8a0e5e63b708635f3193dcdf",
+    ".agents/art/production-v1/S2/battle_tower.aseprite": "a9dac21100915265015b81edb30e266c0231f7e4dad520b4f5bf40075f2b948e",
+    ".agents/art/production-v1/S2/check.py": "83300ce2188c0deee81db99bfaf0b0ca819714123bd1d5340cb2aee04a74ceab",
+    ".agents/art/production-v1/S2/checks/01-bounds.png": "5d86a071ad9acacaa34e4c29dbc28bb2455c1ffa29e3ee881de1dcd741ec6d53",
+    ".agents/art/production-v1/S2/checks/02-1-gate_charge.png": "4c9bbf4b0a3d7951f64bc88d8af0d67d5b97a2842bed4357932cfb1fb604bd02",
+    ".agents/art/production-v1/S2/checks/02-2-gate_slam.png": "b93c2f70847fc69bf4f770aa234234e678e92368c2d456a141bd0fdf40e0e9ff",
+    ".agents/art/production-v1/S2/checks/02-3-gate_wall_charge.png": "cbc05f09b9346c9422f2f8fa859f85ce7b08ad5baf629091a67ee6dc12c142bb",
+    ".agents/art/production-v1/S2/checks/02-4-gate_wall_charge.png": "e3347e822c06314589564b65a21b2141bd58ce48b8d1eb8f1674cacc41daf2d7",
+    ".agents/art/production-v1/S2/checks/03-warning-comparison.png": "6f87fc65fbf2e2f90ff703adbf9d5fdd188c9ceb516369bcbf9017a1c1f9b09a",
+    ".agents/art/production-v1/S2/checks/04-contact.png": "842c8ed1720a63b91e2a4dfa3faa49349654733e1783540f20d7b10844a83b84",
+    ".agents/art/production-v1/S2/checks/05-prompt.png": "d77b6e7adbdb929cc7bbac7751093049608f3d794bf5ab5561adc3f3ab8bdc3f",
+    ".agents/art/production-v1/S2/checks/06-interrupt.png": "682f1d67c43c2193a80c677961e403f14362ac5ba622d76783c2d7af52044b25",
+    ".agents/art/production-v1/S2/checks/07-point-960.png": "b5671af82e9e8c04f6e2666f75610d343edfaadf88d68161d1934ded5925297e",
+    ".agents/art/production-v1/S2/checks/08-state-comparison.png": "2efa1aca13433d96ed16c182bbd8544fd061de7b747e7c2f00cdcb83456bc8ef",
+    ".agents/art/production-v1/S2/checks/early-blockout.png": "e104c01ed54070ecb0b96639c37ba96483f81dbedfc0ecc508afad0f23ca7df3",
+    ".agents/art/production-v1/S2/draw.py": "9776dd77e45fc2e484b53bfef94215e7303bcaef69427c6fccd187e7451f4408",
+    ".agents/art/production-v1/S2/layers/00-dusk.png": "4bfdba0af0712359e8a7a0e9a494f3a830518f104aa1a60052502901b6708883",
+    ".agents/art/production-v1/S2/layers/01-hillside.png": "2c0a6425507b49b5cea93d738672b0d2f036969a17746ca893bb3a04828dd921",
+    ".agents/art/production-v1/S2/layers/02-blue-ashlar.png": "b1bb9cf21f4bec3ea98323f5783d27a2e7b800a1a14057a958e240dc5fb98914",
+    ".agents/art/production-v1/S2/layers/03-portal.png": "b4b290af185351d4467d5b8711ae8c435ce890a0e85052d3c46c27d9de7a2829",
+    ".agents/art/production-v1/S2/layers/04-piers.png": "935f56754504b794700d873688871783b7ff6b4cb49a2296555a44640c490d73",
+    ".agents/art/production-v1/S2/layers/05-winding.png": "1da06dc5eb23af3e498c14c61155cdfbf2be60b785cad7ffd78434093589cf3a",
+    ".agents/art/production-v1/S2/layers/06-glazed-roof.png": "f54a93830b9169263481dba26930a9f57e29fbefbbe6e718d37ff9fbe9f290c7",
+    ".agents/art/production-v1/S2/layers/07-yoke.png": "6237794e83fe6dc86ad70c133ca622486ac5b2669817d220708f2f844a614bc2",
+    ".agents/art/production-v1/S2/layers/08-ivy.png": "b6d75bbaa7977ecf5c374985f43e31f4d7af302342b95048281edf0a0dad4742",
+    ".agents/art/production-v1/S2/layers/09-flags.png": "8137585084c6a020b8d7568d50a8da1c0a034fbc3a5358ed841f2a15c7da7e9b",
+    ".agents/art/production-v1/S2/layers/10-sun-dial.png": "729ac547d106c3bb562462e8fecc591b4900b9f3d8b884c35c4e69aa8c9e0a93",
+    ".agents/art/production-v1/S2/layers/11-abutments.png": "e0cf3030065ffe18209a09b9c347afe17bf36d71adc9e4068f82e70e1654bd61",
+    ".agents/art/production-v1/S2/layers/12-fissures.png": "375bd62df12d34932389c0145873fc01ba75d9dd2dd8425ca23d71efa654d1e2",
+    ".agents/art/production-v1/S2/layers/13-foreground.png": "a1f84c634aab77d5e80e08ccf7c9e2c452f50d2c52e6137ae9c8d14cae841907",
+    ".agents/art/production-v1/S2/layers/14-bell-available.png": "32c9e624fbbc20d587c481a80aa1323021e06bb3b4ff7a2e187ea95a4e8e18c3",
+    ".agents/art/production-v1/S2/layers/15-bell-used.png": "cbfcd638c59e6fa30e961aaa3a7f5fdc9dcf29c62ae26c8f1b3957c8225bd027",
+    ".agents/art/production-v1/S2/preview/available.png": "2006ebdc9ccd4e0d547336b9721aff7be2b51de84f207c004a63ba563dd92068",
+    ".agents/art/production-v1/S2/preview/base.png": "7e62fc2d491ffda523da354cb2752be93474cad5ec0ee5e72d5f159731664090",
+    ".agents/art/production-v1/S2/preview/used.png": "796d46c8e8e4c722d6bf268a751be37bcbf40c4028745cf0987cce566f23256c",
+    ".agents/art/swordsman/2026-12-25/H7/palette.csv": "a1c16b6523c8f0ecd7187e37fccebb66f132e06c2edad433822cc5a6b17dfed1",
+    ".agents/art/swordsman/2026-12-25/H7/scale.json": "9da65cd9d0695294c2338733f2cd5ba978bab68578580d1074e825d55906cc7c",
+    "Assets/Art/Characters/Swordsman/IdleV2/hero_idle_0.png": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    "Assets/Art/World/DuskTown/battle_tower.png": "d84e01e05b1711f22c90cbbd8d9540f75268c45418453f64594a9036a28d5d46",
+    "Assets/Scripts/Adventure/CombatSliceView.cs": "02ccbdcad608cf2274c85fd4c7f7b3351e7c5605e6c63d5148e39811c5a2f000",
+    "Assets/Scripts/Adventure/M3TownGame.cs": "c517bfde3150af79cada9920b94a305e77bc287d6a4f98b810932ac291b1937a",
+    "Assets/Scripts/Adventure/M3TownHud.cs": "8a2f2645c20689616e579e482aca3d8de6dab21483dc302b07b6b4e68d907a1c",
+    "Assets/Scripts/Combat/BattleSimulation.cs": "b796772092f54b7048c486e8b9fe6c4fa120ab1215b9c1d73f4324da424c8980",
+    "Assets/Scripts/Combat/EnemyBrain.cs": "449f2272c26c3718ed984bb58092a54ff599ddc27e3e7f10a7f9f2729a04f87a",
+    "Assets/Scripts/Input/InputActionCatalog.cs": "c182a9980030fd789df3f14ad82d2ba8638e8a861e8e2391fc3601dc3dcb9fa9",
+    "Assets/Scripts/Progression/AdventureSession.cs": "fd5bcf40dda80d18b4adc80ed4f7dec9e422c3d0f24b43e0716eb04584e24e55",
+    "Assets/Scripts/Training/TrainingRoom.cs": "93710fa1d5b51ccaca721c109f155eb31074452c9cfda627c7de2af1a4b49c17",
+    "Assets/Scripts/Training/TrainingSprites.cs": "2282487706b711eb6071ba9763a59beacf7575784640bc93c07cdb2c2270b0de",
+    "Assets/Scripts/World/WorldService.cs": "e2e466064c570e766fd064e286dad2ee9879e03de452343e659e7ca31622a2f2",
+    "Config/DungeonRoom.csv": "1e4b4f416077802bd82b9ba56d9b9066ad973896840b21ed534a1cb182a5fe1e",
+    "Config/Enemy.csv": "825e8a5a9d29912de627226459bd0a634dc0bca7006325ac07f62f7cb90269cd",
+    "Config/EnemyAttack.csv": "d06c828f7b5f75de0ab8f590765c7d1c8811bd490f0da80c4f81e38a69ee0d1b",
+    "Config/WorldArea.csv": "bdd6e50dc2c5163f4c14581508f9a5ec93a406de7cb0053a4a62a6b551386b25",
+    "Config/WorldInteractable.csv": "2352256056da49bb66cce0373efbbcbdeda99ae910b8c153e9f4f8c292b9055a",
+    "Config/WorldRoute.csv": "e196fc71481fdd0fb2d84b870db25080205cdcaaf8c684a9ea4ca5482e8d00cd"
+  }
+}

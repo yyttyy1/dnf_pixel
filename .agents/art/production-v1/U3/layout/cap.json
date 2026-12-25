@@ -1,0 +1,1130 @@
+{
+  "id": "cap",
+  "title": "满级 · 极值",
+  "preview": "preview/cap.png",
+  "layers": {
+    "base": "layers/base-396f21528969.png",
+    "border": "layers/border-7f772e7d063c.png",
+    "state": "layers/state-7240bbb2a0e3.png",
+    "icons": "layers/icons-bb0e91dfa4f7.png"
+  },
+  "nineSlice": [
+    [
+      "panel",
+      36,
+      76,
+      1208,
+      588
+    ],
+    [
+      "well",
+      64,
+      216,
+      320,
+      316
+    ],
+    [
+      "well",
+      400,
+      216,
+      384,
+      136
+    ],
+    [
+      "well",
+      400,
+      358,
+      384,
+      136
+    ],
+    [
+      "well",
+      400,
+      500,
+      384,
+      136
+    ],
+    [
+      "well",
+      800,
+      216,
+      416,
+      420
+    ]
+  ],
+  "icons": [
+    {
+      "key": "iron_ore",
+      "frame": "frame_common",
+      "xy": [
+        80,
+        232
+      ]
+    },
+    {
+      "key": "ash_wood",
+      "frame": "frame_common",
+      "xy": [
+        80,
+        304
+      ]
+    },
+    {
+      "key": "gate_shard",
+      "frame": "frame_rare",
+      "xy": [
+        80,
+        376
+      ]
+    },
+    {
+      "key": "bell_cord",
+      "frame": "frame_rare",
+      "xy": [
+        80,
+        448
+      ]
+    },
+    {
+      "key": "tempered_blade",
+      "frame": "frame_rare",
+      "xy": [
+        412,
+        228
+      ]
+    },
+    {
+      "key": "ashguard_mail",
+      "frame": "frame_rare",
+      "xy": [
+        412,
+        370
+      ]
+    },
+    {
+      "key": "reckless_boots",
+      "frame": "frame_rare",
+      "xy": [
+        412,
+        512
+      ]
+    },
+    {
+      "key": "watchman_blade",
+      "frame": "frame_common",
+      "xy": [
+        820,
+        236
+      ]
+    }
+  ],
+  "targets": {
+    "close": {
+      "hit": [
+        1104,
+        104,
+        1216,
+        148
+      ],
+      "units": [
+        1104,
+        104,
+        112,
+        44
+      ],
+      "state": "normal",
+      "enabled": true
+    },
+    "craft.tempered_blade": {
+      "hit": [
+        612,
+        296,
+        768,
+        340
+      ],
+      "units": [
+        612,
+        296,
+        156,
+        44
+      ],
+      "state": "disabled",
+      "enabled": false
+    },
+    "craft.ashguard_mail": {
+      "hit": [
+        612,
+        438,
+        768,
+        482
+      ],
+      "units": [
+        612,
+        438,
+        156,
+        44
+      ],
+      "state": "disabled",
+      "enabled": false
+    },
+    "craft.reckless_boots": {
+      "hit": [
+        612,
+        580,
+        768,
+        624
+      ],
+      "units": [
+        612,
+        580,
+        156,
+        44
+      ],
+      "state": "disabled",
+      "enabled": false
+    },
+    "upgrade": {
+      "hit": [
+        820,
+        572,
+        1196,
+        616
+      ],
+      "units": [
+        820,
+        572,
+        376,
+        44
+      ],
+      "state": "disabled",
+      "enabled": false
+    }
+  },
+  "type": [
+    {
+      "text": "暮铃工坊",
+      "box": [
+        128,
+        104,
+        384,
+        148
+      ],
+      "ink": [
+        128,
+        110,
+        256,
+        141
+      ],
+      "units": [
+        128,
+        104,
+        256,
+        44
+      ],
+      "type": "title",
+      "fill": "brass",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "剑士    Lv.10",
+      "box": [
+        400,
+        104,
+        572,
+        148
+      ],
+      "ink": [
+        400,
+        115,
+        531,
+        138
+      ],
+      "units": [
+        400,
+        104,
+        172,
+        44
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "经验",
+      "box": [
+        576,
+        104,
+        628,
+        148
+      ],
+      "ink": [
+        576,
+        117,
+        612,
+        135
+      ],
+      "units": [
+        576,
+        104,
+        52,
+        44
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "已满级",
+      "box": [
+        936,
+        104,
+        1068,
+        148
+      ],
+      "ink": [
+        1014,
+        117,
+        1068,
+        135
+      ],
+      "units": [
+        936,
+        104,
+        132,
+        44
+      ],
+      "type": "body",
+      "fill": "aqua",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "关闭",
+      "box": [
+        1124,
+        104,
+        1196,
+        148
+      ],
+      "ink": [
+        1142,
+        117,
+        1178,
+        135
+      ],
+      "units": [
+        1124,
+        104,
+        72,
+        44
+      ],
+      "type": "button",
+      "fill": "text",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "持有材料",
+      "box": [
+        64,
+        176,
+        208,
+        208
+      ],
+      "ink": [
+        64,
+        181,
+        152,
+        203
+      ],
+      "units": [
+        64,
+        176,
+        144,
+        32
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "背包  20 / 20",
+      "box": [
+        208,
+        176,
+        384,
+        208
+      ],
+      "ink": [
+        276,
+        183,
+        384,
+        201
+      ],
+      "units": [
+        208,
+        176,
+        176,
+        32
+      ],
+      "type": "body",
+      "fill": "danger",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "暮铁矿石",
+      "box": [
+        156,
+        236,
+        366,
+        264
+      ],
+      "ink": [
+        156,
+        241,
+        228,
+        259
+      ],
+      "units": [
+        156,
+        236,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "× 2147483647",
+      "box": [
+        156,
+        262,
+        366,
+        290
+      ],
+      "ink": [
+        238,
+        268,
+        366,
+        282
+      ],
+      "units": [
+        156,
+        262,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "灰纹木料",
+      "box": [
+        156,
+        308,
+        366,
+        336
+      ],
+      "ink": [
+        156,
+        312,
+        228,
+        330
+      ],
+      "units": [
+        156,
+        308,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "× 2",
+      "box": [
+        156,
+        334,
+        366,
+        362
+      ],
+      "ink": [
+        337,
+        340,
+        366,
+        354
+      ],
+      "units": [
+        156,
+        334,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "守门残片",
+      "box": [
+        156,
+        380,
+        366,
+        408
+      ],
+      "ink": [
+        156,
+        385,
+        228,
+        403
+      ],
+      "units": [
+        156,
+        380,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "× 2",
+      "box": [
+        156,
+        406,
+        366,
+        434
+      ],
+      "ink": [
+        337,
+        412,
+        366,
+        426
+      ],
+      "units": [
+        156,
+        406,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "暮铃铜丝绳",
+      "box": [
+        156,
+        452,
+        366,
+        480
+      ],
+      "ink": [
+        156,
+        457,
+        246,
+        475
+      ],
+      "units": [
+        156,
+        452,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "× 0",
+      "box": [
+        156,
+        478,
+        366,
+        506
+      ],
+      "ink": [
+        337,
+        484,
+        366,
+        498
+      ],
+      "units": [
+        156,
+        478,
+        210,
+        28
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "背包已满，未扣除任何资源。",
+      "box": [
+        68,
+        564,
+        380,
+        592
+      ],
+      "ink": [
+        68,
+        569,
+        302,
+        587
+      ],
+      "units": [
+        68,
+        564,
+        312,
+        28
+      ],
+      "type": "body",
+      "fill": "danger",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "制作需要 1 个空位。",
+      "box": [
+        68,
+        596,
+        380,
+        624
+      ],
+      "ink": [
+        68,
+        601,
+        233,
+        620
+      ],
+      "units": [
+        68,
+        596,
+        312,
+        28
+      ],
+      "type": "body",
+      "fill": "muted",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "制作配方",
+      "box": [
+        400,
+        176,
+        596,
+        208
+      ],
+      "ink": [
+        400,
+        181,
+        488,
+        204
+      ],
+      "units": [
+        400,
+        176,
+        196,
+        32
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "每张限做一次",
+      "box": [
+        596,
+        176,
+        784,
+        208
+      ],
+      "ink": [
+        688,
+        184,
+        784,
+        200
+      ],
+      "units": [
+        596,
+        176,
+        188,
+        32
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "暮铁长剑",
+      "box": [
+        488,
+        228,
+        766,
+        260
+      ],
+      "ink": [
+        488,
+        233,
+        576,
+        256
+      ],
+      "units": [
+        488,
+        228,
+        278,
+        32
+      ],
+      "type": "heading",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "暮铁矿石 ×2   灰纹木料 ×1",
+      "box": [
+        488,
+        262,
+        766,
+        290
+      ],
+      "ink": [
+        488,
+        266,
+        705,
+        285
+      ],
+      "units": [
+        488,
+        262,
+        278,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "需要 1 个空位",
+      "box": [
+        416,
+        296,
+        604,
+        340
+      ],
+      "ink": [
+        416,
+        310,
+        515,
+        326
+      ],
+      "units": [
+        416,
+        296,
+        188,
+        44
+      ],
+      "type": "small",
+      "fill": "danger",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "背包已满",
+      "box": [
+        658,
+        296,
+        748,
+        340
+      ],
+      "ink": [
+        667,
+        309,
+        739,
+        327
+      ],
+      "units": [
+        658,
+        296,
+        90,
+        44
+      ],
+      "type": "button",
+      "fill": "disabled",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "灰铸胸甲",
+      "box": [
+        488,
+        370,
+        766,
+        402
+      ],
+      "ink": [
+        488,
+        375,
+        576,
+        397
+      ],
+      "units": [
+        488,
+        370,
+        278,
+        32
+      ],
+      "type": "heading",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "暮铁矿石 ×3   灰纹木料 ×2",
+      "box": [
+        488,
+        404,
+        766,
+        432
+      ],
+      "ink": [
+        488,
+        408,
+        705,
+        427
+      ],
+      "units": [
+        488,
+        404,
+        278,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "需要 1 个空位",
+      "box": [
+        416,
+        438,
+        604,
+        482
+      ],
+      "ink": [
+        416,
+        452,
+        515,
+        468
+      ],
+      "units": [
+        416,
+        438,
+        188,
+        44
+      ],
+      "type": "small",
+      "fill": "danger",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "背包已满",
+      "box": [
+        658,
+        438,
+        748,
+        482
+      ],
+      "ink": [
+        667,
+        451,
+        739,
+        469
+      ],
+      "units": [
+        658,
+        438,
+        90,
+        44
+      ],
+      "type": "button",
+      "fill": "disabled",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "逐风战靴",
+      "box": [
+        488,
+        512,
+        766,
+        544
+      ],
+      "ink": [
+        488,
+        517,
+        576,
+        540
+      ],
+      "units": [
+        488,
+        512,
+        278,
+        32
+      ],
+      "type": "heading",
+      "fill": "rare",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "暮铁矿石 ×1   灰纹木料 ×2",
+      "box": [
+        488,
+        546,
+        766,
+        574
+      ],
+      "ink": [
+        488,
+        550,
+        705,
+        569
+      ],
+      "units": [
+        488,
+        546,
+        278,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "需要 1 个空位",
+      "box": [
+        416,
+        580,
+        604,
+        624
+      ],
+      "ink": [
+        416,
+        594,
+        515,
+        610
+      ],
+      "units": [
+        416,
+        580,
+        188,
+        44
+      ],
+      "type": "small",
+      "fill": "danger",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "背包已满",
+      "box": [
+        658,
+        580,
+        748,
+        624
+      ],
+      "ink": [
+        667,
+        593,
+        739,
+        611
+      ],
+      "units": [
+        658,
+        580,
+        90,
+        44
+      ],
+      "type": "button",
+      "fill": "disabled",
+      "align": "center",
+      "bold": null
+    },
+    {
+      "text": "武器强化",
+      "box": [
+        800,
+        176,
+        1020,
+        208
+      ],
+      "ink": [
+        800,
+        181,
+        888,
+        204
+      ],
+      "units": [
+        800,
+        176,
+        220,
+        32
+      ],
+      "type": "heading",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "最高 +3",
+      "box": [
+        1020,
+        176,
+        1216,
+        208
+      ],
+      "ink": [
+        1158,
+        184,
+        1216,
+        199
+      ],
+      "units": [
+        1020,
+        176,
+        196,
+        32
+      ],
+      "type": "small",
+      "fill": "muted",
+      "align": "right",
+      "bold": null
+    },
+    {
+      "text": "巡林人短刃 +3",
+      "box": [
+        900,
+        236,
+        1192,
+        268
+      ],
+      "ink": [
+        900,
+        241,
+        1048,
+        263
+      ],
+      "units": [
+        900,
+        236,
+        292,
+        32
+      ],
+      "type": "heading",
+      "fill": "common",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "武器攻击 +16",
+      "box": [
+        900,
+        272,
+        1190,
+        300
+      ],
+      "ink": [
+        900,
+        277,
+        1012,
+        294
+      ],
+      "units": [
+        900,
+        272,
+        290,
+        28
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "这把武器已经达到强化上限。",
+      "box": [
+        820,
+        368,
+        1196,
+        400
+      ],
+      "ink": [
+        820,
+        375,
+        1054,
+        393
+      ],
+      "units": [
+        820,
+        368,
+        376,
+        32
+      ],
+      "type": "body",
+      "fill": "text",
+      "align": "left",
+      "bold": null
+    },
+    {
+      "text": "已达 +3",
+      "box": [
+        866,
+        572,
+        1176,
+        616
+      ],
+      "ink": [
+        988,
+        585,
+        1053,
+        603
+      ],
+      "units": [
+        866,
+        572,
+        310,
+        44
+      ],
+      "type": "button",
+      "fill": "disabled",
+      "align": "center",
+      "bold": null
+    }
+  ]
+}

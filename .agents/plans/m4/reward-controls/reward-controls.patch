@@ -1,0 +1,254 @@
+diff --git a/Assets/Scripts/Adventure/M2AdventureGame.cs b/Assets/Scripts/Adventure/M2AdventureGame.cs
+--- a/Assets/Scripts/Adventure/M2AdventureGame.cs
++++ b/Assets/Scripts/Adventure/M2AdventureGame.cs
+@@ -22,6 +22,7 @@
+         private CombatConfig config;
+         private ProfileStorage storage;
+         private AdventureSession session;
++        private readonly RewardControls rewards = new RewardControls();
+         private BattleSimulation townPreview;
+         private Camera stageCamera;
+         private CombatSliceView view;
+@@ -120,6 +121,13 @@
+                 return;
+             }
+ 
++            if (session.RewardBlocked)
++            {
++                if (Input.IsPressed(InputActionId.Retry)) RetryReward();
++                Input.ClearUnconsumed();
++                Draw();
++                return;
++            }
+             if (Input.IsPressed(InputActionId.Retry))
+             {
+                 RetryCurrentRoom();
+@@ -175,6 +183,7 @@
+         public void LeaveDungeon()
+         {
+             if (Mode != M2GameMode.Dungeon) return;
++            if (session.RewardBlocked && !rewards.TryBegin()) return;
+             if (!session.LeaveDungeon(out string result))
+             {
+                 Message = result;
+@@ -208,7 +217,9 @@
+ 
+         public void RetryReward()
+         {
+-            Message = session.RetryReward(out string result) ? result : result;
++            if (!session.RewardBlocked || !rewards.TryBegin()) return;
++            session.RetryReward(out string result);
++            Message = result;
+         }
+ 
+         public void EquipSelected(string instanceId)
+diff --git a/Assets/Scripts/Adventure/M2AdventureHud.cs b/Assets/Scripts/Adventure/M2AdventureHud.cs
+--- a/Assets/Scripts/Adventure/M2AdventureHud.cs
++++ b/Assets/Scripts/Adventure/M2AdventureHud.cs
+@@ -72,7 +72,7 @@
+ 
+         private void OnGUI()
+         {
+-            if (Game == null || Game.Service == null) return;
++            if (Game == null || Game.Service == null || Game.KeyBindings?.IsOpen == true) return;
+             float scale = Mathf.Min(Screen.width / W, Screen.height / H);
+             float offsetX = (Screen.width - W * scale) * .5f;
+             float offsetY = (Screen.height - H * scale) * .5f;
+@@ -227,6 +227,12 @@
+         {
+             var battle = Game.Session.Battle;
+             if (battle == null) return;
++            if (Game.Session.RewardBlocked)
++            {
++                RewardControls.Draw(Game.Message, Game.Input, Game.RetryReward, Game.LeaveDungeon,
++                    panelStyle, title, body, button, redButton);
++                return;
++            }
+             var build = battle.Build;
+             Box(new Rect(24, 20, 392, 102), panelStyle);
+             Label(new Rect(40, 28, 360, 32),
+@@ -245,7 +251,7 @@
+             Label(new Rect(80, 668, 1120, 30), CombatHints(), small);
+ 
+             bool overlay = Game.Paused || Game.Session.GateReached || Game.Session.Completed ||
+-                           Game.Session.RewardBlocked || battle.Phase == BattlePhase.Defeated;
++                           battle.Phase == BattlePhase.Defeated;
+             if (!overlay) return;
+             Box(new Rect(390, 210, 500, 292), panelStyle);
+             string titleText = "战斗暂停",
+@@ -258,19 +264,12 @@
+             {
+                 titleText = "深处石门尚未开启"; detail = "返回城镇制作并强化武器至 +1；奖励已保存";
+             }
+-            else if (Game.Session.RewardBlocked)
+-            {
+-                titleText = "奖励尚未提交"; detail = Game.Session.LastMessage + "\n不会出现已扣材料或重复领取";
+-            }
+             else if (battle.Phase == BattlePhase.Defeated)
+             {
+-                titleText = "本次挑战失败"; detail = "R 只重练当前房，不删除等级、装备或材料";
++                titleText = "本次挑战失败"; detail = "只重练当前房，不删除等级、装备或材料";
+             }
+             Label(new Rect(420, 238, 440, 44), titleText, title);
+             Label(new Rect(430, 294, 420, 68), detail, body);
+-            if (Game.Session.RewardBlocked &&
+-                GUI.Button(new Rect(430, 382, 190, 42), "重试本次结算", button))
+-                Game.RetryReward();
+             if ((Game.Session.GateReached || Game.Session.Completed || battle.Phase == BattlePhase.Defeated ||
+                  Game.Paused) && GUI.Button(new Rect(660, 382, 190, 42), "保存并返回城镇", button))
+                 Game.LeaveDungeon();
+diff --git a/Assets/Scripts/Adventure/M3TownGame.cs b/Assets/Scripts/Adventure/M3TownGame.cs
+--- a/Assets/Scripts/Adventure/M3TownGame.cs
++++ b/Assets/Scripts/Adventure/M3TownGame.cs
+@@ -26,6 +26,7 @@
+         private readonly Dictionary<string, SpriteRenderer> townLayers = new Dictionary<string, SpriteRenderer>();
+         private CombatConfig config;
+         private AdventureSession session;
++        private readonly RewardControls rewards = new RewardControls();
+         private Camera stageCamera;
+         private CombatSliceView view;
+         private CombatAudio sound;
+@@ -188,6 +189,13 @@
+ 
+         private void UpdateDungeon()
+         {
++            if (session.RewardBlocked)
++            {
++                if (Input.IsPressed(InputActionId.Retry)) RetryReward();
++                Input.ClearUnconsumed();
++                DrawCombatView();
++                return;
++            }
+             if (Input.IsPressed(InputActionId.Retry))
+             {
+                 RetryCurrentRoom();
+@@ -331,6 +339,7 @@
+         public void LeaveDungeon()
+         {
+             if (Mode != M3Mode.Dungeon) return;
++            if (session.RewardBlocked && !rewards.TryBegin()) return;
+             if (!session.LeaveDungeon(out string result))
+             {
+                 Message = result;
+@@ -366,6 +375,7 @@
+ 
+         public void RetryReward()
+         {
++            if (!session.RewardBlocked || !rewards.TryBegin()) return;
+             session.RetryReward(out string result);
+             Message = result;
+         }
+diff --git a/Assets/Scripts/Adventure/M3TownHud.cs b/Assets/Scripts/Adventure/M3TownHud.cs
+--- a/Assets/Scripts/Adventure/M3TownHud.cs
++++ b/Assets/Scripts/Adventure/M3TownHud.cs
+@@ -84,7 +84,7 @@
+ 
+         private void OnGUI()
+         {
+-            if (Game == null || Game.Service == null) return;
++            if (Game == null || Game.Service == null || Game.KeyBindings?.IsOpen == true) return;
+             float scale = Mathf.Min(Screen.width / W, Screen.height / H);
+             float offsetX = (Screen.width - W * scale) * .5f;
+             float offsetY = (Screen.height - H * scale) * .5f;
+@@ -359,6 +359,12 @@
+         {
+             var battle = Game.Session.Battle;
+             if (battle == null) return;
++            if (Game.Session.RewardBlocked)
++            {
++                RewardControls.Draw(Game.Message, Game.Input, Game.RetryReward, Game.LeaveDungeon,
++                    panelStyle, title, body, button, redButton);
++                return;
++            }
+             var build = battle.Build;
+             Box(new Rect(24, 20, 410, 102), panelStyle);
+             Label(new Rect(40, 28, 378, 32),
+@@ -376,7 +382,7 @@
+             Box(new Rect(64, 656, 1152, 46), panelStyle);
+             Label(new Rect(80, 664, 1120, 30), CombatHints(), small);
+             bool overlay = Game.Paused || Game.Session.GateReached || Game.Session.Completed ||
+-                           Game.Session.RewardBlocked || battle.Phase == BattlePhase.Defeated;
++                           battle.Phase == BattlePhase.Defeated;
+             if (!overlay) return;
+             Box(new Rect(384, 202, 512, 308), panelStyle);
+             string titleText = "战斗暂停", detail = $"按 [{Game.Input.KeyLabel(InputActionId.Pause)}] 继续当前房间";
+@@ -397,9 +403,6 @@
+                 Game.RetryCurrentRoom();
+             if (GUI.Button(new Rect(646, 384, 210, 44), "保存并返回城镇", button))
+                 Game.LeaveDungeon();
+-            if (Game.Session.RewardBlocked &&
+-                GUI.Button(new Rect(424, 438, 210, 44), "重试本次结算", button))
+-                Game.RetryReward();
+         }
+ 
+         private string CombatHints()
+diff --git a/Assets/Scripts/Adventure/RewardControls.cs b/Assets/Scripts/Adventure/RewardControls.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Scripts/Adventure/RewardControls.cs
+@@ -0,0 +1,33 @@
++using System;
++using DnfPixel.Input;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed class RewardControls
++    {
++        // Update 和 OnGUI 可在同一帧收到输入。写盘失败时同样只处理一次。
++        private int handledFrame = -1;
++        internal bool TryBegin()
++        {
++            if (handledFrame == Time.frameCount) return false;
++            handledFrame = Time.frameCount;
++            return true;
++        }
++
++        internal static void Draw(string reason, InputRouter input, Action retry, Action abandon,
++            GUIStyle panel, GUIStyle title, GUIStyle body, GUIStyle button, GUIStyle danger)
++        {
++            GUI.Box(new Rect(228, 136, 824, 448), "", panel);
++            GUI.Label(new Rect(320, 164, 656, 44), "奖励尚未提交", title);
++            reason = reason.Replace('\n', ' ').Replace('\r', ' ');
++            if (reason.Length > 64) reason = reason.Substring(0, 63) + "…";
++            GUI.Label(new Rect(280, 270, 720, 60), reason, body);
++            GUI.Label(new Rect(280, 340, 720, 32), "重试同一次结算不会重复领取奖励。", body);
++            GUI.Label(new Rect(256, 438, 768, 32), "放弃回镇后，本次奖励不会入账，需重新挑战。", body);
++            if (GUI.Button(new Rect(256, 512, 376, 44),
++                "重试本次结算  [" + input.KeyLabel(InputActionId.Retry) + "]", button)) retry();
++            else if (GUI.Button(new Rect(648, 512, 376, 44), "放弃本次奖励并回镇", danger)) abandon();
++        }
++    }
++}
+diff --git a/Assets/Scripts/Adventure/RewardControls.cs.meta b/Assets/Scripts/Adventure/RewardControls.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Scripts/Adventure/RewardControls.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: 269c8387a6554484af39b270c7085fab
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+diff --git a/Assets/Scripts/Progression/AdventureSession.cs b/Assets/Scripts/Progression/AdventureSession.cs
+--- a/Assets/Scripts/Progression/AdventureSession.cs
++++ b/Assets/Scripts/Progression/AdventureSession.cs
+@@ -161,2 +161,3 @@
+         {
++            if (roomRewardBlocked) return false;
+             if (!Active || Battle == null || Completed) return false;
+@@ -184,2 +185,8 @@
+             Active = false;
++            if (roomRewardBlocked)
++            {
++                roomRewardBlocked = false;
++                pendingRequestId = null;
++                message = "未提交的结算已放弃，需重打本房";
++            }
+             LastMessage = message;

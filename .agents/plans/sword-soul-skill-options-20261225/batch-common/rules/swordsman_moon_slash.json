@@ -1,0 +1,102 @@
+{
+  "skillId": "swordsman_moon_slash",
+  "name": "月光斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "draw",
+      "anim": "lab_moon_slash_draw",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "side",
+      "anim": "lab_moon_slash_side",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "arc",
+      "anim": "lab_moon_slash_arc",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "settle",
+      "anim": "lab_moon_slash_settle",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.4,
+      "shape": "rect",
+      "offsetX": 37,
+      "offsetY": -23,
+      "sizeW": 70,
+      "sizeH": 32,
+      "damage": 0,
+      "hitstopMs": 19
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "type": "vfx",
+      "at": 0.28,
+      "ref": "silver_arc"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.51,
+      "shape": "rect",
+      "offsetX": 29,
+      "offsetY": -47,
+      "sizeW": 58,
+      "sizeH": 74,
+      "damage": 0,
+      "hitstopMs": 32
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面起手，追按上弧",
+    "先横切再向上；首段未追按则直接收招。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

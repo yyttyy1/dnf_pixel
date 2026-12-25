@@ -1,0 +1,179 @@
+{
+  "width": 1536,
+  "height": 864,
+  "spawn": {
+    "x": 720,
+    "y": 728
+  },
+  "masks": {
+    "broken": "walk-broken.png",
+    "repaired": "walk-repaired.png"
+  },
+  "interactables": [
+    {
+      "id": "dojo",
+      "label": "暮铃道场",
+      "type": "facility",
+      "x": 408,
+      "y": 207,
+      "approach": {
+        "x": 408,
+        "y": 222
+      },
+      "prompt": "进入道场与试炼场",
+      "outcomeValue": "dojo",
+      "outcomeKind": "panel",
+      "outcomeFlag": "Open"
+    },
+    {
+      "id": "notice_board",
+      "label": "公告栏",
+      "type": "facility",
+      "x": 635,
+      "y": 351,
+      "approach": {
+        "x": 635,
+        "y": 364
+      },
+      "prompt": "查看公告、线索与已完成变化",
+      "outcomeValue": "notice_board",
+      "outcomeKind": "panel",
+      "outcomeFlag": "Open"
+    },
+    {
+      "id": "workshop",
+      "label": "工坊",
+      "type": "facility",
+      "x": 850,
+      "y": 195,
+      "approach": {
+        "x": 850,
+        "y": 214
+      },
+      "prompt": "打开工坊炉口与制作台",
+      "outcomeValue": "workshop",
+      "outcomeKind": "panel",
+      "outcomeFlag": "Open"
+    },
+    {
+      "id": "storage",
+      "label": "仓库与装备架",
+      "type": "facility",
+      "x": 1052,
+      "y": 213,
+      "approach": {
+        "x": 1052,
+        "y": 234
+      },
+      "prompt": "查看四槽、背包和预设",
+      "outcomeValue": "storage",
+      "outcomeKind": "panel",
+      "outcomeFlag": "Open"
+    },
+    {
+      "id": "inn",
+      "label": "旅馆与药铺",
+      "type": "facility",
+      "x": 1100,
+      "y": 586,
+      "approach": {
+        "x": 1100,
+        "y": 604
+      },
+      "prompt": "进入旅馆药铺休整",
+      "outcomeValue": "inn",
+      "outcomeKind": "rest",
+      "outcomeFlag": "Open"
+    },
+    {
+      "id": "gate",
+      "label": "山门与路牌",
+      "type": "facility",
+      "x": 720,
+      "y": 764,
+      "approach": {
+        "x": 720,
+        "y": 748
+      },
+      "prompt": "查看当前可进入的地区与路线",
+      "outcomeValue": "gate",
+      "outcomeKind": "panel",
+      "outcomeFlag": "Open"
+    },
+    {
+      "id": "bridge",
+      "label": "断桥",
+      "type": "repair",
+      "x": 228,
+      "y": 466,
+      "approach": {
+        "x": 252,
+        "y": 466
+      },
+      "prompt": "查看断桥修复条件",
+      "outcomeValue": "bridge",
+      "outcomeKind": "repair",
+      "outcomeFlag": "world.choice.bridge"
+    },
+    {
+      "id": "clock",
+      "label": "钟楼",
+      "type": "repair",
+      "x": 1304,
+      "y": 303,
+      "approach": {
+        "x": 1304,
+        "y": 324
+      },
+      "prompt": "查看钟楼修复条件",
+      "outcomeValue": "clock",
+      "outcomeKind": "repair",
+      "outcomeFlag": "world.choice.clock"
+    },
+    {
+      "id": "cracked_wall",
+      "label": "塔下裂墙",
+      "type": "clue",
+      "x": 1385,
+      "y": 567,
+      "approach": {
+        "x": 1353,
+        "y": 559
+      },
+      "prompt": "观察裂墙与盾沿高度",
+      "outcomeValue": "hidden.lamplighter",
+      "outcomeKind": "clue",
+      "outcomeFlag": "clue.lamplighter"
+    }
+  ],
+  "area": "dusk_town",
+  "worldSha256": "87c6f6bdc1cfb89871cd8b73b74e921f880f3588d04b06414b85cf5380ea2123",
+  "configSha256": "2352256056da49bb66cce0373efbbcbdeda99ae910b8c153e9f4f8c292b9055a",
+  "origin": "top-left",
+  "yAxis": "down",
+  "maskSampling": "floor",
+  "passValue": 255,
+  "footRadiusIncluded": 7,
+  "movement": {
+    "horizontalPxPerSecond": 112,
+    "depthMultiplier": 0.68,
+    "frameCapMs": 50,
+    "axisOrder": [
+      "x",
+      "y"
+    ],
+    "maxStepPx": 1
+  },
+  "rules": {
+    "maxDistanceSquaredExclusive": 1600,
+    "ties": "first",
+    "hideClueForEvent": "hidden.lamplighter",
+    "repairedMaskIf": {
+      "town.bridge": "repaired"
+    },
+    "repairPrompts": {
+      "selected": "查看已修通地标与路线",
+      "locked": "查看本局已封锁的另一处修复选择"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+--- a/Assets/Scripts/Combat/EnemyBrain.cs
++++ b/Assets/Scripts/Combat/EnemyBrain.cs
+@@ -19,6 +19,7 @@
+             {
+                 case EnemyState.Approaching:
+                     Approach(enemy, playerX, playerY, deltaMs);
++                    if (enemy.IsWarning) onWarning?.Invoke(enemy, enemy.CurrentAttack);
+                     break;
+                 case EnemyState.Warning:
+                     AdvanceWarning(enemy, deltaMs, onAttack);
+@@ -153,6 +154,8 @@
+                 enemy.TargetY = attack.id == "gate_slam" ? enemy.Y : playerY;
+             }
+             enemy.Facing = enemy.ChargeDirection;
++            // 锁定预警即占用本轮，破势、敲铃或转阶段打断时不回退。
++            enemy.AttackSequence++;
+         }
+ 
+         private static void AdvanceWarning(CombatEnemy enemy, float deltaMs,

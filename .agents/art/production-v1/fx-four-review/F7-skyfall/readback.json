@@ -1,0 +1,178 @@
+{
+  "folder": "F7-skyfall",
+  "skillId": "swordsman_skyfall",
+  "passed": true,
+  "configMatch": true,
+  "errors": [],
+  "sourceAtlas": "../F7-skyfall/atlas.json",
+  "sourceAtlasSha256": "cece0106eee5d37e0484b8783d4edd208cc794b05d3b0c3539bd6d9a3ab2c166",
+  "frameCount": 26,
+  "durationSumMs": 760,
+  "artFiles": {
+    "atlas": {
+      "size": [
+        1344,
+        960
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "3943b8ccdb279218b04fdb8dfe75f6eae029dbc2c5155645d8e50e796915aa29"
+    },
+    "back": {
+      "size": [
+        1344,
+        960
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "62e8c91eb8f304115cabd27669dcda04cb8ed8d6b15f64fa1f6085742eec87ca"
+    },
+    "front": {
+      "size": [
+        1344,
+        960
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "1f10e4f4cb4bb15897f1d33ed94d948e5080183b4601a820b042b14c10808728"
+    },
+    "hit": {
+      "size": [
+        1344,
+        960
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "sha256": "cfefcd9e4a4f105db55a5809131c9c912d4a72bebd021fed3261c9d24dbc4163"
+    }
+  },
+  "visibleFrames": {
+    "atlas": 24,
+    "back": 24,
+    "front": 19,
+    "hit": 8
+  },
+  "atlasRecompositionByteErrors": 0,
+  "originalErrors": [
+    "atlas size differs from metadata",
+    "back size differs from atlas",
+    "front size differs from atlas",
+    "hit size differs from atlas"
+  ],
+  "timing": {
+    "skillId": "swordsman_skyfall",
+    "name": "天落",
+    "frameSize": [
+      224,
+      192
+    ],
+    "pivot": [
+      27,
+      165
+    ],
+    "durationMs": 760,
+    "facing": "input",
+    "moveAllowed": false,
+    "interruptible": true,
+    "segments": [
+      {
+        "id": "windup",
+        "atMs": 0,
+        "duration": 360,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "strike",
+        "atMs": 360,
+        "duration": 160,
+        "carrier": "actor",
+        "cancelWindow": 0
+      },
+      {
+        "id": "recovery",
+        "atMs": 520,
+        "duration": 240,
+        "carrier": "actor",
+        "cancelWindow": 0
+      }
+    ],
+    "events": [
+      {
+        "at": 0.5,
+        "type": "hitbox",
+        "active": true,
+        "shape": "rect",
+        "size": [
+          92,
+          58
+        ],
+        "offset": [
+          116,
+          -30
+        ],
+        "damage": 34,
+        "hitstopMs": 85,
+        "activeMs": 440.0,
+        "wallMsIfAllHit": 440.0
+      }
+    ],
+    "allHitMs": 845,
+    "effectOnly": true,
+    "hitstopTimeline": [
+      {
+        "event": 1,
+        "activeMs": 440.0,
+        "hitstopMs": 85,
+        "freezeStartMs": 440.0,
+        "freezeEndMs": 525.0,
+        "allHitWallMs": 440.0
+      }
+    ],
+    "clock": "freezeStartMs/EndMs: elapsed wall ms if all hit; activeMs excludes all freezes",
+    "allHitTicks": [
+      53
+    ],
+    "endTick": 102,
+    "placement": {
+      "anchor": "actor foot root",
+      "coords": "px; +x right, +y down; left: reflect around foot root",
+      "unityPivot": [
+        0.12053571428571429,
+        0.140625
+      ],
+      "direction": "Facing at each event; hold that facing throughout its stop",
+      "onInterrupted": "drop all layers and remaining events immediately",
+      "onHit": "freeze current frame for absolute hitstopMs; hit.png only for the last confirmed event",
+      "onMiss": "skip hit.png and freeze; atlas.png is back + front only",
+      "guardWindowMs": null
+    },
+    "ppu": 32
+  },
+  "corrections": [],
+  "collisionMasks": 2,
+  "previews": {
+    "hit": {
+      "durationMs": 845.0,
+      "encodedFrames": 26,
+      "sha256": "39aeefd32fbb1707b386abac18e97f33f23306f0b617262a43c74d7a7e5dc8a4"
+    },
+    "miss": {
+      "durationMs": 760.0,
+      "encodedFrames": 26,
+      "sha256": "9582e3d8d7eaf7e73596f8ed815521d990cf9519f5fd1febd8e9990996cd2be0"
+    }
+  }
+}

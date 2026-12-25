@@ -1,0 +1,66 @@
+id	scene	stage	tick	playerX	playerY	hp	jump	enemy	x	y	dir	phase	state	stateMs	duration	attack	targetX	targetY	resolved	wall	sequence	bell
+01-spawn	spawn	battle_mountain	0	280	500	100	0	watcher-1	760	500	-1	1	Approaching	0	0		0	0	False	False	0	False
+02-watch	spawn	battle_mountain	242	280	500	100	0	watcher-1	629.6674	500	-1	1	Warning	600.0001	900	watcher_charge	0	0	False	False	0	False
+03-watch-end	spawn	battle_mountain	339	280	500	100	0	watcher-1	369.6677	500	-1	1	Recovering	0	1100		0	0	False	False	0	False
+04-horn-miss	edge-566	battle_mountain	169	280	500	100	0	watcher-1	310.3331	500	-1	1	Attacking	491.6669	500	watcher_charge	0	0	False	False	0	False
+06-missed	edge-566	battle_mountain	170	280	500	100	0	watcher-1	305.9999	500	-1	1	Recovering	0	1100		0	0	False	False	0	False
+05-horn-before	edge-563	battle_mountain	169	280	500	100	0	watcher-1	307.3331	500	-1	1	Attacking	491.6669	500	watcher_charge	0	0	False	False	0	False
+07-hit	edge-563	battle_mountain	170	246	500	76	0	watcher-1	302.9998	500	-1	1	Recovering	0	1100		0	0	True	False	0	False
+08-jump	jump	battle_mountain	34	280	500	100	47.99161	watcher-1	733.9335	500	-1	1	Approaching	0	0		0	0	False	False	0	False
+09-land	jump	battle_mountain	68	280	500	100	0	watcher-1	707.8669	500	-1	1	Approaching	0	0		0	0	False	False	0	False
+10-back	jump	battle_mountain	68	68	424	100	0	watcher-1	707.8669	500	-1	1	Approaching	0	0		0	0	False	False	0	False
+11-front	jump	battle_mountain	68	1126	582	100	0	watcher-1	707.8669	500	-1	1	Approaching	0	0		0	0	False	False	0	False
+12-pair	pair-spawn	battle_mountain_pair	0	280	500	100	0	thrower-1	850	448	-1	1	Approaching	0	0		0	0	False	False	0	False
+12-pair	pair-spawn	battle_mountain_pair	0	280	500	100	0	thrower-2	760	560	-1	1	Approaching	0	0		0	0	False	False	0	False
+13-grip	pair-spawn	battle_mountain_pair	54	280	500	100	0	thrower-1	814.8987	456.7753	-1	1	Approaching	0	0		0	0	False	False	0	False
+13-grip	pair-spawn	battle_mountain_pair	54	280	500	100	0	thrower-2	760	560.1625	-1	1	Warning	441.6668	750	thrower_stone	280	500	False	False	0	False
+14-release-tick54	pair-spawn	battle_mountain_pair	55	280	500	100	0	thrower-1	814.2487	456.9378	-1	1	Approaching	0	0		0	0	False	False	0	False
+14-release-tick54	pair-spawn	battle_mountain_pair	55	280	500	100	0	thrower-2	760	560.1625	-1	1	Warning	450.0002	750	thrower_stone	280	500	False	False	0	False
+15-release-tick55	pair-spawn	battle_mountain_pair	56	280	500	100	0	thrower-1	813.5986	457.1003	-1	1	Approaching	0	0		0	0	False	False	0	False
+15-release-tick55	pair-spawn	battle_mountain_pair	56	280	500	100	0	thrower-2	760	560.1625	-1	1	Warning	458.3335	750	thrower_stone	280	500	False	False	0	False
+16-flight	pair-spawn	battle_mountain_pair	73	280	500	100	0	thrower-1	802.5482	459.8629	-1	1	Approaching	0	0		0	0	False	False	0	False
+16-flight	pair-spawn	battle_mountain_pair	73	280	500	100	0	thrower-2	760	560.1625	-1	1	Warning	600.0001	750	thrower_stone	280	500	False	False	0	False
+17-two-zones	pair-spawn	battle_mountain_pair	77	280	500	100	0	thrower-1	799.9481	460.513	-1	1	Warning	0	750	thrower_stone	280	500	False	False	0	False
+17-two-zones	pair-spawn	battle_mountain_pair	77	280	500	100	0	thrower-2	760	560.1625	-1	1	Warning	633.3333	750	thrower_stone	280	500	False	False	0	False
+18-stone-land	pair-spawn	battle_mountain_pair	92	280	500	100	0	thrower-1	799.9481	460.513	-1	1	Warning	125	750	thrower_stone	280	500	False	False	0	False
+18-stone-land	pair-spawn	battle_mountain_pair	92	280	500	100	0	thrower-2	760	560.1625	-1	1	Attacking	0	1	thrower_stone	280	500	False	False	0	False
+19-dust	pair-spawn	battle_mountain_pair	93	246	500	78	0	thrower-1	799.9481	460.513	-1	1	Warning	133.3333	750	thrower_stone	280	500	False	False	0	False
+19-dust	pair-spawn	battle_mountain_pair	93	246	500	78	0	thrower-2	760	560.1625	-1	1	Recovering	0	350		280	500	True	False	0	False
+20-second-land	pair-spawn	battle_mountain_pair	211	246	500	78	0	thrower-1	799.9481	460.513	-1	1	Attacking	0	1	thrower_stone	280	500	False	False	0	False
+20-second-land	pair-spawn	battle_mountain_pair	211	246	500	78	0	thrower-2	760	563.7369	-1	1	Warning	91.66667	750	thrower_stone	246	500	False	False	0	False
+21-second-dust	pair-spawn	battle_mountain_pair	212	212	500	56	0	thrower-1	799.9481	460.513	-1	1	Recovering	0	350		280	500	True	False	0	False
+21-second-dust	pair-spawn	battle_mountain_pair	212	212	500	56	0	thrower-2	760	563.7369	-1	1	Warning	100	750	thrower_stone	246	500	False	False	0	False
+22-overlap-grip	pair-stress	battle_mountain_pair	53	280	500	100	0	thrower-1	700	484.1625	-1	1	Warning	433.3335	750	thrower_stone	280	500	False	False	0	False
+22-overlap-grip	pair-stress	battle_mountain_pair	53	280	500	100	0	thrower-2	720	504.1625	-1	1	Warning	433.3335	750	thrower_stone	280	500	False	False	0	False
+23-overlap-air	pair-stress	battle_mountain_pair	69	280	500	100	0	thrower-1	700	484.1625	-1	1	Warning	566.6668	750	thrower_stone	280	500	False	False	0	False
+23-overlap-air	pair-stress	battle_mountain_pair	69	280	500	100	0	thrower-2	720	504.1625	-1	1	Warning	566.6668	750	thrower_stone	280	500	False	False	0	False
+24-overlap-contact	pair-stress	battle_mountain_pair	92	280	500	100	0	thrower-1	700	484.1625	-1	1	Attacking	0	1	thrower_stone	280	500	False	False	0	False
+24-overlap-contact	pair-stress	battle_mountain_pair	92	280	500	100	0	thrower-2	720	504.1625	-1	1	Attacking	0	1	thrower_stone	280	500	False	False	0	False
+25-overlap-dust	pair-stress	battle_mountain_pair	93	246	500	78	0	thrower-1	700	484.1625	-1	1	Recovering	0	350		280	500	True	False	0	False
+25-overlap-dust	pair-stress	battle_mountain_pair	93	246	500	78	0	thrower-2	720	504.1625	-1	1	Recovering	0	350		280	500	True	False	0	False
+26-mirror-grip	pair-mirror	battle_mountain_pair	54	1090	500	100	0	thrower-1	834.3994	451.9001	1	1	Warning	249.9999	750	thrower_stone	1090	500	False	False	0	False
+26-mirror-grip	pair-mirror	battle_mountain_pair	54	1090	500	100	0	thrower-2	760	560.1625	1	1	Warning	441.6668	750	thrower_stone	1090	500	False	False	0	False
+27-mirror-release	pair-mirror	battle_mountain_pair	56	1090	500	100	0	thrower-1	834.3994	451.9001	1	1	Warning	266.6666	750	thrower_stone	1090	500	False	False	0	False
+27-mirror-release	pair-mirror	battle_mountain_pair	56	1090	500	100	0	thrower-2	760	560.1625	1	1	Warning	458.3335	750	thrower_stone	1090	500	False	False	0	False
+28-mirror-air	pair-mirror	battle_mountain_pair	74	1090	475.9168	100	0	thrower-1	834.3994	451.9001	1	1	Warning	416.6668	750	thrower_stone	1090	500	False	False	0	False
+28-mirror-air	pair-mirror	battle_mountain_pair	74	1090	475.9168	100	0	thrower-2	760	560.1625	1	1	Warning	608.3334	750	thrower_stone	1090	500	False	False	0	False
+29-gate	sentry	battle_mountain_sentry	275	280	500	110	0	gatekeeper-1	659.6026	500	-1	1	Warning	516.6669	820	gate_charge	0	0	False	False	0	False
+33-right-rail	p2-right	battle_mountain_sentry	49	914	566.584	110	0	gatekeeper-1	840	500	1	2	Warning	400.0001	720	gate_wall_charge	0	0	False	False	0	False
+34-right-before	p2-right	battle_mountain_sentry	135	914	566.584	110	0	gatekeeper-1	1082.834	500	1	2	Attacking	391.6668	500	gate_wall_charge	0	0	False	False	0	False
+35-right-contact	p2-right	battle_mountain_sentry	136	914	566.584	110	0	gatekeeper-1	1088	500	1	2	Staggered	0	1400		0	0	True	True	0	False
+36-right-crash	p2-right	battle_mountain_sentry	149	914	566.584	110	0	gatekeeper-1	1088	500	1	2	Staggered	108.3333	1400		0	0	True	True	0	False
+37-right-stun	p2-right	battle_mountain_sentry	197	914	566.584	110	0	gatekeeper-1	1088	500	1	2	Staggered	508.3336	1400		0	0	True	True	0	False
+38-right-exit	p2-right	battle_mountain_sentry	304	914	566.584	110	0	gatekeeper-1	1088	500	1	2	Approaching	0	0		0	0	True	True	0	False
+30-gate	bell	available	275	280	500	110	0	gatekeeper-1	659.6026	500	-1	1	Warning	516.6669	820	gate_charge	0	0	False	False	0	True
+31-slam	slam-seeded	available	42	280	500	110	0	gatekeeper-1	392	500	-1	1	Warning	341.6667	520	gate_slam	392	500	False	False	1	True
+31-slam-active	slam-seeded	available	65	280	500	110	0	gatekeeper-1	392	500	-1	1	Attacking	8.333333	130	gate_slam	392	500	True	False	1	True
+32-phase	p2-left	available	94	280	500	110	0	gatekeeper-1	354	500	-1	2	Staggered	471.6668	900		0	0	True	False	0	True
+33-left-rail	p2-left	available	209	280	566.584	110	0	gatekeeper-1	354	500	-1	2	Warning	400.0001	720	gate_wall_charge	0	0	False	False	0	True
+34-left-before	p2-left	available	295	280	566.584	110	0	gatekeeper-1	111.1667	500	-1	2	Attacking	391.6668	500	gate_wall_charge	0	0	False	False	0	True
+35-left-contact	p2-left	available	297	280	566.584	110	0	gatekeeper-1	106	500	-1	2	Staggered	0	1400		0	0	True	True	0	True
+36-left-crash	p2-left	available	310	280	566.584	110	0	gatekeeper-1	106	500	-1	2	Staggered	108.3333	1400		0	0	True	True	0	True
+37-left-stun	p2-left	available	358	280	566.584	110	0	gatekeeper-1	106	500	-1	2	Staggered	508.3336	1400		0	0	True	True	0	True
+38-left-exit	p2-left	available	465	280	566.584	110	0	gatekeeper-1	106	500	-1	2	Approaching	0	0		0	0	True	True	0	True
+39-bell	bell-slam-seeded	used	55	280	500	110	0	gatekeeper-1	392	500	-1	1	Staggered	108.3333	1800		392	500	True	False	1	False
+40-bell-stun	bell-slam-seeded	used	120	280	500	110	0	gatekeeper-1	392	500	-1	1	Staggered	649.9999	1800		392	500	True	False	1	False
+41-bell-exit	bell-slam-seeded	used	258	280	500	110	0	gatekeeper-1	392	500	-1	1	Approaching	0	0		392	500	True	False	1	False

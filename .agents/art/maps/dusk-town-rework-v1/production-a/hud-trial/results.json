@@ -1,0 +1,323 @@
+{
+  "projectUnity": "2022.3.62f3",
+  "source": "8a2f2645c20689616e579e482aca3d8de6dab21483dc302b07b6b4e68d907a1c",
+  "patch": "974495344bb0d58ca7937940f155d16030d3cfc59dcb49f6a0c0c09d4f4adb5f",
+  "assemblyReview": "394fea32ef4c14341cf60f4f1ccc55afd61b56fc1c7510c8a777d8c1a11c3427",
+  "sourceIdle": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+  "slots": [
+    [
+      193,
+      308,
+      447,
+      331
+    ],
+    [
+      193,
+      222,
+      447,
+      245
+    ]
+  ],
+  "raisedSlotPixels": {
+    "07_buildings_back": 0,
+    "08_buildings_main": 0,
+    "09_buildings_front": 0,
+    "10_props_back": 0,
+    "11_props_main": 0,
+    "12_foliage": 0,
+    "13_lamps_and_lights": 0,
+    "14_foreground_canopy": 0,
+    "15_state_bridge_open": 0,
+    "16_state_clock_stopped": 0,
+    "17_state_clock_ringing": 0,
+    "18_state_inn_open": 0,
+    "19_state_lamps_gate_on": 0,
+    "20_state_lamps_all_on": 0,
+    "21_state_lamplighter_rescued": 0
+  },
+  "fixedHudHits": 0,
+  "states": {
+    "broken": {
+      "reachable": 71862,
+      "anchors": {
+        "dojo": {
+          "nearest": [
+            118,
+            149
+          ],
+          "promptPositions": 3332,
+          "raised": 0
+        },
+        "notice_board": {
+          "nearest": [
+            232,
+            186
+          ],
+          "promptPositions": 2783,
+          "raised": 0
+        },
+        "workshop": {
+          "nearest": [
+            334,
+            149
+          ],
+          "promptPositions": 2626,
+          "raised": 0
+        },
+        "storage": {
+          "nearest": [
+            432,
+            180
+          ],
+          "promptPositions": 2425,
+          "raised": 0
+        },
+        "inn": {
+          "nearest": [
+            520,
+            238
+          ],
+          "promptPositions": 1722,
+          "raised": 0
+        },
+        "gate": {
+          "nearest": [
+            318,
+            286
+          ],
+          "promptPositions": 4591,
+          "raised": 874
+        },
+        "bridge": {
+          "nearest": [
+            124,
+            248
+          ],
+          "promptPositions": 2766,
+          "raised": 0
+        },
+        "clock": {
+          "nearest": [
+            586,
+            164
+          ],
+          "promptPositions": 1121,
+          "raised": 0
+        },
+        "cracked_wall": {
+          "nearest": [
+            562,
+            274
+          ],
+          "promptPositions": 2766,
+          "raised": 0
+        }
+      },
+      "samples": {
+        "320,250": [
+          "gate",
+          "original"
+        ],
+        "318,286": [
+          "gate",
+          "original"
+        ],
+        "318,307": [
+          "gate",
+          "original"
+        ],
+        "318,308": [
+          "gate",
+          "raised"
+        ],
+        "286,308": [
+          "gate",
+          "raised"
+        ],
+        "350,308": [
+          "gate",
+          "raised"
+        ],
+        "286,310": [
+          null,
+          "hidden"
+        ],
+        "350,310": [
+          null,
+          "hidden"
+        ],
+        "320,324": [
+          "gate",
+          "raised"
+        ],
+        "318,325": [
+          "gate",
+          "raised"
+        ],
+        "318,326": [
+          null,
+          "hidden"
+        ],
+        "562,313": [
+          "cracked_wall",
+          "original"
+        ],
+        "562,314": [
+          null,
+          "hidden"
+        ]
+      },
+      "promptPositions": 24132,
+      "oldFootHits": 874,
+      "oldIdleHits": 557,
+      "firstIdleHitY": 313,
+      "newFootHits": 0,
+      "newFullFrameHits": 0,
+      "raised": 874
+    },
+    "bridge": {
+      "reachable": 74894,
+      "anchors": {
+        "dojo": {
+          "nearest": [
+            118,
+            149
+          ],
+          "promptPositions": 3332,
+          "raised": 0
+        },
+        "notice_board": {
+          "nearest": [
+            232,
+            186
+          ],
+          "promptPositions": 2783,
+          "raised": 0
+        },
+        "workshop": {
+          "nearest": [
+            334,
+            149
+          ],
+          "promptPositions": 2626,
+          "raised": 0
+        },
+        "storage": {
+          "nearest": [
+            432,
+            180
+          ],
+          "promptPositions": 2425,
+          "raised": 0
+        },
+        "inn": {
+          "nearest": [
+            520,
+            238
+          ],
+          "promptPositions": 1722,
+          "raised": 0
+        },
+        "gate": {
+          "nearest": [
+            318,
+            286
+          ],
+          "promptPositions": 4591,
+          "raised": 874
+        },
+        "bridge": {
+          "nearest": [
+            108,
+            248
+          ],
+          "promptPositions": 5013,
+          "raised": 0
+        },
+        "clock": {
+          "nearest": [
+            586,
+            164
+          ],
+          "promptPositions": 1121,
+          "raised": 0
+        },
+        "cracked_wall": {
+          "nearest": [
+            562,
+            274
+          ],
+          "promptPositions": 2766,
+          "raised": 0
+        }
+      },
+      "samples": {
+        "320,250": [
+          "gate",
+          "original"
+        ],
+        "318,286": [
+          "gate",
+          "original"
+        ],
+        "318,307": [
+          "gate",
+          "original"
+        ],
+        "318,308": [
+          "gate",
+          "raised"
+        ],
+        "286,308": [
+          "gate",
+          "raised"
+        ],
+        "350,308": [
+          "gate",
+          "raised"
+        ],
+        "286,310": [
+          null,
+          "hidden"
+        ],
+        "350,310": [
+          null,
+          "hidden"
+        ],
+        "320,324": [
+          "gate",
+          "raised"
+        ],
+        "318,325": [
+          "gate",
+          "raised"
+        ],
+        "318,326": [
+          null,
+          "hidden"
+        ],
+        "562,313": [
+          "cracked_wall",
+          "original"
+        ],
+        "562,314": [
+          null,
+          "hidden"
+        ]
+      },
+      "promptPositions": 26379,
+      "oldFootHits": 874,
+      "oldIdleHits": 557,
+      "firstIdleHitY": 313,
+      "newFootHits": 0,
+      "newFullFrameHits": 0,
+      "raised": 874
+    }
+  },
+  "longText": {
+    "width": 349.0,
+    "text": " [左Shift] 查看本局已封锁的另一处修复选择",
+    "labelWidth": 476,
+    "estimate": "Pillow msyh 18px"
+  }
+}

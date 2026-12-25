@@ -1,0 +1,30 @@
+id	worldX	worldY	mapY	steps	near	prompt	choice	mask	frame
+town	320	110	250	0	gate	 [Z] 查看当前可进入的地区与路线	unselected	10100000	3
+broken-storage	432	180	180	182	storage	 [Z] 查看四槽、背包和预设	unselected	10100000	4
+broken-inn	520	122	238	328	inn	 [Z] 进入旅馆药铺休整	unselected	10100000	5
+broken-cracked_wall	562	86	274	406	cracked_wall	 [Z] 观察裂墙与盾沿高度	unselected	10100000	6
+broken-clock	586	196	164	570	clock	 [Z] 查看钟楼修复条件	unselected	10100000	7
+broken-workshop	334	211	149	1087	workshop	 [Z] 打开工坊炉口与制作台	unselected	10100000	8
+broken-notice_board	232	174	186	1226	notice_board	 [Z] 查看公告、线索与已完成变化	unselected	10100000	9
+broken-dojo	118	211	149	1425	dojo	 [Z] 进入道场与试炼场	unselected	10100000	10
+broken-bridge	124	112	248	1530	bridge	 [Z] 查看断桥修复条件	unselected	10100000	11
+broken-gate	318	74	286	1762	gate	 [Z] 查看当前可进入的地区与路线	unselected	10100000	12
+gate53	318	53	307	1859	gate	 [Z] 查看当前可进入的地区与路线	unselected	10100000	13
+gate52	318	52	308	1860	gate	 [Z] 查看当前可进入的地区与路线	unselected	10100000	14
+gate36	320	36	324	1878	gate	 [Z] 查看当前可进入的地区与路线	unselected	10100000	15
+gate34	318	34	326	1882	-		unselected	10100000	16
+bridge	320	110	250	2352	gate	 [Z] 查看当前可进入的地区与路线	bridge	11100000	17
+open-storage	432	180	180	2534	storage	 [Z] 查看四槽、背包和预设	bridge	11100000	18
+open-inn	520	122	238	2680	inn	 [Z] 进入旅馆药铺休整	bridge	11100000	19
+open-cracked_wall	562	86	274	2758	cracked_wall	 [Z] 观察裂墙与盾沿高度	bridge	11100000	20
+open-clock	586	196	164	2922	clock	 [Z] 查看本局已封锁的另一处修复选择	bridge	11100000	21
+open-workshop	334	211	149	3439	workshop	 [Z] 打开工坊炉口与制作台	bridge	11100000	22
+open-notice_board	232	174	186	3578	notice_board	 [Z] 查看公告、线索与已完成变化	bridge	11100000	23
+open-dojo	118	211	149	3777	dojo	 [Z] 进入道场与试炼场	bridge	11100000	24
+open-bridge	108	112	248	4058	bridge	 [Z] 查看已修通地标与路线	bridge	11100000	25
+open-gate	318	74	286	4306	gate	 [Z] 查看当前可进入的地区与路线	bridge	11100000	26
+ordinary	320	110	250	4344	gate	 [Z] 查看当前可进入的地区与路线	bridge	11101000	27
+clock	320	110	250	4344	gate	 [Z] 查看当前可进入的地区与路线	clock	10010000	28
+hidden	320	110	250	4740	gate	 [Z] 查看当前可进入的地区与路线	clock	10011101	29
+no-clue	562	86	274	5006	-		clock	10011101	30
+inn	320	110	250	5272	gate	 [Z] 查看当前可进入的地区与路线	clock	10011111	31

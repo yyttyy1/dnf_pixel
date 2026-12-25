@@ -1,0 +1,81 @@
+        void Shortcut(int id) { world.Shortcut(id); SyncPanel(); }
+        void TouchSite()
+        {
+            game.OpenSite(world.Near);
+            world.Freeze();
+            SyncPanel();
+            DrawStage();
+        }
+        void TownHud()
+        {
+            if (tab == 0 && !game.SiteMenu)
+            {
+                string near = world.Near;
+                Panel(18,16,650,68);
+                Label(38,28,312,game.Ended ? "旅程已完成" : "暮铃镇   /   铃庭环街",title);
+                Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/16",small);
+                Panel(694,16,568,68);
+                if(Button(705,25,116,world.Running ? "改步行" : "改跑步")) world.Running = !world.Running;
+                if(Button(827,25,121,"街区图")) { Shortcut(5); return; }
+                if(Button(954,25,143,"冒险手记")) { Shortcut(4); return; }
+                if(Button(1103,25,148,"按键设置")) { bindings.OpenSettings(); return; }
+                // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+                int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
+                Panel(18,y,1244,84);
+                Label(40,y+3,692,game.Objective,body,36);
+                Label(40,y+37,702,game.Message,small,44);
+                if (near != null)
+                {
+                    if (Button(746,y+17,498,Key(Interact)+"   "+game.SitePrompt(near),true)) TouchSite();
+                }
+                else Label(749,y+19,498,Key(MoveLeft)+Key(MoveUp)+Key(MoveDown)+Key(MoveRight)+" 移动    "+Key(Pause)+" 菜单    "+Key(QuickSave)+" 保存",small);
+                return;
+            }
+            if (tab == 5) { StreetMap(); return; }
+            Panel(28,24,1224,82);
+            Label(58,42,389,"暮铃镇   /   远征手记",title);
+            Label(451,43,462,$"剑士    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/16");
+            if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+            if (Button(1080,41,145,"按键设置")) { bindings.OpenSettings(); return; }
+            if (tab == 0)
+            {
+                bool routes = game.SiteRoutes;
+                Panel(48,126,751,474);
+                Label(76,138,306,SiteName(game.ActiveSite),title);
+                if (routes && game.TownPages > 1)
+                {
+                    if (Button(468,136,100,"上页")) { game.TurnTownPage(-1); return; }
+                    Label(592,140,68,$"{game.TownPage + 1}/{game.TownPages}",small);
+                    if (Button(671,136,100,"下页")) { game.TurnTownPage(1); return; }
+                }
+                Label(76,192,694,Key(MoveUp)+" / "+Key(MoveDown)+" 选择    "+Key(Interact)+" 确认    "+Key(Pause)+" 返回街上",small);
+                int start = routes ? game.TownPage * Campaign.TownRows : 0;
+                for (int i = start; i < Math.Min(start+Campaign.TownRows,game.SiteCount); ++i)
+                {
+                    bool selected = i == game.SiteIndex;
+                    if (Button(76,241+(i-start)*56,694,(selected ? "›   " : "")+game.SiteRow(i).title,selected))
+                    {
+                        game.PickSiteRow(i); controls.Flush(); SyncPanel(); DrawStage(); return;
+                    }
+                }
+                if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+                Panel(841,126,386,474);
+                Label(879,151,309,"随身菜单",title);
+                if (Button(879,224,309,"冒险手记")) { Shortcut(4); return; }
+                if (Button(879,286,309,"技能  ·  装配")) { Shortcut(3); return; }
+                if (Button(879,348,309,"装备  ·  预设")) { Shortcut(1); return; }
+                if (Button(879,410,309,"制作  ·  升阶")) { Shortcut(2); return; }
+                if (Button(879,514,309,"返回街上")) { world.Close(); SyncPanel(); return; }
+            }
+            else
+            {
+                if (tab == 4) ShowJournal();
+                else if (tab == 3) Skills();
+                else if (tab == 2) CraftGuide();
+                else Workshop();
+                if (tab == 0) { world.Close(); SyncPanel(); return; }
+            }
+            Panel(28,615,1224,80);
+            Label(52,619,1176,game.Message,body,72);
+        }
+

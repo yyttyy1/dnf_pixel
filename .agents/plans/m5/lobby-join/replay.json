@@ -1,0 +1,524 @@
+{
+  "browser": "Edge",
+  "offline": true,
+  "cases": [
+    {
+      "width": 1140,
+      "mode": "keyboard",
+      "steps": [
+        {
+          "action": "空选不能入房",
+          "screen": "home",
+          "character": null,
+          "focus": "goRoster",
+          "status": "请先选择一名剑士。"
+        },
+        {
+          "action": "打开创角",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": ""
+        },
+        {
+          "action": "拦截   ",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": "请先输入角色名。"
+        },
+        {
+          "action": "拦截 秋霜",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": "角色名已存在，请换一个。"
+        },
+        {
+          "action": "拦截 A/B",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": "仅支持汉字、字母、数字、下划线、中点和短横线。"
+        },
+        {
+          "action": "创建失败不产生选角",
+          "screen": "review",
+          "character": null,
+          "focus": "create",
+          "status": "写入失败，原角色与备份已保留。关闭模拟写入失败后可重试。"
+        },
+        {
+          "action": "重试成功并选中",
+          "screen": "selected",
+          "character": "霜桥",
+          "focus": "enterRooms",
+          "status": "新角色已加入名册。"
+        },
+        {
+          "action": "以新角色进入同窗房间列表",
+          "screen": "room-list",
+          "character": "霜桥",
+          "focus": "openCreate",
+          "status": "选择一间房加入，或创建自己的双人小队。"
+        },
+        {
+          "action": "取消不创建房间",
+          "screen": "room-list",
+          "character": "霜桥",
+          "focus": "openCreate",
+          "status": "已取消创建"
+        },
+        {
+          "action": "空房间名",
+          "screen": "error",
+          "character": "霜桥",
+          "focus": "errorRetry",
+          "status": "请输入房间名"
+        },
+        {
+          "action": "连接失败可恢复",
+          "screen": "error",
+          "character": "霜桥",
+          "focus": "errorRetry",
+          "status": "连接失败，请重试"
+        },
+        {
+          "action": "重试建房，房主编号对应选角",
+          "screen": "lobby",
+          "character": "霜桥",
+          "focus": "toggleReady",
+          "status": "房间已创建"
+        },
+        {
+          "action": "队友加入，双人准备",
+          "screen": "lobby",
+          "character": "霜桥",
+          "focus": "toggleReady",
+          "status": "已准备"
+        },
+        {
+          "action": "房主改房清空准备",
+          "screen": "lobby",
+          "character": "霜桥",
+          "focus": "toggleReady",
+          "status": "房间设置已更新，请重新准备"
+        },
+        {
+          "action": "确认开始只达演示终点",
+          "screen": "started",
+          "character": "霜桥",
+          "focus": "startedBack",
+          "status": "模拟开始"
+        },
+        {
+          "action": "关闭自建房",
+          "screen": "room-list",
+          "character": "霜桥",
+          "focus": "refreshRooms",
+          "status": "房间已关闭"
+        },
+        {
+          "action": "退出后换角",
+          "screen": "list",
+          "character": "霜桥",
+          "focus": "BUTTON",
+          "status": ""
+        },
+        {
+          "action": "取消密码房加入",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "已取消加入"
+        },
+        {
+          "action": "密码错误",
+          "screen": "error",
+          "character": "秋霜",
+          "focus": "errorRetry",
+          "status": "密码错误，请重试"
+        },
+        {
+          "action": "重试加入，客机无开始/改房入口",
+          "screen": "lobby",
+          "character": "秋霜",
+          "focus": "toggleReady",
+          "status": "已加入房间"
+        },
+        {
+          "action": "客机可取消准备",
+          "screen": "lobby",
+          "character": "秋霜",
+          "focus": "toggleReady",
+          "status": "已取消准备"
+        },
+        {
+          "action": "客机退出",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "已退出房间"
+        },
+        {
+          "action": "房主关闭后通知客机",
+          "screen": "error",
+          "character": "秋霜",
+          "focus": "errorBack",
+          "status": "房主已关闭房间"
+        },
+        {
+          "action": "返回可操作列表",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "选择一间房加入，或创建自己的双人小队。"
+        },
+        {
+          "action": "取消删除不丢选角",
+          "screen": "list",
+          "character": "秋霜",
+          "focus": "BUTTON",
+          "status": ""
+        },
+        {
+          "action": "删除失败保护",
+          "screen": "delete",
+          "character": "秋霜",
+          "focus": "delete",
+          "status": "写入失败，原角色与备份已保留。关闭模拟写入失败后可重试。"
+        },
+        {
+          "action": "删除选中角色后同步清空",
+          "screen": "list",
+          "character": null,
+          "focus": "BUTTON",
+          "status": "秋霜 已移至「已删除」。"
+        },
+        {
+          "action": "主菜单禁用合作",
+          "screen": "home",
+          "character": null,
+          "focus": "goRoster",
+          "status": "请先选择一名剑士。"
+        },
+        {
+          "action": "恢复后需主动重选",
+          "screen": "list",
+          "character": null,
+          "focus": "BUTTON",
+          "status": "秋霜 已恢复。"
+        },
+        {
+          "action": "同编号恢复至主菜单",
+          "screen": "home",
+          "character": "秋霜",
+          "focus": "play",
+          "status": "已选择　秋霜 · 剑士"
+        },
+        {
+          "action": "手动关闭房间",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "房间已关闭"
+        },
+        {
+          "action": "房间列表返回主菜单",
+          "screen": "home",
+          "character": "秋霜",
+          "focus": "play",
+          "status": "已选择　秋霜 · 剑士"
+        },
+        {
+          "action": "刷新清空临时选角",
+          "screen": "home",
+          "character": null,
+          "focus": "goRoster",
+          "status": "请先选择一名剑士。"
+        },
+        {
+          "action": "删除唯一角色后空名册",
+          "screen": "list",
+          "character": null,
+          "focus": "new",
+          "status": "秋霜 已移至「已删除」。"
+        },
+        {
+          "action": "12 字角色名可读",
+          "screen": "room-list",
+          "character": "钟楼剑士一二三四五六七八",
+          "focus": "openCreate",
+          "status": "选择一间房加入，或创建自己的双人小队。"
+        },
+        {
+          "action": "16 位房间名满长",
+          "screen": "lobby",
+          "character": "钟楼剑士一二三四五六七八",
+          "focus": "toggleReady",
+          "status": "房间已创建"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "mode": "mouse",
+      "steps": [
+        {
+          "action": "空选不能入房",
+          "screen": "home",
+          "character": null,
+          "focus": "goRoster",
+          "status": "请先选择一名剑士。"
+        },
+        {
+          "action": "打开创角",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": ""
+        },
+        {
+          "action": "拦截   ",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": "请先输入角色名。"
+        },
+        {
+          "action": "拦截 秋霜",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": "角色名已存在，请换一个。"
+        },
+        {
+          "action": "拦截 A/B",
+          "screen": "edit",
+          "character": null,
+          "focus": "name",
+          "status": "仅支持汉字、字母、数字、下划线、中点和短横线。"
+        },
+        {
+          "action": "创建失败不产生选角",
+          "screen": "review",
+          "character": null,
+          "focus": "create",
+          "status": "写入失败，原角色与备份已保留。关闭模拟写入失败后可重试。"
+        },
+        {
+          "action": "重试成功并选中",
+          "screen": "selected",
+          "character": "霜桥",
+          "focus": "enterRooms",
+          "status": "新角色已加入名册。"
+        },
+        {
+          "action": "以新角色进入同窗房间列表",
+          "screen": "room-list",
+          "character": "霜桥",
+          "focus": "openCreate",
+          "status": "选择一间房加入，或创建自己的双人小队。"
+        },
+        {
+          "action": "取消不创建房间",
+          "screen": "room-list",
+          "character": "霜桥",
+          "focus": "openCreate",
+          "status": "已取消创建"
+        },
+        {
+          "action": "空房间名",
+          "screen": "error",
+          "character": "霜桥",
+          "focus": "errorRetry",
+          "status": "请输入房间名"
+        },
+        {
+          "action": "连接失败可恢复",
+          "screen": "error",
+          "character": "霜桥",
+          "focus": "errorRetry",
+          "status": "连接失败，请重试"
+        },
+        {
+          "action": "重试建房，房主编号对应选角",
+          "screen": "lobby",
+          "character": "霜桥",
+          "focus": "toggleReady",
+          "status": "房间已创建"
+        },
+        {
+          "action": "队友加入，双人准备",
+          "screen": "lobby",
+          "character": "霜桥",
+          "focus": "toggleReady",
+          "status": "已准备"
+        },
+        {
+          "action": "房主改房清空准备",
+          "screen": "lobby",
+          "character": "霜桥",
+          "focus": "toggleReady",
+          "status": "房间设置已更新，请重新准备"
+        },
+        {
+          "action": "确认开始只达演示终点",
+          "screen": "started",
+          "character": "霜桥",
+          "focus": "startedBack",
+          "status": "模拟开始"
+        },
+        {
+          "action": "关闭自建房",
+          "screen": "room-list",
+          "character": "霜桥",
+          "focus": "refreshRooms",
+          "status": "房间已关闭"
+        },
+        {
+          "action": "退出后换角",
+          "screen": "list",
+          "character": "霜桥",
+          "focus": "BUTTON",
+          "status": ""
+        },
+        {
+          "action": "取消密码房加入",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "已取消加入"
+        },
+        {
+          "action": "密码错误",
+          "screen": "error",
+          "character": "秋霜",
+          "focus": "errorRetry",
+          "status": "密码错误，请重试"
+        },
+        {
+          "action": "重试加入，客机无开始/改房入口",
+          "screen": "lobby",
+          "character": "秋霜",
+          "focus": "toggleReady",
+          "status": "已加入房间"
+        },
+        {
+          "action": "客机可取消准备",
+          "screen": "lobby",
+          "character": "秋霜",
+          "focus": "toggleReady",
+          "status": "已取消准备"
+        },
+        {
+          "action": "客机退出",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "已退出房间"
+        },
+        {
+          "action": "房主关闭后通知客机",
+          "screen": "error",
+          "character": "秋霜",
+          "focus": "errorBack",
+          "status": "房主已关闭房间"
+        },
+        {
+          "action": "返回可操作列表",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "选择一间房加入，或创建自己的双人小队。"
+        },
+        {
+          "action": "取消删除不丢选角",
+          "screen": "list",
+          "character": "秋霜",
+          "focus": "BUTTON",
+          "status": ""
+        },
+        {
+          "action": "删除失败保护",
+          "screen": "delete",
+          "character": "秋霜",
+          "focus": "delete",
+          "status": "写入失败，原角色与备份已保留。关闭模拟写入失败后可重试。"
+        },
+        {
+          "action": "删除选中角色后同步清空",
+          "screen": "list",
+          "character": null,
+          "focus": "BUTTON",
+          "status": "秋霜 已移至「已删除」。"
+        },
+        {
+          "action": "主菜单禁用合作",
+          "screen": "home",
+          "character": null,
+          "focus": "goRoster",
+          "status": "请先选择一名剑士。"
+        },
+        {
+          "action": "恢复后需主动重选",
+          "screen": "list",
+          "character": null,
+          "focus": "BUTTON",
+          "status": "秋霜 已恢复。"
+        },
+        {
+          "action": "同编号恢复至主菜单",
+          "screen": "home",
+          "character": "秋霜",
+          "focus": "play",
+          "status": "已选择　秋霜 · 剑士"
+        },
+        {
+          "action": "手动关闭房间",
+          "screen": "room-list",
+          "character": "秋霜",
+          "focus": "refreshRooms",
+          "status": "房间已关闭"
+        },
+        {
+          "action": "房间列表返回主菜单",
+          "screen": "home",
+          "character": "秋霜",
+          "focus": "play",
+          "status": "已选择　秋霜 · 剑士"
+        },
+        {
+          "action": "刷新清空临时选角",
+          "screen": "home",
+          "character": null,
+          "focus": "goRoster",
+          "status": "请先选择一名剑士。"
+        },
+        {
+          "action": "删除唯一角色后空名册",
+          "screen": "list",
+          "character": null,
+          "focus": "new",
+          "status": "秋霜 已移至「已删除」。"
+        },
+        {
+          "action": "12 字角色名可读",
+          "screen": "room-list",
+          "character": "钟楼剑士一二三四五六七八",
+          "focus": "openCreate",
+          "status": "选择一间房加入，或创建自己的双人小队。"
+        },
+        {
+          "action": "16 位房间名满长",
+          "screen": "lobby",
+          "character": "钟楼剑士一二三四五六七八",
+          "focus": "toggleReady",
+          "status": "房间已创建"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

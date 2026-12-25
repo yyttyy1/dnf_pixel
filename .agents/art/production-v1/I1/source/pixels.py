@@ -1,0 +1,440 @@
+"""Original, one cell per pixel. Dots are clear. Margins are centered on export."""
+
+KEY = dict(zip('knfsrmWicbdgytahlpovuq', '''
+outline blue face raised rim muted highlight text copper bronze alertBase
+brass focus aqua mp hp success danger ink panel disabled well
+'''.split(), strict=True))
+
+ART = {
+    # Worn steel: blunt spine, one broken cutting step, stitched red wrap.
+    'worn_sword': '''
+................kkk
+.............kkkmmk
+............kimWrsk
+...........kiWmrsfk
+..........kiWmrsfk
+..........kmrsfk
+.........kkrmsfk
+.......kimrmrsk
+..kk..kiWmrsfkk
+.kgckkiWmrsfkk
+.kcgcmmrsfkk
+..kbcgrsfkk
+...kbcgcsk
+...khdbggck
+..khpddkbcgk
+.khpddk.kbck
+kgcddk...kk
+kicbk
+.kkk
+''',
+    # Watchman's knife: upturned tip and leaf-shaped knuckle bow.
+    'watchman_blade': '''
+...................k
+..................kWk
+.................kWik
+...............kkiWmk
+.............kkiWtmsk
+..........kkkiWttmrsk
+........kkgWttsfmrsk
+.......kgiWtsnfmrrsk
+......kiWtsnfmmrssk
+..kk.kiWtsfmmrrsfk
+.klWkigtfmmrssffk
+.kglckgmmrsffkkk
+..kcllgsskkk
+...kbclgck
+...kfbgcbbk
+..ksrfnkbgk
+.ktsfnk.kck
+kgfnkk.kgck
+kicbkkkgbk
+.kbgcccbk
+..kkkkkk
+''',
+    # Tempered double edge: fine fuller, swept bronze guard and central stone.
+    'tempered_blade': '''
+....................kk
+..................kkWk
+.................kWWtk
+................kWWtmk
+...............kWWtark
+..............kWmtark
+.............kmmtark
+............kWmtark
+.....kk....kWWtark
+....kgk...kWWtark
+....kick.kWWtark
+....kgickWWtark
+.....kcgmtask
+......kbtWbgkkk
+.....kgbatcgiiikk
+....kmfkbggccbbk
+...krsnk.kkkkkk
+..krsnk
+.kcsnk
+kgcbk
+kitk
+.kk
+''',
+    # Gatebreaker: castellated tip, dark spine, hot inlay and interlocked bars.
+    'gatebreaker_edge': '''
+...............kkk..kk
+..............kWigkkik
+.............kWygbyyck
+............kWygbbgick
+...........kWygbnsgck
+..........kWygbnsrgck
+.........kWygbnsrmgbk
+........kWygbnsmigbk
+....kk.kWygbnsmigbk
+...kigkWygbnsmigbk
+...kyckygbnsmigbk
+...kgbcyynsmigbk
+....kbpbbnmigbkkk
+.....kchhbgybbgick
+....kgbyhbbgiycbk
+...khbkgccgycbkk
+..khbdkkbkgbbk
+.kgbdk...kigk
+kycbk....kck
+kigbk.....k
+.kbk
+..k
+''',
+    'scout_jacket': '''
+......kkkkkkkkk
+.....kiigbbbgick
+...kkigcbddbgigckk
+..kllligcdbgiigcllkk
+.killllgicginccllllfk
+.klllsllgicnnllslllfk
+killfsflcgcnlllfssslfk
+kgcbsnlcgcnllllnfbcgck
+kcbdknlgcnlllslnkdbcbk
+.kkkknlgcnllsssnkkkkk
+.....ksccbbcccssk
+.....kbdbbiggbdbk
+.....khhhbgcbhhdk
+....klsffddddssfdk
+....kllsfbccllsfbdk
+...kilslkgcblssfkdk
+...kcccbk..kcccbkk
+....kkkk....kkkk
+''',
+    'ashguard_mail': '''
+.....kkkk....kkkk
+....kWigskkkksgiWk
+..kkimrcnnffnncrmikk
+.kWWmrngmnnnnmgfrmWWk
+kimmrsfiWmrrmWifssmmik
+kccbbfimWicciWmifsbbck
+kmrsfkWmrcyycrmWkfssrk
+kssfnkrrmgppgmrrknffsk
+.kkk.knsrrccrrsnk.kkk
+.....ksffrmmrffsk
+.....kmmrsffsrmmk
+.....kfrrsnnsrrfk
+.....kmmrrssrrmmk
+....kccbbgyygbbcck
+....krsfnkgbknfsrk
+...kmrsffnkknffsrmk
+...kccbbkk..kkbbcck
+....kkkk......kkkk
+''',
+    'windstep_boots': '''
+.........kkkk..kkkk
+........killickllfk
+........kglicclifsk
+.......kllcbclsscck
+.......kcslickbccck
+......kgillsbdfbbdk
+....kkllcgcbdfslldk
+..kkillcbddfsllsldk
+.kgiglbbnflllsfbddk
+kiiggclllllsfbcgcbk
+kgcclllllsbcgcbbbdk
+kbbggggggccbbdkkkk
+.kdbbbbbbbddkk
+..kkkkkkkkkk
+''',
+    'reckless_boots': '''
+...........kkk....kk
+..........kWmckkkkik
+.........kmmrfgigcck
+.........kccggcbbrsk
+..........kbbfrmrsk
+..........kmmrrffnk
+.........krsfaafnk..k
+.........kmmrtcfsk.kik
+.........krsctgcskkigk
+........kmmrrcbfkyigbk
+........kssffffcWggbk
+......kkicgbbkgWygbkk
+....kkmrrbbskcggbcgbk
+..kkWmrrsfffcgbccbbk
+.kWimrssffkbbssfgbk
+kirrsfffkygcsffccbk
+kgbccgiygbbbcccgcbk
+kdbbbbbddnnnbbbbbdk
+.kkkkkkkk...kkkkkk
+''',
+    'watch_charm': '''
+.....kkkkk
+....kpgchdk
+....khd.kdk
+....kbk.khk
+....kgpgghk
+...kigbbcgck
+..kWigglcgcck
+.kiglllglllcck
+kgcllslllslscck
+kcclsligilslcbk
+kcbfligsgilfcbk
+kgbligsssgilbck
+kgbgsffnnsglbck
+kigcccccccccgck
+.kbcbbgggbcbbk
+..kkkkchdkkkk
+.....khphdk
+....khphhdk
+....khhkhhdk
+....khkkkdk
+.....k...k
+''',
+    'echo_charm': '''
+.........kkkk
+........kWigck
+........kcb.bk
+.....kkkkgccgkkk
+...kkWWmtbccciigkk
+..kWWtarrnfnnnbggck
+.kWttafkkk..kkkbgick
+.kmtask........kgick
+kiWtfk.....kkk..kigbk
+kmtask....kWtgk.kigbk
+ktasnk....kttsk.kgcbk
+kaasnk...kaafk.kcgbk
+.ktask...kffkkkigcbk
+.kmttsk...kkWigcbk
+..kmtask...kccbbk
+...kmtask...kkkk
+....kmttsk
+.....kmtaskk
+......kkmttskk
+........kkmtask
+..........kkkk
+''',
+    'duelist_charm': '''
+.........kkkk
+.......kkWiyckk
+...kkkkigccbcgckkkk
+.kkWWigcbhhhhbcgiigkk
+kiigccbhppyypphbccgick
+kgcbhhpphyWWyhpphhbcgk
+kgcphhhdbyWWybdhhhpcgk
+.kicbhddbyiiybddhbcgk
+.kgcbhpgiyWWyigphbcgk
+..kgcbhhbyiiybhhbcgk
+..kgicbddcggcddbcgck
+...kgicbdcggcdbcgck
+....kgicbbyybbcgck
+.....kgicbyybcgck
+......kgiccbcgck
+.......kgigigck
+........kgigck
+.........kgck
+..........kk
+''',
+    'iron_ore': '''
+.........kkkkkk
+........kWWimmrk
+.......kWmrrrssfk
+......kWmrrrsssfk
+..kkkkimrrrsssffk
+.kWmrsffssffnnnkkk
+kmrrsssfnnkkkWWmrsk
+ksrrssfskWmrimrrrsfk
+krsffsskirrssrsssffk
+kffnffnkrssfrsffffnk
+kfnkkkfnrsffnnnnnnk
+.kkWmmsnffffnkkrrrrk
+kmrsssfknnnkimmrrsfk
+kfrssfnkkkkrssssfffnk
+.kfffnkkkkkfffnnnnnk
+..kkk......kkkkkkkk
+''',
+    'ash_wood': '''
+...............kkkk
+.............kkigcbkk
+...........kkigcbgcck
+.........kkigcbbggcgk
+.......kkigcbbgggcbbk
+.....kkigcbbgggcbddbk
+....kigcbbiggcbbddbk
+...kcccbiggcbbddbbck
+..kicggccbbddbbccbk
+.kigicccbbddbbggcbk
+.kgibggicdbbggcbbk
+kigbbbigcbggcbbdk
+kgbgicbgccccbbdk
+kgbgcbgcbcbbdk
+kcgcbggcbbdk
+.kbgggcbddk
+..kccbbddk
+...kbbddk
+....kkkk
+''',
+    'gate_shard': '''
+...........kk
+..........kmtk
+......kk.kmtak....k
+.....kmgkmtask...krk
+....kWigmtasskkkkrsk
+....kigbmassrrragrrk
+...kigbmssraattaggrk
+...kgcbssstagWigbfk
+..kgcbssstagigcbfnk
+..kgbsssmagigbffnk
+.kgbsssmigigbffnk
+.kbsrsmigWgbfkkk
+.kbrsmigybffk
+kbrsmigybffsk
+krsmitgffnnk
+kfmitgfnnkk
+kmitgfkkk
+ktagfk
+kafk
+kk
+''',
+    'bell_cord': '''
+.......kkkkkkkkk
+.....kkigcbigccgkk
+...kkgcbpgcbigcbgck
+..kWcbpccbbpgbbpccck
+.kgcpgbkgigcbigccbck
+.kbpgkigcbbcbpigbbbk
+kigckigckkkkddccgdbk
+kcbkigck....kkbpgcbk
+kgkgpck......kgbgdbk
+kbgcck.......kgpbdbk
+kgppck......kggdbck
+kgccbk....kkgbbccbk
+ktagttkkkkigbccbbk
+kattagbgigbbgcbdk
+.kccbbpgbbpgbbdk
+kgpkigcbpgcbbkk
+kpbkgcbbbbdkk
+kcbkkgckkkk
+.k..kgck
+....kbbk
+.....kk
+''',
+    'empty_weapon': '''
+...............sss
+.............ssffs
+............ss.ffn
+...........ss.ffn
+..........ss.ffn
+.........ss.ffn
+....s...ss.ffn
+...ss..ss.ffn
+...fsfss.ffn
+....fsf.ffn
+.....fsffn
+....ssfsffn
+...sf.fnsffn
+..sf.fn..nfn
+.sf.fn....n
+ssf.n
+sffn
+.nn
+''',
+    'empty_top': '''
+......sss..sss
+....sssffssffssss....
+...ss...fssn....ss
+..ss.....fn......ss
+.ss.....fn........sn
+ss.....fn..........fn
+sf..fsfn.......sf..fn
+sf.fnsf........sf..fn
+.ffn.sf........sfnnf
+..n..sf........fn
+.....sffffffffffn
+.....snnnnnnnnnfn
+.....sf........fn
+....ss.........ffn
+....sffffffffffffn
+.....nnnnnnnnnnnn
+''',
+    'empty_boots': '''
+.......sssssssssss
+......ssf.......fn
+......sf........fn
+......sffffffffffn
+.......sf......fn
+.......sf......fn
+.......sf......fn
+......ss.......fn
+......sf.......fn
+.....ss........fn
+...sss.........ffn
+.sss...........ffn
+ss.............ffn
+sf.............ffn
+sffffffffffffffffn
+.fnnnnnnnnnnnnnnn
+''',
+    'empty_accessory': '''
+...ssss......ssss
+..ss..ss....ss..fn
+.ss....sfffff....fn
+ss...............ffn
+sf...............ffn
+.sf.............ffn
+..sf...........ffn
+...sff.......fffn
+.....sffssssffn
+.......ss..fn
+......ss.ff.fn
+.....ss.ffff.fn
+....ss.ffffff.fn
+.....sf.ffff.fn
+......sf.ff.fn
+.......sf..fn
+........sffn
+.........nn
+''',
+}
+
+# Frame metal occupies the four-pixel border only. Lower edge is a plain rail.
+CORNER = ( # upper left, x and y 0..6, 'X' is the quality enamel.
+    '...kkkk',
+    '..kWXrr',
+    '.kXifff',
+    'kWiXnnn',
+    'kXfn...',
+    'krfn...',
+    'krfn...',
+)
+CLASPS = {
+    'common': (
+        'kkkkkkkkkkkkkk',
+        'rrrrkWXXnkrrrr',
+        'ffffkXXrnkffff',
+        'nnnnnkkkknnnnn',
+    ),
+    'rare': (
+        'kkkWkkkkkkWkkk',
+        'rrkWXkrrkWXkrr',
+        'ffkXXkffkXXkff',
+        'nnnkknnnnkknnn',
+    ),
+    'epic': (
+        'kXkkkWXXWkkkXk',
+        'rcXkcXiiXckXcr',
+        'ffXXyXyyXyXXff',
+        'nnkbbggggbbknn',
+    ),
+}

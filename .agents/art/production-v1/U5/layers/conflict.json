@@ -1,0 +1,381 @@
+{
+  "controls": [
+    {
+      "id": "swap",
+      "rect": [
+        332,
+        402,
+        512,
+        446
+      ],
+      "focus": false
+    },
+    {
+      "id": "overwrite",
+      "rect": [
+        550,
+        402,
+        730,
+        446
+      ],
+      "focus": false
+    },
+    {
+      "id": "cancel",
+      "rect": [
+        768,
+        402,
+        948,
+        446
+      ],
+      "focus": true
+    }
+  ],
+  "parts": [
+    [
+      "panel",
+      300,
+      184,
+      680,
+      352
+    ],
+    [
+      "alert",
+      336,
+      220,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      804,
+      220,
+      60,
+      32
+    ],
+    [
+      "well",
+      332,
+      268,
+      616,
+      58
+    ],
+    [
+      "cap-normal",
+      464,
+      280,
+      128,
+      32
+    ],
+    [
+      "swap",
+      624,
+      280,
+      null,
+      null
+    ],
+    [
+      "cap-occupied",
+      804,
+      280,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      332,
+      402,
+      180,
+      44
+    ],
+    [
+      "button-danger",
+      550,
+      402,
+      180,
+      44
+    ],
+    [
+      "button-focus",
+      768,
+      402,
+      180,
+      44
+    ],
+    [
+      "focus",
+      764,
+      398,
+      188,
+      52
+    ]
+  ],
+  "text": [
+    {
+      "text": "新键已被占用",
+      "box": [
+        384,
+        214,
+        714,
+        258
+      ],
+      "ink": [
+        384,
+        220,
+        576,
+        252
+      ],
+      "role": "title",
+      "color": "brass",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "text": "Esc",
+      "box": [
+        814,
+        218,
+        854,
+        250
+      ],
+      "ink": [
+        821,
+        228,
+        847,
+        240
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "取消",
+      "box": [
+        876,
+        220,
+        936,
+        252
+      ],
+      "ink": [
+        876,
+        229,
+        908,
+        243
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "重练当前房",
+      "box": [
+        348,
+        280,
+        462,
+        312
+      ],
+      "ink": [
+        348,
+        287,
+        438,
+        305
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "左Ctrl",
+      "box": [
+        474,
+        278,
+        582,
+        310
+      ],
+      "ink": [
+        505,
+        286,
+        551,
+        303
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "拾取 / 交互",
+      "box": [
+        682,
+        280,
+        796,
+        312
+      ],
+      "ink": [
+        682,
+        287,
+        772,
+        305
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "右Shift",
+      "box": [
+        814,
+        278,
+        922,
+        310
+      ],
+      "ink": [
+        841,
+        286,
+        895,
+        303
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "「右Shift」当前属于「拾取 / 交互」。",
+      "box": [
+        332,
+        332,
+        948,
+        362
+      ],
+      "ink": [
+        332,
+        339,
+        641,
+        357
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "请明确选择交换、覆盖或取消，不会静默生成同键双绑定。",
+      "box": [
+        332,
+        362,
+        948,
+        390
+      ],
+      "ink": [
+        332,
+        367,
+        748,
+        384
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "交换",
+      "box": [
+        352,
+        402,
+        492,
+        446
+      ],
+      "ink": [
+        404,
+        415,
+        440,
+        433
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "覆盖",
+      "box": [
+        570,
+        402,
+        710,
+        446
+      ],
+      "ink": [
+        622,
+        415,
+        658,
+        433
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "取消",
+      "box": [
+        788,
+        402,
+        928,
+        446
+      ],
+      "ink": [
+        840,
+        415,
+        876,
+        433
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "交换：把「重练当前房」原来的键交给「拾取 / 交互」。",
+      "box": [
+        332,
+        456,
+        948,
+        480
+      ],
+      "ink": [
+        332,
+        460,
+        733,
+        476
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "覆盖：把「拾取 / 交互」清为未绑定。",
+      "box": [
+        332,
+        480,
+        948,
+        504
+      ],
+      "ink": [
+        332,
+        484,
+        605,
+        500
+      ],
+      "role": "small",
+      "color": "danger",
+      "align": "left",
+      "bold": false
+    }
+  ]
+}

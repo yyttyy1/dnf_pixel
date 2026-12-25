@@ -1,0 +1,530 @@
+{
+  "controls": [],
+  "parts": [
+    [
+      "panel",
+      166,
+      116,
+      948,
+      488
+    ],
+    [
+      "keyboard",
+      212,
+      160,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      380,
+      270,
+      128,
+      32
+    ],
+    [
+      "cap-normal",
+      380,
+      330,
+      128,
+      32
+    ],
+    [
+      "cap-listening",
+      380,
+      390,
+      128,
+      32
+    ],
+    [
+      "cap-occupied",
+      380,
+      450,
+      128,
+      32
+    ],
+    [
+      "cap-empty",
+      380,
+      510,
+      128,
+      32
+    ],
+    [
+      "button-hover",
+      816,
+      264,
+      244,
+      44
+    ],
+    [
+      "button-focus",
+      816,
+      324,
+      244,
+      44
+    ],
+    [
+      "focus",
+      812,
+      320,
+      252,
+      52
+    ],
+    [
+      "button-pressed",
+      816,
+      384,
+      244,
+      44
+    ],
+    [
+      "button-disabled",
+      816,
+      444,
+      244,
+      44
+    ],
+    [
+      "lock",
+      830,
+      454,
+      null,
+      null
+    ],
+    [
+      "button-danger",
+      816,
+      504,
+      244,
+      44
+    ],
+    [
+      "cursor",
+      1024,
+      286,
+      null,
+      null
+    ]
+  ],
+  "text": [
+    {
+      "text": "键帽与按钮",
+      "box": [
+        280,
+        164,
+        696,
+        208
+      ],
+      "ink": [
+        280,
+        170,
+        440,
+        202
+      ],
+      "role": "title",
+      "color": "brass",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "text": "状态对照    /    U5.1",
+      "box": [
+        736,
+        164,
+        1064,
+        208
+      ],
+      "ink": [
+        905,
+        177,
+        1064,
+        194
+      ],
+      "role": "body",
+      "color": "muted",
+      "align": "right",
+      "bold": false
+    },
+    {
+      "text": "默认",
+      "box": [
+        216,
+        264,
+        376,
+        308
+      ],
+      "ink": [
+        216,
+        277,
+        252,
+        294
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "X",
+      "box": [
+        390,
+        268,
+        498,
+        300
+      ],
+      "ink": [
+        438,
+        278,
+        449,
+        290
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "长键名",
+      "box": [
+        216,
+        324,
+        376,
+        368
+      ],
+      "ink": [
+        216,
+        337,
+        270,
+        355
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "右Shift",
+      "box": [
+        390,
+        328,
+        498,
+        360
+      ],
+      "ink": [
+        417,
+        336,
+        471,
+        353
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "正在录入",
+      "box": [
+        216,
+        384,
+        376,
+        428
+      ],
+      "ink": [
+        216,
+        397,
+        288,
+        415
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "请按新键",
+      "box": [
+        390,
+        390,
+        498,
+        422
+      ],
+      "ink": [
+        412,
+        398,
+        476,
+        417
+      ],
+      "role": "small",
+      "color": "aqua",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "已被占用",
+      "box": [
+        216,
+        444,
+        376,
+        488
+      ],
+      "ink": [
+        216,
+        457,
+        288,
+        475
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "左Shift",
+      "box": [
+        390,
+        448,
+        498,
+        480
+      ],
+      "ink": [
+        417,
+        456,
+        471,
+        473
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "覆盖后",
+      "box": [
+        216,
+        504,
+        376,
+        548
+      ],
+      "ink": [
+        216,
+        517,
+        270,
+        535
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "未绑定",
+      "box": [
+        390,
+        510,
+        498,
+        542
+      ],
+      "ink": [
+        420,
+        518,
+        468,
+        536
+      ],
+      "role": "small",
+      "color": "danger",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "悬停",
+      "box": [
+        680,
+        264,
+        784,
+        308
+      ],
+      "ink": [
+        680,
+        277,
+        716,
+        295
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        836,
+        264,
+        1040,
+        308
+      ],
+      "ink": [
+        902,
+        277,
+        974,
+        295
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "焦点",
+      "box": [
+        680,
+        324,
+        784,
+        368
+      ],
+      "ink": [
+        680,
+        337,
+        716,
+        355
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        836,
+        324,
+        1040,
+        368
+      ],
+      "ink": [
+        902,
+        337,
+        974,
+        355
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "按下",
+      "box": [
+        680,
+        384,
+        784,
+        428
+      ],
+      "ink": [
+        680,
+        397,
+        716,
+        415
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        836,
+        386,
+        1040,
+        430
+      ],
+      "ink": [
+        902,
+        399,
+        974,
+        417
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "禁用",
+      "box": [
+        680,
+        444,
+        784,
+        488
+      ],
+      "ink": [
+        680,
+        457,
+        716,
+        475
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        862,
+        444,
+        1040,
+        488
+      ],
+      "ink": [
+        915,
+        457,
+        987,
+        475
+      ],
+      "role": "button",
+      "color": "disabled",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "危险",
+      "box": [
+        680,
+        504,
+        784,
+        548
+      ],
+      "ink": [
+        680,
+        517,
+        716,
+        534
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "覆盖",
+      "box": [
+        836,
+        504,
+        1040,
+        548
+      ],
+      "ink": [
+        920,
+        517,
+        956,
+        535
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    }
+  ]
+}

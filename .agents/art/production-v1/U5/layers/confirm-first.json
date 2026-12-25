@@ -1,0 +1,182 @@
+{
+  "controls": [
+    {
+      "id": "save",
+      "rect": [
+        442,
+        334,
+        622,
+        378
+      ],
+      "focus": false
+    },
+    {
+      "id": "save-quit",
+      "rect": [
+        632,
+        334,
+        838,
+        378
+      ],
+      "focus": false
+    },
+    {
+      "id": "delete",
+      "rect": [
+        442,
+        404,
+        838,
+        448
+      ],
+      "focus": true
+    }
+  ],
+  "parts": [
+    [
+      "panel",
+      410,
+      232,
+      460,
+      256
+    ],
+    [
+      "alert",
+      442,
+      266,
+      null,
+      null
+    ],
+    [
+      "button-normal",
+      442,
+      334,
+      180,
+      44
+    ],
+    [
+      "cap-normal",
+      456,
+      340,
+      54,
+      32
+    ],
+    [
+      "button-normal",
+      632,
+      334,
+      206,
+      44
+    ],
+    [
+      "button-danger",
+      442,
+      404,
+      396,
+      44
+    ],
+    [
+      "focus",
+      438,
+      400,
+      404,
+      52
+    ]
+  ],
+  "text": [
+    {
+      "text": "R 只重练战斗房；删档只在城镇单独确认",
+      "box": [
+        486,
+        266,
+        838,
+        298
+      ],
+      "ink": [
+        486,
+        274,
+        773,
+        291
+      ],
+      "role": "small",
+      "color": "muted",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "F5",
+      "box": [
+        466,
+        338,
+        500,
+        370
+      ],
+      "ink": [
+        473,
+        348,
+        492,
+        360
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "保存进度",
+      "box": [
+        526,
+        334,
+        606,
+        378
+      ],
+      "ink": [
+        526,
+        347,
+        598,
+        364
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "保存并退出",
+      "box": [
+        652,
+        334,
+        818,
+        378
+      ],
+      "ink": [
+        690,
+        347,
+        780,
+        365
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "删档（需再次确认）",
+      "box": [
+        462,
+        404,
+        818,
+        448
+      ],
+      "ink": [
+        559,
+        416,
+        721,
+        436
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    }
+  ]
+}

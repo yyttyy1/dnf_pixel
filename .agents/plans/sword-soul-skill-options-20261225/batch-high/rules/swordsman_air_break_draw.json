@@ -1,0 +1,115 @@
+{
+  "skillId": "swordsman_air_break_draw",
+  "name": "破空拔刀斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "ready",
+      "anim": "opt_c_air_break_draw_ready",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "coil",
+      "anim": "opt_c_air_break_draw_coil",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "hold",
+      "anim": "opt_c_air_break_draw_hold",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "draw",
+      "anim": "opt_c_air_break_draw_draw",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 5,
+      "id": "settle",
+      "anim": "opt_c_air_break_draw_settle",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "at": 0.0,
+      "active": true,
+      "type": "sfx",
+      "ref": "air_break_draw_prepare"
+    },
+    {
+      "segmentIndex": 4,
+      "index": 1,
+      "at": 0.4607142857142857,
+      "active": true,
+      "type": "projectile",
+      "ref": "single_wave"
+    },
+    {
+      "segmentIndex": 4,
+      "index": 2,
+      "at": 0.4607142857142857,
+      "active": true,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 88,
+      "sizeH": 58,
+      "offsetX": 44,
+      "offsetY": -29,
+      "damage": 0,
+      "hitstopMs": 45
+    },
+    {
+      "segmentIndex": 4,
+      "index": 3,
+      "at": 0.4607142857142857,
+      "active": true,
+      "type": "vfx",
+      "ref": "air_break_draw_arc_4_129"
+    },
+    {
+      "segmentIndex": 4,
+      "index": 4,
+      "at": 0.4607142857142857,
+      "active": true,
+      "type": "sfx",
+      "ref": "air_break_draw_swing"
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "https://seicing.com/html/dnfclass/剑魂.html",
+    ".agents/art/swordsman/2026-12-25/motion-v06/grand/progress.md"
+  ],
+  "limitations": [
+    "隔离节奏稿；无正式伤害、MP、冷却、完整动画、音效或无敌。"
+  ]
+}

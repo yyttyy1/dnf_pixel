@@ -1,0 +1,27 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+public static class BuildCampaign
+{
+    public static void Build()
+    {
+        var project = Directory.GetParent(Application.dataPath);
+        if (project.Name != "Project" || project.Parent.Name != "m4-join-review" || project.Parent.Parent.Name != "tmp")
+            throw new InvalidOperationException("Private campaign project required");
+        PlayerSettings.companyName = "CampaignReview";
+        PlayerSettings.productName = "DuskTownCampaign";
+        PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+        PlayerSettings.defaultScreenWidth = 1280;
+        PlayerSettings.defaultScreenHeight = 720;
+        var output = Path.Combine(project.Parent.FullName, "Player", "Campaign.exe");
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+            scenes = new[] { "Assets/Scenes/Campaign.unity" }, locationPathName = output,
+            target = BuildTarget.StandaloneWindows64, options = BuildOptions.None
+        });
+        if (report.summary.result != BuildResult.Succeeded) throw new Exception("Build: " + report.summary.result);
+        Debug.Log("M4 player ready: " + output);
+    }
+}

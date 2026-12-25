@@ -1,0 +1,198 @@
+diff --git a/Assets/Scripts/Progression/ChapterClaims.cs b/Assets/Scripts/Progression/ChapterClaims.cs
+--- a/Assets/Scripts/Progression/ChapterClaims.cs
++++ b/Assets/Scripts/Progression/ChapterClaims.cs
+@@ -28,7 +28,7 @@
+         private readonly WorldService world;
+         private readonly Dictionary<string, RewardRow> ledger;
+         private readonly Dictionary<string, RouteRow[]> plans;
+-        private readonly ItemDefinition[] mixedItems;
++        private readonly Dictionary<string, FirstWin> firstWins = new Dictionary<string, FirstWin>();
+         private readonly RewardRow rescue;
+         private const string Survey = "claim:route_survey";
+ 
+@@ -37,8 +37,7 @@
+         {
+             this.progression = progression;
+             world = new WorldService(progression);
+-            mixedItems = mixedRoomItems.Select(progression.Catalog.Item).ToArray();
+-            if (mixedItems.Length == 0) throw new ArgumentException("缺少哨塔混合房物品表");
++            // mixedRoomItems is retained for existing hosts only. All four rooms use FirstClear.
+             ledger = rewards.ToDictionary(r => r.RewardId);
+             rescue = rewards.Single(r => r.Required == 0 && r.Trigger == "resolve:C1-H1");
+             plans = routes.GroupBy(r => r.Route).ToDictionary(g => g.Key, g => g.OrderBy(r => r.Step).ToArray());
+@@ -49,6 +48,16 @@
+                 "clear:C1-03", "claim:tower_route", "claim:tower_briefing", "clear:C1-04", "claim:chapter_close" };
+             if (!plans["standard"].Select(r => r.Trigger).SequenceEqual(triggers))
+                 throw new ArgumentException("首章标准线触发顺序错误");
++            var drops = (progression.Catalog.Config.firstClears ?? Array.Empty<FirstClearDefinition>())
++                .ToDictionary(row => "clear:" + row.nodeId);
++            var flags = new HashSet<string>();
++            foreach (var row in rewards.Where(r => r.Trigger.StartsWith("clear:", StringComparison.Ordinal)))
++            {
++                if (row.Kind != "encounter" || !drops.TryGetValue(row.Trigger, out var drop) ||
++                    drop.rewardId != row.RewardId || drop.grants == null || drop.grants.Length == 0)
++                    throw new ArgumentException("首章首胜包与权益不匹配：" + row.Trigger);
++                firstWins.Add(row.Trigger, new FirstWin(progression.Catalog, drop, flags));
++            }
+             foreach (string route in new[] { "standard", "bridge", "clock" })
+             {
+                 var plan = plans[route];
+@@ -65,6 +74,59 @@
+                         row.Trigger != (backfill ? Survey : reward.Trigger))
+                         throw new ArgumentException("路线奖励不匹配: " + row.RewardId);
+                 }
++            }
++        }
++
++        private sealed class FirstWin
++        {
++            private readonly List<(ItemDefinition item, int quantity)> grants = new List<(ItemDefinition, int)>();
++            private readonly List<string> labels = new List<string>();
++            private readonly DropTableEntry[] pool;
++            private readonly int poolId;
++
++            internal FirstWin(ProgressionCatalog catalog, FirstClearDefinition drop, HashSet<string> flags)
++            {
++                var config = catalog.Config;
++                ItemDefinition Validate(string id, int quantity)
++                {
++                    var item = catalog.Item(id);
++                    if (quantity < 1 || (item.kind != "equipment" && item.kind != "material"))
++                        throw new ArgumentException("无效首胜物品：" + id);
++                    return item;
++                }
++                foreach (var grant in drop.grants)
++                    grants.Add((Validate(grant.itemId, grant.quantity), grant.quantity));
++                foreach (string flag in drop.blueprints ?? Array.Empty<string>())
++                {
++                    var recipe = config.recipes.SingleOrDefault(r => r.unlockFlag == flag);
++                    if (recipe == null || !flags.Add(flag)) throw new ArgumentException("首章图纸无效：" + flag);
++                    labels.Add("图纸：" + catalog.Item(recipe.outputItem).name);
++                }
++                poolId = drop.optionalPool;
++                if (poolId == 0) return;
++                pool = (config.dropTable ?? Array.Empty<DropTableEntry>())
++                    .Where(d => d.room == poolId && !d.guarantee).ToArray();
++                if (poolId < 0 || pool.Length == 0 || pool.Any(d => d.entryKind != "item" || !d.firstClearOnly ||
++                    !(d.weight > 0)) || float.IsInfinity(pool.Sum(d => d.weight)))
++                    throw new ArgumentException("首章抽选池无效：" + drop.nodeId);
++                foreach (var row in pool) Validate(row.entry, row.quantity);
++            }
++
++            internal bool TryGrant(ProgressionService service, GameProfile p, RewardSummary summary)
++            {
++                var selected = new List<(ItemDefinition item, int quantity)>(grants);
++                if (poolId != 0)
++                {
++                    long seed = unchecked(service.NextEncounterSeed(poolId) + poolId * 7919L);
++                    var rolled = ProgressionService.PickDrop(pool, seed);
++                    selected.Add((service.Catalog.Item(rolled.entry), rolled.quantity));
++                }
++                long slots = selected.Where(g => g.item.kind == "equipment").Sum(g => (long)g.quantity);
++                if (slots > 0 && slots > p.inventoryCapacity - p.inventory.Count) return false;
++                foreach (var g in selected) GrantItem(p, g.item, summary, g.quantity);
++                // Workshop proof is clear:<node> itself. Labels are display only.
++                summary.items.AddRange(labels);
++                return true;
+             }
+         }
+ 
+@@ -103,7 +165,8 @@
+ 
+         public ProgressionResult OnCombat(string route, string nodeId, CombatEvent signal, string requestId)
+         {
+-            if (signal.Type == CombatEventType.RoomCleared) return Settle(route, "clear:" + nodeId, requestId);
++            if (signal.Type == CombatEventType.RoomCleared && signal.Detail == nodeId)
++                return Settle(route, "clear:" + nodeId, requestId);
+             if (nodeId == "C1-04" && signal.Type == CombatEventType.WallStunned && signal.Detail == "gate_wall_charge")
+                 return Settle(route, rescue.Trigger, requestId);
+             return Reject(ProgressionCode.Locked, "未触发奖励");
+@@ -131,24 +194,12 @@
+                     return Reject(ProgressionCode.AlreadyClaimed, "没有未领权益");
+                 if (firstClear)
+                 {
+-                    if (trigger == "clear:C1-03")
+-                    {
+-                        int added = mixedItems.Count(i => i.kind == "equipment");
+-                        if (added > 0 && added > p.inventoryCapacity - p.inventory.Count)
+-                            return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+-                        foreach (var item in mixedItems) GrantItem(p, item, summary);
+-                    }
+-                    else
+-                    {
+-                        // C1-02 may already have survey XP. C1-01/04 are never backfilled.
+-                        if (pending.Length == 0 && trigger != "clear:C1-02")
+-                            return Reject(ProgressionCode.Locked, "首通权益存在，但实战记录缺失，请核对存档");
+-                        int layer = trigger == "clear:C1-01" ? 1 : trigger == "clear:C1-02" ? 2 : 3;
+-                        summary = progression.ChapterItems(p, layer);
+-                        if (summary == null) return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+-                    }
++                    if (pending.Length == 0 && trigger != "clear:C1-02" && trigger != "clear:C1-03")
++                        return Reject(ProgressionCode.Locked, "首通权益存在，但实战记录缺失，请核对存档");
++                    if (!firstWins[trigger].TryGrant(progression, p, summary))
++                        return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+                     p.world.worldFlags.Add(trigger);
+-                    p.encounterCounter++;
++                    p.encounterCounter = checked(p.encounterCounter + 1);
+                 }
+                 if (newRoute) CompleteRoute(p.world, path);
+                 if (hidden) Rescue(p.world);
+diff --git a/Assets/Scripts/Progression/ProgressionService.cs b/Assets/Scripts/Progression/ProgressionService.cs
+--- a/Assets/Scripts/Progression/ProgressionService.cs
++++ b/Assets/Scripts/Progression/ProgressionService.cs
+@@ -426,37 +426,33 @@
+             }
+         }
+ 
+-        internal RewardSummary ChapterItems(GameProfile candidate, int layer)
+-        {
+-            long seed = unchecked(NextEncounterSeed(layer) + layer * 7919L);
+-            return ResolveDrops(candidate, layer, seed, true, itemsOnly: true);
+-        }
+-
+-        private RewardSummary ResolveDrops(GameProfile candidate, int layer, long seed, bool firstClear,
+-            bool itemsOnly = false)
++        // Shared weighted draw only. The legacy room and chapter own different guaranteed grants.
++        internal static DropTableEntry PickDrop(IList<DropTableEntry> pool, long seed)
++        {
++            float total = 0;
++            foreach (var row in pool) total += row.weight;
++            ulong state = unchecked((ulong)seed);
++            float roll = (float)(DeterministicRng.Next(ref state) % 1000000UL) / 1000000f * total;
++            foreach (var row in pool)
++            {
++                if (roll < row.weight) return row;
++                roll -= row.weight;
++            }
++            return pool[pool.Count - 1]; // Rounding at the upper bound still yields exactly one item.
++        }
++
++        private RewardSummary ResolveDrops(GameProfile candidate, int layer, long seed, bool firstClear)
+         {
+             var guaranteed = new List<DropTableEntry>();
+             var random = new List<DropTableEntry>();
+             foreach (var row in catalog.Config.dropTable ?? Array.Empty<DropTableEntry>())
+             {
+-                if (row.room != layer || (row.firstClearOnly && !firstClear) ||
+-                    (itemsOnly && row.entryKind != "item")) continue;
++                if (row.room != layer || (row.firstClearOnly && !firstClear)) continue;
+                 if (row.guarantee) guaranteed.Add(row);
+                 else if (!random.Contains(row)) random.Add(row);
+             }
+             var selected = new List<DropTableEntry>(guaranteed);
+-            if (random.Count > 0)
+-            {
+-                float total = 0;
+-                foreach (var row in random) total += row.weight;
+-                ulong state = unchecked((ulong)seed);
+-                float roll = (float)(DeterministicRng.Next(ref state) % 1000000UL) / 1000000f * total;
+-                foreach (var row in random)
+-                {
+-                    if (roll < row.weight) { selected.Add(row); break; }
+-                    roll -= row.weight;
+-                }
+-            }
++            if (random.Count > 0) selected.Add(PickDrop(random, seed));
+             long newEquipment = 0;
+             foreach (var row in selected)
+                 if (row.entryKind == "item" && catalog.Item(row.entry).kind == "equipment")

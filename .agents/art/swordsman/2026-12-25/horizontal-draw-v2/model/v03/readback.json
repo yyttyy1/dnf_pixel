@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "blender": "5.3.1",
+  "script_sha256": "710014aae0590e2492b129c83d9ca0f7622d974d6f1f6590a11db9d7708e569c",
+  "check_sha256": "53535c8f29ac439fe64adaa5b468540b73eafa3777d4ff15e13bdb7947b5fb03",
+  "idle": {
+    "sha256": "d9570c34bc43aa0b1f8c08da23f8f3992717e72e7fb6a653adb2be23bf691a92",
+    "joints": 42,
+    "meshes": 140,
+    "scene_meshes": 140,
+    "display_helpers": [],
+    "rigid_vertices": 10492,
+    "ik": 4,
+    "anchors_checked": 28,
+    "reopen_error": 7.925400800034838e-06,
+    "grip_errors": {
+      "R": 1.0956883709980066e-05
+    },
+    "grip_distance": 8.000003695487123,
+    "sword_mesh_length": 79.99999269843102,
+    "sword_min_z": 3.3432276248931885,
+    "sole_min_z": {
+      "R": 5.6557478274044115e-06,
+      "L": -5.866128049092367e-06
+    },
+    "screen_angle_deg": -52.59463775345082,
+    "idle_reference_y": {
+      "R": 116.62487030029297,
+      "L": 115.58125352859497,
+      "Tip": 119.49999237060547
+    }
+  },
+  "low": {
+    "sha256": "c88ef4e32d0177dbfaa020edc925d73ac85735f37e5a420b6422fff529316a10",
+    "joints": 42,
+    "meshes": 140,
+    "scene_meshes": 140,
+    "display_helpers": [],
+    "rigid_vertices": 10492,
+    "ik": 4,
+    "anchors_checked": 28,
+    "reopen_error": 6.9428538220219784e-06,
+    "grip_errors": {
+      "R": 0.0016590925367489123,
+      "L": 0.0016882665208393527
+    },
+    "grip_distance": 8.00000705499892,
+    "sword_mesh_length": 80.00000082716382,
+    "sword_min_z": 28.99439239501953,
+    "sole_min_z": {
+      "R": 2.135406703018816e-06,
+      "L": -4.535118023341056e-06
+    },
+    "screen_angle_deg": 0.0
+  },
+  "inverse_bind_max_abs_error": 2.0265579223632812e-05,
+  "glb": {
+    "sha256": "2317d1b7f0b1d11ef1798085649d3243226349c216b8587a4b7492f98a08e98f",
+    "size": 1119348,
+    "skins": 1,
+    "palette": 26,
+    "source_meshes": 140,
+    "source_weighted_vertices": 20472,
+    "joints": 42,
+    "meshes": 140,
+    "scene_meshes": 141,
+    "display_helpers": [
+      {
+        "name": "Icosphere",
+        "custom_shape_users": [
+          "ROOT",
+          "COG",
+          "Pelvis",
+          "KneePole.L",
+          "KneePole.R",
+          "Spine",
+          "Chest",
+          "Clavicle.L",
+          "UpperArm.L",
+          "Forearm.L",
+          "Hand.L",
+          "Clavicle.R",
+          "UpperArm.R",
+          "Forearm.R",
+          "Hand.R",
+          "ElbowPole.L",
+          "ElbowPole.R",
+          "Neck",
+          "Head",
+          "Hair",
+          "Thigh.L",
+          "Shin.L",
+          "Foot.L",
+          "Ball.L",
+          "Heel.L",
+          "Toe.L",
+          "Thigh.R",
+          "Shin.R",
+          "Foot.R",
+          "Ball.R",
+          "Heel.R",
+          "Toe.R",
+          "FootTarget.L",
+          "FootTarget.R",
+          "HandTarget.L",
+          "Sword_CTRL",
+          "Grip_Main",
+          "Grip_Off",
+          "Guard",
+          "HandTarget.R",
+          "Pommel",
+          "Tip"
+        ],
+        "hidden_collections": [
+          "glTF_not_exported"
+        ]
+      }
+    ],
+    "rigid_vertices": 20472,
+    "ik": 0,
+    "anchors_checked": 28,
+    "reopen_error": 9.464016412960544e-05,
+    "grip_errors": {
+      "R": 1.0800124791055798e-05
+    },
+    "grip_distance": 8.000007271763359,
+    "sword_mesh_length": 80.00003045797348,
+    "sword_min_z": 3.343186378479004,
+    "sole_min_z": {
+      "R": -4.128551154281013e-06,
+      "L": -6.035079422872514e-07
+    },
+    "leaf_display_lengths": {
+      "Hand.R": 18.000012198251987,
+      "Hand.L": 18.000001695421027
+    },
+    "bind_head_max_error": 2.4873354636659578e-05
+  },
+  "glb_no_bone_shape": {
+    "joints": 42,
+    "meshes": 140,
+    "scene_meshes": 140,
+    "display_helpers": [],
+    "rigid_vertices": 20472,
+    "ik": 0,
+    "anchors_checked": 28,
+    "reopen_error": 9.464016412960544e-05,
+    "grip_errors": {
+      "R": 1.0800124791055798e-05
+    },
+    "grip_distance": 8.000007271763359,
+    "sword_mesh_length": 80.00003045797348,
+    "sword_min_z": 3.343186378479004,
+    "sole_min_z": {
+      "R": -4.128551154281013e-06,
+      "L": -6.035079422872514e-07
+    },
+    "leaf_display_lengths": {
+      "Hand.R": 18.000012198251987,
+      "Hand.L": 18.000001695421027
+    },
+    "bind_head_max_error": 2.4873354636659578e-05
+  }
+}

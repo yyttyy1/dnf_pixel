@@ -1,0 +1,156 @@
+{
+  "version": "E2 v01",
+  "date": "2026-12-25",
+  "status": "original draft, review pending; not integrated",
+  "license": "Original art and drawing code created for dnf_pixel. No third-party art. Shared palette: project H7.",
+  "enemy_id": "stone_thrower",
+  "attack_id": "thrower_stone",
+  "canvas": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "unity_pivot": [
+    0.5,
+    0.09375
+  ],
+  "coords": "top left, +x right, +y down, outside edges exclusive; mirror x at 64 using 128-x for points",
+  "master_facing": -1,
+  "ppu": 32,
+  "phases_ms": [
+    750,
+    1,
+    350
+  ],
+  "timeline": "timing.csv",
+  "duration_ms": {
+    "idle": 1200,
+    "move": 640,
+    "attack": 1101,
+    "hurt": 320,
+    "stagger": 900,
+    "death": 480
+  },
+  "layering": [
+    "props/shadow.png",
+    "frames/<pose_id>.png",
+    "props/stone_00.png if held, else flying rock by time",
+    "thumb/<pose_id>.png if listed"
+  ],
+  "rock": {
+    "canvas": [
+      28,
+      28
+    ],
+    "pivot": [
+      14,
+      14
+    ],
+    "landing_anchor": [
+      14,
+      24
+    ],
+    "grip_start_ms": 90,
+    "release_ms": 450,
+    "release_hand": [
+      33,
+      50
+    ],
+    "release_center": [
+      27,
+      43
+    ],
+    "release_offset_left": [
+      -37,
+      -73
+    ],
+    "release_offset_right": [
+      37,
+      -73
+    ],
+    "lock_at_ms": 0,
+    "land_ms": 750,
+    "center_at_landing": "TargetX, TargetY-10",
+    "target": "locked CombatEnemy.TargetX/Y",
+    "flight": "u=clamp((Warning.StateMs-450)/300); center=lerp(start,end,u)+(0,-280*u*(1-u)); turn=floor(8*u)%8",
+    "interrupt": "drop visual at Staggered, Dead, room reset; no projectile object or hitbox",
+    "active": "Attacking uses stone_00 on locked ground for attack state only; hide at Recovering"
+  },
+  "hashes": {
+    "frames/attack_00.png": "a1931a6d52010703a8a85d293fa848f88513f0cc3cfda6094167bfacda84ca20",
+    "frames/attack_01.png": "c243b76112cab2a593406256736e706e0f83568352c09a194608b3df383d38b2",
+    "frames/attack_02.png": "fe8cbf7b0f8e0dd24f4edb9aa084e1f1a5b4bc76efa3c134a636a4f0200afade",
+    "frames/attack_03.png": "c087fcd6c5907925793671ca1047db556f3fcaf505718d70c9974198b9d1406b",
+    "frames/attack_04.png": "c024f7d44f6d995020b18bba0f635f7941f5ad8cbadc41e4169865edea183450",
+    "frames/attack_05.png": "df882d1d97cb4f09b3491222d329b96599fc91451b9090bc93bcd4c38bcf9e57",
+    "frames/attack_06.png": "aaec272c6040f2c157e5e64f75a369d78be22b0c869d33349113cc57494d5e57",
+    "frames/attack_07.png": "5ec935db9aaefba7f1604c411447988fe713c45f3341656c9f2b3873d9e3863d",
+    "frames/attack_08.png": "8e204c2cacfba637648f6a88e60fe702612aa52380d488908b4e7bfb7cd539b0",
+    "frames/attack_09.png": "86734bad8f11bcf6ecb5e0e04e33594890115d19992585fd3e70d83960e040a6",
+    "frames/attack_10.png": "3d83801c57734d30511ead611123524f6b756cebf4b2806dc265b7136e0c53f6",
+    "frames/attack_11.png": "9014e43c260bb1874dda952d7b594e2d0947839dac853a309f328bef34d02dd4",
+    "frames/attack_12.png": "76ffbc706228c84a7d7aa894ec48c1ffd141f414c350bdc447f2c0c82afcecad",
+    "frames/attack_13.png": "2bc1dd8a46421ca44ef42dcac17acaca8246b176ff20415aa5df65aa3076fede",
+    "frames/attack_14.png": "bed6324bd7ac42e39bdc67a873dbe9909db9d8e4c75381c6e54d0886fb61b40c",
+    "frames/attack_15.png": "28cfcfab480444de874e540beb8e29d73cf2b74c9bd9087e9554389c752f543e",
+    "frames/attack_16.png": "e38cb489f4c97274662d4d156ac4f6ba02e4857b228e4fdd11e4ed10d9dcf1d4",
+    "frames/attack_17.png": "db3f6f67f5253089adba875f84db9cd986115e4987b4f62e0896ed1acd396c38",
+    "frames/attack_18.png": "024da3accea84a2fff7becc6fc99688d7b5aa1e356b278d0541d30b11aead2de",
+    "frames/attack_19.png": "f11c6564bbf57883de230777189d93f73dadf2666bb1bb9e9baae5151b36ceb5",
+    "frames/attack_20.png": "8df9cc60b39098d864f38aeff74bbb34c48341ddd0e2053af5654885bac330bd",
+    "frames/death_00.png": "147e147aa50a9cd541a7eaa9b184abec279aee0a36c815470efaffcd74f52d7d",
+    "frames/death_01.png": "42bf230b3c5c4134c3f104944926724d17ab6bbe76b83f15256791a2b8e8c114",
+    "frames/death_02.png": "481e1f3ca322c04bef727d681cb7d2d31b0666d169c416fd65bd113c12afa9e4",
+    "frames/death_03.png": "d6ea1d443bce42c93516fa80b35b9204708619baa1541599e2985098631fc2dc",
+    "frames/death_04.png": "334c3ac832f1992b8ffa7b792b01a3b69dc642412acc6e5fe8377e08d6e7e788",
+    "frames/death_05.png": "0545ac55367c48aaeaa3a2cc2ee5b8aefda3fe8563e41d694b39e7a244e14281",
+    "frames/hurt_00.png": "9ab6e473730340de89669e61afa78a491dff746a24d799d0288ba3588e7131d1",
+    "frames/hurt_01.png": "1ce4ccca7514a0bf25773b0916b19a15f2e55c52287af4f2cc3ddb620c380852",
+    "frames/hurt_02.png": "996f0fc4544215c1e28eea2c7302c71b6667912315ff7e08184acc4b0e23cc59",
+    "frames/hurt_03.png": "a8bbb9ba22163bc55914ce54f23f59261a7212d4f78cd6e5318402533c7b3290",
+    "frames/hurt_04.png": "8df9cc60b39098d864f38aeff74bbb34c48341ddd0e2053af5654885bac330bd",
+    "frames/idle_00.png": "8df9cc60b39098d864f38aeff74bbb34c48341ddd0e2053af5654885bac330bd",
+    "frames/idle_01.png": "bb07e3bd464c6e920d2e5b492add010d9e1bbad21fb06a97d2efc6f65bce1420",
+    "frames/idle_02.png": "095ec8fdb57c8d013b1294f6200d03140e4d9bf778063944e6c9fb6bddbf8ac9",
+    "frames/idle_03.png": "60b9d894e6b296df0268993f8748c4e80d53000147ed7934dbf1fc3242b31642",
+    "frames/idle_04.png": "76b791e359bdb9d29a3ad9213749204792ef4098f849955c1623c6e0876f4835",
+    "frames/idle_05.png": "557a6a7cf9a9047f09124dc05f7fa050ba9537b42a54d76cb3d519a9bdc575d0",
+    "frames/idle_06.png": "b1b3b7698720c63f389f5c255622f96fdcb71c0cf751e102586b3550357f287b",
+    "frames/move_00.png": "51558a1499d804f27bf496367a176746af04c40a6910433e3bf3ac9f435fbe78",
+    "frames/move_01.png": "400d266cc24da29d71c86ef33fa183abe64f20dc37079a30a0c993f0512c8f02",
+    "frames/move_02.png": "bb713bc6d19f68bf6b47fb6ccd6c6929dae38eb46fe6b099a2ed4b4901583df5",
+    "frames/move_03.png": "be6f111ed12426050c1454ab8c6e8729a636ed4606fbf1d1a6642f8185b49d62",
+    "frames/move_04.png": "2221f67f9339b12fceadb5fa241f47168470a89584bc545d8dd25f0c9ef1d7ac",
+    "frames/move_05.png": "a396f51199743a7ffe2383a6692fe770de211231f7b13289cf9cdbcda61748a9",
+    "frames/move_06.png": "c662dfbe195f2c242d50e68f31ba2c032e7d4f0bc461e9137c5848c97d077857",
+    "frames/move_07.png": "ba8659418c9e611f8913ee7261ee1bda348f249e4dd5a78d44a06e52b8f45a2e",
+    "frames/stagger_00.png": "2759037aba66a0bcfa546d8b531efbe3e21c4e4548031c647e0668b171d0e09d",
+    "frames/stagger_01.png": "256b83e97cf7dbf380be14017445116d86f65375a7d99a26527a029aa69dab3c",
+    "frames/stagger_02.png": "d050b457adc0997a27fd6c86ba22d977fb20418a4715ce7a1f581a675a996ef7",
+    "frames/stagger_03.png": "a139561cdb553f13b373f50a912ccb9ce89eda1b5891ed53a55a8d554ed5e17d",
+    "frames/stagger_04.png": "1683865cd2be83478a5f59dfbe9eaa09b2c899bf68a783359c5f1ed21271061a",
+    "frames/stagger_05.png": "0dcca6f904e16a3b0612d72e3b7c3b83b8ae6f0a69f759733e015a0b191b2fb4",
+    "frames/stagger_06.png": "6273fc4dab5927eceaa79ca0330b23e7b011f84d77eee8684830cf7421a2ed64",
+    "frames/stagger_07.png": "8df9cc60b39098d864f38aeff74bbb34c48341ddd0e2053af5654885bac330bd",
+    "thumb/attack_02.png": "49f47d01d360e18164f903400de9a077d8c67200e18c777d2706adfbe61c98ad",
+    "thumb/attack_03.png": "0bfc1de93f798f539996d09f71442f0f0f6012d61f2127828b634ee9013056d3",
+    "thumb/attack_04.png": "979d358993715390d999bcf55ac4547a6fdb807f276ac4235db59a97ea6ec17a",
+    "thumb/attack_05.png": "1943b4780520183ddf2ed13f9d254d6b38f4b9186a29a6f09980617ec00c1160",
+    "thumb/attack_06.png": "6e0f3568e85b5bff88a26d85a9cad71458e5739bc973b72595f6a4c759de2291",
+    "thumb/attack_07.png": "4727c818ddce0b14be763c51ba2a51a2e4abfff5daa2fb5ff8cab51624a86ef6",
+    "thumb/attack_08.png": "53a11d3bc9b6c639c0264099f09534f68ad7ab10121d7d19ca3d6b8fba22758e",
+    "thumb/attack_09.png": "0175eaa4382e59c88786620df507652e7715981c43d183bb0486909abab65c59",
+    "props/shadow.png": "20e52ac30f0b3a9365f01431766acfb20a9feb8ea21501b2feea654920e2ea28",
+    "props/stone_00.png": "aef308932cc4d82db3d67c5f0bdc91e470fdb4988698b205bc96b5c603d6db25",
+    "props/stone_01.png": "ee9dd48a58f07fe81d085c3b20a969cc2e7b21db9392537cdb6bf1dc2b4692fe",
+    "props/stone_02.png": "1c091d04da551f0489ef9a700a82c546e7eacf8917044c6dc5f326bc24363e07",
+    "props/stone_03.png": "bf4a3491a86c536c77e1fe65330ab5dde61842919adee232204fc32232f017a1",
+    "props/stone_04.png": "99441b5c1fbf0a030ddbe1d6396e0037b77499028336ea119711c915aa9830b4",
+    "props/stone_05.png": "aa06802dbe4b15794bee7467261dd14da83a03c25c4033ac19843706b52f03a2",
+    "props/stone_06.png": "49ed40d9268d27c6adc9cdab0e6a4534410c353ad9ee2f99056e158e03fcd9e5",
+    "props/stone_07.png": "ab933ffe94fb9813f8db66569e622808c6e86ffbbcc171a1697362cc30836ab4"
+  }
+}

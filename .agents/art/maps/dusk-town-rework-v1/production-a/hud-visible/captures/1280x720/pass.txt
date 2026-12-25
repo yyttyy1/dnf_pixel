@@ -1,0 +1,100 @@
+PASS fresh isolated profile
+PASS repaint town
+PASS near gate at 318,53
+PASS repaint gate53
+PASS near gate at 318,52
+PASS repaint gate52
+PASS near gate at 320,36
+PASS repaint gate36
+PASS near - at 318,34
+PASS repaint gate34
+PASS near gate at 318,74
+PASS interact opens gate
+PASS repaint routes-unselected
+PASS mapped Pause closes town modal
+PASS near storage at 432,180
+PASS interact opens storage
+PASS repaint storage
+PASS mouse switches actual preset
+PASS mapped Pause closes town modal
+PASS near workshop at 334,211
+PASS interact opens workshop
+PASS repaint workshop
+PASS mapped Pause closes town modal
+PASS near dojo at 118,211
+PASS interact opens dojo
+PASS repaint dojo
+PASS mapped Pause closes town modal
+PASS near notice_board at 232,174
+PASS interact opens notice_board
+PASS repaint board-new
+PASS mapped Pause closes town modal
+PASS near cracked_wall at 562,86
+PASS interact opens cracked_wall
+PASS repaint clue
+PASS mapped Pause closes town modal
+PASS near inn at 520,122
+PASS interact opens inn
+PASS repaint inn-before
+PASS inn button opens lit window via real rest
+PASS repaint inn-open
+PASS mapped Pause closes town modal
+PASS near bridge at 124,112
+PASS interact opens bridge
+PASS repaint bridge-short
+PASS insufficient confirm disabled
+PASS mapped Pause closes town modal
+PASS first clear grants one cord
+PASS near bridge at 124,112
+PASS interact opens bridge
+PASS repaint bridge-confirm
+PASS cancel preserves cord
+PASS near bridge at 124,112
+PASS interact opens bridge
+PASS repaint bridge-confirm-again
+PASS bridge commits once
+PASS near bridge at 108,112
+PASS interact opens bridge
+PASS repaint bridge-done
+PASS mapped Pause closes town modal
+PASS near clock at 586,196
+PASS interact opens clock
+PASS repaint clock-locked
+PASS opposite repair stays locked
+PASS mapped Pause closes town modal
+PASS remapped interact
+PASS near clock at 586,196
+PASS repaint long-key
+PASS near gate at 318,74
+PASS interact opens gate
+PASS repaint routes-bridge
+PASS sentry enters same boss without bell
+PASS ordinary result fixture
+PASS repaint ordinary
+PASS near notice_board at 232,174
+PASS interact opens notice_board
+PASS repaint board-ordinary
+PASS mapped Pause closes town modal
+PASS first clear grants one cord
+PASS near clock at 586,196
+PASS interact opens clock
+PASS repaint clock-confirm
+PASS clock commits once
+PASS near bridge at 124,112
+PASS interact opens bridge
+PASS repaint bridge-locked
+PASS mapped Pause closes town modal
+PASS near gate at 318,74
+PASS interact opens gate
+PASS repaint routes-clock
+PASS clock enters same boss with one bell
+PASS hidden result fixture
+PASS repaint hidden
+PASS near - at 562,86
+PASS repaint no-clue
+PASS near notice_board at 232,174
+PASS interact opens notice_board
+PASS repaint board-hidden
+PASS mapped Pause closes town modal
+PASS mouse opens key settings
+PASS repaint keys

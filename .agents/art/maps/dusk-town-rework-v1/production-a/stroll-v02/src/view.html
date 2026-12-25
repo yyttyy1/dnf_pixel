@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>暮铃镇 · 铃庭环街散步</title>
+<style>
+  :root{color-scheme:dark;--gold:#ffda91;--paper:#fff1d3;--faint:#a7b9b3;--line:#475856}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 50% 18%,#243835,#101b21 78%) fixed;
+    color:var(--paper);font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;
+    min-height:100svh;display:grid;place-items:center;padding:14px}
+  main{width:min(100%,640px);min-width:0}
+  header,footer,.info,.keys,.title,.status,button{display:flex;align-items:center;gap:10px}
+  header,footer,.info{justify-content:space-between}
+  header{margin-bottom:12px;flex-wrap:wrap}
+  h1{margin:0;font:bold 25px/1.3 SimSun,"Songti SC",serif;letter-spacing:2px}
+  .title{color:var(--gold);letter-spacing:1px}
+  h1,#name{color:var(--paper)}
+  .status,footer{font-size:12px;color:var(--faint)}
+  #cord{color:var(--gold)}
+  .scene{border:1px solid #ac8f59;box-shadow:0 10px 28px #06121366;margin:0 -1px;background:#1b2b2c}
+  canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .info{min-height:74px;padding:12px 16px;border-top:1px solid #947b4e;gap:16px}
+  #name{font-weight:600;letter-spacing:1px;font-size:15px;white-space:nowrap}
+  #details{flex:1;color:#c1d0c9;font-size:13px}
+  #action{color:var(--gold);white-space:nowrap}
+  footer{gap:8px;margin-top:12px;flex-wrap:wrap}
+  .keys{gap:10px;flex-wrap:wrap}
+  kbd{font:600 12px/1.45 system-ui,sans-serif;color:#e8e2cf}
+  button{font:inherit;gap:5px;background:#1e3033;border:1px solid var(--line);padding:5px 8px;
+    color:#d6e0d5;border-radius:4px;white-space:nowrap;cursor:pointer}
+  button:focus-visible,button:hover{outline:1px solid var(--gold)}
+  button[aria-pressed=true]{border-color:#bf9451;color:var(--gold);background:#39362b}
+  .status span+span{border-left:1px solid var(--line);padding-left:10px}
+  @media(min-width:1312px) and (min-height:928px){main{width:1280px}.info{padding:14px 22px}#details,.status,footer{font-size:14px}}
+  @media(max-width:630px){.info{display:grid;grid-template-columns:auto 1fr;gap:5px 9px}#details{grid-row:2;grid-column:1/-1}#action{text-align:right}header{gap:4px}body{padding:10px}}
+</style>
+<main>
+  <header>
+    <div class="title"><h1>暮铃镇</h1>铃庭环街</div>
+    <div class="status"><span id="cord"></span><span>散步试玩 · 刷新重置</span></div>
+  </header>
+  <section class="scene">
+    <canvas width="640" height="360" aria-label="暮铃镇街景，方向键移动，按 Shift 跑步，Z 查看附近地标"></canvas>
+    <div class="info" role="status"><span id="name">准备出发</span><span id="details">正在铺开暮铃镇街景…</span><span id="action"></span></div>
+  </section>
+  <footer>
+    <div class="keys"><span><kbd>方向键</kbd> 走</span><span><kbd>Shift</kbd> 跑</span><span><kbd>Z</kbd> 互动</span><span><kbd>Esc</kbd> 返回</span></div>
+    <div class="keys">
+      <button data-code="KeyQ"><kbd>Q</kbd> <span id="sleeve">换袖</span></button>
+      <button data-code="KeyE"><kbd>E</kbd> <span id="sword">换剑</span></button>
+      <button data-code="KeyL"><kbd>L</kbd> <span id="lamps">灯景预览</span></button>
+      <button data-code="KeyM"><kbd>M</kbd> 街图</button>
+    </div>
+  </footer>
+  <noscript>请启用浏览器脚本后从本地打开此页。</noscript>
+</main>
+<script>/* MOTION */</script>
+<script>
+'use strict';
+const bundle = /* BUNDLE */;
+/* LENS */
+/* GAME */
+</script>
+</html>

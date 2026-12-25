@@ -1,0 +1,246 @@
+{
+  "controls": [
+    {
+      "id": "retry",
+      "rect": [
+        388,
+        380,
+        676,
+        424
+      ],
+      "focus": false
+    },
+    {
+      "id": "leave",
+      "rect": [
+        692,
+        380,
+        892,
+        424
+      ],
+      "focus": false
+    },
+    {
+      "id": "settings",
+      "rect": [
+        540,
+        440,
+        740,
+        484
+      ],
+      "focus": true
+    }
+  ],
+  "parts": [
+    [
+      "panel",
+      356,
+      202,
+      568,
+      316
+    ],
+    [
+      "pause",
+      538,
+      246,
+      null,
+      null
+    ],
+    [
+      "cap-normal",
+      624,
+      330,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      388,
+      380,
+      288,
+      44
+    ],
+    [
+      "cap-normal",
+      532,
+      386,
+      128,
+      32
+    ],
+    [
+      "button-normal",
+      692,
+      380,
+      200,
+      44
+    ],
+    [
+      "button-focus",
+      540,
+      440,
+      200,
+      44
+    ],
+    [
+      "focus",
+      536,
+      436,
+      208,
+      52
+    ]
+  ],
+  "text": [
+    {
+      "text": "战斗暂停",
+      "box": [
+        580,
+        240,
+        780,
+        284
+      ],
+      "ink": [
+        580,
+        245,
+        708,
+        278
+      ],
+      "role": "title",
+      "color": "brass",
+      "align": "left",
+      "bold": true
+    },
+    {
+      "text": "继续当前房间；按",
+      "box": [
+        460,
+        330,
+        616,
+        362
+      ],
+      "ink": [
+        460,
+        337,
+        604,
+        355
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "右Ctrl",
+      "box": [
+        634,
+        328,
+        742,
+        360
+      ],
+      "ink": [
+        665,
+        336,
+        711,
+        353
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "恢复",
+      "box": [
+        768,
+        330,
+        828,
+        362
+      ],
+      "ink": [
+        768,
+        337,
+        804,
+        354
+      ],
+      "role": "body",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "只重练当前房",
+      "box": [
+        408,
+        380,
+        524,
+        424
+      ],
+      "ink": [
+        408,
+        393,
+        516,
+        411
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "left",
+      "bold": false
+    },
+    {
+      "text": "左Ctrl",
+      "box": [
+        542,
+        384,
+        650,
+        416
+      ],
+      "ink": [
+        573,
+        392,
+        619,
+        409
+      ],
+      "role": "small",
+      "color": "ink",
+      "align": "center",
+      "bold": true
+    },
+    {
+      "text": "保存并返回城镇",
+      "box": [
+        712,
+        380,
+        872,
+        424
+      ],
+      "ink": [
+        729,
+        393,
+        855,
+        411
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    },
+    {
+      "text": "按键设置",
+      "box": [
+        560,
+        440,
+        720,
+        484
+      ],
+      "ink": [
+        604,
+        453,
+        676,
+        471
+      ],
+      "role": "button",
+      "color": "text",
+      "align": "center",
+      "bold": false
+    }
+  ]
+}

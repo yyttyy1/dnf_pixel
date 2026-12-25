@@ -1,0 +1,6 @@
+Id,Trigger,Condition,Operation,Value,Cap
+chase_refund_200,ChaseHit,,RefundCooldownMs,200,1200
+basic_mp_2,BasicHit,,RestoreMp,2,8
+dial_cdr_5,Build,,CooldownReductionPercent,5,40
+basic_high_hp_2,BasicHit,HpAbove:70,RestoreMp,2,12
+perfect_break_10,PerfectBlock,,EmpowerNextBreakPercent,10,100

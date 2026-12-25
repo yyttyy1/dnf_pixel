@@ -1,0 +1,118 @@
+{
+  "version": "v01",
+  "dateShanghai": "2026-12-25",
+  "node": "v24.16.0",
+  "format": "WAVE PCM16 stereo",
+  "rate": 48000,
+  "rendererSHA256": "b5bd04c2d77db664b345e64c7ba1dd26471c1678cecf9380c8163443f47f4d07",
+  "tracks": [
+    {
+      "id": "town",
+      "title": "铃庭晚风",
+      "seconds": 96,
+      "loopFrames": [
+        0,
+        4608000
+      ],
+      "bytes": 18432044,
+      "sha256": "1a62f27febce27dc26dfdfb38c83b96f803acc1e439414b0f6388a6970d44739",
+      "peakDbFS": -5.6811,
+      "approxLUFS": -19.5,
+      "stereoCorrelation": 0.882,
+      "channels": [
+        {
+          "rmsDbFS": -21.5441,
+          "mean": 2.437167697482639e-9,
+          "seamStepLSB": 3,
+          "trackStepP99LSB": 501,
+          "firstLast20msDbFS": [
+            -21.6989,
+            -41.257
+          ]
+        },
+        {
+          "rmsDbFS": -21.8779,
+          "mean": -4.967053731282552e-10,
+          "seamStepLSB": 4,
+          "trackStepP99LSB": 514,
+          "firstLast20msDbFS": [
+            -22.3975,
+            -39.1209
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "出山",
+      "seconds": 80,
+      "loopFrames": [
+        0,
+        3840000
+      ],
+      "bytes": 15360044,
+      "sha256": "905bb9ce1187530451df2cd01037bc599140f4dedd1679a5ac21a09fb4026987",
+      "peakDbFS": -4.2632,
+      "approxLUFS": -18.2002,
+      "stereoCorrelation": 0.9594,
+      "channels": [
+        {
+          "rmsDbFS": -20.1498,
+          "mean": -2.771298090616862e-7,
+          "seamStepLSB": 83,
+          "trackStepP99LSB": 754,
+          "firstLast20msDbFS": [
+            -19.3516,
+            -28.1601
+          ]
+        },
+        {
+          "rmsDbFS": -20.2912,
+          "mean": -3.5562515258789063e-7,
+          "seamStepLSB": 47,
+          "trackStepP99LSB": 863,
+          "firstLast20msDbFS": [
+            -19.1087,
+            -26.8094
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss",
+      "title": "闸内回声",
+      "seconds": 72,
+      "loopFrames": [
+        0,
+        3456000
+      ],
+      "bytes": 13824044,
+      "sha256": "942c7fec9059f13c116ecf25d1b55b7f96a7f86feb24f2627a8d630003992f27",
+      "peakDbFS": -4.0553,
+      "approxLUFS": -18.2003,
+      "stereoCorrelation": 0.8768,
+      "channels": [
+        {
+          "rmsDbFS": -19.535,
+          "mean": -4.2323712949399595e-7,
+          "seamStepLSB": 0,
+          "trackStepP99LSB": 383,
+          "firstLast20msDbFS": [
+            -19.3547,
+            -49.1765
+          ]
+        },
+        {
+          "rmsDbFS": -19.8251,
+          "mean": 5.91101469816985e-8,
+          "seamStepLSB": 2,
+          "trackStepP99LSB": 364,
+          "firstLast20msDbFS": [
+            -19.3739,
+            -48.6066
+          ]
+        }
+      ]
+    }
+  ]
+}

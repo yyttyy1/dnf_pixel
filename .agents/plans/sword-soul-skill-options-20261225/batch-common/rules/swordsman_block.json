@@ -1,0 +1,65 @@
+{
+  "skillId": "swordsman_block",
+  "name": "格挡",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "self",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "raise",
+      "anim": "lab_block_raise",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "hold",
+      "anim": "lab_block_hold",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "lower",
+      "anim": "lab_block_lower",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "sfx",
+      "at": 0,
+      "ref": "steel_ready"
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面按住",
+    "仅 hold 段挡正面；松开或受背击失效，无精挡、无回蓝。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

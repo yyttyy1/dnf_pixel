@@ -1,0 +1,310 @@
+{
+  "status": "dependencies_remain",
+  "scope": "仅静态检查成长、首章权益和正式文件线索；未执行隔离样机、Unity 或游戏存档。",
+  "summary": {
+    "checks": 32,
+    "passed": 25,
+    "blockers": 0,
+    "dependencies": 7,
+    "unverifiedDependencies": 3
+  },
+  "findings": [
+    {
+      "code": "growth.levels_contiguous",
+      "severity": "blocker",
+      "ok": true,
+      "message": "成长草案应连续覆盖 Lv.1–90。"
+    },
+    {
+      "code": "growth.ids_unique",
+      "severity": "blocker",
+      "ok": true,
+      "message": "成长草案 Id 必须唯一。"
+    },
+    {
+      "code": "growth.ids_match_levels",
+      "severity": "blocker",
+      "ok": true,
+      "message": "成长草案 Id 必须与等级对应。"
+    },
+    {
+      "code": "growth.cap_cost_zero",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.90 终点 ExpToNext 必须为 0。"
+    },
+    {
+      "code": "growth.positive_cost",
+      "severity": "blocker",
+      "ok": true,
+      "message": "满级之前每个升级门槛必须大于零。"
+    },
+    {
+      "code": "growth.total_xp",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.1→90 累计升级经验应为 76,433；实际 76,433。"
+    },
+    {
+      "code": "growth.lv10_budget",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.1→10 门槛应为 1,880 XP；实际 1,880。"
+    },
+    {
+      "code": "growth.m2_rows_preserved",
+      "severity": "blocker",
+      "ok": true,
+      "message": "候选 Lv.1–9 应与正式 M2 成长表逐字段一致。"
+    },
+    {
+      "code": "growth.lv11_cost",
+      "severity": "blocker",
+      "ok": true,
+      "message": "Lv.10→11 应为 500 XP。"
+    },
+    {
+      "code": "growth.lv10_cap_change",
+      "severity": "dependency",
+      "ok": false,
+      "message": "Lv.10 ExpToNext：正式表 0，候选 500。"
+    },
+    {
+      "code": "growth.skill_refs_exist",
+      "severity": "dependency",
+      "ok": false,
+      "message": "正式表 Skill.csv.Id 缺少：skill.swordsman_edge_storm, skill.swordsman_parry, skill.swordsman_skyfall, skill.swordsman_whirlwind。"
+    },
+    {
+      "code": "growth.recipe_refs_exist",
+      "severity": "dependency",
+      "ok": false,
+      "message": "正式表 Recipe.csv.UnlockFlag 缺少：recipe.forge_steel。"
+    },
+    {
+      "code": "ledger.ids_unique",
+      "severity": "blocker",
+      "ok": true,
+      "message": "经验台账 RewardId 必须唯一。"
+    },
+    {
+      "code": "ledger.once_only",
+      "severity": "blocker",
+      "ok": true,
+      "message": "本提案所有 XP 奖励都应为一次性，不能靠重复刷房补足。"
+    },
+    {
+      "code": "ledger.values_valid",
+      "severity": "blocker",
+      "ok": true,
+      "message": "经验台账的 XP 必须非负，Required 必须为 0/1。"
+    },
+    {
+      "code": "ledger.matches_lv10_budget",
+      "severity": "blocker",
+      "ok": true,
+      "message": "必经奖励应与 Lv.10 门槛相等；台账 1,880 XP，成长门槛 1,880 XP。"
+    },
+    {
+      "code": "ledger.hidden_separate",
+      "severity": "blocker",
+      "ok": true,
+      "message": "隐藏奖励须独立于主线预算；当前可选奖励合计 80 XP（目标 80）。"
+    },
+    {
+      "code": "ledger.required_keys",
+      "severity": "blocker",
+      "ok": true,
+      "message": "九个必经键必须对应原始触发和类型；不能增设补领包。"
+    },
+    {
+      "code": "chapter.encounter_nodes",
+      "severity": "blocker",
+      "ok": true,
+      "message": "四个通关节点与隐藏节点必须和台账一一对应。"
+    },
+    {
+      "code": "chapter.encounter_xp_matches_ledger",
+      "severity": "blocker",
+      "ok": true,
+      "message": "每项遭遇必须有且仅有一个精确 XP，与台账相等。",
+      "mismatches": [],
+      "xp": {
+        "C1-01": 60,
+        "C1-02": 120,
+        "C1-03": 190,
+        "C1-04": 280,
+        "C1-H1": 80
+      }
+    },
+    {
+      "code": "chapter.enemy_refs_exist",
+      "severity": "blocker",
+      "ok": true,
+      "message": "遭遇引用必须使用当前敌人 ID；未知引用：无。"
+    },
+    {
+      "code": "routes.cord_guarantee",
+      "severity": "dependency",
+      "ok": true,
+      "message": "当前第一层首通需保底一根 bell_cord。"
+    },
+    {
+      "code": "routes.shortcuts_exist",
+      "severity": "dependency",
+      "ok": true,
+      "message": "三线入口必须唯一且符合正式 WorldRoute 的模式和修复选择。",
+      "mismatches": []
+    },
+    {
+      "code": "routes.coverage",
+      "severity": "blocker",
+      "ok": true,
+      "message": "路线表应仅含 standard/bridge/clock 共 27 步。",
+      "rows": 27
+    },
+    {
+      "code": "routes.standard",
+      "severity": "blocker",
+      "ok": true,
+      "message": "standard 的九步权益与首章预算。",
+      "errors": [],
+      "cumulativeXP": [
+        60,
+        150,
+        270,
+        420,
+        610,
+        840,
+        1180,
+        1460,
+        1880
+      ],
+      "withHiddenXP": 1960
+    },
+    {
+      "code": "routes.bridge",
+      "severity": "blocker",
+      "ok": true,
+      "message": "bridge 的九步权益与首章预算。",
+      "errors": [],
+      "cumulativeXP": [
+        60,
+        150,
+        270,
+        420,
+        610,
+        840,
+        1180,
+        1460,
+        1880
+      ],
+      "withHiddenXP": 1960
+    },
+    {
+      "code": "routes.clock",
+      "severity": "blocker",
+      "ok": true,
+      "message": "clock 的九步权益与首章预算。",
+      "errors": [],
+      "cumulativeXP": [
+        60,
+        150,
+        270,
+        420,
+        610,
+        840,
+        1180,
+        1460,
+        1880
+      ],
+      "withHiddenXP": 1960
+    },
+    {
+      "code": "routes.skipped_rewards_reachable",
+      "severity": "blocker",
+      "ok": true,
+      "message": "仅验台账模型：捷径复用标准线四键，每种已领组合仅补缺项，再领和回访增量为零。",
+      "shortcuts": {
+        "bridge": {
+          "masksChecked": 16,
+          "failedMasks": [],
+          "prefixXP": [
+            690,
+            570,
+            420,
+            230,
+            0
+          ]
+        },
+        "clock": {
+          "masksChecked": 16,
+          "failedMasks": [],
+          "prefixXP": [
+            690,
+            570,
+            420,
+            230,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "code": "runtime.chapter_graph",
+      "severity": "dependency",
+      "ok": null,
+      "message": "未验：章节图与三线实际可达性。列出正式房间及旧楼层结算调用，不推断新图已接入。",
+      "rooms": [
+        "trial_1",
+        "trial_2",
+        "trial_3"
+      ],
+      "evidence": [
+        "Assets/Scripts/Progression/AdventureSession.cs:148 var result = progression.GrantRoomClear(pendingRoom + 1, RoomSeed(pendingRoom), pendingRequestId);",
+        "Assets/Scripts/Progression/AdventureSession.cs:195 var result = progression.GrantRoomClear(room + 1, RoomSeed(room), pendingRequestId);"
+      ]
+    },
+    {
+      "code": "runtime.quest_claim_api",
+      "severity": "dependency",
+      "ok": null,
+      "message": "未验：正式任务/捷径按 RewardId 跨路线去重，XP、物品、请求号同档提交和失败回滚。",
+      "evidence": [
+        "Assets/Scripts/Progression/ProgressionService.cs:204 string claimId = \"floor:\" + layer;",
+        "Assets/Scripts/Progression/ProgressionService.cs:281 internal bool TryCommitAtomic(Func<GameProfile, string> action, out string message)"
+      ]
+    },
+    {
+      "code": "runtime.hidden_xp_atomic",
+      "severity": "dependency",
+      "ok": null,
+      "message": "未验：标准线触发救援、世界状态与隐藏 80 XP 原子写档。列出正式事件及路线限制线索。",
+      "evidence": [
+        "Assets/Scripts/Progression/AdventureSession.cs:81 WorldBoss = route.mode != \"standard\";",
+        "Assets/Scripts/Progression/AdventureSession.cs:116 if (item.Type == CombatEventType.WallStunned && WorldBoss &&",
+        "Assets/Scripts/Progression/AdventureSession.cs:119 var hidden = world.DiscoverHiddenEvent($\"hidden:{encounterSeed}:{Battle.Room}\");",
+        "Assets/Scripts/World/WorldService.cs:220 public WorldResult DiscoverHiddenEvent(string requestId)",
+        "Assets/Scripts/World/WorldService.cs:223 if (State.landmarkChoice == \"unselected\")"
+      ]
+    },
+    {
+      "code": "runtime.level_cap",
+      "severity": "dependency",
+      "ok": false,
+      "message": "正式文件仍有 Lv.10 限制。",
+      "evidence": [
+        "Assets/Scripts/Progression/ProgressionService.cs:401 while (profile.level < 10)",
+        "Assets/Scripts/Progression/ProgressionService.cs:409 if (profile.level >= 10) profile.experience = 0;",
+        "Assets/Scripts/Progression/ProfileCodec.cs:129 if (profile.level < 1 || profile.level > 10) throw new ArgumentException(\"Level out of range\");",
+        "Tools/export-config.mjs:465 if (level < 1 || level > 10) fail(`${ctx}：M2 等级必须在 1~10`);",
+        "Tools/export-config.mjs:469 if (level < 10 && expToNext <= 0) fail(`${ctx}：1~9 级 ExpToNext 必须 > 0`);",
+        "Tools/export-config.mjs:470 if (level === 10 && expToNext !== 0) fail(`${ctx}：10 级 ExpToNext 必须为 0`);",
+        "Tools/export-config.mjs:481 if (levels.length !== 10 || levels.some((row, index) => row.level !== index + 1)) {",
+        "Tools/export-config.mjs:501 if (requiredLevel < 1 || requiredLevel > 10) fail(`${ctx}：RequiredLevel 必须在 1~10`);",
+        "Tools/export-config.mjs:602 if (requiredLevel < 1 || requiredLevel > 10) fail(`${ctx}：RequiredLevel 必须在 1~10`);",
+        "Tools/export-config.mjs:747 if (requirementKind === 'level' && (requirementAmount < 1 || requirementAmount > 10)) {"
+      ]
+    }
+  ]
+}

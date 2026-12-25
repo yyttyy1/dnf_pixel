@@ -1,0 +1,160 @@
+{
+  "sites": [
+    {
+      "id": "gate",
+      "label": "南门",
+      "x": 720,
+      "y": 728,
+      "left": 400,
+      "top": 504,
+      "px": 320,
+      "py": 224,
+      "travel": 0,
+      "view": "views/01-gate.png"
+    },
+    {
+      "id": "square",
+      "label": "铃花圆庭",
+      "x": 704,
+      "y": 448,
+      "left": 384,
+      "top": 268,
+      "px": 320,
+      "py": 180,
+      "travel": 281.3150841997047,
+      "view": "views/02-square.png"
+    },
+    {
+      "id": "river",
+      "label": "西岸断桥",
+      "x": 256,
+      "y": 468,
+      "left": 0,
+      "top": 288,
+      "px": 256,
+      "py": 180,
+      "travel": 730.5428671340981,
+      "view": "views/03-river.png"
+    },
+    {
+      "id": "dojo",
+      "label": "道场前院",
+      "x": 408,
+      "y": 232,
+      "left": 88,
+      "top": 52,
+      "px": 320,
+      "py": 180,
+      "travel": 1047.6624607294616,
+      "view": "views/04-dojo.png"
+    },
+    {
+      "id": "forge",
+      "label": "工坊街",
+      "x": 850,
+      "y": 216,
+      "left": 530,
+      "top": 36,
+      "px": 320,
+      "py": 180,
+      "travel": 1491.5062559748826,
+      "view": "views/05-forge.png"
+    },
+    {
+      "id": "warehouse",
+      "label": "货仓",
+      "x": 1052,
+      "y": 246,
+      "left": 732,
+      "top": 66,
+      "px": 320,
+      "py": 180,
+      "travel": 1695.7370184126687,
+      "view": "views/06-warehouse.png"
+    },
+    {
+      "id": "tower",
+      "label": "东钟楼",
+      "x": 1304,
+      "y": 330,
+      "left": 896,
+      "top": 150,
+      "px": 408,
+      "py": 180,
+      "travel": 1971.798346914295,
+      "view": "views/07-tower.png"
+    },
+    {
+      "id": "inn",
+      "label": "旅店花园",
+      "x": 1100,
+      "y": 614,
+      "left": 780,
+      "top": 434,
+      "px": 320,
+      "py": 180,
+      "travel": 2391.1140754688536,
+      "view": "views/08-inn.png"
+    },
+    {
+      "id": "market",
+      "label": "花车小市",
+      "x": 886,
+      "y": 600,
+      "left": 566,
+      "top": 420,
+      "px": 320,
+      "py": 180,
+      "travel": 2606.0990743436846,
+      "view": "views/09-market.png"
+    }
+  ],
+  "edges": [
+    {
+      "x": 0,
+      "y": 0,
+      "left": 0,
+      "top": 0,
+      "px": 0,
+      "py": 0
+    },
+    {
+      "x": 0,
+      "y": 863,
+      "left": 0,
+      "top": 504,
+      "px": 0,
+      "py": 359
+    },
+    {
+      "x": 1535,
+      "y": 0,
+      "left": 896,
+      "top": 0,
+      "px": 639,
+      "py": 0
+    },
+    {
+      "x": 1535,
+      "y": 863,
+      "left": 896,
+      "top": 504,
+      "px": 639,
+      "py": 359
+    }
+  ],
+  "count": 1859,
+  "length": 2877.395844981925,
+  "duration": 30.98191559015227,
+  "gif": {
+    "frames": 161,
+    "samples": 224,
+    "ms": 20160,
+    "intervalMs": 90,
+    "bytes": 15240384
+  },
+  "sha256": {
+    "world.png": "87c6f6bdc1cfb89871cd8b73b74e921f880f3588d04b06414b85cf5380ea2123",
+    "sites.json": "41f7e697baa9876009d16497247a9b8219354cf321732708931477834395cadc"
+  }
+}

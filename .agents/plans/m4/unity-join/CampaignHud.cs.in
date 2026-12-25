@@ -1,0 +1,246 @@
+using System;
+using System.Linq;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using DnfPixel.Progression;
+using M4.SoloTrial;
+using UnityEngine;
+using static DnfPixel.Input.InputActionId;
+
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        static readonly Color Gold = new Color32(255, 214, 126, 255), Ivory = new Color32(255, 245, 216, 255),
+            Jade = new Color32(130, 242, 202, 255), Ink = new Color32(29, 28, 43, 241);
+        GUIStyle title, body, small, button;
+        string Key(InputActionId action) => keys.KeyLabel(action);
+        GUIStyle Style(int size, Color color) => new GUIStyle(GUI.skin.label) {
+            font = font, fontSize = size, wordWrap = true, alignment = TextAnchor.MiddleLeft,
+            normal = { textColor = color }
+        };
+        void Panel(float x, float y, float w, float h)
+        {
+            GUI.color = Ink;
+            GUI.DrawTexture(new Rect(x,y,w,h), Texture2D.whiteTexture);
+            GUI.color = Gold;
+            GUI.DrawTexture(new Rect(x,y,w,2), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+        }
+        bool Button(int x, int y, int width, string text, bool selected = false)
+        {
+            GUI.backgroundColor = selected ? new Color(1f,.73f,.32f) : new Color(.62f,.6f,.79f);
+            bool pressed = GUI.Button(new Rect(x, y, width, 50), text, button);
+            GUI.backgroundColor = Color.white;
+            return pressed;
+        }
+        void Label(int x, int y, int w, string text, GUIStyle style = null, int h = 42) =>
+            GUI.Label(new Rect(x, y, w, h), text, style ?? body);
+        void Confirm() { game.Confirm(); controls.Flush(); DrawStage(); }
+
+        void OnGUI()
+        {
+            if (bindings && bindings.IsOpen) return;
+            if (title == null)
+            {
+                title = Style(31, Gold); body = Style(23, Ivory); small = Style(20, Jade);
+                button = new GUIStyle(GUI.skin.button) { font = font, fontSize = 22, wordWrap = false };
+            }
+            float s = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
+            var matrix = GUI.matrix;
+            GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - 1280*s)/2,(Screen.height - 720*s)/2,0),
+                Quaternion.identity, new Vector3(s,s,1));
+            try
+            {
+                if (error != null) { Panel(200,180,900,320); Label(230,210,840,"无法打开战役：" + error, body,240); return; }
+                if (controls.Paused) { PauseMenu(); return; }
+                if (game.Pending || game.Cleared || game.Defeated) { ResultMenu(); return; }
+                if (game.InRoom) FightHud(); else TownHud();
+            }
+            finally { GUI.matrix = matrix; }
+        }
+
+        void TownHud()
+        {
+            Panel(28,24,1224,82);
+            Label(58,42,530,"暮铃镇   /   " + (game.Ended ? "旅程已完成" : "远征手记"),title);
+            Label(615,43,470,$"剑士    Lv.{game.P.level}      金币 {game.P.gold}      首胜 {game.P.encounterCounter}/16");
+            if (Button(1080,41,145,"按键设置")) bindings.OpenSettings();
+            if (tab == 0)
+            {
+                Panel(48,145,660,455);
+                Label(80,164,580,"选择下一步",title);
+                Label(80,210,590,Key(MoveUp)+" / "+Key(MoveDown)+" 选路线    "+Key(Interact)+" 确认    "+Key(Pause)+" 菜单",small);
+                for (int i = 0; i < game.Options.Count; ++i)
+                {
+                    bool selected = i == game.Selected;
+                    if (Button(80,265 + i*58,590,(selected ? "›   " : "") + game.Options[i].name,selected))
+                    { game.Selected = i; Confirm(); return; }
+                }
+                if (game.Options.Count > 0) Label(80,550,600,game.Options[game.Selected].hint,small);
+                Panel(929,352,290,248);
+                if (Button(951,373,245,"技能  ·  装配")) { tab = 3; page = 0; }
+                if (Button(951,431,245,"装备  ·  预设")) tab = 1;
+                if (Button(951,489,245,"制作  ·  升阶")) tab = 2;
+                Label(951,548,260,Key(QuickSave)+" 快速保存",small);
+            }
+            else if (tab == 3) Skills();
+            else Workshop();
+            Panel(28,615,1224,80);
+            Label(52,619,1176,game.Message,body,72);
+        }
+
+        void Skills()
+        {
+            Panel(48,120,1180,480);
+            if (Button(76,143,125,"返回")) { tab = page = 0; return; }
+            Label(225,145,240,"章节技能",title);
+            Label(475,145,705,"选择槽位再装配，变更自动保存。终局试炼仅可用基础技能。",small);
+            var build = game.Service.CreateBuild();
+            var equipped = game.P.skillLoadout.Snapshot(build);
+            for (int i = 0; i < Campaign.Slots.Length; i++)
+            {
+                string name = equipped[i] == null ? "空槽" : config.Skill(equipped[i]).name;
+                if (Button(76 + i*302,210,288,Key(Campaign.Slots[i])+"    "+name,page == i)) page = i;
+            }
+            var selected = Campaign.Slots[page];
+            if (equipped[page] != null && Button(998,210,200,"卸下"))
+            { game.SetSkill(selected,equipped[page],null); return; }
+            for (int i = 0; i < game.SkillChoices.Length; i++)
+            {
+                var (skill, level) = game.SkillChoices[i];
+                int y = 290 + i*72;
+                int slot = Array.IndexOf(equipped,skill.id);
+                Label(80,y,230,$"Lv.{level}    {skill.name}");
+                string rule = skill.id == "swordsman_parry" ? "    完美格挡后使用" : "";
+                Label(332,y,600,$"蓝量 {skill.mp:0}    基础冷却 {skill.cooldown:0.#} 秒{rule}",small);
+                if (!build.HasUnlockedSkill(skill.id)) Label(1020,y,166,"未学会",small);
+                else if (slot >= 0) Label(1000,y,200,"已装配 · " + Key(Campaign.Slots[slot]),small);
+                else if (Button(998,y,200,"装到  "+Key(selected)))
+                { game.SetSkill(selected,equipped[page],skill.id); return; }
+            }
+        }
+
+        void Workshop()
+        {
+            var p = game.P;
+            var service = game.Service;
+            var current = CombatBuildFactory.ActivePreset(p);
+            Panel(48,120,1180,480);
+            if (Button(76,143,125,"返回")) { tab = page = 0; return; }
+            Label(224,144,270,tab == 1 ? "装备   " + p.inventory.Count + "/" + p.inventoryCapacity : "工坊",title);
+            int total = tab == 1 ? p.inventory.Count : config.recipes.Length + config.ascensions.Length;
+            if (Button(868,143,115,"上一页")) page = Math.Max(0,page-1);
+            Label(1000,144,80,$"{page+1}/{(total+5)/6}");
+            if (Button(1084,143,115,"下一页")) page = Math.Min((total-1)/6,page+1);
+            if (tab == 1)
+            {
+                int left = 480;
+                foreach (var preset in p.presets)
+                {
+                    if (Button(left,143,160,preset.name,current.id == preset.id)) game.Message = service.SwitchPreset(preset.id).Message;
+                    left += 170;
+                }
+            }
+            for (int i = page*6; i < Math.Min(total,page*6+6); ++i)
+            {
+                int y = 220 + (i % 6)*60;
+                if (tab == 1)
+                {
+                    var item = p.inventory[i];
+                    var def = service.Catalog.Item(item.itemId);
+                    bool equipped = current.Contains(item.instanceId);
+                    Label(80,y,760,$"{config.equipmentSlots.First(s=>s.slot==def.slot).name}    {def.name}    Lv.{def.requiredLevel}    {item.rank} 阶");
+                    if (Button(998,y,200,equipped ? "已装备 · 卸下" : "装备",equipped))
+                        game.Message = (equipped ? service.Unequip(def.slot) : service.Equip(item.instanceId,def.slot)).Message;
+                    continue;
+                }
+                bool ascent = i >= config.recipes.Length;
+                var step = ascent ? config.ascensions[i-config.recipes.Length] : null;
+                var recipe = ascent ? null : config.recipes[i];
+                var costs = ascent ? step.materialCosts : recipe.materialCosts;
+                var name = ascent ? step.name : service.Catalog.Item(recipe.outputItem).name;
+                Label(80,y,275,name);
+                Label(350,y,636,string.Join("  ",costs.Select(c => $"{service.Catalog.Item(c.itemId).name} {service.MaterialCount(c.itemId)}/{c.quantity}")) +
+                    (ascent ? "" : "  金币 " + recipe.goldCost), small,52);
+                if (Button(998,y,200,ascent ? "升阶" : "制作"))
+                {
+                    string request = Guid.NewGuid().ToString("N");
+                    var owned = ascent ? p.inventory.FirstOrDefault(t => t.itemId == step.item && t.rank == step.fromRank) : null;
+                    game.Message = !ascent ? service.Craft(recipe.id,request).Message : owned == null ? "缺少对应阶数的装备" :
+                        service.Ascend(owned.instanceId,step.id,request).Message;
+                }
+            }
+        }
+        void PauseMenu()
+        {
+            Panel(416,145,450,434);
+            Label(454,163,390,"旅程暂停",title);
+            if (Button(454,227,374,"继续   " + Key(Pause),true)) controls.SetPaused(false);
+            if (Button(454,289,374,"按键设置")) bindings.OpenSettings();
+            if (Button(454,351,374,sound.Muted ? "打开音效" : "关闭音效")) sound.Muted = !sound.Muted;
+            if (game.InRoom && !game.Pending && !game.Cleared)
+            {
+                if (Button(454,413,374,"放弃本场并回镇")) { game.Leave(); controls.SetPaused(false); DrawStage(); }
+            }
+            else if (!game.InRoom && !game.Pending && Button(454,413,374,"保存并退出"))
+            {
+                if (game.Service.SaveNow(out game.Message)) Application.Quit();
+                else controls.SetPaused(false);
+            }
+            Label(454,482,378,"战斗中退出仅保留已结算进度",small);
+        }
+
+        void ResultMenu()
+        {
+            Panel(302,165,676,310);
+            string titleText = game.Pending ? "结算待重试" : game.Defeated ? "挑战失败" : game.InTrial ? "战胜抹平者" : "战斗胜利";
+            Label(335,192,597,titleText,title);
+            Label(335,245,600,game.Defeated ? "重试会恢复本场生命、蓝量及冷却。" : game.Message, body,95);
+            if (game.Defeated && Button(336,376,269,Key(Retry)+"   重试",true)) { game.Retry(); controls.Flush(); return; }
+            var verb = game.Pending ? "重试结算" : game.InTrial && game.Cleared ? "记录通关并回镇" : "回镇";
+            if (Button(624,376,314,Key(Interact)+"   "+verb,!game.Defeated)) Confirm();
+        }
+
+        void FightHud()
+        {
+            Panel(22,18,1236,124);
+            if (game.InTrial)
+            {
+                var t = game.Trial;
+                var cue = CampaignTables.Cues[t.Step];
+                string hint = cue.Kind == Mechanic.Drain ? "普攻回蓝后破势打断" : cue.Kind == Mechanic.Core ? "全力攻击核心" : "普攻或追斩命中两次";
+                Label(45,25,1160,$"抹平者  {t.BossHp:0}    /    {cue.Name} · {hint}     剩余 {(cue.LastTick-t.LocalTick)/120f:0.0} 秒",title);
+                Label(45,81,1170,$"生命 {t.Hp:0}    蓝量 {t.Mp:0}    " + (cue.OpenTick > t.LocalTick ? $"{(cue.OpenTick-t.LocalTick)/120f:0.0} 秒后可攻击" : "现在攻击") + "    额外技能槽待审");
+            }
+            else
+            {
+                var b = game.Battle;
+                Label(45,25,1150,$"{b.CurrentRoomName}      生命 {b.Hp:0}/{b.MaxHp:0}      蓝量 {b.Mp:0}/{b.MaxMp:0}",title);
+                Label(45,82,1160,string.Join("     ", b.Enemies.Where(e=>e.IsAlive).Select(e => $"{e.Definition.name}  {e.Health:0}" +
+                    (e.IsWarning ? "  ! " + e.CurrentAttack?.name : ""))),small);
+            }
+            if (!game.InTrial)
+            {
+                Panel(22,598,1236,47);
+                for (int i = 0; i < Campaign.Slots.Length; ++i)
+                {
+                    var slot = Campaign.Slots[i];
+                    var id = game.P.skillLoadout.Resolve(slot,game.Battle.Build);
+                    string text = "空槽";
+                    if (id != null)
+                    {
+                        float cooldown = game.Battle.GetSkillCooldownMs(id);
+                        var status = game.Battle.GetSkillAvailability(id);
+                        text = config.Skill(id).name + (cooldown > 0 ? $"   {cooldown/1000:0.0} 秒" :
+                            status == SkillAvailability.NeedsPerfectBlock ? "   待完美格挡" :
+                            status == SkillAvailability.LowMp ? "   蓝量不足" : "");
+                    }
+                    Label(46 + i*396,600,390,Key(slot) + "    " + text,small);
+                }
+            }
+            Panel(22,645,1236,60);
+            Label(46,654,1175,$"{Key(BasicAttack)} 普攻      {Key(Chase)} 追斩      {Key(Break)} 破势      {Key(Guard)} 回风守      {Key(Jump)} 跳跃      {Key(Pause)} 暂停");
+        }
+    }
+}

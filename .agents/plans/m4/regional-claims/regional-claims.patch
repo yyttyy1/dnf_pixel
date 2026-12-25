@@ -1,0 +1,249 @@
+diff --git a/Assets/Scripts/Progression/ChapterClaims.cs b/Assets/Scripts/Progression/ChapterClaims.cs
+--- a/Assets/Scripts/Progression/ChapterClaims.cs
++++ b/Assets/Scripts/Progression/ChapterClaims.cs
+@@ -117,45 +117,56 @@
+             int index = Array.FindIndex(plan, r => r.Trigger == (hidden ? "clear:C1-04" : trigger));
+             if (index < 0) return Reject(ProgressionCode.NotFound, "本路线没有对应奖励");
+             var targets = hidden ? new[] { rescue } : plan.Where(r => r.Trigger == trigger).Select(r => ledger[r.RewardId]).ToArray();
+-            var summary = new RewardSummary();
+-            ProgressionCode failure = ProgressionCode.SaveFailed;
+-            bool saved = progression.TryCommitAtomic(p => {
+-                string Fail(ProgressionCode code, string reason) { failure = code; return reason; }
+-                if (p.processedRequestIds.Contains(requestId)) return Fail(ProgressionCode.DuplicateRequest, "请求已处理");
++            return Pay(progression, requestId, targets, (p, pending) => {
++                var summary = new RewardSummary();
+                 var path = world.Route(plan[index].WorldRouteId);
+                 string blocked = CheckAccess(p, route, plan, index);
+-                if (blocked != null) return Fail(ProgressionCode.Locked, blocked);
++                if (blocked != null) return Reject(ProgressionCode.Locked, blocked);
+ 
+                 // 可回头补打。勘察给过经验不代表实际打过，也不替代普通节点的首次掉落。
+                 bool clear = trigger.StartsWith("clear:", StringComparison.Ordinal);
+                 bool firstClear = clear && !p.world.worldFlags.Contains(trigger);
+-                var pending = targets.Where(r => !p.claimedRewards.Contains(r.RewardId)).ToArray();
+                 bool newRoute = trigger == "clear:C1-04" && !p.world.claimedWorldRewards.Contains("route:" + path.id);
+                 if (pending.Length == 0 && !firstClear && !newRoute)
+-                    return Fail(ProgressionCode.AlreadyClaimed, "没有未领权益");
++                    return Reject(ProgressionCode.AlreadyClaimed, "没有未领权益");
+                 if (firstClear)
+                 {
+                     if (trigger == "clear:C1-03")
+                     {
+                         int added = mixedItems.Count(i => i.kind == "equipment");
+                         if (added > 0 && added > ProgressionService.InventoryCapacity - p.inventory.Count)
+-                            return Fail(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
++                            return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+                         foreach (var item in mixedItems) GrantItem(p, item, summary);
+                     }
+                     else
+                     {
+                         // C1-02 may already have survey XP. C1-01/04 are never backfilled.
+                         if (pending.Length == 0 && trigger != "clear:C1-02")
+-                            return Fail(ProgressionCode.Locked, "首通权益存在，但实战记录缺失，请核对存档");
++                            return Reject(ProgressionCode.Locked, "首通权益存在，但实战记录缺失，请核对存档");
+                         int layer = trigger == "clear:C1-01" ? 1 : trigger == "clear:C1-02" ? 2 : 3;
+                         summary = progression.ChapterItems(p, layer);
+-                        if (summary == null) return Fail(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
++                        if (summary == null) return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
+                     }
+                     p.world.worldFlags.Add(trigger);
+                     p.encounterCounter++;
+                 }
+                 if (newRoute) CompleteRoute(p.world, path);
+                 if (hidden) Rescue(p.world);
++                return new ProgressionResult { Ok = true, Code = ProgressionCode.Ok, Reward = summary };
++            });
++        }
++
++        // Both chapter adapters validate their event and modify only this transaction's clone.
++        internal static ProgressionResult Pay(ProgressionService progression, string requestId,
++            RewardRow[] targets, Func<GameProfile, RewardRow[], ProgressionResult> prepare)
++        {
++            ProgressionResult result = null;
++            bool saved = progression.TryCommitAtomic(p => {
++                var pending = targets.Where(r => !p.claimedRewards.Contains(r.RewardId)).ToArray();
++                result = p.processedRequestIds.Contains(requestId)
++                    ? Reject(ProgressionCode.DuplicateRequest, "请求已处理") : prepare(p, pending);
++                if (!result.Ok) return result.Message;
++                var summary = result.Reward;
+                 summary.levelBefore = p.level;
+                 summary.experience = progression.AddExperience(p, pending.Sum(r => r.XP));
+                 summary.levelAfter = p.level;
+@@ -164,23 +175,27 @@
+                 while (p.processedRequestIds.Count > 128) p.processedRequestIds.RemoveAt(0);
+                 return null;
+             }, out string reason);
+-            if (!saved) return Reject(failure, reason);
+-            return new ProgressionResult { Ok = true, Code = ProgressionCode.Ok, Reward = summary, Message = summary.Describe() };
+-        }
+-
+-        private static void GrantItem(GameProfile p, ItemDefinition item, RewardSummary summary)
++            if (!saved) return result?.Ok == false ? result : Reject(ProgressionCode.SaveFailed, reason);
++            result.Message = result.Reward.Describe();
++            return result;
++        }
++
++        internal static void GrantItem(GameProfile p, ItemDefinition item, RewardSummary summary, int quantity = 1)
+         {
+             if (item.kind == "equipment")
+             {
+-                p.inventory.Add(new ItemInstance { instanceId = "item_" + (++p.itemSequence).ToString("D4"), itemId = item.id });
+-                summary.items.Add(item.name);
++                for (int i = 0; i < quantity; i++)
++                {
++                    p.inventory.Add(new ItemInstance { instanceId = "item_" + checked(++p.itemSequence).ToString("D4"), itemId = item.id });
++                    summary.items.Add(item.name);
++                }
+             }
+             else
+             {
+                 var stack = p.materials.SingleOrDefault(s => s.itemId == item.id);
+-                if (stack == null) p.materials.Add(new MaterialStack { itemId = item.id, quantity = 1 });
+-                else stack.quantity++;
+-                summary.materials.Add(item.name);
++                if (stack == null) p.materials.Add(new MaterialStack { itemId = item.id, quantity = quantity });
++                else stack.quantity = checked(stack.quantity + quantity);
++                summary.materials.Add(quantity == 1 ? item.name : $"{item.name} ×{quantity}");
+             }
+         }
+ 
+@@ -212,7 +227,7 @@
+         }
+ 
+         private static void AddUnique(List<string> list, string value) { if (!list.Contains(value)) list.Add(value); }
+-        private static ProgressionResult Reject(ProgressionCode code, string reason) =>
++        internal static ProgressionResult Reject(ProgressionCode code, string reason) =>
+             new ProgressionResult { Code = code, Message = reason };
+     }
+ }
+diff --git a/Assets/Scripts/Progression/RegionalClaims.cs b/Assets/Scripts/Progression/RegionalClaims.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Scripts/Progression/RegionalClaims.cs
+@@ -0,0 +1,126 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using DnfPixel.Combat;
++using DnfPixel.World;
++using M4.ClaimPrototype;
++using static M4.ClaimPrototype.ChapterClaims;
++
++namespace DnfPixel.Progression
++{
++    // The host supplies its own immutable data and room factory. No client-provided loot or XP.
++    public sealed class RegionalClaims
++    {
++        private readonly ProgressionService progression;
++        private readonly ChapterGraph graph;
++        private readonly Dictionary<string, RewardRow> rewards;
++        private readonly Dictionary<string, Bundle> bundles = new Dictionary<string, Bundle>();
++
++        private sealed class Bundle
++        {
++            internal readonly List<(ItemDefinition item, int quantity)> Grants = new List<(ItemDefinition, int)>();
++            internal readonly List<string> Labels = new List<string>();
++            internal long Slots;
++        }
++
++        public static ChapterRoute Open(ProgressionService progression, RegionLink[] regions, NodeLink[] nodes,
++            RewardRow[] mergedLedger, Func<string, string, BattleSimulation> startRoom)
++        {
++            var claims = new RegionalClaims(progression, regions, nodes, mergedLedger);
++            return new ChapterRoute(new WorldService(progression), claims.graph, startRoom, claims.Submit);
++        }
++
++        internal RegionalClaims(ProgressionService progression, RegionLink[] regions, NodeLink[] nodes,
++            RewardRow[] mergedLedger)
++        {
++            this.progression = progression;
++            var byId = mergedLedger.ToDictionary(r => r.RewardId, r => r.Copy());
++            graph = new ChapterGraph(regions, nodes, byId.Values.Select(r => new RewardLink {
++                RewardId = r.RewardId, Trigger = r.Trigger
++            }).ToArray());
++            // A and B deliberately reference the same row. C1 remains the first chapter's responsibility.
++            rewards = nodes.SelectMany(n => n.RewardIds.Split('|')).Distinct().Select(id => byId[id])
++                .ToDictionary(r => r.Trigger);
++            var config = progression.Catalog.Config;
++            var drops = config.firstClears.ToDictionary(d => d.nodeId);
++            var blueprints = new HashSet<string>();
++            foreach (var r in rewards.Values)
++            {
++                bool clear = r.Trigger.StartsWith("clear:", StringComparison.Ordinal);
++                bool hidden = r.Trigger.StartsWith("resolve:", StringComparison.Ordinal);
++                if (r.XP <= 0 || r.RepeatPolicy != "once" || r.Required != (hidden ? 0 : 1) ||
++                    r.Kind != (clear ? "encounter" : hidden ? "hidden" : "story"))
++                    throw new ArgumentException("章节权益错误：" + r.RewardId);
++                if (!clear) continue;
++                string node = r.Trigger.Substring("clear:".Length);
++                if (!drops.TryGetValue(node, out var drop) || drop.rewardId != r.RewardId ||
++                    drop.optionalPool != 0 || drop.grants == null || drop.grants.Length == 0)
++                    throw new ArgumentException("区域首胜包不匹配：" + node);
++                var bundle = new Bundle();
++                foreach (var grant in drop.grants)
++                {
++                    var definition = progression.Catalog.Item(grant.itemId);
++                    if (grant.quantity <= 0 || (definition.kind != "equipment" && definition.kind != "material"))
++                        throw new ArgumentException("无效首胜物品：" + grant.itemId);
++                    if (definition.kind == "equipment") bundle.Slots += grant.quantity;
++                    bundle.Grants.Add((definition, grant.quantity));
++                }
++                foreach (string flag in drop.blueprints ?? Array.Empty<string>())
++                {
++                    if (!blueprints.Add(flag)) throw new ArgumentException("重复图纸：" + flag);
++                    var recipe = config.recipes.SingleOrDefault(x => x.unlockFlag == flag);
++                    var rank = config.ascensions.SingleOrDefault(x => x.unlockFlag == flag);
++                    if ((recipe == null) == (rank == null)) throw new ArgumentException("图纸引用错误：" + flag);
++                    bundle.Labels.Add("图纸：" + (rank != null ? rank.name : progression.Catalog.Item(recipe.outputItem).name));
++                }
++                bundles.Add(node, bundle);
++            }
++        }
++
++        // Only ChapterRoute submits these intents after its encounter or world interaction checks.
++        internal ProgressionResult Submit(ChapterIntent intent)
++        {
++            if (intent == null || string.IsNullOrWhiteSpace(intent.RequestId) || intent.Trigger == null ||
++                !rewards.TryGetValue(intent.Trigger, out var row)) return Reject(ProgressionCode.NotFound, "未知章节事件");
++            return Pay(progression, intent.RequestId, new[] { row }, (p, pending) => {
++                if (pending.Length == 0) return Reject(ProgressionCode.AlreadyClaimed, "该权益已领取");
++                var options = graph.Read(p);
++                var step = options.Main.Concat(options.Side).SingleOrDefault(s => s.NodeId == intent.NodeId);
++                if (!p.world.worldFlags.Contains(ProgressionService.ChapterFlag) || step == null ||
++                    step.Trigger != row.Trigger || intent.Route != (step.Branch.Length > 0 ? step.Branch : step.AreaId))
++                    return Reject(ProgressionCode.Locked, "章节前置、路线或交互不符");
++                if ((step.Action == ChapterAction.Fight) != intent.Victory.HasValue)
++                    return Reject(ProgressionCode.Locked, "事件与通关凭据不符");
++                var summary = new RewardSummary();
++                switch (step.Action)
++                {
++                    case ChapterAction.Fight:
++                        var signal = intent.Victory.Value;
++                        if (signal.Type != CombatEventType.RoomCleared || signal.Detail != step.NodeId ||
++                            p.world.worldFlags.Contains(row.Trigger))
++                            return Reject(ProgressionCode.Locked, "未确认本房首次胜利");
++                        var bundle = bundles[step.NodeId];
++                        if (bundle.Slots > 0 && bundle.Slots > ProgressionService.InventoryCapacity - p.inventory.Count)
++                            return Reject(ProgressionCode.InventoryFull, "请先整理背包，整笔结算待重试");
++                        foreach (var grant in bundle.Grants) GrantItem(p, grant.item, summary, grant.quantity);
++                        // The workshop reads clear:<node> + FirstClear.blueprints; no second writable entitlement.
++                        summary.items.AddRange(bundle.Labels);
++                        p.world.worldFlags.Add(row.Trigger);
++                        p.encounterCounter = checked(p.encounterCounter + 1);
++                        break;
++                    case ChapterAction.Choose:
++                        p.world.worldFlags.Add("choice:" + step.NodeId);
++                        break;
++                    case ChapterAction.Resolve:
++                        if (!p.world.discoveredEvents.Contains(step.NodeId)) p.world.discoveredEvents.Add(step.NodeId);
++                        break;
++                    case ChapterAction.Deliver:
++                        break; // ChapterGraph projects delivery and world changes from the durable reward key.
++                    default:
++                        return Reject(ProgressionCode.Locked, "该步骤没有章节奖励");
++                }
++                return new ProgressionResult { Ok = true, Code = ProgressionCode.Ok, Reward = summary };
++            });
++        }
++    }
++}

@@ -1,0 +1,760 @@
+{
+  "schema": 1,
+  "sources": {
+    "names": "https://seicing.com/html/dnfclass/%E5%89%91%E9%AD%82.html",
+    "neo": "https://www.dfoneople.com/news/updates/1682/SLAYER%28M%29-NEO%3A-AWAKENING/NEO%3A-BLADE-MASTER"
+  },
+  "excluded": [
+    {
+      "referenceRow": 40,
+      "referenceLevel": 50,
+      "name": "极·鬼剑术（暴风式）",
+      "alias": [
+        "暴风式"
+      ]
+    },
+    {
+      "referenceRow": 47,
+      "referenceLevel": 85,
+      "name": "万剑归宗",
+      "alias": []
+    },
+    {
+      "referenceRow": 50,
+      "referenceLevel": 100,
+      "name": "万剑极诣·开天斩",
+      "alias": [
+        "开天斩"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "ss_ghost_slash",
+      "sourceId": "swordsman_ghost_slash",
+      "batch": "A",
+      "name": "鬼斩",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 1,
+      "referenceLevel": 1,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_quick_hand",
+      "sourceId": "swordsman_quick_hand",
+      "batch": "D",
+      "name": "疾影手",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 2,
+      "referenceLevel": 1,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_uppercut",
+      "sourceId": "swordsman_uppercut",
+      "batch": "A",
+      "name": "上挑",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 3,
+      "referenceLevel": 1,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_block",
+      "sourceId": "swordsman_block",
+      "batch": "A",
+      "name": "格挡",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 4,
+      "referenceLevel": 5,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_thrust",
+      "sourceId": "swordsman_thrust",
+      "batch": "A",
+      "name": "连突刺",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 5,
+      "referenceLevel": 5,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_silver_airdrop",
+      "sourceId": "swordsman_silver_airdrop",
+      "batch": "A",
+      "name": "银光落刃",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 6,
+      "referenceLevel": 5,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_air_combo",
+      "sourceId": "swordsman_air_combo",
+      "batch": "A",
+      "name": "空中连斩",
+      "alias": [
+        "空之连刃"
+      ],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 7,
+      "referenceLevel": 5,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_kazan_field",
+      "sourceId": "swordsman_kazan_field",
+      "batch": "A",
+      "name": "刀魂之卡赞",
+      "alias": [
+        "卡赞"
+      ],
+      "type": "state",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 8,
+      "referenceLevel": 5,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_wave_grab",
+      "sourceId": "swordsman_wave_grab",
+      "batch": "A",
+      "name": "裂波斩",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 9,
+      "referenceLevel": 10,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_crash_strike",
+      "sourceId": "swordsman_crash_strike",
+      "batch": "A",
+      "name": "崩山击",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 10,
+      "referenceLevel": 10,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_triple_slash",
+      "sourceId": "swordsman_triple_slash",
+      "batch": "A",
+      "name": "三段斩",
+      "alias": [
+        "三段刃"
+      ],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 11,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_light_sword_mastery",
+      "sourceId": "swordsman_light_sword_mastery",
+      "batch": "D",
+      "name": "光剑精通",
+      "alias": [],
+      "type": "mastery",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 12,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_katana_mastery",
+      "sourceId": "swordsman_katana_mastery",
+      "batch": "D",
+      "name": "太刀精通",
+      "alias": [],
+      "type": "mastery",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 13,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_great_sword_mastery",
+      "sourceId": "swordsman_great_sword_mastery",
+      "batch": "D",
+      "name": "巨剑精通",
+      "alias": [],
+      "type": "mastery",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 14,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_blunt_mastery",
+      "sourceId": "swordsman_blunt_mastery",
+      "batch": "D",
+      "name": "钝器精通",
+      "alias": [],
+      "type": "mastery",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 15,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_short_sword_mastery",
+      "sourceId": "swordsman_short_sword_mastery",
+      "batch": "D",
+      "name": "短剑精通",
+      "alias": [],
+      "type": "mastery",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 16,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_ground_wave",
+      "sourceId": "swordsman_ground_wave",
+      "batch": "A",
+      "name": "地裂·波动剑",
+      "alias": [
+        "地裂波动剑"
+      ],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 17,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_weapon_essence",
+      "sourceId": "swordsman_weapon_essence",
+      "batch": "D",
+      "name": "武器奥义",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 18,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_light_license",
+      "sourceId": "swordsman_light_license",
+      "batch": "D",
+      "name": "光剑掌握",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 19,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_backstep_slash",
+      "sourceId": "swordsman_backstep_slash",
+      "batch": "A",
+      "name": "后跳斩",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 20,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_cross_cut",
+      "sourceId": "swordsman_cross_cut",
+      "batch": "A",
+      "name": "十字刃",
+      "alias": [
+        "十字斩"
+      ],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 21,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_li_gui",
+      "sourceId": "swordsman_li_gui",
+      "batch": "B",
+      "name": "里·鬼剑术",
+      "alias": [
+        "里鬼剑术",
+        "里鬼"
+      ],
+      "type": "chain",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 22,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_moon_slash",
+      "sourceId": "swordsman_moon_slash",
+      "batch": "A",
+      "name": "月光斩",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 23,
+      "referenceLevel": 15,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_flow_stance",
+      "sourceId": "swordsman_flow_stance",
+      "batch": "B",
+      "name": "流心起式",
+      "alias": [
+        "流心",
+        "流心架势"
+      ],
+      "type": "stance",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 24,
+      "referenceLevel": 20,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_flow_stab",
+      "sourceId": "swordsman_flow_stab",
+      "batch": "B",
+      "name": "流心·刺",
+      "alias": [
+        "流心刺"
+      ],
+      "type": "action",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 25,
+      "referenceLevel": 20,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_selfless_qi",
+      "sourceId": "swordsman_selfless_qi",
+      "batch": "D",
+      "name": "无我剑气",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 26,
+      "referenceLevel": 20,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_auto_guard",
+      "sourceId": "swordsman_auto_guard",
+      "batch": "D",
+      "name": "自动格挡",
+      "alias": [],
+      "type": "state",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 27,
+      "referenceLevel": 25,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_soul_grip",
+      "sourceId": "swordsman_soul_grip",
+      "batch": "A",
+      "name": "嗜魂之手",
+      "alias": [],
+      "type": "action",
+      "file": "batch-common/skills.csv",
+      "referenceRow": 28,
+      "referenceLevel": 25,
+      "scope": "reference",
+      "crossClass": true
+    },
+    {
+      "id": "ss_break_limit_blade",
+      "sourceId": "swordsman_break_limit_blade",
+      "batch": "D",
+      "name": "破极兵刃",
+      "alias": [],
+      "type": "state",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 29,
+      "referenceLevel": 25,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_flow_leap",
+      "sourceId": "swordsman_flow_leap",
+      "batch": "B",
+      "name": "流心·跃",
+      "alias": [
+        "流心跃"
+      ],
+      "type": "action",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 30,
+      "referenceLevel": 25,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_reverse_counter",
+      "sourceId": "swordsman_reverse_counter",
+      "batch": "D",
+      "name": "逆转反击",
+      "alias": [],
+      "type": "reaction",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 31,
+      "referenceLevel": 30,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_breaker_rising",
+      "sourceId": "swordsman_breaker_rising",
+      "batch": "B",
+      "name": "破军升龙击",
+      "alias": [
+        "小破军"
+      ],
+      "type": "action",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 32,
+      "referenceLevel": 30,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_flow_rise",
+      "sourceId": "swordsman_flow_rise",
+      "batch": "B",
+      "name": "流心·升",
+      "alias": [
+        "流心升"
+      ],
+      "type": "action",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 33,
+      "referenceLevel": 30,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_flow_rage",
+      "sourceId": "swordsman_flow_rage",
+      "batch": "D",
+      "name": "流心·狂",
+      "alias": [
+        "流心狂"
+      ],
+      "type": "state",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 34,
+      "referenceLevel": 30,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_draw_slash",
+      "sourceId": "swordsman_draw_slash",
+      "batch": "B",
+      "name": "拔刀斩",
+      "alias": [
+        "小拔刀"
+      ],
+      "type": "action",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 35,
+      "referenceLevel": 35,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_dragon_dash",
+      "sourceId": "swordsman_dragon_dash",
+      "batch": "B",
+      "name": "猛龙断空斩",
+      "alias": [
+        "猛龙"
+      ],
+      "type": "action",
+      "file": "batch-flow-mid/candidates.csv",
+      "referenceRow": 36,
+      "referenceLevel": 40,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_dragon_breaker",
+      "sourceId": "swordsman_dragon_breaker",
+      "batch": "C",
+      "name": "破军斩龙击",
+      "alias": [
+        "大破军"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 37,
+      "referenceLevel": 40,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_phantom_sword_dance",
+      "sourceId": "swordsman_phantom_sword_dance",
+      "batch": "C",
+      "name": "幻影剑舞",
+      "alias": [
+        "剑舞"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 38,
+      "referenceLevel": 45,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_iron_cut",
+      "sourceId": "swordsman_iron_cut",
+      "batch": "D",
+      "name": "斩铁式",
+      "alias": [
+        "极·鬼剑术（斩铁式）"
+      ],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 39,
+      "referenceLevel": 48,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_meteor_fall",
+      "sourceId": "swordsman_meteor_fall",
+      "batch": "C",
+      "name": "极·神剑术（流星落）",
+      "alias": [
+        "流星落"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 41,
+      "referenceLevel": 60,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_air_break_draw",
+      "sourceId": "swordsman_air_break_draw",
+      "batch": "C",
+      "name": "破空拔刀斩",
+      "alias": [
+        "大拔刀"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 42,
+      "referenceLevel": 70,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_shadow_hand",
+      "sourceId": "swordsman_shadow_hand",
+      "batch": "D",
+      "name": "神影手",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 43,
+      "referenceLevel": 70,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_supreme_sword_art",
+      "sourceId": "swordsman_supreme_sword_art",
+      "batch": "D",
+      "name": "极神剑术（被动）",
+      "alias": [
+        "极·神剑术"
+      ],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 44,
+      "referenceLevel": 75,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_extreme_break_slash",
+      "sourceId": "swordsman_extreme_break_slash",
+      "batch": "C",
+      "name": "极·神剑术（破空斩）",
+      "alias": [
+        "破空斩",
+        "心剑"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 45,
+      "referenceLevel": 75,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_instant_slash",
+      "sourceId": "swordsman_instant_slash",
+      "batch": "C",
+      "name": "极·神剑术（瞬斩）",
+      "alias": [
+        "瞬斩"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 46,
+      "referenceLevel": 80,
+      "scope": "reference",
+      "crossClass": false
+    },
+    {
+      "id": "ss_intangible_intent",
+      "sourceId": "swordsman_intangible_intent",
+      "batch": "D",
+      "name": "无形剑意",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 48,
+      "referenceLevel": 95,
+      "scope": "above_cap",
+      "crossClass": false
+    },
+    {
+      "id": "ss_formless_cut",
+      "sourceId": "swordsman_formless_cut",
+      "batch": "C",
+      "name": "极·神剑术（无形斩）",
+      "alias": [
+        "无形斩"
+      ],
+      "type": "action",
+      "file": "batch-high/candidates.csv",
+      "referenceRow": 49,
+      "referenceLevel": 95,
+      "scope": "above_cap",
+      "crossClass": false
+    },
+    {
+      "id": "ss_armor_mastery",
+      "sourceId": "swordsman_armor_mastery",
+      "batch": "D",
+      "name": "剑魂轻甲精通",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 51,
+      "referenceLevel": null,
+      "scope": "ungraded",
+      "crossClass": false
+    },
+    {
+      "id": "ss_reflect_guard",
+      "sourceId": "swordsman_reflect_guard",
+      "batch": "D",
+      "name": "鬼门关",
+      "alias": [],
+      "type": "reaction",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 52,
+      "referenceLevel": null,
+      "scope": "ungraded",
+      "crossClass": false
+    },
+    {
+      "id": "ss_light_speed",
+      "sourceId": "swordsman_light_speed",
+      "batch": "D",
+      "name": "光速之剑",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 53,
+      "referenceLevel": null,
+      "scope": "ungraded",
+      "crossClass": false
+    },
+    {
+      "id": "ss_weapon_control",
+      "sourceId": "swordsman_weapon_control",
+      "batch": "D",
+      "name": "武器节制",
+      "alias": [],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 54,
+      "referenceLevel": null,
+      "scope": "ungraded",
+      "crossClass": false
+    },
+    {
+      "id": "ss_steel_cut",
+      "sourceId": "swordsman_steel_cut",
+      "batch": "D",
+      "name": "斩钢式",
+      "alias": [
+        "极·鬼剑术（斩钢式）"
+      ],
+      "type": "passive",
+      "file": "batch-passive/passive-map.csv",
+      "referenceRow": 55,
+      "referenceLevel": null,
+      "scope": "ungraded",
+      "crossClass": false
+    }
+  ]
+}

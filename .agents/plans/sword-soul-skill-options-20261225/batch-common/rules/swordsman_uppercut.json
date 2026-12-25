@@ -1,0 +1,71 @@
+{
+  "skillId": "swordsman_uppercut",
+  "name": "上挑",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "dip",
+      "anim": "lab_uppercut_dip",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "lift",
+      "anim": "lab_uppercut_lift",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "recover",
+      "anim": "lab_uppercut_recover",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.4,
+      "shape": "rect",
+      "offsetX": 26,
+      "offsetY": -44,
+      "sizeW": 52,
+      "sizeH": 76,
+      "damage": 0,
+      "hitstopMs": 36
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面按下",
+    "近身挑高；抗浮空目标仅受接触，不抬升。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

@@ -1,0 +1,55 @@
+    void VisitTown()
+    {
+        string before = Receipt;
+        int visits = 0;
+        string root = System.IO.Path.GetDirectoryName(path);
+        byte[] broken = File.ReadAllBytes(System.IO.Path.Combine(root,"broken.bytes"));
+        byte[] repaired = File.ReadAllBytes(System.IO.Path.Combine(root,"repaired.bytes"));
+        var world = controls.OpenWorld(broken,repaired);
+        void Step(InputActionId edge = InputActionId.None, InputActionId hold = InputActionId.None,bool blocked = false)
+        {
+            UnityKeyboardAdapter.First = Key(edge); UnityKeyboardAdapter.Second = InputKey.None;
+            UnityKeyboardAdapter.Horizontal = Key(hold); UnityKeyboardAdapter.Vertical = InputKey.None;
+            world.Frame(20,blocked);
+        }
+        for (int i=0;i<45;i++) Step(hold: MoveUp);
+        Check(world.Nav.Y<720 && world.Nav.X==720,"motion did not advance");
+        double y=world.Nav.Y;
+        Step(Pause,MoveDown);
+        for(int i=0;i<15;i++) Step(hold:MoveDown);
+        Check(world.Nav.Y==y && world.Near==null && controls.Paused,"pause drift");
+        Step(Pause); Step(Interact,MoveDown,true);
+        Check(world.Nav.Y==y && world.Near==null && !controls.Paused,"blocked movement");
+        foreach (var line in File.ReadAllLines(System.IO.Path.Combine(root,"routes.txt")))
+        {
+            var p = line.Split(' ');
+            if (p[0] != (world.Visual.BridgeOpen?"repaired":"broken") || p[1]=="west") continue;
+            world.Nav.Reset();
+            for(int k=2;k<p.Length;k+=2)
+            {
+                int x0=int.Parse(p[k]),y0=int.Parse(p[k+1]);
+                world.Nav.Move(x0-world.Nav.X,y0-world.Nav.Y,world.Visual.BridgeOpen,false);
+                Check(world.Nav.X==x0 && world.Nav.Y==y0,"mask route "+p[1]);
+            }
+            var lens=world.Nav.Lens;
+            Check(lens.X+lens.FootX==world.Nav.X && lens.Y+lens.FootY==world.Nav.Y && world.Near==p[1],"camera "+p[1]);
+            Step(Interact,MoveRight);
+            Check(game.ActiveSite==p[1] && world.Near==null,"open "+p[1]);
+            for(int i=0;i<8;i++) Step(hold:MoveLeft);
+            Check(world.Nav.Lens.Equals(lens),"walking behind menu");
+            Step(Pause,MoveLeft);
+            Check(game.Walking && world.Near==p[1] && world.Nav.Lens.Equals(lens),"exit "+p[1]);
+            visits++;
+        }
+        Check(visits==9 && before==Receipt,"visit wrote save");
+        world.Nav.Reset();
+        Step(Interact);
+        for(int i=0; i<game.SiteCount && !game.SiteRow(game.SiteIndex).title.Contains("回访");i++) Step(MoveDown);
+        Check(game.SiteRow(game.SiteIndex).title.Contains("回访"),"tower offer");
+        Step(Interact);
+        Check(game.InRoom && game.Running,"gate dispatch");
+        Step(Pause); Check(controls.Paused,"room pause");
+        game.Leave(); controls.SetPaused(false); world.Sync();
+        Check(game.Walking && world.Nav.X==720 && world.Nav.Y==728 && world.Near=="gate" && before==Receipt,"return spawn");
+        Console.WriteLine($"PASS {way} all nine sites from live masks, motion and camera, no pause/menu/overlay drift, mapped enter/leave, no writes");
+    }

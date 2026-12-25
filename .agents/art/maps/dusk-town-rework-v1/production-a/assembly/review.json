@@ -1,0 +1,474 @@
+{
+  "routes": {
+    "broken": {
+      "reachable": 71862,
+      "nearest": {
+        "dojo": [
+          118,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "gate": [
+          318,
+          286
+        ],
+        "bridge": [
+          124,
+          248
+        ],
+        "clock": [
+          586,
+          164
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ]
+      },
+      "hardHits": 0,
+      "overlaps": {
+        "structures": 0,
+        "streetFurniture": 0,
+        "lampBodies": 0,
+        "canopy": 0,
+        "lowPlants": 12049,
+        "lightAndHalo": 17,
+        "bridgeFloor": 0
+      },
+      "bridgeBandReachable": 0,
+      "plazaReachable": 10639
+    },
+    "bridge": {
+      "reachable": 74894,
+      "nearest": {
+        "dojo": [
+          118,
+          149
+        ],
+        "notice_board": [
+          232,
+          186
+        ],
+        "workshop": [
+          334,
+          149
+        ],
+        "storage": [
+          432,
+          180
+        ],
+        "inn": [
+          520,
+          238
+        ],
+        "gate": [
+          318,
+          286
+        ],
+        "bridge": [
+          108,
+          248
+        ],
+        "clock": [
+          586,
+          164
+        ],
+        "cracked_wall": [
+          562,
+          274
+        ]
+      },
+      "hardHits": 0,
+      "overlaps": {
+        "structures": 0,
+        "streetFurniture": 0,
+        "lampBodies": 0,
+        "canopy": 0,
+        "lowPlants": 12049,
+        "lightAndHalo": 17,
+        "bridgeFloor": 1978
+      },
+      "bridgeBandReachable": 1530,
+      "plazaReachable": 10639
+    }
+  },
+  "paths": {
+    "mainStreet": [
+      124,
+      183,
+      457,
+      271
+    ],
+    "gate": [
+      286,
+      271,
+      351,
+      327
+    ],
+    "clockEast": [
+      586,
+      157,
+      613,
+      233
+    ],
+    "belowInn": [
+      457,
+      232,
+      523,
+      240
+    ]
+  },
+  "criticalArtUnderHud": {
+    "hud_top": 0,
+    "hud_bottom": 0,
+    "interaction_prompt_safe": 0
+  },
+  "plazaPixels": 11411,
+  "plazaBox": [
+    169,
+    170,
+    343,
+    256
+  ],
+  "plazaUnderStructures": 63,
+  "states": {
+    "attachments": {
+      "16": [
+        [
+          583,
+          68
+        ],
+        [
+          583,
+          103
+        ]
+      ],
+      "17": [
+        [
+          583,
+          68
+        ],
+        [
+          583,
+          103
+        ]
+      ],
+      "19": [
+        [
+          271,
+          295
+        ],
+        [
+          365,
+          295
+        ]
+      ],
+      "20": [
+        [
+          82,
+          112
+        ],
+        [
+          177,
+          117
+        ],
+        [
+          200,
+          154
+        ],
+        [
+          458,
+          144
+        ],
+        [
+          478,
+          206
+        ],
+        [
+          606,
+          124
+        ]
+      ],
+      "21": [
+        [
+          548,
+          243
+        ],
+        [
+          555,
+          248
+        ],
+        [
+          568,
+          248
+        ]
+      ]
+    },
+    "overlaps": {
+      "15+16": 0,
+      "15+17": 0,
+      "15+18": 0,
+      "15+19": 0,
+      "15+20": 0,
+      "15+21": 0,
+      "16+17": 106,
+      "16+18": 0,
+      "16+19": 0,
+      "16+20": 0,
+      "16+21": 0,
+      "17+18": 0,
+      "17+19": 0,
+      "17+20": 0,
+      "17+21": 0,
+      "18+19": 0,
+      "18+20": 0,
+      "18+21": 0,
+      "19+20": 0,
+      "19+21": 0,
+      "20+21": 0
+    },
+    "combinations": {
+      "initial-off-closed": {
+        "order": [
+          16
+        ],
+        "sha256": "426ededbd698b86480df66571c8418d36108570cbb6f11a24ae71afd49397e43"
+      },
+      "initial-off-open": {
+        "order": [
+          16,
+          18
+        ],
+        "sha256": "2adfdae56f3a9e63f7af40ad5dd9309962eb35a3eb30dc0106e1108424965cd9"
+      },
+      "initial-gate-closed": {
+        "order": [
+          16,
+          19
+        ],
+        "sha256": "1c7bfad1d855cb7deacc6ecd2160ea2e886d9204df1a5b4b24f38c1b8075b187"
+      },
+      "initial-gate-open": {
+        "order": [
+          16,
+          19,
+          18
+        ],
+        "sha256": "4ea4ed0c8f87a527de3ed28f4b7f5a2cd7f0ad54cfb64a3a9051cdce4b50c16e"
+      },
+      "initial-street-closed": {
+        "order": [
+          16,
+          19,
+          20,
+          21
+        ],
+        "sha256": "a6d84d28374ff5f43bc8dfc0926f334eaa80f868e51771d03afcf9f11a320946"
+      },
+      "initial-street-open": {
+        "order": [
+          16,
+          19,
+          20,
+          18,
+          21
+        ],
+        "sha256": "f6894d7bea16a95e6c2dad95c8b1a5532c470ba63838514808d7955d6fed68bc"
+      },
+      "bridge-off-closed": {
+        "order": [
+          15,
+          16
+        ],
+        "sha256": "90041adbc1de4eae75f705b66a0f5b0d9c41d0a4e5ddec1b0fa9202586622cf8"
+      },
+      "bridge-off-open": {
+        "order": [
+          15,
+          16,
+          18
+        ],
+        "sha256": "ff6de853a4a9654c575cb0f6968951729c76a9e340cf3d6c173e1cda6a533de1"
+      },
+      "bridge-gate-closed": {
+        "order": [
+          15,
+          16,
+          19
+        ],
+        "sha256": "e9f5b886c4745dcdc97085613abe0d48ff3f9820cb5771dbf61fb01fd4b18e27"
+      },
+      "bridge-gate-open": {
+        "order": [
+          15,
+          16,
+          19,
+          18
+        ],
+        "sha256": "31836ed9916750915a8daa71d0f0305d0d6ea36e48ba92c0905a1d8a762712b9"
+      },
+      "bridge-street-closed": {
+        "order": [
+          15,
+          16,
+          19,
+          20,
+          21
+        ],
+        "sha256": "5a05a7f8a5cc4a88e80bc012781b7a04447f03a6bd39a9cdcc48638586825b15"
+      },
+      "bridge-street-open": {
+        "order": [
+          15,
+          16,
+          19,
+          20,
+          18,
+          21
+        ],
+        "sha256": "18228b036a86fa3288e11cf5778660132711d404f5a082822aa638e00b9d29a3"
+      },
+      "clock-off-closed": {
+        "order": [
+          17
+        ],
+        "sha256": "7d7fe9cc64842d862ad18e569c84a1efca1d446e89193a610e033a7f51164cf1"
+      },
+      "clock-off-open": {
+        "order": [
+          17,
+          18
+        ],
+        "sha256": "5cb61e98d7de344cf1836ce3dd22a2e862e05410786a8cb61eef7eac661dcb0d"
+      },
+      "clock-gate-closed": {
+        "order": [
+          17,
+          19
+        ],
+        "sha256": "1153bd1e74f987f6976fe5b15e6e612fe42a2b0438f16ad7590e72c94b9fbefb"
+      },
+      "clock-gate-open": {
+        "order": [
+          17,
+          19,
+          18
+        ],
+        "sha256": "3f0be7a232e79d75e7440a61d7ecbe7bae6b0aa946100de17435c3ff2ae03c0c"
+      },
+      "clock-street-closed": {
+        "order": [
+          17,
+          19,
+          20,
+          21
+        ],
+        "sha256": "1204179ffeb068f39266928f79a6cacb0f6dba7ff6500d8c691382e683d8a5c2"
+      },
+      "clock-street-open": {
+        "order": [
+          17,
+          19,
+          20,
+          18,
+          21
+        ],
+        "sha256": "350836a5cf496869c17c4c99193afc9bf0624a72609ffc4838a936f52e0b6209"
+      }
+    }
+  },
+  "hud": {
+    "hud_top": [
+      0,
+      0,
+      640,
+      34
+    ],
+    "hud_bottom": [
+      0,
+      337,
+      640,
+      360
+    ],
+    "interaction_prompt_safe": [
+      193,
+      308,
+      447,
+      331
+    ]
+  },
+  "sprite": {
+    "idleSha256": "538d2041d0033aa147ce6e3dbc916addeba6fc1eee63b06413d863a2752c9570",
+    "size": [
+      56,
+      56
+    ],
+    "visibleBounds": [
+      16,
+      4,
+      40,
+      52
+    ],
+    "gatePromptUnderFoot": 874,
+    "gatePromptOverSprite": 557,
+    "firstPromptOverSprite": 313
+  },
+  "spawn": [
+    320,
+    250
+  ],
+  "anchors": {
+    "dojo": [
+      118,
+      149
+    ],
+    "notice_board": [
+      232,
+      186
+    ],
+    "workshop": [
+      334,
+      149
+    ],
+    "storage": [
+      432,
+      180
+    ],
+    "inn": [
+      520,
+      238
+    ],
+    "gate": [
+      318,
+      286
+    ],
+    "bridge": [
+      108,
+      248
+    ],
+    "clock": [
+      580,
+      164
+    ],
+    "cracked_wall": [
+      562,
+      274
+    ]
+  },
+  "provenanceSha256": "0819715379138de574c369f252ea20626d487533ed78bb11ff3536384c53f5ef"
+}

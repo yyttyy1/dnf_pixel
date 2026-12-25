@@ -1,0 +1,471 @@
+{
+  "clockHz": 120,
+  "attacks": {
+    "watcher_charge": {
+      "nominalMs": [
+        900,
+        500,
+        1100
+      ],
+      "origin": "X, ChargeAxisY",
+      "bounds": [
+        -24,
+        -38,
+        284,
+        38
+      ],
+      "travel": 260,
+      "interruptible": true,
+      "shape": "sweep",
+      "sheet": "atlas/watcher_charge.png",
+      "frames": 12
+    },
+    "thrower_stone": {
+      "nominalMs": [
+        750,
+        1,
+        350
+      ],
+      "origin": "TargetX, TargetY",
+      "bounds": [
+        -53,
+        -40,
+        53,
+        40
+      ],
+      "travel": 0,
+      "interruptible": true,
+      "shape": "rectangle",
+      "sheet": "atlas/thrower_stone.png",
+      "frames": 12
+    },
+    "gate_charge": {
+      "nominalMs": [
+        820,
+        500,
+        950
+      ],
+      "origin": "X, ChargeAxisY",
+      "bounds": [
+        -38,
+        -41,
+        318,
+        41
+      ],
+      "travel": 280,
+      "interruptible": true,
+      "shape": "sweep",
+      "sheet": "atlas/gate_charge.png",
+      "frames": 12
+    },
+    "gate_slam": {
+      "nominalMs": [
+        520,
+        130,
+        880
+      ],
+      "origin": "TargetX, TargetY",
+      "bounds": [
+        -87,
+        -47,
+        87,
+        47
+      ],
+      "travel": 0,
+      "interruptible": false,
+      "shape": "ellipse",
+      "sheet": "atlas/gate_slam.png",
+      "frames": 12
+    },
+    "gate_wall_charge": {
+      "nominalMs": [
+        720,
+        500,
+        720
+      ],
+      "origin": "X, ChargeAxisY",
+      "bounds": [
+        -38,
+        -43,
+        348,
+        43
+      ],
+      "travel": 310,
+      "interruptible": true,
+      "shape": "sweep",
+      "sheet": "atlas/gate_wall_charge.png",
+      "frames": 12
+    }
+  },
+  "windows": [
+    {
+      "case": "near",
+      "enemy": "gatekeeper-1",
+      "seq": 1,
+      "attack": "gate_charge",
+      "startTick": 213,
+      "offTick": 312,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        659.6026,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "near",
+      "enemy": "gatekeeper-1",
+      "seq": 2,
+      "attack": "gate_slam",
+      "startTick": 519,
+      "offTick": 582,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 63
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 1,
+      "attack": "gate_charge",
+      "startTick": 213,
+      "offTick": 312,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        659.6026,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 2,
+      "attack": "gate_charge",
+      "startTick": 519,
+      "offTick": 601,
+      "reason": "Staggered",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 82
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 3,
+      "attack": "gate_charge",
+      "startTick": 751,
+      "offTick": 867,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 116
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 4,
+      "attack": "gate_charge",
+      "startTick": 1150,
+      "offTick": 1183,
+      "reason": "Staggered",
+      "facing": 1,
+      "anchor": [
+        106,
+        500
+      ],
+      "samples": 33
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 5,
+      "attack": "gate_charge",
+      "startTick": 1314,
+      "offTick": 1413,
+      "reason": "Attacking",
+      "facing": 1,
+      "anchor": [
+        106,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 6,
+      "attack": "gate_slam",
+      "startTick": 1663,
+      "offTick": 1726,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        385.99973,
+        500
+      ],
+      "samples": 63
+    },
+    {
+      "case": "phases",
+      "enemy": "gatekeeper-1",
+      "seq": 7,
+      "attack": "gate_wall_charge",
+      "startTick": 1923,
+      "offTick": 2010,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        385.99973,
+        500
+      ],
+      "samples": 87
+    },
+    {
+      "case": "cross",
+      "enemy": "gatekeeper-1",
+      "seq": 1,
+      "attack": "gate_charge",
+      "startTick": 213,
+      "offTick": 312,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        659.6026,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "cross",
+      "enemy": "gatekeeper-1",
+      "seq": 2,
+      "attack": "gate_charge",
+      "startTick": 519,
+      "offTick": 618,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "phase2far",
+      "enemy": "gatekeeper-1",
+      "seq": 1,
+      "attack": "gate_charge",
+      "startTick": 213,
+      "offTick": 312,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        659.6026,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "phase2far",
+      "enemy": "gatekeeper-1",
+      "seq": 2,
+      "attack": "gate_charge",
+      "startTick": 519,
+      "offTick": 601,
+      "reason": "Staggered",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 82
+    },
+    {
+      "case": "phase2far",
+      "enemy": "gatekeeper-1",
+      "seq": 3,
+      "attack": "gate_charge",
+      "startTick": 751,
+      "offTick": 867,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 116
+    },
+    {
+      "case": "phase2far",
+      "enemy": "gatekeeper-1",
+      "seq": 4,
+      "attack": "gate_charge",
+      "startTick": 1150,
+      "offTick": 1183,
+      "reason": "Staggered",
+      "facing": 1,
+      "anchor": [
+        106,
+        500
+      ],
+      "samples": 33
+    },
+    {
+      "case": "phase2far",
+      "enemy": "gatekeeper-1",
+      "seq": 5,
+      "attack": "gate_charge",
+      "startTick": 1314,
+      "offTick": 1413,
+      "reason": "Attacking",
+      "facing": 1,
+      "anchor": [
+        106,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "phase2far",
+      "enemy": "gatekeeper-1",
+      "seq": 6,
+      "attack": "gate_charge",
+      "startTick": 1663,
+      "offTick": null,
+      "reason": "sampleEnd",
+      "facing": -1,
+      "anchor": [
+        385.99973,
+        500
+      ],
+      "samples": 8
+    },
+    {
+      "case": "armor",
+      "enemy": "gatekeeper-1",
+      "seq": 1,
+      "attack": "gate_charge",
+      "startTick": 213,
+      "offTick": 312,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        659.6026,
+        500
+      ],
+      "samples": 99
+    },
+    {
+      "case": "armor",
+      "enemy": "gatekeeper-1",
+      "seq": 2,
+      "attack": "gate_slam",
+      "startTick": 519,
+      "offTick": 582,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        379.6024,
+        500
+      ],
+      "samples": 63
+    },
+    {
+      "case": "watcher",
+      "enemy": "watcher-1",
+      "seq": 1,
+      "attack": "watcher_charge",
+      "startTick": 170,
+      "offTick": 279,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        629.66736,
+        500
+      ],
+      "samples": 109
+    },
+    {
+      "case": "throwers",
+      "enemy": "thrower-2",
+      "seq": 1,
+      "attack": "thrower_stone",
+      "startTick": 1,
+      "offTick": 92,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        280,
+        500
+      ],
+      "samples": 91
+    },
+    {
+      "case": "throwers",
+      "enemy": "thrower-1",
+      "seq": 1,
+      "attack": "thrower_stone",
+      "startTick": 78,
+      "offTick": 169,
+      "reason": "Attacking",
+      "facing": -1,
+      "anchor": [
+        280,
+        576.33325
+      ],
+      "samples": 91
+    },
+    {
+      "case": "throwers",
+      "enemy": "thrower-2",
+      "seq": 2,
+      "attack": "thrower_stone",
+      "startTick": 157,
+      "offTick": null,
+      "reason": "sampleEnd",
+      "facing": -1,
+      "anchor": [
+        280,
+        464.41602
+      ],
+      "samples": 54
+    }
+  ],
+  "bell": [
+    {
+      "route": "bell_gate",
+      "attempt": "1",
+      "tick": "520",
+      "event": "Interrupted",
+      "source": "world.bell",
+      "detail": "gate_slam",
+      "state": "Staggered",
+      "sequence": "2",
+      "bellAvailable": "False"
+    },
+    {
+      "route": "bell_gate",
+      "attempt": "2",
+      "tick": "313",
+      "event": "Interrupted",
+      "source": "world.bell",
+      "detail": "gate_charge",
+      "state": "Staggered",
+      "sequence": "1",
+      "bellAvailable": "False"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+diff --git a/Assets/Scripts/World/ChapterRoute.cs b/Assets/Scripts/World/ChapterRoute.cs
+--- a/Assets/Scripts/World/ChapterRoute.cs
++++ b/Assets/Scripts/World/ChapterRoute.cs
+@@ -95,9 +95,7 @@
+         {
+             if (Phase != ChapterPhase.Fighting) return;
+             var room = battle;
+-            // Finish the current swing after the last target dies. Held X must not start
+-            // a new combo while BattleSimulation waits for Action.None before RoomCleared.
+-            room.Tick(room.Enemies.Any(e => e.IsAlive) ? command : default);
++            room.Tick(command);
+             while (room.TryDrainEvent(out var signal))
+             {
+                 if (signal.Type == CombatEventType.Defeated && room.Phase == BattlePhase.Defeated)

@@ -1,0 +1,85 @@
+{
+  "inputSHA256": "18e9fe0b44f61af956cb8eb7d40de1467246325570af806f789d48c25fca43fc",
+  "scenario": "counterfactual: open C3-H1 after C3-03 instead of C3-04",
+  "attempts": 1408,
+  "rejected": {
+    "early_skyfall": 704
+  },
+  "shortestFailure": {
+    "code": "early_skyfall",
+    "detail": "Lv60 threshold 38906 crossed on c3_h01_ferry",
+    "route": "bridge+0/AAA/0100",
+    "xp": 36869,
+    "level": 58,
+    "committed": [
+      "clear:C1-01",
+      "claim:patrol_report",
+      "repair:bridge",
+      "claim:route_survey",
+      "claim:tower_briefing",
+      "clear:C1-04",
+      "claim:chapter_close",
+      "clear:C2-01",
+      "claim:mine_signal",
+      "clear:C2-02",
+      "claim:mine_dispatch",
+      "claim:mine_switch",
+      "clear:C2-03",
+      "claim:mine_bell",
+      "clear:C2-04",
+      "claim:mine_close",
+      "clear:C3-01",
+      "claim:rift_tide",
+      "clear:C3-02",
+      "claim:rift_sluice",
+      "claim:rift_gate",
+      "clear:C3-03",
+      "claim:rift_record"
+    ],
+    "failedAction": "resolve:C3-H1",
+    "candidateXP": 39459
+  },
+  "otherMutationsRoute": "clock+2/BBB/0000",
+  "otherMutations": [
+    {
+      "change": "C2-B.RequiredLevel=21",
+      "rejected": "level_gate",
+      "action": "enter:C2-B"
+    },
+    {
+      "change": "C3-B.RewardIds=c3_q04_record",
+      "rejected": "split_right",
+      "action": "enter:C3-B"
+    },
+    {
+      "change": "c4_q05_close.XP=1540",
+      "rejected": "chapter_xp",
+      "action": "exit:C4"
+    },
+    {
+      "change": "c3_c04_boss.RepeatPolicy=repeat",
+      "rejected": "double_payment",
+      "action": "clear:C3-04"
+    },
+    {
+      "change": "70.Unlocks=",
+      "rejected": "milestone",
+      "action": "claim:court_dial"
+    },
+    {
+      "change": "swordsman_parry.Gate=free",
+      "rejected": "skill_gate",
+      "action": "claim:rift_tide"
+    },
+    {
+      "change": "swordsman_edge_storm.NoHiddenRewardId=c4_c03_clear",
+      "rejected": "skill_trigger",
+      "action": "claim:court_beam"
+    },
+    {
+      "change": "swordsman_whirlwind.Mp=9999",
+      "rejected": "skill_mp",
+      "action": "claim:mine_dispatch"
+    }
+  ]
+}

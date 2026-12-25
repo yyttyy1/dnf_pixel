@@ -1,0 +1,606 @@
+{
+  "analysis": "Prototype data projection cross-checked against existing C# journey evidence; no new battle run",
+  "combinations": 396,
+  "fixedRuns": 2304,
+  "newCapacity": 24,
+  "oldFullCapacity": 42,
+  "oldFullWorstSlots": 42,
+  "legacyCompletedPlus1": {
+    "oldFixedDrops": "ash_wood:2|bell_cord:1|gate_shard:1|iron_ore:3",
+    "migratedFixedBundle": "ash_wood:7|bell_cord:1|gate_shard:1|iron_ore:6|tower_seal:2|watchman_blade:1|windstep_boots:1",
+    "paidPlus1": "ash_wood:1|iron_ore:1",
+    "afterPlus1": "ash_wood:6|bell_cord:1|gate_shard:1|iron_ore:5|tower_seal:2|watchman_blade:1|windstep_boots:1",
+    "earlyChaseNeed": "ash_wood:5|iron_ore:6",
+    "missing": "iron_ore:1"
+  },
+  "defaultDraw": {
+    "standard": [
+      [
+        "windstep_boots",
+        1
+      ],
+      [
+        "scout_jacket",
+        1
+      ],
+      [
+        "windstep_boots",
+        1
+      ],
+      [
+        "ashguard_mail",
+        1
+      ]
+    ],
+    "bridge": [
+      [
+        "windstep_boots",
+        1
+      ],
+      [
+        "ashguard_mail",
+        1
+      ]
+    ],
+    "clock": [
+      [
+        "windstep_boots",
+        1
+      ],
+      [
+        "ashguard_mail",
+        1
+      ]
+    ]
+  },
+  "finalRankCounts": [
+    {
+      "Variant": "base",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 27
+    },
+    {
+      "Variant": "base",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 30
+    },
+    {
+      "Variant": "base",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 39
+    },
+    {
+      "Variant": "base",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 26
+    },
+    {
+      "Variant": "base",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 34
+    },
+    {
+      "Variant": "base",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 36
+    },
+    {
+      "Variant": "base",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 27
+    },
+    {
+      "Variant": "base",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 30
+    },
+    {
+      "Variant": "base",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 39
+    },
+    {
+      "Variant": "base",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 26
+    },
+    {
+      "Variant": "base",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 34
+    },
+    {
+      "Variant": "base",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 36
+    },
+    {
+      "Variant": "base",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 6
+    },
+    {
+      "Variant": "base",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 45
+    },
+    {
+      "Variant": "base",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 45
+    },
+    {
+      "Variant": "base",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 6
+    },
+    {
+      "Variant": "base",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 44
+    },
+    {
+      "Variant": "base",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 46
+    },
+    {
+      "Variant": "odds",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 19
+    },
+    {
+      "Variant": "odds",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 33
+    },
+    {
+      "Variant": "odds",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 44
+    },
+    {
+      "Variant": "odds",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 19
+    },
+    {
+      "Variant": "odds",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 37
+    },
+    {
+      "Variant": "odds",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 40
+    },
+    {
+      "Variant": "odds",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 19
+    },
+    {
+      "Variant": "odds",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 33
+    },
+    {
+      "Variant": "odds",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 44
+    },
+    {
+      "Variant": "odds",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 19
+    },
+    {
+      "Variant": "odds",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 37
+    },
+    {
+      "Variant": "odds",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 40
+    },
+    {
+      "Variant": "odds",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 3
+    },
+    {
+      "Variant": "odds",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 47
+    },
+    {
+      "Variant": "odds",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 46
+    },
+    {
+      "Variant": "odds",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 3
+    },
+    {
+      "Variant": "odds",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 45
+    },
+    {
+      "Variant": "odds",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 48
+    },
+    {
+      "Variant": "retry",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "retry",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 38
+    },
+    {
+      "Variant": "retry",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 53
+    },
+    {
+      "Variant": "retry",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "retry",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 47
+    },
+    {
+      "Variant": "retry",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 44
+    },
+    {
+      "Variant": "retry",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "retry",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 38
+    },
+    {
+      "Variant": "retry",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 53
+    },
+    {
+      "Variant": "retry",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "retry",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 47
+    },
+    {
+      "Variant": "retry",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 44
+    },
+    {
+      "Variant": "retry",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 3
+    },
+    {
+      "Variant": "retry",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 41
+    },
+    {
+      "Variant": "retry",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 52
+    },
+    {
+      "Variant": "retry",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 3
+    },
+    {
+      "Variant": "retry",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 40
+    },
+    {
+      "Variant": "retry",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 53
+    },
+    {
+      "Variant": "wood",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "wood",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 52
+    },
+    {
+      "Variant": "wood",
+      "Route": "bridge",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 39
+    },
+    {
+      "Variant": "wood",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "wood",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 55
+    },
+    {
+      "Variant": "wood",
+      "Route": "bridge",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 36
+    },
+    {
+      "Variant": "wood",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "wood",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 52
+    },
+    {
+      "Variant": "wood",
+      "Route": "clock",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 39
+    },
+    {
+      "Variant": "wood",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 5
+    },
+    {
+      "Variant": "wood",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 55
+    },
+    {
+      "Variant": "wood",
+      "Route": "clock",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 36
+    },
+    {
+      "Variant": "wood",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 1,
+      "Count": 6
+    },
+    {
+      "Variant": "wood",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 2,
+      "Count": 45
+    },
+    {
+      "Variant": "wood",
+      "Route": "standard",
+      "Scenario": "fixed-draw",
+      "Plus": 3,
+      "Count": 45
+    },
+    {
+      "Variant": "wood",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 1,
+      "Count": 6
+    },
+    {
+      "Variant": "wood",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 2,
+      "Count": 44
+    },
+    {
+      "Variant": "wood",
+      "Route": "standard",
+      "Scenario": "guarantee-only",
+      "Plus": 3,
+      "Count": 46
+    }
+  ],
+  "inputSha256": {
+    ".agents/plans/m4/balance-economy/options.csv": "bf51856315dac7278c6fe90358ec5ab252e53276bab3a71f68e66fad605e3e65",
+    ".agents/plans/m4/c1-grants/grants.patch": "72a39899fd32139b8c26b2f3c0d5745588786698a4f77c0d0740bd730d3262a0",
+    ".agents/plans/m4/claim/ChapterClaims.cs": "0d5d2691dcaba69898c35999eec78286dc408cc3b1e5c1e2abc55dc020e02803",
+    ".agents/plans/m4/data-bridge/candidate/Config/Ascension.csv": "4a55d90b0de1d1340a76d517a4576675cf151985e4d5b7f734523aa28737298b",
+    ".agents/plans/m4/data-bridge/candidate/Config/CharacterProgression.csv": "3fbdf635a1ce910e8e80c204be8f5a6fe3cc23fba0c178e9880f37756dea4bfd",
+    ".agents/plans/m4/data-bridge/candidate/Config/DropTable.csv": "42042e2ea4d3514bc1ebea3ceeff0592adb6b49d152e89f9299f578288764d6f",
+    ".agents/plans/m4/data-bridge/candidate/Config/DungeonRoom.csv": "1e4b4f416077802bd82b9ba56d9b9066ad973896840b21ed534a1cb182a5fe1e",
+    ".agents/plans/m4/data-bridge/candidate/Config/Enhancement.csv": "58b1223dea6183fa55e2b4cc2070249f298fdc59474b1fb7533005b92293f6da",
+    ".agents/plans/m4/data-bridge/candidate/Config/FirstClear.csv": "a5b1330d15ab6659eba9875b6ef47c31b9d5f3ee81afe7cdecd7eb2b9d1ed8db",
+    ".agents/plans/m4/data-bridge/candidate/Config/Item.csv": "62a750bd48701043d5dd22918bbb74f1f26d0fd2dd2b7b76dc9c9c71ffedb9bc",
+    ".agents/plans/m4/data-bridge/candidate/Config/Preset.csv": "68e3edc570e77ac19c4a080bfb9ead5a546f1ae6ac51102d68df908b967f2cf8",
+    ".agents/plans/m4/data-bridge/candidate/Config/Recipe.csv": "2142e5d7860c744b8cdbe3ce79917d2b026a3c882afff71f266c613db20aff43",
+    ".agents/plans/m4/data-bridge/candidate/Config/Slot.csv": "e4bb4e696c0664c1f16e6d0adfc548af1e40db1cce12996196d20c7698f9ef8f",
+    ".agents/plans/m4/data-bridge/candidate/Config/WorldInteractable.csv": "2f5bae54a07eb8b810a9aa11c9c13152557a030d11795518534ba54d2dad40a8",
+    ".agents/plans/m4/data-bridge/candidate/Planning/ExperienceLedger.csv": "cce1ad939fe5abce9e20a9a5f19f1c5c46988e74cd3630d8bd6b75dd4705135b",
+    ".agents/plans/m4/data-bridge/candidate/Planning/Node.csv": "dd3625000747785db9401e7cd80e73d1130ff6e48836af7e8d27281cbac9203e",
+    ".agents/plans/m4/data-bridge/candidate/Planning/RouteC1.csv": "35f3031d69b126b33ef30eaeddceff25c90b086f1bb48dd74ceb5d0dac59d051",
+    ".agents/plans/m4/equipment/Ascension.csv": "4a55d90b0de1d1340a76d517a4576675cf151985e4d5b7f734523aa28737298b",
+    ".agents/plans/m4/equipment/FirstClear.csv": "a5b1330d15ab6659eba9875b6ef47c31b9d5f3ee81afe7cdecd7eb2b9d1ed8db",
+    ".agents/plans/m4/equipment/Item.delta.csv": "3a11b82ddee94092cb522168fb13829187f9e4163a38e79caa38d57d49f1af6b",
+    ".agents/plans/m4/equipment/Preset.csv": "68e3edc570e77ac19c4a080bfb9ead5a546f1ae6ac51102d68df908b967f2cf8",
+    ".agents/plans/m4/equipment/Recipe.delta.csv": "ea10c022124541daa7fc34f5ae834a016df156998e9e309cfc7dcd219aa3c561",
+    ".agents/plans/m4/equipment/Slot.csv": "e4bb4e696c0664c1f16e6d0adfc548af1e40db1cce12996196d20c7698f9ef8f",
+    ".agents/plans/m4/journey/Journey.cs": "e359ae4af80c4f96407b670daf92d7f2c514c25e864f34e164c7beee5404a314",
+    ".agents/plans/m4/journey/report.json": "466d569f57122558943ac3f744391aef332c62d16fcd0d9a3db91a735dc381c3",
+    ".agents/plans/m4/journey/routes.json": "f758f1997d63c59dd6ccc7e79167a1d0206946f6f2de7c67dd09dfca8e65eda2",
+    ".agents/plans/m4/profile-join/assemble.py": "56b60f6011cc27edf99ba575eef0238a89648c9d58bb3f04fa5c673959437b36",
+    ".agents/plans/m4/profile-join/profile.patch": "cd1c7dce85d7e95492e9a29041b702ac67e9c1ed4ec01c7879a669bb44b5fad0",
+    ".agents/plans/m4/regional-claims/regional-claims.patch": "be659f9e56ea638f9829279bfa343241298e70fdbeadc2bb8f8b77300b35b265",
+    ".agents/plans/m4/regional-claims/v3-capacity.patch": "ee9ddd3f4c1b0ab9ab8dce97e4cce90c901c80ce61717762ddefa5b190dbebd0",
+    ".agents/plans/m4/save-v3/save-v3.patch": "5c32bc9cab5c148ced679fc3f6f0b0f5676e8ea7766c71a45878d8d42e3a2a86",
+    ".agents/plans/m4/settlement/settlement.patch": "7c6a2bac70a8b00d6de90da39a451116dc91dc621074b6c3c822ce955704534c",
+    ".agents/plans/m4/workshop/workshop.patch": "be657dc89a1f33250d5ffeffa72236725ef16d7c159b111df4be659a91a107b2",
+    "Assets/Scripts/Adventure/M3TownGame.cs": "c517bfde3150af79cada9920b94a305e77bc287d6a4f98b810932ac291b1937a",
+    "Assets/Scripts/Progression/DeterministicRng.cs": "6664f3bd4251a4712acb02e3684b032f6fb7883c1b76da05a3f2305770c9257d",
+    "Assets/Scripts/Progression/ProfileModels.cs": "a11489f0ec2ad1dc4a6be707f3430be32785571822329c32cb6c5178730f670b",
+    "Assets/Scripts/Progression/ProgressionService.cs": "e1645e2c9811bc3d4e3ddaee38ef74a887d03fefb36b2ef1600e5d0b8513cce6",
+    "Config/DropTable.csv": "42042e2ea4d3514bc1ebea3ceeff0592adb6b49d152e89f9299f578288764d6f",
+    "Config/DungeonRoom.csv": "1e4b4f416077802bd82b9ba56d9b9066ad973896840b21ed534a1cb182a5fe1e",
+    "Config/Enhancement.csv": "58b1223dea6183fa55e2b4cc2070249f298fdc59474b1fb7533005b92293f6da",
+    "Config/Item.csv": "8ae90561a10ae25a77848b94b4a6287e89079c869b200352c225e2ffc9d829e8",
+    "Config/Recipe.csv": "bda35a0bf815cb266fc9c1a7dd64c66b61fe24426e004803c2412abe79471448"
+  }
+}

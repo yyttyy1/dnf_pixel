@@ -1,0 +1,80 @@
+{
+  "skillId": "swordsman_wave_grab",
+  "name": "裂波斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "reach",
+      "anim": "lab_wave_grab_reach",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "check",
+      "anim": "lab_wave_grab_check",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "rotate",
+      "anim": "lab_wave_grab_rotate",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 4,
+      "id": "recover",
+      "anim": "lab_wave_grab_recover",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.49,
+      "shape": "rect",
+      "offsetX": 22,
+      "offsetY": -29,
+      "sizeW": 42,
+      "sizeH": 44,
+      "damage": 0,
+      "hitstopMs": 16
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "地面近身按下",
+    "试探命中且允许抓取才进旋转；空挥或免疫直接收招。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

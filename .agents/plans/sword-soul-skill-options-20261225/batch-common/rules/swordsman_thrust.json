@@ -1,0 +1,85 @@
+{
+  "skillId": "swordsman_thrust",
+  "name": "连突刺",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "cooldownSeconds": 0,
+  "mpCost": 0,
+  "charges": 1,
+  "resourceHook": "none",
+  "segments": [
+    {
+      "index": 1,
+      "id": "align",
+      "anim": "lab_thrust_align",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 2,
+      "id": "pierce",
+      "anim": "lab_thrust_pierce",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next",
+      "cancelWindowMs": 0
+    },
+    {
+      "index": 3,
+      "id": "withdraw",
+      "anim": "lab_thrust_withdraw",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 0
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.22,
+      "shape": "rect",
+      "offsetX": 42,
+      "offsetY": -28,
+      "sizeW": 78,
+      "sizeH": 14,
+      "damage": 0,
+      "hitstopMs": 12
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "type": "hitbox",
+      "at": 0.78,
+      "shape": "rect",
+      "offsetX": 50,
+      "offsetY": -28,
+      "sizeW": 94,
+      "sizeH": 14,
+      "damage": 0,
+      "hitstopMs": 19
+    }
+  ],
+  "sources": [
+    "batch-common/README.md",
+    "Config/README.md",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "前冲中追按",
+    "首刺与复刺分开去重；窄线不自动纠偏。",
+    "隔离试播占位；无正式动作资源、数值或引擎接入。"
+  ]
+}

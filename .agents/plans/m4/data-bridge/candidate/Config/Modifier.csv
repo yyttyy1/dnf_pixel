@@ -1,0 +1,13 @@
+Id,Trigger,Condition,Operation,Value,Cap
+basic_mp_4,BasicHit,,RestoreMp,4,8
+basic_high_hp_6,BasicHit,HpAbove:70,RestoreMp,6,12
+chase_refund_800,ChaseHit,,RefundCooldownMs,800,1200
+perfect_break_75,PerfectBlock,,EmpowerNextBreakPercent,75,100
+perfect_break_50,PerfectBlock,,EmpowerNextBreakPercent,50,100
+reckless_guard,Build,,DamageTakenPercent,20,35
+reckless_cooldown,Build,,CooldownReductionPercent,25,40
+chase_refund_200,ChaseHit,,RefundCooldownMs,200,1200
+basic_mp_2,BasicHit,,RestoreMp,2,8
+dial_cdr_5,Build,,CooldownReductionPercent,5,40
+basic_high_hp_2,BasicHit,HpAbove:70,RestoreMp,2,12
+perfect_break_10,PerfectBlock,,EmpowerNextBreakPercent,10,100

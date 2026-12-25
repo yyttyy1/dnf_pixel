@@ -1,0 +1,497 @@
+{
+  "logs": {
+    "play": {
+      "localFolder": "verify-1798176128887179900-play",
+      "sha256": "fdff804f7d7413e36f56f2658b44a64f76a5b0f831c4b95a95b2ca56009b3384",
+      "markers": [
+        "Assertion failed on expression: 'SUCCEEDED(hr)'",
+        "Assertion failed on expression: 'SUCCEEDED(hr)'",
+        "TOWN_TRIAL scene=DuskTown Unity=2022.3.62f3 editor=True platform=WindowsEditor graphics=Direct3D11 size=640x480",
+        "TOWN_TRIAL route=sentry_route room=2 bellUses=0",
+        "TOWN_TRIAL route=bell_gate room=2 bellUses=1",
+        "TOWN_TRIAL_PASS steps=5272 reloads=5",
+        "TOWN_TRIAL_PLAY_PASS frame=180"
+      ]
+    },
+    "build": {
+      "localFolder": "verify-1798176128887179900-build",
+      "sha256": "2937847a5dcb32939682132cd8c3675fd2e8e592ff12fc790462b35a64c9b467",
+      "markers": [
+        "Assertion failed on expression: 'SUCCEEDED(hr)'",
+        "Assertion failed on expression: 'SUCCEEDED(hr)'",
+        "Build Finished, Result: Success.",
+        "Dusk town ready: Builds/DuskTown/DnfPixelM3.exe (82981413 bytes)"
+      ]
+    },
+    "m3": {
+      "localFolder": "verify-1798176128887179900-m3",
+      "sha256": "5b940b5464c36c831057db6da9d2f63ca9d26d9f1c0e6f8fb75287d9285f6cbc",
+      "markers": [
+        "PASS M3 build smoke: new -> real room clear -> key material -> town -> repair bridge -> save -> reopen"
+      ]
+    },
+    "640": {
+      "localFolder": "verify-1798176128887179900-640",
+      "sha256": "8750e0da1d9380db526f3607882f764e63ca89c746823abb94adf6c9994389bf",
+      "markers": [
+        "TOWN_TRIAL scene=DuskTown Unity=2022.3.62f3 editor=False platform=WindowsPlayer graphics=Direct3D11 size=640x360",
+        "TOWN_TRIAL route=sentry_route room=2 bellUses=0",
+        "TOWN_TRIAL route=bell_gate room=2 bellUses=1",
+        "TOWN_TRIAL_PASS steps=5272 reloads=5"
+      ]
+    },
+    "1280": {
+      "localFolder": "verify-1798176128887179900-1280",
+      "sha256": "1f8d6d91d604d26b1bc388400a693e8ead25b629a09bd9975a40186322471713",
+      "markers": [
+        "TOWN_TRIAL scene=DuskTown Unity=2022.3.62f3 editor=False platform=WindowsPlayer graphics=Direct3D11 size=1280x720",
+        "TOWN_TRIAL route=sentry_route room=2 bellUses=0",
+        "TOWN_TRIAL route=bell_gate room=2 bellUses=1",
+        "TOWN_TRIAL_PASS steps=5272 reloads=5"
+      ]
+    },
+    "smoke": {
+      "localFolder": "smoke-1798174776398622800",
+      "sha256": "308786ff0a091562cc27ce6976fea71f3e0277d0a0d37c0e7de638c0bf06ee7b",
+      "markers": [
+        "Assertion failed on expression: 'SUCCEEDED(hr)'",
+        "Assertion failed on expression: 'SUCCEEDED(hr)'",
+        "M3_PLAY_MODE_PASS scene=DuskTown mode=Town profile=1"
+      ]
+    }
+  },
+  "tools": {
+    "evidence.py": "97b1f408ba37f896448dde132ba618e9cda032ac70887cb618cc2ebd29c00358",
+    "run.py": "b5e58147cfa8e857e84d3b3c4b7317ac620a0b448cd3ce0aa8016166c8e06e8d",
+    "TrialEditor.cs.in": "864886849974dfbe2a2d6d2861047304ce6ca88692c704a1587547414c33bce3",
+    "TrialPlayer.cs.in": "8f5ce848524a393ebe5bcd75c334b201751320d9d1afcba4daecd7ba74d92026"
+  },
+  "images": {
+    "editor/bridge-1280.png": {
+      "sha256": "579f3dc0be766870e1d1cb40bba1e818b1699a115fc031b71055da24ea4f0172",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 164
+    },
+    "editor/bridge-640.png": {
+      "sha256": "b362cbf89515d0eed50a1724df04d88ddb4850717ad83c39f38adcb0a1438fdb",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 41
+    },
+    "editor/broken-bridge-1280.png": {
+      "sha256": "9adacee9ac351f420c4628cde9919db422ad34ce0347003e8d5ef71b41d74370",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "editor/broken-bridge-640.png": {
+      "sha256": "b218f701464508e1b1805ba2c897568101cf649857fc998d332058c097ce1776",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "editor/clock-1280.png": {
+      "sha256": "6aad6c37df558265bdb2da1f13d749c0a93cd5ebe0bedd4dd49a2a8dd69a1ef4",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "editor/clock-640.png": {
+      "sha256": "63bd51767268e946e2ecf0ec03506424ad3d6424bb9df66fa11bc0034d306dac",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "editor/hidden-1280.png": {
+      "sha256": "f04242e7aa3603946342af63c585ae577ebbd8f32e56441c9b802c3be182a2eb",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 3324
+    },
+    "editor/hidden-640.png": {
+      "sha256": "8847c8443360c9d58ef4e6b448f9a8d1a9071fb41c7e8f7c72b14256e8cf0d5e",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 831
+    },
+    "editor/inn-1280.png": {
+      "sha256": "974a87e540862f2f8ed3547c3cd54c897ee8abd105f7b87e2dd9b1ab3b50918f",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 3324
+    },
+    "editor/inn-640.png": {
+      "sha256": "ae5b41c5ebc62a134de118dd681d481fa6add3140ff6c4070b12311ccd478b9f",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 831
+    },
+    "editor/open-bridge-1280.png": {
+      "sha256": "0ca236cec503331252e3aae642bfcd202df952989665ef0661c87e71a462f738",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 164
+    },
+    "editor/open-bridge-640.png": {
+      "sha256": "466c7a8cd6ad09cb162c1c03cca60916a4a0b67a234063874901657c7bdffaf6",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 41
+    },
+    "editor/ordinary-1280.png": {
+      "sha256": "40a63e45cbabae005ba93f3fc7504aae6be4644f07c37f23cade179f08e99656",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 1312
+    },
+    "editor/ordinary-640.png": {
+      "sha256": "c8d11fd2308d72c6052012c1e51102759f4153e4caad6886081c179297b05010",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 328
+    },
+    "editor/town-1280.png": {
+      "sha256": "e12a4324cf581e6be658612c35600dcb3dcf708a10eb086bdad14f0355c52609",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "editor/town-640.png": {
+      "sha256": "8ac837ab21749699146787ec93d1e5f5653e704d9d9dba9eeef3e61ff87bc84d",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/bridge-640.png": {
+      "sha256": "b362cbf89515d0eed50a1724df04d88ddb4850717ad83c39f38adcb0a1438fdb",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 41
+    },
+    "player/broken-bridge-640.png": {
+      "sha256": "b218f701464508e1b1805ba2c897568101cf649857fc998d332058c097ce1776",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/clock-640.png": {
+      "sha256": "63bd51767268e946e2ecf0ec03506424ad3d6424bb9df66fa11bc0034d306dac",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate34-640.png": {
+      "sha256": "f36bd1fab75807973128f89ec019076ebc366bffb2f337616c6748325fcbbe67",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate36-640.png": {
+      "sha256": "0bca032e56d8e7c96c3002789a5edf615697fd9726767b1656e28784c508e849",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate52-640.png": {
+      "sha256": "648cb2397d0128cd319f6fdd1efd2a86d32907995a81ff68c6e457330da745b2",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate53-640.png": {
+      "sha256": "2bbc6fa0e85cc63ba35e4c89726f01eae39b00b5b160d3089aa110b2c5766fee",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/hidden-640.png": {
+      "sha256": "8847c8443360c9d58ef4e6b448f9a8d1a9071fb41c7e8f7c72b14256e8cf0d5e",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 831
+    },
+    "player/inn-640.png": {
+      "sha256": "ae5b41c5ebc62a134de118dd681d481fa6add3140ff6c4070b12311ccd478b9f",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 831
+    },
+    "player/open-bridge-640.png": {
+      "sha256": "466c7a8cd6ad09cb162c1c03cca60916a4a0b67a234063874901657c7bdffaf6",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 41
+    },
+    "player/ordinary-640.png": {
+      "sha256": "c8d11fd2308d72c6052012c1e51102759f4153e4caad6886081c179297b05010",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 328
+    },
+    "player/town-640.png": {
+      "sha256": "8ac837ab21749699146787ec93d1e5f5653e704d9d9dba9eeef3e61ff87bc84d",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/bridge-1280.png": {
+      "sha256": "579f3dc0be766870e1d1cb40bba1e818b1699a115fc031b71055da24ea4f0172",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 164
+    },
+    "player/broken-bridge-1280.png": {
+      "sha256": "9adacee9ac351f420c4628cde9919db422ad34ce0347003e8d5ef71b41d74370",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/clock-1280.png": {
+      "sha256": "6aad6c37df558265bdb2da1f13d749c0a93cd5ebe0bedd4dd49a2a8dd69a1ef4",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate34-1280.png": {
+      "sha256": "f34a447bf849fc7082fba32721a5836747817e650562f205b46edea8a77d359c",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate36-1280.png": {
+      "sha256": "40ae7f31ddbeb0f60450af3b822761d036a1dff32f655ba89252c72575bf8c82",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate52-1280.png": {
+      "sha256": "c5191bb752f3334eaa04c480f4ac17f03a28a5ed7f8de3f449ed42f9189e607c",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/gate53-1280.png": {
+      "sha256": "af06973c751171aab2b973c4d10d48950e253344130f39eae985e34b632b50d4",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    },
+    "player/hidden-1280.png": {
+      "sha256": "f04242e7aa3603946342af63c585ae577ebbd8f32e56441c9b802c3be182a2eb",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 3324
+    },
+    "player/inn-1280.png": {
+      "sha256": "974a87e540862f2f8ed3547c3cd54c897ee8abd105f7b87e2dd9b1ab3b50918f",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 3324
+    },
+    "player/open-bridge-1280.png": {
+      "sha256": "0ca236cec503331252e3aae642bfcd202df952989665ef0661c87e71a462f738",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 164
+    },
+    "player/ordinary-1280.png": {
+      "sha256": "40a63e45cbabae005ba93f3fc7504aae6be4644f07c37f23cade179f08e99656",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 1,
+      "pixelsNonidentical": 1312
+    },
+    "player/town-1280.png": {
+      "sha256": "e12a4324cf581e6be658612c35600dcb3dcf708a10eb086bdad14f0355c52609",
+      "shore": [
+        111,
+        114,
+        86
+      ],
+      "maxOutsideHero": 0,
+      "pixelsNonidentical": 0
+    }
+  },
+  "retained": [
+    "editor/bridge-1280.png",
+    "editor/bridge-640.png",
+    "editor/broken-bridge-1280.png",
+    "editor/broken-bridge-640.png",
+    "editor/clock-1280.png",
+    "editor/clock-640.png",
+    "editor/hidden-1280.png",
+    "editor/hidden-640.png",
+    "editor/inn-1280.png",
+    "editor/inn-640.png",
+    "editor/open-bridge-1280.png",
+    "editor/open-bridge-640.png",
+    "editor/ordinary-1280.png",
+    "editor/ordinary-640.png",
+    "editor/town-1280.png",
+    "editor/town-640.png",
+    "player/gate34-640.png",
+    "player/gate36-640.png",
+    "player/gate52-640.png",
+    "player/gate53-640.png",
+    "player/gate34-1280.png",
+    "player/gate36-1280.png",
+    "player/gate52-1280.png",
+    "player/gate53-1280.png"
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "isolated": true,
+  "engine": "Edge",
+  "steps": [
+    {
+      "action": "初始列表",
+      "screen": "list",
+      "count": 1,
+      "status": "",
+      "focus": "BUTTON",
+      "preset": "base.png"
+    },
+    {
+      "action": "键盘新建",
+      "screen": "edit",
+      "count": 0,
+      "status": "",
+      "focus": "name",
+      "preset": "base.png"
+    },
+    {
+      "action": "拦截   ",
+      "screen": "edit",
+      "count": 0,
+      "status": "请先输入角色名。",
+      "focus": "name",
+      "preset": "base.png"
+    },
+    {
+      "action": "拦截 坏\\名",
+      "screen": "edit",
+      "count": 0,
+      "status": "仅支持汉字、字母、数字、下划线、中点和短横线。",
+      "focus": "name",
+      "preset": "base.png"
+    },
+    {
+      "action": "拦截 1234567890123",
+      "screen": "edit",
+      "count": 0,
+      "status": "角色名最多 12 个字。",
+      "focus": "name",
+      "preset": "base.png"
+    },
+    {
+      "action": "拦截 秋霜",
+      "screen": "edit",
+      "count": 0,
+      "status": "角色名已存在，请换一个。",
+      "focus": "name",
+      "preset": "base.png"
+    },
+    {
+      "action": "去掉首尾空格，预览",
+      "screen": "review",
+      "count": 0,
+      "status": "",
+      "focus": "create",
+      "preset": "sleeve.png"
+    },
+    {
+      "action": "返回编辑",
+      "screen": "edit",
+      "count": 0,
+      "status": "",
+      "focus": "name",
+      "preset": "sleeve.png"
+    },
+    {
+      "action": "取消不写档",
+      "screen": "list",
+      "count": 1,
+      "status": "",
+      "focus": "BUTTON",
+      "preset": "base.png"
+    },
+    {
+      "action": "预览 base",
+      "screen": "edit",
+      "count": 0,
+      "status": "",
+      "focus": "INPUT",
+      "preset": "base.png"
+    },
+    {
+      "action": "预览 sleeve",
+      "screen": "edit",
+      "count": 0,
+      "status": "",
+      "focus": "INPUT",
+      "preset": "sleeve.png"
+    },
+    {
+      "action": "预览 sword",
+      "screen": "edit",
+      "count": 0,
+      "status": "",
+      "focus": "INPUT",
+      "preset": "sword.png"
+    },
+    {
+      "action": "预览 both",
+      "screen": "edit",
+      "count": 0,
+      "status": "",
+      "focus": "INPUT",
+      "preset": "both.png"
+    },
+    {
+      "action": "写入失败保留确认页",
+      "screen": "review",
+      "count": 0,
+      "status": "写入失败，原角色与备份已保留。关闭模拟写入失败后可重试。",
+      "focus": "create",
+      "preset": "both.png"
+    },
+    {
+      "action": "重试正常",
+      "screen": "selected",
+      "count": 0,
+      "status": "新角色已加入名册。",
+      "focus": "back",
+      "preset": "both.png"
+    },
+    {
+      "action": "返回后无重复创建",
+      "screen": "list",
+      "count": 2,
+      "status": "",
+      "focus": "BUTTON",
+      "preset": "both.png"
+    },
+    {
+      "action": "切换已有角色",
+      "screen": "selected",
+      "count": 0,
+      "status": "",
+      "focus": "back",
+      "preset": "base.png"
+    },
+    {
+      "action": "删除二次确认",
+      "screen": "delete",
+      "count": 0,
+      "status": "",
+      "focus": "back",
+      "preset": "both.png"
+    },
+    {
+      "action": "取消删除",
+      "screen": "list",
+      "count": 2,
+      "status": "",
+      "focus": "BUTTON",
+      "preset": "both.png"
+    },
+    {
+      "action": "删除失败不丢选角",
+      "screen": "delete",
+      "count": 0,
+      "status": "写入失败，原角色与备份已保留。关闭模拟写入失败后可重试。",
+      "focus": "delete",
+      "preset": "both.png"
+    },
+    {
+      "action": "删除后取消选角",
+      "screen": "list",
+      "count": 1,
+      "status": "霜刃 已移至「已删除」。",
+      "focus": "BUTTON",
+      "preset": "base.png"
+    },
+    {
+      "action": "恢复已删除角色",
+      "screen": "list",
+      "count": 2,
+      "status": "霜刃 已恢复。",
+      "focus": "BUTTON",
+      "preset": "base.png"
+    },
+    {
+      "action": "窄屏重名恢复",
+      "screen": "edit",
+      "count": 0,
+      "status": "角色名已存在，请换一个。",
+      "focus": "name",
+      "preset": "base.png"
+    },
+    {
+      "action": "刷新重置",
+      "screen": "list",
+      "count": 1,
+      "status": "",
+      "focus": "BUTTON",
+      "preset": "base.png"
+    }
+  ],
+  "errors": []
+}

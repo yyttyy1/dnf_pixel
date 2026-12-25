@@ -1,0 +1,151 @@
+{
+  "skillId": "swordsman_dragon_dash",
+  "name": "猛龙断空斩",
+  "awakeningExcluded": true,
+  "placeholder": true,
+  "kind": "active",
+  "target": "direction",
+  "facing": "input",
+  "moveAllowed": false,
+  "interruptible": true,
+  "guard": false,
+  "segments": [
+    {
+      "index": 1,
+      "id": "charge",
+      "anim": "dragon_dash_charge",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 2,
+      "id": "dash1",
+      "anim": "dragon_dash_dash1",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 3,
+      "id": "dash2",
+      "anim": "dragon_dash_dash2",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 4,
+      "id": "brake",
+      "anim": "dragon_dash_brake",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "next"
+    },
+    {
+      "index": 5,
+      "id": "recovery",
+      "anim": "dragon_dash_recovery",
+      "durationScale": 1,
+      "carrier": "actor",
+      "chain": "end",
+      "cancelWindowMs": 90
+    }
+  ],
+  "events": [
+    {
+      "segmentIndex": 1,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "sfx",
+      "ref": "blade.skill.windup.swordsman_dragon_dash"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "lunge",
+      "ref": "dragon_dash_dash1"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 2,
+      "active": true,
+      "at": 0.8,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 3,
+      "active": true,
+      "at": 0.8,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+      "segmentIndex": 2,
+      "index": 4,
+      "active": true,
+      "at": 0.8,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 78,
+      "sizeH": 48,
+      "offsetX": 40,
+      "offsetY": -30,
+      "damage": 0,
+      "hitstopMs": 45
+    },
+    {
+      "segmentIndex": 3,
+      "index": 1,
+      "active": true,
+      "at": 0,
+      "type": "lunge",
+      "ref": "dragon_dash_dash2"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 2,
+      "active": true,
+      "at": 0.8,
+      "type": "sfx",
+      "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 3,
+      "active": true,
+      "at": 0.8,
+      "type": "vfx",
+      "ref": "blade.skill.release.swordsman_dragon_dash"
+    },
+    {
+      "segmentIndex": 3,
+      "index": 4,
+      "active": true,
+      "at": 0.8,
+      "type": "hitbox",
+      "shape": "rect",
+      "sizeW": 84,
+      "sizeH": 52,
+      "offsetX": 42,
+      "offsetY": -30,
+      "damage": 0,
+      "hitstopMs": 65
+    }
+  ],
+  "resourceHook": "on_start_success",
+  "sources": [
+    "batch-flow-mid/candidates.csv",
+    "batch-flow-mid/timelines.csv",
+    "Assets/Scripts/Combat/SkillTimeline.cs"
+  ],
+  "limitations": [
+    "节奏占位；伤害为零，未定消耗和冷却。",
+    "动作名仅表示时长，位移与声光仅为候选钩子。"
+  ]
+}

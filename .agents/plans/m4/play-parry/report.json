@@ -1,0 +1,169 @@
+{
+  "ok": true,
+  "seed": 20261224,
+  "claims": 36,
+  "clears": 16,
+  "level": 90,
+  "room": "C3-02",
+  "challengeLevel": 40,
+  "target": "c3-02-hammer",
+  "trial": "PendingReview",
+  "trialKeysBeforeAndAfterRetry": "F/Q/H suppressed; D guard active",
+  "cases": [
+    {
+      "label": "default",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "G",
+      "requested": 157,
+      "starts": [
+        157
+      ],
+      "hits": [
+        169
+      ],
+      "targetHp": 527.2,
+      "loss": 132.79999,
+      "spent": 12,
+      "cooldownMs": 3650
+    },
+    {
+      "label": "normal_block",
+      "guard": 91,
+      "block": "normal",
+      "contact": 119,
+      "openIfPerfect": 141,
+      "key": "Q",
+      "requested": 141,
+      "starts": [],
+      "hits": [],
+      "targetHp": 660,
+      "loss": 0,
+      "spent": 0,
+      "cooldownMs": 0
+    },
+    {
+      "label": "early_11",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 146,
+      "starts": [],
+      "hits": [],
+      "targetHp": 660,
+      "loss": 0,
+      "spent": 0,
+      "cooldownMs": 0
+    },
+    {
+      "label": "early_10",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 147,
+      "starts": [
+        157
+      ],
+      "hits": [
+        169
+      ],
+      "targetHp": 527.2,
+      "loss": 132.79999,
+      "spent": 12,
+      "cooldownMs": 3650
+    },
+    {
+      "label": "last_valid",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 192,
+      "starts": [
+        192
+      ],
+      "hits": [
+        204
+      ],
+      "targetHp": 527.2,
+      "loss": 132.79999,
+      "spent": 12,
+      "cooldownMs": 3650
+    },
+    {
+      "label": "expired",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 193,
+      "starts": [],
+      "hits": [],
+      "targetHp": 660,
+      "loss": 0,
+      "spent": 0,
+      "cooldownMs": 0
+    },
+    {
+      "label": "pause_resume",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 157,
+      "starts": [],
+      "hits": [],
+      "targetHp": 660,
+      "loss": 0,
+      "spent": 0,
+      "cooldownMs": 0
+    },
+    {
+      "label": "old_G_then_zero_frame_Q",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 158,
+      "starts": [
+        158
+      ],
+      "hits": [
+        170
+      ],
+      "targetHp": 527.2,
+      "loss": 132.79999,
+      "spent": 12,
+      "cooldownMs": 3650
+    },
+    {
+      "label": "after_R",
+      "guard": 107,
+      "block": "perfect",
+      "contact": 119,
+      "openIfPerfect": 157,
+      "key": "Q",
+      "requested": 157,
+      "starts": [
+        157
+      ],
+      "hits": [
+        169
+      ],
+      "targetHp": 527.2,
+      "loss": 132.79999,
+      "spent": 12,
+      "cooldownMs": 3650
+    }
+  ]
+}
