@@ -1,5 +1,13 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-27 21:56 上海 · 五景剑士起步比例已修，实录已交。** `dac5fa3391` 由新只读会话 `accept_1227_dac5` 独验。用户限定角色比例；研究暂停已解除，镜头、速度、操作、存档均沿用原版，`WalkLens` 不接入。`walk_art` 以站姿重制 290 个运动槽，[WalkScale](solo/WalkScale/README.md) 验过 17,400 种合层，侧身头部 61×54。`walk_build` 仅替换七件美术，构建 `run-walk01`；`walk_qa` 用同一版可执行文件实录南门，龙目检起步、折返、收步连续帧。新旧对照及全景均为 416 帧，证据 14/14。`Builds/暮铃镇-城镇行走实录-20261227-215207/` 两段 MP4 和对照图，配套 [五景单机修正版](solo/WalkBuild/progress.md) ZIP `572e34e6…414773d8`，勿再派同版录制或构建。
+
+双职开发本 [WalkJoin](game/WalkJoin/progress.md) 为 Summit 加七件图集及两件染色数据，2,065 项 `7a043065…`，18 项证据相符。`win15_ready` 已生成候选 `e81a24b1…` 并核过回退，随后失去工作区访问并停止。现仅 `walk15_close` 续 `solo/Win15Walk` 和 `.agents/tmp/p4-win15walk/` 的 `qa-7q04v2cq`，以此版补双职离线入口预检，未获实机验证。暂不启动双职 Unity 构建，不动真实存档、成品或上游；J35、D1-Check、实体双机和正式护石仍待验。后续仅按脚本实际待回执处理，勿重复。
+
+**2026-12-27 20:07 上海 · 五景剑士城镇步态，先查再改。** `fd48b743d3` 独立只读验收 `accept_1227_fd48`：核过五景包、Join15 与 Extend15 的 58 项证据和五层增量；此前十页五景截图没有覆盖连续行走。`e4fd40ef` 已推送核对。Join15、Extend15、V20Cooldown、V20Recover、Win15Ready 已收工；双职预检仍为 Mirror 父本，不可报实包。只认 status 现存信号，不重复回执。
+
+用户指出五景剑士走路失真，要求先让子智能体自行搜索、详细研究 DNF **端游城镇**，然后再修改。`dnf_walk_frames`、`dnf_walk_controls`、`dnf_walk_camera` 在 `solo/WalkResearch/` 分别核画面、操作、镜头。只做机制研究，外部参考图不入库。龙先核 `.agents/tmp/p4-walkreview-19495/contact.png`、实包源和研究结论。分析完成前 `walk_art`、`walk_build`、`walk_qa` 暂停。修复从只读 `p4-ui-hub/sword-revtwq0e/Project` 分出，禁止用根 J07 或双职预检顶替，不动成品和真档。以站街→起走→折返→停步的实包连续画面为验收依据。
+
 **2026-12-27 19:40 上海 · 用户问进度，补位。** `accept_1227_1935` 只读复核 Join15。`game_join15` 已停，仅 `join15_close` 续 `game/Join15`：Market → Party 1,921 → Town 1,984 → Mirror 2,063（`b8567011…`）已合，末层四组编译、回退和两份 QA 10/10 通过，续验手记、夜航、试衣镜、路线、单人和旧团本。等同版证据与清单完成才签。`game_summit15` 独占 `game/Extend15` 预接 Mirror → Pace15 → Summit15，留意 JournalHud 与市场版面板、RaidFighter、TrialCaster 三处双改，父本变化重新核验。`win15_ready` 仅 `solo/Win15Ready` 预检独立双职单机入口与构建，暂不出包。
 
 原 [V15/Fix](game/V15/progress.md)、[TownMod](game/TownMod/progress.md)、[Pace15](game/Pace15/progress.md)、[Summit15](game/Summit15/progress.md)、[V20Trace](game/V20Trace/progress.md)、[V20Budget](game/V20Budget/progress.md)、[V20Workshop](game/V20Workshop/progress.md) 已交，核四份证据 76 件、手记两份实物、预算两表和工坊增量。`v20_cooldown` 在 `game/V20Cooldown` 核实提前清房余冷却多 425 ms；`v20_recover` 在 `game/V20Recover` 做胜局和样品跨进程恢复。各组临时区 `.agents/tmp/p4-game-<目录名小写>/`，构建准备 `p4-win15ready/`。502 后已续派，下一轮核实实际状态再补。禁转派、写 Git、巡检回执、触真档、成品和上游；不启动 Unity 或 Player，不开正式护石。既有五景剑士包仍为当前可玩包。
