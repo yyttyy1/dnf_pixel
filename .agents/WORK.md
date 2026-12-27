@@ -1,5 +1,9 @@
 # dnf_pixel 工作记录
 
+## 2026-12-27 19:14 上海 · 五景单机交付与后续合流
+
+已交付 `Builds/暮铃镇-剑士单机版-20261227-130030-五景.zip`，完整解压后运行 `Player/Campaign.exe`，主街左上角切换镇景。原包与 [QA 验收](plans/p4/solo/WinSword/QA/progress.md) 同版；Git `23da8d14` 远端相符。开发本在灯会上合入双职十页五景和联机寄售；[两层证据](plans/p4/game/Merge14/evidence.sha256) 14 项、84 + 17 件增量和父清单已核。下一步为组队技能、三类外观与双影馆。终局六手令、手记活动筛选和护石三组隔离验证并行，见[分工](plans/p4/dispatch.md)。
+
 ## 2026-12-27 19:02 上海 · 旧档迁移与灯会
 
 [Windows 同版旧合成档](plans/p4/solo/WinSword/QA/Summit/progress.md) 迁入、终局首胜、重开已过。[百工灯会](plans/p4/game/V14/progress.md)、双职界面、角色与居民外观、双职组队同步各自完成离线验证。现合并灯会与双职十页五景、双人寄售，双影馆和玩家自制镇景并行，见[分工](plans/p4/dispatch.md)。这些增量未打入已交剑士单机包。

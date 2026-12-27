@@ -1,5 +1,16 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-27 19:18 续报**：`restore_next` 已完成 [RestoreNext](game/RestoreNext/progress.md)，按 Git `23da8d14` + 两层显式 Merge14 输入，7 个开发本、12,909 件文件和 7 份清单全部回读一致，随 Merge14 归档。原 `source_archive` 和接手人均不再占位。
+
+**2026-12-27 19:17 续报**：[Merge14](game/Merge14/progress.md) 组已结束，龙复算 14 项证据均相符。V15 `b57ad87a…` 修订版原组回报已过单人 252、双端 30 组、156 轨、大厅 11、手记 3,050、夜航灯会、旧档回退和原团本重连，已交 `game_join15`，等原组补齐脚本与证据再归档。合流只用修订版。
+
+**2026-12-27 19:13 上海 · 继续后续版本，已交五景剑士包。** `23da8d14` 已推送核对，Git 还原 V11–13 共 4,961 件通过。单机 ZIP `90b9647f…8136716e` 已核，`Player/Campaign.exe`；下列本体开发不在该包里。`a7d67c2e0c` 的只读验收是 `accept_1227_130x`，以脚本状态判断回执，勿重复。下次新信号仍先核编号，新开只读验收后再看空位。20 分钟一次。
+
+- `game_merge14` 核 V14 → [Hub](game/Merge14/Hub/candidate.sha256) → [Market](game/Merge14/Market/candidate.sha256)；龙复算两层 84 + 17 项及完整清单相符，第二层 `460f6e54…` 1,917 件，组内回报双职、寄售、灯会 270 组叠层和回退已过。`game_join15` 唯一合流：Market → Party（首层 `9424259d…` 1,921 件，联编复验中）→ 已核的 TownMod（含 SkinJoin，勿再贴）→ 验过的 V15 修订版。后两层等原组确认。照 V13 / V14 共同祖先逐处合并，特别是 Party 与演武的四处远征文件、菜单和存档。
+- `game_townmod` 续三类外观和镇景共存。`game_v15` 续演武，原 `c2d72a24…` 中离队后单人终击 X 误开回看导致 Z 不领奖；[修订](game/V15/Fix/candidate.sha256) `b57ad87a…` 只改 MirrorPairEntry.cs，待验。两个 overlay 均对 V14，勿串贴。`game_summit15` 做单人终局六手令、蓝耗和改键；`game_pace15` 扩展手记挑战 / 轻松筛选，复用引路。两项独立增量均等 Join15 同版再合。
+- `v20_trace` 在 V15 复验首枚操作窗口和兼容差分，`v20_budget` 接实际胜局、保底及非远征零份，`v20_workshop` 接三槽、预设、转换和切换冷却。仅隔离测试；未过 J35 和 D1-Check，不开正式掉落及技能改段。`source_archive` 已停，仅 `restore_next` 续 Git 还原及额外层验证。
+- 上述独占区为 `game/{Merge14,Join15,TownMod,V15,Summit15,Pace15,V20Trace,V20Budget,V20Workshop,RestoreNext}` 和各自 `.agents/tmp/p4-game-<目录名小写>/`。禁动上游、真档、成品及根工程；各交可回退增量、实测和说明，不转派、不写 Git、不巡检、不回执。待验收后由龙归档已完增量，暂不纳入 `.t0` 与在写目录。
+
 **2026-12-27 19:02 上海 · `a7d67c2e0c` 恢复**：503 后原七人按原范围续接。[旧合成档](solo/WinSword/QA/Summit/progress.md) v6 迁入→终局首胜→v7 重开已过；[V14](game/V14/progress.md)、[HubJoin](game/HubJoin/progress.md)、[SkinJoin](game/SkinJoin/progress.md)、[Party](game/Party/progress.md) 已交，龙核 54 项证据无差异。以上五人已结束，勿重派。
 
 - `game_merge14` 负责 `game/Merge14` 与 `p4-game-merge14`；先在 V14 合 HubJoin，首层 `1c7e36b9…` 1,905 件，继续离线复验后接 Exchange 与 ExchangeJoin。`game_v15` 只在 V14 上合双影馆，独占 `game/V15` 与 `p4-game-v15`。`game_townmod` 独占 `game/TownMod`、`p4-game-townmod`，用 V14、SkinJoin 及 P91 接三类本机外观共存、镇景包和回退。均隔离、禁改上游和单机包、严禁触碰玩家档。先核各自实际交付，再由唯一合流人按共同祖先接外观、组队同步与演武。保留测试和正式发布的区分；真人、独立双机及 J35 未验。

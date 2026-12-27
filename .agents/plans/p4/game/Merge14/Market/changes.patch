@@ -1,0 +1,1116 @@
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -166,6 +166,7 @@
+         {
+             world?.Ferries.Close();
+             StopExpedition();
++            CloseExchange();
+             CloseLobby();
+             DisposeFinale();
+             sounds?.Dispose(); view?.Dispose(); canvas?.Dispose();
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -74,6 +74,7 @@
+             if (next != TownStylePage && !HubAllowed(next)) return;
+             if (world.Party != null && next != AtlasPage.Closed || TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+             if (atlas == AtlasPage.Lobby) { if (openingExpedition) StopExpedition(); CloseLobby(); }
++            if (atlas == ExchangePage) CloseExchange();
+             HubFind(atlas)?.Close?.Invoke();
+             CancelRosterForm();
+             clearAtlasFocus = true;
+@@ -92,6 +93,7 @@
+             if (!game.Walking) { SetAtlas(AtlasPage.Closed); return false; }
+             // Lobby heartbeats must continue even when focus is on another window.
+             if (atlas == AtlasPage.Lobby) { TickLobby(!PreferencesFrame()); return true; }
++            if (atlas == ExchangePage) { ExchangeTick(!PreferencesFrame()); return true; }
+             if (PreferencesFrame()) return true;
+             if (atlas == TownStylePage) { TownStyleKeys(); return true; }
+             if (atlas == AtlasPage.EchoHunt) { EchoBoardKeys(); return true; }
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/ExchangeEscrow.cs
+@@ -0,0 +1,116 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Text;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Adventure
++{
++    // Host-only state in the seller's v7 book. Ordinary auction settlement must never
++    // buy these orders. Their material has already left the bag.
++    internal sealed class ExchangeEscrow
++    {
++        internal string Last = "", Receipt = "";
++        internal readonly List<MarketOrder> Orders = new List<MarketOrder>();
++
++        internal string Encode() => ExchangeFormat.Write(w => {
++            w.Write(Last);
++            w.Write(Receipt);
++            w.Write(Orders.Count);
++            foreach (var o in Orders)
++            {
++                w.Write(o.Id);
++                w.Write(o.ItemId);
++                w.Write(o.Count);
++                w.Write(o.UnitPrice);
++            }
++        });
++
++        internal static ExchangeEscrow Load(MarketBook book)
++        {
++            if (book.Exchange.Length == 0) return new ExchangeEscrow();
++            return ExchangeFormat.Read(book.Exchange, r => {
++                var state = new ExchangeEscrow { Last = r.ReadString(), Receipt = r.ReadString() };
++                if (state.Last.Length > 2048 || state.Receipt.Length > 180 || (state.Last == "") != (state.Receipt == ""))
++                    throw new InvalidDataException("拍卖行回单无效");
++                if (state.Last != "" && ExchangeCommand.Parse(state.Last).Revision >= book.Revision)
++                    throw new InvalidDataException("拍卖行回单超前");
++                int count = r.ReadInt32();
++                if (count < 0 || count > AuctionBook.OrderLimit - book.Orders.Count)
++                    throw new InvalidDataException("寄售栏数量无效");
++                for (int i = 0; i < count; i++)
++                {
++                    var o = new MarketOrder { Id = r.ReadInt64(), ItemId = r.ReadString(), Count = r.ReadInt32(), UnitPrice = r.ReadInt64() };
++                    if (o.Id < 1 || o.Id > book.Revision || state.Orders.Any(a => a.Id == o.Id) ||
++                        o.Count < 1 || o.Count > 9999 || o.UnitPrice < 1 || o.UnitPrice > 2 * MarketEconomy.ConsignUnit(o.ItemId))
++                        throw new InvalidDataException("联机托管单无效");
++                    state.Orders.Add(o);
++                }
++                return state;
++            });
++        }
++    }
++
++    // Binary fields are length-delimited; no role name can become a command separator.
++    internal static class ExchangeFormat
++    {
++        static readonly Encoding Utf8 = new UTF8Encoding(false, true);
++        internal static string Write(Action<BinaryWriter> write)
++        {
++            using var bytes = new MemoryStream();
++            using var writer = new BinaryWriter(bytes, Utf8, true);
++            writer.Write((byte)1);
++            write(writer);
++            writer.Flush();
++            return Convert.ToBase64String(bytes.ToArray());
++        }
++
++        internal static T Read<T>(string packet, Func<BinaryReader, T> read)
++        {
++            using var bytes = new MemoryStream(Convert.FromBase64String(packet), false);
++            using var reader = new BinaryReader(bytes, Utf8);
++            if (reader.ReadByte() != 1) throw new InvalidDataException("拍卖行版本不匹配");
++            var result = read(reader);
++            if (bytes.Position != bytes.Length) throw new InvalidDataException("拍卖行记录不完整");
++            return result;
++        }
++    }
++
++    internal enum ExchangeOp : byte { Post, Cancel, Buy, Claim }
++
++    // Both displayed revisions must still match. A sequence is scoped to a role and
++    // a particular pair of profiles, even if the same role names are reused later.
++    internal sealed class ExchangeCommand
++    {
++        internal string Scope, Key, Item;
++        internal long Revision, PeerRevision, Unit;
++        internal ExchangeOp Op;
++        internal int Count;
++
++        internal string Encode() => ExchangeFormat.Write(w => {
++            w.Write(Scope);
++            w.Write(Revision);
++            w.Write(PeerRevision);
++            w.Write((byte)Op);
++            w.Write(Key);
++            w.Write(Item);
++            w.Write(Count);
++            w.Write(Unit);
++        });
++
++        internal static ExchangeCommand Parse(string packet)
++        {
++            if (string.IsNullOrEmpty(packet) || packet.Length > 2048) throw new InvalidDataException();
++            var command = ExchangeFormat.Read(packet, r => new ExchangeCommand {
++                Scope = r.ReadString(), Revision = r.ReadInt64(), PeerRevision = r.ReadInt64(),
++                Op = (ExchangeOp)r.ReadByte(), Key = r.ReadString(), Item = r.ReadString(),
++                Count = r.ReadInt32(), Unit = r.ReadInt64()
++            });
++            if (command.Encode() != packet || command.Op > ExchangeOp.Claim || command.Revision < 0 ||
++                command.PeerRevision < 0 || command.Count < 1 || command.Count > 9999 || command.Unit < 1 ||
++                command.Key.Length > 128 || command.Item.Length > 96) throw new InvalidDataException();
++            return command;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/ExchangePanel.cs
+@@ -0,0 +1,68 @@
++using System;
++using System.Linq;
++
++namespace DnfPixel.Adventure
++{
++    // Shared host/guest UI model. Cards are never carried over across replies, even
++    // when a newly published lot occupies exactly the same row as the previous one.
++    internal sealed class ExchangePanel
++    {
++        internal readonly ExchangeRoom Room;
++        internal ExchangeOp Tab { get; private set; } = ExchangeOp.Buy;
++        internal ExchangeCard[] Rows { get; private set; } = Array.Empty<ExchangeCard>();
++        internal int Index { get; private set; }
++        internal int Count { get; private set; }
++        internal long Unit { get; private set; }
++        internal string Note { get; private set; }
++        int version = -1;
++        ExchangeCard confirmation;
++        internal bool Reviewing => confirmation != null;
++        internal ExchangeCard Current => Rows.Length == 0 ? null : Rows[Index];
++        internal long Total => Current == null || Tab == ExchangeOp.Cancel ? 0 : Tab == ExchangeOp.Claim ? Unit : checked(Unit * Count);
++        internal long Balance => checked(Room.View.Gold + (Tab == ExchangeOp.Claim ? Total : Tab == ExchangeOp.Buy ? -Total : 0));
++        internal bool CanSubmit => Room.Ready && !Room.Waiting && Room.Version == version && Current != null &&
++            Current.Reason == "" && Count >= 1 && Count <= Current.Limit && (Tab != ExchangeOp.Claim || Room.View.Gold <= long.MaxValue - Unit);
++
++        internal ExchangePanel(ExchangeRoom room) { Room = room; }
++        internal void Update()
++        {
++            if (version == Room.Version) return;
++            bool reviewed = Reviewing;
++            version = Room.Version;
++            Select(Tab, Index);
++            Note = reviewed ? "货架已变化，请重新核对。" : Room.Message;
++        }
++        internal void Select(ExchangeOp op, int index)
++        {
++            Tab = op;
++            Rows = !Room.Ready ? Array.Empty<ExchangeCard>() : Room.View.Cards.Where(c => c.Op == Tab).ToArray();
++            Index = Math.Max(0, Math.Min(index, Rows.Length - 1));
++            Count = Current == null ? 0 : Tab == ExchangeOp.Cancel || Tab == ExchangeOp.Claim ? Current.Count : 1;
++            Unit = Current?.Unit ?? 0;
++            confirmation = null;
++            Note = null;
++        }
++        internal void Step(int delta, bool price = false)
++        {
++            if (Reviewing || Current == null || Current.Limit <= 0) return;
++            if (price && Tab == ExchangeOp.Post) Unit = Math.Max(1, Math.Min(Current.MaxPrice, Unit + delta));
++            if (!price && (Tab == ExchangeOp.Buy || Tab == ExchangeOp.Post)) Count = Math.Max(1, Math.Min(Current.Limit, Count + delta));
++        }
++        internal bool Review()
++        {
++            if (!CanSubmit || Reviewing) return false;
++            confirmation = Current;
++            return true;
++        }
++        internal void Back() { confirmation = null; }
++        internal bool Confirm()
++        {
++            var card = confirmation;
++            confirmation = null;
++            if (!CanSubmit || card != Current) return false;
++            bool sent = Room.Submit(card, Count, Unit);
++            Update();
++            return sent;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/ExchangeRoom.cs
+@@ -0,0 +1,216 @@
++using System;
++using System.IO;
++using System.Text;
++using DnfPixel.Combat;
++using DnfPixel.Progression;
++using Pair = DnfPixel.Progression.ProgressionService.TradePair;
++
++namespace DnfPixel.Adventure
++{
++    // A room's economy belongs only to these two roster identities, on this host.
++    // Reopening under a different room title, nickname, port or address is not a new grant.
++    internal sealed class ExchangeRoom : IDisposable
++    {
++        const string Hello = "account:", Bound = "bound:", Changed = "changed";
++        readonly CombatConfig config;
++        readonly string root;
++        readonly LobbySession lobby;
++        string localId, pendingFile;
++        ExchangeSeat local, remote;
++        ExchangeGuest client;
++        float elapsed;
++        bool greeted;
++
++        internal bool Active => lobby.Active;
++        internal bool Host => lobby.Host;
++        internal string PeerName => Host ? lobby.GuestName : lobby.HostName;
++        internal bool Waiting { get; private set; }
++        internal bool Ready => Active && client?.Seller != null;
++        internal string Message => lobby.Message ?? (Ready ? client.Message : Active ? "正在核对双人角色档…" : null);
++        internal ExchangeGuest View => client;
++        internal int Version { get; private set; }
++        internal static long Capital => checked(3 * MarketEconomy.WinGold("C1-01"));
++        internal const int Surplus = 5;
++
++        internal ExchangeRoom(CombatConfig config, string dataFolder, string roster)
++        {
++            if (string.IsNullOrWhiteSpace(roster)) throw new ArgumentException("缺少本机角色");
++            this.config = config ?? throw new ArgumentNullException(nameof(config));
++            // File-safe, stable local roster key; the network only sees a generated room identity.
++            using var sha = System.Security.Cryptography.SHA256.Create();
++            string key = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(roster))).Replace("-", "");
++            root = Path.Combine(dataFolder, "duo-market", key.Substring(0, 32));
++            lobby = new LobbySession(_ => { }, _ => { }, Receive);
++        }
++
++        static void Persist(string path, string text, bool create = false)
++        {
++            string temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
++            ProfileStorage.WriteComplete(temp, Encoding.UTF8.GetBytes(text));
++            if (File.ReadAllText(temp) != text) throw new IOException("未能保存交易进度");
++            if (!create && File.Exists(path)) File.Replace(temp, path, null, true);
++            else File.Move(temp, path);
++        }
++
++        internal bool Connect(bool host, string name, string room, string address, string port, string bind = "0.0.0.0")
++        {
++            if (Active) return false;
++            lobby.Open(host, name, room, address, port, bind);
++            if (!Active) return false;
++            return Guard(() => {
++                Directory.CreateDirectory(root);
++                string key = Path.Combine(root, "seat.id");
++                if (!File.Exists(key)) Persist(key, Guid.NewGuid().ToString("N"), true);
++                localId = File.ReadAllText(key);
++                if (!Guid.TryParseExact(localId, "N", out _)) throw new InvalidDataException();
++                elapsed = 0;
++                greeted = Waiting = false;
++            });
++        }
++
++        bool Guard(Action work)
++        {
++            try { work(); return Active; }
++            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidDataException ||
++                ex is ArgumentException || ex is FormatException || ex is InvalidOperationException || ex is OverflowException)
++            {
++                Leave("双人档或交易记录不可用。请检查存储空间、版本和角色，再重新连接。");
++                return false;
++            }
++        }
++
++        internal void Tick(float seconds)
++        {
++            if (!Active) return;
++            Guard(() => {
++                lobby.Tick(seconds);
++                if (!Active) { Clear(); return; }
++                if (!lobby.Joined) return;
++                if (!Host && !greeted)
++                {
++                    greeted = true;
++                    Send(Hello + localId);
++                }
++                if (!Ready || Waiting)
++                {
++                    elapsed += Math.Max(0, seconds);
++                    if (elapsed > 12) Leave("同步超时，请重连原搭档核对上次请求。");
++                }
++            });
++        }
++
++        static MarketQuote OpeningLot(ProgressionService role, string item) => MarketLedger.Quote(role, d => {
++            d.Gold(Capital);
++            d.Material(item, checked(MarketEconomy.Reserve(d.Profile, item) + Surplus));
++            return null;
++        });
++
++        void BindHost(string guestId)
++        {
++            string file = Path.Combine(root, localId + "-" + guestId + ".duo");
++            string a = "房主·" + localId.Substring(0, 8), b = "队友·" + guestId.Substring(0, 8);
++            var pair = File.Exists(file) ? Pair.Open(config, file, a, b) :
++                Pair.Create(config, file, a, b, CharacterClassCatalog.Swordsman, CharacterClassCatalog.Swordsman);
++            // Both grants form one atomic change. A crash after creating the empty envelope
++            // can only resume it if neither seat has ever changed or received anything.
++            bool Fresh(GameProfile p) => p.market.Revision == 0 && p.gold == 0 && p.materials.Count == 0 &&
++                p.market.Exchange == "" && p.market.Orders.Count == 0 && p.market.Mails.Count == 0;
++            if (pair.Receipt == "" && Fresh(pair.Left.Profile) && Fresh(pair.Right.Profile))
++                pair.Settle(Guid.NewGuid().ToString("N"), OpeningLot(pair.Left, "iron_ore"), OpeningLot(pair.Right, "ash_wood"));
++            local = new ExchangeSeat(pair, pair.Left);
++            remote = new ExchangeSeat(pair, pair.Right);
++            client = new ExchangeGuest();
++            ReadLocal();
++            Send(Bound + localId);
++        }
++
++        void ReadLocal()
++        {
++            if (!local.Reply(ExchangeSeat.Request + client.Pending, out var frame) || !client.Receive(frame))
++                throw new InvalidDataException();
++            ++Version;
++        }
++
++        void Send(string data)
++        {
++            if (!lobby.SendMarket(data)) Clear();
++        }
++
++        void Receive(string frame)
++        {
++            if (client == null)
++            {
++                string prefix = Host ? Hello : Bound;
++                if (!frame.StartsWith(prefix, StringComparison.Ordinal)) throw new InvalidDataException();
++                string id = frame.Substring(prefix.Length);
++                if (!Guid.TryParseExact(id, "N", out var guid) || guid.ToString("N") != id) throw new InvalidDataException();
++                if (id == localId) { Leave("请用两个不同角色进入双人寄售。"); return; }
++                if (Host) BindHost(id);
++                else
++                {
++                    pendingFile = Path.Combine(root, id + "-" + localId + ".pending");
++                    client = new ExchangeGuest(File.Exists(pendingFile) ? File.ReadAllText(pendingFile) : "");
++                    Request();
++                }
++                return;
++            }
++            if (Host)
++            {
++                long revision = local.Revision;
++                if (!remote.Reply(frame, out var answer)) throw new InvalidDataException();
++                if (revision != local.Revision) ReadLocal();
++                Send(answer);
++            }
++            else if (frame == Changed)
++            {
++                // TCP preserves ordering: if already waiting, that request is either
++                // checked against the new shelf or its response arrives before Changed.
++                if (!Waiting) Request();
++            }
++            else
++            {
++                if (!Waiting || !client.Receive(frame)) throw new InvalidDataException();
++                if (File.Exists(pendingFile)) File.Delete(pendingFile);
++                Waiting = false;
++                ++Version;
++            }
++        }
++
++        void Request()
++        {
++            if (Host) { ReadLocal(); return; }
++            elapsed = 0;
++            Waiting = true;
++            Send(ExchangeSeat.Request + client.Pending);
++        }
++
++        internal bool Sync() => Ready && !Waiting && Guard(Request);
++
++        internal bool Submit(ExchangeCard card, int count, long unit)
++        {
++            if (!Ready || Waiting || !client.Confirm(card, count, unit)) return false;
++            return Guard(() => {
++                if (!Host) Persist(pendingFile, client.Pending);
++                Request();
++                if (Host && client.Accepted) Send(Changed);
++            });
++        }
++
++        void Clear()
++        {
++            client = null;
++            local = remote = null;
++            pendingFile = null;
++            Waiting = greeted = false;
++            ++Version;
++        }
++
++        internal void Leave(string message = "已断开。重新连接原搭档可继续上次交易。")
++        {
++            lobby.Disconnect(message);
++            Clear();
++        }
++
++        public void Dispose() { lobby.Dispose(); Clear(); }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/ExchangeSeat.cs
+@@ -0,0 +1,218 @@
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using System.Linq;
++using System.Security.Cryptography;
++using DnfPixel.Progression;
++using Pair = DnfPixel.Progression.ProgressionService.TradePair;
++
++namespace DnfPixel.Adventure
++{
++    // The room owner assigns the seat. Neither a packet nor a UI caller chooses whose
++    // wallet to spend. Fixed lock order matches TradeSession and TradePair.Settle.
++    internal sealed partial class ExchangeSeat : IAuctionExchange
++    {
++        readonly Pair pair;
++        readonly ProgressionService peer;
++        readonly string peerId;
++        readonly long salt, peerSalt;
++        internal readonly ProgressionService Service;
++        internal readonly string Scope;
++
++        internal ExchangeSeat(Pair pair, ProgressionService service)
++        {
++            this.pair = pair ?? throw new ArgumentNullException(nameof(pair));
++            if (service != pair.Left && service != pair.Right) throw new ArgumentException("角色不在本双人档");
++            Service = service;
++            bool left = service == pair.Left;
++            peer = left ? pair.Right : pair.Left;
++            peerId = left ? pair.RightId : pair.LeftId;
++            SellerId = left ? pair.LeftId : pair.RightId;
++            if (SellerId.Any(char.IsControl) || peerId.Any(char.IsControl)) throw new ArgumentException("角色名无效");
++            salt = Service.Profile.weaponForge.salt;
++            peerSalt = peer.Profile.weaponForge.salt;
++            using var sha = SHA256.Create();
++            Scope = Convert.ToBase64String(sha.ComputeHash(Convert.FromBase64String(ExchangeFormat.Write(w => {
++                w.Write(SellerId); w.Write(peerId); w.Write(salt); w.Write(peerSalt);
++            }))));
++            // Reject an incompatible book instead of silently replacing a seller's stock.
++            var mine = ExchangeEscrow.Load(Service.Profile.market);
++            if (mine.Last != "" && ExchangeCommand.Parse(mine.Last).Scope != Scope)
++                throw new InvalidDataException("角色与拍卖记录不匹配");
++            ExchangeEscrow.Load(peer.Profile.market);
++        }
++
++        public string SellerId { get; }
++        public string Status => Service.Profile.weaponForge.salt != salt || peer.Profile.weaponForge.salt != peerSalt ?
++            "角色已更换，请重新进入拍卖行" : null;
++        public string Receipt => ExchangeEscrow.Load(Service.Profile.market).Receipt;
++        public long Revision => unchecked(Service.Profile.market.Revision + peer.Profile.market.Revision);
++        public void Retry() { /* Host reads the durable book directly; only wire clients resend. */ }
++
++        // AuctionBook.Open may already hold the caller's service lock. Never take the
++        // other lock here. Published profiles are replaced, not mutated, on commit.
++        public IEnumerable<AuctionRow> Listings(ProgressionService service) => Rows(service, false);
++        public IEnumerable<AuctionRow> Posted(ProgressionService service) => Rows(service, true);
++        static string Key(long id) => "duo:" + id.ToString(CultureInfo.InvariantCulture);
++
++        AuctionRow[] Rows(ProgressionService viewer, bool mine)
++        {
++            if (viewer != Service || Status != null) return Array.Empty<AuctionRow>();
++            var p = Service.Profile;
++            var seller = mine ? p : peer.Profile;
++            string id = mine ? SellerId : peerId;
++            var goods = MarketEconomy.ConsignGoods(p);
++            return ExchangeEscrow.Load(seller.market).Orders.Select(order => {
++                int owned = p.materials.Find(m => m.itemId == order.ItemId)?.quantity ?? 0;
++                int space = int.MaxValue - owned;
++                long spare = Math.Max(0, p.gold - MarketEconomy.ReserveGold(p));
++                int limit = mine ? order.Count : (int)Math.Min(Math.Min(order.Count, space), spare / order.UnitPrice);
++                string reason = mine ? (space < order.Count ? "请先腾出足够的材料空间" : "") :
++                    !goods.Any(g => g.ItemId == order.ItemId) ? "尚未开放这种材料" : space == 0 ? "材料已满" :
++                    limit == 0 ? "可用金币不足" : "";
++                return AuctionRow.Player(Key(order.Id), order.ItemId, Service.Catalog.Item(order.ItemId).name,
++                    id, mine ? "本人" : id, seller.market.Revision, order.Count, owned, reason == "" ? limit : 0,
++                    order.UnitPrice, reason);
++            }).ToArray();
++        }
++
++        internal bool Open(out string message)
++        {
++            lock (pair.Left)
++            lock (pair.Right) return AuctionBook.Open(Service, this, out message);
++        }
++
++        public bool Confirm(ProgressionService service, AuctionQuote quote, out string message)
++        {
++            lock (pair.Left)
++            lock (pair.Right)
++            {
++                message = "角色或货单已变化，请重新核对";
++                if (service != Service || quote?.Exchange != this || !quote.Allowed || quote.Owner != Service.Profile ||
++                    quote.Revision != Revision || quote.Row == null || quote.Row.NpcSeller ||
++                    quote.Row.SellerId != (quote.Action == AuctionAction.Buy ? peerId : SellerId)) return false;
++                var command = new ExchangeCommand {
++                    Scope = Scope, Revision = Service.Profile.market.Revision, PeerRevision = peer.Profile.market.Revision,
++                    Op = quote.Action == AuctionAction.Buy ? ExchangeOp.Buy : quote.Action == AuctionAction.Post ? ExchangeOp.Post : ExchangeOp.Cancel,
++                    Key = quote.Row.Id, Item = quote.Row.ItemId, Count = quote.Count, Unit = quote.Unit
++                };
++                return Apply(command, out message);
++            }
++        }
++
++        // Resolve from the current shelf again. A client can never supply an entitlement,
++        // inventory delta, mail recipient, NPC flag or payout amount.
++        internal bool Apply(ExchangeCommand command, out string message)
++        {
++            lock (pair.Left)
++            lock (pair.Right)
++            {
++                message = "货单已变更，请重新核对";
++                if (Status != null || command.Scope != Scope) return false;
++                var book = Service.Profile.market;
++                var mine = ExchangeEscrow.Load(book);
++                string request = command.Encode();
++                if (request == mine.Last) { message = mine.Receipt; return true; }
++                if (command.Revision != book.Revision || command.PeerRevision != peer.Profile.market.Revision ||
++                    command.Count < 1 || command.Count > 9999 || command.Unit < 1) return false;
++                var page = new AuctionBook(Service, this);
++                if (!page.IsOpen) return false;
++                bool Save(MarketQuote draft, string receipt, out string result)
++                {
++                    if (!draft.Ok) { result = draft.Message; return false; }
++                    mine.Last = request;
++                    mine.Receipt = receipt;
++                    // Apply an existing sealed ledger quote and stamp its acknowledgement
++                    // within the very same save, including NPC purchases and mail claims.
++                    if (!Service.TryCommitAtomic(next => {
++                        string error = draft.Apply(Service, next);
++                        if (error == null) next.market.Exchange = mine.Encode();
++                        return error;
++                    }, out result)) return false;
++                    result = receipt;
++                    return true;
++                }
++                if (command.Op == ExchangeOp.Claim)
++                {
++                    var m = book.Mails.Find(x => x.Id == command.Key);
++                    if (m == null || m.ItemId != command.Item || m.Gold != command.Unit || m.Count != command.Count) return false;
++                    return Save(MarketMailBox.Claim(Service, m.Id), $"已领取 {m.Gold} 金币", out message);
++                }
++                var source = command.Op == ExchangeOp.Post ? page.Materials : command.Op == ExchangeOp.Cancel ? page.Orders : page.Shelf;
++                var row = source.FirstOrDefault(r => r.Id == command.Key && r.ItemId == command.Item);
++                if (row == null || command.Op != ExchangeOp.Post && row.Unit != command.Unit) return false;
++                var q = command.Op == ExchangeOp.Post ? page.Post(row, command.Count, command.Unit) :
++                    command.Op == ExchangeOp.Cancel ? page.Cancel(row) : page.Buy(row, command.Count);
++                if (!q.Allowed) { message = q.Reason; return false; }
++                if (q.Count != command.Count) return false;
++                if (command.Op == ExchangeOp.Post)
++                {
++                    mine.Orders.Add(new MarketOrder { Id = checked(book.Revision + 1), ItemId = row.ItemId,
++                        Count = q.Count, UnitPrice = q.Unit });
++                    return Save(MarketLedger.Quote(Service, d => { d.Material(row.ItemId, -q.Count); return null; }),
++                        $"已寄售 {row.Name} ×{q.Count}，成交后请查收邮件", out message);
++                }
++                if (command.Op == ExchangeOp.Cancel)
++                {
++                    if (row.SellerId != SellerId || mine.Orders.RemoveAll(o => Key(o.Id) == row.Id) != 1) return false;
++                    return Save(MarketLedger.Quote(Service, d => { d.Material(row.ItemId, q.Count); return null; }),
++                        $"已取回 {row.Name} ×{q.Count}", out message);
++                }
++                if (command.Op != ExchangeOp.Buy) return false;
++                string paid = $"已买入 {row.Name} ×{q.Count}，支付 {q.Net} 金币";
++                if (row.NpcSeller) return Save(q.Draft, paid, out message);
++                if (row.SellerId != peerId || q.Exchange != this) return false;
++                mine.Last = request;
++                mine.Receipt = paid;
++                return Purchase(mine, q, out message);
++            }
++        }
++
++        bool Purchase(ExchangeEscrow mine, AuctionQuote q, out string message)
++        {
++            var buying = MarketLedger.Quote(Service, d => {
++                d.Gold(-q.Net);
++                d.Material(q.Row.ItemId, q.Count);
++                d.Book.Exchange = mine.Encode();
++                return null;
++            });
++            if (!buying.Ok) { message = buying.Message; return false; }
++            string receipt = Guid.NewGuid().ToString("N");
++            var selling = MarketLedger.Quote(peer, d => {
++                var stock = ExchangeEscrow.Load(d.Book);
++                var o = stock.Orders.Find(x => Key(x.Id) == q.Row.Id);
++                if (o == null || o.Count < q.Count || o.UnitPrice != q.Unit || o.ItemId != q.Row.ItemId)
++                    return "这笔寄售已售出或已撤回";
++                o.Count -= q.Count;
++                if (o.Count == 0) stock.Orders.Remove(o);
++                d.Book.Exchange = stock.Encode();
++                return MarketMailBox.Deliver(d.Book, "duo:" + receipt, o.ItemId, q.Count, q.Net, SellerId);
++            });
++            if (!selling.Ok) { message = selling.Message; return false; }
++            try
++            {
++                if (Service == pair.Left) pair.Settle(receipt, buying, selling);
++                else pair.Settle(receipt, selling, buying);
++            }
++            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is OverflowException)
++            {
++                message = "双人档已变更或暂时无法保存，请重新载入后核对";
++                return false;
++            }
++            message = mine.Receipt;
++            return true;
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        internal bool BindAuction(ExchangeSeat seat)
++        {
++            if (seat != null && (game == null || game.Service != seat.Service || seat.Status != null)) return false;
++            CloseAuction();
++            AuctionExchange = seat;
++            return true;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/ExchangeWire.cs
+@@ -0,0 +1,156 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Adventure
++{
++    // A small projected shelf, never a save image. Only the next pending letter is
++    // needed for single claims; the full mailbox remains on its owner's service.
++    internal sealed class ExchangeCard
++    {
++        internal readonly ExchangeOp Op;
++        internal readonly string Key, Item, Name, Seller, Reason;
++        internal readonly int Count, Limit, Owned;
++        internal readonly long Unit, MaxPrice;
++        internal readonly bool Npc;
++
++        internal ExchangeCard(ExchangeOp op, AuctionRow row)
++        {
++            Op = op; Key = row.Id; Item = row.ItemId; Name = row.Name; Seller = row.SellerName;
++            Count = row.Count; Limit = row.Limit; Owned = row.Owned; Unit = row.Unit; MaxPrice = row.MaxPrice;
++            Reason = row.Reason; Npc = row.NpcSeller;
++        }
++
++        internal ExchangeCard(MarketMail mail, string name)
++        {
++            Op = ExchangeOp.Claim; Key = mail.Id; Item = mail.ItemId; Name = name; Seller = mail.Buyer;
++            Count = Limit = mail.Count; Unit = mail.Gold; Reason = "";
++        }
++
++        internal ExchangeCard(BinaryReader r)
++        {
++            Op = (ExchangeOp)r.ReadByte(); Key = r.ReadString(); Item = r.ReadString(); Name = r.ReadString();
++            Seller = r.ReadString(); Reason = r.ReadString(); Count = r.ReadInt32(); Limit = r.ReadInt32();
++            Owned = r.ReadInt32(); Unit = r.ReadInt64(); MaxPrice = r.ReadInt64(); Npc = r.ReadBoolean();
++            if (Op > ExchangeOp.Claim || Count < 0 || Limit < 0 || Limit > Count || Unit <= 0) throw new InvalidDataException();
++        }
++
++        internal void Write(BinaryWriter w)
++        {
++            w.Write((byte)Op); w.Write(Key); w.Write(Item); w.Write(Name); w.Write(Seller); w.Write(Reason);
++            w.Write(Count); w.Write(Limit); w.Write(Owned); w.Write(Unit); w.Write(MaxPrice); w.Write(Npc);
++        }
++    }
++
++    internal sealed partial class ExchangeSeat
++    {
++        internal const string Request = "AX1:", Response = "AR1:";
++
++        // Route only the matched frame in a lobby's receive loop. A reconnect must be
++        // routed to the same preassigned seat; the sender cannot specify a seat index.
++        internal bool Reply(string frame, out string response)
++        {
++            response = null;
++            if (frame == null || !frame.StartsWith(Request, StringComparison.Ordinal) || frame.Length > Request.Length + 2048)
++                return false;
++            string packet = frame.Substring(Request.Length);
++            ExchangeCommand command;
++            try { command = packet.Length == 0 ? null : ExchangeCommand.Parse(packet); }
++            catch (Exception ex) when (ex is IOException || ex is FormatException || ex is ArgumentException || ex is InvalidDataException)
++            { return false; }
++            lock (pair.Left)
++            lock (pair.Right)
++            {
++                if (Status != null || command != null && command.Scope != Scope) return false;
++                string message;
++                bool ok = command == null ? Open(out message) : Apply(command, out message);
++                var p = Service.Profile;
++                var page = new AuctionBook(Service, this);
++                var cards = new List<ExchangeCard>();
++                if (page.IsOpen)
++                {
++                    foreach (var row in page.Shelf) cards.Add(new ExchangeCard(ExchangeOp.Buy, row));
++                    foreach (var row in page.Materials) cards.Add(new ExchangeCard(ExchangeOp.Post, row));
++                    foreach (var row in page.Orders.Where(x => x.SellerId == SellerId)) cards.Add(new ExchangeCard(ExchangeOp.Cancel, row));
++                    var mail = p.market.Mails.Find(x => !x.Claimed);
++                    if (mail != null) cards.Add(new ExchangeCard(mail, Service.Catalog.Item(mail.ItemId).name));
++                }
++                response = Response + ExchangeFormat.Write(w => {
++                    w.Write(packet); w.Write(ok); w.Write(message ?? ""); w.Write(Scope); w.Write(SellerId);
++                    w.Write(p.market.Revision); w.Write(peer.Profile.market.Revision); w.Write(p.gold);
++                    w.Write(page.Round); w.Write(page.WinsLeft); w.Write(MarketMailBox.Pending(p));
++                    w.Write(cards.Count);
++                    foreach (var card in cards) card.Write(w);
++                });
++                return response.Length <= LanPeer.MaxBytes;
++            }
++        }
++    }
++
++    // One outstanding confirmed request. Preserve this object across disconnects or
++    // restore Pending after a restart. Never reinterpret the request on a newer shelf.
++    internal sealed class ExchangeGuest
++    {
++        public string Pending { get; private set; }
++        public string Seller { get; private set; }
++        public string Message { get; private set; }
++        public bool Accepted { get; private set; }
++        public long Gold { get; private set; }
++        public long Round { get; private set; }
++        public int WinsLeft { get; private set; }
++        public int Unclaimed { get; private set; }
++        internal IReadOnlyList<ExchangeCard> Cards { get; private set; } = Array.Empty<ExchangeCard>();
++        string scope;
++        long revision, peerRevision;
++
++        internal ExchangeGuest(string pending = "")
++        {
++            Pending = pending;
++            if (pending != "") scope = ExchangeCommand.Parse(pending).Scope;
++        }
++
++        internal bool Confirm(ExchangeCard card, int count, long unit)
++        {
++            if (Pending != "" || card == null || !Cards.Contains(card) || card.Reason != "" || count < 1 || count > card.Limit ||
++                (card.Op == ExchangeOp.Post ? unit < 1 || unit > card.MaxPrice : unit != card.Unit) ||
++                ((card.Op == ExchangeOp.Claim || card.Op == ExchangeOp.Cancel) && count != card.Count)) return false;
++            Pending = new ExchangeCommand { Scope = scope, Revision = revision, PeerRevision = peerRevision, Op = card.Op,
++                Key = card.Key, Item = card.Item, Count = count, Unit = unit }.Encode();
++            Accepted = false;
++            return true;
++        }
++
++        internal bool Retry(LanPeer connection) => connection.Send(ExchangeSeat.Request + Pending);
++
++        internal bool Receive(string frame)
++        {
++            if (frame == null || frame.Length > LanPeer.MaxBytes || !frame.StartsWith(ExchangeSeat.Response, StringComparison.Ordinal))
++                return false;
++            try
++            {
++                var view = ExchangeFormat.Read(frame.Substring(ExchangeSeat.Response.Length), r => {
++                    var x = new ExchangeGuest { Pending = r.ReadString(), Accepted = r.ReadBoolean(), Message = r.ReadString(),
++                        scope = r.ReadString(), Seller = r.ReadString(), revision = r.ReadInt64(), peerRevision = r.ReadInt64(),
++                        Gold = r.ReadInt64(), Round = r.ReadInt64(), WinsLeft = r.ReadInt32(), Unclaimed = r.ReadInt32() };
++                    int count = r.ReadInt32();
++                    if (count < 0 || count > 32) throw new InvalidDataException();
++                    var cards = new ExchangeCard[count];
++                    for (int i = 0; i < count; ++i) cards[i] = new ExchangeCard(r);
++                    x.Cards = Array.AsReadOnly(cards);
++                    return x;
++                });
++                if (view.Pending != Pending || scope != null && view.scope != scope || view.revision < revision ||
++                    view.peerRevision < peerRevision) return false;
++                scope = view.scope; Seller = view.Seller; Message = view.Message; Accepted = view.Accepted;
++                revision = view.revision; peerRevision = view.peerRevision; Cards = view.Cards;
++                Gold = view.Gold; Round = view.Round; WinsLeft = view.WinsLeft; Unclaimed = view.Unclaimed;
++                Pending = "";
++                return true;
++            }
++            catch (Exception ex) when (ex is IOException || ex is FormatException || ex is ArgumentException || ex is InvalidDataException)
++            { return false; }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.Exchange.cs
+@@ -0,0 +1,231 @@
++using System;
++using DnfPixel.Input;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        const AtlasPage ExchangePage = (AtlasPage)187;
++        HubTab exchangeTab;
++        ExchangeRoom exchangeRoom;
++        ExchangePanel exchangePanel;
++        string exchangeName, exchangeAddresses, exchangeAddress = "", exchangePort = LanPeer.DefaultPort.ToString();
++        GUIStyle exchangeInput;
++        static readonly ExchangeOp[] ExchangeTabs = { ExchangeOp.Buy, ExchangeOp.Post, ExchangeOp.Cancel, ExchangeOp.Claim };
++        static readonly string[] ExchangeNames = { "逛市场", "我要寄售", "我的单", "成交邮件" };
++
++        void OpenExchange()
++        {
++            exchangeName = RosterName;
++            exchangeRoom = new ExchangeRoom(config, DataFolder, RosterId);
++            exchangePanel = new ExchangePanel(exchangeRoom);
++        }
++
++        void CloseExchange()
++        {
++            if (exchangeRoom == null) return;
++            exchangeRoom.Dispose();
++            exchangeRoom = null;
++            exchangePanel = null;
++            LobbyBackground(false);
++        }
++
++        void ExchangeConnect(bool host)
++        {
++            if (game.Pending || game.InRoom || !game.Walking || world.Party != null || world.AtQuay || world.TravelOpen) return;
++            exchangeRoom.Connect(host, exchangeName, "暮铃寄售", exchangeAddress, exchangePort);
++            if (host && exchangeRoom.Active) exchangeAddresses = string.Join("    ", LanPeer.LocalAddresses());
++            LobbyBackground(exchangeRoom.Active);
++            clearAtlasFocus = true;
++            Fence();
++        }
++
++        void ExchangeBack()
++        {
++            if (exchangePanel.Reviewing) exchangePanel.Back();
++            else if (exchangeRoom.Active) { exchangeRoom.Leave(); LobbyBackground(false); }
++            else SetAtlas(AtlasPage.HubTrade);
++            Fence();
++        }
++
++        void ExchangeTick(bool allow)
++        {
++            var page = exchangePanel;
++            var room = exchangeRoom;
++            bool wasReady = room.Ready;
++            room.Tick(Time.unscaledDeltaTime);
++            LobbyBackground(room.Active);
++            bool reviewed = page.Reviewing;
++            page.Update();
++            if (!focused) page.Back();
++            if (wasReady != room.Ready || reviewed && !page.Reviewing) { Fence(); return; }
++            if (!allow || UnityEngine.Input.compositionString.Length != 0) return;
++            if (UnityKeyboardAdapter.IsDown(InputKey.Escape)) { ExchangeBack(); return; }
++            if (!room.Active)
++            {
++                if (UnityKeyboardAdapter.IsDown(InputKey.Enter))
++                    ExchangeConnect(!UnityKeyboardAdapter.IsHeld(InputKey.LeftShift) && !UnityKeyboardAdapter.IsHeld(InputKey.RightShift));
++                return;
++            }
++            if (!room.Ready || room.Waiting) return;
++            keys.Poll();
++            try
++            {
++                if (keys.IsPressed(Pause)) { ExchangeBack(); return; }
++                if (keys.IsPressed(Interact))
++                {
++                    if (page.Reviewing) page.Confirm(); else page.Review();
++                    Fence();
++                    return;
++                }
++                if (page.Reviewing) return;
++                int dx = keys.IsPressed(MoveLeft) ? -1 : keys.IsPressed(MoveRight) ? 1 : 0;
++                int dy = keys.IsPressed(MoveUp) ? -1 : keys.IsPressed(MoveDown) ? 1 : 0;
++                if (keys.IsPressed(BasicAttack)) page.Select(ExchangeTabs[(Array.IndexOf(ExchangeTabs, page.Tab)+1)%4], 0);
++                else if (dy != 0) page.Select(page.Tab, page.Index + dy);
++                else if (dx != 0) page.Step(dx, UnityKeyboardAdapter.IsHeld(InputKey.LeftShift) || UnityKeyboardAdapter.IsHeld(InputKey.RightShift));
++            }
++            finally { keys.ClearUnconsumed(); }
++        }
++
++        void DrawExchange(Rect area)
++        {
++            ForgeFill(area, Ink);
++            var room = exchangeRoom;
++            if (room == null) return;
++            TradeText(12, 3, 202, 41, "双人寄售", Gold, 23);
++            if (TradeButton(760, 5, 128, 36, room.Active ? "断开连接" : "返回报价"))
++            {
++                exchangePanel.Back();
++                ExchangeBack();
++                return;
++            }
++            if (!room.Active) { ExchangeSetup(); return; }
++            if (!room.Ready)
++            {
++                TradeText(14, 133, 872, 58, room.Message, Ivory, 20, true);
++                TradeText(14, 200, 872, 48, room.Host ? "房主端口  " + exchangePort + "    ·    告诉队友本机局域网地址" :
++                    "正在核对上次的寄售记录", Jade, 18, true);
++                if (room.Host) TradeText(14, 257, 872, 50, exchangeAddresses, Ivory, 17, true);
++                return;
++            }
++            TradeText(196, 3, 340, 41, (room.Host ? "房主" : "队友") + "    ·    搭档  " + room.PeerName, Ivory);
++            TradeText(518, 3, 235, 41, $"双人金币  {room.View.Gold}", Jade, 18, true);
++            if (room.Waiting) { TradeText(18, 170, 864, 60, "正在向房主核对，断线后可重新连接。", Ivory, 19, true); return; }
++            var page = exchangePanel;
++            if (page.Reviewing) { ExchangeConfirm(page); return; }
++            for (int i = 0; i < ExchangeTabs.Length; ++i)
++            {
++                string title = ExchangeNames[i] + (i == 3 ? " · " + room.View.Unclaimed : "");
++                if (TradeButton(10 + i*154, 51, 147, 37, title, true, ExchangeTabs[i] == page.Tab))
++                { page.Select(ExchangeTabs[i], 0); return; }
++            }
++            if (TradeButton(754, 51, 134, 37, "同步货架")) { room.Sync(); page.Update(); return; }
++            Panel(9, 97, 395, 296);
++            Panel(415, 97, 475, 296);
++            int start = page.Index / 5 * 5;
++            for (int i = start; i < Math.Min(start+5, page.Rows.Length); ++i)
++            {
++                int y = 104 + (i-start)*48;
++                var row = page.Rows[i];
++                if (TradeButton(17, y, 379, 44, "", true, page.Index == i)) { page.Select(page.Tab, i); return; }
++                ForgeTile(row.Item, 25, y+5, 33);
++                TradeText(66, y, 221, 44, row.Name + " ×" + row.Count, page.Index == i ? Gold : Ivory);
++                string who = row.Npc ? "NPC" : row.Op == ExchangeOp.Buy ? "玩家" : row.Op == ExchangeOp.Claim ? "待领" : "本人";
++                TradeText(285, y, 105, 44, who + " · " + row.Unit, Jade, 16, true);
++            }
++            if (page.Current == null) TradeText(18, 170, 377, 70, page.Tab == ExchangeOp.Claim ? "没有待领取的货款" : "暂无寄售单", Ivory, 18, true);
++            if (TradeButton(18, 348, 94, 35, "上页", start > 0)) { page.Select(page.Tab, start-5); return; }
++            if (TradeButton(299, 348, 94, 35, "下页", start+5 < page.Rows.Length)) { page.Select(page.Tab, start+5); return; }
++            TradeText(115, 348, 181, 35, $"{start/5+1} / {Math.Max(1,(page.Rows.Length+4)/5)}", Ivory, 16, true);
++            ExchangeDetail(page);
++            string hint = $"{Key(BasicAttack)} 切页签   ↑↓ 选物   ←→ 数量   Shift + ←→ 单价   {Key(Interact)} 核对   Esc 返回";
++            TradeText(10, 399, 880, 45, string.IsNullOrEmpty(page.Note) ? hint : page.Note, Ivory, 16, true);
++        }
++
++        void ExchangeSetup()
++        {
++            exchangeInput ??= new GUIStyle(GUI.skin.textField) { font = font, fontSize = 19, alignment = TextAnchor.MiddleLeft, richText = false };
++            TradeText(210, 3, 536, 41, "同一局域网  /  使用独立的双人档", Jade, 17);
++            Panel(9, 56, 880, 242);
++            TradeText(29, 74, 70, 38, "昵称", Gold);
++            exchangeName = GUI.TextField(new Rect(101, 74, 232, 38), exchangeName, 12, exchangeInput);
++            TradeText(355, 74, 56, 38, "端口", Gold);
++            exchangePort = GUI.TextField(new Rect(418, 74, 94, 38), exchangePort, 5, exchangeInput);
++            TradeText(530, 74, 101, 38, "房主地址", Gold);
++            exchangeAddress = GUI.TextField(new Rect(630, 74, 236, 38), exchangeAddress, 15, exchangeInput);
++            TradeText(28, 125, 840, 33, "房主只填昵称和端口。队友再填房主的局域网 IPv4 地址，双方端口要相同。", Ivory);
++            if (TradeButton(29, 172, 405, 49, "创建寄售房    Enter", true, true)) { ExchangeConnect(true); return; }
++            if (TradeButton(458, 172, 407, 49, "加入寄售房    Shift + Enter")) { ExchangeConnect(false); return; }
++            TradeText(26, 232, 839, 54, exchangeRoom.Message ?? "重连时请保持原房主和角色，未确认的交易会自动核对。", Jade, 16);
++            string handout = $"新搭档首次开市：每人 {ExchangeRoom.Capital} 金币。房主领矿石，队友领木料，扣除养成预留后各可售 {ExchangeRoom.Surplus} 份。";
++            TradeText(17, 306, 870, 43, handout, Gold, 17);
++            TradeText(17, 352, 870, 40, "钱物只在这对角色的双人档内流通，由房主保存。重连不补货，单机背包和金币独立。", Ivory, 17);
++            TradeText(17, 395, 870, 40, "断线后由原房主重新建房，队友再加入。昵称可以改，角色和房主不能换。", Ivory, 17);
++        }
++
++        static string ExchangeAction(ExchangeOp op) => op == ExchangeOp.Post ? "寄售" : op == ExchangeOp.Buy ? "购买" :
++            op == ExchangeOp.Cancel ? "撤单" : "领取";
++
++        static string ExchangeResult(ExchangePanel page)
++        {
++            var row = page.Current;
++            if (row.Op == ExchangeOp.Cancel) return $"全单退回   ·   持有 {row.Owned} → {row.Owned + page.Count}   ·   不扣费";
++            if (row.Op == ExchangeOp.Post) return $"成交后邮件到账 {page.Total} 金币   ·   手续费 0";
++            if (row.Op == ExchangeOp.Claim) return $"领取 {page.Total} 金币   ·   余额 {page.Balance}";
++            return $"共需 {page.Total} 金币   ·   购买后余额 {page.Balance}";
++        }
++
++        void ExchangeDetail(ExchangePanel page)
++        {
++            var row = page.Current;
++            if (row == null) { TradeText(428, 173, 449, 70, "选择一项查看详情。", Ivory, 18, true); return; }
++            TradeText(432, 108, 441, 34, row.Name, Gold, 20);
++            string source = row.Op == ExchangeOp.Buy ? (row.Npc ? "NPC 商人 · " + row.Seller : "玩家卖家 · " + exchangeRoom.PeerName) :
++                row.Op == ExchangeOp.Claim ? "玩家买家 · " + exchangeRoom.PeerName : $"双人背包持有 {row.Owned}   ·   可用 {row.Limit}";
++            TradeText(432, 142, 440, 33, source, Ivory);
++            if (!page.CanSubmit)
++            {
++                TradeText(432, 195, 435, 72, row.Reason != "" ? row.Reason : "已达可用金额或数量上限", Gold);
++                return;
++            }
++            bool change = row.Op == ExchangeOp.Buy || row.Op == ExchangeOp.Post;
++            TradeText(432, 185, 155, 33, $"数量　{page.Count}", Ivory);
++            if (change)
++            {
++                if (TradeButton(587, 181, 57, 37, "−", page.Count > 1)) page.Step(-1);
++                if (TradeButton(650, 181, 57, 37, "+", page.Count < row.Limit)) page.Step(1);
++                if (TradeButton(714, 181, 151, 37, "最大 · " + row.Limit, page.Count < row.Limit)) page.Step(row.Limit);
++            }
++            TradeText(432, 226, 155, 33, (row.Op == ExchangeOp.Claim ? "货款　" : "单价　") + page.Unit, Ivory);
++            if (row.Op == ExchangeOp.Post)
++            {
++                if (TradeButton(587, 223, 57, 37, "−", page.Unit > 1)) page.Step(-1, true);
++                if (TradeButton(650, 223, 57, 37, "+", page.Unit < row.MaxPrice)) page.Step(1, true);
++                TradeText(715, 223, 150, 37, $"范围 1–{row.MaxPrice}", Gold, 16, true);
++            }
++            TradeText(432, 270, 439, 48, ExchangeResult(page), Jade, 17);
++            if (TradeButton(437, 327, 426, 48, "核对" + ExchangeAction(row.Op), true, true)) { page.Review(); Fence(); }
++        }
++
++        void ExchangeConfirm(ExchangePanel page)
++        {
++            var row = page.Current;
++            if (!page.CanSubmit) { page.Back(); return; }
++            Panel(85, 67, 730, 318);
++            TradeText(110, 84, 680, 42, "确认" + ExchangeAction(row.Op) + "    ·    " + row.Name + " × " + page.Count, Gold, 22, true);
++            string detail = row.Op == ExchangeOp.Post ? $"现在托管 {page.Count} 份，背包余 {row.Owned-page.Count} 份，成交前可撤回。" :
++                row.Op == ExchangeOp.Cancel ? "只取回尚未售出的数量，已成交的货款保留在邮箱。" :
++                row.Op == ExchangeOp.Claim ? "货款只可领取一次，领取后直接存入双人钱包。" :
++                row.Npc ? "向 NPC 购买，金币由商会回收。" : "向玩家购买，货款将寄到卖家邮箱。";
++            TradeText(108, 137, 684, 38, detail, Ivory, 17, true);
++            TradeText(108, 182, 684, 39, row.Op == ExchangeOp.Claim ? "成交邮件   ·   " + exchangeRoom.PeerName :
++                $"单价 {page.Unit}   ·   手续费 0   ·   当前余额 {exchangeRoom.View.Gold}", Ivory, 17, true);
++            TradeText(108, 227, 684, 40, ExchangeResult(page), Jade, 19, true);
++            if (TradeButton(140, 299, 277, 54, "取消   Esc")) { page.Back(); Fence(); return; }
++            if (TradeButton(461, 299, 277, 54, "确认   " + Key(Interact), true, true)) { page.Confirm(); Fence(); }
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
+@@ -131,7 +131,10 @@
+             if (!TradeReady()) { Label(20, 180, 850, "请先回到镇上再准备交易。"); return; }
+             TradeText(14, 0, 270, 52, "面对面交易  ·  准备报价", Gold, 21);
+             if (tradeSeat == null)
+-                TradeText(297, 0, 582, 52, "单机 · 未连接对方。报价仅供预览，不扣款、不占用物品。", Ivory);
++            {
++                TradeText(293, 0, 432, 52, "单机报价仅供预览，不扣款、不占用物品。", Ivory);
++                if (TradeButton(734, 7, 158, 38, "联机寄售", true, true)) { SetAtlas(ExchangePage); return; }
++            }
+             else
+             {
+                 TradeText(292, 0, 592, 52, "交易对象  ·  " + tradeView.Peer, Ivory);
+--- a/Assets/Campaign/Runtime/Features/Market/TownHub.cs
++++ b/Assets/Campaign/Runtime/Features/Market/TownHub.cs
+@@ -74,6 +74,7 @@
+ 
+         HubTab HubFind(AtlasPage id)
+         {
++            if (id == ExchangePage) return exchangeTab ??= new HubTab(ExchangePage, "联机寄售", draw: DrawExchange, open: OpenExchange);
+             foreach (var tab in HubTabs) if (tab.Id == id) return tab;
+             return null;
+         }
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbySession.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbySession.cs
+@@ -7,7 +7,8 @@
+     // publishes seat changes and starts/ends a fight; clients submit requests.
+     internal sealed class LobbySession : IDisposable
+     {
+-        const string Prefix = "L|1|";
++        readonly Action<string> marketPacket;
++        string Prefix => marketPacket == null ? "L|1|" : "M|1|";
+         readonly LanPeer peer = new LanPeer();
+         readonly Action<bool> changeBattle;
+         readonly Action<string> battlePacket;
+@@ -29,8 +30,9 @@
+         internal string Message { get; private set; }
+         internal int Port => peer.Port;
+ 
+-        internal LobbySession(Action<bool> changeBattle, Action<string> battlePacket)
+-        {
++        internal LobbySession(Action<bool> changeBattle, Action<string> battlePacket, Action<string> marketPacket = null)
++        {
++            this.marketPacket = marketPacket;
+             this.changeBattle = changeBattle;
+             this.battlePacket = battlePacket;
+         }
+@@ -117,6 +119,8 @@
+             return false;
+         }
+ 
++        internal bool SendMarket(string text) => marketPacket != null && Active && Joined && Send(text);
++
+         internal void SendDuel(string text)
+         {
+             if (Fighting && !leavingBattle && text != null && text.StartsWith("D|", StringComparison.Ordinal)) Send(text);
+@@ -173,6 +177,7 @@
+ 
+         void Receive(string text)
+         {
++            if (marketPacket != null && Joined) { marketPacket(text); return; }
+             if (text.StartsWith("D|", StringComparison.Ordinal))
+             {
+                 // Ignore any final in-flight frames after a return to the hall.
