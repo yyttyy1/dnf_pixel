@@ -1,5 +1,9 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-27 19:40 上海 · 用户问进度，补位。** `accept_1227_1935` 只读复核 Join15。`game_join15` 已停，仅 `join15_close` 续 `game/Join15`：Market → Party 1,921 → Town 1,984 → Mirror 2,063（`b8567011…`）已合，末层四组编译、回退和两份 QA 10/10 通过，续验手记、夜航、试衣镜、路线、单人和旧团本。等同版证据与清单完成才签。`game_summit15` 独占 `game/Extend15` 预接 Mirror → Pace15 → Summit15，留意 JournalHud 与市场版面板、RaidFighter、TrialCaster 三处双改，父本变化重新核验。`win15_ready` 仅 `solo/Win15Ready` 预检独立双职单机入口与构建，暂不出包。
+
+原 [V15/Fix](game/V15/progress.md)、[TownMod](game/TownMod/progress.md)、[Pace15](game/Pace15/progress.md)、[Summit15](game/Summit15/progress.md)、[V20Trace](game/V20Trace/progress.md)、[V20Budget](game/V20Budget/progress.md)、[V20Workshop](game/V20Workshop/progress.md) 已交，核四份证据 76 件、手记两份实物、预算两表和工坊增量。`v20_cooldown` 在 `game/V20Cooldown` 核实提前清房余冷却多 425 ms；`v20_recover` 在 `game/V20Recover` 做胜局和样品跨进程恢复。各组临时区 `.agents/tmp/p4-game-<目录名小写>/`，构建准备 `p4-win15ready/`。502 后已续派，下一轮核实实际状态再补。禁转派、写 Git、巡检回执、触真档、成品和上游；不启动 Unity 或 Player，不开正式护石。既有五景剑士包仍为当前可玩包。
+
 **2026-12-27 19:18 续报**：`restore_next` 已完成 [RestoreNext](game/RestoreNext/progress.md)，按 Git `23da8d14` + 两层显式 Merge14 输入，7 个开发本、12,909 件文件和 7 份清单全部回读一致，随 Merge14 归档。原 `source_archive` 和接手人均不再占位。
 
 **2026-12-27 19:17 续报**：[Merge14](game/Merge14/progress.md) 组已结束，龙复算 14 项证据均相符。V15 `b57ad87a…` 修订版原组回报已过单人 252、双端 30 组、156 轨、大厅 11、手记 3,050、夜航灯会、旧档回退和原团本重连，已交 `game_join15`，等原组补齐脚本与证据再归档。合流只用修订版。

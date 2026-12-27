@@ -1,0 +1,2466 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -101,21 +101,12 @@
+             }
+         }
+ 
+-        void ChangeOutfit()
+-        {
+-            if (!IsSwordLook)
+-            {
+-                world.Close();
+-                game.CloseSite();
+-                SyncPanel();
+-            }
+-            SwitchWardrobeSleeve();
+-        }
+         void StreetMap()
+         {
+             Panel(136,12,1008,696);
+             Label(166,29,470,"暮铃镇   /   街区图",title);
+             if (Button(928,25,181,Key(Pause)+"   返回")) { world.Close(); SyncPanel(); return; }
++            if (!ModLocked && Button(718,25,192,"镇景 Mod")) { OpenTownMods(); return; }
+             canvas.Overview(world);
+             int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+             foreach(var site in mapSites)
+@@ -199,7 +190,7 @@
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+             Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
+-            if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
++            if (tab == 1 && Button(900,41,168,"试衣镜")) { OpenFittingRoom(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+             {
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -67,6 +67,8 @@
+                 AttachTravel();
+                 ConfigureExpedition(DataFolder, combatConfig.bytes);
+                 InitWardrobe();
++                ResidentModView.Bind(LocalClothesRoot);
++                canvas.LoadScenery(LocalClothesRoot);
+                 canvas.Appearance = () => Appearance;
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+@@ -166,6 +168,8 @@
+             CloseLobby();
+             DisposeFinale();
+             sounds?.Dispose(); view?.Dispose(); canvas?.Dispose();
++            ReleaseSkinMods();
++            ResidentModView.Release();
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -6,7 +6,7 @@
+ {
+     public sealed partial class M4Game
+     {
+-        enum AtlasPage { Closed, Guide, Roster, Wardrobe, Residents, Codex, Bounty, Forge, Story, Saves, Sword, Summon, Lobby, EchoHunt = 102 }
++        enum AtlasPage { Closed, Guide, Roster, Wardrobe, Residents, Codex, Bounty, Forge, Story, Saves, Sword, Summon, Lobby, EchoHunt = 102, TownMods = 152 }
+         static readonly string[] AtlasNames = { "", "远行指南", "角色名册", "衣橱", "居民", "怪物图鉴", "委托册",
+             "装备工坊", "暮铃镇志", "旧档继承", "剑技道场", "召唤试炼", "双人大厅" };
+         AtlasPage atlas;
+@@ -76,6 +76,8 @@
+             CancelRosterForm();
+             clearAtlasFocus = true;
+             if (atlas == AtlasPage.Wardrobe) CloseWardrobe();
++            if (atlas == AtlasPage.Residents) CloseResidentMods();
++            if (atlas == AtlasPage.TownMods) canvas.Sample.Dispose();
+             atlas = next;
+             Fence();
+             game.Sound(next == AtlasPage.Closed ? "UiCancel" : "UiConfirm");
+@@ -136,6 +138,7 @@
+             {
+                 switch (atlas)
+                 {
++                    case AtlasPage.TownMods: DrawTownMods(); break;
+                     case AtlasPage.Guide: DrawGuide(area); break;
+                     case AtlasPage.Roster: DrawRoster(area); break;
+                     case AtlasPage.Wardrobe: DrawWardrobe(area); break;
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -80,6 +80,7 @@
+             var uv = new Rect(f.X/1536f,(504-f.Y)/864f,640f/1536f,360f/864f);
+             void Paint(int i) => GUI.DrawTextureWithTexCoords(dest,maps[i],uv,true);
+             Paint(0);
++            townArt.Draw(Scenery?.Active, world.MapId, TownLampVisible(world), -2*f.X, -2*f.Y, 2);
+             if (s.BridgeOpen) Paint(1);
+             Paint(s.ClockRinging ? 3 : 2);
+             if (s.GateLit) Paint(4);
+@@ -113,6 +114,7 @@
+             var r=new Rect(left,top,1536*scale,864*scale);
+             void Paint(int i) => GUI.DrawTexture(r,maps[i]);
+             Paint(0);
++            townArt.Draw(Scenery?.Active, world.MapId, FestivalTexture(scene), left, top, scale);
+             if(s.BridgeOpen) Paint(1);
+             Paint(s.ClockRinging ? 3 : 2);
+             if(s.GateLit) Paint(4);
+@@ -132,6 +134,7 @@
+             ReleaseKeepsakes();
+             if (chapterDecor) UnityEngine.Object.Destroy(chapterDecor);
+             foreach (var lamp in flowerLamps) if (lamp) UnityEngine.Object.Destroy(lamp);
++            ClearScenery();
+             DisposeQuay();
+             foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in maps) if(image) UnityEngine.Object.Destroy(image);
+--- a/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
++++ b/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
+@@ -13,6 +13,7 @@
+         readonly WornBook book = new WornBook();
+         readonly Dictionary<WardrobeMirror.Cell,Sprite> sprites = new Dictionary<WardrobeMirror.Cell,Sprite>();
+         readonly SpriteRenderer[] layers = new SpriteRenderer[WornBook.Count];
++        readonly SpriteRenderer[] cloth = new SpriteRenderer[WornBook.Count];
+         readonly SpriteRenderer fallback;
+         readonly SortingGroup group;
+         bool disposed;
+@@ -42,12 +43,14 @@
+             if (disposed || !group) return false;
+             if (fallback) { fallback.enabled = false; fallback.sprite = null; }
+             if (!fallback || !book.Prepare(worn,clip,slot,face)) return Hide();
++            book.PrepareCloth(worn.Mod);
+             group.sortingLayerID = fallback.sortingLayerID;
+             group.sortingOrder = fallback.sortingOrder;
+             for (int i = 0; i < layers.Length; ++i)
+             {
+                 var layer = layers[i];
+                 if (!layer) return Hide();
++                if (cloth[i]) { cloth[i].enabled = false; cloth[i].sprite = null; }
+                 int id = book.Id[i];
+                 if (id < 1) { layer.enabled = false; layer.sprite = null; continue; }
+                 var cell = book.Source.cells[id - 1];
+@@ -59,12 +62,29 @@
+                     sprites[cell] = sprite;
+                 }
+                 layer.gameObject.layer = fallback.gameObject.layer;
+-                layer.sortingOrder = book.Order(i);
++                layer.sortingOrder = 2 * book.Order(i);
+                 layer.color = WornBook.IsLight(i) ? Color.white : fallback.color;
+                 layer.flipX = book.Flip;
+                 layer.sprite = sprite;
+                 layer.enabled = true;
+                 layer.transform.localPosition = new Vector3((book.Flip ? -cell.dx : cell.dx) / 32f, cell.dy / 32f, 0);
++                var tile = book.ClothLayer(i);
++                if (tile != null)
++                {
++                    if (!cloth[i])
++                    {
++                        var part = new GameObject(Names[i]+" cloth");
++                        part.transform.SetParent(layer.transform,false);
++                        cloth[i] = part.AddComponent<SpriteRenderer>();
++                    }
++                    var overlay = cloth[i];
++                    overlay.gameObject.layer = layer.gameObject.layer;
++                    overlay.sortingOrder = layer.sortingOrder + 1;
++                    overlay.color = layer.color;
++                    overlay.flipX = layer.flipX;
++                    overlay.sprite = tile.Sprite;
++                    overlay.enabled = true;
++                }
+             }
+             if (!group.gameObject.activeSelf) group.gameObject.SetActive(true);
+             return true;
+@@ -76,6 +96,7 @@
+             if (disposed) return;
+             if (fallback) { fallback.enabled = false; fallback.sprite = null; }
+             foreach (var layer in layers) if (layer) { layer.enabled = false; layer.sprite = null; }
++            foreach (var layer in cloth) if (layer) { layer.enabled = false; layer.sprite = null; }
+             Hide();
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/j50/WornAppearance.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornAppearance.cs
+@@ -9,10 +9,11 @@
+         internal readonly HandProjection.Look Hand;
+         internal readonly WardrobeLook Look;
+         internal readonly string SkinId;
+-        internal WornAppearance(HandProjection.Look hand, WardrobeLook look, string skinId)
++        internal readonly SkinModView Mod;
++        internal WornAppearance(HandProjection.Look hand, WardrobeLook look, string skinId, SkinModView mod = null)
+         {
+             if (look.SkinId != skinId) throw new ArgumentException(nameof(skinId));
+-            Hand = hand; Look = look; SkinId = skinId;
++            Hand = hand; Look = look; SkinId = skinId; Mod = mod;
+         }
+     }
+ 
+@@ -34,19 +35,20 @@
+             hand.Register("summoner","gatebreaker_staff","gatebreaker_staff","key_c3");
+         }
+ 
+-        internal WornAppearance Read(string seat, ProgressionService service, WardrobeLook worn, string skinId, bool inRoom)
++        internal WornAppearance Read(string seat, ProgressionService service, WardrobeLook worn, string skinId, bool inRoom,
++            SkinModView mod = null)
+         {
+             if (locked && inRoom && current.Hand.Seat == seat && current.Hand.Class == service.Profile.classId)
+                 return current;
+             hand.Refresh(seat, service, worn.Bits);
+-            current = new WornAppearance(hand.Current, worn, skinId);
++            current = new WornAppearance(hand.Current, worn, skinId, mod);
+             locked = inRoom;
+             return current;
+         }
+ 
+         // Never publish the candidate to hand.Current. A non-active seat has its own class catalog.
+         internal WornAppearance Preview(string seat, GameProfile profile, ProgressionCatalog catalog,
+-            WardrobeLook look, ItemInstance candidate = null)
++            WardrobeLook look, ItemInstance candidate = null, SkinModView mod = null)
+         {
+             if (candidate != null)
+             {
+@@ -54,7 +56,7 @@
+                 CombatBuildFactory.ActivePreset(profile).Set("weapon",candidate.instanceId);
+             }
+             var projection = hand.Resolve(seat,profile,catalog,look.Bits);
+-            return new WornAppearance(projection,look,look.SkinId);
++            return new WornAppearance(projection,look,look.SkinId,mod);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/j50/WornBook.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornBook.cs
+@@ -37,7 +37,8 @@
+         static int Cell(int[] ids, int n) => ids != null && (uint)n < ids.Length ? ids[n] : 0;
+ 
+         bool Select(Atlas a, string clip, int slot, WornAppearance worn)
+-            => Compose(a,FrameAt(a,clip,slot),worn.Look.Tone,worn.Hand.Sleeve == "sleeve" ? 1 : 0,
++            => !(a?.MissingExtension == true && RequiresExtension(clip,slot)) &&
++                Compose(a,FrameAt(a,clip,slot),worn.Look.Tone,worn.Hand.Sleeve == "sleeve" ? 1 : 0,
+                 worn.Hand.Visual,worn.Hand.State == "empty");
+ 
+         // Do not invent a clock for an uncovered clip. A missing motion uses the same equipped
+@@ -72,7 +73,7 @@
+         internal bool Paint(Rect rect, WornAppearance worn, string clip, int slot, int face)
+         {
+             if (!Prepare(worn,clip,slot,face)) return false;
+-            PaintPose(rect,Flip);
++            PaintPose(rect,Flip,worn.Mod);
+             return true;
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/j50/WornHud.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornHud.cs
+@@ -14,7 +14,7 @@
+         // A scene reload changes RosterId before the new campaign is bound. Do not project
+         // the old service onto the new ID during that frame, even for a same-class switch.
+         WornAppearance Appearance => wardrobeSeat != RosterId ? default :
+-            appearances.Read(RosterId, game.Service, WornLook, WornSkinId, game.InRoom || game.Pending);
++            appearances.Read(RosterId, game.Service, WornLook, WornSkinId, game.InRoom || game.Pending, wornMod);
+ 
+         void RosterAppearance(bool active, GameProfile profile, string classId)
+         {
+@@ -51,7 +51,7 @@
+             Show(642,"当前",Appearance);
+             if (candidate != null && game.Service.Catalog.CheckEquipment(game.P,game.Service.Catalog.Item(candidate.itemId),
+                 "weapon",out _) == ProgressionCode.Ok)
+-                Show(929,"候选 · 试穿",appearances.Preview(RosterId,game.P,game.Service.Catalog,WornLook,candidate));
++                Show(929,"候选 · 试穿",appearances.Preview(RosterId,game.P,game.Service.Catalog,WornLook,candidate,wornMod));
+         }
+     }
+ 
+--- a/Assets/Campaign/Runtime/Features/j51/WornActions.cs
++++ b/Assets/Campaign/Runtime/Features/j51/WornActions.cs
+@@ -78,9 +78,10 @@
+             return true;
+         }
+ 
+-        internal void PaintPose(Rect rect, bool flip)
++        internal void PaintPose(Rect rect, bool flip, SkinModView mod = null)
+         {
+-            foreach (int i in Behind ? Reverse : Normal) Source.Paint(rect,Id[i],flip);
++            PrepareCloth(mod);
++            foreach (int i in Behind ? Reverse : Normal) Source.Paint(rect,Id[i],flip,ClothLayer(i));
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/lanternTown/LanternView.cs
++++ b/Assets/Campaign/Runtime/Features/lanternTown/LanternView.cs
+@@ -59,8 +59,7 @@
+             var skin = ActiveSkin(id, festive);
+             var image = skin == "06A" ? dress : Art(i, false);
+             idle = skin == "06A" || HasIdle[i];
+-            // P51 optional skin resolver
+-            return image;
++            return ResidentModView.Resolve(id, skin, image, idle);
+         }
+ 
+         static void DrawIdle(int i, Texture2D image, bool idle, Rect rect)
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentModAtlas.cs
+@@ -0,0 +1,16 @@
++// Generated from checked built-in idle PNGs by P51.
++namespace DnfPixel.Adventure
++{
++    internal static class ResidentModAtlas
++    {
++        internal static readonly ResidentModSlot[] Slots = {
++            new ResidentModSlot("smith", "01A", "52064089cb27dd9fedb78792bbb2465e559c97f2d45158649c41f1ab2e22f125", "WRXScQZfcEwE7rHwyg4XWcQD+rkgV4dQQtJ98AqG0GM="),
++            new ResidentModSlot("bard", "02B", "fd055e06e553c62d1be306ac53ce36f4b99b1b8bedd4a811c1acfb91e7dc3ca3", "DQqAp4zkn79dnqENf7bImkMfXywHawmXUTxb2mjwBKM="),
++            new ResidentModSlot("granny", "03B", "f2bb88f379931240f30c685b62084cc950e237bdd08f8471a548039ef7b0878d", "j7Y/MvWg7Hjxdr9yPJdJ/SReaAAsmJX02OVYehFFw9g="),
++            new ResidentModSlot("mage", "04A", "ced100e884685d0798690701ffac41e2fe02a5590539bf5f7df874fe726b2d7c", "73uOHM2gLqkF+yRfiWkge6No+8F/4G8771BdFD8xZT8="),
++            new ResidentModSlot("mayor", "05B", "4ece30e73f091b5e5d412f907d7eecc18865c0b2dfc9ba3da5337413f721848c", "QNHMxxcL9cLDtcqr2it5SDSMB9xHcMsxYCjYFda/9LY="),
++            new ResidentModSlot("guard", "06B", "0793986d1bc3b5b2a05bc38a5eb35bc1b868448621444106f0fc18501b8690ef", "/m2MY7ajvFGR6KncWh8j0zHRqNht3PZmzlz9Bm42ivs="),
++            new ResidentModSlot("guard", "06A", "fab6093fbebdfdb57e44e2b034139333352d95fc0f0e03b9c56b975173dbc9fb", "mf02qFTfZsRo5/u34GUDuypIejGKYgXaCWArby0U7T4="),
++        };
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentModChoice.cs
+@@ -0,0 +1,113 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Security.Cryptography;
++
++namespace DnfPixel.Adventure
++{
++    // A separate preference for each built-in slot. A V13 client never rewrites V14's 06A choice.
++    internal sealed class ResidentModChoice
++    {
++        readonly string directory, file, key;
++        readonly bool writable;
++        bool corrupt;
++        string observed;
++        internal string Id { get; private set; } = "";
++
++        internal ResidentModChoice(string root, ResidentModSlot slot, List<string> issues)
++            : this(Path.Combine(root, "settings", "residents"), slot.Resident + "-" + slot.Skin + "-idle", slot.Skin, issues) {}
++
++        internal ResidentModChoice(string directory, string key, string label, List<string> issues)
++        {
++            if (!SkinModManifest.Id(key, true)) throw new ArgumentException(nameof(key));
++            this.directory = directory;
++            this.key = key;
++            file = Path.Combine(directory, key + ".txt");
++            try
++            {
++                if (SkinModFiles.DirectoryPresent(directory))
++                {
++                    observed = Read(file);
++                    if (!Decode(observed))
++                    {
++                        corrupt = observed != null;
++                        string backup = Read(file + ".bak");
++                        if (Decode(backup)) issues.Add(label + " 已从备份恢复选择。");
++                        else if (corrupt || backup != null) issues.Add(label + " 选择记录损坏，暂用原版。");
++                    }
++                }
++                writable = true;
++            }
++            catch (Exception) { issues.Add(label + " 选择记录不可读或版本过新，暂停保存。"); }
++        }
++
++        static string Read(string path)
++        {
++            try { return Convert.ToBase64String(SkinModFiles.Read(path, 512)); }
++            catch (FileNotFoundException) { return null; }
++        }
++
++        byte[] Encode(string id)
++        {
++            string body = "1\n" + key + "\n" + id + "\n";
++            using (var hash = SHA256.Create())
++                return SkinModManifest.Utf8.GetBytes(body + Convert.ToBase64String(hash.ComputeHash(SkinModManifest.Utf8.GetBytes(body))));
++        }
++
++        bool Decode(string encoded)
++        {
++            if (encoded == null) return false;
++            string[] fields;
++            try { fields = SkinModManifest.Utf8.GetString(Convert.FromBase64String(encoded)).Split('\n'); }
++            catch (ArgumentException) { return false; }
++            if (int.TryParse(fields[0], out int version) && version != 1) throw new NotSupportedException();
++            if (fields.Length != 4 || (fields[2] != "" && !SkinModManifest.Id(fields[2])) ||
++                Convert.ToBase64String(Encode(fields[2])) != encoded) return false;
++            Id = fields[2];
++            return true;
++        }
++
++        internal bool TrySave(string id, out string error)
++        {
++            if (id != "" && !SkinModManifest.Id(id)) { error = "外观标识无效。"; return false; }
++            if (!writable) { error = "该造型的选择记录只读，请刷新。"; return false; }
++            try
++            {
++                if (!SkinModFiles.DirectoryPresent(directory)) Directory.CreateDirectory(directory);
++                if (!SkinModFiles.DirectoryPresent(directory)) throw new IOException();
++                using (new FileStream(file + ".writer", FileMode.CreateNew, FileAccess.Write, FileShare.None,
++                    1, FileOptions.DeleteOnClose))
++                {
++                    if (Read(file) != observed) { error = "另一窗口已更改选择，请刷新。"; return false; }
++                    string temp = file + ".tmp." + Guid.NewGuid().ToString("N");
++                    bool created = false;
++                    try
++                    {
++                        byte[] data = Encode(id);
++                        using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++                        {
++                            created = true;
++                            output.Write(data, 0, data.Length);
++                            output.Flush(true);
++                        }
++                        var check = Read(temp);
++                        if (check != Convert.ToBase64String(data)) throw new IOException();
++                        if (observed == null) File.Move(temp, file);
++                        else
++                        {
++                            string backup = file + (corrupt ? ".invalid." + Guid.NewGuid().ToString("N") : ".bak");
++                            Read(backup);
++                            File.Replace(temp, file, backup);
++                        }
++                        created = false;
++                        Id = id; observed = check; corrupt = false;
++                    }
++                    finally { if (created) try { File.Delete(temp); } catch (Exception) { } }
++                }
++                error = null;
++                return true;
++            }
++            catch (Exception) { error = "未能保存外观，请检查目录权限后刷新。"; return false; }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentModPanel.cs
+@@ -0,0 +1,96 @@
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        bool residentModsOpen;
++        ResidentModSlot residentSlot;
++        readonly List<ResidentModPack> residentLooks = new List<ResidentModPack>();
++        int residentLook, residentIssue;
++        string residentNotice;
++
++        void CloseResidentMods()
++        {
++            residentModsOpen = false;
++            residentSlot = null;
++            residentNotice = null;
++            residentLooks.Clear();
++            ResidentModView.ClosePreview();
++        }
++
++        void BrowseResidentMods(ResidentModSlot slot)
++        {
++            CloseResidentMods();
++            residentModsOpen = true;
++            residentSlot = slot;
++            residentLook = residentIssue = 0;
++            var store = ResidentModView.Store;
++            foreach (var pack in store.Packs)
++                if (pack.Slot == slot) residentLooks.Add(pack);
++            residentLook = System.Math.Max(0, residentLooks.IndexOf(store.Selected(slot)));
++        }
++
++        bool DrawResidentMods(int index, string skin)
++        {
++            var npc = ResidentStories.People[index];
++            var slot = ResidentModSlot.Find(npc.id, skin);
++            if (slot == null) { if (residentModsOpen) CloseResidentMods(); return false; }
++            if (!residentModsOpen) return false;
++            if (ModLocked) { CloseResidentMods(); return false; }
++            if (residentSlot != slot) BrowseResidentMods(slot);
++            var store = ResidentModView.Store;
++            var active = store.Selected(slot);
++            int count = residentLooks.Count;
++            var pick = count == 0 ? null : residentLooks[residentLook];
++            Panel(242, 5, 652, 438);
++            Label(264, 15, 440, npc.name + "  /  " + (skin == "06A" ? "节装" : "常服"), title);
++            if (Button(718, 15, 154, "回到交谈")) { CloseResidentMods(); return true; }
++            Label(267, 69, 602, active == null ? "当前：原版" : "已启用：" + active.Name, small, 58);
++            var image = ResidentModView.Preview(pick);
++            if (image)
++            {
++                int frame = ((int)(Time.unscaledTimeAsDouble / .120) + index * 3) % 24;
++                GUI.DrawTextureWithTexCoords(new Rect(258, 117, 192, 192), image, new Rect(frame / 24f, 0, 1f / 24, 1));
++            }
++            if (pick == null)
++                Label(268, 134, 590, "还没有匹配的外观。把居民包放进本机 DnfPixel 的 Mods/Residents 目录，再点刷新。", body, 110);
++            else
++            {
++                Label(468, 122, 394, $"预览   {residentLook + 1} / {count}", small);
++                Label(468, 163, 396, image ? pick.Name : "帧图无法显示", body, 79);
++                if (count > 1)
++                {
++                    int step = Button(468, 246, 118, "上一套") ? -1 : 0;
++                    if (Button(601, 246, 118, "下一套")) step = 1;
++                    if (step != 0) { residentLook = (residentLook + count + step) % count; residentNotice = null; return true; }
++                }
++                if (image && Button(734, 246, 136, active == pick ? "已启用" : "启用", active == pick) && active != pick)
++                {
++                    if (ResidentModView.Choose(slot, pick, out residentNotice)) residentNotice = "已应用到镇上。";
++                    return true;
++                }
++            }
++            if (Button(264, 312, 140, "恢复原版"))
++            {
++                if (ResidentModView.Choose(slot, null, out residentNotice)) residentNotice = "已停用此造型的外观包。";
++                return true;
++            }
++            if (Button(417, 312, 124, "刷新"))
++            {
++                ResidentModView.Reload();
++                BrowseResidentMods(slot);
++                return true;
++            }
++            int errors = store.Issues.Count;
++            if (errors > 0 && Button(558, 312, 312, $"查看提示   {residentIssue + 1}/{errors}"))
++            {
++                residentNotice = store.Issues[residentIssue];
++                residentIssue = (residentIssue + 1) % errors;
++            }
++            Label(265, 365, 607, residentNotice ?? (errors > 0 ? store.Issues[0] : "预览不会更改镇上外观。仅在本机生效。"), small, 74);
++            return true;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentModStore.cs
+@@ -0,0 +1,163 @@
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using System.Security.Cryptography;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed class ResidentModSlot
++    {
++        internal const int Size = 64, Count = 24, Width = Size * Count;
++        internal readonly string Resident, Skin, Basis, Alpha;
++        internal ResidentModSlot(string resident, string skin, string basis, string alpha)
++        { Resident = resident; Skin = skin; Basis = basis; Alpha = alpha; }
++
++        internal static ResidentModSlot Find(string resident, string skin)
++        {
++            foreach (var slot in ResidentModAtlas.Slots)
++                if (slot.Resident == resident && slot.Skin == skin) return slot;
++            return null;
++        }
++    }
++
++    internal sealed class ResidentModPack
++    {
++        internal readonly ResidentModSlot Slot;
++        internal readonly string Id, Name;
++        internal readonly byte[] Pixels; // Straight RGBA32, rows bottom first, ready for Unity upload.
++
++        ResidentModPack(ResidentModSlot slot, string id, string name, byte[] pixels)
++        { Slot = slot; Id = id; Name = name; Pixels = pixels; }
++
++        // Metadata never supplies a path. Enumerate a flat directory once, then use fixed filenames.
++        internal static ResidentModPack Load(string directory, string id)
++        {
++            const int size = ResidentModSlot.Size, count = ResidentModSlot.Count, width = ResidentModSlot.Width;
++            SkinModFiles.RequireType(directory, true);
++            var files = new HashSet<string>(StringComparer.Ordinal);
++            foreach (string path in Directory.EnumerateFileSystemEntries(directory))
++            {
++                SkinModFiles.RequireType(path, false);
++                if (!files.Add(Path.GetFileName(path)) || files.Count > count + 1)
++                    throw new InvalidDataException("仅允许清单和 24 张帧图。");
++            }
++            if (!files.Remove("resident.json")) throw new InvalidDataException("缺少 resident.json。");
++            var json = SkinModManifest.Json(SkinModFiles.Read(Path.Combine(directory, "resident.json"), 32 << 10));
++            if (!(SaveJson.Parse(json) is Dictionary<string, object> data) || data.Count != 8 ||
++                !data.TryGetValue("schema", out var schema) || !1L.Equals(schema))
++                throw new InvalidDataException("需使用第 1 版居民清单，不能增减字段。");
++            string Text(string key) => data.TryGetValue(key, out var field) && field is string s ? s :
++                throw new InvalidDataException("清单字段缺失或类型错误。");
++            string name = Text("name");
++            if (Text("id") != id || !SkinModManifest.Name(name))
++                throw new InvalidDataException("标识与目录不符或名称无效。");
++            var slot = ResidentModSlot.Find(Text("resident"), Text("skin"));
++            if (slot == null || Text("action") != "idle" || Text("basis") != slot.Basis)
++                throw new InvalidDataException("居民、造型、动作或图集版本不匹配。");
++            if (!data.TryGetValue("frames", out var value) || !(value is List<object> frames) || frames.Count != count)
++                throw new InvalidDataException("需完整列出 24 帧。");
++
++            var pixels = new byte[width * size * 4];
++            for (int i = 0; i < count; ++i)
++            {
++                string file = "f" + i.ToString("00", CultureInfo.InvariantCulture) + ".png";
++                if (!(frames[i] is string frame) || frame != file || !files.Remove(file))
++                    throw new InvalidDataException(file + " 缺失或顺序错误。");
++                var image = new SkinModPng(SkinModFiles.Read(Path.Combine(directory, file), 64 << 10), bytes => {
++                    if (bytes != size * size * 4) throw new InvalidDataException(file + " 必须为 64×64。");
++                });
++                if (image.Width != size || image.Height != size)
++                    throw new InvalidDataException(file + " 必须为 64×64。");
++                for (int y = 0; y < size; ++y)
++                    Buffer.BlockCopy(image.Rgba, y * size * 4, pixels, ((size - 1 - y) * width + i * size) * 4, size * 4);
++            }
++            // Only expose a completed strip. The digest covers the entire original silhouette in frame order.
++            var alpha = new byte[width * size];
++            for (int p = 0; p < alpha.Length; ++p) alpha[p] = pixels[4 * p + 3];
++            using (var hash = SHA256.Create())
++                if (Convert.ToBase64String(hash.ComputeHash(alpha)) != slot.Alpha)
++                    throw new InvalidDataException("待机轮廓与内置帧不一致，请保留原透明度。");
++            return new ResidentModPack(slot, id, name, pixels);
++        }
++    }
++
++    internal sealed class ResidentModStore
++    {
++        readonly string root;
++        readonly List<ResidentModPack> packs = new List<ResidentModPack>();
++        readonly List<string> issues = new List<string>();
++        readonly Dictionary<ResidentModSlot, ResidentModChoice> choices = new Dictionary<ResidentModSlot, ResidentModChoice>();
++        internal IReadOnlyList<ResidentModPack> Packs => packs;
++        internal IReadOnlyList<string> Issues => issues;
++
++        internal ResidentModStore(string dataRoot = null)
++        {
++            if (dataRoot == null)
++            {
++                var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
++                if (string.IsNullOrEmpty(local)) { issues.Add("无法定位本机用户目录。"); return; }
++                dataRoot = Path.Combine(local, "DnfPixel");
++            }
++            root = Path.GetFullPath(dataRoot);
++            Reload();
++        }
++
++        internal void Reload()
++        {
++            if (root == null) return;
++            packs.Clear(); issues.Clear(); choices.Clear();
++            try { Scan(Path.Combine(root, "Mods", "Residents")); }
++            catch (Exception) { packs.Clear(); issues.Add("居民包目录不可用，请检查权限和链接。"); }
++            foreach (var slot in ResidentModAtlas.Slots)
++            {
++                var choice = new ResidentModChoice(root, slot, issues);
++                choices.Add(slot, choice);
++                if (choice.Id != "" && Selected(slot) == null) issues.Add(slot.Skin + " 已选包失效，暂用原版。");
++            }
++        }
++
++        // 32 entries × 24 fixed frames: at most 12 MiB of retained pixels, including all alternatives.
++        void Scan(string path)
++        {
++            if (!SkinModFiles.DirectoryPresent(path)) return;
++            var names = new List<string>();
++            var unique = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            var repeated = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (string entry in Directory.EnumerateFileSystemEntries(path))
++            {
++                if (names.Count == 32) { issues.Add("居民包目录超过 32 项，精简后刷新。"); return; }
++                string id = Path.GetFileName(entry);
++                if (!unique.Add(id)) repeated.Add(id);
++                names.Add(id);
++            }
++            names.Sort(StringComparer.Ordinal);
++            foreach (string id in names)
++            {
++                if (!SkinModManifest.Id(id) || repeated.Contains(id)) { issues.Add("居民包目录名无效或重复。"); continue; }
++                try { packs.Add(ResidentModPack.Load(Path.Combine(path, id), id)); }
++                catch (InvalidDataException ex) { issues.Add(id + "：" + ex.Message); }
++                catch (ArgumentException) { issues.Add(id + "：清单不是有效的 UTF-8 JSON。"); }
++                catch (Exception) { issues.Add(id + "：无法读取居民包。"); }
++            }
++        }
++
++        ResidentModPack Find(ResidentModSlot slot, string id)
++        {
++            foreach (var pack in packs) if (pack.Slot == slot && pack.Id == id) return pack;
++            return null;
++        }
++
++        internal ResidentModPack Selected(ResidentModSlot slot) =>
++            slot != null && choices.TryGetValue(slot, out var choice) ? Find(slot, choice.Id) : null;
++
++        internal bool TrySelect(ResidentModSlot slot, string id, out string error)
++        {
++            id = id ?? "";
++            if (slot == null || !choices.TryGetValue(slot, out var choice) || (id != "" && Find(slot, id) == null))
++            { error = "该外观不适用于此居民造型，请刷新。"; return false; }
++            return choice.TrySave(id, out error);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentModView.cs
+@@ -0,0 +1,97 @@
++using System;
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal static class ResidentModView
++    {
++        static ResidentModStore store;
++        internal static ResidentModStore Store => store ?? throw new InvalidOperationException("居民外观尚未绑定。");
++        internal static void Bind(string localRoot)
++        {
++            Release();
++            store = new ResidentModStore(localRoot);
++        }
++        // One live atlas per enabled slot plus a single, isolated preview. Never own a Resources texture.
++        static readonly Dictionary<ResidentModPack, Texture2D> live = new Dictionary<ResidentModPack, Texture2D>();
++        static ResidentModPack preview;
++        static Texture2D sample;
++
++        static Texture2D Upload(ResidentModPack pack)
++        {
++            Texture2D image = null;
++            try
++            {
++                image = new Texture2D(ResidentModSlot.Width, ResidentModSlot.Size, TextureFormat.RGBA32, false);
++                image.filterMode = FilterMode.Point;
++                image.wrapMode = TextureWrapMode.Clamp;
++                image.LoadRawTextureData(pack.Pixels);
++                image.Apply(false, true);
++                return image;
++            }
++            catch (Exception)
++            {
++                if (image) UnityEngine.Object.Destroy(image);
++                return null;
++            }
++        }
++
++        internal static Texture2D Resolve(string resident, string skin, Texture2D original, bool hasIdle)
++        {
++            if (store == null || !hasIdle || !original || original.width != ResidentModSlot.Width || original.height != ResidentModSlot.Size)
++                return original;
++            var pack = Store.Selected(ResidentModSlot.Find(resident, skin));
++            if (pack == null) return original;
++            if (!live.TryGetValue(pack, out var texture)) live.Add(pack, texture = Upload(pack));
++            return texture ? texture : original;
++        }
++
++        internal static Texture2D Preview(ResidentModPack pack)
++        {
++            if (pack != preview)
++            {
++                ClosePreview();
++                preview = pack;
++                if (pack != null) sample = Upload(pack);
++            }
++            return sample;
++        }
++
++        internal static void ClosePreview()
++        {
++            if (sample) UnityEngine.Object.Destroy(sample);
++            sample = null; preview = null;
++        }
++
++        internal static bool Choose(ResidentModSlot slot, ResidentModPack pack, out string error)
++        {
++            if (pack != null && (pack.Slot != slot || !Preview(pack)))
++            { error = "无法显示这套外观，请刷新。"; return false; }
++            var old = Store.Selected(slot);
++            if (!Store.TrySelect(slot, pack?.Id, out error)) return false;
++            if (old != null && live.TryGetValue(old, out var previous))
++            {
++                if (previous) UnityEngine.Object.Destroy(previous);
++                live.Remove(old);
++            }
++            if (pack != null)
++            {
++                live.Add(pack, sample);
++                preview = null; sample = null;
++            }
++            else ClosePreview();
++            return true;
++        }
++
++        static void Clear()
++        {
++            ClosePreview();
++            foreach (var texture in live.Values) if (texture) UnityEngine.Object.Destroy(texture);
++            live.Clear();
++        }
++
++        internal static void Reload() { Clear(); Store.Reload(); }
++        internal static void Release() { Clear(); store = null; }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
+@@ -9,7 +9,7 @@
+         static readonly bool[] HasIdle = new bool[ResidentStories.People.Length];
+         const int IdleCount = 24;
+ 
+-        static string DefaultSkin(string id) => id switch
++        internal static string DefaultSkin(string id) => id switch
+         {
+             "smith" => "01A", "bard" => "02B", "granny" => "03B",
+             "mage" => "04A", "mayor" => "05B", "guard" => "06B",
+@@ -74,6 +74,7 @@
+ 
+         void VisitResident(int index)
+         {
++            CloseResidentMods();
+             residentIndex = index;
+             residentAnswer = false;
+             game.Sound("UiConfirm");
+@@ -141,10 +142,13 @@
+             int index = residentIndex;
+             var npc = ResidentStories.People[index];
+             var story = residentThreads[index];
++            var currentSkin = ResidentStreet.ActiveSkin(npc.id, world.GuardInFestivalDress);
++            if (DrawResidentMods(index, currentSkin)) return;
+             Panel(242, 5, 652, 438);
+             var face = ResidentStreet.Art(index, true);
+             if (face) GUI.DrawTexture(new Rect(258, 22, 144, 144), face, ScaleMode.ScaleToFit);
+-            Label(417, 20, 446, npc.name + "  ·  " + npc.role, title);
++            Label(417, 20, 276, npc.name + "  ·  " + npc.role, title);
++            if (currentSkin != null && Button(700, 15, 172, "居民外观") && !ModLocked) { residentModsOpen = true; return; }
+             Label(417, 69, 446, npc.place, small, 30);
+             Label(417, 98, 455, ResidentStories.Greetings[index, chapter], body, 74);
+             Label(266, 182, 602, story.Title, title);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModPanel.cs
+@@ -0,0 +1,75 @@
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        int townModIndex, townIssue;
++        string townModNote;
++
++        void OpenTownMods()
++        {
++            if (ModLocked || world.AtQuay || world.TravelOpen || !game.Walking) return;
++            world.Close();
++            SyncPanel();
++            SetAtlas(AtlasPage.TownMods);
++            if (atlas == AtlasPage.TownMods) RefreshTownMods();
++        }
++
++        void RefreshTownMods()
++        {
++            canvas.ClearScenery();
++            townModIndex = townIssue = 0;
++            townModNote = null;
++            var store = canvas.Scenery;
++            if (store == null) return;
++            store.Reload();
++            for (int i = 0; i < store.Packs.Count; ++i)
++                if (store.Packs[i] == store.Active) townModIndex = i;
++        }
++
++        void DrawTownMods()
++        {
++            if (ModLocked) { SetAtlas(AtlasPage.Closed); return; }
++            var store = canvas.Scenery;
++            if (store == null) { Label(32, 32, 820, "无法读取本机布景，正在显示原街景。"); return; }
++            int n = store.Packs.Count;
++            var pack = n == 0 ? null : store.Packs[townModIndex];
++            bool ready = canvas.Sample.Prepare(pack);
++            Label(18, 0, 380, "镇景 Mod   /   本机布景", title);
++            if (n > 1 && Button(428, 0, 124, "上一套")) { townModIndex = (townModIndex+n-1)%n; townModNote = null; return; }
++            if (n > 1 && Button(562, 0, 124, "下一套")) { townModIndex = (townModIndex+1)%n; townModNote = null; return; }
++            if (Button(696, 0, 176, "重新读取")) { RefreshTownMods(); return; }
++            Label(18, 58, 845, pack == null ? "把布景包放进 DnfPixel 的 Mods/Towns 目录，再重新读取。" :
++                (townModIndex+1) + " / " + n + "    预览   ·   " + pack.Name, body);
++            bool lamps = canvas.TownLampVisible(world);
++            for (int i = 0; i < TownModSlot.Count; ++i)
++            {
++                var slot = TownModSlot.At(i);
++                int x = 18 + i*216;
++                canvas.SampleTile(i, new Rect(x, 112, 192, 96), lamps);
++                string tag = pack?.Tiles[i] == null ? " · 原版" : slot.Visible(lamps) ? "" : " · 待点灯";
++                Label(x, 210, 204, slot.Label + tag, small);
++            }
++            Label(18, 250, 846, canvas.SceneryFailed ? "布景纹理加载失败，暂用原街景。" : "当前   /   " + (store.Active?.Name ?? "原街景"), small);
++            if (ready && pack != null && Button(18, 300, 180, "启用这套", pack == store.Active))
++            {
++                if (store.Select(pack, out townModNote)) townModNote = "已启用。灯会挂饰随镇里的花灯一起出现。";
++                return;
++            }
++            if (Button(212, 300, 180, "恢复原街景", store.Active == null))
++            {
++                if (store.Select(null, out townModNote)) townModNote = "已停用布景，保留现有的镇内装饰。";
++                return;
++            }
++            int count = store.Issues.Count;
++            if (count > 0 && Button(664, 300, 208, "查看提示  " + (townIssue+1) + "/" + count))
++            {
++                if (townModNote == null) townIssue = (townIssue + 1) % count;
++                townModNote = null;
++            }
++            Label(18, 356, 850, !ready ? "预览不可用，无法启用此套。" : townModNote ?? (count == 0 ?
++                "预览不会更改街景。移除包后重新读取，即可恢复当前剧情的原貌。" : store.Issues[townIssue]), small, 88);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModStore.cs
+@@ -0,0 +1,156 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Security.Cryptography;
++using DnfPixel.Progression;
++using Obj = System.Collections.Generic.Dictionary<string, object>;
++
++namespace DnfPixel.Adventure
++{
++    internal readonly struct TownModSlot
++    {
++        internal const int Width = 64, Height = 32, Count = 4;
++        internal const string Map = "dc377053f8d7b6ea411cee71d63c0f088bb6420521ff17bfad4376745075f457";
++        internal const string Basis = "43f87b3bf2aa0fac42c989a080f3bade201b83428aa62fe739c08b6f1c9a477b";
++        internal readonly string Key, Label;
++        internal readonly int X, Y;
++        TownModSlot(string key, string label, int x, int y) { Key = key; Label = label; X = x; Y = y; }
++        internal static TownModSlot At(int index) => index switch {
++            0 => new TownModSlot("roof", "青瓦屋顶", 832, 290),
++            1 => new TownModSlot("sign", "西街招牌", 440, 340),
++            2 => new TownModSlot("paving", "广场花砖", 672, 536),
++            3 => new TownModSlot("festival", "灯会挂饰", 350, 505),
++            _ => throw new ArgumentOutOfRangeException(nameof(index))
++        };
++        internal bool Visible(bool lampDrawn) => Key != "festival" || lampDrawn;
++    }
++
++    internal sealed class TownModPack
++    {
++        internal readonly string Id, Name;
++        // Always the same four positions, never coordinates or paths from a pack.
++        internal readonly SkinModPng[] Tiles = new SkinModPng[TownModSlot.Count];
++        internal TownModPack(string id, string name) { Id = id; Name = name; }
++    }
++
++    internal sealed class TownModStore
++    {
++        readonly List<TownModPack> packs = new List<TownModPack>();
++        readonly List<string> issues = new List<string>();
++        readonly string root, path;
++        ResidentModChoice choice;
++        internal IReadOnlyList<TownModPack> Packs => packs;
++        internal IReadOnlyList<string> Issues => issues;
++        internal TownModPack Active { get; private set; }
++
++        internal TownModStore(byte[] townBase, string root = null)
++        {
++            using (var hash = SHA256.Create())
++                if (BitConverter.ToString(hash.ComputeHash(townBase)).Replace("-", "").ToLowerInvariant() != TownModSlot.Map)
++                { issues.Add("此版镇图不匹配，已停用布景包。"); return; }
++            if (root == null)
++            {
++                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
++                if (string.IsNullOrEmpty(local)) { issues.Add("找不到本机用户目录。"); return; }
++                root = Path.Combine(local, "DnfPixel");
++            }
++            this.root = Path.GetFullPath(root);
++            path = Path.Combine(this.root, "Mods", "Towns");
++            Reload();
++        }
++
++        internal void Reload()
++        {
++            if (path == null) return;
++            packs.Clear(); issues.Clear(); Active = null;
++            try { Scan(); }
++            catch (Exception) { packs.Clear(); issues.Add("无法读取布景目录，请检查权限与链接。"); }
++            choice = new ResidentModChoice(Path.Combine(root, "settings"), "town", "镇景", issues);
++            if (choice.Id == "") return;
++            Active = packs.Find(p => p.Id == choice.Id);
++            if (Active == null) issues.Add(choice.Id + " 已失效，暂用原街景。");
++        }
++
++        internal bool Select(TownModPack pack, out string error)
++        {
++            if (choice == null || (pack != null && !packs.Contains(pack)))
++            { error = "布景不可用，请重新读取。"; return false; }
++            if (!choice.TrySave(pack?.Id ?? "", out error)) return false;
++            Active = pack;
++            return true;
++        }
++
++        void Scan()
++        {
++            if (!SkinModFiles.DirectoryPresent(path)) return;
++            var ids = new List<string>();
++            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            var duplicates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (string entry in Directory.EnumerateFileSystemEntries(path))
++            {
++                if (ids.Count == 64) { issues.Add("布景目录超过 64 项，精简后请重新读取。"); return; }
++                var id = Path.GetFileName(entry);
++                if (!seen.Add(id)) duplicates.Add(id);
++                ids.Add(id);
++            }
++            ids.Sort(StringComparer.Ordinal);
++            int budget = 16 << 20;
++            foreach (string id in ids)
++            {
++                if (!SkinModManifest.Id(id) || duplicates.Contains(id)) { issues.Add("布景目录名称重复或无效。"); continue; }
++                try { packs.Add(Load(Path.Combine(path, id), id, ref budget)); }
++                catch (InvalidDataException ex) { issues.Add(id + "：" + ex.Message); }
++                catch (ArgumentException) { issues.Add(id + "：清单不是有效的 UTF-8 JSON。"); }
++                catch (Exception) { issues.Add(id + "：无法读取或验证布景。"); }
++            }
++        }
++
++        static Obj Object(object value, params string[] keys)
++        {
++            if (!(value is Obj obj) || obj.Count != keys.Length || !Array.TrueForAll(keys, obj.ContainsKey))
++                throw new InvalidDataException("字段缺失或不支持。");
++            return obj;
++        }
++
++        static TownModPack Load(string dir, string id, ref int budget)
++        {
++            SkinModFiles.RequireType(dir, true);
++            var files = new HashSet<string>(StringComparer.Ordinal);
++            foreach (string file in Directory.EnumerateFileSystemEntries(dir))
++            {
++                SkinModFiles.RequireType(file, false);
++                if (!files.Add(Path.GetFileName(file)) || files.Count > 5) throw new InvalidDataException("文件过多或重复。");
++            }
++            if (!files.Remove("town.json")) throw new InvalidDataException("缺少 town.json。");
++            var data = SkinModFiles.Read(Path.Combine(dir, "town.json"), 32 << 10);
++            var doc = Object(SaveJson.Parse(SkinModManifest.Json(data)), "schema", "id", "name", "basis", "patches");
++            if (!1L.Equals(doc["schema"]) || !id.Equals(doc["id"]) || !TownModSlot.Basis.Equals(doc["basis"]))
++                throw new InvalidDataException("版本、目录名或镇图不匹配。");
++            if (!(doc["name"] is string name) || !SkinModManifest.Name(name)) throw new InvalidDataException("布景名称无效。");
++            if (!(doc["patches"] is List<object> entries) || entries.Count == 0 || entries.Count > TownModSlot.Count)
++                throw new InvalidDataException("需要一到四组装饰。");
++            var pack = new TownModPack(id, name);
++            foreach (object entry in entries)
++            {
++                var item = Object(entry, "slot", "file");
++                int i = 0;
++                while (i < TownModSlot.Count && !TownModSlot.At(i).Key.Equals(item["slot"])) ++i;
++                if (i == TownModSlot.Count || pack.Tiles[i] != null) throw new InvalidDataException("不支持或重复的装饰位置。");
++                string file = TownModSlot.At(i).Key + ".png";
++                if (!file.Equals(item["file"]) || !files.Remove(file)) throw new InvalidDataException("需要同目录的 " + file + "。");
++                byte[] png = SkinModFiles.Read(Path.Combine(dir, file), Math.Min(1 << 20, budget));
++                budget -= png.Length;
++                var tile = new SkinModPng(png, bytes => {
++                    if (bytes != TownModSlot.Width * TownModSlot.Height * 4) throw new InvalidDataException("装饰必须是 64×32。");
++                });
++                if (tile.Width != TownModSlot.Width || tile.Height != TownModSlot.Height) throw new InvalidDataException("装饰必须是 64×32。");
++                int a = 3;
++                while (a < tile.Rgba.Length && tile.Rgba[a] == 0) a += 4;
++                if (a >= tile.Rgba.Length) throw new InvalidDataException("装饰不能全透明。");
++                pack.Tiles[i] = tile;
++            }
++            if (files.Count != 0) throw new InvalidDataException("含未声明文件。");
++            return pack;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModView.cs
+@@ -0,0 +1,93 @@
++using System;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed class TownModArt : IDisposable
++    {
++        readonly Texture2D[] tiles = new Texture2D[TownModSlot.Count];
++        TownModPack source;
++        internal bool Failed { get; private set; }
++        public void Dispose()
++        {
++            for (int i = 0; i < tiles.Length; ++i)
++            {
++                if (tiles[i]) UnityEngine.Object.Destroy(tiles[i]);
++                tiles[i] = null;
++            }
++            source = null;
++            Failed = false;
++        }
++
++        internal bool Prepare(TownModPack pack)
++        {
++            if (source == pack) return !Failed;
++            Dispose();
++            if (pack == null) return true;
++            try
++            {
++                for (int i = 0; i < tiles.Length; ++i)
++                {
++                    var png = pack.Tiles[i];
++                    if (png == null) continue;
++                    int stride = png.Width * 4;
++                    var upload = new byte[png.Rgba.Length];
++                    for (int y = 0; y < png.Height; ++y)
++                        Buffer.BlockCopy(png.Rgba, y * stride, upload, (png.Height - 1 - y) * stride, stride);
++                    var t = tiles[i] = new Texture2D(png.Width, png.Height, TextureFormat.RGBA32, false);
++                    t.filterMode = FilterMode.Point;
++                    t.wrapMode = TextureWrapMode.Clamp;
++                    t.LoadRawTextureData(upload);
++                    t.Apply(false, true);
++                }
++            }
++            catch (Exception) { Dispose(); Failed = true; }
++            source = pack;
++            return !Failed;
++        }
++
++        internal void Tile(int i, bool lampDrawn, Rect target)
++        {
++            if (tiles[i] && TownModSlot.At(i).Visible(lampDrawn)) GUI.DrawTexture(target, tiles[i]);
++        }
++
++        internal void Draw(TownModPack pack, string mapId, bool lampDrawn, float left, float top, float scale)
++        {
++            if (mapId != "dusk_town" || !Prepare(pack) || pack == null) return;
++            for (int i = 0; i < tiles.Length; ++i)
++            {
++                var p = TownModSlot.At(i);
++                var r = new Rect(left + p.X*scale, top + p.Y*scale, TownModSlot.Width*scale, TownModSlot.Height*scale);
++                if (r.x < 1280 && r.y < 720 && r.xMax > 0 && r.yMax > 0) Tile(i, lampDrawn, r);
++            }
++        }
++    }
++
++    internal sealed partial class TownCanvas
++    {
++        internal TownModStore Scenery { get; private set; }
++        readonly TownModArt townArt = new TownModArt();
++        internal bool SceneryFailed => townArt.Failed;
++        internal readonly TownModArt Sample = new TownModArt();
++
++        internal bool TownLampVisible(WorldDriver world) => FestivalTexture(world.StreetLamps);
++
++        internal void LoadScenery(string localRoot)
++        {
++            try { Scenery = new TownModStore(Bytes("town_base"), localRoot); }
++            catch (Exception) { Debug.LogWarning("本机布景不可用，暂用原街景。"); }
++        }
++
++        internal void ClearScenery() { townArt.Dispose(); Sample.Dispose(); }
++
++        internal void SampleTile(int i, Rect rect, bool lamps)
++        {
++            if (Event.current.type != EventType.Repaint) return;
++            var p = TownModSlot.At(i);
++            var uv = new Rect(p.X/1536f, (864 - p.Y - TownModSlot.Height)/864f,
++                TownModSlot.Width/1536f, TownModSlot.Height/864f);
++            GUI.DrawTextureWithTexCoords(rect, maps[0], uv, true);
++            Sample.Tile(i, lamps, rect);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/GameMirror.cs
+@@ -0,0 +1,69 @@
++using System.IO;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        // The editor's synthetic profiles and local clothes are siblings, not player settings.
++        string LocalClothesRoot => Application.isEditor
++            ? Path.Combine(Path.GetDirectoryName(DataFolder), "local-appearance") : null;
++
++        void OpenFittingRoom()
++        {
++            if (ModLocked || world.Party != null || world.AtQuay || world.TravelOpen) return;
++            world.Close();
++            game.CloseSite();
++            SyncPanel();
++            SetAtlas(AtlasPage.Wardrobe);
++        }
++
++        // Natural skin is saved per character. A local costume belongs to this machine/class.
++        // Never write both stores as a single confirmation.
++        bool tonePage;
++        void DrawMirrorTabs()
++        {
++            void Tab(int x, string text, bool mod, bool tone)
++            {
++                bool selected = modPage == mod && tonePage == tone;
++                if (!Button(x,11,140,text,selected) || selected) return;
++                if (mod != modPage) SwitchModPage(mod);
++                tonePage = tone;
++            }
++            Tab(438,"服装",false,false);
++            Tab(588,"皮肤颜色",false,true);
++            Tab(738,"皮肤 Mod",true,false);
++        }
++
++        void DrawEquippedLook()
++        {
++            var hand = Appearance.Hand;
++            string weapon = hand.State == "empty" ? "空手" : hand.Item == null ? "未识别" :
++                hand.State == "item" ? game.Service.Catalog.Item(hand.Item).name : "图像缺失";
++            Label(26,325,372,"实装武器   /   " + weapon,small,34);
++            Label(26,359,372,WornLabel,small,35);
++            Label(26,394,372,"身上衣装   /   " + (wornMod?.Failed == true ? "原装（包失效）" :
++                wornMod?.Pack.Name ?? "原装"),small,42);
++        }
++    }
++
++    internal sealed partial class WornBook
++    {
++        readonly SkinModView.Tile[] overlays = new SkinModView.Tile[Count];
++
++        // Resolve every clothing layer BEFORE drawing. A late bad sleeve invalidates the
++        // whole overlay, including a body tile that the failing read has just released.
++        internal void PrepareCloth(SkinModView mod)
++        {
++            if (mod != null && !mod.Failed)
++            {
++                overlays[Body] = mod.Get(Source, Body, Id[Body]);
++                overlays[2] = mod.Get(Source, 2, Id[2]);
++                overlays[4] = mod.Get(Source, 4, Id[4]);
++                if (!mod.Failed) return;
++            }
++            overlays[Body] = overlays[2] = overlays[4] = null;
++        }
++        internal SkinModView.Tile ClothLayer(int i) => overlays[i];
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/OptionalMotion.cs
+@@ -0,0 +1,27 @@
++using DnfPixel.Combat;
++
++namespace DnfPixel.Adventure
++{
++    // Only the three append-only P80 sheets are eligible. A lost new effect page
++    // must not disable X, A/S/D, old summons, or the original stride cycle.
++    internal sealed partial class WornBook
++    {
++        internal static bool IsExtension(string path, int page) => path switch
++        {
++            "P4/j50/swordsman/" => page == 1,
++            "P4/j51/battle/" => page == 6,
++            "P4/j52/summoner/" => page == 6,
++            _ => false
++        };
++
++        // Reject the entire new action, even the frames which reuse old layers.
++        // Prepare() then resolves the same hand and tone in the equipped idle.
++        static bool RequiresExtension(string clip, int slot) => clip switch
++        {
++            SwordForms.Arc or SwordForms.Lift => true,
++            "action" => slot >= 376,
++            "stride" => slot >= 2048,
++            _ => false
++        };
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinCloth.cs
+@@ -0,0 +1,151 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Text;
++
++namespace DnfPixel.Adventure
++{
++    // The baker writes ONLY opaque clothing pixels shared by all six tones. Each entry is
++    // an upper-left pixel index (u16) and its unchanged RGB. Transparent means no overlay.
++    internal sealed class SkinCloth
++    {
++        internal sealed class Family
++        {
++            internal int W, H, Start, End;
++        }
++
++        sealed class Sheet
++        {
++            internal string Basis;
++            internal int Size;
++            internal readonly Dictionary<int,Family> Cells = new Dictionary<int,Family>();
++            internal byte[] Pixels;
++
++            internal Sheet(byte[] index)
++            {
++                using var input = new BinaryReader(new MemoryStream(index,false));
++                Basis = Encoding.ASCII.GetString(input.ReadBytes(64));
++                if (Basis.Length != 64 || (index.Length-64)%22 != 0) throw new InvalidDataException();
++                while (input.BaseStream.Position < index.Length)
++                {
++                    var group = new Family();
++                    for (int t=0;t<6;++t) Cells[input.ReadUInt16()] = group;
++                    group.W = input.ReadUInt16(); group.H = input.ReadUInt16();
++                    group.Start = input.ReadInt32();
++                    group.End = checked(group.Start + 5 * input.ReadUInt16());
++                    if (group.Start != Size || group.W < 1 || group.W > 256 || group.H < 1 || group.H > 192 ||
++                        group.End > 8*1024*1024) throw new InvalidDataException();
++                    Size = group.End;
++                }
++            }
++
++            internal void Inflate(byte[] compressed)
++            {
++                using var source = new GZipStream(new MemoryStream(compressed,false),CompressionMode.Decompress);
++                var raw = new byte[Size];
++                for (int n=0;n<raw.Length;)
++                {
++                    int read = source.Read(raw,n,raw.Length-n);
++                    if (read <= 0) throw new InvalidDataException();
++                    n += read;
++                }
++                if (source.ReadByte() != -1) throw new InvalidDataException();
++                Pixels = raw;
++            }
++        }
++
++        readonly Func<string,byte[]> read;
++        readonly Dictionary<string,Sheet> sheets = new Dictionary<string,Sheet>();
++        readonly Queue<Sheet> loaded = new Queue<Sheet>();
++        internal SkinCloth(Func<string,byte[]> read) { this.read = read; }
++
++        Sheet Index(string actor, string atlas)
++        {
++            string name = actor + "-" + atlas;
++            if (!sheets.TryGetValue(name,out var sheet))
++                sheets.Add(name,sheet = new Sheet(read(name+"-index")));
++            return sheet;
++        }
++
++        internal string Validate(SkinModPack pack)
++        {
++            try
++            {
++                var used = new HashSet<Family>();
++                foreach (var patch in pack.Patches)
++                {
++                    var sheet = Index(pack.Actor,patch.Atlas);
++                    if (patch.Basis != sheet.Basis) return "局部图与当前图集版本不符。";
++                    if (!sheet.Cells.TryGetValue(patch.Cell,out var family)) return "局部图未指向衣料。";
++                    if (family.W != patch.Width || family.H != patch.Height) return "局部图尺寸不符。";
++                    if (!used.Add(family)) return "同一衣料的六种肤色只能指定一张局部图。";
++                }
++                return null;
++            }
++            catch (Exception) { return "无法读取衣料索引。"; }
++        }
++
++        internal sealed class Dye
++        {
++            readonly SkinCloth owner;
++            internal readonly SkinModPack Pack;
++            readonly Dictionary<int,int> palette = new Dictionary<int,int>();
++            readonly Dictionary<Family,byte[]> overlays = new Dictionary<Family,byte[]>();
++            readonly Dictionary<string,Sheet> active = new Dictionary<string,Sheet>();
++
++            internal Dye(SkinCloth owner, SkinModPack pack)
++            {
++                this.owner = owner;
++                Pack = pack;
++                foreach (var color in pack.Colors) palette.Add(color.From,color.To);
++                foreach (var patch in pack.Patches)
++                    overlays.Add(owner.Index(pack.Actor,patch.Atlas).Cells[patch.Cell],patch.Rgba);
++            }
++
++            internal Family Find(string atlas, int cell)
++            {
++                if (!active.TryGetValue(atlas,out var sheet))
++                    active.Add(atlas,sheet = owner.Index(Pack.Actor,atlas));
++                return sheet.Cells.TryGetValue(cell,out var family) ? family : null;
++            }
++
++            // A zero-alpha pixel is untouched. All changed texels are fully opaque, so drawing
++            // immediately above the original layer is identical to replacing RGB in that layer.
++            internal byte[] Draw(string atlas, Family family)
++            {
++                overlays.TryGetValue(family,out var patch);
++                if (patch == null && palette.Count == 0) return null;
++                var sheet = active[atlas];
++                if (sheet.Pixels == null)
++                {
++                    sheet.Inflate(owner.read(Pack.Actor+"-"+atlas));
++                    owner.loaded.Enqueue(sheet);
++                    if (owner.loaded.Count > 2) owner.loaded.Dequeue().Pixels = null;
++                }
++                var src = sheet.Pixels;
++                byte[] rgba = null;
++                for (int n=family.Start;n<family.End;n+=5)
++                {
++                    int pixel = src[n] | src[n+1]<<8, p = pixel*4;
++                    int old = src[n+2]<<16 | src[n+3]<<8 | src[n+4];
++                    int rgb;
++                    if (patch != null && patch[p+3] != 0) rgb = patch[p]<<16 | patch[p+1]<<8 | patch[p+2];
++                    else if (!palette.TryGetValue(old,out rgb)) continue;
++                    if (old == rgb) continue;
++                    rgba ??= new byte[family.W*family.H*4];
++                    int dst = ((family.H-1-pixel/family.W)*family.W+pixel%family.W)*4;
++                    rgba[dst] = (byte)(rgb>>16); rgba[dst+1] = (byte)(rgb>>8);
++                    rgba[dst+2] = (byte)rgb; rgba[dst+3] = 255;
++                }
++                return rgba;
++            }
++        }
++
++        internal void Release()
++        {
++            while (loaded.Count > 0) loaded.Dequeue().Pixels = null;
++            sheets.Clear();
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModFiles.cs
+@@ -0,0 +1,108 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Runtime.InteropServices;
++using Microsoft.Win32.SafeHandles;
++
++namespace DnfPixel.Adventure
++{
++    internal static class SkinModFiles
++    {
++        static readonly FileAttributes Forbidden = FileAttributes.ReparsePoint | FileAttributes.Device;
++
++        // Check every existing ancestor, including Mods, Skins and settings. Never enumerate recursively.
++        internal static bool DirectoryPresent(string path)
++        {
++            string root = Path.GetPathRoot(path);
++            if (string.IsNullOrEmpty(root) || root.StartsWith(@"\\", StringComparison.Ordinal) ||
++                new DriveInfo(root).DriveType == DriveType.Network) throw new IOException();
++            string current = root;
++            foreach (string part in path.Substring(root.Length).Split(Path.DirectorySeparatorChar))
++            {
++                if (part.Length == 0) continue;
++                current = Path.Combine(current, part);
++                try { RequireType(current, true); }
++                catch (FileNotFoundException) { return false; }
++                catch (DirectoryNotFoundException) { return false; }
++            }
++            return true;
++        }
++
++        internal static void RequireType(string path, bool directory)
++        {
++            var flags = File.GetAttributes(path);
++            if ((flags & Forbidden) != 0 || ((flags & FileAttributes.Directory) != 0) != directory)
++                throw new InvalidDataException("请仅放入普通文件或目录，不能使用链接。");
++        }
++
++        // NTFS hard links do not set ReparsePoint. Check the opened file on the Windows target.
++        [StructLayout(LayoutKind.Explicit, Size = 52)]
++        struct FileInfoWin { [FieldOffset(40)] internal uint Links; }
++
++        [DllImport("kernel32.dll")]
++        static extern bool GetFileInformationByHandle(SafeFileHandle handle, out FileInfoWin info);
++
++        internal static byte[] Read(string path, int limit)
++        {
++            RequireType(path, false);
++            using (var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
++            {
++                if (Path.DirectorySeparatorChar == '\\' &&
++                    (!GetFileInformationByHandle(f.SafeFileHandle, out var info) || info.Links != 1))
++                    throw new InvalidDataException("无法确认是独立文件，请勿使用硬链接。");
++                if (f.Length > limit) throw new InvalidDataException("文件或总容量超过上限。");
++                var data = new byte[(int)f.Length];
++                for (int done = 0; done < data.Length;)
++                {
++                    int got = f.Read(data, done, data.Length - done);
++                    if (got == 0) throw new EndOfStreamException();
++                    done += got;
++                }
++                if (f.ReadByte() != -1) throw new IOException();
++                return data;
++            }
++        }
++
++        internal sealed class Scan
++        {
++            // A malformed pack must also spend its scan budget, including aborts during inflation.
++            int pngBudget = 16 << 20, rgbaBudget = 32 << 20, images = 256;
++
++            internal SkinModPack Load(string directory, string id)
++            {
++                RequireType(directory, true);
++                var files = new HashSet<string>(StringComparer.Ordinal);
++                var unique = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++                foreach (string path in Directory.EnumerateFileSystemEntries(directory))
++                {
++                    string file = Path.GetFileName(path);
++                    if (files.Count >= SkinModManifest.MaxPatches + 1 || !unique.Add(file))
++                        throw new InvalidDataException("文件过多或文件名重复。");
++                    RequireType(path, false);
++                    files.Add(file);
++                }
++                if (!files.Remove("skin.json")) throw new InvalidDataException("缺少 skin.json。");
++                var loaded = new Dictionary<string, SkinModPng>(StringComparer.Ordinal);
++                int remaining = 4 << 20;
++                var pack = SkinModManifest.Parse(Read(Path.Combine(directory, "skin.json"), 32 << 10), id, file =>
++                {
++                    if (loaded.TryGetValue(file, out var image)) return image;
++                    if (!files.Remove(file)) throw new InvalidDataException("缺少声明的 PNG。");
++                    if (--images < 0) throw new InvalidDataException("全部皮肤最多 256 张 PNG。");
++                    byte[] png = Read(Path.Combine(directory, file), Math.Min(1 << 20, Math.Min(remaining, pngBudget)));
++                    remaining -= png.Length;
++                    pngBudget -= png.Length;
++                    image = new SkinModPng(png, size =>
++                    {
++                        if (size > rgbaBudget) throw new InvalidDataException("全部皮肤解码后超出 32 MiB。");
++                        rgbaBudget -= size;
++                    });
++                    loaded.Add(file, image);
++                    return image;
++                });
++                if (files.Count != 0) throw new InvalidDataException("含未声明或不支持的文件。");
++                return pack;
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModManifest.cs
+@@ -0,0 +1,171 @@
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using System.Text;
++using DnfPixel.Progression;
++using Obj = System.Collections.Generic.Dictionary<string, object>;
++
++namespace DnfPixel.Adventure
++{
++    internal readonly struct SkinModColor
++    {
++        internal readonly int From, To;
++        internal SkinModColor(int from, int to) { From = from; To = to; }
++    }
++
++    internal sealed class SkinModPatch
++    {
++        internal readonly string Atlas, File, Basis;
++        internal readonly int Cell, Width, Height;
++        internal readonly byte[] Rgba; // Top left first, straight alpha. No path lookup at draw time.
++
++        internal SkinModPatch(string atlas, string file, string basis, int cell, SkinModPng image)
++        {
++            Atlas = atlas; File = file; Basis = basis; Cell = cell;
++            Width = image.Width; Height = image.Height; Rgba = image.Rgba;
++        }
++    }
++
++    internal sealed class SkinModPack
++    {
++        internal readonly string Id, Name, Actor;
++        internal readonly SkinModColor[] Colors;
++        internal readonly SkinModPatch[] Patches;
++
++        internal SkinModPack(string id, string name, string actor, SkinModColor[] colors, SkinModPatch[] patches)
++        {
++            Id = id; Name = name; Actor = actor; Colors = colors; Patches = patches;
++        }
++    }
++
++    internal static class SkinModManifest
++    {
++        internal const int MaxPatches = 32;
++        internal static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
++        internal static bool Actor(string actor) => actor == "swordsman" || actor == "summoner";
++
++        // Restrict path components before ever passing a manifest value to Path.Combine.
++        internal static bool Id(string id, bool file = false)
++        {
++            if (string.IsNullOrEmpty(id) || id.Length > 48) return false;
++            for (int i = 0; i < id.Length; ++i)
++            {
++                char c = id[i];
++                if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') ||
++                    (file && c >= 'A' && c <= 'Z') || (i != 0 && (c == '-' || c == '_'))) continue;
++                return false;
++            }
++            string upper = id.ToUpperInvariant();
++            if (upper == "CON" || upper == "NUL" || upper == "PRN" || upper == "AUX") return false;
++            return !(upper.Length == 4 && upper[3] >= '0' && upper[3] <= '9' &&
++                (upper.StartsWith("COM", StringComparison.Ordinal) || upper.StartsWith("LPT", StringComparison.Ordinal)));
++        }
++
++        internal static bool Name(string text)
++        {
++            if (text.Length == 0 || text.Length > 32 || text.Trim() != text || text.Contains("<") || text.Contains(">"))
++                return false;
++            for (int i = 0; i < text.Length; ++i)
++            {
++                var type = CharUnicodeInfo.GetUnicodeCategory(text, i);
++                if (type == UnicodeCategory.Control || type == UnicodeCategory.Format || type == UnicodeCategory.Surrogate ||
++                    type == UnicodeCategory.LineSeparator || type == UnicodeCategory.ParagraphSeparator) return false;
++                if (char.IsHighSurrogate(text[i])) ++i;
++            }
++            return true;
++        }
++
++        static Obj Fields(object item, params string[] allowed)
++        {
++            if (!(item is Obj obj)) throw new InvalidDataException("需要 JSON 对象。");
++            foreach (string key in obj.Keys)
++                if (Array.IndexOf(allowed, key) < 0) throw new InvalidDataException("含不支持的字段。");
++            return obj;
++        }
++
++        static string Text(Obj obj, string key)
++        {
++            if (obj.TryGetValue(key, out object value) && value is string s) return s;
++            throw new InvalidDataException(key + " 必须是字符串。");
++        }
++
++        static int Rgb(Obj obj, string key)
++        {
++            string s = Text(obj, key);
++            if (s.Length == 6 && int.TryParse(s, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int rgb) &&
++                s.IndexOf('\0') < 0) return rgb;
++            throw new InvalidDataException("颜色须为不带 # 的六位 RGB。");
++        }
++
++        static List<object> Items(Obj obj, string key, int max)
++        {
++            if (obj.TryGetValue(key, out object value) && value is List<object> list && list.Count <= max) return list;
++            throw new InvalidDataException(key + " 须为不超过 " + max + " 项的数组。");
++        }
++
++        // SaveJson accepts extra whitespace for historical campaign saves. Mods use JSON whitespace only.
++        internal static string Json(byte[] data)
++        {
++            string text = Utf8.GetString(data);
++            if (text.Length > 0 && text[0] == '\ufeff') text = text.Substring(1);
++            bool quoted = false;
++            for (int i = 0; i < text.Length; ++i)
++            {
++                char c = text[i];
++                if (c == '"') quoted = !quoted;
++                else if (quoted && c == '\\' && ++i < text.Length)
++                {
++                    if (text[i] == 'u')
++                        for (int digit = 0; digit < 4; ++digit)
++                            if (++i >= text.Length || !Uri.IsHexDigit(text[i])) throw new ArgumentException();
++                }
++                else if (quoted ? c < ' ' : char.IsWhiteSpace(c) && " \t\n\r".IndexOf(c) < 0)
++                    throw new ArgumentException();
++            }
++            return text;
++        }
++
++        internal static SkinModPack Parse(byte[] data, string id, Func<string, SkinModPng> load)
++        {
++            var obj = Fields(SaveJson.Parse(Json(data)), "schema", "id", "name", "actor", "colors", "patches");
++            if (!obj.TryGetValue("schema", out object schema) || !1L.Equals(schema))
++                throw new InvalidDataException("仅支持 schema 1。");
++            if (Text(obj, "id") != id || !Id(id)) throw new InvalidDataException("id 必须与目录名一致。");
++            string name = Text(obj, "name"), actor = Text(obj, "actor");
++            if (!Name(name)) throw new InvalidDataException("名称不合法或超过 32 个字符。");
++            if (!Actor(actor)) throw new InvalidDataException("不支持该职业。");
++
++            var colors = new List<SkinModColor>();
++            var used = new HashSet<int>();
++            foreach (object item in Items(obj, "colors", 64))
++            {
++                var pair = Fields(item, "from", "to");
++                int from = Rgb(pair, "from");
++                if (!used.Add(from)) throw new InvalidDataException("重复的源颜色。");
++                colors.Add(new SkinModColor(from, Rgb(pair, "to")));
++            }
++            var patches = new List<SkinModPatch>();
++            var cells = new HashSet<(string, int)>();
++            var entries = obj.ContainsKey("patches") ? Items(obj, "patches", MaxPatches) : new List<object>();
++            foreach (object item in entries)
++            {
++                var patch = Fields(item, "atlas", "cell", "file", "basis");
++                string atlas = Text(patch, "atlas"), file = Text(patch, "file"), basis = Text(patch, "basis");
++                if (basis.Length != 64) throw new InvalidDataException("需提供图集的 basis 摘要。");
++                foreach (char c in basis)
++                    if ("0123456789abcdef".IndexOf(c) < 0) throw new InvalidDataException("basis 必须用小写十六进制。");
++                if (atlas != "idle" && atlas != "move" &&
++                    !(actor == "swordsman" ? atlas == "town" || atlas == "battle" : atlas == "action"))
++                    throw new InvalidDataException("图集与职业不匹配。");
++                if (!patch.TryGetValue("cell", out object cell) || !(cell is long n) || n < 1 || n > 8192 ||
++                    !cells.Add((atlas, (int)n))) throw new InvalidDataException("格号无效或重复。");
++                if (!file.EndsWith(".png", StringComparison.Ordinal) || !Id(file.Substring(0, file.Length - 4), true))
++                    throw new InvalidDataException("仅允许同目录内的 .png 文件名。");
++                patches.Add(new SkinModPatch(atlas, file, basis, (int)n, load(file)));
++            }
++            if (colors.Count + patches.Count == 0) throw new InvalidDataException("至少需要一组换色或补丁。");
++            return new SkinModPack(id, name, actor, colors.ToArray(), patches.ToArray());
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModPanel.cs
+@@ -0,0 +1,126 @@
++using System;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        readonly SkinCloth skinCloth = new SkinCloth(SkinModView.Read);
++        SkinModStore skinMods;
++        SkinModView wornMod, draftMod;
++        bool modPage;
++        bool ModLocked => wardrobeSeat != RosterId || game.InRoom || game.Pending || game.Trail.Active ||
++            world.FerryMenu || world.FerryAway || world.Departing || world.Party != null;
++
++        void ReleaseSkinMods()
++        {
++            CancelMod();
++            wornMod?.Dispose();
++            wornMod = draftMod = null;
++            skinMods = null;
++            skinCloth.Release();
++        }
++
++        // Explicit rescan: files, settings and texture ownership are replaced together. No
++        // polling inside a room or while painting. Missing packs fall back to the stock look.
++        void LoadSkinMods()
++        {
++            ReleaseSkinMods();
++            try
++            {
++                skinMods = new SkinModStore(LocalClothesRoot,validate:skinCloth.Validate);
++                var pack = skinMods.Selected(game.P.classId);
++                if (pack != null) wornMod = draftMod = new SkinModView(skinCloth,pack);
++                wardrobeNotice = skinMods.Issues.Count > 0 ? skinMods.Issues[0] : wardrobeNotice;
++            }
++            catch (Exception)
++            {
++                ReleaseSkinMods();
++                wardrobeNotice = "本机皮肤读取失败，已恢复原装。";
++            }
++        }
++
++        void SwitchModPage(bool open)
++        {
++            CancelMod();
++            TryWardrobe(wardrobeWorn);
++            modPage = open;
++        }
++
++        void CancelMod()
++        {
++            if (draftMod != wornMod) draftMod?.Dispose();
++            draftMod = wornMod;
++            if (wornMod == null) skinCloth.Release();
++            previewReady = false;
++        }
++
++        void TryMod(SkinModPack pack)
++        {
++            if (ModLocked || (pack != null && pack.Actor != game.P.classId)) return;
++            CancelMod();
++            if (pack != wornMod?.Pack) draftMod = pack == null ? null : new SkinModView(skinCloth,pack);
++            wardrobeNotice = null;
++        }
++
++        void WearMod()
++        {
++            if (ModLocked || !modPage || !previewReady || skinMods == null || draftMod?.Failed == true) return;
++            if (!skinMods.TrySelect(game.P.classId,draftMod?.Pack.Id ?? "",out var error))
++            {
++                CancelMod();
++                wardrobeNotice = error;
++                return;
++            }
++            if (wornMod != draftMod) wornMod?.Dispose();
++            wornMod = draftMod;
++            if (wornMod == null) skinCloth.Release();
++            wardrobeNotice = wornMod == null ? "已卸下皮肤 Mod。" : "已为本机当前职业穿戴。";
++        }
++
++        void DrawSkinMods()
++        {
++            bool previous = GUI.enabled;
++            try
++            {
++                GUI.enabled = previous && !ModLocked;
++                var choices = skinMods?.ForActor(game.P.classId);
++                int count = choices?.Count ?? 0, current = 0;
++                for (int i=0;i<count;++i) if (choices[i] == draftMod?.Pack) current = i+1;
++                Label(438,68,440,"已穿戴："+(wornMod?.Failed == true ? "原装（包失效）" : wornMod?.Pack.Name ?? "原装"),small,56);
++                void Select(int step)
++                {
++                    int next = (current+step+count+1) % (count+1);
++                    TryMod(next == 0 ? null : choices[next-1]);
++                }
++                if (Button(438,129,62,"◀")) Select(-1);
++                Label(514,121,290,draftMod?.Pack.Name ?? "原装 · 不使用 Mod",small,74);
++                if (Button(816,129,62,"▶")) Select(1);
++                Label(438,192,440,count == 0 ? "此职业尚未安装皮肤，放入后刷新。" :
++                    $"试穿 {current}/{count}   ·   仅本机同职业生效",small,42);
++                if (Button(438,238,138,"试穿原装")) TryMod(null);
++                if (Button(588,238,138,"打开目录") && !ModLocked && skinMods != null)
++                {
++                    if (skinMods.TryCreateModsFolder(out var message))
++                    {
++                        try { Application.OpenURL(new Uri(skinMods.ModsPath).AbsoluteUri); }
++                        catch (Exception) { message = "无法打开目录，请检查本机文件设置。"; }
++                    }
++                    wardrobeNotice = message;
++                }
++                if (Button(738,238,140,"刷新列表") && !ModLocked)
++                {
++                    wardrobeNotice = null;
++                    LoadSkinMods();
++                }
++                string hint = skinMods != null && skinMods.Issues.Count > 0 ? skinMods.Issues[0] :
++                    draftMod != wornMod ? "试穿中，切换分栏或退出将取消试穿。" : "选好皮肤后确认穿戴，原有肤色不变。";
++                Label(438,290,440,ModLocked ? "战斗与出行期间不能更换皮肤。" : wardrobeNotice ?? hint,small,70);
++                if (Button(438,366,214,"取消试穿")) { CancelMod(); wardrobeNotice = null; }
++                GUI.enabled = GUI.enabled && previewReady && skinMods != null;
++                if (Button(664,366,214,draftMod == null ? "确认卸下" : "确认穿戴",true)) WearMod();
++            }
++            finally { GUI.enabled = previous; }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModPng.cs
+@@ -0,0 +1,126 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Text;
++
++namespace DnfPixel.Adventure
++{
++    // Only non-interlaced RGBA8. No native image loader, color conversion or metadata decompression.
++    internal sealed class SkinModPng
++    {
++        internal readonly int Width, Height;
++        internal readonly byte[] Rgba;
++        static readonly byte[] Magic = { 137, 80, 78, 71, 13, 10, 26, 10 };
++        static readonly Dictionary<string, int> Metadata = new Dictionary<string, int>
++        {
++            ["sRGB"] = 1, ["gAMA"] = 4, ["cHRM"] = 32, ["pHYs"] = 9,
++            ["sBIT"] = 4, ["bKGD"] = 6, ["tIME"] = 7
++        };
++        static readonly uint[] CrcTable = MakeTable();
++
++        static uint[] MakeTable()
++        {
++            var table = new uint[256];
++            for (uint i = 0; i < table.Length; ++i)
++            {
++                uint v = i;
++                for (int b = 0; b < 8; ++b) v = (v >> 1) ^ ((v & 1) == 1 ? 0xedb88320u : 0u);
++                table[i] = v;
++            }
++            return table;
++        }
++
++        static uint U32(byte[] data, int i) => ((uint)data[i] << 24) | ((uint)data[i + 1] << 16) |
++            ((uint)data[i + 2] << 8) | data[i + 3];
++
++        static void Require(bool ok)
++        {
++            if (!ok) throw new InvalidDataException("PNG 损坏或不支持，请导出非交错 RGBA8。");
++        }
++
++        internal SkinModPng(byte[] png, Action<int> reserve)
++        {
++            Require(png.Length >= 45);
++            for (int i = 0; i < Magic.Length; ++i) Require(png[i] == Magic[i]);
++            int at = Magic.Length, count = 0, compressed = 0;
++            var seen = new HashSet<string>();
++            while (true)
++            {
++                Require(++count <= 256 && at <= png.Length - 12 && U32(png, at) <= png.Length - at - 12);
++                int n = (int)U32(png, at), start = at + 8;
++                string chunk = Encoding.ASCII.GetString(png, at + 4, 4);
++                uint crc = uint.MaxValue;
++                for (int i = at + 4; i < start + n; ++i) crc = CrcTable[(crc ^ png[i]) & 255] ^ (crc >> 8);
++                Require(~crc == U32(png, start + n));
++                at = start + n + 4;
++                if (count == 1)
++                {
++                    Require(chunk == "IHDR" && n == 13);
++                    uint w = U32(png, start), h = U32(png, start + 4);
++                    Require(w > 0 && w <= 256 && h > 0 && h <= 192 && png[start + 8] == 8 &&
++                        png[start + 9] == 6 && png[start + 10] == 0 && png[start + 11] == 0 && png[start + 12] == 0);
++                    Width = (int)w; Height = (int)h;
++                    reserve(Width * Height * 4);
++                }
++                else if (chunk == "IDAT")
++                {
++                    // This private input buffer needn't survive decoding. Join IDATs in place.
++                    Buffer.BlockCopy(png, start, png, compressed, n);
++                    compressed += n;
++                }
++                else if (chunk == "IEND")
++                {
++                    Require(n == 0 && at == png.Length && compressed >= 8);
++                    break;
++                }
++                else Require(compressed == 0 && Metadata.TryGetValue(chunk, out int length) && length == n && seen.Add(chunk));
++            }
++            Rgba = Decode(png, compressed, Width * 4, Height);
++        }
++
++        static int Paeth(int a, int b, int c)
++        {
++            int da = Math.Abs(b - c), db = Math.Abs(a - c), dc = Math.Abs(a + b - 2 * c);
++            return da <= db && da <= dc ? a : db <= dc ? b : c;
++        }
++
++        static byte[] Decode(byte[] data, int size, int stride, int height)
++        {
++            Require((data[0] & 15) == 8 && data[0] <= 120 && (data[1] & 32) == 0 &&
++                (data[0] * 256 + data[1]) % 31 == 0);
++            var row = new byte[stride + 1];
++            var pixels = new byte[stride * height];
++            uint a = 1, b = 0;
++            using (var source = new MemoryStream(data, 2, size - 6, false))
++            using (var deflate = new DeflateStream(source, CompressionMode.Decompress))
++            {
++                int outAt = 0;
++                for (int y = 0; y < height; ++y)
++                {
++                    int read = 0;
++                    while (read < row.Length)
++                    {
++                        int got = deflate.Read(row, read, row.Length - read);
++                        Require(got > 0);
++                        read += got;
++                    }
++                    foreach (byte v in row) { a = (a + v) % 65521; b = (b + a) % 65521; }
++                    Require(row[0] <= 4);
++                    for (int x = 0; x < stride; ++x, ++outAt)
++                    {
++                        int left = x >= 4 ? pixels[outAt - 4] : 0;
++                        int up = y > 0 ? pixels[outAt - stride] : 0;
++                        int diagonal = y > 0 && x >= 4 ? pixels[outAt - stride - 4] : 0;
++                        int predict = row[0] == 0 ? 0 : row[0] == 1 ? left : row[0] == 2 ? up :
++                            row[0] == 3 ? (left + up) / 2 : Paeth(left, up, diagonal);
++                        pixels[outAt] = unchecked((byte)(row[x + 1] + predict));
++                    }
++                }
++                Require(deflate.ReadByte() < 0 && source.Position == source.Length);
++            }
++            Require((b << 16 | a) == U32(data, size - 4));
++            return pixels;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModStore.cs
+@@ -0,0 +1,222 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Security.Cryptography;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed class SkinModStore
++    {
++        readonly List<string> issues = new List<string>();
++        readonly List<SkinModPack> swordsman = new List<SkinModPack>(), summoner = new List<SkinModPack>();
++        readonly Func<SkinModPack, string> validate;
++        readonly string settings, path;
++        string swordId, summonId;
++        byte[] observed;
++        bool writable, damaged;
++        internal string ModsPath { get; }
++        internal IReadOnlyList<string> Issues => issues;
++
++        internal SkinModStore(string dataRoot = null, Func<SkinModPack, string> validate = null)
++        {
++            this.validate = validate;
++            if (dataRoot == null)
++            {
++                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
++                if (string.IsNullOrEmpty(local)) { issues.Add("无法定位本机用户目录。"); return; }
++                dataRoot = Path.Combine(local, "DnfPixel");
++            }
++            string root = Path.GetFullPath(dataRoot);
++            ModsPath = Path.Combine(root, "Mods", "Skins");
++            settings = Path.Combine(root, "settings");
++            path = Path.Combine(settings, "skins.json");
++            Reload();
++        }
++
++        internal IReadOnlyList<SkinModPack> ForActor(string actor)
++        {
++            if (actor == "swordsman") return swordsman;
++            if (actor == "summoner") return summoner;
++            return Array.Empty<SkinModPack>();
++        }
++
++        SkinModPack Find(string actor, string id)
++        {
++            if (!string.IsNullOrEmpty(id))
++                foreach (var pack in ForActor(actor)) if (pack.Id == id) return pack;
++            return null;
++        }
++
++        internal SkinModPack Selected(string actor) => Find(actor, actor == "swordsman" ? swordId : summonId);
++
++        internal bool TryCreateModsFolder(out string error)
++        {
++            try
++            {
++                if (!SkinModFiles.DirectoryPresent(ModsPath)) Directory.CreateDirectory(ModsPath);
++                if (!SkinModFiles.DirectoryPresent(ModsPath)) throw new IOException();
++                error = null;
++                return true;
++            }
++            catch (Exception) { error = "无法打开皮肤目录，请检查权限与链接。"; return false; }
++        }
++
++        internal void Reload()
++        {
++            if (ModsPath == null) return;
++            issues.Clear();
++            swordsman.Clear(); summoner.Clear();
++            try { Scan(); }
++            catch (Exception) { issues.Add("皮肤目录无法读取，请检查权限与链接。"); }
++            ReadSettings();
++            if (swordId != "" && Selected("swordsman") == null) issues.Add("剑士皮肤已失效，暂用原装。");
++            if (summonId != "" && Selected("summoner") == null) issues.Add("召唤师皮肤已失效，暂用原装。");
++        }
++
++        void Scan()
++        {
++            if (!SkinModFiles.DirectoryPresent(ModsPath)) return;
++            var names = new List<string>();
++            var unique = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            var duplicates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (string dir in Directory.EnumerateFileSystemEntries(ModsPath))
++            {
++                if (names.Count == 64) { issues.Add("皮肤目录超过 64 项，精简后请刷新。"); return; }
++                string id = Path.GetFileName(dir);
++                names.Add(id);
++                if (!unique.Add(id)) duplicates.Add(id);
++            }
++            names.Sort(StringComparer.Ordinal);
++            var scan = new SkinModFiles.Scan();
++            foreach (string id in names)
++            {
++                if (!SkinModManifest.Id(id)) { issues.Add("发现无效皮肤目录名。"); continue; }
++                if (duplicates.Contains(id)) { issues.Add(id + "：重复标识。"); continue; }
++                try
++                {
++                    var pack = scan.Load(Path.Combine(ModsPath, id), id);
++                    string reason = validate?.Invoke(pack);
++                    if (!string.IsNullOrEmpty(reason)) { issues.Add(id + "：" + reason); continue; }
++                    (pack.Actor == "swordsman" ? swordsman : summoner).Add(pack);
++                }
++                catch (InvalidDataException ex) { issues.Add(id + "：" + ex.Message); }
++                catch (ArgumentException) { issues.Add(id + "：清单不是有效的 UTF-8 JSON。"); }
++                catch (Exception) { issues.Add(id + "：无法读取或验证该皮肤。"); }
++            }
++        }
++
++        static byte[] Encode(string sword, string summon)
++        {
++            // IDs use a strict ASCII alphabet, no quoting or escaping necessary.
++            string fields = "{\"schema\":1,\"swordsman\":\"" + sword + "\",\"summoner\":\"" + summon + "\"";
++            using (var hash = SHA256.Create())
++            {
++                string digest = Convert.ToBase64String(hash.ComputeHash(SkinModManifest.Utf8.GetBytes(fields)));
++                return SkinModManifest.Utf8.GetBytes(fields + ",\"checksum\":\"" + digest + "\"}");
++            }
++        }
++
++        static bool Same(byte[] a, byte[] b)
++        {
++            if (a == null || b == null) return a == b;
++            if (a.Length != b.Length) return false;
++            for (int i = 0; i < a.Length; ++i) if (a[i] != b[i]) return false;
++            return true;
++        }
++
++        static byte[] Read(string file)
++        {
++            try { return SkinModFiles.Read(file, 1024); }
++            catch (FileNotFoundException) { return null; }
++        }
++
++        static bool Decode(byte[] data, out string sword, out string summon)
++        {
++            sword = summon = "";
++            if (data == null) return false;
++            try
++            {
++                var obj = SaveJson.Parse(SkinModManifest.Utf8.GetString(data)) as Dictionary<string, object>;
++                if (obj == null || !obj.TryGetValue("schema", out object schema)) return false;
++                if (!1L.Equals(schema)) throw new NotSupportedException(); // Never replace a newer client’s record.
++                if (!obj.TryGetValue("swordsman", out object s) || !(s is string a) ||
++                    !obj.TryGetValue("summoner", out object m) || !(m is string b) ||
++                    (a != "" && !SkinModManifest.Id(a)) || (b != "" && !SkinModManifest.Id(b)) ||
++                    !Same(data, Encode(a, b))) return false;
++                sword = a; summon = b;
++                return true;
++            }
++            catch (ArgumentException) { return false; }
++        }
++
++        void ReadSettings()
++        {
++            observed = null; writable = damaged = false;
++            swordId = summonId = "";
++            try
++            {
++                if (!SkinModFiles.DirectoryPresent(settings)) { writable = true; return; }
++                observed = Read(path);
++                if (!Decode(observed, out swordId, out summonId))
++                {
++                    damaged = observed != null;
++                    byte[] backup = Read(path + ".bak");
++                    if (Decode(backup, out swordId, out summonId)) issues.Add("已从备份恢复皮肤选择。");
++                    else if (damaged || backup != null) issues.Add("皮肤选择记录损坏，暂用原装。");
++                }
++                writable = true;
++            }
++            catch (Exception) { issues.Add("皮肤选择版本不兼容或不可读，暂用原装并停用保存。"); }
++        }
++
++        internal bool TrySelect(string actor, string id, out string error)
++        {
++            if (id == null) id = "";
++            if (!SkinModManifest.Actor(actor) || (id != "" && Find(actor, id) == null))
++            { error = "当前职业无法使用该皮肤，请刷新。"; return false; }
++            if (!writable) { error = "皮肤选择记录只读，请刷新。"; return false; }
++            string sword = actor == "swordsman" ? id : swordId;
++            string summon = actor == "summoner" ? id : summonId;
++            try
++            {
++                if (!SkinModFiles.DirectoryPresent(settings)) Directory.CreateDirectory(settings);
++                if (!SkinModFiles.DirectoryPresent(settings)) throw new IOException();
++                using (new FileStream(path + ".writer", FileMode.CreateNew, FileAccess.Write, FileShare.None,
++                    1, FileOptions.DeleteOnClose))
++                {
++                    if (!Same(Read(path), observed))
++                    { error = "其他窗口已修改皮肤选择，请刷新。"; return false; }
++                    byte[] data = Encode(sword, summon);
++                    string temp = path + ".tmp." + Guid.NewGuid().ToString("N");
++                    bool created = false;
++                    try
++                    {
++                        using (var f = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++                        {
++                            created = true;
++                            f.Write(data, 0, data.Length);
++                            f.Flush(true);
++                        }
++                        var check = Read(temp);
++                        if (!Same(check, data) || !Decode(check, out _, out _)) throw new IOException();
++                        if (observed == null) File.Move(temp, path);
++                        else
++                        {
++                            string backup = damaged ? path + ".invalid." + Guid.NewGuid().ToString("N") : path + ".bak";
++                            Read(backup); // Refuse a linked backup target, too.
++                            File.Replace(temp, path, backup);
++                        }
++                        created = false;
++                        observed = data; damaged = false;
++                        swordId = sword; summonId = summon;
++                    }
++                    finally { if (created) try { File.Delete(temp); } catch (Exception) { } }
++                }
++                error = null;
++                return true;
++            }
++            catch (Exception) { error = "皮肤选择未保存，请检查目录权限后刷新。"; return false; }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModView.cs
+@@ -0,0 +1,93 @@
++using System;
++using System.Collections.Generic;
++using UnityEngine;
++using Object = UnityEngine.Object;
++
++namespace DnfPixel.Adventure
++{
++    // A selection owns its generated sprites. Shared resource atlases are never read back,
++    // edited, cloned or unloaded. The tiny cloth data assets have no other consumers.
++    internal sealed class SkinModView : IDisposable
++    {
++        internal static byte[] Read(string name)
++        {
++            var file = Resources.Load<TextAsset>("P4/cloth-" + name);
++            if (!file) throw new InvalidOperationException();
++            try { return file.bytes; }
++            finally { Resources.UnloadAsset(file); }
++        }
++
++        internal sealed class Tile
++        {
++            internal Texture2D Texture;
++            internal Sprite Sprite;
++            internal void Destroy()
++            {
++                if (Sprite) Object.Destroy(Sprite);
++                if (Texture) Object.Destroy(Texture);
++            }
++        }
++
++        readonly Dictionary<SkinCloth.Family,(Tile tile, LinkedListNode<SkinCloth.Family> node)> cache = new();
++        readonly LinkedList<SkinCloth.Family> order = new();
++        SkinCloth.Dye dye;
++        internal SkinModPack Pack => dye?.Pack;
++        internal bool Failed { get; private set; }
++
++        internal SkinModView(SkinCloth cloth, SkinModPack pack) { dye = new SkinCloth.Dye(cloth,pack); }
++
++        internal Tile Get(WardrobeMirror.Atlas atlas, int layer, int id)
++        {
++            if (dye == null || Failed || atlas.actor != Pack.Actor || id < 1 || atlas.Cloth == null ||
++                (layer != WornBook.Body && layer != 2 && layer != 4)) return null;
++            Tile tile = null;
++            try
++            {
++                var family = dye.Find(atlas.Cloth,id);
++                if (family == null) return null;
++                var cell = atlas.cells[id-1];
++                if (cell.w != family.W || cell.h != family.H) throw new InvalidOperationException();
++                // A stride frame can reuse the oldest leg and introduce a new coat. Keep the
++                // leg alive until this pose has finished drawing on both render paths.
++                if (cache.TryGetValue(family,out var entry))
++                {
++                    order.Remove(entry.node); order.AddLast(entry.node);
++                    return entry.tile;
++                }
++                var pixels = dye.Draw(atlas.Cloth,family);
++                if (pixels != null)
++                {
++                    tile = new Tile();
++                    tile.Texture = new Texture2D(cell.w,cell.h,TextureFormat.RGBA32,false);
++                    tile.Texture.filterMode = FilterMode.Point;
++                    tile.Texture.wrapMode = TextureWrapMode.Clamp;
++                    tile.Texture.LoadRawTextureData(pixels);
++                    tile.Texture.Apply(false,true);
++                    tile.Sprite = Sprite.Create(tile.Texture,new Rect(0,0,cell.w,cell.h),Vector2.zero,32,0,SpriteMeshType.FullRect);
++                    if (!tile.Sprite) throw new InvalidOperationException();
++                }
++                if (order.Count >= 64)
++                {
++                    var first = order.First.Value;
++                    order.RemoveFirst(); cache[first].tile?.Destroy(); cache.Remove(first);
++                }
++                cache.Add(family,(tile,order.AddLast(family)));
++                return tile;
++            }
++            catch (Exception)
++            {
++                tile?.Destroy(); Failed = true;
++                Clear();
++                return null;
++            }
++        }
++
++        void Clear()
++        {
++            foreach (var entry in cache.Values) entry.tile?.Destroy();
++            cache.Clear(); order.Clear();
++        }
++
++        public void Dispose() { Clear(); dye = null; }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
+@@ -35,21 +35,18 @@
+                 wardrobeNotice = "服装资源不可用，暂用原装原色。";
+             }
+             wardrobeDraft = wardrobeWorn;
++            LoadSkinMods();
+         }
+ 
+         // Called even when leaving and returning in the same frame. Never derive session state from time.
+         void CloseWardrobe()
+         {
++            CancelMod();
++            modPage = tonePage = false;
+             if (mirror != null) wardrobeNotice = null;
+             wardrobeDraft = wardrobeWorn;
+             mirror = null;
+             previewReady = false;
+-        }
+-
+-        void SwitchWardrobeSleeve()
+-        {
+-            if (!IsSwordLook) { SetAtlas(AtlasPage.Wardrobe); return; }
+-            WearWardrobe(wardrobeWorn.WithSleeve(1 - wardrobeWorn.Sleeve));
+         }
+ 
+         void WearWardrobe(WardrobeLook candidate)
+@@ -108,8 +105,10 @@
+                 if (Event.current.type == EventType.Repaint)
+                 {
+                     mirror.Advance(Time.frameCount, Time.unscaledDeltaTime * 1000.0);
++                    mirror.Mod = draftMod;
+                     mirror.Draw(new Rect(80,61,256,192), wardrobeDraft, MirrorWeapon());
+-                    previewReady = true;
++                    previewReady = draftMod?.Failed != true || !modPage;
++                    if (draftMod?.Failed == true) wardrobeNotice = draftMod.Pack.Name + " 图像不可用，已显示原装。";
+                 }
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+                 if (Button(260,9,136,mirror.Lab ? "返回试穿" : "动作检查")) mirror.ToggleLab();
+@@ -120,7 +119,7 @@
+                     if (Button(26,279,118,"向左转")) mirror.Rotate(-1);
+                     Label(181,284,80,WardrobeMirror.Views[mirror.View],body);
+                     if (Button(272,279,118,"向右转")) mirror.Rotate(1);
+-                    Label(26,359,360,WornLabel,small);
++                    DrawEquippedLook();
+                 }
+             }
+             catch (Exception)
+@@ -135,23 +134,31 @@
+         void DrawWardrobeOptions()
+         {
+             Panel(422,5,472,436);
+-            Label(438,11,440,"衣橱   /   " + RosterName,RosterName.Length > 9 ? body : title);
+-            if (IsSwordLook)
++            DrawMirrorTabs();
++            if (modPage) { DrawSkinMods(); return; }
++            if (!tonePage)
+             {
+-                if (Button(438,68,214,"行旅束袖", wardrobeDraft.Sleeve == 0)) TryWardrobe(wardrobeDraft.WithSleeve(0));
+-                if (Button(664,68,214,"霜蓝阔袖", wardrobeDraft.Sleeve == 1)) TryWardrobe(wardrobeDraft.WithSleeve(1));
++                if (IsSwordLook)
++                {
++                    if (Button(438,68,214,"行旅束袖", wardrobeDraft.Sleeve == 0)) TryWardrobe(wardrobeDraft.WithSleeve(0));
++                    if (Button(664,68,214,"霜蓝阔袖", wardrobeDraft.Sleeve == 1)) TryWardrobe(wardrobeDraft.WithSleeve(1));
++                }
++                else Label(438,72,440,"星钥裙装   ·   手杖跟随装备",body);
++                Label(438,143,440,"从「皮肤 Mod」选择本机衣装，或切到「皮肤颜色」调整肤色。",small,90);
+             }
+-            else Label(438,72,440,"星钥裙装   ·   手杖跟随装备",body);
+-            Label(438,125,440,"皮肤颜色",body);
+-            for (int i = 0; i < WardrobeLook.Ids.Length; ++i)
++            else
+             {
+-                int x = 438 + i % 3 * 150, y = 172 + i / 3 * 58;
+-                if (Button(x,y,140,"   " + WardrobeLook.Names[i],wardrobeDraft.Tone == i))
+-                    TryWardrobe(wardrobeDraft.WithTone(i));
+-                var old = GUI.color;
+-                GUI.color = i == 0 && !IsSwordLook ? new Color32(255,226,184,255) : SkinSwatches[i];
+-                GUI.DrawTexture(new Rect(x+17,y+15,20,20),Texture2D.whiteTexture);
+-                GUI.color = old;
++                Label(438,80,440,"仅调整当前角色的肤色，衣装与武器不变。",small,64);
++                for (int i = 0; i < WardrobeLook.Ids.Length; ++i)
++                {
++                    int x = 438 + i % 3 * 150, y = 172 + i / 3 * 58;
++                    if (Button(x,y,140,"   " + WardrobeLook.Names[i],wardrobeDraft.Tone == i))
++                        TryWardrobe(wardrobeDraft.WithTone(i));
++                    var old = GUI.color;
++                    GUI.color = i == 0 && !IsSwordLook ? new Color32(255,226,184,255) : SkinSwatches[i];
++                    GUI.DrawTexture(new Rect(x+17,y+15,20,20),Texture2D.whiteTexture);
++                    GUI.color = old;
++                }
+             }
+             bool dirty = wardrobeWorn.Tone != wardrobeDraft.Tone || wardrobeWorn.Bits != wardrobeDraft.Bits;
+             Label(438,289,440,wardrobeNotice ?? (dirty ? "试穿中，离开衣橱将取消本次改动。" : "外观仅对当前角色生效，不改变装备属性。"),small,67);
+@@ -159,7 +166,7 @@
+             bool enabled = GUI.enabled;
+             try
+             {
+-                GUI.enabled = enabled && previewReady;
++                GUI.enabled = enabled && previewReady && !ModLocked;
+                 if (Button(664,366,214,"确认穿戴",true) && previewReady) WearWardrobe(wardrobeDraft);
+             }
+             finally { GUI.enabled = enabled; }
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
+@@ -117,7 +117,7 @@
+                 GUI.DrawTextureWithTexCoords(dst, raw, uv, true);
+             }
+             else if (occlusion == 2) atlas.Paint(rect, f.weapon[Array.IndexOf(atlas.weapons, visual)], flip);
+-            else atlas.Draw(rect, f, look, occlusion == 1 ? "none" : visual, flip);
++            else atlas.Draw(rect, f, look, occlusion == 1 ? "none" : visual, flip,Mod);
+ 
+             if (!grip) return;
+             void Cross(int[] point, Color color)
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
+@@ -38,6 +38,8 @@
+             public Page[] pages;
+             public Cell[] cells;
+             public Clip[] clips;
++            [NonSerialized] internal string Cloth;
++            [NonSerialized] internal bool MissingExtension;
+ 
+             internal static Atlas Load(string path, string actor)
+             {
+@@ -46,6 +48,9 @@
+                 var a = JsonUtility.FromJson<Atlas>(raw.text);
+                 if (a == null || a.actor != actor || a.clips.Length == 0 ||
+                     a.tones.Length != WardrobeLook.Ids.Length) throw new InvalidOperationException();
++                a.Cloth = path == "P4/j56/"+actor+"/" ? "idle" : path == "P4/j50/"+actor+"/" ? "move" :
++                    path == "P4/j51/town/" ? "town" : path == "P4/j51/battle/" ? "battle" :
++                    path == "P4/j52/summoner/" ? "action" : path == "P4/j56/lab/summoner/" ? "move" : null;
+                 for (int i = 0; i < a.tones.Length; ++i)
+                     if (a.tones[i] != WardrobeLook.Ids[i]) throw new InvalidOperationException();
+                 for (int i = 0; i < a.pages.Length; ++i)
+@@ -53,13 +58,17 @@
+                     Page p = a.pages[i];
+                     p.texture = Resources.Load<Texture2D>(path + "page" + i);
+                     if (!p.texture || p.texture.width != p.w || p.texture.height != p.h)
+-                        throw new InvalidOperationException();
++                    {
++                        if (!WornBook.IsExtension(path,i)) throw new InvalidOperationException();
++                        p.texture = null;
++                        a.MissingExtension = true;
++                    }
+                 }
+                 return a;
+             }
+ 
+             // All cell offsets refer to the original untrimmed frame with a planted foot at (128,180).
+-            internal void Paint(Rect rect, int id, bool flip)
++            internal void Paint(Rect rect, int id, bool flip, SkinModView.Tile tile = null)
+             {
+                 if (id == -1) return;
+                 var c = cells[id - 1];
+@@ -70,20 +79,23 @@
+                 var uv = new Rect((c.x + (flip ? c.w : 0)) / (float)p.w, c.y / (float)p.h,
+                     (flip ? -c.w : c.w) / (float)p.w, c.h / (float)p.h);
+                 GUI.DrawTextureWithTexCoords(dst, p.texture, uv, true);
++                if (tile != null) GUI.DrawTextureWithTexCoords(dst,tile.Texture,
++                    flip ? new Rect(1,0,-1,1) : new Rect(0,0,1,1),true);
+             }
+ 
+             [NonSerialized] WornBook preview;
+-            internal void Draw(Rect rect, Frame frame, WardrobeLook look, string visual, bool flip)
++            internal void Draw(Rect rect, Frame frame, WardrobeLook look, string visual, bool flip, SkinModView mod = null)
+             {
+                 if (preview == null) preview = new WornBook();
+                 int sleeve = actor == "swordsman" ? look.Sleeve : 0;
+                 if (!preview.Compose(this,frame,look.Tone,sleeve,visual,visual == "none") ||
+                     preview.Status != WornBook.Result.Exact) throw new InvalidOperationException();
+-                preview.PaintPose(rect,flip);
++                preview.PaintPose(rect,flip,mod);
+             }
+         }
+ 
+         readonly Atlas standing;
++        internal SkinModView Mod;
+         internal int View { get; private set; }
+         internal int FrameIndex { get; private set; }
+         internal string Actor => standing.actor;
+@@ -103,7 +115,7 @@
+         // Optional consumer for town/portrait integrations. Caller owns the idle pose clock and snapshot.
+         internal void DrawStandingFrame(Rect rect, int view, int frame, WardrobeLook worn, string visual, bool flip = false)
+         {
+-            standing.Draw(rect, standing.clips[view].frames[frame], worn, visual, flip && view == 0 && Actor == "swordsman");
++            standing.Draw(rect, standing.clips[view].frames[frame], worn, visual, flip && view == 0 && Actor == "swordsman",Mod);
+         }
+         internal void Advance(int tick, double ms)
+         {

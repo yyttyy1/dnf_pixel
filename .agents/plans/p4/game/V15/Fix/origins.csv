@@ -1,0 +1,46 @@
+skill,segment,actor,end,reason
+swordsman_basic_attack,windup,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_basic_attack,strike,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_basic_attack,recovery,owner,收招,原载体 actor；字段声明不等于目标授权
+swordsman_chase,dash,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_chase,strike,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_chase,recovery,owner,收招,原载体 actor；字段声明不等于目标授权
+swordsman_break,windup,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_break,strike,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_break,recovery,owner,收招,原载体 actor；字段声明不等于目标授权
+swordsman_guard,perfect,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_guard,guard,owner,转下段,原载体 actor；字段声明不等于目标授权
+swordsman_guard,recovery,owner,收招,原载体 actor；字段声明不等于目标授权
+swordsman_whirlwind,windup,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_whirlwind,sweep,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_whirlwind,recovery,owner,收招或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_parry,draw,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_parry,riposte,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_parry,recovery,owner,收招或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_skyfall,windup,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_skyfall,strike,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_skyfall,recovery,owner,收招或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_edge_storm,windup,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_edge_storm,wave,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_edge_storm,recovery,owner,收招或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_star_lift,windup,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_star_lift,strike,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_star_lift,recovery,owner,收招或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_far_arc,windup,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_far_arc,strike,owner,转下段或受击中止,原载体 actor；字段声明不等于目标授权
+swordsman_far_arc,recovery,owner,收招或受击中止,原载体 actor；字段声明不等于目标授权
+summoner_basic,,owner,当拍判定；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_ember,,pet,当拍判定；契约续约或1560拍到期；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_mist,,pet,当拍判定；契约续约或1560拍到期；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_stone,,pet,当拍判定；契约续约或1560拍到期；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_ward,,owner,护阵108拍止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_rally,,pet,当拍判定；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_wind,,owner,960拍止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_blink,,owner,26拍或受击止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_jump,,owner,落地止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_drive,,pet,当拍判定；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_recall,,command,增伤命中/360拍/无宠止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_feather,,pet,锁点后36拍落地；受击/回哨/宠到期可取消；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_shelter,,command,360拍/矿甲犰到期止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_return_arc,,pet,18拍去程；再按收回或120拍失效；受击/回哨/宠到期可取消；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖
+summoner_step_wall,,pet,24拍踏垒；拦截一次/144拍/宠到期止；失焦/重试/离场清空,无 SkillSegment 和字段白名单；手令阶段不可覆盖

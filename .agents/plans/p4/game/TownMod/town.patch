@@ -1,0 +1,406 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -106,6 +106,7 @@
+             Panel(136,12,1008,696);
+             Label(166,29,470,"暮铃镇   /   街区图",title);
+             if (Button(928,25,181,Key(Pause)+"   返回")) { world.Close(); SyncPanel(); return; }
++            if (!ModLocked && Button(718,25,192,"镇景 Mod")) { OpenTownMods(); return; }
+             canvas.Overview(world);
+             int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+             foreach(var site in mapSites)
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -68,6 +68,7 @@
+                 ConfigureExpedition(DataFolder, combatConfig.bytes);
+                 InitWardrobe();
+                 ResidentModView.Bind(LocalClothesRoot);
++                canvas.LoadScenery(LocalClothesRoot);
+                 canvas.Appearance = () => Appearance;
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -6,7 +6,7 @@
+ {
+     public sealed partial class M4Game
+     {
+-        enum AtlasPage { Closed, Guide, Roster, Wardrobe, Residents, Codex, Bounty, Forge, Story, Saves, Sword, Summon, Lobby, EchoHunt = 102 }
++        enum AtlasPage { Closed, Guide, Roster, Wardrobe, Residents, Codex, Bounty, Forge, Story, Saves, Sword, Summon, Lobby, EchoHunt = 102, TownMods = 152 }
+         static readonly string[] AtlasNames = { "", "远行指南", "角色名册", "衣橱", "居民", "怪物图鉴", "委托册",
+             "装备工坊", "暮铃镇志", "旧档继承", "剑技道场", "召唤试炼", "双人大厅" };
+         AtlasPage atlas;
+@@ -77,6 +77,7 @@
+             clearAtlasFocus = true;
+             if (atlas == AtlasPage.Wardrobe) CloseWardrobe();
+             if (atlas == AtlasPage.Residents) CloseResidentMods();
++            if (atlas == AtlasPage.TownMods) canvas.Sample.Dispose();
+             atlas = next;
+             Fence();
+             game.Sound(next == AtlasPage.Closed ? "UiCancel" : "UiConfirm");
+@@ -137,6 +138,7 @@
+             {
+                 switch (atlas)
+                 {
++                    case AtlasPage.TownMods: DrawTownMods(); break;
+                     case AtlasPage.Guide: DrawGuide(area); break;
+                     case AtlasPage.Roster: DrawRoster(area); break;
+                     case AtlasPage.Wardrobe: DrawWardrobe(area); break;
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -80,6 +80,7 @@
+             var uv = new Rect(f.X/1536f,(504-f.Y)/864f,640f/1536f,360f/864f);
+             void Paint(int i) => GUI.DrawTextureWithTexCoords(dest,maps[i],uv,true);
+             Paint(0);
++            townArt.Draw(Scenery?.Active, world.MapId, TownLampVisible(world), -2*f.X, -2*f.Y, 2);
+             if (s.BridgeOpen) Paint(1);
+             Paint(s.ClockRinging ? 3 : 2);
+             if (s.GateLit) Paint(4);
+@@ -113,6 +114,7 @@
+             var r=new Rect(left,top,1536*scale,864*scale);
+             void Paint(int i) => GUI.DrawTexture(r,maps[i]);
+             Paint(0);
++            townArt.Draw(Scenery?.Active, world.MapId, FestivalTexture(scene), left, top, scale);
+             if(s.BridgeOpen) Paint(1);
+             Paint(s.ClockRinging ? 3 : 2);
+             if(s.GateLit) Paint(4);
+@@ -132,6 +134,7 @@
+             ReleaseKeepsakes();
+             if (chapterDecor) UnityEngine.Object.Destroy(chapterDecor);
+             foreach (var lamp in flowerLamps) if (lamp) UnityEngine.Object.Destroy(lamp);
++            ClearScenery();
+             DisposeQuay();
+             foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in maps) if(image) UnityEngine.Object.Destroy(image);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModPanel.cs
+@@ -0,0 +1,75 @@
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        int townModIndex, townIssue;
++        string townModNote;
++
++        void OpenTownMods()
++        {
++            if (ModLocked || world.AtQuay || world.TravelOpen || !game.Walking) return;
++            world.Close();
++            SyncPanel();
++            SetAtlas(AtlasPage.TownMods);
++            if (atlas == AtlasPage.TownMods) RefreshTownMods();
++        }
++
++        void RefreshTownMods()
++        {
++            canvas.ClearScenery();
++            townModIndex = townIssue = 0;
++            townModNote = null;
++            var store = canvas.Scenery;
++            if (store == null) return;
++            store.Reload();
++            for (int i = 0; i < store.Packs.Count; ++i)
++                if (store.Packs[i] == store.Active) townModIndex = i;
++        }
++
++        void DrawTownMods()
++        {
++            if (ModLocked) { SetAtlas(AtlasPage.Closed); return; }
++            var store = canvas.Scenery;
++            if (store == null) { Label(32, 32, 820, "无法读取本机布景，正在显示原街景。"); return; }
++            int n = store.Packs.Count;
++            var pack = n == 0 ? null : store.Packs[townModIndex];
++            bool ready = canvas.Sample.Prepare(pack);
++            Label(18, 0, 380, "镇景 Mod   /   本机布景", title);
++            if (n > 1 && Button(428, 0, 124, "上一套")) { townModIndex = (townModIndex+n-1)%n; townModNote = null; return; }
++            if (n > 1 && Button(562, 0, 124, "下一套")) { townModIndex = (townModIndex+1)%n; townModNote = null; return; }
++            if (Button(696, 0, 176, "重新读取")) { RefreshTownMods(); return; }
++            Label(18, 58, 845, pack == null ? "把布景包放进 DnfPixel 的 Mods/Towns 目录，再重新读取。" :
++                (townModIndex+1) + " / " + n + "    预览   ·   " + pack.Name, body);
++            bool lamps = canvas.TownLampVisible(world);
++            for (int i = 0; i < TownModSlot.Count; ++i)
++            {
++                var slot = TownModSlot.At(i);
++                int x = 18 + i*216;
++                canvas.SampleTile(i, new Rect(x, 112, 192, 96), lamps);
++                string tag = pack?.Tiles[i] == null ? " · 原版" : slot.Visible(lamps) ? "" : " · 待点灯";
++                Label(x, 210, 204, slot.Label + tag, small);
++            }
++            Label(18, 250, 846, canvas.SceneryFailed ? "布景纹理加载失败，暂用原街景。" : "当前   /   " + (store.Active?.Name ?? "原街景"), small);
++            if (ready && pack != null && Button(18, 300, 180, "启用这套", pack == store.Active))
++            {
++                if (store.Select(pack, out townModNote)) townModNote = "已启用。灯会挂饰随镇里的花灯一起出现。";
++                return;
++            }
++            if (Button(212, 300, 180, "恢复原街景", store.Active == null))
++            {
++                if (store.Select(null, out townModNote)) townModNote = "已停用布景，保留现有的镇内装饰。";
++                return;
++            }
++            int count = store.Issues.Count;
++            if (count > 0 && Button(664, 300, 208, "查看提示  " + (townIssue+1) + "/" + count))
++            {
++                if (townModNote == null) townIssue = (townIssue + 1) % count;
++                townModNote = null;
++            }
++            Label(18, 356, 850, !ready ? "预览不可用，无法启用此套。" : townModNote ?? (count == 0 ?
++                "预览不会更改街景。移除包后重新读取，即可恢复当前剧情的原貌。" : store.Issues[townIssue]), small, 88);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModStore.cs
+@@ -0,0 +1,156 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Security.Cryptography;
++using DnfPixel.Progression;
++using Obj = System.Collections.Generic.Dictionary<string, object>;
++
++namespace DnfPixel.Adventure
++{
++    internal readonly struct TownModSlot
++    {
++        internal const int Width = 64, Height = 32, Count = 4;
++        internal const string Map = "dc377053f8d7b6ea411cee71d63c0f088bb6420521ff17bfad4376745075f457";
++        internal const string Basis = "43f87b3bf2aa0fac42c989a080f3bade201b83428aa62fe739c08b6f1c9a477b";
++        internal readonly string Key, Label;
++        internal readonly int X, Y;
++        TownModSlot(string key, string label, int x, int y) { Key = key; Label = label; X = x; Y = y; }
++        internal static TownModSlot At(int index) => index switch {
++            0 => new TownModSlot("roof", "青瓦屋顶", 832, 290),
++            1 => new TownModSlot("sign", "西街招牌", 440, 340),
++            2 => new TownModSlot("paving", "广场花砖", 672, 536),
++            3 => new TownModSlot("festival", "灯会挂饰", 350, 505),
++            _ => throw new ArgumentOutOfRangeException(nameof(index))
++        };
++        internal bool Visible(bool lampDrawn) => Key != "festival" || lampDrawn;
++    }
++
++    internal sealed class TownModPack
++    {
++        internal readonly string Id, Name;
++        // Always the same four positions, never coordinates or paths from a pack.
++        internal readonly SkinModPng[] Tiles = new SkinModPng[TownModSlot.Count];
++        internal TownModPack(string id, string name) { Id = id; Name = name; }
++    }
++
++    internal sealed class TownModStore
++    {
++        readonly List<TownModPack> packs = new List<TownModPack>();
++        readonly List<string> issues = new List<string>();
++        readonly string root, path;
++        ResidentModChoice choice;
++        internal IReadOnlyList<TownModPack> Packs => packs;
++        internal IReadOnlyList<string> Issues => issues;
++        internal TownModPack Active { get; private set; }
++
++        internal TownModStore(byte[] townBase, string root = null)
++        {
++            using (var hash = SHA256.Create())
++                if (BitConverter.ToString(hash.ComputeHash(townBase)).Replace("-", "").ToLowerInvariant() != TownModSlot.Map)
++                { issues.Add("此版镇图不匹配，已停用布景包。"); return; }
++            if (root == null)
++            {
++                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
++                if (string.IsNullOrEmpty(local)) { issues.Add("找不到本机用户目录。"); return; }
++                root = Path.Combine(local, "DnfPixel");
++            }
++            this.root = Path.GetFullPath(root);
++            path = Path.Combine(this.root, "Mods", "Towns");
++            Reload();
++        }
++
++        internal void Reload()
++        {
++            if (path == null) return;
++            packs.Clear(); issues.Clear(); Active = null;
++            try { Scan(); }
++            catch (Exception) { packs.Clear(); issues.Add("无法读取布景目录，请检查权限与链接。"); }
++            choice = new ResidentModChoice(Path.Combine(root, "settings"), "town", "镇景", issues);
++            if (choice.Id == "") return;
++            Active = packs.Find(p => p.Id == choice.Id);
++            if (Active == null) issues.Add(choice.Id + " 已失效，暂用原街景。");
++        }
++
++        internal bool Select(TownModPack pack, out string error)
++        {
++            if (choice == null || (pack != null && !packs.Contains(pack)))
++            { error = "布景不可用，请重新读取。"; return false; }
++            if (!choice.TrySave(pack?.Id ?? "", out error)) return false;
++            Active = pack;
++            return true;
++        }
++
++        void Scan()
++        {
++            if (!SkinModFiles.DirectoryPresent(path)) return;
++            var ids = new List<string>();
++            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            var duplicates = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (string entry in Directory.EnumerateFileSystemEntries(path))
++            {
++                if (ids.Count == 64) { issues.Add("布景目录超过 64 项，精简后请重新读取。"); return; }
++                var id = Path.GetFileName(entry);
++                if (!seen.Add(id)) duplicates.Add(id);
++                ids.Add(id);
++            }
++            ids.Sort(StringComparer.Ordinal);
++            int budget = 16 << 20;
++            foreach (string id in ids)
++            {
++                if (!SkinModManifest.Id(id) || duplicates.Contains(id)) { issues.Add("布景目录名称重复或无效。"); continue; }
++                try { packs.Add(Load(Path.Combine(path, id), id, ref budget)); }
++                catch (InvalidDataException ex) { issues.Add(id + "：" + ex.Message); }
++                catch (ArgumentException) { issues.Add(id + "：清单不是有效的 UTF-8 JSON。"); }
++                catch (Exception) { issues.Add(id + "：无法读取或验证布景。"); }
++            }
++        }
++
++        static Obj Object(object value, params string[] keys)
++        {
++            if (!(value is Obj obj) || obj.Count != keys.Length || !Array.TrueForAll(keys, obj.ContainsKey))
++                throw new InvalidDataException("字段缺失或不支持。");
++            return obj;
++        }
++
++        static TownModPack Load(string dir, string id, ref int budget)
++        {
++            SkinModFiles.RequireType(dir, true);
++            var files = new HashSet<string>(StringComparer.Ordinal);
++            foreach (string file in Directory.EnumerateFileSystemEntries(dir))
++            {
++                SkinModFiles.RequireType(file, false);
++                if (!files.Add(Path.GetFileName(file)) || files.Count > 5) throw new InvalidDataException("文件过多或重复。");
++            }
++            if (!files.Remove("town.json")) throw new InvalidDataException("缺少 town.json。");
++            var data = SkinModFiles.Read(Path.Combine(dir, "town.json"), 32 << 10);
++            var doc = Object(SaveJson.Parse(SkinModManifest.Json(data)), "schema", "id", "name", "basis", "patches");
++            if (!1L.Equals(doc["schema"]) || !id.Equals(doc["id"]) || !TownModSlot.Basis.Equals(doc["basis"]))
++                throw new InvalidDataException("版本、目录名或镇图不匹配。");
++            if (!(doc["name"] is string name) || !SkinModManifest.Name(name)) throw new InvalidDataException("布景名称无效。");
++            if (!(doc["patches"] is List<object> entries) || entries.Count == 0 || entries.Count > TownModSlot.Count)
++                throw new InvalidDataException("需要一到四组装饰。");
++            var pack = new TownModPack(id, name);
++            foreach (object entry in entries)
++            {
++                var item = Object(entry, "slot", "file");
++                int i = 0;
++                while (i < TownModSlot.Count && !TownModSlot.At(i).Key.Equals(item["slot"])) ++i;
++                if (i == TownModSlot.Count || pack.Tiles[i] != null) throw new InvalidDataException("不支持或重复的装饰位置。");
++                string file = TownModSlot.At(i).Key + ".png";
++                if (!file.Equals(item["file"]) || !files.Remove(file)) throw new InvalidDataException("需要同目录的 " + file + "。");
++                byte[] png = SkinModFiles.Read(Path.Combine(dir, file), Math.Min(1 << 20, budget));
++                budget -= png.Length;
++                var tile = new SkinModPng(png, bytes => {
++                    if (bytes != TownModSlot.Width * TownModSlot.Height * 4) throw new InvalidDataException("装饰必须是 64×32。");
++                });
++                if (tile.Width != TownModSlot.Width || tile.Height != TownModSlot.Height) throw new InvalidDataException("装饰必须是 64×32。");
++                int a = 3;
++                while (a < tile.Rgba.Length && tile.Rgba[a] == 0) a += 4;
++                if (a >= tile.Rgba.Length) throw new InvalidDataException("装饰不能全透明。");
++                pack.Tiles[i] = tile;
++            }
++            if (files.Count != 0) throw new InvalidDataException("含未声明文件。");
++            return pack;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModView.cs
+@@ -0,0 +1,93 @@
++using System;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed class TownModArt : IDisposable
++    {
++        readonly Texture2D[] tiles = new Texture2D[TownModSlot.Count];
++        TownModPack source;
++        internal bool Failed { get; private set; }
++        public void Dispose()
++        {
++            for (int i = 0; i < tiles.Length; ++i)
++            {
++                if (tiles[i]) UnityEngine.Object.Destroy(tiles[i]);
++                tiles[i] = null;
++            }
++            source = null;
++            Failed = false;
++        }
++
++        internal bool Prepare(TownModPack pack)
++        {
++            if (source == pack) return !Failed;
++            Dispose();
++            if (pack == null) return true;
++            try
++            {
++                for (int i = 0; i < tiles.Length; ++i)
++                {
++                    var png = pack.Tiles[i];
++                    if (png == null) continue;
++                    int stride = png.Width * 4;
++                    var upload = new byte[png.Rgba.Length];
++                    for (int y = 0; y < png.Height; ++y)
++                        Buffer.BlockCopy(png.Rgba, y * stride, upload, (png.Height - 1 - y) * stride, stride);
++                    var t = tiles[i] = new Texture2D(png.Width, png.Height, TextureFormat.RGBA32, false);
++                    t.filterMode = FilterMode.Point;
++                    t.wrapMode = TextureWrapMode.Clamp;
++                    t.LoadRawTextureData(upload);
++                    t.Apply(false, true);
++                }
++            }
++            catch (Exception) { Dispose(); Failed = true; }
++            source = pack;
++            return !Failed;
++        }
++
++        internal void Tile(int i, bool lampDrawn, Rect target)
++        {
++            if (tiles[i] && TownModSlot.At(i).Visible(lampDrawn)) GUI.DrawTexture(target, tiles[i]);
++        }
++
++        internal void Draw(TownModPack pack, string mapId, bool lampDrawn, float left, float top, float scale)
++        {
++            if (mapId != "dusk_town" || !Prepare(pack) || pack == null) return;
++            for (int i = 0; i < tiles.Length; ++i)
++            {
++                var p = TownModSlot.At(i);
++                var r = new Rect(left + p.X*scale, top + p.Y*scale, TownModSlot.Width*scale, TownModSlot.Height*scale);
++                if (r.x < 1280 && r.y < 720 && r.xMax > 0 && r.yMax > 0) Tile(i, lampDrawn, r);
++            }
++        }
++    }
++
++    internal sealed partial class TownCanvas
++    {
++        internal TownModStore Scenery { get; private set; }
++        readonly TownModArt townArt = new TownModArt();
++        internal bool SceneryFailed => townArt.Failed;
++        internal readonly TownModArt Sample = new TownModArt();
++
++        internal bool TownLampVisible(WorldDriver world) => FestivalTexture(world.StreetLamps);
++
++        internal void LoadScenery(string localRoot)
++        {
++            try { Scenery = new TownModStore(Bytes("town_base"), localRoot); }
++            catch (Exception) { Debug.LogWarning("本机布景不可用，暂用原街景。"); }
++        }
++
++        internal void ClearScenery() { townArt.Dispose(); Sample.Dispose(); }
++
++        internal void SampleTile(int i, Rect rect, bool lamps)
++        {
++            if (Event.current.type != EventType.Repaint) return;
++            var p = TownModSlot.At(i);
++            var uv = new Rect(p.X/1536f, (864 - p.Y - TownModSlot.Height)/864f,
++                TownModSlot.Width/1536f, TownModSlot.Height/864f);
++            GUI.DrawTextureWithTexCoords(rect, maps[0], uv, true);
++            Sample.Tile(i, lamps, rect);
++        }
++    }
++}

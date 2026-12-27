@@ -1,0 +1,46 @@
+V15: 1915 → 1917 (14 entries); 979 unique GUIDs
+PASS actual rollback, all 1915 hashes match V15
+release: 321 sources; 3 CS0169; 0 errors
+test: 321 sources; 3 CS0169; 0 errors
+baseline: 327 sources; 3 CS0169; 0 errors
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+summoner: 229 loadouts × two doors, original IDs and key labels retained
+summoner: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+summoner: 18 echo retries and 18 trial retries / all six stages
+PASS unchanged global prices, raid 1/2 seats, both job orders, no optional casts, three clears
+disabled: 328 sources; 3 CS0169; 0 errors
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+summoner: 229 loadouts × two doors, original IDs and key labels retained
+summoner: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+summoner: 18 echo retries and 18 trial retries / all six stages
+PASS unchanged global prices, raid 1/2 seats, both job orders, no optional casts, three clears
+identical to baseline: matrix.csv, hud.txt
+original: 330 sources; 3 CS0169; 0 errors
+original: 229 admitted, 1832 masks, six-stage base clears
+PASS 18 paid/zero-cost commands, 18 failures and 18 fresh-pact clears
+PASS both default loadouts clear, idle fox and raw order spam cannot leave Beat
+PASS warning pulse, mitigation, hurt cancel, recall boost/expiry, priority, focus, no partner/target/MP, leave
+PASS 38 boundary cases; persisted G/F/K and U; captions, denial, exact payment, interrupt and next phase
+PASS genuine input buffer: failed Beat, retry, held K across Core rejected, fresh K hits 66; locked first save, retry, 2 reads, rematch preserves both files
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+PASS unchanged global prices, raid 1/2 seats, both job orders, no optional casts, three clears
+identical to with-p107: original.csv, original-hud.txt
+light: 330 sources; 3 CS0169; 0 errors
+light: 229 admitted, 1832 masks, six-stage base clears
+PASS 18 paid/zero-cost commands, 18 failures and 18 fresh-pact clears
+PASS both default loadouts clear, idle fox and raw order spam cannot leave Beat
+PASS warning pulse, mitigation, hurt cancel, recall boost/expiry, priority, focus, no partner/target/MP, leave
+PASS 35 boundary cases; persisted G/F/K and U; captions, denial, exact payment, interrupt and next phase
+PASS genuine input buffer: failed Beat, retry, held K across Core rejected, fresh K hits 66; locked first save, retry, 2 reads, rematch preserves both files
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+PASS unchanged global prices, raid 1/2 seats, both job orders, no optional casts, three clears
+identical to with-p107: light.csv, light-hud.txt
+PASS V15 vs all modes: expedition version/rules, raw raid results and sword matrices identical

@@ -1,0 +1,12 @@
+PASS old J30 room admits formal seats, no mirror
+PASS host exits mid-run: both lobby, no ticket, locks released
+PASS host offline durable request, original local outbox only, guest untouched
+PASS J30 formal/mirror mismatch oldHost=False
+PASS SS host=0 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=0 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+Detached final X: SM host=0 tick=1279 ended=True won=True review=True badge=False
+Detached next Z: SM host=0 review=True badge=False
+Unhandled exception. System.Exception: leave0/0 final X also opened review /   前往摆渡牌，两人各自确认后进入双影馆。 Results (-1/) release=False waiting=False; 房主已离开。请返回大厅或本镇。 房主已离开。请返回大厅或本镇。 房主已离开。请返回大厅或本镇。  (-1/) release=True waiting=
+   at DnfPixel.Adventure.ViewGame.PairProbe.Check(Boolean pass, String message)
+   at DnfPixel.Adventure.ViewGame.PairProbe.Leave()
+   at DnfPixel.Adventure.ViewGame.PairProbe.Main()

@@ -1,0 +1,17 @@
+PASS swordsman equipment + atlas entry, preview, cancel, close, 5x6 views, separate color
+PASS swordsman C1-01 locked, equipped idle fallback; 468/468 cloth, GUI and Sprite agree
+PASS swordsman: 5 views x 6 tones; 94 new samples (94 dyed), 94 full-group idle recoveries, old slots intact
+PASS swordsman actual GearOverview worn_sword > watchman_blade > B > A > empty > watchman_blade; reload item_0002
+PASS summoner equipment + atlas entry, preview, cancel, close, 5x6 views, separate color
+PASS summoner C1-01 locked, equipped idle fallback; 2520/2520 cloth, GUI and Sprite agree
+PASS summoner: 5 views x 6 tones; 748 new samples (748 dyed), 748 full-group idle recoveries, old slots intact
+PASS summoner actual GearOverview worn_staff > watchman_staff > B > A > empty > watchman_staff; reload item_0002
+PASS separate tones on two swordsmen, career-level local pack, real roster reload
+PASS summoner 8 local combinations x 3 previews; stable draw order, UV, journal lead, weapon, save + backup; town lock, deletion, corruption, repair and disabled restart
+PASS swordsman 8 local combinations x 3 previews; stable draw order, UV, journal lead, weapon, save + backup; town lock, deletion, corruption, repair and disabled restart
+PASS six residents x two depth planes x 24 phases; footpoints, identity, original portraits, clicks, reply/stage and preview isolation
+PASS resident write conflict, foreign slot, missing/corrupt last PNG, repair, rebind, persistent reset, absent 06B -> stock four-frame portrait
+PASS V14 guard 06B; 06A choice left intact, equipment, player skin, profile and backup unchanged
+PASS late sleeve damage rejects the entire overlay before drawing
+PASS write conflict, missing frame, corrupt PNG, repair, disable/reload; unchanged profile and backup
+PASS shutdown, no live created texture or sprite

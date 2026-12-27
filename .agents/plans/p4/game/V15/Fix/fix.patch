@@ -1,0 +1,32 @@
+--- a/Assets/Campaign/Runtime/MirrorPairEntry.cs
++++ b/Assets/Campaign/Runtime/MirrorPairEntry.cs
+@@ -24,7 +24,7 @@
+         readonly WornAppearance[] pairLooks = new WornAppearance[2];
+         string pairRun, pairNote;
+         ExpeditionDestination? pairLeaving;
+-        bool leaveSent, soloPaid;
++        bool leaveSent, soloPaid, pairResults;
+ 
+         void LocalPairRecovery()
+         {
+@@ -63,7 +63,7 @@
+             pairPanel?.Dispose(); pairPanel=null;
+             pairMap?.Dispose(); pairMap=null;
+             if (world != null) world.MirrorParty=false;
+-            pairRun=null; soloPaid=leaveSent=false; pairLeaving=null;
++            pairRun=null; pairResults=soloPaid=leaveSent=false; pairLeaving=null;
+             Array.Clear(pairLooks,0,2);
+         }
+ 
+@@ -160,6 +160,11 @@
+                     view=side.View;
+                 }
+                 if (view.Frame.HasValue && pairPanel!=null) pairPanel.Observe(view);
++                // The last attack can also be the key for opening review. Consume the
++                // battle frame once, including when the remaining host finishes alone.
++                bool results=view.Quay.Phase==QuayPhase.Settlement || view.Quay.Phase==QuayPhase.Results;
++                if (results && !pairResults) Fence();
++                pairResults=results;
+             }
+             catch (Exception e) when (e is ArgumentException || e is InvalidDataException || e is InvalidOperationException || e is FormatException)
+             { ExitPair(ExpeditionDestination.Lobby,"双影馆未能载入，请核对角色与地图。"); }

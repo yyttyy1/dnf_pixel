@@ -1,0 +1,89 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -121,6 +121,9 @@
+         internal void Refresh()
+         {
+             if (InRoom || Trail.Active) return;
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++            Stones?.Leave();
++#endif
+             ResetSiteOffers();
+             PatrolOffer = -1;
+             Options.Clear();
+@@ -249,6 +252,9 @@
+         internal void Tick(CombatCommand command)
+         {
+             stepSounds.Clear();
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++            if (Running) Stones?.Room?.Advance(1);
++#endif
+             using var tacticStep = Feedback.BeginTick();
+             if (Practice != null)
+             {
+--- a/Assets/Campaign/Runtime/Adventure/CampaignSignals.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignSignals.cs
+@@ -27,6 +27,9 @@
+         }
+         void NewRound()
+         {
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++            Stones?.BeginRound();
++#endif
+             Feedback.Reset(Battle, Range, Sound);
+             stepSounds.Clear(); nextPulse=0; won=false;
+             if (Summoner && Range == null) Chorus.Begin();
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -41,13 +41,20 @@
+             {
+                 stage = GetComponent<Camera>();
+                 config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++                DataFolder = WorkshopSession.OpenSandbox(Environment.GetEnvironmentVariable("DNF_V20_WORKSHOP_SANDBOX"), out string folderNotice);
++#else
+                 DataFolder = CampaignDataFolder.Open(Application.dataPath,
+                     Application.isEditor ? null : Application.persistentDataPath, Application.isEditor, out string folderNotice);
++#endif
+                 string savePath = RosterSavePath();
+                 CampaignDataFolder.UpgradeAdventures(DataFolder, config, 15);
+                 game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
+                 CampaignDataFolder.MarkFirstCampaign(DataFolder, 15);
+                 game.Sides = new DnfPixel.SideAdventures.SideStore(game.Service, RosterId, 15);
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++                WorkshopSession.Attach(game, roster, DataFolder);
++#endif
+                 if (game.Sides.Pending) game.Message = "支线纪念仍待领取，请确认重试。";
+                 game.ShowSummit = OpenSummit;
+                 game.ShowHomecoming = first => world.OnHomecoming(first);
+@@ -161,6 +168,9 @@
+         }
+         void OnDestroy()
+         {
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++            game?.Stones?.Dispose();
++#endif
+             world?.Ferries.Close();
+             StopExpedition();
+             CloseLobby();
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -140,6 +140,9 @@
+         string NavHelp => MenuKeys.Rescue(keys)?"导航未绑定 · 方向键 / Enter / Esc":$"{Key(MoveUp)} {Key(MoveDown)} 选择    {Key(Interact)} 确认    {Key(Pause)} 返回";
+         void PauseHud()
+         {
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++            if (StonePauseHud()) return;
++#endif
+             Panel(363,107,554,506);
+             Label(406,128,470,world.Party != null ? "远征菜单 · 战斗继续" : danger ? (game.InRoom?(world.AtQuay?"撤回门外？":"撤回南门？"):"保存并退出？"):"旅程暂停",title);
+             string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?(world.AtQuay?"撤回门外":"撤回南门"):"保存并退出","脱困回暮铃镇"};
+@@ -165,6 +168,9 @@
+             int d=key==MoveUp || key==MoveLeft ? -1:key==MoveDown || key==MoveRight ? 1:0;
+             if (!settingsOpen)
+             {
++#if DEVELOPMENT_BUILD && V20_WORKSHOP_SAMPLES
++                if (StonePauseKey(key,d)) return true;
++#endif
+                 if (key==Pause) PausePick(0);
+                 else if (key==Interact) PausePick(pauseRow);
+                 else if (!danger && key==Mute) ToggleSfx();

@@ -1,0 +1,173 @@
+{
+  "versions": {
+    "V11": {
+      "parent": "1fa153fe78d33879b6a81067c9112a236ccc5f1786de32dea39738764b2c11bf",
+      "inputs": 267,
+      "filesHash": "a90f4f954bf60003b081fb7bc8b3a6369d24dbef29846c4dc032ce0f7dc479ba",
+      "skillRows": 43,
+      "commands": 13,
+      "layoutCounts": [
+        229,
+        73
+      ],
+      "levelChecks": 5100,
+      "refusals": 25,
+      "relevantChanges": [],
+      "originals": "01e0004e33e36cd2ca53baa29795155d606149a82c7356798fdd420a5fb0cda1",
+      "review": "87cbf953c4c206f98f1ddc2453958563dc132db765f9bf80ac8d9727bf1a2b60"
+    },
+    "V12": {
+      "parent": "a49965a75a2540892a3239ca768f4965cf2431c32fe67566bf1b17065574f236",
+      "inputs": 290,
+      "filesHash": "e3483c1580a142ef74bf2981714166ef56b6217b6cc9076077a72b3edf6eb8ca",
+      "skillRows": 49,
+      "commands": 15,
+      "layoutCounts": [
+        229,
+        229
+      ],
+      "levelChecks": 5400,
+      "refusals": 27,
+      "relevantChanges": [
+        "Adventure/ChorusHud.cs",
+        "Adventure/ChorusPage.cs",
+        "Adventure/ChorusPortrait.cs",
+        "Adventure/SkillBook.cs",
+        "Adventure/SkillBookHud.cs",
+        "Combat/BattleSimulation.cs",
+        "Combat/ManaRules.cs",
+        "Combat/OrderBattle.cs",
+        "Combat/OrderEvent.cs",
+        "Combat/OrderState.cs",
+        "Combat/PetVariantBattle.cs",
+        "Combat/PetVariantBook.cs",
+        "Combat/SummonBattle.cs",
+        "Combat/SummonPact.cs",
+        "Combat/TideBattle.cs",
+        "Combat/Tidehart.cs",
+        "Progression/ProgressionService.cs",
+        "Progression/SummonGear.cs"
+      ],
+      "originals": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "V13": {
+      "parent": "c937cfffee83ac3d694a6104d7f28cc4eeb0de6ad4839e4f3f6bad08a22517c4",
+      "inputs": 317,
+      "filesHash": "01db2732dd278956233426a3ea97fdb2b49bef00128e1aa373a699b971778f01",
+      "skillRows": 49,
+      "commands": 15,
+      "layoutCounts": [
+        229,
+        229
+      ],
+      "levelChecks": 5400,
+      "refusals": 27,
+      "relevantChanges": [
+        "Adventure/ArchiveFence.cs",
+        "Adventure/ChorusEntry.cs",
+        "Adventure/ChorusHud.cs",
+        "Adventure/ChorusPage.cs",
+        "Combat/PetVariantBattle.cs",
+        "Combat/TideBattle.cs",
+        "Progression/ProfileStorage.cs"
+      ],
+      "originals": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "V14": {
+      "parent": "b13a654ca6f2510ec50e3779f266faf47f5c3f551d0cf54dee2481ffc8ffa421",
+      "inputs": 331,
+      "filesHash": "0af232fc3334cdd2d9f64df619d49aaf5aeb5490a70366ef7ece55b130db1558",
+      "skillRows": 49,
+      "commands": 15,
+      "layoutCounts": [
+        229,
+        229
+      ],
+      "levelChecks": 5400,
+      "refusals": 27,
+      "relevantChanges": [
+        "Adventure/ArchiveFence.cs"
+      ],
+      "originals": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "V15": {
+      "parent": "c2d72a244541b3c2940442ba7b98861a1067da465b8b5746fc2a1f752b3315e3",
+      "inputs": 352,
+      "filesHash": "b060ae4b20cc69a0429e4c43a624868e8d37d354b5909da849a27b5dea09f510",
+      "skillRows": 49,
+      "commands": 15,
+      "layoutCounts": [
+        229,
+        229
+      ],
+      "levelChecks": 5400,
+      "refusals": 27,
+      "relevantChanges": [
+        "Adventure/ArchiveFence.cs",
+        "Adventure/ExpeditionHall.cs",
+        "Adventure/ExpeditionLedger.cs",
+        "Adventure/ExpeditionOwner.cs",
+        "Adventure/ExpeditionSession.cs",
+        "Combat/BattleSimulation.cs",
+        "Combat/ReviewPanel.cs",
+        "Combat/ReviewScreen.cs",
+        "Combat/ReviewTrack.cs",
+        "Combat/TraceRecorder.cs",
+        "Features/j28/ExpeditionSeat.cs",
+        "MirrorPairEntry.cs"
+      ],
+      "originals": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "Fix": {
+      "parent": "b57ad87a31992f6256584e6ce7b77d715dd6a19ffda4b9534a5e99d918791253",
+      "inputs": 352,
+      "filesHash": "a4c125394748c8ac7988cc9dcc5779caf6415c77d63c2e624f35a19dd96d3b04",
+      "skillRows": 49,
+      "commands": 15,
+      "layoutCounts": [
+        229,
+        229
+      ],
+      "levelChecks": 5400,
+      "refusals": 27,
+      "relevantChanges": [
+        "MirrorPairEntry.cs"
+      ],
+      "originals": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    }
+  },
+  "authorized": 0,
+  "defaultOn": false,
+  "observer": {
+    "cases": 6,
+    "pairedTicks": 820,
+    "rawEvents": 60,
+    "observedEvents": 74,
+    "hits": 14,
+    "refusals": {
+      "actor": "wrong attack source",
+      "command": "wrong action or command",
+      "pet": "wrong pet",
+      "pact": "wrong pact",
+      "seat": "wrong action or command",
+      "segment": "unknown segment or command label",
+      "amount": "missing or altered pulse",
+      "attack": "duplicate hit",
+      "duplicate": "duplicate hit",
+      "missing": "missing or altered pulse"
+    },
+    "rawFindings": [
+      "feather false miss",
+      "wall variant drops contacts",
+      "temporary pet absent at accept"
+    ]
+  },
+  "controls": 20,
+  "transferSegment": "swordsman_edge_storm/wave",
+  "trace": "flight.json"
+}

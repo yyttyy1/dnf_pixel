@@ -1,0 +1,50 @@
+job,skill,segment,form,name,level,slots,preferred,initial,mp,cdTicks,actor,carrier,durationMs,events,original,code,reason,trialOnly,authorized,V11,V12,V13,V14,V15,Fix
+swordsman,swordsman_basic_attack,windup,,普通攻击,1,固定,None,固定动作,0,42,owner,actor,200,0,原时间轴590ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_basic_attack,strike,,普通攻击,1,固定,None,固定动作,0,42,owner,actor,140,1,原时间轴590ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_basic_attack,recovery,,普通攻击,1,固定,None,固定动作,0,42,owner,actor,180,0,原时间轴590ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_chase,dash,,追斩,1,固定,None,固定动作,20,480,owner,actor,90,0,原时间轴435ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_chase,strike,,追斩,1,固定,None,固定动作,20,480,owner,actor,110,1,原时间轴435ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_chase,recovery,,追斩,1,固定,None,固定动作,20,480,owner,actor,180,0,原时间轴435ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_break,windup,,破势,1,固定,None,固定动作,25,960,owner,actor,280,0,原时间轴690ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_break,strike,,破势,1,固定,None,固定动作,25,960,owner,actor,140,1,原时间轴690ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_break,recovery,,破势,1,固定,None,固定动作,25,960,owner,actor,180,0,原时间轴690ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_guard,perfect,,回风守,1,固定,None,固定动作,0,600,owner,actor,150,0,原时间轴410ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_guard,guard,,回风守,1,固定,None,固定动作,0,600,owner,actor,160,0,原时间轴410ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_guard,recovery,,回风守,1,固定,None,固定动作,0,600,owner,actor,100,0,原时间轴410ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_whirlwind,windup,,旋风,14,F/G/H,SkillSlotF,Ready,32,720,owner,actor,150,0,原时间轴690ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_whirlwind,sweep,,旋风,14,F/G/H,SkillSlotF,Ready,32,720,owner,actor,300,2,原时间轴690ms，段内命中事件2,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_whirlwind,recovery,,旋风,14,F/G/H,SkillSlotF,Ready,32,720,owner,actor,170,0,原时间轴690ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_parry,draw,,招架,22,F/G/H,SkillSlotG,NeedsPerfectBlock,12,600,owner,actor,70,0,原时间轴345ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_parry,riposte,,招架,22,F/G/H,SkillSlotG,NeedsPerfectBlock,12,600,owner,actor,100,1,原时间轴345ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_parry,recovery,,招架,22,F/G/H,SkillSlotG,NeedsPerfectBlock,12,600,owner,actor,130,0,原时间轴345ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_skyfall,windup,,天落,32,F/G/H,SkillSlotH,Ready,46,1200,owner,actor,360,0,原时间轴845ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_skyfall,strike,,天落,32,F/G/H,SkillSlotH,Ready,46,1200,owner,actor,160,1,原时间轴845ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_skyfall,recovery,,天落,32,F/G/H,SkillSlotH,Ready,46,1200,owner,actor,240,0,原时间轴845ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_edge_storm,windup,,刃风,44,F/G/H,None,Ready,60,1680,owner,actor,220,0,原时间轴955ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_edge_storm,wave,,刃风,44,F/G/H,None,Ready,60,1680,owner,actor,400,3,原时间轴955ms，段内命中事件3,PROPOSAL_ONLY,仅允许 P29 离线载体对照；无正式目标表,true,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_edge_storm,recovery,,刃风,44,F/G/H,None,Ready,60,1680,owner,actor,240,0,原时间轴955ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_star_lift,windup,,挑星,15,F/G/H,None,Ready,18,360,owner,actor,100,0,原时间轴425ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_star_lift,strike,,挑星,15,F/G/H,None,Ready,18,360,owner,actor,120,1,原时间轴425ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_star_lift,recovery,,挑星,15,F/G/H,None,Ready,18,360,owner,actor,180,0,原时间轴425ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_far_arc,windup,,远岫,30,F/G/H,None,Ready,30,660,owner,actor,185,0,原时间轴510ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_far_arc,strike,,远岫,30,F/G/H,None,Ready,30,660,owner,actor,120,1,原时间轴510ms，段内命中事件1,NO_TARGET_GRANT,字段可寻址，无该命中段的目标授权,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+swordsman,swordsman_far_arc,recovery,,远岫,30,F/G/H,None,Ready,30,660,owner,actor,180,0,原时间轴510ms，段内命中事件0,KEEP_OWNER,本体段，无独立命中；保留原载体,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_basic,,,手击,1,固定,None,固定动作,0,40,owner,,,,实际受理拍 1，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_ember,,,火狐·追令,1,固定,None,固定动作,20,480,pet,,,,实际受理拍 1/2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_mist,,,铃鸮·截令,1,固定,None,固定动作,25,960,pet,,,,实际受理拍 1，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_stone,,,矿甲犰·冲撞,1,固定,None,固定动作,0,240,pet,,,,实际受理拍 1/2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_ward,,,护阵,1,固定,None,固定动作,0,600,owner,,,,实际受理拍 1，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_rally,,,共鸣合击,1,固定,None,满共鸣长按,0,0,pet,,,,实际受理拍 397，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_wind,,,风跃,1,固定,None,固定动作,0,1680,owner,,,,实际受理拍 1，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_blink,,,瞬移,1,固定,None,固定动作,0,384,owner,,,,实际受理拍 1，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_jump,,,跳跃,1,固定,None,固定动作,0,0,owner,,,,实际受理拍 1，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_drive,,,齐驱,14,F/G/H,SkillSlotF,NeedsPartner,32,720,pet,,,,实际受理拍 2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_recall,,,回哨,22,F/G/H,SkillSlotG,NeedsPartner,12,600,command,,,,实际受理拍 2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_feather,,,落羽,32,F/G/H,SkillSlotH,NeedsPartner,46,1200,pet,,,,实际受理拍 2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_shelter,,,镇场,44,F/G/H,None,NeedsPartner,40,1680,command,,,,实际受理拍 2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,有原配,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_return_arc,,,折返令,15,F/G/H,None,NeedsPartner,20,600,pet,,,,实际受理拍 2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,无此项,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_step_wall,,,踏垒令,30,F/G/H,None,NeedsPartner,24,960,pet,,,,实际受理拍 2，重试一致,NO_SEGMENTS_OR_SLOTS,指令无战役段和字段白名单；事件标签不可覆盖,false,false,无此项,有原配,有原配,有原配,有原配,有原配
+summoner,summoner_drive,,summoner_ember_rail,离轨,14,沿用原指令,None,选择变招+装配原令+伙伴,32,720,pet,,,,延迟36拍,TRACE_LABEL_ONLY,变招不是技能段，不可替换原令载体,false,false,无此项,章节,章节/夜航,章节/夜航,章节/夜航,章节/夜航
+summoner,summoner_feather,,summoner_mist_latch,移灯,32,沿用原指令,None,选择变招+装配原令+伙伴,46,1200,pet,,,,延迟48拍,TRACE_LABEL_ONLY,变招不是技能段，不可替换原令载体,false,false,无此项,章节,章节/夜航,章节/夜航,章节/夜航,章节/夜航
+summoner,summoner_step_wall,,summoner_stone_gap,留隙,30,沿用原指令,None,选择变招+装配原令+伙伴,24,960,pet,,,,延迟48拍,TRACE_LABEL_ONLY,变招不是技能段，不可替换原令载体,false,false,无此项,章节,章节/夜航,章节/夜航,章节/夜航,章节/夜航
+summoner,summoner_tidehart,,summoner_tidehart,引潮鹿,50,独立按键,None,场内伙伴,36,2880,pet,,,,主浪/回响38/56拍,MISSING_SKILL,临时契灵，无战役段和字段白名单,false,false,无此项,章节,章节/夜航,章节/夜航,章节/夜航,章节/夜航

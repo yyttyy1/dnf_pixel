@@ -1,0 +1,255 @@
+--- a/Assets/Campaign/Runtime/Adventure/JournalHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/JournalHud.cs
+@@ -7,15 +7,23 @@
+ {
+     public sealed partial class M4Game
+     {
+-        static readonly string[] journalGroups = { "主线", "委托", "传闻与补遗", "已完成" };
++        static readonly string[] journalGroups = { "主线", "委托", "传闻与补遗", "已完成", "挑战", "轻松" };
+         const int JournalPageSize = 5;
+         JournalGroup journalGroup;
+         JournalTask[] journalRows;
++        JournalOuting[] outings;
++        int JournalCount => outings?.Length ?? journalRows.Length;
+         int journalIndex;
+ 
+         void JournalFilter(JournalGroup group, JournalTask focus = null)
+         {
+             journalGroup = group;
++            outings = group == JournalGroup.Challenge || group == JournalGroup.Leisure ? game.Outings(journal, group) : null;
++            if (outings != null)
++            {
++                journalIndex = Math.Max(0, Array.FindIndex(outings, OutingPinned));
++                return;
++            }
+             journalRows = journal.Tasks.Where(t => t.In(group))
+                 .OrderByDescending(t => t.Primary).ThenByDescending(t => t.CanTrack)
+                 .ThenByDescending(t => t.Chapter).ToArray();
+@@ -26,18 +34,25 @@
+         {
+             if (keys.IsPressed(Interact)) { PinJournal(); return; }
+             int group = keys.IsPressed(MoveRight) ? 1 : keys.IsPressed(MoveLeft) ? -1 : 0;
+-            if (group != 0) JournalFilter((JournalGroup)(((int)journalGroup + group + 4) % 4));
+-            else if (journalRows.Length > 0)
++            int n = journalGroups.Length;
++            if (group != 0) JournalFilter((JournalGroup)(((int)journalGroup + group + n) % n));
++            else if (JournalCount > 0)
+             {
+                 int row = keys.IsPressed(MoveDown) ? 1 : keys.IsPressed(MoveUp) ? -1 : 0;
+-                journalIndex = (journalIndex + row + journalRows.Length) % journalRows.Length;
++                journalIndex = (journalIndex + row + JournalCount) % JournalCount;
+             }
+         }
+ 
+         void PinJournal()
+         {
+-            if (journalRows.Length == 0) return;
+-            var row = journalRows[journalIndex];
++            if (JournalCount == 0)
++            {
++                if (outings != null) JournalFilter(JournalGroup.Main);
++                return;
++            }
++            var outing = outings?[journalIndex];
++            if (outing != null && (outing.Task == null || outing.Revisit)) { VisitOuting(outing); return; }
++            var row = outing?.Task ?? journalRows[journalIndex];
+             if (!row.CanTrack) return;
+             if (game.JournalPinned(row)) game.StopTracking();
+             else if (!game.TrackJournal(row.Id)) { OpenJournal(); return; }
+@@ -48,6 +63,40 @@
+             SyncPanel();
+         }
+ 
++        bool OutingPinned(JournalOuting item) => item.Task != null ? game.JournalPinned(item.Task) :
++            item.Door >= 0 && world.Destination == item.Door;
++
++        void VisitOuting(JournalOuting item)
++        {
++            if (world.Panel != 4 || game.InRoom || game.Pending || game.Trail.Active ||
++                world.AtQuay || world.TravelOpen || world.Party != null) return;
++            bool cancel = OutingPinned(item);
++            world.Close();
++            game.CloseSite();
++            SyncPanel();
++            if (!game.Walking) return;
++            if (item.Visit != JournalVisit.None)
++            {
++                // Looking through a book or trying clothes leaves the street route intact.
++                SetAtlas(item.Visit switch {
++                    JournalVisit.Wardrobe => AtlasPage.Wardrobe,
++                    JournalVisit.Codex => AtlasPage.Codex,
++                    _ => AtlasPage.Story
++                });
++                return;
++            }
++            if (cancel) { game.StopTracking(); world.UnmarkDoor(); }
++            else if (item.Revisit)
++            {
++                int chapter = item.Task.Chapter;
++                if (game.Rumors.Chapter(chapter).Done && game.TrackRumor(chapter)) world.UnmarkDoor();
++                return;
++            }
++            else if (!(item.Door == QuayMap.Summit ? game.Ended && game.ReadSummit().Ready : game.CanEcho) ||
++                     !world.MarkDoor(item.Door)) return;
++            game.Sound("UiConfirm");
++        }
++
+         string JournalInteract => keys.Profile.GetKey(Interact) == InputKey.None ? "点击互动提示" : "按 " + Key(Interact) + " 互动";
+ 
+         void JournalPanel()
+@@ -55,19 +104,21 @@
+             Panel(48,120,1180,82);
+             if (Button(72,136,116,"返回")) { tab = page = 0; return; }
+             Label(205,138,155,"冒险手记",title);
+-            for (int g = 0; g < 4; ++g)
+-                if (Button(368+211*g,136,201,journalGroups[g],(int)journalGroup == g))
++            for (int g = 0; g < journalGroups.Length; ++g)
++                if (Button(368+140*g,136,132,journalGroups[g],(int)journalGroup == g))
+                 { JournalFilter((JournalGroup)g); return; }
+ 
+             Panel(48,213,468,387);
+             Panel(528,213,700,387);
+-            int count = journalRows.Length;
++            int count = JournalCount;
+             int first = journalIndex / JournalPageSize * JournalPageSize;
+             for (int i = first; i < Math.Min(first+JournalPageSize,count); ++i)
+             {
+-                var entry = journalRows[i];
+-                string marker = game.JournalPinned(entry) ? "追踪 · " : "";
+-                if (Button(65,229+(i-first)*58,434,marker+"一二三四"[entry.Chapter-1]+"章   "+entry.Title, i == journalIndex))
++                var item = outings?[i];
++                bool pinned = item != null ? OutingPinned(item) : game.JournalPinned(journalRows[i]);
++                string marker = pinned ? "追踪 · " : "";
++                string caption = item?.Title ?? "一二三四"[journalRows[i].Chapter-1]+"章   "+journalRows[i].Title;
++                if (Button(65,229+(i-first)*58,434,marker+caption, i == journalIndex))
+                 { journalIndex = i; return; }
+             }
+             if (count > JournalPageSize)
+@@ -78,6 +129,7 @@
+                 Label(245,536,95,$"{current+1} / {pages}",small);
+                 if (Button(364,532,135,"下一页")) { journalIndex = (current+1)%pages*JournalPageSize; return; }
+             }
++            if (outings != null) { DrawOuting(); return; }
+             if (count == 0)
+             {
+                 Label(75,230,420,"暂无" + journalGroups[(int)journalGroup] + "条目",body);
+@@ -102,6 +154,30 @@
+             else Label(550,522,645,row.Done ? "记录已归档" : "条件未满足，暂不能追踪。",small,60);
+         }
+ 
++        void DrawOuting()
++        {
++            string key = keys.Profile.GetKey(Interact) == InputKey.None ? "" : Key(Interact) + "  ";
++            if (outings.Length == 0)
++            {
++                Label(75,230,420,"当前没有可选挑战",body);
++                Label(550,243,648,"先看看主线的下一步，或切到「轻松」逛逛镇子。",body,74);
++                if (Button(905,532,295,key+"查看主线",true)) PinJournal();
++                return;
++            }
++            var item = outings[journalIndex];
++            bool pinned = OutingPinned(item);
++            bool visit = item.Visit != JournalVisit.None;
++            Label(550,230,648,(journalGroup == JournalGroup.Challenge ? "挑战 · 读招与走位" : "轻松 · 逛街与收集") + "   /   随时可换",small,40);
++            Label(550,278,648,item.Title,body,54);
++            Label(550,339,648,item.State,small,44);
++            Label(550,390,648,item.Goal,body,68);
++            Label(550,464,648,"去处   " + item.Place,small,52);
++            string hint = visit ? "保留街上引路" : pinned ? "取消后可另选去处" :
++                item.Task?.Site == "atlas" ? "在街上打开委托册" : "到达后" + JournalInteract;
++            Label(550,525,340,hint,small,59);
++            if (Button(905,532,295,key+(visit ? "直接打开" : pinned ? "取消追踪" : "追踪此项"),true)) PinJournal();
++        }
++
+         string journalNotice;
+         double journalUntil;
+         void JournalStreet(int y)
+--- a/Assets/Campaign/Runtime/Adventure/JournalTasks.cs
++++ b/Assets/Campaign/Runtime/Adventure/JournalTasks.cs
+@@ -7,7 +7,26 @@
+ 
+ namespace DnfPixel.Adventure
+ {
+-    internal enum JournalGroup { Main, Commission, Rumor, Completed }
++    internal enum JournalGroup { Main, Commission, Rumor, Completed, Challenge, Leisure }
++
++    // Extra destinations live only in the two outing filters. Never add them to Tasks,
++    // where they would affect main objectives, chapter totals and the completed archive.
++    internal enum JournalVisit { None, Wardrobe, Codex, Story }
++    internal sealed class JournalOuting
++    {
++        internal readonly JournalTask Task;
++        internal readonly int Door;
++        internal readonly JournalVisit Visit;
++        internal readonly string Title, Goal, Place, State;
++        internal bool Revisit => Task?.Done == true;
++
++        internal JournalOuting(string title, string goal, string place, string state,
++            JournalTask task = null, int door = -1, JournalVisit visit = JournalVisit.None)
++        {
++            Title = title; Goal = goal; Place = place; State = state;
++            Task = task; Door = door; Visit = visit;
++        }
++    }
+ 
+     // No option indices, actions or save references cross the boundary into the book.
+     internal sealed class JournalTask
+@@ -31,6 +50,58 @@
+ 
+     internal sealed partial class Campaign
+     {
++        internal JournalOuting[] Outings(JournalBook book, JournalGroup group)
++        {
++            var rows = new List<JournalOuting>();
++            bool challenge = group == JournalGroup.Challenge;
++            var chapters = new HashSet<int>();
++            var summit = ReadSummit();
++            foreach (var task in book.Tasks.Where(t => t.CanTrack).OrderByDescending(t => t.Primary))
++            {
++                // A bounty in progress points back to a main route. Once earned, offer
++                // its actual collection page once per chapter, even with several medals.
++                if (task.Id.StartsWith("medal:", StringComparison.Ordinal))
++                {
++                    if (!challenge && task.Site == "atlas" && chapters.Add(task.Chapter))
++                        rows.Add(new JournalOuting("领章 · 第" + "一二三四"[task.Chapter-1] + "章", task.Goal,
++                            task.Place, "有奖章待领 · 到委托册自行选择", task));
++                    continue;
++                }
++                bool trial = task.Id == ChapterGraph.Trial;
++                if (trial && !summit.Ready) continue;
++                bool battle = trial || task.Id == "rumor:1" || task.Id.StartsWith("hunt:", StringComparison.Ordinal) ||
++                    task.Id.StartsWith("sail:", StringComparison.Ordinal) || config.chapterRooms.Any(r => r.nodeId == task.Id);
++                if (battle == challenge)
++                    rows.Add(new JournalOuting(task.Title, task.Goal, task.Place, task.Progress, task));
++            }
++            if (challenge)
++            {
++                if (Ended && summit.Ready)
++                    rows.Add(new JournalOuting("再战 · 抹平者", summit.Hint, "南街阵 → 候钟埠 · " + QuayMap.Names[QuayMap.Summit],
++                        "已通关 · 可再战", door: QuayMap.Summit));
++                // The notice-board dialog temporarily blocks Walking. CanEcho is checked
++                // again after leaving the dialog, before a door is marked.
++                if (EchoLedger.Open(P) && Service.ActiveAdventures == 0 && !Pending)
++                    for (int i = 0; i < EchoEncounter.Choices.Length; i++)
++                    {
++                        var choice = EchoEncounter.Choices[i];
++                        bool counter = P.echo.Counters.Contains(EchoLedger.Rooms[i]);
++                        rows.Add(new JournalOuting("回响 · " + choice.title, SummonGrowth.Caption(P,choice.challenge),
++                            "南街阵 → 候钟埠 · " + QuayMap.Names[i], counter ? "反制已记录 · 可再战" : "可反复挑战 · 尚无反制记录",door:i));
++                    }
++            }
++            else
++            {
++                foreach (var task in book.Tasks.Where(t => t.Done && t.Id.StartsWith("rumor:", StringComparison.Ordinal)))
++                    rows.Add(new JournalOuting("回访 · " + task.Title, "听听旧址的新消息。看完选「返回街上」即可。",
++                        task.Place, "调查已完成 · 无需参战", task));
++                rows.Add(new JournalOuting("试试新装", "在镜前转身，挑选喜欢的装束和肤色。", "冒险册 → 衣橱", "随时可去", visit:JournalVisit.Wardrobe));
++                rows.Add(new JournalOuting("翻看怪物图鉴", "查看已知招式，为下次出发做准备。", "冒险册 → 怪物图鉴", "随时可去", visit:JournalVisit.Codex));
++                rows.Add(new JournalOuting("翻阅暮铃镇志", "回看旅途中的故事。", "冒险册 → 暮铃镇志", "随时可去", visit:JournalVisit.Story));
++            }
++            return rows.ToArray();
++        }
++
+         // One cached book of medals for the existing award UI and the journal, scoped to this seat.
+         readonly string journalPath;
+         BountyBook marks;

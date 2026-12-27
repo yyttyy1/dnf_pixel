@@ -1,0 +1,100 @@
+V15 Fix 1915 files b57ad87a31992f6256584e6ce7b77d715dd6a19ffda4b9534a5e99d918791253
+V14 1836 files b13a654ca6f2510ec50e3779f266faf47f5c3f551d0cf54dee2481ffc8ffa421
+978 unique GUIDs; 15 mirror WAVs
+V14 rollback: 22 replacements and 79 additions excluded; 1836 original file digests verified.
+Loopback: same machine, real TCP, no physical two-device test. Release gate closed.
+P50 origins, events, results; P87 track invariants; P90 journal; P108 chorus: all matched.
+production: 320 sources, 3 CS0169
+trace: 327 sources, 3 CS0169
+lobby: 335 sources, 3 CS0169
+raid: 326 sources, 3 CS0169
+chorus: 332 sources, 3 CS0169
+fixtures: 322 sources, 3 CS0169
+v14-reader: 301 sources, 3 CS0169
+archive: 322 sources, 3 CS0169
+PASS 252 assertions: two jobs, dojo, quay, three drills, retry, full, lock, review, UI, return, reload.
+PASS P42 masks and return, P46 both first lights and abort, P48 full and three practice starts
+PASS 1/2/3 routes, failed boarding recovery, invalid party and damaged-mask return
+PASS actual quay mask: five gates + south ring to ferry and back, disconnected sign
+PASS eight independent keepsake combinations, seat change clears page, lamp, outfit and badge
+PASS old J30 room admits formal seats, no mirror
+PASS host exits mid-run: both lobby, no ticket, locks released
+PASS host offline durable request, original local outbox only, guest untouched
+PASS J30 formal/mirror mismatch oldHost=False
+PASS SS host=0 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=0 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+Detached final X: SM host=0 tick=1279 ended=True won=True review=False badge=False
+Detached next Z: SM host=0 review=False badge=True
+PASS SM host=0 guest pause → leave → next mark seat retained → solo win; no departed award
+PASS J30 formal/mirror mismatch oldHost=True
+PASS MM host=1 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=1 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+Detached final X: SM host=1 tick=1279 ended=True won=True review=False badge=False
+Detached next Z: SM host=1 review=False badge=True
+PASS SM host=1 guest pause → leave → next mark seat retained → solo win; no departed award
+P50: 16 cases, 1537 paired ticks, 145 events, 6267 assertions
+PASS SS-0-normal
+PASS SS-0-rtt120
+PASS SS-0-jitter
+PASS SS-0-drop
+PASS SS-0-returns
+PASS SS-1-normal
+PASS SS-1-rtt120
+PASS SS-1-jitter
+PASS SS-1-drop
+PASS SS-1-returns
+PASS SM-0-normal
+PASS SM-0-rtt120
+PASS SM-0-jitter
+PASS SM-0-drop
+PASS SM-0-returns
+PASS SM-1-normal
+PASS SM-1-rtt120
+PASS SM-1-jitter
+PASS SM-1-drop
+PASS SM-1-returns
+PASS MM-0-normal
+PASS MM-0-rtt120
+PASS MM-0-jitter
+PASS MM-0-drop
+PASS MM-0-returns
+PASS MM-1-normal
+PASS MM-1-rtt120
+PASS MM-1-jitter
+PASS MM-1-drop
+PASS MM-1-returns
+PASS mirror matrix 30
+PASS wrong version refused
+PASS practice refused and formal/mirror separated, formalHost=True
+PASS host exit and release: 0
+PASS leave at next mark, solo clear, no departed ticket: 0
+PASS restart blocked save + lost ACK, wrong fixed roster rejected: 0
+PASS practice refused and formal/mirror separated, formalHost=False
+PASS host exit and release: 1
+PASS leave at next mark, solo clear, no departed ticket: 1
+PASS restart blocked save + lost ACK, wrong fixed roster rejected: 1
+P87 PASS: 305393 assertions, 156 tracks; max snapshot 4988 bytes
+PASS SM-0-drop battles=2 returns=1 drops=3
+P19 passed=1/1
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Lantern ×2 base orders only; mirror full + 3 practice input paths, no accidental attacks/dials; range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+PASS V11 -> V15: two seats, journal, keepsakes, reopen and rollback fence
+PASS V12 -> V15: two seats, journal, keepsakes, reopen and rollback fence
+PASS V13 -> V15: two seats, journal, keepsakes, reopen and rollback fence
+PASS V14 -> V15: two seats, journal, keepsakes, reopen and rollback fence
+PASS V15 -> V15: two seats, journal, keepsakes, reopen and rollback fence
+PASS Jump15 -> V15: two seats, journal, keepsakes, reopen and rollback fence
+PASS seed v14: two level 50 trios, J, first voyage + paper kite + festival attire, second pending
+PASS upgrade v15: two level 50 trios, J, first voyage + paper kite + festival attire, second pending, lock, backup, mirror badge once, resume + reopen
+PASS read v14: two level 50 trios, J, first voyage + paper kite + festival attire, second pending
+PASS V14 rejects live v15 marker in isolated clone
