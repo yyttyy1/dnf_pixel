@@ -1,5 +1,11 @@
 # dnf_pixel 工作记录
 
+## 2026-12-28 上海 · 三套城镇界面与原创视听选稿
+
+剑士单机版 `Builds/暮铃镇-剑士单机版-20261228-000142-界面三案预览/Player/Campaign.exe`，右上亭子进入「城镇风格」，预览图下任选界面。三套与五景独立，界面重启恢复 A。原十页和修正步态均保留，同时带回响第三胜后入山修正。[单机包](plans/p4/solo/TownBuild/progress.md) · [实拍验收](plans/p4/solo/TownCapture/progress.md) · [布局研究](plans/p4/solo/TownLookReview/progress.md)。
+
+离线 `Builds/暮铃镇-视听选稿台/index.html` 逐项混选三案、36 首配乐、66 段短音。心形标记，右上下载中文清单。本轮是候选，声音未替换到游戏，技能待定。[复建](plans/p4/solo/SoundDesk/README.md) · [正式版独验](plans/p4/solo/SoundCheck/progress.md)。
+
 ## 2026-12-27 21:56 上海 · 剑士城镇比例修正与实机录像
 
 五景包以同一角色站姿为准，替换城镇动作图集，步行身高从 129–132 调整为 107–110，站立为 108。实包 `Builds/暮铃镇-剑士单机版-20261227-215207-五景-剑士比例修正.zip`，入口 `Player/Campaign.exe`。实录和对比在 `Builds/暮铃镇-城镇行走实录-20261227-215207/`。[同版验收](plans/p4/solo/WalkQA/progress.md) · [构建](plans/p4/solo/WalkBuild/progress.md) · [双职同步](plans/p4/game/WalkJoin/progress.md) · [后续分工](plans/p4/dispatch.md)。

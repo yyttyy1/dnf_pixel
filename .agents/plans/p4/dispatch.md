@@ -1,5 +1,7 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-28 上海 · 城镇选稿交付。** [五款像素游戏布局研究](solo/TownLookReview/progress.md) 后，A 精简身份牌、悬停显示标签，B 卷轴侧栏，C 底部战徽，三版仅在可用动作上显示交互键。`town_build` 交还后龙执行二轮 `build` 和 `restore`，`town_capture` 同版复验 62 帧与昼夜，`town_ship` 已交[三案剑士单机包](solo/TownBuild/progress.md)（含回响入山修正）。`sound_desk` 和 `sound_check` 已交[视听选稿台](solo/SoundCheck/progress.md)：35 项含一项界面，102 段实播。勿重复构建、实拍和验收。等玩家选稿，保留备选，不提前换掉实包音频，技能音效暂缓。双职实机、跨设备与正式护石尚未验收。后续仍按 20 分钟信号核编号、独立只读验收、查实空位再分配，仅龙回执。`dd62f059f2` 已回执。
+
 **2026-12-27 23:16 上海 · `dd62f059f2`。** 龙已核待回执，独立只读 `accept_1227_dd62` 已完成本轮信号验收，核过双职流程、两项活动和复建 87 件证据、召唤原记录 92 件、四份项目 8,260 件。此前五组已停。`twin_sword` 续 [EchoSword](solo/EchoSword/progress.md)，`echo_five` [EchoFive](solo/EchoFive/progress.md)，`echo_wire` [EchoWire](game/EchoWire/progress.md)，`echo_join` [EchoJoin](game/EchoJoin/progress.md) 均交卷。五景、双职均复现回响第 3、4 胜后入山误拒；[同一行修正](solo/TwinSummon/admission.patch)后均通过。回环、对端与独立回退核过，双职修正版副本 Walk `d0f3c561…` 与 Solo `986ced49…`，未覆盖旧包。分工已验，勿重复派发或回执，勿运行 tick。
 
 用户要多套城镇 UI 供选，参考其他像素游戏的留白、快捷栏和互动，不复制素材。只读 `p4-walkbuild/run-walk01/Project`。`town_hud`、`town_paper`、`town_crest` 分别负责 `solo/TownHud`、`TownPaper`、`TownCrest` 三版布局；`town_enamel` 和 `town_frames` 在 `TownEnamel`、`TownFrames` 交 13 枚图标和主题控件；`town_join` 独占 `TownJoin` 合流。`town_build` 在 `TownBuild` 唯一构建三案预览，`town_capture` 在 `TownCapture` 唯一隔离实机截图，`pixel_ui_review` 在 `TownLookReview` 参考实机并复核。切换本次有效，用户定稿前保留三套，与五个城景分开。严禁修改玩家档、旧包或根工程。

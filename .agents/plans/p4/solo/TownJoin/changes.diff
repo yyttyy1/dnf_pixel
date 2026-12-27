@@ -1,0 +1,524 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -19,8 +19,13 @@
+             font = font, fontSize = size, wordWrap = true, alignment = TextAnchor.MiddleLeft,
+             normal = { textColor = color }
+         };
++        bool TownMenuSkin => world != null && !game.InRoom && !game.Pending && !game.Trail.Active &&
++            !world.AtQuay && world.Party == null && game.Practice == null;
+         void Panel(float x, float y, float w, float h)
+         {
++            // Nested legacy pages also contain hand-painted dark charts and item rows.
++            // Keep their light text legible against the dark liner on all three frames.
++            if (TownMenuSkin) { TownFrames.Plate(new Rect(x,y,w,h),dark:true); return; }
+             GUI.color = Ink;
+             GUI.DrawTexture(new Rect(x,y,w,h), Texture2D.whiteTexture);
+             GUI.color = Gold;
+@@ -29,6 +34,7 @@
+         }
+         bool Button(int x, int y, int width, string text, bool selected = false)
+         {
++            if (TownMenuSkin) return TownFrames.Button(new Rect(x,y,width,50),text,font,selected);
+             GUI.backgroundColor = selected ? new Color(1f,.73f,.32f) : new Color(.62f,.6f,.79f);
+             bool pressed = GUI.Button(new Rect(x, y, width, 50), text, button);
+             GUI.backgroundColor = Color.white;
+@@ -108,13 +114,13 @@
+         }
+         void StreetMap()
+         {
+-            Panel(136,12,1008,696);
+-            Label(166,29,470,"暮铃镇   /   街区图",title);
++            TownFrames.Plate(new Rect(136,12,1008,696),true);
++            TownHeading(164,26,347,"map","暮铃镇  /  街区图");
+             if (Button(928,25,181,Key(Pause)+"   返回")) { world.Close(); SyncPanel(); return; }
+             canvas.Overview(world);
+             var target = new StreetRoute(game,world);
+             string route = RouteDirections(target,true);
+-            Label(521,29,390,"方块是你 · 金线为可走路线",small);
++            TownFrames.Text(new Rect(517,29,390,42),"青点是你  ·  金线指向目标",font,20,Jade);
+             int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+             foreach(var site in mapSites)
+             {
+@@ -122,20 +128,21 @@
+                 int x=160+(int)Math.Round(site.x*.625), y=90+(int)Math.Round(site.y*.625);
+                 int labelY=Math.Abs(px-x)<76 && Math.Abs(py-y+26)<23 ? y+10 : y-46;
+                 if (site.id == "shift_board") labelY = y - 85;
+-                Panel(x-58,labelY,116,38);
+-                if (site.id == target.Site) TrialLine(x-58,labelY+34,116,4,Gold);
++                bool goal = site.id == target.Site;
++                TownFrames.Plate(new Rect(x-58,labelY,116,38),goal);
+                 if (site.id == "south_ring")
+                 {
+                     canvas.OverviewRing(x-40,labelY+19);
+-                    Label(x-22,labelY,80,site.name,small,38);
+-                }
+-                else Label(x-47,labelY,112,site.name,small,38);
++                    TownFrames.Text(new Rect(x-22,labelY,70,38),site.name,font,19,goal ? Gold : Ivory,TextAnchor.MiddleCenter);
++                }
++                else TownFrames.Text(new Rect(x-48,labelY,96,38),site.name,font,19,goal ? Gold : Ivory,TextAnchor.MiddleCenter);
+                 TrialLine(x-4,y-4,9,9,Gold);
+             }
+             TrialLine(px-10,py-10,21,21,Ink);
+             TrialLine(px-7,py-7,15,15,Jade);
+-            Label(166,634,935,target.Title,body,33);
+-            Label(166,667,935,route,small,33);
++            GUI.DrawTexture(new Rect(168,645,40,40),TownGlyphs.Get("pin"));
++            TownFrames.Text(new Rect(220,633,888,33),target.Title,font,22,Gold);
++            TownFrames.Text(new Rect(220,665,888,32),route,font,19,Jade);
+         }
+         static readonly (string id,string name,int x,int y)[] mapSites = TownWalkV02.Sites.Concat(new[] { ("south_ring", "南街阵", 846, 602) }).ToArray();
+         string SiteName(string id) => id == "gate" ? "南门   /   选择下一步" : mapSites.FirstOrDefault(s=>s.id==id).name ?? "路线";
+@@ -152,38 +159,20 @@
+             if (world.AtQuay) { QuayHud(); return; }
+             if (tab == 0 && !game.SiteMenu)
+             {
+-                string near = world.Near;
+-                Panel(18,16,650,68);
+-                Label(33,28,188,game.Ended ? "旅程已完成" : "暮铃镇 · 剑士",title);
+-                if (Button(219,25,128,"城镇风格")) { SetAtlas(TownStylePage); return; }
+-                Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/{game.RoomCount}",small);
+-                Panel(694,16,568,68);
+-                if(Button(704,25,87,world.Running ? "步行" : "跑步")) world.Running = !world.Running;
+-                if(Button(797,25,96,"街区图")) { Shortcut(5); return; }
+-                if(Button(899,25,94,"任务")) { Shortcut(4); return; }
+-                if(Button(999,25,154,HubMailLabel("冒险册"),true)) { SetAtlas(AtlasPage.Guide); return; }
+-                if(Button(1159,25,92,"设置")) { OpenPreferences(); return; }
+-                // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+-                int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
+-                JournalStreet(y);
+-                if (near != null)
+-                {
+-                    if (Button(746,y+17,498,RouteKey+"   "+(near == "south_ring" ? "去候钟埠" : game.SitePrompt(near)),true)) TouchSite();
+-                }
+-                else
+-                {
+-                    Label(749,y+4,498,Key(MoveLeft)+Key(MoveUp)+Key(MoveDown)+Key(MoveRight)+" 移动    "+Key(Pause)+" 菜单    "+Key(QuickSave)+" 保存",small,36);
+-                    Label(749,y+40,498,AtlasShortcutHint(),small,36);
+-                }
+-                if (ResidentClick()) SetAtlas(AtlasPage.Residents);
++                switch (TownLook.Index)
++                {
++                    case 1: DrawPaperStreet(); break;
++                    case 2: DrawCrestStreet(); break;
++                    default: DrawTownStreet(); break;
++                }
+                 return;
+             }
+             if (tab == 5) { StreetMap(); return; }
+-            Panel(28,24,1224,82);
+-            Label(58,42,389,"暮铃镇   /   冒险手记",title);
+-            Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
++            TownFrames.Plate(new Rect(48,24,1180,82),true);
++            TownHeading(75,41,324,tab == 4 ? "quest" : "bell","暮铃镇  /  冒险手记");
++            TownFrames.Text(new Rect(405,41,478,50),$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}",font,21,Ivory);
+             if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+-            if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
++            if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,124,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+             {
+                 bool routes = game.SiteRoutes;
+@@ -207,17 +196,17 @@
+                     }
+                 }
+                 if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+-                Panel(841,126,386,474);
++                Panel(811,126,417,474);
+                 if (game.RumorPanel > 1) DrawRumorPanel();
+                 else
+                 {
+-                    Label(879,151,309,"随身菜单",title);
+-                    if (Button(879,224,309,"任务  ·  冒险手记")) { Shortcut(4); return; }
+-                    if (Button(879,286,309,"技能  ·  装配")) { Shortcut(3); return; }
+-                    if (Button(879,348,309,"装备  ·  预设")) { Shortcut(1); return; }
+-                    if (Button(879,410,309,"制作  ·  升阶")) { Shortcut(2); return; }
+-                }
+-                if (Button(879,514,309,"返回街上")) { world.Close(); SyncPanel(); return; }
++                    Label(852,151,338,"随身菜单",title);
++                    if (TownFrames.Button(new Rect(852,224,338,50),"任务  ·  冒险手记",font,false,TownGlyphs.Get("quest"))) { Shortcut(4); return; }
++                    if (TownFrames.Button(new Rect(852,286,338,50),"技能  ·  装配",font,false,TownGlyphs.Get("sword"))) { Shortcut(3); return; }
++                    if (TownFrames.Button(new Rect(852,348,338,50),"装备  ·  预设",font,false,TownGlyphs.Get("style"))) { Shortcut(1); return; }
++                    if (TownFrames.Button(new Rect(852,410,338,50),"制作  ·  升阶",font,false,TownGlyphs.Get("coin"))) { Shortcut(2); return; }
++                }
++                if (Button(852,514,338,"返回街上")) { world.Close(); SyncPanel(); return; }
+             }
+             else
+             {
+@@ -228,10 +217,10 @@
+                 if (tab == 0) { world.Close(); SyncPanel(); return; }
+             }
+             if (tab == 1 && page == 0 && gearSlot == "weapon") return;
+-            Panel(28,615,1224,80);
++            Panel(48,615,1180,80);
+             if (tab == 4)
+-                Label(52,619,1176,Key(MoveLeft)+" / "+Key(MoveRight)+" 分类     "+Key(MoveUp)+" / "+Key(MoveDown)+" 选条目     "+Key(Pause)+" 返回    ·    翻阅和追踪不领取奖励",small,72);
+-            else Label(52,619,1176,game.Message,body,72);
++                Label(76,619,1128,Key(MoveLeft)+" / "+Key(MoveRight)+" 分类     "+Key(MoveUp)+" / "+Key(MoveDown)+" 选条目     "+Key(Pause)+" 返回    ·    翻阅和追踪不领取奖励",small,72);
++            else Label(76,619,1128,game.Message,body,72);
+         }
+ 
+         void Skills()
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -151,6 +151,9 @@
+         }
+         void OnDestroy()
+         {
++            TownFrames.Dispose();
++            TownGlyphs.Dispose();
++            DisposeCrest();
+             StopExpedition();
+             CloseLobby();
+             DisposeFinale();
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -143,9 +143,9 @@
+             Label(406,128,470,world.Party != null ? "远征菜单 · 战斗继续" : danger ? (game.InRoom?(world.AtQuay?"撤回门外？":"撤回南门？"):"保存并退出？"):"旅程暂停",title);
+             string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?(world.AtQuay?"撤回门外":"撤回南门"):"保存并退出","脱困回暮铃镇"};
+             if (world.Party != null) { items[3]="离队 · 回双人大厅"; items[4]="离队 · 回暮铃镇"; }
+-            for (int i=0;i<PauseCount;i++) if (Button(406,196+i*63,468,items[i],i==pauseRow)) { PausePick(i); return; }
++            for (int i=0;i<PauseCount;i++) if (Button(406,TownMenuSkin ? 183+i*61 : 196+i*63,468,items[i],i==pauseRow)) { PausePick(i); return; }
+             Label(406,486,472,danger && game.InRoom ? "本房未结算的收获会放弃，已保存的进度保留。" : prefs.Message,small,62);
+-            Label(406,535,480,NavHelp,small);
++            Label(406,TownMenuSkin ? 550 : 535,480,NavHelp,small);
+         }
+         bool PreferencesFrame()
+         {
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -105,7 +105,8 @@
+             if (atlas == TownStylePage) { DrawTownStyle(); return; }
+             if (atlas == AtlasPage.EchoHunt) { DrawEchoHunt(); return; }
+             Panel(46,53,1188,614);
+-            Label(80,69,294,"暮铃镇   /   冒险册",title);
++            TownFrames.Plate(new Rect(62,64,1156,60),true);
++            TownHeading(78,70,294,"book","暮铃镇  /  冒险册");
+             if (atlas==AtlasPage.Lobby)
+             {
+                 Label(390,70,406,$"{RosterName}    Lv.{game.P.level}",small);
+@@ -113,10 +114,10 @@
+                 string hint=shortcut==InputKey.None ? "" : "  "+shortcut;
+                 if (Button(812,66,198,"本机设置"+hint)) { OpenLobbySettings(); return; }
+             }
+-            else Label(390,70,590,$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",small);
+-            if (Button(1022,66,178,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
++            else TownFrames.Text(new Rect(390,70,610,48),$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",font,21,Ivory);
++            if (Button(1022,69,178,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
+             if (HubMenu()) return;
+-            Label(318,595,892,StoryLine,small,54);
++            Label(330,590,870,StoryLine,small,60);
+             var area = new Rect(0,0,900,450);
+             GUI.BeginGroup(new Rect(314,132,area.width,area.height));
+             try
+--- a/Assets/Campaign/Runtime/Adventure/TownStyleHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownStyleHud.cs
+@@ -93,28 +93,28 @@
+         void DrawTownStyle()
+         {
+             int selected = canvas.PreviewStyle;
+-            Panel(0,0,1280,720);
+-            Label(38,21,180,"城镇风格",title);
++            TownFrames.Plate(new Rect(0,0,1280,720),true);
++            TownHeading(33,18,179,"style","城镇风格");
+             for (int i = 0; i < TownStyle.Names.Length; ++i)
+             {
+                 int x = 222 + 166*i;
+                 if (Button(x,17,158,TownStyle.Names[i],selected == i)) { PreviewTownStyle(i); return; }
+-                if (selected == i) TrialLine(x,70,158,4,Gold);
+             }
+-            if (Button(1118,17,124,"取消")) { SetAtlas(AtlasPage.Closed); return; }
++            if (Button(1066,17,176,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
+ 
+             // Same seven state layers, chapter decorations and landmarks as the street map.
+             TrialLine(158,88,964,544,Gold);
+             canvas.Overview(world, true);
++            if (DrawLookPicker()) return;
+             if (Button(19,335,122,"上一款")) { PreviewTownStyle(TownStyle.Next(selected,-1)); return; }
+             if (Button(1139,335,122,"下一款")) { PreviewTownStyle(TownStyle.Next(selected,1)); return; }
+ 
+             string hint = MenuKeys.Rescue(keys) ? "左右切换    Enter 使用    Esc 取消" :
+                 $"{Key(MoveLeft)} {Key(MoveRight)} 切换    {Key(Interact)} 使用    {Key(Pause)} 取消";
+-            Label(160,636,611,$"{selected+1} / {TownStyle.Names.Length}    {TownStyle.Names[selected]}     ·     使用中：{TownStyle.Names[canvas.CurrentStyle]}",body,36);
+-            Label(160,672,611,styleNotice ?? hint,small,34);
+-            if (Button(782,648,155,"还原原貌")) { ApplyTownStyle(true); return; }
+-            if (Button(947,648,173,"使用并返回",true)) ApplyTownStyle(false);
++            TownFrames.Text(new Rect(50,636,796,35),$"预览：{TownStyle.Names[selected]}    现用：{TownStyle.Names[canvas.CurrentStyle]}    ·    界面点选即换，本次有效",font,22,Ivory);
++            TownFrames.Text(new Rect(50,672,796,32),styleNotice ?? hint,font,19,Jade);
++            if (Button(863,648,155,"还原原貌")) { ApplyTownStyle(true); return; }
++            if (Button(1028,648,198,"应用城景并返回",true)) ApplyTownStyle(false);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/bounty/BountyHud.cs
++++ b/Assets/Campaign/Runtime/Features/bounty/BountyHud.cs
+@@ -8,7 +8,7 @@
+     {
+         static readonly string[] BountyRegions = { "暮铃山道", "回声铜矿", "逆潮裂谷", "月痕深庭" };
+         readonly Texture2D[] bountyArt = new Texture2D[BountyBook.Jobs.Length];
+-        GUIStyle bountySmall, bountyGold, bountyName, bountyBody, bountyClick;
++        GUIStyle bountySmall, bountyGold, bountyName, bountyBody;
+         int bountyRegion;
+         BountyBook BookOfMarks => game.Marks;
+         string BountyTitle => game == null || BookOfMarks.Worn < 0 || !BookOfMarks.Ready(BookOfMarks.Worn)
+@@ -24,11 +24,7 @@
+ 
+         bool BountyButton(Rect rect, string text, bool marked = false)
+         {
+-            var before = GUI.backgroundColor;
+-            GUI.backgroundColor = marked ? Gold : new Color(.58f, .70f, .82f);
+-            bool pressed = GUI.Button(rect, text, bountyClick);
+-            GUI.backgroundColor = before;
+-            return pressed;
++            return TownFrames.Button(rect,text,font,marked,null,18);
+         }
+ 
+         void DrawBounty(Rect area)
+@@ -39,7 +35,6 @@
+                 bountyBody = Style(17, Ivory);
+                 bountyGold = Style(20, Gold);
+                 bountyName = Style(22, Ivory);
+-                bountyClick = new GUIStyle(GUI.skin.button) { font = font, fontSize = 18, wordWrap = false };
+             }
+             var book = BookOfMarks;
+             book.Reconcile(game.P);
+--- a/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
+@@ -186,11 +186,11 @@
+         bool CodexTab(int x, int y, int w, int h, string text, bool active)
+         {
+             var rect = new Rect(x, y, w, h);
++            if (text.Length > 0) return TownFrames.Button(rect,text,font,active,null,w < 135 ? 16 : 18);
+             bool hot = rect.Contains(Event.current.mousePosition);
+             Color shade = active ? new Color32(73, 61, 57, 255) : new Color32(53, 57, 79, 255);
+             CodexFill(x, y, w, h, hot ? CodexEdge : shade);
+             if (active) CodexFill(x, y + h - 3, w, 3, Gold);
+-            if (text.Length > 0) CodexText(x, y, w, h, text, active ? Gold : Ivory, w < 135 ? codexTag : codexBody, true);
+             return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
+@@ -67,11 +67,7 @@
+ 
+         bool ForgeButton(Rect rect, string caption, bool lit = false, bool enabled = true)
+         {
+-            bool hover = enabled && rect.Contains(Event.current.mousePosition);
+-            ForgeFill(rect, !enabled ? new Color32(39,42,60,255) : hover ? new Color32(78,85,106,255) :
+-                lit ? new Color32(46,85,86,255) : new Color32(54,60,84,255));
+-            ForgeLabel(rect,caption,16,!enabled ? ForgeMuted : lit ? Jade : Ivory,true);
+-            return enabled && GUI.Button(rect,GUIContent.none,GUIStyle.none);
++            return TownAction(rect,caption,lit,enabled);
+         }
+ 
+         void ForgeTile(string id, int x, int y, int size)
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -14,14 +14,13 @@
+         byte[] guideMask;
+         GuidePath guidePath;
+         Texture2D guideMap;
+-        GUIStyle guideBtn, guideText, guideTip, guideTitle;
++        GUIStyle guideText, guideTip, guideTitle;
+         JourneyTips Tactics => new JourneyTips(game.P.classId, keys.Profile);
+ 
+         void DrawGuide(Rect area)
+         {
+-            if (guideBtn == null)
+-            {
+-                guideBtn = new GUIStyle(GUI.skin.button) { font = font, fontSize = 18, wordWrap = false };
++            if (guideText == null)
++            {
+                 guideTitle = Style(23, Gold);
+                 guideText = Style(18, Ivory);
+                 guideTip = Style(17, Jade);
+@@ -45,11 +44,14 @@
+ 
+         bool GuideButton(int x, int y, int width, string text, bool selected = false, int height = 39)
+         {
+-            var previous = GUI.backgroundColor;
+-            GUI.backgroundColor = selected ? new Color(1f,.73f,.32f) : new Color(.62f,.6f,.79f);
+-            bool result = GUI.Button(new Rect(x,y,width,height),text,guideBtn);
+-            GUI.backgroundColor = previous;
+-            return result;
++            var rect = new Rect(x,y,width,height);
++            if (height >= 48) return TownFrames.Button(rect,text,font,selected,null,18);
++            bool hit = TownFrames.Button(rect,"",font,selected);
++            // Keep the tight CJK captions above the lower bevel on the miniature map.
++            var label = new Rect(x+8,y-3,width-16,height);
++            if (GUI.enabled && GUIUtility.hotControl != 0 && rect.Contains(Event.current.mousePosition)) label.y += 2;
++            TownFrames.Text(label,text,font,18,selected ? Gold : Ivory,TextAnchor.MiddleCenter);
++            return hit;
+         }
+ 
+         void GuideRoutes()
+--- a/Assets/Campaign/Runtime/Features/Market/BagPage.cs
++++ b/Assets/Campaign/Runtime/Features/Market/BagPage.cs
+@@ -75,12 +75,7 @@
+ 
+         bool BagButton(int x, int y, int w, string text, bool active = false)
+         {
+-            var rect = new Rect(x, y, w, 37);
+-            ForgeFill(rect, active ? new Color32(45,83,86,255) : rect.Contains(Event.current.mousePosition)
+-                ? new Color32(73,82,104,255) : new Color32(47,54,77,255));
+-            if (active) ForgeFill(new Rect(x, y+35, w, 2), Gold);
+-            BagText(x, y, w, 37, text, active ? Gold : Ivory, 17, true);
+-            return GUI.Button(rect, GUIContent.none, GUIStyle.none);
++            return TownFrames.Button(new Rect(x,y,w,37),text,font,active,null,17);
+         }
+ 
+         void DrawItems(Rect area)
+--- a/Assets/Campaign/Runtime/Features/Market/JournalBoard.cs
++++ b/Assets/Campaign/Runtime/Features/Market/JournalBoard.cs
+@@ -26,7 +26,7 @@
+             {
+                 int n = journal.Tasks.Count(t => t.In((JournalGroup)g));
+                 bool active = (int)journalGroup == g;
+-                string caption = (active ? "›  " : "") + journalGroups[g] + "  " + n;
++                string caption = journalGroups[g] + "  ·  " + n;
+                 if (Button(368+211*g,136,201,caption,active)) { JournalFilter((JournalGroup)g); return; }
+             }
+ 
+@@ -39,8 +39,7 @@
+                 bool selected = i == journalIndex;
+                 string marker = game.JournalPinned(entry) ? "追踪" : entry.Done ? "归档" :
+                     !entry.CanTrack ? "待解锁" : entry.Primary ? "主线" : entry.Site == "atlas" ? "领章" : "可追踪";
+-                string label = (selected ? "› " : "") + "一二三四"[entry.Chapter-1] + "章 " + marker + "  " + entry.Title;
+-                if (label.Length > 19) label = label.Substring(0,18) + "…";
++                string label = "一二三四"[entry.Chapter-1] + "章  ·  " + marker + "    " + entry.Title;
+                 if (Button(63,228+(i-first)*58,438,label,selected)) { journalFeedback = null; journalIndex = i; return; }
+             }
+             if (count > JournalPageSize)
+@@ -60,7 +59,7 @@
+             }
+ 
+             var row = journalRows[journalIndex];
+-            Label(550,220,650,journal.Chapters[row.Chapter-1].Summary,small,35);
++            Label(550,224,650,journal.Chapters[row.Chapter-1].Summary,small,32);
+             Label(550,256,650,row.Title + "   /   " + row.Progress,body,52);
+             Label(550,309,650,"目标   " + row.Goal,body,59);
+             Label(550,369,650,"地点   " + row.Place,small,37);
+--- a/Assets/Campaign/Runtime/Features/Market/M4Game.AuctionView.cs
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.AuctionView.cs
+@@ -190,13 +190,8 @@
+ 
+         bool AuctionButton(int x, int y, int w, string text, bool on = false, bool enabled = true)
+         {
+-            var rect = new Rect(x,y,w,36);
+-            var hover = enabled && rect.Contains(Event.current.mousePosition);
+-            ForgeFill(rect, !enabled ? Ink : hover ? new Color32(76,84,108,255) : on ? AuctionLit : AuctionSlate);
+-            if (on) ForgeFill(new Rect(x,y+34,w,2),Gold);
+-            AuctionLabel(x+2,y,w-4,36,text, !enabled ? AuctionDim : on ? Gold : Ivory,17,true);
+             bool left = Event.current.button == 0 && Event.current.isMouse;
+-            return enabled && GUI.Button(rect,GUIContent.none,GUIStyle.none) && left;
++            return TownAction(new Rect(x,y,w,36),text,on,enabled) && left;
+         }
+ 
+         void DrawAuction(Rect area)
+--- a/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
+@@ -117,12 +117,7 @@
+ 
+         bool TradeButton(int x, int y, int w, int h, string text, bool enabled = true, bool selected = false)
+         {
+-            var rect = new Rect(x, y, w, h);
+-            bool hover = enabled && rect.Contains(Event.current.mousePosition);
+-            ForgeFill(rect, !enabled ? new Color32(42,43,57,255) : selected ? new Color32(95,69,42,255) :
+-                hover ? new Color32(75,81,104,255) : new Color32(51,58,80,255));
+-            TradeText(x, y, w, h, text, !enabled ? ForgeMuted : selected ? Gold : Ivory, 17, true);
+-            return enabled && GUI.Button(rect, GUIContent.none, GUIStyle.none);
++            return TownAction(new Rect(x,y,w,h),text,selected,enabled);
+         }
+ 
+         void DrawTrade(Rect area)
+--- a/Assets/Campaign/Runtime/Features/Market/ShopHud.cs
++++ b/Assets/Campaign/Runtime/Features/Market/ShopHud.cs
+@@ -62,12 +62,7 @@
+ 
+         bool ShopButton(int x, int y, int w, int h, string text, bool chosen = false, bool enabled = true)
+         {
+-            var rect = new Rect(x, y, w, h);
+-            bool hover = enabled && rect.Contains(Event.current.mousePosition);
+-            ForgeFill(rect, !enabled ? new Color32(39,42,60,255) : hover ? new Color32(78,85,106,255) :
+-                chosen ? new Color32(46,85,86,255) : new Color32(54,60,84,255));
+-            ShopLabel(x, y, w, h, text, !enabled ? ForgeMuted : chosen ? Jade : Ivory, 17, true);
+-            return enabled && GUI.Button(rect, GUIContent.none, GUIStyle.none);
++            return TownAction(new Rect(x,y,w,h),text,chosen,enabled);
+         }
+ 
+         void DrawShop(Rect area)
+--- a/Assets/Campaign/Runtime/Features/Market/StreetRouteHud.cs
++++ b/Assets/Campaign/Runtime/Features/Market/StreetRouteHud.cs
+@@ -29,7 +29,11 @@
+             }
+             var path = guidePath.Points;
+             if (path.Count == 0) return site.name + "不可达 · 请在暂停菜单脱困后重试";
+-            if (path.Count == 1) return "已到达" + site.name + " · " + (overview ? "回街上" : "") + RouteKey + " · " + target.Arrival;
++            // Only the nearby action owns a live keycap on the street. The map must
++            // still explain how to interact when the player returns to town.
++            if (path.Count == 1) return overview
++                ? "已到达" + site.name + " · 回街上后" + JournalInteract + " · " + target.Arrival
++                : "已到" + site.name + " · " + target.Arrival;
+             if (Event.current.type == EventType.Repaint)
+             {
+                 if (overview) RouteOverview();
+@@ -37,7 +41,7 @@
+             }
+             int step = path[1]-path[0];
+             string turn = Math.Abs(step) >= TownWalkV02.Width ? (step < 0 ? "向上" : "向下") : (step < 0 ? "向左" : "向右");
+-            return turn + (overview ? " · 沿金线到" : " · 沿金点到") + site.name + " · " + JournalInteract;
++            return turn + (overview ? " · 沿金线到" : " · 沿金点到") + site.name + (overview ? " · " + JournalInteract : "");
+         }
+ 
+         void RouteStreet(int y)
+--- a/Assets/Campaign/Runtime/Features/Market/TownHub.cs
++++ b/Assets/Campaign/Runtime/Features/Market/TownHub.cs
+@@ -141,13 +141,13 @@
+                 string text = item.Id == AtlasPage.HubMail ? HubMailLabel(item.Name) : journal ? "任务 · 冒险手记" : item.Name;
+                 if (journal && HubFree(item.Key)) text += "  " + item.Key;
+                 if (text == item.Name && HubFree(item.Key)) text += "  " + item.Key;
+-                if (Button(x,y,width,text,active) && !active)
++                if (TownFrames.Button(new Rect(x,y,width,50),text,font,active,
++                    journal ? TownGlyphs.Get("quest") : null,journal ? 19 : 18) && !active)
+                 {
+                     GUI.FocusControl(null);
+                     HubChoose(item.Id);
+                     return true;
+                 }
+-                if (active) TrialLine(x+4,y+10,4,30,Gold);
+             }
+             return false;
+         }
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -12,7 +12,7 @@
+         enum RosterForm { Browse, Create, Rename, ConfirmCreate, ConfirmArchive }
+         CharacterRoster roster;
+         RosterForm rosterForm;
+-        GUIStyle rosterAction, rosterText, rosterHeading, rosterHint, rosterField, rosterAlert;
++        GUIStyle rosterText, rosterHeading, rosterHint, rosterField, rosterAlert;
+         string rosterTarget, rosterDraft = "", rosterNote;
+         bool rosterArchive, rosterFocusField, rosterConfirm;
+         int rosterPage, rosterCursor, rosterIndex, rosterButtonCount;
+@@ -92,10 +92,7 @@
+         bool RosterButton(int x, int y, int width, string label, bool marked = false)
+         {
+             bool focus = rosterIndex++ == rosterCursor;
+-            var bg = GUI.backgroundColor;
+-            GUI.backgroundColor = marked ? new Color(.31f, .87f, .78f) : focus ? Gold : new Color(.62f, .6f, .79f);
+-            bool clicked = GUI.Button(new Rect(x, y, width, 42), (focus ? "› " : "") + label, rosterAction);
+-            GUI.backgroundColor = bg;
++            bool clicked = TownFrames.Button(new Rect(x,y,width,42),(focus ? "› " : "") + label,font,marked || focus,null,18);
+             if (!clicked && !(focus && rosterConfirm)) return false;
+             rosterConfirm = false;
+             return true;
+@@ -104,9 +101,8 @@
+         void DrawRoster(Rect area)
+         {
+             if (roster == null) RosterSavePath();
+-            if (rosterAction == null)
+-            {
+-                rosterAction = new GUIStyle(GUI.skin.button) { font = font, fontSize = 18, wordWrap = false };
++            if (rosterText == null)
++            {
+                 rosterText = Style(18, Ivory);
+                 rosterHeading = Style(24, Gold);
+                 rosterHint = Style(16, Jade);

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮铃镇 · 视听选稿台</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="desk.js"></script>
+<body>
+  <audio id="music" preload="none" loop></audio><audio id="foley" preload="none"></audio>
+  <div class="wrap">
+    <header>
+      <span class="icon bell" aria-hidden="true"></span>
+      <h1>暮铃镇<span>视听选稿台</span></h1>
+      <div class="divider" aria-hidden="true"></div>
+      <span id="progress"></span>
+      <button id="list" class="gold"><span class="icon mail"></span>选稿清单</button>
+    </header>
+    <nav id="groups" aria-label="分类"></nav>
+    <main>
+      <aside>
+        <div class="caption"><span id="groupName"></span><span id="groupCount"></span></div>
+        <div id="tracks" aria-label="选稿项目"></div>
+      </aside>
+      <section aria-labelledby="title">
+        <div id="banner">
+          <img id="art" alt="">
+          <div id="script">
+            <div id="index"></div>
+            <h2 id="title"></h2>
+          </div>
+        </div>
+        <button id="zoom" hidden><img id="preview" alt="南门界面"><span>放大查看</span></button>
+        <div class="how"><strong id="hint"></strong><span id="keys"></span></div>
+        <div id="cards"></div>
+        <div class="under"><p id="chosen" aria-live="polite"></p><button id="next">下一项 <span>→</span></button></div>
+      </section>
+    </main>
+    <p id="message" role="alert"></p>
+  </div>
+  <footer>
+    <div class="mixer wrap">
+      <div class="transport">
+        <button id="replay" title="重播当前试音" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M4 4v16h3V4zm16 0L8 12l12 8z"/></svg></button>
+        <button id="pause" class="gold" title="播放配乐" aria-label="播放配乐"><i class="play"></i></button>
+        <button id="stop" title="全部停止（Esc）"><i class="square"></i>全停</button>
+      </div>
+      <div class="timeline">
+        <div><strong id="now"></strong><span id="time"></span></div>
+        <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="配乐进度">
+      </div>
+      <div class="volumes">
+        <label>配乐<input type="range" id="musicVolume" min="0" max="100" value="42"><output for="musicVolume"></output></label>
+        <label>音效<input type="range" id="foleyVolume" min="0" max="100" value="100"><output for="foleyVolume"></output></label>
+      </div>
+    </div>
+  </footer>
+  <dialog id="sheet">
+    <form method="dialog"><h2>选稿清单</h2><button aria-label="关闭">×</button></form>
+    <p id="stored"></p>
+    <label for="note">给龙的备注</label>
+    <textarea id="note" rows="2" placeholder="可以写下喜欢的细节，或想调整的地方。"></textarea>
+    <label for="summary">清单预览</label>
+    <textarea id="summary" readonly rows="9"></textarea>
+    <p id="feedback" role="status"></p>
+    <div class="tools"><button id="export">下载文本</button><button id="copy" class="gold">复制清单</button></div>
+  </dialog>
+  <dialog id="lightbox">
+    <img id="fullImage" alt="南门原图">
+    <form method="dialog"><div id="switch"></div><button>关闭　×</button></form>
+  </dialog>
+</body>
+</html>
