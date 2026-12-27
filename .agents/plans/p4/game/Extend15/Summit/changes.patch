@@ -1,0 +1,431 @@
+--- a/Assets/Campaign/Runtime/Adventure/SoloAbilities.cs
++++ b/Assets/Campaign/Runtime/Adventure/SoloAbilities.cs
+@@ -31,6 +31,10 @@
+         {
+             if (id == null) return new SoloAbility(null, "空槽", SoloUse.Empty, "");
+             var skill = game.Service.Catalog.Config.Skill(id);
++#if P109_SOLO_ORDERS
++            if (summit && game.Summoner && SummonPact.ChoiceSlot(id) >= 0)
++                return new SoloAbility(id, skill.name, SoloUse.Core, SoloOrderHint.Preview(SummonPact.ChoiceSlot(id)));
++#endif
+             if (summit)
+                 return !game.Summoner && SwordForms.Includes(id)
+                     ? new SoloAbility(id, skill.name, SoloUse.Core, "仅留痕开核")
+@@ -54,6 +58,13 @@
+                 var id = ids[i];
+                 var row = Describe(game, id, true);
+                 result[i] = row;
++#if P109_SOLO_ORDERS
++                if (row.Use == SoloUse.Core && trial.Caster != null)
++                {
++                    result[i] = new SoloAbility(id, row.Name, SoloUse.Core, SoloOrderHint.Live(trial, i, id));
++                    continue;
++                }
++#endif
+                 if (row.Use != SoloUse.Core || trial.FormSlot(i) != id) continue;
+                 float cd = trial.FormCooldown(id), mp = game.Service.Catalog.Config.Skill(id).mp;
+                 string status = cd > 0 ? Cooldown(cd) : trial.Mp < mp ? "蓝量不足" :
+--- a/Assets/Campaign/Runtime/Adventure/SoloAbilityHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SoloAbilityHud.cs
+@@ -9,7 +9,11 @@
+             Label(315,87,658,name,title);
+             Label(315,137,658,note,body,78);
+             string guide = !summit ? (game.Summoner ? "进入后锁定原槽 · 回响停用合奏与变招" : "沿用已装招式 · 进入后锁定，重试保留原槽") : game.Summoner ?
++#if P109_SOLO_ORDERS
++                "本人留印、截令 · 开核可发手令，合奏与变招停用" : "基础招式可用 · 留痕开核后可用挑星与远岫";
++#else
+                 "三契与护阵可用 · 手令、合奏与变招停用，保留装配" : "基础招式可用 · 留痕开核后可用挑星与远岫";
++#endif
+             Label(315,221,658,guide,small,35);
+             for (int i = 0; i < rows.Length; i++)
+                 Label(315,264+41*i,658,rows[i].Caption(Key(Campaign.Slots[i])),
+--- a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+@@ -56,7 +56,7 @@
+             Label(1049,646,188,Key(Pause)+" 暂停");
+         }
+ 
+-        // The summit owns its simulation. Regional battle slots are deliberately unavailable here.
++        // Use the room tariff for summons, ordinary commands and renewals.
+         void TrialSummonBar(BattleSimulation caster)
+         {
+             var s = caster.Summon;
+@@ -68,10 +68,14 @@
+                 if (s.Life(i) <= SummonPact.Renewal) status += $" · 续{renew}蓝";
+                 return Cool(s.Life(i)) + " · " + status;
+             }
++            var fee = caster.Tariff;
+             Panel(22,620,1236,94);
+-            Label(42,622,390,Key(Chase)+" 火狐  "+Pet(0,s.FoxCooldown,"召唤32蓝","追令20蓝",32),small,29);
+-            Label(439,622,395,Key(Break)+" 铃鸮  "+Pet(1,s.OwlCooldown,"召唤并截令25蓝","截令25蓝",28),small,29);
+-            Label(840,622,390,Key(Guard)+" 矿甲犰  "+Pet(2,s.StoneCooldown,"召唤22蓝","冲撞",22),small,29);
++            Label(42,622,390,Key(Chase)+" 火狐  "+Pet(0,s.FoxCooldown,
++                $"召唤{fee.PetCost(0,true,false,32)}蓝",$"追令{fee.PetCost(0,false,false,20)}蓝",fee.PetCost(0,false,true,32)),small,29);
++            Label(439,622,395,Key(Break)+" 铃鸮  "+Pet(1,s.OwlCooldown,
++                $"召唤并截令{fee.Intercept}蓝",$"截令{fee.Intercept}蓝",fee.PetCost(1,false,true,28)),small,29);
++            Label(840,622,390,Key(Guard)+" 矿甲犰  "+Pet(2,s.StoneCooldown,
++                $"召唤{fee.PetCost(2,true,false,22)}蓝","冲撞",fee.PetCost(2,false,true,22)),small,29);
+             bool rally = s.Bond == 100 && s.Active > 0;
+             string attack = rally ? "点按手击 · 长按0.3秒合击" : "手击回蓝";
+             Label(42,651,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,29);
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -72,6 +72,7 @@
+         public float Hp { get; private set; }
+         public float Mp { get; private set; }
+         int manaTick;
++        internal SummonTariff Tariff { get; private set; }
+         float PursuitCost => ManaRules.Price("swordsman_chase", chase.MpCost);
+         public float HurtMs => hurtMs;
+         public bool Walking { get; private set; }
+@@ -305,10 +306,10 @@
+             // 末敌倒地后继续推进顿帧和收招，但不能再消费短按或接下一段普攻。
+             bool hasTargets = EnemiesRemaining() > 0;
+             // No income in menus, while clearing, or from repeated retry/focus changes.
+-            if (hasTargets && ManaRules.Light && ++manaTick == 120)
++            if (hasTargets && Tariff.Light && ++manaTick == 120)
+             {
+                 manaTick = 0;
+-                Mp = Math.Min(MaxMp, Mp + ManaRules.IdlePerSecond);
++                Mp = Math.Min(MaxMp, Mp + Tariff.Idle);
+             }
+             TickMobility();
+             if (Summon != null && hasTargets)
+--- a/Assets/Campaign/Runtime/Combat/ManaRules.cs
++++ b/Assets/Campaign/Runtime/Combat/ManaRules.cs
+@@ -14,15 +14,19 @@
+         public static string Policy => "original";
+ #endif
+         public static bool Light => Policy == "light";
+-        public static int RecallBoostCost => Light ? 4 : 0;
+-        public static int IdlePerSecond => Light ? 2 : 0;
++        internal const int LightBoost = 4, LightIdle = 2;
++        public static int RecallBoostCost => Light ? LightBoost : 0;
++        public static int IdlePerSecond => Light ? LightIdle : 0;
+         public static int CrossingCost => SkillCost("crossing", 12);
+         public static int BreakCost => SkillCost("swordsman_break", 25);
+         public static float Price(string id, float original) => Policy == "original" ? original : SkillCost(id, (int)original);
+         public static int SkillCost(string id, int original)
+         {
+             if (Policy == "cd") return 0;
+-            if (!Light) return original;
++            return Light ? LightSkill(id, original) : original;
++        }
++        internal static int LightSkill(string id, int original)
++        {
+             return id switch {
+                 "crossing" => 0,
+                 "swordsman_chase" => 8,
+@@ -47,9 +51,34 @@
+         public static int PetCost(int i, bool summon, bool renew, int original)
+         {
+             if (Policy == "cd") return 0;
+-            if (!Light) return original;
++            return Light ? LightPet(i, summon, renew, original) : original;
++        }
++        internal static int LightPet(int i, bool summon, bool renew, int original)
++        {
+             if (renew) return 0;
+             return i switch { 0 => 8, 1 => 10, 2 => summon ? 6 : 0, _ => original };
+         }
+     }
++
++    // No mutable global setting. Default(struct) is the current campaign policy;
++    // only TrialRoom.Start can attach the opt-in tariff, including on retry.
++    internal readonly struct SummonTariff
++    {
++        internal readonly bool Summit;
++        SummonTariff(bool summit) => Summit = summit;
++        internal static readonly SummonTariff Solo = new SummonTariff(true);
++#if P109_SOLO_ORDERS && P109_SOLO_LIGHT
++        bool Discount => Summit;
++#else
++        bool Discount => false;
++#endif
++        internal bool Light => Discount || ManaRules.Light;
++        internal int RecallBoostCost => Light ? ManaRules.LightBoost : 0;
++        internal int Idle => Light ? ManaRules.LightIdle : 0;
++        internal int ChoiceCost(int i) => Discount ?
++            ManaRules.LightSkill(SummonPact.ChoiceId(i), SummonPact.ChoiceCost(i)) : SummonPact.ChoiceCost(i);
++        internal int PetCost(int i, bool summon, bool renew, int original) => Discount ?
++            ManaRules.LightPet(i, summon, renew, original) : ManaRules.PetCost(i, summon, renew, original);
++        internal int Intercept => PetCost(1, true, false, 25);
++    }
+ }
+--- a/Assets/Campaign/Runtime/Combat/OrderBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/OrderBattle.cs
+@@ -16,12 +16,13 @@
+             var s = Summon;
+             if (id == OrderState.Arc && s.orders.Return(X, Y)) return;
+             if (!s.orders.Start(id, s.Sequence + 1, s.Instance[pet], X, Y, Facing, Left, Right)) return;
+-            int cost = SummonPact.ChoiceCost(choice);
++            int cost = Tariff.ChoiceCost(choice);
+             s.ChoiceTimers[choice] = Math.Max(1, (int)Math.Round(SummonPact.ChoiceRest(choice) * build.cooldownScale));
+             s.Cast = 60;
+             Order(id.Substring("summoner_".Length), "cast", cost, pet);
+             OrderSignal?.Invoke(new OrderEvent(s.RunId, s.Age, s.orders.Active(id), "cast", cost));
+-            s.Notice(id == OrderState.Arc ? "折返令 · 火狐抵达后再按一次收回" : "踏垒令 · 站在垒后挡一次飞石");
++            s.Notice(id == OrderState.Arc ? "折返令 · 火狐抵达后再按一次收回" :
++                Tariff.Summit ? "踏垒令 · 不挡首领脉冲" : "踏垒令 · 站在垒后挡一次飞石");
+         }
+ 
+         void ResolveOrder(OrderLeg leg)
+--- a/Assets/Campaign/Runtime/Combat/SummonBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/SummonBattle.cs
+@@ -48,7 +48,7 @@
+         {
+             if (!(pendingBoost is SummonEvent e)) return;
+             pendingBoost = null;
+-            int surcharge = hit ? ManaRules.RecallBoostCost : 0;
++            int surcharge = hit ? Tariff.RecallBoostCost : 0;
+             Mp -= surcharge;
+             SummonSignal?.Invoke(new SummonEvent(e.RunId, e.CommandSequence, e.PetInstanceId,
+                 e.AttackSequence, e.Kind, e.Outcome, e.Amount + surcharge));
+@@ -166,7 +166,7 @@
+                 id == OrderState.Wall && (s.Orders.WallWindup > 0 || s.Orders.WallTicks > 0)) return SkillAvailability.Busy;
+             int pet = SummonPact.ChoicePet(choice);
+             if (pet < 0 ? s.Active == 0 : !s.IsActive(pet)) return SkillAvailability.NeedsPartner;
+-            if (Mp < SummonPact.ChoiceCost(choice)) return SkillAvailability.LowMp;
++            if (Mp < Tariff.ChoiceCost(choice)) return SkillAvailability.LowMp;
+             if (choice == 2 && FeatherTarget() == null) return SkillAvailability.NeedsTarget;
+             return SkillAvailability.Ready;
+         }
+@@ -220,9 +220,9 @@
+                     s.Recall = SummonPact.RecallTime;
+                 }
+                 else if (choice == 3) s.Shelter = SummonPact.ShelterTime;
+-                Order(id.Substring("summoner_".Length), "cast", SummonPact.ChoiceCost(choice), pet);
++                Order(id.Substring("summoner_".Length), "cast", Tariff.ChoiceCost(choice), pet);
+                 if (choice == 0) Sweep(choice, X, Y, s.Sequence);
+-                else s.Notice(choice == 1 ? (ManaRules.Light ? "回哨 · 追截撞命中有4蓝则增伤" : "回哨 · 下一次指令增伤") : choice == 2 ? "落羽 · 已锁定" : "镇场 · 受到伤害减半");
++                else s.Notice(choice == 1 ? (Tariff.Light ? "回哨 · 追截撞命中有4蓝则增伤" : "回哨 · 下一次指令增伤") : choice == 2 ? "落羽 · 已锁定" : "镇场 · 受到伤害减半");
+                 return;
+             }
+         }
+@@ -299,7 +299,7 @@
+             bool bash = i == 2 && !summon && !renew;
+             if (intercept && s.OwlCooldown > 0 || pursuit && s.FoxCooldown > 0 || bash && s.StoneCooldown > 0)
+             { s.Notice("指令冷却中"); return; }
+-            int cost = ManaRules.PetCost(i, summon, renew, pursuit ? 20 : intercept ? 25 : bash ? 0 : pactCosts[i]);
++            int cost = Tariff.PetCost(i, summon, renew, pursuit ? 20 : intercept ? 25 : bash ? 0 : pactCosts[i]);
+             if (Mp < cost) { s.Notice("蓝量不足，手击命中可回蓝"); return; }
+             if (summon) { s.Instance[i] = ++s.NextPet; s.Strike[i] = 0; }
+             if (summon || renew) s.Remaining[i] = SummonPact.Duration;
+@@ -310,8 +310,8 @@
+             s.Cast = 60;
+             string outcome = renew ? "renew" : intercept ? (summon ? "cast_and_summon" : "intercept") :
+                 pursuit ? "pursuit" : bash ? "bash" : "summon";
+-            bool boost = s.Recall > 0 && (pursuit || intercept || bash) && Mp >= cost + ManaRules.RecallBoostCost;
+-            int bonus = Order(familiarKeys[i], outcome, cost, i, boost && ManaRules.Light);
++            bool boost = s.Recall > 0 && (pursuit || intercept || bash) && Mp >= cost + Tariff.RecallBoostCost;
++            int bonus = Order(familiarKeys[i], outcome, cost, i, boost && Tariff.Light);
+             if (renew || !intercept && summon) { s.Notice(renew ? "续约成功" : "契约成立，再按一次发令"); return; }
+             // The interruption is the owner's command; companion hits cannot operate a mechanism.
+             float power = intercept ? 23 * (1 + bonus / 100f) : pursuit ? 27 : 13;
+--- a/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
++++ b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
+@@ -19,6 +19,7 @@
+         internal string PulseSignal { get; private set; }
+         readonly string job;
+         readonly float cost;
++        float CurrentCost => caster?.Tariff.Summit == true ? caster.TrialInterceptCost : cost;
+         readonly int basicReach, breakReach;
+         readonly TrialRules rules;
+         int messageTime;
+@@ -122,7 +123,7 @@
+             if (caster != null)
+             {
+                 bool attempted = c.BasicAttack || c.Break;
+-                bool dry = c.Break && (caster.Mp < cost || caster.Summon.OwlCooldown > 0);
++                bool dry = c.Break && (caster.Mp < CurrentCost || caster.Summon.OwlCooldown > 0);
+                 Damage = caster.TickTrialCaster(c, phase, x, y, open && occupied, pool, warning);
+                 HitAction = caster.TrialAction;
+                 if (attempted && Damage <= 0 && !dry && (!open || !occupied || Math.Abs(Y-y) > 32 ||
+@@ -157,7 +158,7 @@
+                 FormProgress = sword?.FormId == null ? 0 : sword.VisualProgress,
+                 LiftCooldownMs = sword?.FormCooldown(SwordForms.Lift) ?? 0,
+                 ArcCooldownMs = sword?.FormCooldown(SwordForms.Arc) ?? 0,
+-                MaxHp = rules.MaxHp, MaxMp = rules.MaxMp, InterruptCost = cost,
++                MaxHp = rules.MaxHp, MaxMp = rules.MaxMp, InterruptCost = CurrentCost,
+                 Facing = sword?.Facing ?? caster.Facing, BasicReach = basicReach, InterruptReach = breakReach,
+                 InterruptCooldown = pact?.OwlCooldown ?? (int)Math.Ceiling(sword.TrialBreakCooldown / CombatFrameClock.TickMs),
+                 Bond = pact?.Bond ?? 0, FoxLife = pact?.Life(0) ?? 0,
+--- a/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
++++ b/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
+@@ -62,7 +62,11 @@
+             {
+                 Label(110,437,680,"手击留印，截令破倒流。双镜本人换线，合击攻核。",body);
+                 Label(110,480,680,"手击、三契、护阵、跳跃、借风与瞬移可用。伙伴不能代站。",small);
++#if P109_SOLO_ORDERS
++                Label(110,516,680,$"留痕开核后可发手令。倒流按 {Key(Break)} 截令，需 {DnfPixel.Combat.SummonTariff.Solo.Intercept} 蓝。",small);
++#else
+                 Label(110,516,680,"额外技能槽停用。倒流前留好铃鸮截令，打断需 25 蓝。",small);
++#endif
+                 return;
+             }
+             Label(110,437,680,"起拍、错拍先留印。破势截倒流，折线与返照要换位。",body);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SoloTrial/SoloOrders.cs
+@@ -0,0 +1,93 @@
++#if P109_SOLO_ORDERS
++using System;
++using DnfPixel.Combat;
++using DnfPixel.Progression;
++using DnfPixel.SummonTactics;
++using M4.SoloTrial;
++
++namespace M4.SoloTrial
++{
++    public sealed partial class TrialGate
++    {
++        // Only a campaign visit has this hook. A bare raid (even with a single
++        // remaining seat) never acquires the local player's extra actions.
++        void OpenSoloOrders()
++        {
++            if (Caster == null || room.State != TrialState.Fighting || room.Phase != Mechanic.Core ||
++                room.LocalTick != room.Sample.OpenTick) return;
++            // Attach after resolving the opening tick. A stale press cannot cross
++            // the boundary. Retry constructs a new caster; skills is the entry copy.
++            Caster.BindSoloOrders(skills);
++        }
++
++        string SoloOrderSlot(int i) => State == TrialState.Fighting && room.Phase == Mechanic.Core &&
++            room.OpensIn == 0 && i >= 0 && i < skills.Length && Caster.SummonSlot(i) == skills[i]
++                ? skills[i] : null;
++    }
++}
++
++namespace DnfPixel.Combat
++{
++    public sealed partial class BattleSimulation
++    {
++        internal void BeginSoloTrial() => Tariff = SummonTariff.Solo;
++
++        internal void BindSoloOrders(string[] slots)
++        {
++            if (!Tariff.Summit || Summon == null || !RoomActive || slots?.Length != summonSlots.Length)
++                throw new InvalidOperationException("无效的单人试炼契约");
++            for (int i = 0; i < slots.Length; ++i)
++            {
++                string id = slots[i];
++                if (summonSlots[i] != null || id != null && (SummonPact.ChoiceSlot(id) < 0 ||
++                    Array.IndexOf(slots, id) != i || GetSkillAvailability(id) != SkillAvailability.NotEquipped))
++                    throw new InvalidOperationException("单人手令与入场构筑不符");
++            }
++            slots.CopyTo(summonSlots, 0);
++        }
++    }
++}
++
++namespace DnfPixel.Adventure
++{
++    internal static class SoloOrderHint
++    {
++        internal static string Preview(int choice) => $"仅留痕开核 · {SummonTariff.Solo.ChoiceCost(choice)} 蓝";
++
++        internal static string Live(TrialGate gate, int slot, string id)
++        {
++            if (gate.State != TrialState.Fighting) return "试炼结束";
++            if (gate.FormSlot(slot) != id) return gate.Step switch {
++                0 or 1 => "未开核 · 请手击", 2 => "未开核 · 请截令",
++                3 or 4 => "未开核 · 本人换位", _ => "等待开核"
++            };
++            var caster = gate.Caster;
++            var pact = caster.Summon;
++            int k = SummonPact.ChoiceSlot(id);
++            var state = caster.GetSkillAvailability(id);
++            string Seconds(int ticks) => $"{Math.Ceiling(ticks / 12d) / 10:0.0}秒";
++            if (id == OrderState.Arc && pact.Orders.ReturnTicks > 0 && state == SkillAvailability.Busy)
++                return "稍候 · 待收回";
++            if (id == OrderState.Wall && pact.Orders.WallTicks > 0)
++                return "垒不挡机关 " + Seconds(pact.Orders.WallTicks);
++            string prompt = SkillBook.Prompt(id, pact.Orders);
++            if (prompt != null) return prompt;
++            if (k == 1 && pact.Recall > 0) return (caster.Tariff.RecallBoostCost > 0 ?
++                $"增伤需{caster.Tariff.RecallBoostCost}蓝 " : "追截撞增伤 ") + Seconds(pact.Recall);
++            if (k == 2 && pact.Feather > 0) return "落羽倒计时 " + Seconds(pact.Feather);
++            if (k == 3 && pact.Shelter > 0) return "减伤 " + Seconds(pact.Shelter);
++            return state switch {
++                SkillAvailability.NeedsPartner => SummonPact.ChoicePet(k) switch {
++                    0 => "需火狐", 1 => "需铃鸮", 2 => "需矿甲犰", _ => "需伙伴"
++                },
++                SkillAvailability.NeedsTarget => "对线并面向目标",
++                SkillAvailability.LowMp => "蓝量不足",
++                SkillAvailability.Cooldown => "冷却 " + Seconds(pact.ChoiceTimers[k]),
++                SkillAvailability.Busy => "稍候",
++                SkillAvailability.Ready => $"可用 · {caster.Tariff.ChoiceCost(k)} 蓝",
++                _ => "本场禁用"
++            };
++        }
++    }
++}
++#endif
+--- a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+@@ -105,7 +105,11 @@
+                 !profile.claimedRewards.Contains(rules.ClearReward) || !profile.claimedRewards.Contains(rules.CloseReward))
+                 return false;
+             if (mage && (!equipped.HasUnlockedSkill("summoner_basic") || !equipped.HasUnlockedSkill("summoner_mist") ||
++#if P109_SOLO_ORDERS
++                rules.MaxMp < SummonTariff.Solo.Intercept)) return false;
++#else
+                 rules.MaxMp < SummonGrowth.Project(config,profile.classId).Skill("summoner_mist").mp)) return false;
++#endif
+             build = equipped.Clone();
+             build.maxHp = rules.MaxHp;
+             build.maxMp = rules.MaxMp;
+@@ -130,6 +134,9 @@
+         void Start()
+         {
+             Caster = raid.Solo.Caster;
++#if P109_SOLO_ORDERS
++            Caster?.BeginSoloTrial();
++#endif
+             player = raid.Solo.Sword;
+             Sync();
+             events.Clear();
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+@@ -8,7 +8,7 @@
+     public sealed partial class BattleSimulation
+     {
+         internal CombatAction TrialAction { get; private set; }
+-        internal float TrialInterceptCost => config.Skill("summoner_mist").mp;
++        internal float TrialInterceptCost => Tariff.Summit ? Tariff.Intercept : config.Skill("summoner_mist").mp;
+ 
+         internal void StartTrialCaster(TrialRules rules)
+         {
+@@ -54,7 +54,7 @@
+             target.Health = phase == Mechanic.Core ? hp : float.MaxValue;
+             TrialAction = CombatAction.None;
+             // Forward only an edge in its original frozen slot, during an open Core.
+-            // A solo caster has no such slots. Never buffer a request from an earlier phase.
++            // Only paired seats and opted-in campaign trials bind slots. Never buffer a request from an earlier phase.
+             string Edge(int i, string id) => phase == Mechanic.Core && open && id == SummonSlot(i) ? id : null;
+             Tick(new CombatCommand(input.Horizontal, input.Depth, input.BasicAttack, input.Chase,
+                 input.Break, input.Guard, input.Jump,
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+@@ -49,7 +49,11 @@
+         public string[] EquippedSkills => Active ? (string[])skills.Clone() : Array.Empty<string>();
+         internal string FormId => Active ? room.FormId : null;
+         internal float FormCooldown(string id) => Active ? room.FormCooldown(id) : 0;
+-        internal string FormSlot(int index) => Active && Caster == null && room.State == TrialState.Fighting &&
++        internal string FormSlot(int index) =>
++#if P109_SOLO_ORDERS
++            Caster != null ? SoloOrderSlot(index) :
++#endif
++            Active && Caster == null && room.State == TrialState.Fighting &&
+             room.Phase == Mechanic.Core && room.OpensIn == 0 && index >= 0 && index < skills.Length &&
+             SwordForms.Includes(skills[index]) ? skills[index] : null;
+         public TrialDecision ExtraSkills => Active ? TrialDecision.PendingReview : TrialDecision.Unavailable;
+@@ -132,6 +136,9 @@
+             room.Tick(Caster != null ? input : new CombatCommand(input.Horizontal, input.Depth,
+                 input.BasicAttack, input.Chase, input.Break, input.Guard, input.Jump,
+                 Accept(0,input.EquippedSkillId), Accept(1,input.SecondSkillId), Accept(2,input.ThirdSkillId)));
++#if P109_SOLO_ORDERS
++            OpenSoloOrders();
++#endif
+         }
+ 
+         public bool Retry() => Active && room.Retry();

@@ -1,0 +1,177 @@
+Party / .agents/tmp/p4-game-join15/merge-4c1n2mzv/Party / offline .NET 8, synthetic saves, local loopback only; no Unity or Player
+Project 1921 9424259dac08108f3d5b208be222d278d8338e36fe3f5621c7baf7c7876d7c7a; changed 12, added 4, removed 0
+rollback/Project 1917 460f6e547e82792cf73b6023fb9e958b277c7bf9127ed3d785ef049bb113d617
+11 passed tasks; per-task final runs below. Matrix files are referenced by SHA-256.
+
+PASS compile (qa-_3kh0lmz)
+groups.json e2fca342be89b5494e287f558d09f8d54e95e88d55538cdb79b56239ace23070
+DnfPixel.Characters: 1, DnfPixel.Campaign: 337, Assembly-CSharp: 49, Assembly-CSharp-Editor: 10
+offline/compiler.log a6fc4f2c4ea10822ce726628ac8e5b488e5960a24a1625c734afabbef1fb0156
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Assets\Scripts\Adventure\M2AdventureHud.cs(21,42): warning CS0169: 从不使用字段“M2AdventureHud.recipeScroll”
+
+PASS pages (qa-_3kh0lmz)
+pages/run.log dcf7ad87e598a59b3a9a3d5b936da52e29b14d900e906f546edd7af40f9a4c1f
+swordsman: 248 checks; menu roles, all shortcuts + collisions, journal route, gear -> bag, purchase, 5 scenes, save/reload/failure, battle return
+summoner: 251 checks; menu roles, all shortcuts + collisions, journal route, gear -> bag, purchase, 5 scenes, save/reload/failure, battle return
+
+PASS ledger (qa-_3kh0lmz)
+ledger/prepare.log 8ffb629c9def8f352f0c68dd53a88711a3a54c773c6f7388fbf62a0b864da66f
+economy passed: 288, chapter gold 840
+auction passed: 40000, sizes 9736,20177,10087, rare per chapter 989,1021,950,1001
+prepare passed: 104
+ledger/reopen.log 6da9a0e89fdf4cef17ddca973e5f1674fadcc38b5912391f250ab5b2ed5b0859
+reopen passed: 6
+
+PASS formal (qa-_3kh0lmz)
+formal/run.log 79f9a34f90a2fa1ef13135af076c84707ff8c3ed04274b6f17c9bbea234a4d6f
+PASS lobby oldHost=True 0.9-J30 <> 1.3-party-1, neither admitted
+PASS formal hall host=0 legacy=False hit=12/23 reconnect=1, first win once each, back to town, slots reloaded
+PASS lobby oldHost=False 0.9-J30 <> 1.3-party-1, neither admitted
+PASS formal hall host=1 legacy=False hit=12/23 reconnect=1, first win once each, back to town, slots reloaded
+PASS formal hall host=0 legacy=True hit=0/0 reconnect=0, first win once each, back to town, slots reloaded
+PASS formal hall host=1 legacy=True hit=0/0 reconnect=0, first win once each, back to town, slots reloaded
+
+PASS orders (qa-_3kh0lmz)
+orders/results.txt 269f47c2645d89df9420ccfa2d9e99ecb06b29e23c3dd5bf967798369ed44941
+PASS swordsman: 229 locked layouts x 8 tap combinations
+PASS summoner: 229 locked layouts x 8 tap combinations
+PASS all six summoner commands in each slot: 18 authoritative casts
+PASS closed & shifted slots, no pet, 18/120 and 24/144 ticks, 16+16+18 damage, pulse, solo isolation
+PASS denied underlevel: 远征需要 50 级
+PASS denied unlearned: 装配了尚未学会的技能
+PASS denied wrong class: 技能不存在或与职业不符
+PASS denied duplicate: 技能重复或槽位不符
+PASS denied changed slots: 席位或构筑已锁定
+PASS paired casts with equal local pet numbers, no-input defeat, fresh retry, original slots
+PASS both denied version: 远征版本不匹配，请使用同一游戏版本。
+PASS both denied table: 规则表或操作版本不匹配。
+PASS both denied seat: 房主角色席位不一致。
+PASS both denied identity: 规则表或操作版本不匹配。
+PASS both denied gate: 队友构筑不可用：请先完成第四章收尾
+PASS reconnect host=0 owner=1 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=arc expired=True: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=True: same pact, paid once, elapsed ticks deducted
+PASS pre-V12 swordsman/summoner host=0 cleared, builds released
+PASS pre-V12 summoner/summoner host=0 cleared, builds released
+PASS pre-V12 swordsman/summoner host=1 cleared, builds released
+PASS pre-V12 summoner/summoner host=1 cleared, builds released
+
+PASS Exchange (qa-_3kh0lmz)
+Exchange/prepare.log a520e4d08e114c541ea379add8e225b6e3dd3a051ce456ba494e2fb4af3062b3
+A ore: 30 -> 25 + 3 escrow, gold 100 + pending 18. B ore: 0 -> 2, gold 200 -> 182. Ack lost.
+prepare: 25 checks passed, 2 TCP loopback requests
+Exchange/resume.log 2c39459d1703eae81d5197b4805b5945d71aa12d1030955809d348b60f66660c
+Restart retry no write. A ore 28, wood 4, gold 86; B wood 36, gold 214 - NPC 18 = 196. Two claimed mails.
+resume: 41 checks passed, 7 TCP loopback requests
+Exchange/verify.log a27f79c294851bb0f82d6645b7192634ace8222576cfc7d7972a113d8598f3a2
+Two concurrent buys versus cancel: one winner = buy; conservation verified after reload.
+C1-01/02/03: second round, one live player listing reserved, no automatic NPC settlement.
+verify: 11 checks passed, 0 TCP loopback requests
+
+PASS ExchangeJoin (qa-_3kh0lmz)
+ExchangeJoin/prepare.log 1111e487b023b47f3fdb640e373d616e372a2ef2790138298f8170e4c05566d6
+host Post iron_ore x4, gold A=90 B=90, pending A=0 B=0
+Dropped response after authoritative purchase, both sessions disconnected.
+prepare: 16 checks passed
+ExchangeJoin/resume.log 2e6090714b330a450cc3a800039cc695bb56196ea7566c56e057556f1215672e
+host Claim iron_ore x2, gold A=108 B=72, pending A=0 B=0
+host Cancel iron_ore x2, gold A=108 B=72, pending A=0 B=0
+guest Post ash_wood x2, gold A=108 B=72, pending A=0 B=0
+host Buy ash_wood x1, gold A=100 B=72, pending A=0 B=1
+guest Cancel ash_wood x1, gold A=100 B=72, pending A=0 B=1
+guest Claim ash_wood x1, gold A=100 B=80, pending A=0 B=0
+guest Buy ash_wood x1, gold A=100 B=64, pending A=0 B=0
+resume: 40 checks passed
+ExchangeJoin/verify.log adef7faba58ced4d722a58a28959c7a8e1939b69adf61a774789bac6a4914910
+guest Post ash_wood x2, gold A=90 B=90, pending A=0 B=0
+host Buy ash_wood x1, gold A=82 B=90, pending A=0 B=1
+Role switches and reopening grant no value to prior pair. Solo byte-identical. Original practice handshake OK.
+verify: 22 checks passed
+
+PASS archive (qa-_axvvs2a)
+archive/seed.log e2ee703726a715187bfc82ba26af10bdb330c808ba3b4a08c41b2274dc710562
+PASS seed v13: two level 50 trios, J, first voyage, second pending
+archive/upgrade.log 22286a98e9052081910ba76d3162a5cccbfd797b34ee14f4f4e9c830cb64cef8
+PASS upgrade v14: two level 50 trios, J, first voyage, second pending, lock, backup, resume + reopen
+archive/restore.log 0e5064bc4b5edec9f40a3d7a0ed6e68782fb3e43b658fdc6f4ebcb3a8f004bca
+PASS read v13: two level 50 trios, J, first voyage, second pending
+archive/reject.log 8af8a1f26fd8b028721356c5ed8d041ac8bf1252590ebb0b0286187f713c3ebe
+PASS V13 rejects live v14 marker in isolated clone
+same-marker/reject.log c20439d727f7f89e426114760efc98a2d60391338a1ee170acb21ccb3c4ca3d7
+PASS V14/v6 rejected mixed v6/v7 at marker v14; two original v6 copies preserved
+
+PASS book (qa-_3kh0lmz)
+book/run.log 11d9f92ae31e5d301069885d4008990c374db054d047007dab074b971216dfb4
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Lantern x2: base orders only, no chorus damage or extra cost; range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+book/replay.csv e676cfda3fb53239a272bbb4da4b99188f7214398b657d0c15ef3a2df0305f1f
+
+PASS night (qa-_3kh0lmz)
+night/run.log 0b85d82a00ec553211aa4cb6093f9a47d1c0ccb18117ce2644c9cfef216d6408
+swordsman,bridge,reed,old,False,True,2543,9097,100,100,0,0,0,8,1,140
+swordsman,bridge,cable,old,False,False,2903,9097,100,100,0,0,0,8,0,108
+swordsman,clock,cable,old,True,True,1421,9097,100,100,0,0,16,8,1,131
+swordsman,clock,reed,old,True,False,2107,9097,100,100,0,0,8,8,0,108
+swordsman,unselected,reed,new,False,True,2467,11105,100,100,2,13,0,11,1,158
+swordsman,unselected,cable,new,False,False,2827,11105,100,100,2,13,0,11,0,126
+swordsman,bridge,cable,new,True,True,1341,11105,100,100,2,13,19,11,1,149
+swordsman,bridge,reed,new,True,False,1823,11105,100,100,2,13,11,11,0,122
+summoner,clock,reed,old,False,True,2514,5807,100,100,0,0,0,5,1,110
+summoner,clock,cable,old,False,False,2874,5807,100,100,0,0,0,5,0,78
+summoner,unselected,cable,old,True,True,1392,5807,100,100,0,0,10,5,1,101
+summoner,unselected,reed,old,True,False,1794,5807,100,100,0,0,5,5,0,74
+summoner,bridge,reed,new,False,True,2154,7756,100,100,2,5,0,8,1,125
+summoner,bridge,cable,new,False,False,2154,7756,100,100,2,5,0,8,0,90
+summoner,clock,cable,new,True,True,1032,10446,100,100,2,5,17,12,1,140
+summoner,clock,reed,new,True,False,1434,5601,100,100,2,6,5,5,0,70
+PASS 8 profiles; 93339 assertions
+night/matrix.csv b4b92a0c380a8731c8e34b6676b255e3c80ffc97bcf8da175bca08e2443e7e88
+
+PASS lamp (qa-k7dg5h8r)
+lamp/run.log 66011c11d702668b2bf08674bc5588cae1fc3a663d8bb35a38a93e0e2509911f
+PASS swordsman,CopperFirst,Guarded,1019,100,False,25
+PASS swordsman,KiteFirst,Guarded,1019,100,False,25
+PASS missing/wrong size 06A -> 06B; missing copper -> original + 06A, paper available
+PASS same roster switch to fresh summoner and back to decorated swordsman
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS swordsman/unselected notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS all addenda first, silent guard, no grant to original seat, lamp retained
+PASS swordsman,CopperFirst,Reclaimed,1141,100,True,27
+PASS swordsman,KiteFirst,Reclaimed,1227,100,True,27
+PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering
+PASS swordsman/bridge notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS swordsman,CopperFirst,Uncovered,1290,82,False,29
+PASS swordsman,KiteFirst,Uncovered,1453,64,False,29
+PASS swordsman/clock notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Guarded,961,100,False,25
+PASS summoner,KiteFirst,Guarded,961,100,False,25
+PASS summoner/unselected notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Reclaimed,1083,100,True,27
+PASS summoner,KiteFirst,Reclaimed,1041,100,True,27
+PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering
+PASS summoner/bridge notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Uncovered,1232,82,False,28
+PASS summoner,KiteFirst,Uncovered,1319,82,False,29
+PASS summoner/clock notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS 12 journeys, 12 cues, V13 lamp + skip, backup, missing art, safe return
+V14 PASS assertions=4258
+lamp/routes.csv 1e04649cefef52829c6284da95f7641b9f49bf5de83130a7ece6d5dd39ab9e97
+lamp/styles.csv 672f736050ce81834895579d853ddb86e347c56fa3c3d915e01a505fac59b459
+lamp/layers.csv eda49199b8633c8d04be95a0fe3da010778ccf0eb68c88851d8814dece778961

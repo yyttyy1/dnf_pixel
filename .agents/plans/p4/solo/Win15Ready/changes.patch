@@ -1,0 +1,632 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -152,7 +152,6 @@
+                 }));
+             }
+             OfferEcho();
+-            OfferPractice(options);
+             OfferFirstBacktrack();
+             OfferTowerVisit();
+         }
+--- a/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
+@@ -42,7 +42,6 @@
+                 phase = "用户存档目录不可用，请检查路径、权限和剩余空间后重新读取。";
+                 string user = Absolute(persistentDataPath);
+                 string live = Path.Combine(user, Name);
+-                string old = Path.Combine(install, Name);
+                 if (Inside(user, install) || Inside(install, live))
+                     throw new InvalidOperationException("用户存档与安装目录重叠，请分开两个目录后重新读取。");
+                 EnsureFolder(user);
+@@ -54,8 +53,6 @@
+                     if (exists && Inspect(live).Length > 0)
+                     {
+                         Ready(live);
+-                        // Never merge, refresh or repair this tree from an old installation.
+-                        if (Directory.Exists(old)) notice = "使用用户存档，安装目录的旧档未合并。";
+                         return live;
+                     }
+ 
+@@ -70,17 +67,6 @@
+                             !Folder(Path.Combine(user, Pending + name.Substring(Backup.Length) + "-working")))
+                             throw new InvalidOperationException("检测到旧档备份。请先恢复最新的完整 CampaignProfile 后重新读取。");
+                     }
+-                    phase = "无法读取安装目录的旧档。请关闭旧版游戏，检查文件占用与读取权限后重试。";
+-                    string[] names = Folder(old) ? Inspect(old) : Array.Empty<string>();
+-                    if (names.Length > 0)
+-                    {
+-                        if (exists) throw new InvalidOperationException("发现旧档，但用户存档目录为空。请移走空的 CampaignProfile 后重新读取。");
+-                        phase = "旧档迁入未完成。请关闭旧版游戏，检查文件占用、用户目录权限和剩余空间后重新读取。";
+-                        Import(old, live, names);
+-                        notice = "旧档已迁入用户目录，原件和独立备份均已保留。";
+-                        return live;
+-                    }
+-
+                     phase = "无法新建用户存档。请检查用户目录权限和剩余空间后重新读取。";
+                     if (Directory.GetFileSystemEntries(user, Pending + "*").Length > 0)
+                         throw new InvalidOperationException("检测到未完成的迁入。请恢复完整存档后重新读取，暂不新建。");
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -76,8 +76,6 @@
+                 if (game.Trail.Active) { DrawTrailHud(); return; }
+                 if (visitPage != VisitPage.Closed) { DrawHomecoming(); return; }
+                 if (atlas != AtlasPage.Closed) { DrawAtlas(); return; }
+-                if (PairDesk != null || game.Sides?.PairPending == true) { DrawPair(); return; }
+-                if (world.Party != null) { ExpeditionPanel(); return; }
+ #if UNITY_5_3_OR_NEWER
+                 if (game.InTrial && game.Running && game.Trial.Sample != null)
+                 {
+@@ -180,7 +178,7 @@
+             if (game.ActiveSite == "notice_board" && game.Festival?.Open == true) { DrawLanternNotice(); return; }
+             if (tab == 5) { StreetMap(); return; }
+             Panel(28,24,1224,82);
+-            Label(58,42,389,"暮铃镇   /   远征手记",title);
++            Label(58,42,389,"暮铃镇   /   冒险手记",title);
+             Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
+             if (tab == 1 && Button(900,41,168,"试衣镜")) { OpenFittingRoom(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -118,7 +118,7 @@
+                     dialog.Add((journal ? "任务  ·  冒险手记" : "技能学习与装配", journal ? "查看主线、支线和委托。交付请选下方的委托。" : "了解招式、补学和装配章节技能", -1, tab));
+                     foreach (var offer in siteOffers)
+                         if (offer.site == id) AddSiteOption(offer.index);
+-                    if (!journal) { OfferRange(); OfferMirrorLesson(); }
++                    if (!journal) OfferRange();
+                     if (journal) OfferLantern();
+                     if (dialog.Count == 1) SiteTab = tab;
+                     break;
+@@ -183,7 +183,7 @@
+             if (RumorPanel > 1) { RespondAtLandmark(RumorPanel, index); return; }
+             if (PickLantern(index)) return;
+             var item = dialog[index];
+-            if (ActiveSite == "dojo" && (PickRange(item.option) || PickMirrorLesson(item.option))) return;
++            if (ActiveSite == "dojo" && PickRange(item.option)) return;
+             if (item.tab != 0) { SiteTab = item.tab; return; }
+             bool rest = ActiveSite == "inn" && index == 1;
+             EndSite();
+--- a/Assets/Campaign/Runtime/Adventure/FerryContract.cs
++++ b/Assets/Campaign/Runtime/Adventure/FerryContract.cs
+@@ -33,12 +33,8 @@
+ 
+         public static bool CanBoard(FerryTrip trip, bool paired, bool mirrorVerified)
+         {
+-            if (trip.Paired != paired || (trip.KiteFirst && trip.MapId != Lantern)) return false;
+-            if (trip.Mode == FerryMode.Practice)
+-                return !paired && trip.MapId == Mirror && (uint)trip.PracticePart < 3;
+-            if (trip.Mode != FerryMode.Full || trip.PracticePart != 0) return false;
+-            if (paired) return mirrorVerified && trip.MapId == Mirror;
+-            return trip.MapId == Mist || trip.MapId == Lantern || trip.MapId == Mirror;
++            return !paired && !trip.Paired && trip.Mode == FerryMode.Full && trip.PracticePart == 0 &&
++                (trip.MapId == Lantern || trip.MapId == Mist && !trip.KiteFirst);
+         }
+     }
+ 
+--- a/Assets/Campaign/Runtime/Adventure/FerryHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/FerryHud.cs
+@@ -34,8 +34,6 @@
+             // Optional registration must never prevent the original quay from loading.
+             try { RegisterMist(); } catch (System.Exception) { Debug.LogWarning("雾渡暂时停航。"); }
+             try { RegisterLantern(); } catch (System.Exception) { Debug.LogWarning("巡灯街暂时停航。"); }
+-            try { RegisterMirror(); } catch (System.Exception) { Debug.LogWarning("双影馆暂时停航。"); }
+-            game.TryLesson = world.TryMirrorLesson;
+             world.PreferKite = () => { bool kite = false; ReadLanternOrder(ref kite); return kite; };
+         }
+ 
+--- a/Assets/Campaign/Runtime/Adventure/FerryRoutes.cs
++++ b/Assets/Campaign/Runtime/Adventure/FerryRoutes.cs
+@@ -18,7 +18,6 @@
+         readonly Route[] routes = {
+             new Route(FerryBoard.Mist, "雾渡 · 夜航", "在缆桥和苇滩之间选路，取得信号后去北栈桥试灯。返埠后可另选一条路。", "登船去雾渡"),
+             new Route(FerryBoard.Lantern, "巡灯街 · 百工灯会", "本场用基础招式，原装配保留。引车点亮两台，失火可追回或等开罩。先点哪盏？", "先点铜叶", "先点纸鸢"),
+-            new Route(FerryBoard.Mirror, "双影馆 · 演武", "留位引光，拨镜破屏后反击。完整演武可留纪念，单段练习不结算。", "完整演武", "练一段 · 留位", "练一段 · 折返", "练一段 · 破屏")
+         };
+         readonly List<Route> visible = new List<Route>();
+         internal int Count => visible.Count;
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -66,7 +66,6 @@
+                 canvas.LoadStyle(DataFolder);
+                 canvas.ReadKeepsakes = CurrentKeepsakes;
+                 AttachTravel();
+-                ConfigureExpedition(DataFolder, combatConfig.bytes);
+                 InitWardrobe();
+                 ResidentModView.Bind(LocalClothesRoot);
+                 canvas.LoadScenery(LocalClothesRoot);
+@@ -104,8 +103,7 @@
+         void Update()
+         {
+             if (error != null) return;
+-            PumpExpedition(Time.unscaledDeltaTime);
+-            if (PairFrame(Time.unscaledDeltaTime) || TickHomecoming() || TickAtlas() || ExpeditionKeys()) { SyncSound(); return; }
++            if (TickHomecoming() || TickAtlas()) { SyncSound(); return; }
+             bool paused=controls.Paused;
+             if (!PreferencesFrame()) world.Frame(Time.unscaledDeltaTime * 1000f,false);
+             TickReport(Time.unscaledDeltaTime);
+--- a/Assets/Campaign/Runtime/Adventure/OptionalJournal.cs
++++ b/Assets/Campaign/Runtime/Adventure/OptionalJournal.cs
+@@ -88,8 +88,6 @@
+                 "雾渡 · 首航胜利后收录", "镇志「雾帆」插页、暮铃镇渡口航灯");
+             Sailing(FerryBoard.Lantern, state.LanternUnlocked, "百工灯会", "到巡灯街引车点亮两台，清场后举灯返镇",
+                 "严砧和青棠 · 返镇后可在公告栏换景", "铜叶、纸鸢两景和青棠节装");
+-            Sailing(FerryBoard.Mirror, state.MirrorBadge, "双影演武", "在双影馆完成整场演武，练一段不计",
+-                "双影馆 · 单人也能完成", "「双影」名牌 · 单双人共用一次");
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/QuayHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayHud.cs
+@@ -64,12 +64,6 @@
+             string note = south ? "抵达云栈街。北院挑战终局，四角寻找回响。" : home ? "免费返回南街阵西，可随时再来。" :
+                 summit ? (game.Ended ? "单人终局 · 首胜纪念已收录，再战不重复领取。" : "单人终局 · 六段试炼，首胜纪念写入镇志。") :
+                 "单人回响 · 胜利获得回响片，收齐图样后余片留念。\n" + DnfPixel.Progression.SummonGrowth.Caption(game.P, EchoEncounter.Choices[gate].challenge);
+-            if (world.Party != null)
+-                note = south ? "双人远征 · 两席确认后前往候钟埠。" : home ? "两人同意后一起回镇，或退组独自返回。" :
+-                    "双人远征 · 两席到齐并确认后开战，首胜纪念各自领取。";
+-            if (world.MirrorParty && south) note = "双影演武 · 两人落地后，前往摆渡牌分别确认。";
+-            if (south && CanOfferExpedition && world.PartyEligible && Button(442,524,396,"双人远征 · 打开组队大厅"))
+-            { RingLobby(); return; }
+             if (world.Party == null && !south && !home) SoloDoor(summit,name,note);
+             else
+             {
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -24,9 +24,7 @@
+         string AtlasShortcutHint()
+         {
+             var rosterKey = AtlasShortcut(InputKey.F2);
+-            var hallKey = TestSeatLocked(AtlasPage.Lobby) ? InputKey.None : AtlasShortcut(InputKey.F3);
+-            return (rosterKey == InputKey.None ? "" : rosterKey + " 名册    ") +
+-                   (hallKey == InputKey.None ? "" : hallKey + " 双人大厅");
++            return (rosterKey == InputKey.None ? "冒险册 → 角色名册" : rosterKey + " 名册") + "    新建剑士或召唤师";
+         }
+ 
+         // J42 suppresses street shortcuts while transferring or at the quay.
+@@ -42,7 +40,6 @@
+             if (blocked || UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Pause))) return false;
+             if (HubShortcut()) return true;
+             if (UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F2))) SetAtlas(AtlasPage.Roster);
+-            else if (!TestSeatLocked(AtlasPage.Lobby) && UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F3))) SetAtlas(AtlasPage.Lobby);
+             else return false;
+             return true;
+         }
+@@ -66,15 +63,10 @@
+             SceneManager.LoadScene(gameObject.scene.name);
+         }
+ 
+-        bool TestSeatLocked(AtlasPage page) => game.Summoner &&
+-            (page == AtlasPage.Lobby && !HasExpedition || page == AtlasPage.Sword);
+-
+         void SetAtlas(AtlasPage next)
+         {
+             if (next != TownStylePage && next != AtlasPage.TownMods && !HubAllowed(next)) return;
+-            if (world.Party != null && next != AtlasPage.Closed || TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+-            if (atlas == AtlasPage.Lobby) { if (openingExpedition) StopExpedition(); CloseLobby(); }
+-            if (atlas == ExchangePage) CloseExchange();
++            if (world.Party != null && next != AtlasPage.Closed || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+             HubFind(atlas)?.Close?.Invoke();
+             CancelRosterForm();
+             clearAtlasFocus = true;
+@@ -93,9 +85,6 @@
+         {
+             if (atlas == AtlasPage.Closed) return OpenAtlasShortcut();
+             if (!game.Walking) { SetAtlas(AtlasPage.Closed); return false; }
+-            // Lobby heartbeats must continue even when focus is on another window.
+-            if (atlas == AtlasPage.Lobby) { TickLobby(!PreferencesFrame()); return true; }
+-            if (atlas == ExchangePage) { ExchangeTick(!PreferencesFrame()); return true; }
+             if (PreferencesFrame()) return true;
+             if (atlas == TownStylePage) { TownStyleKeys(); return true; }
+             if (atlas == AtlasPage.EchoHunt) { EchoBoardKeys(); return true; }
+@@ -107,8 +96,6 @@
+                 if (CancelRosterForm() || HubFind(atlas)?.Back?.Invoke() == true) { Fence(); game.Sound("UiCancel"); }
+                 else SetAtlas(AtlasPage.Closed);
+             }
+-            else if (atlas == AtlasPage.Sword) TickSword(Time.unscaledDeltaTime);
+-            else if (atlas == AtlasPage.Summon) TickSummon(Time.unscaledDeltaTime);
+             else HubKeys();
+             return true;
+         }
+@@ -119,17 +106,10 @@
+             if (atlas == AtlasPage.EchoHunt) { DrawEchoHunt(); return; }
+             Panel(46,53,1188,614);
+             Label(80,69,294,"暮铃镇   /   冒险册",title);
+-            if (atlas==AtlasPage.Lobby)
+-            {
+-                Label(390,70,406,$"{RosterName}    Lv.{game.P.level}",small);
+-                var shortcut=AtlasShortcut(InputKey.F1);
+-                string hint=shortcut==InputKey.None ? "" : "  "+shortcut;
+-                if (Button(812,66,198,"本机设置"+hint)) { OpenLobbySettings(); return; }
+-            }
+-            else Label(390,70,590,$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",small);
++            Label(390,70,590,$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",small);
+             if (Button(1022,66,178,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
+             if (HubMenu()) return;
+-            Label(318,595,892,atlas == AtlasPage.Lobby && HasExpedition ? "Enter 创建远征，Shift + Enter 加入，Esc 返回。练习不结算奖励。" : atlas == AtlasPage.Lobby ? "Esc 逐级返回：练习 → 房间 → 连接 → 街上。切换页签会断开连接，练习不结算奖励。" : StoryLine,small,54);
++            Label(318,595,892,StoryLine,small,54);
+             var area = new Rect(0,0,900,450);
+             GUI.BeginGroup(new Rect(314,132,area.width,area.height));
+             try
+@@ -145,10 +125,6 @@
+                     case AtlasPage.Bounty: DrawBounty(area); break;
+                     case AtlasPage.Forge: DrawForge(area); break;
+                     case AtlasPage.Story: DrawStory(area); break;
+-                    case AtlasPage.Saves: DrawSaves(area); break;
+-                    case AtlasPage.Sword: DrawSword(area); break;
+-                    case AtlasPage.Summon: DrawSummon(area); break;
+-                    case AtlasPage.Lobby: DrawLobby(area); break;
+                     default: HubFind(atlas)?.Draw?.Invoke(area); break;
+                 }
+             }
+--- a/Assets/Campaign/Runtime/Features/Market/M4Game.Exchange.cs
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.Exchange.cs
+@@ -8,7 +8,6 @@
+     public sealed partial class M4Game
+     {
+         const AtlasPage ExchangePage = (AtlasPage)187;
+-        HubTab exchangeTab;
+         ExchangeRoom exchangeRoom;
+         ExchangePanel exchangePanel;
+         string exchangeName, exchangeAddresses, exchangeAddress = "", exchangePort = LanPeer.DefaultPort.ToString();
+--- a/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
+@@ -133,7 +133,6 @@
+             if (tradeSeat == null)
+             {
+                 TradeText(293, 0, 432, 52, "单机报价仅供预览，不扣款、不占用物品。", Ivory);
+-                if (TradeButton(734, 7, 158, 38, "联机寄售", true, true)) { SetAtlas(ExchangePage); return; }
+             }
+             else
+             {
+--- a/Assets/Campaign/Runtime/Features/Market/TownHub.cs
++++ b/Assets/Campaign/Runtime/Features/Market/TownHub.cs
+@@ -67,14 +67,11 @@
+             new HubTab(AtlasPage.Forge,"装备工坊"), new HubTab(AtlasPage.Wardrobe,"衣橱"),
+             new HubTab(AtlasPage.Bounty,"委托册"), new HubTab(AtlasPage.Residents,"居民"),
+             new HubTab(AtlasPage.Codex,"怪物图鉴"), new HubTab(AtlasPage.Story,"暮铃镇志"),
+-            new HubTab(AtlasPage.Roster,"角色名册"), new HubTab(AtlasPage.Saves,"旧档继承"),
+-            new HubTab(AtlasPage.Sword,"剑技道场"), new HubTab(AtlasPage.Summon,"召唤试炼"),
+-            new HubTab(AtlasPage.Lobby,"双人大厅")
++            new HubTab(AtlasPage.Roster,"角色名册")
+         };
+ 
+         HubTab HubFind(AtlasPage id)
+         {
+-            if (id == ExchangePage) return exchangeTab ??= new HubTab(ExchangePage, "联机寄售", draw: DrawExchange, open: OpenExchange);
+             foreach (var tab in HubTabs) if (tab.Id == id) return tab;
+             return null;
+         }
+@@ -139,7 +136,6 @@
+             int i = 0;
+             foreach (var item in HubTabs)
+             {
+-                if (TestSeatLocked(item.Id)) continue;
+                 bool footer = item.Id == AtlasPage.HubJournal || item.Id == AtlasPage.HubSkills;
+                 int col = footer ? (item.Id == AtlasPage.HubJournal ? 0 : 1) : i % 2;
+                 int x = 63 + col * 122, y = footer ? 600 : 132 + i / 2 * 46;
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -131,7 +131,7 @@
+                 case "shift_board": return "沿轨找回铜牌。补齐班表后能查看轨铜的来源。";
+                 case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
+                 case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+-                case "dojo": return Tactics.Summoner ? "选槽装配已学的章节指令。带上对应伙伴，站在地面再发令。" : "选槽装配已学的章节技能。抵达逆潮闸心前，若已学旋风和招架，可查看舟册练习。";
++                case "dojo": return Tactics.Summoner ? "选槽装配已学的章节指令。带上对应伙伴，站在地面再发令。" : "选槽装配已学的章节技能。也可以带着当前招式练三桩阵。";
+                 case "notice_board": return "回报委托、领取经验，也可翻阅冒险手记。若只打开了手记，先到南门查看下一程。";
+                 case "workshop": return "用图纸和材料打造装备，点材料查首通来源。升阶会提升选中的原件。";
+                 case "storage": return "查看背包、比较属性，换上新装备。先选预设，再查看对应部位。";
+--- a/Assets/Campaign/Runtime/Features/lan/LanPeer.cs
++++ b/Assets/Campaign/Runtime/Features/lan/LanPeer.cs
+@@ -45,70 +45,9 @@
+                 (octets[0] == 169 && octets[1] == 254);
+         }
+ 
+-        public static string[] LocalAddresses()
+-        {
+-            var result = new List<string>();
+-            try
+-            {
+-                foreach (var adapter in NetworkInterface.GetAllNetworkInterfaces())
+-                {
+-                    if (adapter.OperationalStatus != OperationalStatus.Up) continue;
+-                    foreach (var entry in adapter.GetIPProperties().UnicastAddresses)
+-                    {
+-                        var ip = entry.Address;
+-                        if (Local(ip) && !IPAddress.IsLoopback(ip) && !result.Contains(ip.ToString()))
+-                            result.Add(ip.ToString());
+-                    }
+-                }
+-            }
+-            catch (Exception e) when (e is NetworkInformationException || e is NotSupportedException ||
+-                e is NotImplementedException || e is SocketException) { /* Address hints are optional. */ }
+-            return result.ToArray();
+-        }
+-
+-        static bool Parse(string address, bool allowAny, out IPAddress ip)
+-        {
+-            address = address?.Trim();
+-            if (string.Equals(address, "localhost", StringComparison.OrdinalIgnoreCase)) address = "127.0.0.1";
+-            return IPAddress.TryParse(address, out ip) && ip.ToString() == address &&
+-                (Local(ip) || (allowAny && ip.Equals(IPAddress.Any)));
+-        }
+-
+-        public bool Host(int port, string bindAddress = "0.0.0.0")
+-        {
+-            Close();
+-            if (port < 0 || port > 65535) return Fail("端口无效");
+-            if (!Parse(bindAddress, true, out var ip)) return Fail("请选择本机局域网 IPv4 地址");
+-            try
+-            {
+-                listener = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+-                listener.ExclusiveAddressUse = true;
+-                listener.Blocking = false;
+-                listener.Bind(new IPEndPoint(ip, port));
+-                listener.Listen(1);
+-                Port = ((IPEndPoint)listener.LocalEndPoint).Port;
+-                IsHost = true;
+-                return true;
+-            }
+-            catch (SocketException e) { return Fail(e.SocketErrorCode == SocketError.AddressAlreadyInUse ?
+-                "端口已被占用，请换个端口" : "创建房间失败，请检查地址与端口"); }
+-        }
+-
+-        public bool Join(string address, int port)
+-        {
+-            Close();
+-            if (port <= 0 || port > 65535) return Fail("端口无效");
+-            if (!Parse(address, false, out var ip)) return Fail("请填写房主的局域网 IPv4 地址");
+-            try
+-            {
+-                socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+-                Port = port;
+-                started = clock.ElapsedMilliseconds;
+-                connecting = socket.BeginConnect(ip, port, null, null);
+-                return true;
+-            }
+-            catch (SocketException) { return Fail(JoinFailed); }
+-        }
++        public static string[] LocalAddresses() => Array.Empty<string>();
++        public bool Host(int port, string bindAddress = "0.0.0.0") => Fail("单机版不建立网络连接。");
++        public bool Join(string address, int port) => Fail("单机版不建立网络连接。");
+ 
+         void Open()
+         {
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentModPanel.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentModPanel.cs
+@@ -55,7 +55,7 @@
+                 GUI.DrawTextureWithTexCoords(new Rect(258, 117, 192, 192), image, new Rect(frame / 24f, 0, 1f / 24, 1));
+             }
+             if (pick == null)
+-                Label(268, 134, 590, "还没有匹配的外观。把居民包放进本机 DnfPixel 的 Mods/Residents 目录，再点刷新。", body, 110);
++                Label(268, 134, 590, "还没有匹配的外观。把居民包放进本机 TwinJourney15 的 local-appearance/Mods/Residents 目录，再点刷新。", body, 110);
+             else
+             {
+                 Label(468, 122, 394, $"预览   {residentLook + 1} / {count}", small);
+--- a/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
+@@ -50,7 +50,7 @@
+                             new GUIStyle(GUI.skin.textField) { font = font, fontSize = 22 });
+                         if (Button(365, 357, 310, "剑士", rosterClass == CharacterClassCatalog.Swordsman))
+                             rosterClass = CharacterClassCatalog.Swordsman;
+-                        if (Button(705, 357, 310, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
++                        if (Button(705, 357, 310, "召唤师 · 伙伴", rosterClass == CharacterClassCatalog.Summoner))
+                             rosterClass = CharacterClassCatalog.Summoner;
+                         if (Button(743, 445, 340, "确认留档并新建角色")) RecoveryRun(() => {
+                             string name = roster.CheckName(rosterDraft);
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -135,7 +135,7 @@
+                     string text = (slot.Id == RosterId ? "出战  ·  " : "") + slot.Name;
+                     if (!browsing) Label(38, y, 314, text, rosterText);
+                     else if (RosterButton(19, y, 344, text, slot.Id == rosterTarget))
+-                    { RosterPick(slot.Id); rosterCursor = Math.Min(list.Length, size) + 1; return; }
++                    { RosterPick(slot.Id); rosterCursor = Math.Min(list.Length - rosterPage * size, size) + 1 + ((rosterArchive ? pages > 1 : roster.Count < size) ? 1 : 0); return; }
+                 }
+                 if (browsing)
+                 {
+@@ -182,7 +182,7 @@
+                 Label(540, 153, 324, $"已完成战斗   {profile.encounterCounter}", rosterText);
+             }
+             Label(412, 212, 465, rosterArchive ? "恢复后会回到原有进度，角色名和物品保留。" : active ?
+-                game.Summoner ? "召唤师单人测试席正在出战。可改名或切换角色。" :
++                game.Summoner ? "召唤师正在出战。可改名或切换角色。" :
+                 "正在出战。可改名，装束请到衣橱更换。" : "切换角色会重新进入暮铃镇。", rosterHint, 60);
+             if (rosterArchive)
+             {
+@@ -223,7 +223,7 @@
+                 Label(412, 24, 455, "新旅程   /   " + CharacterClassCatalog.Name(rosterClass) + " Lv.1", rosterHeading);
+                 Label(412, 87, 455, rosterDraft, rosterText);
+                 Label(412, 142, 455, rosterClass == CharacterClassCatalog.Summoner ?
+-                    "单人测试席：四章中指挥三位伙伴作战，用护阵和瞬移脱险。机关要亲自操作。确认后切换角色。" :
++                    "四章中指挥三位伙伴作战，用护阵和瞬移脱险。机关要亲自操作。确认后切换角色。" :
+                     "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
+                 if (RosterButton(412, 324, 216, "确认创建"))
+                 {
+@@ -247,7 +247,7 @@
+             {
+                 if (RosterButton(412, 257, 216, "剑士 · 近战", rosterClass == CharacterClassCatalog.Swordsman))
+                     rosterClass = CharacterClassCatalog.Swordsman;
+-                if (RosterButton(646, 257, 216, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
++                if (RosterButton(646, 257, 216, "召唤师 · 伙伴", rosterClass == CharacterClassCatalog.Summoner))
+                     rosterClass = CharacterClassCatalog.Summoner;
+             }
+             if (RosterButton(412, 324, 216, create ? "下一步" : "保存名字"))
+--- a/Assets/Campaign/Runtime/Features/side_adventures/SideRequest.cs
++++ b/Assets/Campaign/Runtime/Features/side_adventures/SideRequest.cs
+@@ -18,7 +18,7 @@
+         internal bool Same(SideRequest other) => Activity == other.Activity && Run == other.Run && Ticket == other.Ticket;
+         internal static bool GuidId(string id) => Guid.TryParseExact(id, "N", out var guid) && guid.ToString("N") == id;
+         internal static bool Valid(SideActivity activity, string run, int version) =>
+-            Enum.IsDefined(typeof(SideActivity), activity) && (int)activity <= version && GuidId(run);
++            (activity == SideActivity.MistCrossing || activity == SideActivity.LanternWalk) && (int)activity <= version && GuidId(run);
+ 
+         // This is only a type and owner check. P49 verifies the fixed seat, player and committed match.
+         internal static bool MirrorTicket(string run, string id, string ticket)
+--- a/Assets/Campaign/Runtime/Features/side_adventures/SideStore.cs
++++ b/Assets/Campaign/Runtime/Features/side_adventures/SideStore.cs
+@@ -85,8 +85,7 @@
+ 
+         public SideResult FinishPair(string runId, string ticket, Func<string, string, string, bool> confirms)
+         {
+-            if (version < 15 || confirms == null || !SideRequest.MirrorTicket(runId, id, ticket)) return SideResult.Rejected;
+-            return Submit(new SideRequest(SideActivity.MirrorHall, runId, ticket), confirms);
++            return SideResult.Rejected;
+         }
+ 
+         public SideResult Retry()
+--- a/Assets/Campaign/Runtime/Features/townMods/TownModPanel.cs
++++ b/Assets/Campaign/Runtime/Features/townMods/TownModPanel.cs
+@@ -40,7 +40,7 @@
+             if (n > 1 && Button(428, 0, 124, "上一套")) { townModIndex = (townModIndex+n-1)%n; townModNote = null; return; }
+             if (n > 1 && Button(562, 0, 124, "下一套")) { townModIndex = (townModIndex+1)%n; townModNote = null; return; }
+             if (Button(696, 0, 176, "重新读取")) { RefreshTownMods(); return; }
+-            Label(18, 58, 845, pack == null ? "把布景包放进 DnfPixel 的 Mods/Towns 目录，再重新读取。" :
++            Label(18, 58, 845, pack == null ? "把布景包放进 TwinJourney15 的 local-appearance/Mods/Towns 目录，再重新读取。" :
+                 (townModIndex+1) + " / " + n + "    预览   ·   " + pack.Name, body);
+             bool lamps = canvas.TownLampVisible(world);
+             for (int i = 0; i < TownModSlot.Count; ++i)
+--- a/Assets/Campaign/Runtime/Features/wardrobe/GameMirror.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/GameMirror.cs
+@@ -6,8 +6,7 @@
+     public sealed partial class M4Game
+     {
+         // The editor's synthetic profiles and local clothes are siblings, not player settings.
+-        string LocalClothesRoot => Application.isEditor
+-            ? Path.Combine(Path.GetDirectoryName(DataFolder), "local-appearance") : null;
++        string LocalClothesRoot => Path.Combine(Path.GetDirectoryName(DataFolder), "local-appearance");
+ 
+         void OpenFittingRoom()
+         {
+--- a/Assets/Editor/BuildCampaign.cs
++++ b/Assets/Editor/BuildCampaign.cs
+@@ -44,7 +44,50 @@
+         Audio("field", 2, 3840000);
+         Audio("Hit", 1, 8256);
+         Audio("Hurt", 1, 11376);
++        Audio("LanternCopper", 1, 16224);
++        Audio("LanternDock", 1, 7296);
++        Audio("LanternFree", 1, 14112);
++        Audio("LanternGrab", 1, 9504);
++        Audio("LanternKite", 1, 14448);
++        Audio("LanternOpen", 1, 10368);
++        Audio("LanternPounce", 1, 8400);
++        Audio("LanternRaise", 1, 11664);
++        Audio("LanternReclaim", 1, 12624);
++        Audio("LanternSeal", 1, 10224);
++        Audio("LanternTheft", 1, 11088);
++        Audio("LanternWheel", 1, 5472);
+         Audio("Loadout", 1, 8352);
++        Audio("MirrorBreak", 1, 10704);
++        Audio("MirrorClear", 1, 12864);
++        Audio("MirrorDefeat", 1, 12000);
++        Audio("MirrorHit", 1, 5040);
++        Audio("MirrorLock", 1, 8064);
++        Audio("MirrorMiss", 1, 7776);
++        Audio("MirrorRay", 1, 7056);
++        Audio("MirrorRebound", 1, 17424);
++        Audio("MirrorSample", 1, 10224);
++        Audio("MirrorTurn", 1, 5616);
++        Audio("MistBeam", 1, 19296);
++        Audio("MistBreak", 1, 19056);
++        Audio("MistClaw", 1, 8352);
++        Audio("MistFerryLamp", 1, 23280);
++        Audio("MistFlash", 1, 7392);
++        Audio("MistGap", 1, 12816);
++        Audio("MistHaul", 1, 14208);
++        Audio("MistHusk", 1, 11328);
++        Audio("MistLoose", 1, 9216);
++        Audio("MistOar", 1, 13056);
++        Audio("MistPin", 1, 9408);
++        Audio("MistPounce", 1, 10656);
++        Audio("MistRecede", 1, 22176);
++        Audio("MistSnap", 1, 11760);
++        Audio("MistSpent", 1, 5232);
++        Audio("MistSwell", 1, 16512);
++        Audio("MistSwoop", 1, 10512);
++        Audio("MistTaut", 1, 9792);
++        Audio("MistTurn", 1, 20064);
++        Audio("MistWick", 1, 6864);
++        Audio("MistWings", 1, 14640);
+         Audio("Perfect", 1, 15504);
+         Audio("Phase", 1, 13632);
+         Audio("PlayerBlock", 1, 8256);
+@@ -69,7 +112,33 @@
+         Audio("UiCancel", 1, 4896);
+         Audio("UiConfirm", 1, 3744);
+         Audio("UiError", 1, 9024);
++        Audio("UiMirrorClose", 1, 5280);
++        Audio("UiMirrorOpen", 1, 5280);
++        Audio("UiMirrorPause", 1, 3456);
++        Audio("UiMirrorPlay", 1, 3888);
++        Audio("UiMirrorSeek", 1, 2592);
+         Audio("UiPreview", 1, 7536);
++        Audio("V12Cancel", 1, 3216);
++        Audio("V12Clear", 1, 12288);
++        Audio("V12Expire", 1, 7632);
++        Audio("V12Fail", 1, 11568);
++        Audio("V12Far", 1, 6096);
++        Audio("V12FoxBack", 1, 7056);
++        Audio("V12FoxBackAir", 1, 7056);
++        Audio("V12FoxCast", 1, 3936);
++        Audio("V12FoxOut", 1, 5520);
++        Audio("V12FoxOutAir", 1, 5520);
++        Audio("V12Guard", 1, 6672);
++        Audio("V12Hurt", 1, 6672);
++        Audio("V12Lamp", 1, 9648);
++        Audio("V12Near", 1, 4176);
++        Audio("V12Open", 1, 6864);
++        Audio("V12StoneBlock", 1, 8400);
++        Audio("V12StoneCast", 1, 4560);
++        Audio("V12StonePlant", 1, 5184);
++        Audio("V12StoneStep", 1, 7584);
++        Audio("V12Swap", 1, 7392);
++        Audio("V12Volley", 1, 10272);
+         Audio("WallStun", 1, 11616);
+         Audio("Warning", 1, 9312);
+         Audio("WarningArc", 1, 9504);
+--- a/ProjectSettings/ProjectSettings.asset
++++ b/ProjectSettings/ProjectSettings.asset
+@@ -4,7 +4,7 @@
+ PlayerSettings:
+   m_ObjectHideFlags: 0
+   serializedVersion: 26
+-  productGUID: 10ad67313f4034357812315f3c407484
++  productGUID: 4bc0d2225537488e84cfaa2320a4ed58
+   AndroidProfiler: 0
+   AndroidFilterTouchesWhenObscured: 0
+   AndroidEnableSustainedPerformanceMode: 0
+@@ -12,8 +12,8 @@
+   targetDevice: 2
+   useOnDemandResources: 0
+   accelerometerFrequency: 60
+-  companyName: DefaultCompany
+-  productName: Dusk Dojo
++  companyName: DuskBell
++  productName: TwinJourney15
+   defaultCursor: {fileID: 0}
+   cursorHotspot: {x: 0, y: 0}
+   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
+@@ -141,7 +141,7 @@
+   loadStoreDebugModeEnabled: 0
+   visionOSBundleVersion: 1.0
+   tvOSBundleVersion: 1.0
+-  bundleVersion: 1.0
++  bundleVersion: 1.5.0
+   preloadedAssets: []
+   metroInputSource: 0
+   wsaTransparentSwapchain: 0
+@@ -163,13 +163,13 @@
+   androidSupportedAspectRatio: 1
+   androidMaxAspectRatio: 2.1
+   applicationIdentifier:
+-    Standalone: com.DefaultCompany.2DProject
++    Standalone: com.duskbell.twinjourney15
+   buildNumber:
+     Standalone: 0
+     VisionOS: 0
+     iPhone: 0
+     tvOS: 0
+-  overrideDefaultApplicationIdentifier: 0
++  overrideDefaultApplicationIdentifier: 1
+   AndroidBundleVersionCode: 1
+   AndroidMinSdkVersion: 22
+   AndroidTargetSdkVersion: 0

@@ -1,0 +1,340 @@
+Mirror / .agents/tmp/p4-game-join15/merge-4c1n2mzv/Mirror / offline .NET 8, synthetic saves, local loopback only; no Unity or Player
+Project 2063 b85670119536c8ea129c141d0f5aedacd0d108d324ede887b718880bde8e2834; changed 22, added 79, removed 0
+rollback/Project 1984 b380742994aa97f8a42a99b04daed6b347b362352c7f10b340b0ef2f52c502f4
+19 passed tasks; per-task final runs below. Matrix files are referenced by SHA-256.
+
+PASS compile (qa-diqd2iiy)
+groups.json a6154a43d29a0f6fdd2cd576ea1bbea13b6b2f8847c858d34428c5766dc7327b
+DnfPixel.Characters: 1, DnfPixel.Campaign: 375, Assembly-CSharp: 49, Assembly-CSharp-Editor: 10
+offline/compiler.log c8c95a53f58d0ffc7e924a55e8256d77b8751db21cb33c32f9cdfb8ecdaca7fe
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Assets\Scripts\Adventure\M2AdventureHud.cs(21,42): warning CS0169: 从不使用字段“M2AdventureHud.recipeScroll”
+
+PASS pages (qa-diqd2iiy)
+pages/run.log 3c04f0d2a3b6463c3d9ff77a94239a7c94a5d6a7ac1ac97a069b503f38776cba
+swordsman: 265 checks; menu roles, all shortcuts + collisions, journal route, gear -> bag, purchase, 5 scenes, save/reload/failure, battle return
+summoner: 268 checks; menu roles, all shortcuts + collisions, journal route, gear -> bag, purchase, 5 scenes, save/reload/failure, battle return
+
+PASS ledger (qa-diqd2iiy)
+ledger/prepare.log 8ffb629c9def8f352f0c68dd53a88711a3a54c773c6f7388fbf62a0b864da66f
+economy passed: 288, chapter gold 840
+auction passed: 40000, sizes 9736,20177,10087, rare per chapter 989,1021,950,1001
+prepare passed: 104
+ledger/reopen.log 6da9a0e89fdf4cef17ddca973e5f1674fadcc38b5912391f250ab5b2ed5b0859
+reopen passed: 6
+
+PASS formal (qa-zg4wdk65)
+formal/run.log 79f9a34f90a2fa1ef13135af076c84707ff8c3ed04274b6f17c9bbea234a4d6f
+PASS lobby oldHost=True 0.9-J30 <> 1.3-party-1, neither admitted
+PASS formal hall host=0 legacy=False hit=12/23 reconnect=1, first win once each, back to town, slots reloaded
+PASS lobby oldHost=False 0.9-J30 <> 1.3-party-1, neither admitted
+PASS formal hall host=1 legacy=False hit=12/23 reconnect=1, first win once each, back to town, slots reloaded
+PASS formal hall host=0 legacy=True hit=0/0 reconnect=0, first win once each, back to town, slots reloaded
+PASS formal hall host=1 legacy=True hit=0/0 reconnect=0, first win once each, back to town, slots reloaded
+
+PASS orders (qa-zg4wdk65)
+orders/results.txt 269f47c2645d89df9420ccfa2d9e99ecb06b29e23c3dd5bf967798369ed44941
+PASS swordsman: 229 locked layouts x 8 tap combinations
+PASS summoner: 229 locked layouts x 8 tap combinations
+PASS all six summoner commands in each slot: 18 authoritative casts
+PASS closed & shifted slots, no pet, 18/120 and 24/144 ticks, 16+16+18 damage, pulse, solo isolation
+PASS denied underlevel: 远征需要 50 级
+PASS denied unlearned: 装配了尚未学会的技能
+PASS denied wrong class: 技能不存在或与职业不符
+PASS denied duplicate: 技能重复或槽位不符
+PASS denied changed slots: 席位或构筑已锁定
+PASS paired casts with equal local pet numbers, no-input defeat, fresh retry, original slots
+PASS both denied version: 远征版本不匹配，请使用同一游戏版本。
+PASS both denied table: 规则表或操作版本不匹配。
+PASS both denied seat: 房主角色席位不一致。
+PASS both denied identity: 规则表或操作版本不匹配。
+PASS both denied gate: 队友构筑不可用：请先完成第四章收尾
+PASS reconnect host=0 owner=1 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=arc expired=True: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=True: same pact, paid once, elapsed ticks deducted
+PASS pre-V12 swordsman/summoner host=0 cleared, builds released
+PASS pre-V12 summoner/summoner host=0 cleared, builds released
+PASS pre-V12 swordsman/summoner host=1 cleared, builds released
+PASS pre-V12 summoner/summoner host=1 cleared, builds released
+
+PASS Exchange (qa-zg4wdk65)
+Exchange/prepare.log a520e4d08e114c541ea379add8e225b6e3dd3a051ce456ba494e2fb4af3062b3
+A ore: 30 -> 25 + 3 escrow, gold 100 + pending 18. B ore: 0 -> 2, gold 200 -> 182. Ack lost.
+prepare: 25 checks passed, 2 TCP loopback requests
+Exchange/resume.log 2c39459d1703eae81d5197b4805b5945d71aa12d1030955809d348b60f66660c
+Restart retry no write. A ore 28, wood 4, gold 86; B wood 36, gold 214 - NPC 18 = 196. Two claimed mails.
+resume: 41 checks passed, 7 TCP loopback requests
+Exchange/verify.log a27f79c294851bb0f82d6645b7192634ace8222576cfc7d7972a113d8598f3a2
+Two concurrent buys versus cancel: one winner = buy; conservation verified after reload.
+C1-01/02/03: second round, one live player listing reserved, no automatic NPC settlement.
+verify: 11 checks passed, 0 TCP loopback requests
+
+PASS ExchangeJoin (qa-zg4wdk65)
+ExchangeJoin/prepare.log 1111e487b023b47f3fdb640e373d616e372a2ef2790138298f8170e4c05566d6
+host Post iron_ore x4, gold A=90 B=90, pending A=0 B=0
+Dropped response after authoritative purchase, both sessions disconnected.
+prepare: 16 checks passed
+ExchangeJoin/resume.log d2bbed64116fce6137f38d9792c9cec1eaea445060733143e3fa674a391fb95d
+host Claim iron_ore x2, gold A=108 B=72, pending A=0 B=0
+host Cancel iron_ore x2, gold A=108 B=72, pending A=0 B=0
+guest Post ash_wood x2, gold A=108 B=72, pending A=0 B=0
+host Buy ash_wood x1, gold A=100 B=72, pending A=0 B=1
+guest Cancel ash_wood x1, gold A=100 B=72, pending A=0 B=1
+guest Claim ash_wood x1, gold A=100 B=80, pending A=0 B=0
+guest Buy iron_ore x1, gold A=100 B=62, pending A=0 B=0
+resume: 40 checks passed
+ExchangeJoin/verify.log adef7faba58ced4d722a58a28959c7a8e1939b69adf61a774789bac6a4914910
+guest Post ash_wood x2, gold A=90 B=90, pending A=0 B=0
+host Buy ash_wood x1, gold A=82 B=90, pending A=0 B=1
+Role switches and reopening grant no value to prior pair. Solo byte-identical. Original practice handshake OK.
+verify: 22 checks passed
+
+PASS archive (qa-diqd2iiy)
+archive/seed.log a4d9af373a1eeb184b857230d881dc155911f5c175929e27afab044af9d84be9
+PASS seed v14: two level 50 trios, J, first voyage + paper kite + festival attire, second pending
+archive/upgrade.log 78855bdfb1671a5646720e53e01a5110a937b1d0809cbcffacfc6837733a4a78
+PASS upgrade v15: two level 50 trios, J, first voyage + paper kite + festival attire, second pending, lock, backup, mirror badge once, resume + reopen
+archive/restore.log b19500a1803e109b6803850e4166cbbd2d08aafa9b7d896362610d88ce21c9b4
+PASS read v14: two level 50 trios, J, first voyage + paper kite + festival attire, second pending
+archive/reject.log b6376b63202d78dd54dd17d2f010bb0cd8073a13c61a842fd5661ed343f3b7f1
+PASS V14 rejects live v15 marker in isolated clone
+
+PASS book (qa-iqm7tklw)
+book/run.log 11d9f92ae31e5d301069885d4008990c374db054d047007dab074b971216dfb4
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Lantern x2: base orders only, no chorus damage or extra cost; range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+book/replay.csv e676cfda3fb53239a272bbb4da4b99188f7214398b657d0c15ef3a2df0305f1f
+
+PASS night (qa-a1vkapfo)
+night/run.log 0b85d82a00ec553211aa4cb6093f9a47d1c0ccb18117ce2644c9cfef216d6408
+swordsman,bridge,reed,old,False,True,2543,9097,100,100,0,0,0,8,1,140
+swordsman,bridge,cable,old,False,False,2903,9097,100,100,0,0,0,8,0,108
+swordsman,clock,cable,old,True,True,1421,9097,100,100,0,0,16,8,1,131
+swordsman,clock,reed,old,True,False,2107,9097,100,100,0,0,8,8,0,108
+swordsman,unselected,reed,new,False,True,2467,11105,100,100,2,13,0,11,1,158
+swordsman,unselected,cable,new,False,False,2827,11105,100,100,2,13,0,11,0,126
+swordsman,bridge,cable,new,True,True,1341,11105,100,100,2,13,19,11,1,149
+swordsman,bridge,reed,new,True,False,1823,11105,100,100,2,13,11,11,0,122
+summoner,clock,reed,old,False,True,2514,5807,100,100,0,0,0,5,1,110
+summoner,clock,cable,old,False,False,2874,5807,100,100,0,0,0,5,0,78
+summoner,unselected,cable,old,True,True,1392,5807,100,100,0,0,10,5,1,101
+summoner,unselected,reed,old,True,False,1794,5807,100,100,0,0,5,5,0,74
+summoner,bridge,reed,new,False,True,2154,7756,100,100,2,5,0,8,1,125
+summoner,bridge,cable,new,False,False,2154,7756,100,100,2,5,0,8,0,90
+summoner,clock,cable,new,True,True,1032,10446,100,100,2,5,17,12,1,140
+summoner,clock,reed,new,True,False,1434,5601,100,100,2,6,5,5,0,70
+PASS 8 profiles; 93339 assertions
+night/matrix.csv b4b92a0c380a8731c8e34b6676b255e3c80ffc97bcf8da175bca08e2443e7e88
+
+PASS routes (qa-gr4ekayo)
+routes/matrix/run.log 5d95e5721f97028ef1a3e633e4f73190976d49555b927874a648bcd53e0aa67c
+PASS 4 chapter closures x 3 routes, protected decorations and rings
+PASS swordsman/unselected 12 sites + ring + 5 gates and return; scenes, reload, uninstall
+PASS swordsman/bridge 12 sites + ring + 5 gates and return; scenes, reload, uninstall
+PASS swordsman/clock 12 sites + ring + 5 gates and return; scenes, reload, uninstall
+PASS summoner/unselected 12 sites + ring + 5 gates and return; scenes, reload, uninstall
+PASS summoner/bridge 12 sites + ring + 5 gates and return; scenes, reload, uninstall
+PASS summoner/clock 12 sites + ring + 5 gates and return; scenes, reload, uninstall
+PASS swordsman/unselected south ring lead, identical path 90
+PASS swordsman,CopperFirst,Guarded,1019,100,False,25
+PASS swordsman,KiteFirst,Guarded,1019,100,False,25
+PASS 06A/06B: live V14 choices, independent slots, resident panel and street, reload, absent 06A -> native 06B
+PASS missing/wrong size 06A -> 06B; missing copper -> original + 06A, paper available
+PASS same roster switch to fresh summoner and back to decorated swordsman
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS swordsman/unselected notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS all addenda first, silent guard, no grant to original seat, lamp retained
+PASS swordsman/bridge south ring lead, identical path 90
+PASS swordsman,CopperFirst,Reclaimed,1141,100,True,27
+PASS swordsman,KiteFirst,Reclaimed,1227,100,True,27
+PASS 06A/06B: live V14 choices, independent slots, resident panel and street, reload, absent 06A -> native 06B
+PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering
+PASS swordsman/bridge notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS swordsman,CopperFirst,Uncovered,1290,82,False,29
+PASS swordsman,KiteFirst,Uncovered,1453,64,False,29
+PASS 06A/06B: live V14 choices, independent slots, resident panel and street, reload, absent 06A -> native 06B
+PASS swordsman/clock notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner/unselected south ring lead, identical path 90
+PASS summoner,CopperFirst,Guarded,961,100,False,25
+PASS summoner,KiteFirst,Guarded,961,100,False,25
+PASS 06A/06B: live V14 choices, independent slots, resident panel and street, reload, absent 06A -> native 06B
+PASS summoner/unselected notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner/bridge south ring lead, identical path 90
+PASS summoner,CopperFirst,Reclaimed,1083,100,True,27
+PASS summoner,KiteFirst,Reclaimed,1041,100,True,27
+PASS 06A/06B: live V14 choices, independent slots, resident panel and street, reload, absent 06A -> native 06B
+PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering
+PASS summoner/bridge notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Uncovered,1232,82,False,28
+PASS summoner,KiteFirst,Uncovered,1319,82,False,29
+PASS 06A/06B: live V14 choices, independent slots, resident panel and street, reload, absent 06A -> native 06B
+PASS summoner/clock notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS 12 journeys, 12 cues, V13 lamp + skip, backup, missing art, safe return
+V14 PASS assertions=6972
+routes/matrix/routes.csv 1e04649cefef52829c6284da95f7641b9f49bf5de83130a7ece6d5dd39ab9e97
+routes/matrix/styles.csv 672f736050ce81834895579d853ddb86e347c56fa3c3d915e01a505fac59b459
+routes/matrix/layers.csv eda49199b8633c8d04be95a0fe3da010778ccf0eb68c88851d8814dece778961
+
+PASS wardrobe (qa-sbufa_fy)
+wardrobe/replay.txt f63b19aeb188a0c30c8b720ba96fc9cf5defc2dcb0e95ca2f02df1cc79aabd2f
+PASS swordsman equipment + atlas entry, preview, cancel, close, 5x6 views, separate color
+PASS swordsman C1-01 locked, equipped idle fallback; 468/468 cloth, GUI and Sprite agree
+PASS swordsman: 5 views x 6 tones; 94 new samples (94 dyed), 94 full-group idle recoveries, old slots intact
+PASS swordsman actual GearOverview worn_sword > watchman_blade > B > A > empty > watchman_blade; reload item_0002
+PASS summoner equipment + atlas entry, preview, cancel, close, 5x6 views, separate color
+PASS summoner C1-01 locked, equipped idle fallback; 2520/2520 cloth, GUI and Sprite agree
+PASS summoner: 5 views x 6 tones; 748 new samples (748 dyed), 748 full-group idle recoveries, old slots intact
+PASS summoner actual GearOverview worn_staff > watchman_staff > B > A > empty > watchman_staff; reload item_0002
+PASS separate tones on two swordsmen, career-level local pack, real roster reload
+PASS summoner 8 local combinations x 3 previews; stable draw order, UV, journal lead, weapon, save + backup; town lock, deletion, corruption, repair and disabled restart
+PASS swordsman 8 local combinations x 3 previews; stable draw order, UV, journal lead, weapon, save + backup; town lock, deletion, corruption, repair and disabled restart
+PASS six residents x two depth planes x 24 phases; footpoints, identity, original portraits, clicks, reply/stage and preview isolation
+PASS resident write conflict, foreign slot, missing/corrupt last PNG, repair, rebind, persistent reset, absent 06B -> stock four-frame portrait
+PASS V14 guard 06B; 06A choice left intact, equipment, player skin, profile and backup unchanged
+PASS late sleeve damage rejects the entire overlay before drawing
+PASS write conflict, missing frame, corrupt PNG, repair, disable/reload; unchanged profile and backup
+PASS shutdown, no live created texture or sprite
+
+PASS solo (qa-4w7ubg9_)
+solo/play.log 28dea4b4cae3a406c6eea174bc78ec56b6f95c955065eb16e81c13240c8573fd
+PASS 252 assertions: two jobs, dojo, quay, three drills, retry, full, lock, review, UI, return, reload.
+solo/play.tsv f507caad9e32a4e7ccb6fa17f2f468a8d583553480b27055de6b35908bd883c9
+
+PASS raid (qa-4w7ubg9_)
+raid/run.log 31199ba3b745717ccd878759dc01f3b0ee2c1547daefaf892cf22a8145b153f0
+PASS SM-0-drop battles=2 returns=1 drops=3
+P19 passed=1/1
+raid/matrix.csv 769e6b9ecd4ddb42760abaf8e61c7fb97d97653c1766c04169e973eec91114a2
+
+PASS journal (qa-dt94qw9k)
+journal/results.txt 9d7f1a376bf065e8d1b2b0cd5fde8f3130076125e75368034d057c96fd28ebd1
+PASS recorded J26 journal: remap, unbound, selection, board, medal menu, cancel
+PASS swordsman/standard: four chapters, 16 clears, four rumors, trial, 12 bounty goals
+PASS swordsman/bridge: four chapters, 16 clears, four rumors, trial, 12 bounty goals
+PASS swordsman/clock: four chapters, 16 clears, four rumors, trial, 12 bounty goals
+PASS summoner/standard: four chapters, 16 clears, four rumors, trial, 12 bounty goals
+PASS summoner/bridge: four chapters, 16 clears, four rumors, trial, 12 bounty goals
+PASS 43 archive details, page wrap and conservative label budgets
+PASS summoner/clock: four chapters, 16 clears, four rumors, trial, 12 bounty goals
+PASS swordsman four elite inputs, retreats, locked seals, archive; festival-only and partial registration
+PASS summoner four elite inputs, retreats, locked seals, archive; festival-only and partial registration
+PASS partial survey 570 XP, 2/4 clears, backtrack withdrawal retained
+PASS roster, independent sidecars, no persisted pin
+PASS 16 paths, both J26 town masks
+PASS 2272 assertions
+PASS swordsman/standard: four sites, south/home, held input, menu preselection, practice, lock recovery and three keepsakes
+PASS swordsman/bridge: four sites, south/home, held input, menu preselection, practice, lock recovery and three keepsakes
+PASS swordsman/clock: four sites, south/home, held input, menu preselection, practice, lock recovery and three keepsakes
+PASS summoner/standard: four sites, south/home, held input, menu preselection, practice, lock recovery and three keepsakes
+PASS summoner/bridge: four sites, south/home, held input, menu preselection, practice, lock recovery and three keepsakes
+PASS summoner/clock: four sites, south/home, held input, menu preselection, practice, lock recovery and three keepsakes
+PASS disconnected sign + original gates; 778 navigation assertions
+
+PASS maps (qa-4w7ubg9_)
+maps/replay.log a8f41732136acae565872b7c57da64551bbff21125df2bf00771f10c2446b360
+PASS P42 masks and return, P46 both first lights and abort, P48 full and three practice starts
+PASS 1/2/3 routes, failed boarding recovery, invalid party and damaged-mask return
+PASS actual quay mask: five gates + south ring to ferry and back, disconnected sign
+PASS eight independent keepsake combinations, seat change clears page, lamp, outfit and badge
+
+PASS chorus (qa-a1vkapfo)
+chorus/run.log 075a6daf2e84eae9eaf63c4a5a407d669d5ca0dab54d8861f1d1d6b7c8bc5094
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Lantern ×2 base orders only; mirror full + 3 practice input paths, no accidental attacks/dials; range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+chorus/replay.csv e676cfda3fb53239a272bbb4da4b99188f7214398b657d0c15ef3a2df0305f1f
+
+PASS lobby (qa-diqd2iiy)
+lobby/run.log 160fa538548d3b056a44e9fd549a45cbdafb788c54383eb978140a20ef5973f1
+PASS old J30 room admits formal seats, no mirror
+PASS host exits mid-run: both lobby, no ticket, locks released
+PASS host offline durable request, original local outbox only, guest untouched
+PASS J30 formal/mirror mismatch oldHost=False
+PASS SS host=0 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=0 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+Detached final X: SM host=0 tick=1279 ended=True won=True review=False badge=False
+Detached next Z: SM host=0 review=False badge=True
+PASS SM host=0 guest pause → leave → next mark seat retained → solo win; no departed award
+PASS J30 formal/mirror mismatch oldHost=True
+PASS MM host=1 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=1 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+Detached final X: SM host=1 tick=1279 ended=True won=True review=False badge=False
+Detached next Z: SM host=1 review=False badge=True
+PASS SM host=1 guest pause → leave → next mark seat retained → solo win; no departed award
+
+PASS trace (qa-diqd2iiy)
+trace/run.log 8c041f4bc156d77e2fc1229e770b4dac28c331947a5c21da1c44f27e31d363c2
+P50: 16 cases, 1537 paired ticks, 145 events, 6267 assertions
+PASS SS-0-normal
+PASS SS-0-rtt120
+PASS SS-0-jitter
+PASS SS-0-drop
+PASS SS-0-returns
+PASS SS-1-normal
+PASS SS-1-rtt120
+PASS SS-1-jitter
+PASS SS-1-drop
+PASS SS-1-returns
+PASS SM-0-normal
+PASS SM-0-rtt120
+PASS SM-0-jitter
+PASS SM-0-drop
+PASS SM-0-returns
+PASS SM-1-normal
+PASS SM-1-rtt120
+PASS SM-1-jitter
+PASS SM-1-drop
+PASS SM-1-returns
+PASS MM-0-normal
+PASS MM-0-rtt120
+PASS MM-0-jitter
+PASS MM-0-drop
+PASS MM-0-returns
+PASS MM-1-normal
+PASS MM-1-rtt120
+PASS MM-1-jitter
+PASS MM-1-drop
+PASS MM-1-returns
+PASS mirror matrix 30
+PASS wrong version refused
+PASS practice refused and formal/mirror separated, formalHost=True
+PASS host exit and release: 0
+PASS leave at next mark, solo clear, no departed ticket: 0
+PASS restart blocked save + lost ACK, wrong fixed roster rejected: 0
+PASS practice refused and formal/mirror separated, formalHost=False
+PASS host exit and release: 1
+PASS leave at next mark, solo clear, no departed ticket: 1
+PASS restart blocked save + lost ACK, wrong fixed roster rejected: 1
+P87 PASS: 304969 assertions, 156 tracks; max snapshot 4988 bytes
+trace/pairs.csv c54571f92de154329c2831cc1313dafc83677cbd12c2450a99e3aa03f01632bb
+trace/review.csv bbf4a8d7f89f0c4f8c8153d8ffe8120c8602a6343f79d6f5778026b96d3fa68d
+trace/origins.csv 57c4177577f8102ed3befca30396dbb9405591df7390c5d91be6336d9ada918b
+trace/events.csv 2106e35e547a653b24eee8e526226725617c0a23f707a49fbfaf6e5f41f0b349
+trace/results.csv 0bb02c9eedc1f8d993b819c19fbae019a15bc4c1a69a69fc554f1cb0a017e7e9
+
+Matched P50 origins, events and results, P87 review invariants, P90 journal, P108 chorus. 30 loopback pairs, 42 wins, 30 defeats, 18 disconnects.

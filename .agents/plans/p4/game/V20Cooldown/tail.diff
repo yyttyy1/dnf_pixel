@@ -1,0 +1,43 @@
+--- a/Assets/Tests/Flight.cs
++++ b/Assets/Tests/Flight.cs
+@@ -38,6 +38,7 @@
+             internal SkillTimeline Recovery, Flight;
+             internal int Pulses, Transfers;
+             internal bool Closed;
++            internal bool HoldLast, Finishing;
+             internal readonly HashSet<HitId> Hits = new();
+             internal readonly List<float> Stops = new();
+             internal HitId Open;
+@@ -86,6 +87,7 @@
+         {
+             var t=Trial;
+             t.Flight.Advance(deltaMs,hit=>{
++                if (t.Finishing) return false; // no later contacts after the terminal hit
+                 int index=Array.IndexOf(config.Skill(Skill).segments[1].events,hit);
+                 if (index!=t.Pulses++) throw new InvalidOperationException("out-of-order wave");
+                 var p=t.Anchor;
+@@ -107,10 +109,11 @@
+                     landed=true;
+                 }
+                 if (landed) Emit(CombatEventType.Hit,"player",null,power,p.X,p.Y,Skill);
++                if (t.HoldLast && landed && EnemiesRemaining()==0) t.Finishing=true;
+                 t.Stops.Add(landed?hit.hitstopMs:0);
+                 return landed;
+             });
+-            if (t.Flight.SegmentId==Segment) return;
++            if (t.Finishing ? t.Flight.IsCasting : t.Flight.SegmentId==Segment) return;
+             t.Flight.CancelCurrent(); // retain CD; the actor already ran its own recovery
+             t.Flight=null;
+             Review.WaveEvent(t.Source,"expire",t.Anchor);
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -893,7 +893,8 @@
+                 Emit(CombatEventType.Defeated, "enemy", "player", 0, X, Y);
+                 return;
+             }
+-            if (RoomActive && EnemiesRemaining() == 0 && action == CombatAction.None)
++            if (RoomActive && EnemiesRemaining() == 0 && action == CombatAction.None &&
++                !(Trial?.Finishing == true && Trial.Flight != null))
+             {
+                 DismissSummons();
+                 Phase = BattlePhase.RoomCleared;
