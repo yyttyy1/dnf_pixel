@@ -1,0 +1,53 @@
+run-acd4nv38
+PASS fixed seats E2: 27 sources; Seats.patch forward/reverse; no Driver.patch
+PASS J26 2165 e5583e7667c51c6ab0ac8c1e48c299563eec8e5d59d4dab7da293f0b5167f00e
+PASS J29 P19 -> G10 P16/P19
+inputs.sha256 220 e09e484cd7b3e23d96e945a03725b64934f381b30b808c053c2d9b05863fa99c
+standalone.sha256 7 e931702b62e117a4b64329b48a2b2cb8472eb95912506b8d4aa874ac06c404ec
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+PASS Campaign Win64 C#9 standalone 185
+PASS .NET 8 Protocol 5
+PASS version, rules, stable player, build validation, UTF-8 byte limits
+PASS duplicates, out-of-order, malformed, practice, prior attempt, prior connection, sub-frame taps
+PASS host/guest leave, missing host, missing guest, bounded reservation and recovery exits
+PASS silent input expiry, player/build/run reservation, in-flight retry/tap discarded, lost start refresh
+PASS host=A rtt=0 jitter=0 steps=529 taps=1/2 requests=2 snapshots=82 bursts=0 delayTicks=0..0 mean=0.00
+PASS host=A rtt=120 jitter=0 steps=542 taps=1/2 requests=2 snapshots=80 bursts=196 delayTicks=7..8 mean=7.19
+PASS host=A rtt=120 jitter=35 steps=546 taps=1/2 requests=2 snapshots=80 bursts=196 delayTicks=3..12 mean=7.58
+PASS host=B rtt=0 jitter=0 steps=529 taps=1/2 requests=2 snapshots=82 bursts=0 delayTicks=0..0 mean=0.00
+PASS host=B rtt=120 jitter=0 steps=542 taps=1/2 requests=2 snapshots=80 bursts=197 delayTicks=7..8 mean=7.19
+PASS host=B rtt=120 jitter=35 steps=546 taps=1/2 requests=2 snapshots=80 bursts=196 delayTicks=3..12 mean=7.58
+PASS 145 checks
+changes.sha256 9 2d2957ffb52dc56be847c5544b4a68e77bb500b03adcaa460b135ce9e2a1e0bc
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+PASS Campaign Win64 C#9 contract 210
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+PASS .NET 8 Controls 214
+PASS admission version: 远征版本不匹配，请使用同一游戏版本。
+PASS admission table: 规则表或操作版本不匹配。
+PASS admission seat: 房主角色席位不一致。
+PASS admission identity: 规则表或操作版本不匹配。
+PASS admission gate: 队友构筑不可用：请先完成第四章收尾
+PASS resume hostSeat=0 guestSeat=1 sameRun=true elapsed=53->66 guestX=549.33->549.33 guestMp=100->100 waitingRelease=True
+PASS J26 input hostSeat=0 guestSeat=1 tick=135 guestX=688.28 seq=142/64 starts=1 resumes=1 exits=2 locks=0
+PASS resume hostSeat=1 guestSeat=0 sameRun=true elapsed=53->66 guestX=549.33->549.33 guestMp=100->100 waitingRelease=True
+PASS J26 input hostSeat=1 guestSeat=0 tick=135 guestX=580.92 seq=142/64 starts=1 resumes=1 exits=2 locks=0
+PASS exit hostSeat=0 leftSeat=0 silent=False reconnecting=False returnedSeat=1 destination=Town navigations=1
+PASS exit hostSeat=0 leftSeat=0 silent=True reconnecting=True returnedSeat=1 destination=Town navigations=1
+PASS exit hostSeat=0 leftSeat=1 silent=False reconnecting=False returnedSeat=0 destination=Lobby navigations=1
+PASS exit hostSeat=0 leftSeat=1 silent=True reconnecting=True returnedSeat=0 destination=Lobby navigations=1
+PASS exit hostSeat=1 leftSeat=1 silent=False reconnecting=False returnedSeat=0 destination=Town navigations=1
+PASS exit hostSeat=1 leftSeat=1 silent=True reconnecting=True returnedSeat=0 destination=Town navigations=1
+PASS exit hostSeat=1 leftSeat=0 silent=False reconnecting=False returnedSeat=1 destination=Lobby navigations=1
+PASS exit hostSeat=1 leftSeat=0 silent=True reconnecting=True returnedSeat=1 destination=Lobby navigations=1
+PASS immediate exit recovery=8 (without farewell=4); fixed seats 0/1, host/guest leave
+PASS J28 controls checks=212
+generated.sha256 4 b06247a4e7635c7c75a672d944f66a73d7066bd1d9c1a866713021383d67cb93
+PASS J26 unchanged after replay 2165
+PASS isolation: runtime does not include test drivers or patched keyboard

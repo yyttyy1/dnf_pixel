@@ -1,0 +1,196 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -96,5 +96,5 @@
+         internal void Refresh()
+         {
+-            if (InRoom) return;
++            if (InRoom || Trail.Active) return;
+             ResetSiteOffers();
+             Options.Clear();
+@@ -132,4 +132,5 @@
+         internal void Confirm()
+         {
++            if (Trail.Active) return;
+             if (Practice != null) { Leave(); return; }
+             if (Pending)
+@@ -304,4 +305,10 @@
+             string hint = backtrack ? "勘察已领经验，本次只发首胜物品" : way == "clock" ?
+                 "守门人预警或出招时按交互键敲钟，每场一次" : Hint(node);
++            if (node == "C1-01")
++            {
++                trailOffer = Options.Count;
++                label = " · 山道前场";
++                hint = "进入山道前场。可先上坡调查残灯，靠近东侧白石再确认接战。";
++            }
+             Options.Add(($"{node}   {verb} · {title}{label}", hint, () => {
+                 if (First.EnterChapter(way, node, out Message)) { Battle = First.Battle; NewRound(); }
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -55,9 +55,11 @@
+             {
+                 if (error != null) { Panel(200,180,900,320); Label(230,210,840,"无法打开战役：" + error, body,240); return; }
+-                if (!game.InRoom) canvas.Draw(world);
++                if (game.Trail.Active) DrawTrailWorld();
++                else if (!game.InRoom) canvas.Draw(world);
+                 if (!focused) return;
+                 if (release && Event.current.isMouse) return;
+                 if (settingsOpen) { SettingsHud(); return; }
+                 if (controls.Paused) { PauseHud(); return; }
++                if (game.Trail.Active) { DrawTrailHud(); return; }
+                 if (game.Running && keys.Profile.GetKey(Pause)==InputKey.None && Button(1120,110,130,"暂停"))
+                 { controls.SetPaused(true); EnterPause(); return; }
+@@ -136,7 +138,8 @@
+                 // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+                 int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
++                if (game.GateLead) DrawGateLead();
+                 Panel(18,y,1244,84);
+-                Label(40,y+3,692,game.Objective,body,36);
+-                Label(40,y+37,702,game.Message,small,44);
++                Label(40,y+3,692,game.GateLead ? "去山道入口   /   南门路牌" : game.Objective,body,36);
++                Label(40,y+37,702,GateAdvice(),small,44);
+                 if (near != null)
+                 {
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -36,4 +36,5 @@
+         void ResetSiteOffers()
+         {
++            trailOffer = -1;
+             siteOffers.Clear();
+             EndSite();
+@@ -45,5 +46,5 @@
+         internal string ActiveSite { get; private set; }
+         internal int SiteTab { get; private set; }
+-        internal bool Walking => !InRoom && !Pending && ActiveSite == null;
++        internal bool Walking => !Trail.Active && !InRoom && !Pending && ActiveSite == null;
+         internal bool SiteMenu => !InRoom && !Pending && ActiveSite != null && SiteTab == 0;
+         internal bool SiteRoutes => SiteMenu && dialog.Count == 0;
+@@ -73,4 +74,5 @@
+             if (row.kind == "repair" && P.world.landmarkChoice != "unselected")
+                 return P.world.landmarkChoice == row.outcomeValue ? "查看已修通地标与路线" : "查看本局已封锁的另一处修复选择";
++            if (id == "gate" && GateLead) return "查看南门路牌";
+             return row.prompt;
+         }
+@@ -142,4 +144,5 @@
+             if (SiteRoutes)
+             {
++                if (EnterTrail(index)) return;
+                 Selected = index;
+                 EndSite();
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -94,5 +94,6 @@
+                 if (i==1)
+                 {
+-                    if (game.InRoom) { game.Leave(); controls.SetPaused(false); DrawStage(); }
++                    if (game.InRoom && !game.Pending && !game.Cleared) { game.Leave(); controls.SetPaused(false); DrawStage(); }
++                    else if (game.InRoom || game.Pending) { game.Sound("UiError"); }
+                     else if (game.Service.SaveNow(out game.Message)) Application.Quit();
+                     else { game.Sound("UiError"); controls.SetPaused(false); }
+@@ -110,8 +111,8 @@
+         {
+             Panel(363,107,554,506);
+-            Label(406,128,470,danger ? (game.InRoom?"放弃本场？":"保存并退出？"):"旅程暂停",title);
+-            string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?"放弃本场并回镇":"保存并退出"};
++            Label(406,128,470,danger ? (game.InRoom?"撤回南门？":"保存并退出？"):"旅程暂停",title);
++            string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?"撤回南门":"保存并退出"};
+             for (int i=0;i<PauseCount;i++) if (Button(406,196+i*63,468,items[i],i==pauseRow)) { PausePick(i); return; }
+-            Label(406,458,472,danger?"战斗中退出仅保留已结算进度。":prefs.Message,small,62);
++            Label(406,458,472,danger && game.InRoom ? "本房未结算的收获会放弃，已保存的进度保留。" : prefs.Message,small,62);
+             Label(406,535,480,NavHelp,small);
+         }
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -104,7 +104,11 @@
+             if (s.LamplighterRescued) Paint(7);
+             ResidentStreet.Draw(world, false);
++            DrawWalker(world, 2*f.FootX, 2*f.FootY);
++            ResidentStreet.Draw(world, true);
++        }
++        internal void DrawWalker(WorldDriver world, int px, int py)
++        {
+             var frame=world.Motion.Frame;
+             var c=TownMotion.Look(frame.FrameId,world.Look);
+-            int px=2*f.FootX, py=2*f.FootY;
+             GUI.color=new Color32(55,35,37,82);
+             GUI.DrawTexture(new Rect(px-20,py-4,40,8),Texture2D.whiteTexture);
+@@ -115,5 +119,4 @@
+             var rect=new Rect(px-2*TownMotion.FootX,py-2*TownMotion.FootY,2*TownMotion.DrawWidth,2*TownMotion.DrawHeight);
+             GUI.DrawTextureWithTexCoords(rect,atlas[world.Look,c.Page],source,true);
+-            ResidentStreet.Draw(world, true);
+         }
+         internal void Overview(WorldDriver world)
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -6,5 +6,5 @@
+ {
+     // Single owner of the router: all scenes, even the first and last frame of a dialog.
+-    internal sealed class WorldDriver
++    internal sealed partial class WorldDriver
+     {
+         readonly Campaign game;
+@@ -32,6 +32,8 @@
+         internal void Sync()
+         {
+-            if (room && !game.InRoom) { Nav.Reset(); Motion.Reset(1); }
+-            room = game.InRoom;
++            bool away = game.InRoom || game.Trail.Active;
++            if (room && !away) { Nav.Reset(); Motion.Reset(1); }
++            if (!room && away) Motion.Reset(1);
++            room = away;
+             if (room) shortcut = 0;
+             else Visual = game.TownVisualState;
+@@ -41,5 +43,5 @@
+         internal void Shortcut(int id)
+         {
+-            if (Panel != 0 || game.InRoom || game.Pending || controls.Paused) return;
++            if (game.Trail.Active || Panel != 0 || game.InRoom || game.Pending || controls.Paused) return;
+             shortcut = id;
+             Freeze();
+@@ -75,4 +77,5 @@
+             }
+             Sync();
++            if (game.Trail.Active) { TrailFrame(ms); return; }
+             bool walking = input.Frame(ms, false, Near, out int x, out int y);
+             Sync();
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -97,5 +97,5 @@
+                 return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : "仅使用基础招式。起拍等窗口亮起后，普攻两次或普攻接追斩。";
+             if (option.name.StartsWith("C1-01 ", StringComparison.Ordinal))
+-                return $"看到冲锋线，用 {Key(MoveUp)} 或 {Key(MoveDown)} 让开。等巡山偶停下，对准同一排，按 {Key(BasicAttack)} 再接 {Key(Chase)}。";
++                return $"先到山道前场。北坡有盏残灯，西南木牌可回镇。走到白石旁按 {Key(Interact)} 接战。";
+             if (option.name.Contains("选路"))
+                 return option.hint + "。两路只选一条，确认后会保存。点「下项」或「上项」对比路线。";
+@@ -131,5 +131,5 @@
+         }
+ 
+-        void GuideMapTo(string id, int x, int y)
++        void UpdateGuidePath(string id, int x, int y)
+         {
+             var nav = world.Nav;
+@@ -150,4 +150,9 @@
+                 guidePath.Find(guideMask, guideX, guideY, x, y);
+             }
++        }
++
++        void GuideMapTo(string id, int x, int y)
++        {
++            UpdateGuidePath(id, x, y);
+             if (Event.current.type != EventType.Repaint) return;
+             const int w = TownWalkV02.Width;
+--- a/Assets/Campaign/Runtime/Progression/AdventureSession.cs
++++ b/Assets/Campaign/Runtime/Progression/AdventureSession.cs
+@@ -234,6 +234,10 @@
+             {
+                 // Every committed receipt was persisted before notification. Never rotate .bak on exit.
+-                message = RewardBlocked ? "未提交的结算已放弃，需重打本房" : "已返回暮铃镇，已提交的进度保留";
+-                roomRewardBlocked = false;
++                if (RewardBlocked) { message = "请先重试结算"; return false; }
++                message = "已返回暮铃镇，已提交的进度保留";
++                Battle?.ClearPendingInput();
++                Battle = null;
++                combatEvents.Clear();
++                BellAvailable = false;
+                 pendingRequestId = null;
+             }

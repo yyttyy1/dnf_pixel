@@ -1,0 +1,220 @@
+{
+  "hz": 120,
+  "size": [
+    512,
+    192
+  ],
+  "cell": [
+    64,
+    64
+  ],
+  "pivotTopLeft": [
+    32,
+    56
+  ],
+  "facing": "right",
+  "mirrorXEdge": 32,
+  "rowsTopDown": [
+    {
+      "name": "follow",
+      "row": 0,
+      "loop": true,
+      "durationTicks": 48,
+      "holdTicks": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "startTicks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "name": "rally",
+      "row": 1,
+      "loop": false,
+      "durationTicks": 50,
+      "holdTicks": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8
+      ],
+      "startTicks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "name": "recover",
+      "row": 2,
+      "loop": false,
+      "durationTicks": 32,
+      "holdTicks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "startTicks": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "id": "ember",
+      "label": "炉火狐",
+      "path": "P4/familiar_motion/ember",
+      "referenceStridePx": 32,
+      "referenceSha256": "706cc3e98d882fbe2fcbdf58188255d6562f8c509ee983993e80eac33abb43df",
+      "atlasSha256": "81501d6195a8be013d50d61e9f27dc9c06ec5ad5b800f973075f4a035d75d71e",
+      "poses": {
+        "follow": [
+          "前爪探地",
+          "前承重",
+          "后爪越身",
+          "前蹬",
+          "后爪着地",
+          "后承重",
+          "前爪越身",
+          "后蹬"
+        ],
+        "rally": [
+          "竖耳",
+          "抬掌",
+          "回拢",
+          "坐低",
+          "收尾",
+          "前探",
+          "归掌",
+          "安定"
+        ],
+        "recover": [
+          "接扑",
+          "低头",
+          "眯眼",
+          "吐气",
+          "抬掌",
+          "回弹",
+          "抬耳",
+          "收铃"
+        ]
+      }
+    },
+    {
+      "id": "mist",
+      "label": "雾铃鸮",
+      "path": "P4/familiar_motion/mist",
+      "referenceStridePx": 32,
+      "referenceSha256": "63b5fce2b74068a3ed38378d43e39a2e497911df2bb0ffb69fdbecba36f4c409",
+      "atlasSha256": "03cef979c866b148cc1aab9f0f4c56b69540159ce44093fcaf0fb1573e12026b",
+      "poses": {
+        "follow": [
+          "探头",
+          "提腕",
+          "扇开",
+          "下划",
+          "翼尖下压",
+          "收翼",
+          "掠升",
+          "平展"
+        ],
+        "rally": [
+          "侧听",
+          "转腕",
+          "提远翼",
+          "收近翼",
+          "侧倾",
+          "降身",
+          "扳平",
+          "归悬"
+        ],
+        "recover": [
+          "接射",
+          "合翼",
+          "闭眼",
+          "缓降",
+          "张眼",
+          "提腕",
+          "升身",
+          "归悬"
+        ]
+      }
+    },
+    {
+      "id": "stone",
+      "label": "矿甲犰",
+      "path": "P4/familiar_motion/stone",
+      "referenceStridePx": 24,
+      "referenceSha256": "07c4f75229c9de86bf7c4465e642cea4a65bbc79fadf60e5bc8548aef5398e1c",
+      "atlasSha256": "9b341f091a2934871857522dd1c5deccc531d2d7250b2c9151087ed95aa849c6",
+      "poses": {
+        "follow": [
+          "前爪着地",
+          "负重",
+          "退后爪",
+          "提后爪",
+          "后爪前送",
+          "后爪着地",
+          "提前爪",
+          "前爪探地"
+        ],
+        "rally": [
+          "侧听",
+          "提爪",
+          "仰盔",
+          "后坐",
+          "落甲",
+          "抬身",
+          "伸头",
+          "收尾"
+        ],
+        "recover": [
+          "接顶",
+          "沉肩",
+          "缩颈",
+          "卸力",
+          "回爪",
+          "回正",
+          "抬盔",
+          "收尾"
+        ]
+      }
+    }
+  ],
+  "sourceSha256": "e3c9846d1a623e788aa7a4ebfa28f11e0da2db96eddc76454e44c0fb53454dad"
+}

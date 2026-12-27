@@ -1,0 +1,29 @@
+J12: D:\dnf\.agents\tmp\p4-j12\check-ujyj6yl_
+校验通过：等级 90，技能 8，怪物 12，招式 18，关卡 16，装备槽 12，奖励 40，试炼节拍 6
+导出：D:\dnf\.agents\tmp\p4-j12\check-ujyj6yl_\Assets\Data\Campaign.json (90270 bytes)
+校验通过：等级 90，技能 8，怪物 12，招式 18，关卡 16，装备槽 12，奖励 40，试炼节拍 6
+一致：D:\dnf\.agents\tmp\p4-j12\check-ujyj6yl_\Assets\Data\Campaign.json
+校验通过：等级 90，技能 8，怪物 12，招式 18，关卡 16，装备槽 12，奖励 40，试炼节拍 6
+一致：D:\dnf\.agents\tmp\p4-j12\check-ujyj6yl_\Assets\Campaign\Runtime\Adventure\CampaignTables.cs
+Assets\Campaign\Runtime\Adventure\M4Game.cs(16,36): warning CS0649: 从未对字段“M4Game.combatConfig”赋值，字段将一直保持其默认值 null
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,43): warning CS0649: 从未对字段“M4Game.enemySprite”赋值，字段将一直保持其默认值 null
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,56): warning CS0649: 从未对字段“M4Game.battleMountain”赋值，字段将一直保持其默认值 null
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,72): warning CS0649: 从未对字段“M4Game.battleTower”赋值，字段将一直保持其默认值 null
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(17,37): warning CS0649: 从未对字段“M4Game.heroPrefab”赋值，字段将一直保持其默认值 null
+PASS J07 Campaign + J12, Unity 2022.3.62f3 DLLs
+PASS six C3-A low: standstill death=2943, walk dry, cross +0, break 1800, natural stamp=1380 +0 MP 2350ms, retry clean; 10fps track/locked=8/7
+PASS six C3-A guard: standstill death=3232, walk dry, cross +0, break 1800, natural stamp=1209 +14 MP 2350ms, retry clean; 10fps track/locked=8/7
+PASS edge C3-A: dry ram/leap hit, shore+inside, P2 alternation, miss+escape, reentry -70 once, live retry, late break
+PASS combat C3-A guard: ticks=465/556/1258/1710, P2 leap/stamp/active=1/1/1, final HP=323.4
+PASS combat C3-A flow: ticks=465/750/1510/1880, P2 leap/stamp/active=1/1/1, final HP=268.3
+PASS combat C3-A chase: ticks=465/556/1258/1823, P2 leap/stamp/active=1/1/1, final HP=200.3
+PASS six C3-B low: standstill death=2943, walk dry, cross +0, break 1800, natural stamp=1380 +0 MP 2350ms, retry clean; 10fps track/locked=8/7
+PASS six C3-B guard: standstill death=3232, walk dry, cross +0, break 1800, natural stamp=1209 +14 MP 2350ms, retry clean; 10fps track/locked=8/7
+PASS edge C3-B: dry ram/leap hit, shore+inside, P2 alternation, miss+escape, reentry -70 once, live retry, late break
+PASS combat C3-B guard: ticks=465/556/1258/1710, P2 leap/stamp/active=1/1/1, final HP=323.4
+PASS combat C3-B flow: ticks=465/750/1510/1880, P2 leap/stamp/active=1/1/1, final HP=268.3
+PASS combat C3-B chase: ticks=465/556/1258/1823, P2 leap/stamp/active=1/1/1, final HP=200.3
+PASS pixels=1337312

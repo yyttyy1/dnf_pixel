@@ -1,0 +1,45 @@
+--- a/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
+@@ -182,5 +182,5 @@
+                 {
+                     var cost = costs[i];
+-                    var info = CraftMaterial(cost,surplus);
++                    var info = CraftMaterial(cost,surplus,step == null ? ForgeTrail.Quote(game.Service,recipe) : null);
+                     if (ForgeButton(new Rect(x,258,width-4,37),"      "+info.Caption.Replace("   "," "),forgeMaterial==i)) forgeMaterial = i;
+                     ForgeTile(cost.itemId,x+5,264,24);
+@@ -210,4 +210,6 @@
+             ForgeLabel(new Rect(462,68,410,30),step == null ? "成品占用一格背包，制作后单独装备。" :
+                 $"{CraftNumber(chosen)}   {step.fromRank} → {step.toRank} 阶  ·  所有共用预设生效",16,Ivory);
++            var payable = step == null ? ForgeTrail.Quote(game.Service,recipe) : costs;
++            if (payable == null) { forgeTicket = null; forgeNote = "材料不足或预留，请重新核对。"; return; }
+             int y = 124;
+             foreach (var cost in costs)
+@@ -215,5 +217,7 @@
+                 int stock = game.Service.MaterialCount(cost.itemId);
+                 ForgeTile(cost.itemId,384,y,48);
+-                ForgeLabel(new Rect(452,y,427,48),$"{game.Service.Catalog.Item(cost.itemId).name} ×{cost.quantity}       {stock} → {stock-cost.quantity}",18,Ivory);
++                int pay = Array.Find(payable,c => c.itemId == cost.itemId)?.quantity ?? 0;
++                string credit = pay < cost.quantity ? $" · 旧炉抵 {cost.quantity-pay}" : "";
++                ForgeLabel(new Rect(452,y,427,48),$"{game.Service.Catalog.Item(cost.itemId).name} 实付 ×{pay}{credit}    {stock} → {stock-pay}",17,Ivory);
+                 y += 56;
+             }
+--- a/Assets/Campaign/Runtime/Features/forge/ForgeBook.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgeBook.cs
+@@ -113,4 +113,6 @@
+             if (step == null && Profile.inventory.Count >= Profile.inventoryCapacity) return "背包已满";
+             if (step == null && Profile.gold < recipe.goldCost) return "金币不足";
++            if (step == null && service.ChapterActive)
++                return ForgeTrail.Quote(service, recipe) == null ? "材料不足或预留" : null;
+             foreach (var cost in step?.materialCosts ?? recipe.materialCosts)
+             {
+--- a/Assets/Campaign/Runtime/Features/forge/ForgeTrail.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgeTrail.cs
+@@ -65,6 +65,6 @@
+         internal static MaterialCostData[] Quote(ProgressionService service, RecipeDefinition recipe)
+         {
+-            // The baseline charges in full; growth.patch installs the chapter quote after G01/G02.
+-            return recipe.materialCosts;
++            if (!service.ChapterActive) return recipe.materialCosts;
++            return LegacyForge.TryQuote(service.Profile, service.Catalog, recipe.id, out var pay) ? pay : null;
+         }
+ 

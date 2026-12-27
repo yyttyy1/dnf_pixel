@@ -1,0 +1,187 @@
+        sealed class TestBoat : IFerryVisit
+        {
+            internal readonly FerryTrip Trip;
+            internal int Steps, Draws, Disposed;
+            internal FerryExit Leave;
+            internal bool FailDraw, FailStep;
+            internal TestBoat(FerryTrip trip) { Trip = trip; }
+            public string MapId => Trip.MapId;
+            public FerryExit Step(float ms)
+            {
+                Steps++;
+                if (FailStep) throw new IOException();
+                return Leave;
+            }
+            public void Draw() { Draws++; if (FailDraw) throw new IOException(); }
+            public void Dispose() { Disposed++; }
+        }
+        TestBoat boat;
+        int fault;
+        bool preferKite;
+        IFerryVisit StageBoat(FerryTrip t)
+        {
+            if(fault==1) return null;
+            if(fault==2) throw new IOException();
+            return boat = new TestBoat(fault==3 ? new FerryTrip("summit") : t);
+        }
+        partial void RegisterMist() => world.Ferries.Register(FerryBoard.Mist,StageBoat);
+        partial void RegisterLantern() => world.Ferries.Register(FerryBoard.Lantern,StageBoat);
+        partial void RegisterMirror() => world.Ferries.Register(FerryBoard.Mirror,StageBoat);
+        partial void ReadLanternOrder(ref bool first) { first=preferKite; }
+
+        void FerryGeometry()
+        {
+            var b=Floor();
+            bool Can(double x,double y) => FerryBoard.CanTouch(x,y,b);
+            Must(!Can(376,164) && Can(376.001,164) && !Can(440,164) && !Can(double.NaN,164),"exclusive board radius");
+            Must(!FerryBoard.CanTouch(408,164,null) && !FerryBoard.CanTouch(408,164,new byte[1]),"bad mask");
+            b[164*640+404]=0;
+            Must(!Can(396,164),"wall occludes sign");
+            b[164*640+404]=255; b[163*640+408]=0;
+            Must(!Can(407,163),"diagonal corner occludes sign");
+            b[164*640+407]=b[164*640+409]=b[165*640+408]=0;
+            var cut=new QuayWalk(Specification(),b);
+            Must(!cut.FerryConnected,"optional board disconnected");
+            for (int i=0;i<=5;i++) { cut.PointTo(i); Must(cut.Route().Any(),"five gates intact on sign fault"); }
+            var q=new QuayWalk(Specification(),Floor());
+            for (int seat=-1;seat<2;seat++)
+            {
+                q.Land(5);
+                if(seat>=0) q.Move(FerryBoard.ReturnSeatX(seat)-q.X,0);
+                Must(!q.CanTouchFerry() && q.Nearby()==-1,"return clear "+seat);
+                q.Move(0,164-q.Y); q.Move(408-q.X,0);
+                Must(q.X==408 && q.Y==164 && q.CanTouchFerry() && q.Nearby()==-1,"reach sign "+seat);
+                for(int i=0;i<=5;i++)
+                {
+                    q.PointTo(i);
+                    var route=q.Route().ToArray();
+                    foreach(int p in route) q.Move(p%640-q.X,p/640-q.Y);
+                    Must(!q.CanTouchFerry() && q.Nearby()==i,"sign -> gate "+i);
+                    foreach(int p in route.Reverse()) q.Move(p%640-q.X,p/640-q.Y);
+                    Must(q.CanTouchFerry() && q.Nearby()==-1,"gate -> sign "+i);
+                }
+            }
+            var list=new FerryRoutes();
+            Must(list.Count==0 && !list.Register("summit",StageBoat) && !list.Register(FerryBoard.Mist,null),"no new gate");
+            foreach(var id in new[]{FerryBoard.Mist,FerryBoard.Lantern,FerryBoard.Mirror})
+            {
+                Must(list.Register(id,StageBoat) && !list.Register(id,StageBoat),"unique "+id);
+                Must(list[list.Count-1].Id==id,"release order "+id);
+                var pair=new FerryTrip(id,paired:true);
+                Must(!FerryBoard.CanBoard(pair,false,true) && !FerryBoard.CanBoard(pair,true,false) &&
+                    FerryBoard.CanBoard(pair,true,true)==(id==FerryBoard.Mirror),"mirror room "+id);
+            }
+            Must(!FerryBoard.CanBoard(new FerryTrip("summit"),false,true) &&
+                !FerryBoard.CanBoard(new FerryTrip(FerryBoard.Mirror,FerryMode.Practice,true),true,true) &&
+                !FerryBoard.CanBoard(new FerryTrip(FerryBoard.Mirror,FerryMode.Practice,practicePart:3),false,false),"wrong room or mode");
+            Console.WriteLine("PASS sign line of sight, exclusive 32, isolated sign, 3 landings x 6 round trips, registration and verified mirror only");
+        }
+
+        void ReachFerry()
+        {
+            var q=world.Quay;
+            q.Move(0,164-q.Y); q.Move(408-q.X,0);
+            Must(world.Near==FerryBoard.Site && q.Nearby()==-1,"sole board interaction");
+        }
+        void Menu(InputKey key=InputKey.Z)
+        {
+            ReachFerry();
+            Frame(key); Frame();
+            Must(world.FerryMenu && world.Prompt==-1 && world.AtQuay && world.FerryRow==0 && world.Ferries.Count==3,"open board");
+        }
+        void FerryCases()
+        {
+            FerryGeometry();
+            int visits=0;
+            foreach(var job in new[]{"swordsman","summoner"}) foreach(var route in new[]{"unselected","bridge","clock"})
+            {
+                path=Path.GetFullPath("board-"+job+route+".json");
+                new Campaign(config,path,job); Host(); Qualify(false);
+                if(route!="unselected")
+                {
+                    Must(game.Service.TryCommitAtomic(p=>{p.materials.Add(new MaterialStack {itemId=WorldService.KeyMaterial,quantity=1});return null;},out var reason),reason);
+                    Must(new WorldService(game.Service).Repair(route,"board").Ok,"repair");
+                }
+                Host(); var bytes=File.ReadAllBytes(path); var profile=ProfileCodec.Encode(P);
+                world.Touch(FerryBoard.Site); Must(!world.TravelOpen,"no town boarding");
+                Walk(846,602); Must(world.Near=="south_ring","south guide");
+                Key(InputKey.Z); Key(InputKey.Z); Frame(); Must(world.AtQuay,"crossing");
+                world.Touch(FerryBoard.Site); Must(!world.TravelOpen,"no remote boarding");
+                ReachFerry(); captions.Clear(); QuayHud();
+                Must(captions.Count(s=>s=="摆渡牌")==1 && captions.Any(s=>s.Contains("查看行程")),"one visible board");
+                Frame(InputKey.Z,InputKey.Z);
+                for(int n=0;n<8;n++) Frame(InputKey.Z,InputKey.Z);
+                Must(world.FerryMenu && !world.FerryAway,"held on open");
+                Frame(); Frame(); captions.Clear(); DrawFerryMenu();
+                Must(captions.Any(s=>s.Contains("雾渡")) && captions.Any(s=>s.Contains("巡灯街")) && captions.Any(s=>s.Contains("双影馆")),"three rows");
+                Frame(InputKey.Escape); Frame();
+                Must(world.Near==FerryBoard.Site && !world.TravelOpen,"cancel");
+                foreach(var row in new[]{0,1,2})
+                for(int opt=0;opt<world.Ferries[row].Options.Length;opt++)
+                {
+                    preferKite=row==1;
+                    Menu();
+                    for(int i=0;i<row;i++) Frame(InputKey.DownArrow);
+                    Must(world.FerryOption==(preferKite?1:0),"town order preselection");
+                    for(int i=0;i<4 && world.FerryOption!=opt;i++) Frame(InputKey.RightArrow);
+                    Frame(InputKey.Z,InputKey.Z);
+                    for(int i=0;i<6;i++) Frame(InputKey.Z,InputKey.Z);
+                    Must(world.FerryAway && !world.AtQuay && world.MapId==world.Ferries[row].Id && boat.Steps==0 &&
+                        world.Near==null && !game.InRoom && !game.InTrial && !boat.Trip.Paired,"manual selection no stale press");
+                    Must(boat.Trip.KiteFirst==(row==1&&opt==1) && (boat.Trip.Mode==FerryMode.Practice)==(row==2&&opt>0) &&
+                        boat.Trip.PracticePart==(row==2&&opt>0?opt-1:0),"mode");
+                    Frame(); Frame(); world.DrawFerry(); AssertBlocked("visit");
+                    Must(boat.Steps>0 && boat.Draws==1 && !controls.Paused,"step and draw");
+                    boat.Leave=FerryExit.Quay;
+                    Frame(InputKey.Z,InputKey.Z);
+                    for(int i=0;i<8;i++) Frame(InputKey.Z,InputKey.Z);
+                    Frame(); Frame();
+                    Must(world.AtQuay && !world.TravelOpen && world.Near==null && world.Quay.X==320 && world.Quay.Y==224 &&
+                        world.Quay.Heading=="north" && boat.Disposed==1,"safe return");
+                    visits++;
+                }
+                Enter(5); Frame();
+                Must(world.Nav.X==782 && world.Nav.Y==602 && profile==ProfileCodec.Encode(P) && File.ReadAllBytes(path).SequenceEqual(bytes),"intact profile");
+            }
+            Console.WriteLine($"PASS {visits} ferry visits (two jobs x three town states x seven choices), long hold, cancel, unchanged save bytes");
+            FerryFailures();
+        }
+        void FerryFailures()
+        {
+            Host(); Crossing(); Frame(); ReachFerry();
+            var before=File.ReadAllBytes(path);
+            foreach(var id in new[]{"c4_q05_close","c4_c04_boss","clear:C4-04","level"})
+            {
+                Menu();
+                var flags=id=="clear:C4-04"?P.world.worldFlags:P.claimedRewards;
+                if(id=="level") P.level--; else flags.Remove(id);
+                Frame(InputKey.Z); Frame();
+                Must(!world.TravelOpen && !world.FerrySign && world.Near==null,"recheck "+id);
+                if(id=="level") P.level++; else flags.Add(id);
+            }
+            Menu(); world.Quay.Move(-64,0); Frame(InputKey.Z); Frame(); Must(!world.TravelOpen,"left sign");
+            for(fault=1;fault<=3;fault++)
+            {
+                Menu(); Frame(InputKey.Z); Frame();
+                Must(world.Near==FerryBoard.Site && !world.TravelOpen && (fault!=3 || boat.Disposed==1),"staging failure "+fault);
+            }
+            fault=0;
+            Menu(); Frame(InputKey.Z); Frame(); boat.FailDraw=true; world.DrawFerry(); Frame(); Frame();
+            Must(world.AtQuay && world.Near==null && boat.Disposed==1,"draw rollback");
+            Menu(); Frame(InputKey.Z); Frame(); boat.FailStep=true; Frame(); Frame();
+            Must(world.AtQuay && world.Near==null && boat.Disposed==1,"step rollback");
+            Menu(); Frame(InputKey.Z); Frame(); boat.Leave=FerryExit.Town;
+            Resources.Missing="TownV02/town_base"; Frame(); Frame(); Resources.Missing=null;
+            Must(world.AtQuay && world.Near==null && world.Quay.X==320 && boat.Disposed==1,"town missing: quay still live");
+            Must(keys.Assign(InputActionId.Interact,InputKey.F2).Changed,"custom key");
+            Frame(); ReachFerry(); Frame(InputKey.Z); Must(!world.TravelOpen,"old key disabled");
+            Menu(InputKey.F2); focused=false; Fence(); Frame(InputKey.F2,InputKey.F2);
+            focused=true; Fence(); for(int i=0;i<6;i++) Frame(InputKey.F2,InputKey.F2);
+            Must(world.FerryMenu,"focus hold"); Frame(); Frame(); Frame(InputKey.F2); Frame();
+            Must(world.FerryAway,"rebound confirm"); boat.Leave=FerryExit.Town;
+            for(int i=0;i<6;i++) Frame(InputKey.F2,InputKey.F2);
+            Frame(); Frame();
+            Must(world.MapId==FerryBoard.Town && world.Nav.X==782 && world.Nav.Y==602 && world.Near==null &&
+                !world.TravelOpen && File.ReadAllBytes(path).SequenceEqual(before),"recovered to town");
+            Console.WriteLine("PASS missing conditions, stale confirmation, null/throw/wrong map, step/draw failure, missing town and retry, rebind and focus");
+        }

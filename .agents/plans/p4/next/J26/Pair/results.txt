@@ -1,0 +1,58 @@
+D:\dnf\.agents\tmp\p4-j26-pair\run-uzam0c1w
+J26 development: 2165 e5583e7667c51c6ab0ac8c1e48c299563eec8e5d59d4dab7da293f0b5167f00e
+PASS 14 candidate files copied and verified; J24 practice 6/6 match; atlas + lobby gate (static)
+M5 offline fixtures only (no practice observations substituted):
+离线夹具自检通过：8 组 25 个检查点，拒绝 34 个行为反例、10 个格式或完整性反例。
+离线观测与期望一致：8 组 25 个检查点。
+EXPECTED REJECTION (exit 1):
+离线检查失败：guest-menu/local.paused 期望 false，收到 true
+PASS 34 records, 3 runs, 11 commits
+REJECT battle-paid: defeat-retry/checkpoint
+REJECT partial-full: guest-full/delta
+REJECT survey-xp-twice: survey-backfill/delta
+REJECT unwritten-memory: guest-write/partial-write
+REJECT failed-but-credited: guest-write/delta
+REJECT premature-town: guest-retry/blocked-town
+REJECT new-retry-id: guest-retry/changed-retry
+REJECT duplicate-clear: ack-lost/delta
+REJECT duplicate-phase: phase-redelivered/result
+REJECT other-player-suppressed: guest-phase/result
+REJECT client-only: unconfirmed/result
+REJECT steal: wrong-picker/result
+REJECT visible-to-both: drop-b/visibility
+REJECT duplicate-gear: drop-again/delta
+REJECT free-facility: race1-a/delta
+REJECT double-debit: race1-b/delta
+REJECT serialized-submission: race1-b/submission
+REJECT host-always-wins: race2-b/result
+REJECT stale-paid: late-phase/delta
+REJECT new-run-suppressed: new-run/result
+REJECT first-twice: first-again/delta
+REJECT wrong-character: switched/wrong-profile
+REJECT lost-on-reload: reload3/checkpoint
+PASS 23 negative cases rejected at expected step and reason
+PASS A hosts direct down0 R1: 3643 ticks, 2 shields, damage 422+438, rescues 0+1; 32/32 fields match
+PASS A hosts direct down1 R2: 3637 ticks, 2 shields, damage 422+438, rescues 1+0; 32/32 fields match
+PASS A hosts direct attack R1: 1797 ticks, 2 shields, damage 434+426, rescues 0+0; 32/32 fields match
+PASS A hosts direct: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS B hosts direct down0 R1: 3643 ticks, 2 shields, damage 422+438, rescues 0+1; 32/32 fields match
+PASS B hosts direct down1 R2: 3637 ticks, 2 shields, damage 422+438, rescues 1+0; 32/32 fields match
+PASS B hosts direct attack R1: 1797 ticks, 2 shields, damage 434+426, rescues 0+0; 32/32 fields match
+PASS B hosts direct: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS A hosts jitter down0 R1: 3771 ticks, 2 shields, damage 430+430, rescues 0+1; 32/32 fields match
+PASS A hosts jitter down1 R2: 3719 ticks, 2 shields, damage 430+430, rescues 1+0; 32/32 fields match
+PASS A hosts jitter H>G 1540 bursts, 2..6 frames; G>H 1545 bursts, 2..6 frames
+PASS A hosts jitter attack R1: 1943 ticks, 2 shields, damage 430+430, rescues 0+0; 32/32 fields match
+PASS A hosts jitter: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS B hosts jitter down0 R1: 3771 ticks, 2 shields, damage 430+430, rescues 0+1; 32/32 fields match
+PASS B hosts jitter down1 R2: 3719 ticks, 2 shields, damage 430+430, rescues 1+0; 32/32 fields match
+PASS B hosts jitter H>G 1540 bursts, 2..6 frames; G>H 1545 bursts, 2..6 frames
+PASS B hosts jitter blackout: both timed out after 12.03s wall
+PASS B hosts jitter attack R1: 1943 ticks, 2 shields, damage 430+430, rescues 0+0; 32/32 fields match
+PASS B hosts jitter: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS 2 processes, 4 host/network cases. Practice-only build: no campaign/storage linkage; both scratch profiles empty.
+PASS M5 stable action IDs: combat.basic, combat.chase, combat.guard, combat.jump, move.left, move.right
+PASS practice: host hold + guest tap, 9 mapped actions; A/F/G/H/Q/E and mid-fight retry inactive
+PASS guest blocked/unfocused: host advances, release clean, local remap persists and does not affect host
+PASS defeat labels on both peers, blocked R, guest R + host R, stale packets ignored, fresh control, settings intact
+PASS J26 loopback practice + input contract; candidate lock stable

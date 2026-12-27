@@ -1,0 +1,778 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -60,6 +60,8 @@
+                 if (release && Event.current.isMouse) return;
+                 if (settingsOpen) { SettingsHud(); return; }
+                 if (controls.Paused) { PauseHud(); return; }
++                if (world.Departing) return;
++                if (world.TravelOpen) { DrawTravelPrompt(); return; }
+                 if (game.Trail.Active) { DrawTrailHud(); return; }
+                 if (visitPage != VisitPage.Closed) { DrawHomecoming(); return; }
+                 if (atlas != AtlasPage.Closed) { DrawAtlas(); return; }
+@@ -87,30 +89,36 @@
+             int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+             foreach(var site in mapSites)
+             {
+-                if (!game.LandmarkVisible(site.id)) continue;
++                if (!MapSiteVisible(site.id)) continue;
+                 int x=160+(int)Math.Round(site.x*.625), y=90+(int)Math.Round(site.y*.625);
+                 int labelY=Math.Abs(px-x)<76 && Math.Abs(py-y+26)<23 ? y+10 : y-46;
+                 if (site.id == "shift_board") labelY = y - 85;
+                 Panel(x-58,labelY,116,38);
+-                Label(x-47,labelY,112,site.name,small,38);
++                if (site.id == "south_ring")
++                {
++                    canvas.OverviewRing(x-40,labelY+19);
++                    Label(x-22,labelY,80,site.name,small,38);
++                }
++                else Label(x-47,labelY,112,site.name,small,38);
+                 TrialLine(x-4,y-4,9,9,Gold);
+             }
+             TrialLine(px-10,py-10,21,21,Ink);
+             TrialLine(px-7,py-7,15,15,Jade);
+             Label(166,646,935,"青色方块是你的位置。靠近金色地标后按 "+Key(Interact)+" 互动，南门可选择出战路线。",body);
+         }
+-        static readonly (string id,string name,int x,int y)[] mapSites = TownWalkV02.Sites;
++        static readonly (string id,string name,int x,int y)[] mapSites = TownWalkV02.Sites.Concat(new[] { ("south_ring", "南街阵", 846, 602) }).ToArray();
+         string SiteName(string id) => id == "gate" ? "南门   /   选择下一步" : mapSites.FirstOrDefault(s=>s.id==id).name ?? "路线";
+         void Shortcut(int id) { world.Shortcut(id); SyncPanel(); }
+         void TouchSite()
+         {
+-            game.OpenSite(world.Near);
++            world.Touch(world.Near);
+             world.Freeze();
+             SyncPanel();
+             DrawStage();
+         }
+         void TownHud()
+         {
++            if (world.AtQuay) { QuayHud(); return; }
+             if (tab == 0 && !game.SiteMenu)
+             {
+                 string near = world.Near;
+@@ -126,9 +134,15 @@
+                 // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+                 int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
+                 bool trackingRumor = game.TrackedSite != null;
+-                if (game.GateLead || trackingRumor) DrawGateLead();
++                if (game.GateLead || trackingRumor || world.Destination >= 0) DrawGateLead();
+                 Panel(18,y,1244,84);
+-                if (trackingRumor)
++                if (world.Destination >= 0 && !trackingRumor)
++                {
++                    Label(40,y+3,497,"经南街阵 · " + QuayMap.Names[world.Destination],body,36);
++                    Label(40,y+37,520,game.Message,small,44);
++                    if (Button(571,y+17,148,"停止引路")) { world.UnmarkDoor(); return; }
++                }
++                else if (trackingRumor)
+                 {
+                     var r = game.Rumors.Chapter(game.TrackedChapter);
+                     Label(40,y+3,497,"引路 · " + r.Name,body,36);
+@@ -142,9 +156,13 @@
+                 }
+                 if (near != null)
+                 {
+-                    if (Button(746,y+17,498,Key(Interact)+"   "+game.SitePrompt(near),true)) TouchSite();
+-                }
+-                else Label(749,y+19,498,Key(MoveLeft)+Key(MoveUp)+Key(MoveDown)+Key(MoveRight)+" 移动    "+Key(Pause)+" 菜单    "+Key(QuickSave)+" 保存",small);
++                    if (Button(746,y+17,498,Key(Interact)+"   "+(near == "south_ring" ? "去候钟埠" : game.SitePrompt(near)),true)) TouchSite();
++                }
++                else
++                {
++                    Label(749,y+4,498,Key(MoveLeft)+Key(MoveUp)+Key(MoveDown)+Key(MoveRight)+" 移动    "+Key(Pause)+" 菜单    "+Key(QuickSave)+" 保存",small,36);
++                    Label(749,y+40,498,AtlasShortcutHint(),small,36);
++                }
+                 if (ResidentClick()) SetAtlas(AtlasPage.Residents);
+                 return;
+             }
+@@ -295,6 +313,7 @@
+         void ResultMenu()
+         {
+             DrawReport();
++            if (world.DoorResult) { DrawDoorResult(); return; }
+             if (game.InTrial && game.Cleared) { DrawFinaleHud(); DrawEndingReceipt(); return; }
+             if (game.InTrial && game.Defeated && !game.Pending) { TrialFailureMenu(); return; }
+             Panel(302,165,676,310);
+@@ -302,7 +321,7 @@
+             Label(335,192,597,titleText,title);
+             if (!FirstForgeReceipt()) Label(335,245,600,game.Defeated ? "重试会恢复本场生命、蓝量及冷却。" : game.Message, body,95);
+             if (game.Defeated && Button(336,376,269,Key(Retry)+"   重试",true)) { game.Retry(); controls.Flush(); DrawStage(); return; }
+-            var verb = game.Pending ? "重试结算" : "回镇";
++            var verb = game.Pending ? "重试结算" : world.AtQuay ? "撤回门外" : "回镇";
+             if (Button(624,376,314,Key(Interact)+"   "+verb,!game.Defeated)) Confirm();
+         }
+ 
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -200,6 +200,7 @@
+         readonly CampaignControls controls;
+         readonly InputRouter keys;
+ 
++        internal Action<string> Touch;
+         internal TownInput(Campaign game, CampaignControls controls, InputRouter keys)
+         {
+             this.game = game;
+@@ -247,7 +248,7 @@
+                     else if (keys.IsPressed(MoveRight)) game.SelectSiteRow(i + 1);
+                     return false;
+                 }
+-                if (keys.IsPressed(Interact)) { game.OpenSite(nearby); controls.Flush(); return false; }
++                if (keys.IsPressed(Interact)) { if (Touch == null) game.OpenSite(nearby); else Touch(nearby); controls.Flush(); return false; }
+                 if (keys.IsPressed(QuickSave)) { game.ResultSound(game.Service.SaveNow(out game.Message),"Saved"); return false; }
+                 x = keys.Axis(MoveLeft, MoveRight);
+                 y = keys.Axis(MoveUp, MoveDown);
+--- a/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
+@@ -32,7 +32,7 @@
+             echoRow = row;
+             if (column == 0)
+             {
+-                if (game.EnterEcho(row)) { SetAtlas(AtlasPage.Closed); DrawStage(); }
++                if (world.MarkDoor(row)) { SetAtlas(AtlasPage.Closed); DrawStage(); }
+                 return;
+             }
+             string id = EchoPattern.All[row].Item;
+@@ -114,7 +114,7 @@
+                 ForgeLabel(new Rect(129,y+4,198,32),row.title,20,Gold);
+                 ForgeLabel(new Rect(129,y+33,199,28),"推荐" + row.style + (marked ? " · 反制已录" : ""),16,marked ? Jade : Ivory);
+                 ForgeLabel(new Rect(65,y+64,364,32),row.challenge,17,Ivory);
+-                if (ForgeButton(new Rect(329,y+12,95,44),"挑战",echoColumn == 0 && echoRow == i,ready && echoReview == null))
++                if (ForgeButton(new Rect(329,y+12,95,44),"标路",echoColumn == 0 && echoRow == i,ready && echoReview == null))
+                 { EchoAction(0,i); return; }
+             }
+ 
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -45,7 +45,7 @@
+                 string savePath = RosterSavePath();
+                 game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
+                 game.ShowSummit = OpenSummit;
+-                game.ShowHomecoming = OpenHomecoming;
++                game.ShowHomecoming = first => world.OnHomecoming(first);
+                 keys = new InputRouter(new InputSettingsStore(Path.Combine(DataFolder, "input.json")));
+                 controls = new CampaignControls(game, keys);
+                 bindings = gameObject.AddComponent<KeyBindingOverlay>();
+@@ -57,6 +57,7 @@
+                 InitPreferences();
+                 world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+                 canvas = new TownCanvas();
++                AttachTravel();
+                 if (!game.FirstChapterOnly) InitWardrobe();
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -103,18 +103,19 @@
+             else if (i==0) { controls.SetPaused(false); game.Sound("UiCancel"); }
+             else if (i==1) OpenPreferences();
+             else if (i==2) ToggleSfx();
++            else if (i==4 && world.CanRescue) { world.Rescue(); DrawStage(); }
+             else { danger=true; pauseRow=0; }
+             Fence();
+         }
+-        int PauseCount => danger?2:game.Cleared || game.Pending ? 3:4;
++        int PauseCount => danger?2:game.Cleared || game.Pending ? 3 : world.CanRescue ? 5 : 4;
+         string NavHelp => MenuKeys.Rescue(keys)?"导航未绑定 · 方向键 / Enter / Esc":$"{Key(MoveUp)} {Key(MoveDown)} 选择    {Key(Interact)} 确认    {Key(Pause)} 返回";
+         void PauseHud()
+         {
+             Panel(363,107,554,506);
+-            Label(406,128,470,danger ? (game.InRoom?"撤回南门？":"保存并退出？"):"旅程暂停",title);
+-            string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?"撤回南门":"保存并退出"};
++            Label(406,128,470,danger ? (game.InRoom?(world.AtQuay?"撤回门外？":"撤回南门？"):"保存并退出？"):"旅程暂停",title);
++            string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?(world.AtQuay?"撤回门外":"撤回南门"):"保存并退出","脱困回暮铃镇"};
+             for (int i=0;i<PauseCount;i++) if (Button(406,196+i*63,468,items[i],i==pauseRow)) { PausePick(i); return; }
+-            Label(406,458,472,danger && game.InRoom ? "本房未结算的收获会放弃，已保存的进度保留。" : prefs.Message,small,62);
++            Label(406,486,472,danger && game.InRoom ? "本房未结算的收获会放弃，已保存的进度保留。" : prefs.Message,small,62);
+             Label(406,535,480,NavHelp,small);
+         }
+         bool PreferencesFrame()
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -10,6 +10,54 @@
+         static readonly string[] AtlasNames = { "", "远行指南", "角色名册", "衣橱", "居民", "怪物图鉴", "委托册",
+             "装备工坊", "暮铃镇志", "旧档继承", "剑技道场", "召唤试炼", "双人大厅" };
+         AtlasPage atlas;
++        bool clearAtlasFocus;
++
++        // Never steal a player binding. Reserve F4 for the system and F5 for quick save.
++        InputKey AtlasShortcut(InputKey preferred)
++        {
++            if (keys.Profile.FindOwner(preferred) == InputActionId.None) return preferred;
++            for (var key = preferred == InputKey.F2 ? InputKey.F6 : InputKey.F7;
++                 key <= InputKey.F12; key = (InputKey)((int)key + 2))
++                if (keys.Profile.FindOwner(key) == InputActionId.None) return key;
++            return InputKey.None;
++        }
++
++        string AtlasShortcutHint()
++        {
++            var rosterKey = AtlasShortcut(InputKey.F2);
++            var hallKey = TestSeatLocked(AtlasPage.Lobby) ? InputKey.None : AtlasShortcut(InputKey.F3);
++            return (rosterKey == InputKey.None ? "" : rosterKey + " 名册    ") +
++                   (hallKey == InputKey.None ? "" : hallKey + " 双人大厅");
++        }
++
++        // J42 suppresses street shortcuts while transferring or at the quay.
++        partial void BlockAtlasShortcut(ref bool blocked);
++
++        bool OpenAtlasShortcut()
++        {
++            if (!game.Walking || tab != 0 || game.SiteMenu || game.Practice != null || !focused || release ||
++                controls.Paused || settingsOpen || bindings.IsOpen || openKeys || UnityEngine.Input.compositionString.Length != 0)
++                return false;
++            bool blocked = false;
++            BlockAtlasShortcut(ref blocked);
++            if (blocked) return false;
++            if (UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F2))) SetAtlas(AtlasPage.Roster);
++            else if (!TestSeatLocked(AtlasPage.Lobby) && UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F3))) SetAtlas(AtlasPage.Lobby);
++            else return false;
++            return true;
++        }
++
++        bool CancelRosterForm()
++        {
++            if (atlas != AtlasPage.Roster || rosterForm == RosterForm.Browse) return false;
++            rosterForm = RosterForm.Browse;
++            rosterFocusField = rosterConfirm = false;
++            rosterCursor = 0;
++            rosterDraft = "";
++            rosterNote = null;
++            clearAtlasFocus = true;
++            return true;
++        }
+ 
+         void ReloadRoster()
+         {
+@@ -23,8 +71,10 @@
+ 
+         void SetAtlas(AtlasPage next)
+         {
+-            if (TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && !game.Walking)) return;
++            if (TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+             if (atlas == AtlasPage.Lobby) CloseLobby();
++            CancelRosterForm();
++            clearAtlasFocus = true;
+             atlas = next;
+             Fence();
+             game.Sound(next == AtlasPage.Closed ? "UiCancel" : "UiConfirm");
+@@ -32,17 +82,20 @@
+ 
+         bool TickAtlas()
+         {
+-            if (atlas == AtlasPage.Closed) return false;
++            if (atlas == AtlasPage.Closed) return OpenAtlasShortcut();
+             if (!game.Walking) { SetAtlas(AtlasPage.Closed); return false; }
+             // Lobby heartbeats must continue even when focus is on another window.
+-            if (atlas == AtlasPage.Lobby) TickLobby();
++            if (atlas == AtlasPage.Lobby) { TickLobby(!PreferencesFrame()); return true; }
+             if (PreferencesFrame()) return true;
+             if (atlas == AtlasPage.EchoHunt) { EchoBoardKeys(); return true; }
+             var back = keys.Profile.GetKey(InputActionId.Pause);
+-            bool editing = atlas == AtlasPage.Roster || atlas == AtlasPage.Saves || atlas == AtlasPage.Lobby;
++            bool editing = atlas == AtlasPage.Roster || atlas == AtlasPage.Saves;
+             if (editing || back == InputKey.None) back = InputKey.Escape;
+             if (UnityKeyboardAdapter.IsDown(back) && UnityEngine.Input.compositionString.Length == 0)
+-                SetAtlas(AtlasPage.Closed);
++            {
++                if (CancelRosterForm()) { Fence(); game.Sound("UiCancel"); }
++                else SetAtlas(AtlasPage.Closed);
++            }
+             else if (atlas == AtlasPage.Sword) TickSword(Time.unscaledDeltaTime);
+             else if (atlas == AtlasPage.Summon) TickSummon(Time.unscaledDeltaTime);
+             return true;
+@@ -50,6 +103,7 @@
+ 
+         void DrawAtlas()
+         {
++            if (clearAtlasFocus) { GUI.FocusControl(null); clearAtlasFocus = false; }
+             if (atlas == AtlasPage.EchoHunt) { DrawEchoHunt(); return; }
+             Panel(46,53,1188,614);
+             Label(80,69,294,"暮铃镇   /   冒险册",title);
+@@ -67,7 +121,7 @@
+                     return;
+                 }
+             }
+-            Label(76,595,1126,atlas == AtlasPage.Lobby ? "离开双人大厅会断开连接。练习不影响战役进度。" : StoryLine,small,54);
++            Label(76,595,1126,atlas == AtlasPage.Lobby ? "Esc 逐级返回：练习 → 房间 → 连接 → 街上。切换页签会断开连接，练习不结算奖励。" : StoryLine,small,54);
+             var area = new Rect(0,0,900,450);
+             GUI.BeginGroup(new Rect(314,132,area.width,area.height));
+             try
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -90,6 +90,7 @@
+         internal void Draw(WorldDriver world)
+         {
+             if (Event.current.type != EventType.Repaint) return;
++            if (world.AtQuay) { DrawQuay(world); return; }
+             var f = world.Nav.Lens;
+             var s = world.Visual;
+             var dest = new Rect(0,0,1280,720);
+@@ -102,7 +103,9 @@
+             if (s.AllLit) Paint(5);
+             if (s.InnOpen) Paint(6);
+             if (s.LamplighterRescued) Paint(7);
++            DrawChapterDecorations(world, -2*f.X, -2*f.Y, 2);
+             DrawLandmarks(world.Rumors, -2*f.X, -2*f.Y, 2);
++            DrawSouth(world, -2*f.X, -2*f.Y, 2);
+             ResidentStreet.Draw(world, false);
+             DrawWalker(world, 2*f.FootX, 2*f.FootY);
+             ResidentStreet.Draw(world, true);
+@@ -134,6 +137,7 @@
+             if(s.AllLit) Paint(5);
+             if(s.InnOpen) Paint(6);
+             if(s.LamplighterRescued) Paint(7);
++            DrawChapterDecorations(world, 160, 90, .625f);
+             DrawLandmarks(world.Rumors, 160, 90, .625f);
+             GUI.color=new Color32(22,29,42,91);
+             GUI.DrawTexture(r,Texture2D.whiteTexture);
+@@ -141,6 +145,8 @@
+         }
+         public void Dispose()
+         {
++            if (chapterDecor) UnityEngine.Object.Destroy(chapterDecor);
++            DisposeQuay();
+             foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in maps) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in atlas) if(image) UnityEngine.Object.Destroy(image);
+--- a/Assets/Campaign/Runtime/Adventure/TownWalkV02.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownWalkV02.cs
+@@ -32,6 +32,19 @@
+             repaired = repairedRed;
+             Reset();
+         }
++
++        internal void ValidateRing()
++        {
++            // Both bridge states must preserve the entire spawn -> return -> ring corridor.
++            foreach (var m in new[] { broken, repaired })
++            {
++                for (int y=602; y<=SpawnY; ++y)
++                    if (!Open(m,SpawnX,y)) throw new ArgumentException("南街通道中断");
++                for (int x=SpawnX; x<=846; ++x)
++                    if (!Open(m,x,602)) throw new ArgumentException("南街阵心不可达");
++            }
++        }
++        internal void LandWest() { ValidateRing(); X = 782; Y = 602; frozen = false; }
+ 
+         internal void Reset()
+         {
+--- a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+@@ -64,7 +64,7 @@
+             Label(269,353,742,"重试从起拍开始，恢复生命、蓝量和冷却。",small);
+             if (Button(269,426,354,Key(Retry)+"   重新试炼",true))
+             { game.Retry(); controls.Flush(); DrawStage(); return; }
+-            if (Button(657,426,354,Key(Interact)+"   回镇")) Confirm();
++            if (Button(657,426,354,Key(Interact)+(world.AtQuay ? "   撤回门外" : "   回镇"))) Confirm();
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -11,7 +11,7 @@
+         readonly CampaignControls controls;
+         readonly InputRouter keys;
+         readonly TownInput input;
+-        internal readonly TownWalkV02 Nav;
++        internal TownWalkV02 Nav { get; private set; }
+         internal readonly TownMotion Motion = new TownMotion();
+         internal readonly SummonTownMotion SummonMotion;
+         internal TownVisualState Visual { get; private set; }
+@@ -21,6 +21,9 @@
+         {
+             get
+             {
++                int gate = NearDoor();
++                if (gate >= 0) return QuayMap.Ids[gate];
++                if (AtQuay) return null;
+                 var site = Nav.Nearby(Visual.ClueHidden);
+                 return site != null && game.LandmarkVisible(site) ? site : null;
+             }
+@@ -34,7 +37,7 @@
+         {
+             this.game = game; this.controls = controls; this.keys = keys;
+             if (game.P.classId == Progression.CharacterClassCatalog.Summoner) SummonMotion = new SummonTownMotion();
+-            input = new TownInput(game, controls, keys);
++            input = new TownInput(game, controls, keys) { Touch = Touch };
+             Nav = new TownWalkV02(broken, repaired);
+             Sync();
+         }
+@@ -42,8 +45,8 @@
+         internal void Sync()
+         {
+             bool away = game.InRoom || game.Trail.Active;
+-            if (room && !away) Nav.Reset();
+             if (room != away) { Motion.Reset(1); SummonMotion?.Reset(); }
++            if (room && !away) AfterRoom();
+             room = away;
+             if (room) { shortcut = 0; game.StopTracking(); }
+             else Visual = game.TownVisualState;
+@@ -52,7 +55,7 @@
+ 
+         internal void Shortcut(int id)
+         {
+-            if (game.Trail.Active || Panel != 0 || game.InRoom || game.Pending || controls.Paused) return;
++            if (AtQuay || TravelOpen || game.Trail.Active || Panel != 0 || game.InRoom || game.Pending || controls.Paused) return;
+             shortcut = id;
+             Freeze();
+         }
+@@ -73,7 +76,7 @@
+             controls.Flush();
+         }
+ 
+-        bool Step(double dx, double dy) => Nav.Move(dx,dy,Visual.BridgeOpen,false);
++        bool Step(double dx, double dy) => AtQuay ? Quay.Move(dx,dy) : Nav.Move(dx,dy,Visual.BridgeOpen,false);
+ 
+         void MoveWalker(float ms, int x, int y, Func<double,double,bool> move)
+         {
+@@ -93,6 +96,7 @@
+                 return;
+             }
+             Sync();
++            if (TravelFrame(ms)) return;
+             if (game.Trail.Active) { TrailFrame(ms); return; }
+             bool walking = input.Frame(ms, false, Near, out int x, out int y);
+             Sync();
+--- a/Assets/Campaign/Runtime/Features/duel/CoopDuel.cs
++++ b/Assets/Campaign/Runtime/Features/duel/CoopDuel.cs
+@@ -33,10 +33,10 @@
+         bool Held(InputActionId id) => keys.IsHeld(id) || UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(id));
+         string K(InputActionId id) => keys.KeyLabel(id);
+ 
+-        internal void Tick(float delta)
++        internal void Tick(float delta, bool allowInput)
+         {
+             int mask = 0;
+-            if (Application.isFocused)
++            if (allowInput && Application.isFocused)
+             {
+                 if (Held(MoveLeft)) mask |= BellRaid.Left;
+                 if (Held(MoveRight)) mask |= BellRaid.Right;
+--- a/Assets/Campaign/Runtime/Features/finale/Homecoming.cs
++++ b/Assets/Campaign/Runtime/Features/finale/Homecoming.cs
+@@ -17,7 +17,7 @@
+ 
+         bool BeginVisit(VisitPage next)
+         {
+-            if (!game.Walking || controls.Paused || settingsOpen) return false;
++            if (world.AtQuay || world.TravelOpen || !game.Walking || controls.Paused || settingsOpen) return false;
+             if (atlas != AtlasPage.Closed) SetAtlas(AtlasPage.Closed);
+             visitIndex = 0;
+             visitPage = next;
+@@ -41,7 +41,7 @@
+             visitNote = visitPass.Hint;
+             if (visitPass.Ready)
+             {
+-                visitChoices.Add((game.Ended ? "再战抹平者" : "挑战抹平者", StartFromSummit));
++                visitChoices.Add((game.Ended ? "标路 · 再战抹平者" : "标路 · 双钟院", StartFromSummit));
+                 visitChoices.Add(("回响追件", () => { CloseVisit(); OpenEchoHunt(); }));
+                 visitChoices.Add(("回镇补遗", OpenRumorList));
+                 visitChoices.Add(("更换装备预设", () => { CloseVisit(); Shortcut(1); }));
+@@ -53,7 +53,7 @@
+ 
+         void StartFromSummit()
+         {
+-            if (!game.StartSoloTrial()) { visitNote = game.Message; game.Sound("UiError"); return; }
++            if (!world.MarkDoor(QuayMap.Summit)) { visitNote = game.ReadSummit().Hint; game.Sound("UiError"); return; }
+             CloseVisit();
+             DrawStage();
+         }
+@@ -64,7 +64,7 @@
+             var book = ReadStory();
+             storyIndex = book.Pages.Count - 1;
+             visitNote = first ? "首胜纪念已保存。以后可从暮铃镇志卷末回到这里。" : "传闻有了新进展，镇志尾页也会随之改写，无需再战。";
+-            visitChoices.Add(("再战  ·  上山准备", OpenSummit));
++            visitChoices.Add(("再战  ·  标路双钟院", StartFromSummit));
+             visitChoices.Add(("补遗  ·  回访四域", OpenRumorList));
+             visitChoices.Add(("换角色  ·  打开名册", () => {
+                 CloseVisit();
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -69,7 +69,12 @@
+             for (int i = 0; i < mapSites.Length; ++i)
+             {
+                 var site = mapSites[i];
+-                if (!game.LandmarkVisible(site.id)) continue;
++                if (!MapSiteVisible(site.id)) continue;
++                if (site.id == "south_ring")
++                {
++                    if (GuideButton(493,390,161,site.name,id == site.id)) id = guideSite = site.id;
++                    continue;
++                }
+                 if (GuideButton(14+(i%4)*113, 320+(i/4)*41, 109, site.name, id == site.id, 36))
+                     id = guideSite = site.id;
+             }
+@@ -86,7 +91,7 @@
+             string action = keys.Profile.GetKey(Interact) == InputKey.None ? "点击互动提示" : $"按 {Key(Interact)} 互动";
+             string walk = reached ? "回到街上即可" : guidePath.Points.Count > 1 ? "沿金线走到旗子附近，" : "请打开街区图，靠近地标后";
+             Label(495, 306, 382, walk + action + "。" + (direct ? "" : GuidePick(id)), guideText, 77);
+-            Label(495, 386, 382, direct ? "点左侧地标换目的地，点主线继续。" :
++            if (!world.SouthRingOpen) Label(495, 386, 382, direct ? "点左侧地标换目的地，点主线继续。" :
+                 count > 1 ? "上项、下项可查看其他路线，不会选定。" : "点左侧地标可查看设施和路线。", guideTip, 50);
+         }
+ 
+@@ -94,7 +99,7 @@
+         {
+             var option = game.Options[index];
+             if (index == 0 && game.P.claimedRewards.Contains("c4_q05_close"))
+-                return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : "仅使用基础招式。起拍等窗口亮起后，普攻两次或普攻接追斩。";
++                return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : "南门可标路。经南街阵到候钟埠，向北走到双钟院再确认挑战。";
+             if (option.name.StartsWith("C1-01 ", StringComparison.Ordinal))
+                 return $"先到山道前场。北坡有盏残灯，西南木牌可回镇。走到白石旁按 {Key(Interact)} 接战。";
+             if (option.name.Contains("选路"))
+@@ -117,6 +122,7 @@
+         {
+             switch (id)
+             {
++                case "south_ring": return "由南街传送至候钟埠。北院为单人终局，四角为单人回响。";
+                 case "shift_board": return "沿轨找回铜牌。补齐班表后能查看轨铜的来源。";
+                 case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
+                 case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+@@ -181,6 +187,12 @@
+             TrialLine(Px(x),Py(y)-23,19,14,Ink);
+             TrialLine(Px(x),Py(y)-22,2,22,Gold);
+             TrialLine(Px(x)+2,Py(y)-21,15,10,Gold);
++            if (id == "south_ring")
++            {
++                int mx=Px(x)+28, my=Py(y)-16;
++                if (Math.Abs(mx-Px(guideX)) <= 16 && Math.Abs(my-Py(guideY)) <= 16) mx=Px(x)-12;
++                canvas.GuideRing(mx,my);
++            }
+             TrialLine(Px(guideX)-8,Py(guideY)-8,17,17,Ink);
+             TrialLine(Px(guideX)-5,Py(guideY)-5,11,11,Jade);
+             TrialLine(20,65,190,32,Ink);
+@@ -205,7 +217,7 @@
+ 
+         string GuideBranch(int i)
+         {
+-            if (i == 4) return "50 级且交付第四章后，从南门进入。只能用基础招式，击败后记得记录通关并回镇。";
++            if (i == 4) return "50 级且交付深庭星图后，从南街阵到候钟埠，进北边的双钟院。首胜后确认交班。";
+             if (i == 0)
+             {
+                 switch (game.P.world.landmarkChoice)
+--- a/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
++++ b/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
+@@ -18,7 +18,7 @@
+         void DrawGateLead()
+         {
+             if (Event.current.type != EventType.Repaint) return;
+-            var gate = Array.Find(mapSites, p => p.id == (game.TrackedSite ?? "gate"));
++            var gate = Array.Find(mapSites, p => p.id == (game.TrackedSite ?? (world.Destination >= 0 ? "south_ring" : "gate")));
+             var lens = world.Nav.Lens;
+             int tx = (gate.x - lens.X)*2, ty = (gate.y - lens.Y)*2;
+             // Share GuideHud's mask, search and last result. A marker is never a move command.
+--- a/Assets/Campaign/Runtime/Features/lan/LanPeer.cs
++++ b/Assets/Campaign/Runtime/Features/lan/LanPeer.cs
+@@ -12,6 +12,7 @@
+     public sealed class LanPeer : IDisposable
+     {
+         public const int DefaultPort = 27961;
++        const string JoinFailed = "无法连接房主，房间可能已满或已关闭。请核对地址与端口后重试。";
+         public const int MaxBytes = 16384;
+         const int MaxPending = 256, QueueBytes = 256 * 1024;
+         const int HeartbeatMs = 2000, TimeoutMs = 12000, ConnectMs = 6000;
+@@ -106,7 +107,7 @@
+                 connecting = socket.BeginConnect(ip, port, null, null);
+                 return true;
+             }
+-            catch (SocketException) { return Fail("无法连接房主，请检查地址与端口"); }
++            catch (SocketException) { return Fail(JoinFailed); }
+         }
+ 
+         void Open()
+@@ -153,7 +154,7 @@
+                 if (outgoing.Count == 0 && now - lastSent >= HeartbeatMs) Enqueue(new byte[2]);
+                 Flush();
+             }
+-            catch (SocketException) { Fail(Connecting ? "无法连接房主，请检查地址与端口" : "队友连接已中断"); }
++            catch (SocketException) { Fail(Connecting ? JoinFailed : "队友连接已中断，请重新组队。"); }
+             catch (DecoderFallbackException) { Fail("收到无效的联机消息"); }
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
+@@ -12,6 +12,7 @@
+         string lobbyNick, lobbyRoom = "暮铃远征队", lobbyAddress = "", lobbyHostIPs;
+         string lobbyPort = LanPeer.DefaultPort.ToString();
+         GUIStyle lobbyField, lobbyHead, lobbyText, lobbyHint, lobbyAction;
++        static readonly string[] LobbyFields = { "LobbyNick", "LobbyPort", "LobbyRoom", "LobbyAddress" };
+ 
+         void CloseLobby()
+         {
+@@ -44,30 +45,48 @@
+             lobbyDuel = playing ? new CoopDuel(lobbySession.Host, lobbySession.SendDuel, keys, font) : null;
+         }
+ 
+-        void TickLobby()
++        void LeaveLobbyRoom()
++        {
++            lobbySession.Disconnect("已离开房间，可重新连接。");
++            LobbyBackground(false);
++            Fence();
++        }
++
++        void TickLobby(bool allowInput)
+         {
+             var room = lobbySession;
+             if (room == null) return;
+-            bool wasActive = room.Active;
++            bool wasActive = room.Active, wasFighting = room.Fighting;
+             room.Tick(Time.unscaledDeltaTime);
+             LobbyBackground(room.Active);
++            // A remote return or disconnect must not consume the same key on the new page.
++            if (wasActive != room.Active || wasFighting != room.Fighting) { Fence(); return; }
++            allowInput &= focused && UnityEngine.Input.compositionString.Length == 0;
++            if (allowInput && UnityKeyboardAdapter.IsDown(InputKey.Escape))
++            {
++                if (room.Fighting) { room.Return(); Fence(); }
++                else if (room.Active) LeaveLobbyRoom();
++                else SetAtlas(AtlasPage.Closed);
++                return;
++            }
+             if (lobbyDuel != null)
+             {
+-                lobbyDuel.Tick(Time.unscaledDeltaTime);
+-                if (lobbyDuel != null && lobbyDuel.ExitRequested) room.Return();
++                lobbyDuel.Tick(Time.unscaledDeltaTime, allowInput);
++                if (lobbyDuel != null && lobbyDuel.ExitRequested) { room.Return(); Fence(); }
+                 return;
+             }
+-            if (!focused || wasActive != room.Active || !UnityKeyboardAdapter.IsDown(InputKey.Enter)) return;
++            if (!allowInput || !UnityKeyboardAdapter.IsDown(InputKey.Enter)) return;
+             bool shift = UnityKeyboardAdapter.IsHeld(InputKey.LeftShift) || UnityKeyboardAdapter.IsHeld(InputKey.RightShift);
+             if (!room.Active) LobbyConnect(!shift);
+-            else if (shift) room.Start();
+-            else room.Toggle();
++            else if (shift && room.CanStart) { room.Start(); Fence(); }
++            else if (!shift && room.CanToggle) room.Toggle();
+         }
+ 
+         void LobbyConnect(bool host)
+         {
+             lobbySession.Open(host, lobbyNick, lobbyRoom, lobbyAddress, lobbyPort);
+             if (!lobbySession.Active) return;
++            Fence();
+             LobbyBackground(true);
+             if (host)
+             {
+@@ -92,9 +111,21 @@
+ 
+         void LobbySetup()
+         {
++            var e = Event.current;
++            string focus = null;
++            if (e.type == EventType.KeyDown && UnityKeyboardAdapter.FromKeyCode(e.keyCode) == InputKey.Tab &&
++                UnityEngine.Input.compositionString.Length == 0 && !release)
++            {
++                int index = Array.IndexOf(LobbyFields, GUI.GetNameOfFocusedControl());
++                if (index < 0 && e.shift) index = 0;
++                focus = LobbyFields[(index + (e.shift ? -1 : 1) + LobbyFields.Length) % LobbyFields.Length];
++                e.Use();
++            }
+             Label(24, 66, 100, "昵称", lobbyText);
++            GUI.SetNextControlName(LobbyFields[0]);
+             lobbyNick = GUI.TextField(new Rect(88, 66, 282, 42), lobbyNick, 12, lobbyField);
+             Label(391, 66, 76, "端口", lobbyText);
++            GUI.SetNextControlName(LobbyFields[1]);
+             lobbyPort = GUI.TextField(new Rect(455, 66, 110, 42), lobbyPort, 5, lobbyField);
+             Label(585, 66, 300, "双方端口一致，Tab 切换输入框", lobbyHint);
+ 
+@@ -102,8 +133,11 @@
+             Panel(460, 130, 420, 222);
+             Label(40, 140, 370, "我是房主   /   房间名", lobbyText);
+             Label(480, 140, 370, "我是队友   /   房主 IPv4 地址", lobbyText);
++            GUI.SetNextControlName(LobbyFields[2]);
+             lobbyRoom = GUI.TextField(new Rect(40, 185, 380, 42), lobbyRoom, 16, lobbyField);
++            GUI.SetNextControlName(LobbyFields[3]);
+             lobbyAddress = GUI.TextField(new Rect(480, 185, 380, 42), lobbyAddress, 15, lobbyField);
++            if (focus != null) GUI.FocusControl(focus);
+             Label(40, 232, 380, "建好后把地址和端口告诉队友。", lobbyHint);
+             Label(480, 232, 380, "填房主提供的地址，例如 192.168.1.6。", lobbyHint);
+             if (LobbyButton(new Rect(40, 283, 380, 50), "创建双人房    Enter", true)) LobbyConnect(true);
+@@ -138,12 +172,12 @@
+                     room.Ready ? "已准备，等待队友或房主开始。" : "请双方准备，随后由房主开始。", lobbyText);
+                 Label(24, 318, 852, "跨过红线，分站两座钟台破盾，一起夹击核心。离开此页会断开连接。", lobbyHint);
+                 if (LobbyButton(new Rect(22, 377, 251, 52), (room.Ready ? "取消准备" : "准备") + "    Enter", !room.Ready, room.CanToggle)) room.Toggle();
+-                if (room.Host && LobbyButton(new Rect(290, 377, 333, 52), "开始合作战    Shift + Enter", true, room.CanStart)) room.Start();
++                if (room.Host && LobbyButton(new Rect(290, 377, 333, 52), "开始合作战    Shift + Enter", true, room.CanStart))
++                { room.Start(); Fence(); }
+             }
+             if (LobbyButton(new Rect(658, 377, 220, 52), room.Host ? "关闭房间" : "离开房间"))
+             {
+-                room.Disconnect("已离开房间，可重新连接。");
+-                LobbyBackground(false);
++                LeaveLobbyRoom();
+             }
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
+@@ -6,13 +6,34 @@
+     {
+         static readonly Texture2D[] Figures = new Texture2D[ResidentStories.People.Length];
+         static readonly Texture2D[] Faces = new Texture2D[ResidentStories.People.Length];
++        static readonly bool[] HasIdle = new bool[ResidentStories.People.Length];
++        const int IdleCount = 24;
++
++        static string DefaultSkin(string id) => id switch
++        {
++            "smith" => "01A", "bard" => "02B", "granny" => "03B",
++            "mage" => "04A", "mayor" => "05B", "guard" => "06B",
++            _ => null
++        };
+ 
+         internal static Texture2D Art(int index, bool face)
+         {
+             var textures = face ? Faces : Figures;
+             if (textures[index]) return textures[index];
+-            string resource = "P4/portraits/" + ResidentStories.People[index].id + (face ? "_face" : "");
+-            var image = Resources.Load<Texture2D>(resource);
++            string id = ResidentStories.People[index].id;
++            Texture2D image = null;
++            if (!face)
++            {
++                string skin = DefaultSkin(id);
++                if (skin != null) image = Resources.Load<Texture2D>("P4/idle/" + skin);
++                HasIdle[index] = image && image.width == 64 * IdleCount && image.height == 64;
++                if (!HasIdle[index]) image = null;
++            }
++            if (!image)
++            {
++                string resource = "P4/portraits/" + id + (face ? "_face" : "");
++                image = Resources.Load<Texture2D>(resource);
++            }
+             if (image) { image.filterMode = FilterMode.Point; image.wrapMode = TextureWrapMode.Clamp; }
+             return textures[index] = image;
+         }
+@@ -39,8 +60,11 @@
+                 GUI.DrawTexture(new Rect(rect.x + 44, rect.y + 111, 40, 8), Texture2D.whiteTexture);
+                 GUI.DrawTexture(new Rect(rect.x + 38, rect.y + 113, 52, 4), Texture2D.whiteTexture);
+                 GUI.color = Color.white;
+-                int frame = ((int)(Time.unscaledTimeAsDouble * 4) + i) % 4;
+-                GUI.DrawTextureWithTexCoords(rect, image, new Rect(frame * .25f, 0, .25f, 1));
++                int count = HasIdle[i] ? IdleCount : 4;
++                int frame = HasIdle[i]
++                    ? ((int)(Time.unscaledTimeAsDouble / .120) + i * 3) % IdleCount
++                    : ((int)(Time.unscaledTimeAsDouble * 4) + i) % 4;
++                GUI.DrawTextureWithTexCoords(rect, image, new Rect(frame / (float)count, 0, 1f / count, 1));
+             }
+             GUI.color = color;
+         }
+@@ -76,12 +100,13 @@
+                 var hit = new Rect(rect.x + 20, y, 88, h);
+                 bool hover = hit.Contains(Event.current.mousePosition);
+                 float x = Mathf.Clamp(rect.center.x - 51, 2, 1176);
+-                if (y - 36 >= top)
++                float captionY = rect.y - 34;
++                if (captionY >= top)
+                 {
+-                    Panel(x, y - 36, 102, 32);
++                    Panel(x, captionY, 102, 32);
+                     string text = hover ? "交谈" : ResidentStories.People[i].name;
+-                    Label((int)x + 51 - text.Length * 10, (int)y - 36, 94, text, small, 32);
+-                    hit.yMin = y - 36;
++                    Label((int)x + 51 - text.Length * 10, (int)captionY, 94, text, small, 32);
++                    hit.yMin = captionY;
+                 }
+                 if (GUI.Button(hit, GUIContent.none, GUIStyle.none))
+                 {

@@ -1,0 +1,85 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
+@@ -10,6 +10,7 @@
+         readonly Campaign game;
+         readonly InputRouter keys;
+         readonly CombatFrameClock clock = new CombatFrameClock();
++        int? traverseX, traverseY;
+         internal Action ToggleSound;
+         internal bool Paused { get; private set; }
+         internal CampaignControls(Campaign game, InputRouter keys) { this.game = game; this.keys = keys; }
+@@ -20,6 +21,7 @@
+         internal void Flush()
+         {
+             clock.Clear();
++            traverseX = traverseY = null;
+             keys.ClearUnconsumed();
+             game.Battle?.ClearPendingInput();
+         }
+@@ -50,14 +52,24 @@
+                 return;
+             }
+             int ticks = clock.AccumulateMs(elapsedMs);
+-            if (ticks == 0) return; // preserve edges until the first actual simulation tick
+             int x = keys.Axis(MoveLeft, MoveRight), y = keys.Axis(MoveUp, MoveDown);
++            // Keep the direction of the first short tap separate from current walking axes.
++            if (ticks == 0)
++            {
++                if (keys.IsPressed(Traverse) && !traverseX.HasValue && game.Battle != null && game.Practice == null)
++                {
++                    traverseX = x == 0 && y == 0 ? game.Battle.Facing : x;
++                    traverseY = y;
++                }
++                return;
++            }
+             if (game.ClockFight && keys.IsPressed(Interact)) game.First.UseBell();
+             var command = game.Command(x, y, keys.IsPressed);
+             if (game.Battle != null && game.Practice == null && (keys.IsPressed(Updraft) || keys.IsPressed(Traverse)))
+                 command = new CombatCommand(x, y, command.BasicAttack, command.Chase, command.Break, command.Guard,
+                     command.Jump, command.EquippedSkillId, command.SecondSkillId, command.ThirdSkillId,
+-                    keys.IsPressed(Updraft), keys.IsPressed(Traverse));
++                    keys.IsPressed(Updraft), keys.IsPressed(Traverse), traverseX, traverseY);
++            traverseX = traverseY = null;
+             keys.ClearUnconsumed();
+             for (int i = 0; i < ticks && game.Running; ++i)
+                 game.Tick(i == 0 ? command : new CombatCommand(x, y));
+--- a/Assets/Campaign/Runtime/Combat/CombatActor.cs
++++ b/Assets/Campaign/Runtime/Combat/CombatActor.cs
+@@ -62,6 +62,6 @@
+     public readonly struct CombatCommand
+     {
+-        public readonly int Horizontal, Depth;
++        public readonly int Horizontal, Depth, TraverseX, TraverseY;
+         public readonly bool BasicAttack, Chase, Break, Guard, Jump, Updraft, Traverse;
+         // 同一 tick 的多个短按只带技能 ID，优先级由入场装配顺序决定。
+         public readonly string EquippedSkillId, SecondSkillId, ThirdSkillId;
+@@ -69,7 +69,7 @@
+         public CombatCommand(int horizontal = 0, int depth = 0, bool basicAttack = false,
+             bool chase = false, bool @break = false, bool guard = false, bool jump = false,
+             string equippedSkillId = null, string secondSkillId = null, string thirdSkillId = null,
+-            bool updraft = false, bool traverse = false)
++            bool updraft = false, bool traverse = false, int? traverseX = null, int? traverseY = null)
+         {
+             Horizontal = Math.Sign(horizontal);
+             Depth = Math.Sign(depth);
+@@ -80,6 +80,8 @@
+             Jump = jump;
+             Updraft = updraft;
+             Traverse = traverse;
++            TraverseX = Math.Sign(traverseX ?? Horizontal);
++            TraverseY = Math.Sign(traverseY ?? Depth);
+             EquippedSkillId = equippedSkillId;
+             SecondSkillId = secondSkillId;
+             ThirdSkillId = thirdSkillId;
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -384,7 +384,7 @@
+             if (!command.Traverse || hurtMs > 0 || CrossingCooldown > 0 || Crossing == 3) return;
+             if (Traversing && CrossingTick < 7) return;
+             // 缓存按下瞬间的方向，允许先按再松开；不能把第一段的移动方向带到下一段。
+-            pendingX = command.Horizontal;
+-            pendingY = command.Depth;
++            pendingX = command.TraverseX;
++            pendingY = command.TraverseY;
+             crossingBuffer = Traversing ? 32 : 13;
+         }

@@ -1,0 +1,84 @@
+{
+  "release": {
+    "pin": "951819aa3da2fcd8b80f8c0e5279ad5de135cb62fddb27dca48c2ba01bfdb4b6",
+    "journal": "25b486aadc0ed2a7813637cb768b7bf72284ded462308d4f89261e950073c614",
+    "integrated": "35aea21287462c8f29b15bd6be9ac4fc34dada2044cdd0f621e3fe4030d69bcd",
+    "prepared": "7e2d67ade226b407ddbcb572c2ada6b0725ee1be7562ee4204e198f237a23166",
+    "rules": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "offline": {
+      "DnfPixel.Characters": {
+        "files": 1,
+        "J16_rsp": "93251ae43d4f3ba143545291c400b467a956c91e29f4f21235c36e573867176a"
+      },
+      "DnfPixel.Campaign": {
+        "files": 185,
+        "J16_rsp": "b1c0b7461413bf33f321d2838973f4606ae5a6e1d451032b9ed9081b16ae39c6"
+      },
+      "Assembly-CSharp": {
+        "files": 49,
+        "J16_rsp": "4d8869e058c6a8512bb7fc437328e534165b45dbefdef23d9ca54acb485718a5"
+      },
+      "Assembly-CSharp-Editor": {
+        "files": 10,
+        "J16_rsp": "bf232b68d0a64435095a213a4806a2832ae136c578eb1a7ba9c7ae22d4e45294"
+      }
+    },
+    "audit": {
+      "ok": true,
+      "input_files": 1418,
+      "source_sha256": "7e2d67ade226b407ddbcb572c2ada6b0725ee1be7562ee4204e198f237a23166",
+      "rules_sha256": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+      "errors": [],
+      "notes": [],
+      "indexes": {
+        "Assets/Resources/P4/j50/swordsman/index.json": {
+          "frames": 35,
+          "debug_frames": 0,
+          "debug_fields": []
+        },
+        "Assets/Resources/P4/j50/summoner/index.json": {
+          "frames": 96,
+          "debug_frames": 0,
+          "debug_fields": []
+        },
+        "Assets/Resources/P4/j56/swordsman/index.json": {
+          "frames": 30,
+          "debug_frames": 0,
+          "debug_fields": []
+        },
+        "Assets/Resources/P4/j56/summoner/index.json": {
+          "frames": 300,
+          "debug_frames": 0,
+          "debug_fields": []
+        }
+      },
+      "scope": "source inventory only",
+      "guids": 719,
+      "sceneReferences": 14,
+      "compiledRuntimeGroups": 3,
+      "rejected": [
+        "SOURCE_HASH",
+        "DEV_TRACE",
+        "duplicate P22"
+      ]
+    },
+    "settings": 104,
+    "migration": 123,
+    "journalLog": "c24c4303e42a662460df959ad0d7735112043fc630866338303849f08294a2f1",
+    "migratedLog": "1c094c50f85863cf0e8183471443aa2fd379991d9916578e4e0195a3d05e4b68"
+  },
+  "skills": {
+    "pin": "7353162be0bca4d0687f44eb50216f0d8c9ce6d8c5bf55fe519769e54392b83b",
+    "integrated": "9399dd93d86b14cf0b13baa5e7b7ebc371a0e9847a8ad0168f36bae4de509299",
+    "files": 2228,
+    "shared": [
+      "Assets/Campaign/Runtime/Adventure/Campaign.cs",
+      "Assets/Campaign/Runtime/Adventure/CampaignHud.cs",
+      "Assets/Campaign/Runtime/Adventure/CampaignTown.cs",
+      "Assets/Campaign/Runtime/Adventure/WorldDriver.cs"
+    ],
+    "inputLog": "17d2829e76dfbbe4d11f165efee435468640ab42f17bb0fead2828c87627e84a",
+    "journalLog": "c24c4303e42a662460df959ad0d7735112043fc630866338303849f08294a2f1",
+    "bookLog": "2c1393c04f4304f457dfe5f8db3e214195e46a26dbd77485faf259862f0b7ab7"
+  }
+}

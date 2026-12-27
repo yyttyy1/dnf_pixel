@@ -1,0 +1,54 @@
+        // Only the test recorder is extended. Use the candidate's real QuayHud and DrawTravelPrompt.
+        readonly System.Collections.Generic.List<Rect> boxes = new();
+        void ExtraTrip()
+        {
+            Host();
+            var disk = File.ReadAllBytes(path);
+            Must(game.Ended && P.echo.Wins==4 && P.echo.Pieces==4, "reloaded receipts");
+            Crossing();
+            void CheckHud(string stage, bool prompt=false)
+            {
+                captions.Clear(); boxes.Clear(); GUI.draws.Clear(); canvas.Draw(world);
+                if (prompt) DrawTravelPrompt(); else QuayHud();
+                // J41 south plaque at (320,319), 60 x 20 native px. Include hanging posts above it.
+                foreach(var box in boxes)
+                    Must(box.xMax<=580 || box.x>=700 || box.yMax<=604 || box.y>=658,"south plaque hidden: "+stage);
+                if (!prompt)
+                {
+                    var left = boxes.Single(b=>b.y==632 && b.x<580);
+                    var right = boxes.Single(b=>b.y==632 && b.x>700);
+                    Must(left.xMax<=580 && right.x>=700,"bottom gap");
+                    Must(GUI.draws.Count(d=>d.name=="Quay/waymarks-24")==6,"six signs");
+                    if (stage!="arrival") Must(captions.Contains(Key(InputActionId.Interact)+"   南栈桥 · 回暮铃镇"),"home hint");
+                    Console.WriteLine($"HUD {P.classId} {stage} y={world.Quay.Y} clear=[{left.xMax},{right.x})");
+                }
+                else Must(captions.Contains("回暮铃镇 · 南街") && captions.Contains("确认前往") && captions.Contains("取消"),"home dialog");
+            }
+            CheckHud("arrival");
+            for(int gate=0;gate<5;gate++)
+            {
+                Enter(gate); Must(game.Running,"extra gate");
+                game.Leave(); Landing(gate);
+                Must(disk.SequenceEqual(File.ReadAllBytes(path)),"withdraw should not pay");
+            }
+            var q=world.Quay;
+            q.PointTo(5);
+            foreach(int cell in q.Route().ToArray()) q.Move(cell%640-q.X,cell/640-q.Y);
+            CheckHud("center");
+            q.Move(0,20); Must(q.Y==300 && q.Nearby()==5,"walkable south edge");
+            CheckHud("edge"); Key(InputKey.Z); CheckHud("confirm",true);
+            Key(InputKey.Escape); Must(!world.TravelOpen && world.AtQuay,"cancel home");
+            Key(InputKey.Z); Key(InputKey.Z);
+            Must(!world.AtQuay && world.Nav.X==782 && world.Nav.Y==602 && world.Motion.Frame.Face==-1 &&
+                (!game.Summoner || world.SummonMotion.Face==-1) && disk.SequenceEqual(File.ReadAllBytes(path)),"free west return");
+            GUI.draws.Clear(); canvas.Draw(world);
+            Must(GUI.draws.First().name=="town_base" && !GUI.draws.Any(d=>d.name.StartsWith("Quay/bell_quay")),"restored map");
+            Record("verified-west");
+        }
+        void CheckChallenge(int gate)
+        {
+            if (gate>=4) return;
+            captions.Clear(); DrawTravelPrompt();
+            var expected = gate==0 ? (game.Summoner ? "追令" : "追斩") : gate==1 ? (game.Summoner ? "精拦" : "精挡") : gate==2 ? "回流反噬" : "逆转归位";
+            Must(captions.Any(s=>s.Contains(expected)),"wrong class challenge");
+        }

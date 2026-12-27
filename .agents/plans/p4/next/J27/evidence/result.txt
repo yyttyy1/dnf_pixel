@@ -1,0 +1,70 @@
+[game]
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+
+[Replay-build]
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+
+[Replay]
+PASS swordsman seed=1 delay=0 elapsed=1704 extension=0
+PASS swordsman seed=1 delay=20 elapsed=1880 extension=0
+PASS swordsman seed=2 delay=0 elapsed=1704 extension=0
+PASS swordsman seed=2 delay=20 elapsed=1880 extension=0
+PASS summoner seed=1 delay=0 elapsed=1200 extension=0
+PASS summoner seed=1 delay=20 elapsed=1587 extension=0
+PASS summoner seed=2 delay=0 elapsed=1200 extension=0
+PASS summoner seed=2 delay=20 elapsed=1587 extension=0
+PASS swordsman+swordsman seed=1 delay=0 elapsed=1688 extension=180
+PASS swordsman+swordsman seed=1 delay=20 elapsed=1832 extension=180
+PASS swordsman+swordsman seed=2 delay=0 elapsed=1688 extension=180
+PASS swordsman+swordsman seed=2 delay=20 elapsed=1832 extension=180
+PASS swordsman+summoner seed=1 delay=0 elapsed=1414 extension=300
+PASS swordsman+summoner seed=1 delay=20 elapsed=1677 extension=300
+PASS swordsman+summoner seed=2 delay=0 elapsed=1414 extension=300
+PASS swordsman+summoner seed=2 delay=20 elapsed=1677 extension=300
+PASS summoner+swordsman seed=1 delay=0 elapsed=1485 extension=300
+PASS summoner+swordsman seed=1 delay=20 elapsed=1659 extension=300
+PASS summoner+swordsman seed=2 delay=0 elapsed=1485 extension=300
+PASS summoner+swordsman seed=2 delay=20 elapsed=1659 extension=300
+PASS summoner+summoner seed=1 delay=0 elapsed=1237 extension=180
+PASS summoner+summoner seed=1 delay=20 elapsed=1569 extension=180
+PASS summoner+summoner seed=2 delay=0 elapsed=1237 extension=180
+PASS summoner+summoner seed=2 delay=20 elapsed=1569 extension=180
+PASS early/open/last/late beats; core tick 960, overkill, terminal freeze
+PASS lane lock, dodge, precision ward, simultaneous interrupt, off-line owl, duplicate lockout
+PASS pet/back-side misses, wrong bell, jump resets hold, mirrored handoff
+PASS revive swordsman: key release/connection clear, 119/120 ticks, MP and kill
+PASS revive summoner: key release/connection clear, 119/120 ticks, MP and kill
+PASS late Fold rescue and return to both posts
+PASS same side no flank; core interrupt on exact pulse tick
+PASS reject >2, unnormalized, wrong class; detached snapshots; wipe, retry to clear
+PASS 239 assertions
+
+[Probe-build]
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+
+[Probe]
+PASS swordsman all six phases, 1672 ticks
+PASS summoner all six phases, 1182 ticks
+PASS swordsman/swordsman all six phases, 1666 ticks
+PASS swordsman/summoner all six phases, 1414 ticks
+PASS summoner/swordsman all six phases, 1473 ticks
+PASS summoner/summoner all six phases, 1228 ticks
+PASS full-depth edge Y=582+32, 640x360
+PASS host damage, 60/120 rescue, both local views, revive
+PASS P14 loopback: JSON sample, drop, host keeps playing, release, neutral, timeout
+PASS 2441 silent renders / 80164 label boxes, rebind, last tick, failure and retry
+
+[Joined-build]
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+
+[Joined]
+PASS rescue 119/120/121: down 881, landing 931, saved 1051, P19 detached event, credited to fixed rescuer, no duplicate
+PASS 6 offline + 24 E2 loopback runs; 76209 local same-frame HUDs; 998 credits tallied; max snapshot bytes 1838

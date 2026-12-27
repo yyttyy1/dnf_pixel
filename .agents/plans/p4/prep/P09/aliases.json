@@ -1,0 +1,22 @@
+{
+  "scope": "swordsman/hero/{clip}/{ms}",
+  "clock": "last start ms <= sampled ms + 0.0001, clamped to first/last within clip",
+  "consumers": {
+    "BattleHeroPose.Sample": ["idle", "walk", "run", "jump", "hurt", "A", "S", "D"],
+    "BattleHeroPose.SampleTrial": ["idle", "run", "jump", "hurt", "A", "S", "D"]
+  },
+  "fixed": {
+    "BattleHeroPose.Sample:hp<=0": "swordsman/hero/hurt/110",
+    "BattleHeroPose.SampleTrial:hp<=0": "swordsman/hero/hurt/110",
+    "BattleHeroPose.SampleTrial:Cleared": "swordsman/hero/idle/0"
+  },
+  "phaseRangesMs": {
+    "jump": {"flight": [0, 560], "windFlightNormalized": [0, 560], "landing": [560, 700]},
+    "A": {"dash": [0, 90], "strike": [90, 200], "recovery": [200, 380]},
+    "S": {"windup": [0, 280], "strike": [280, 420], "recovery": [420, 600]},
+    "D": {"perfect": [0, 150], "guard": [150, 310], "recovery": [310, 410]}
+  },
+  "slotReuse": [
+    {"from": "swordsman/hero/D/270", "to": "swordsman/hero/D/310", "same": ["body", "hands", "sleeves", "weapons.*.image"], "resample": ["weapons.*.fx"]}
+  ]
+}

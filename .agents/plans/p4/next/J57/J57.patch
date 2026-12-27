@@ -1,0 +1,42 @@
+--- a/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
+@@ -13,7 +13,8 @@
+         int forgeCopy, forgeMaterial = -1;
+         string forgeTicket, forgeNote;
+         bool forgeFailed;
+-        Texture2D forgeTiles;
++        Texture2D forgeTiles, staffTiles;
++        bool staffTilesRequested;
+         GUIStyle forgeText;
+         string[] forgeGains, forgeLosses;
+         static readonly Color ForgeMuted = new Color32(181,191,216,255), ForgeRose = new Color32(255,152,133,255);
+@@ -75,10 +76,27 @@
+ 
+         void ForgeTile(string id, int x, int y, int size)
+         {
++            // G08 projects the weapon item, not the recipe ID. A missing staff has no sword fallback.
++            int key = id switch {
++                "worn_staff" => 0, "watchman_staff" => 1,
++                "tempered_staff" => 2, "gatebreaker_staff" => 3,
++                _ => -1
++            };
++            if (key >= 0)
++            {
++                if (!staffTilesRequested)
++                {
++                    staffTiles = Resources.Load<Texture2D>("P4/forge/staves");
++                    staffTilesRequested = true;
++                }
++                if (staffTiles && staffTiles.width == 96 && staffTiles.height == 24)
++                    GUI.DrawTextureWithTexCoords(new Rect(x,y,size,size),staffTiles,new Rect(key/4f,0,1f/4f,1));
++                return;
++            }
++            int i = ItemIcons.Tile(id);
++            if (i < 0) return;
+             if (!forgeTiles) forgeTiles = Resources.Load<Texture2D>("P4/forge/items");
+             if (!forgeTiles || forgeTiles.width != 192 || forgeTiles.height != 96) return;
+-            int i = ItemIcons.Tile(id);
+-            if (i < 0) return;
+             GUI.DrawTextureWithTexCoords(new Rect(x,y,size,size),forgeTiles,new Rect(i%8/8f,1-(i/8+1)/4f,1f/8f,1f/4f));
+         }
+ 

@@ -1,0 +1,90 @@
+--- a/P19/Runtime/ExpeditionSession.cs
++++ b/P19/Runtime/ExpeditionSession.cs
+@@ -20,7 +20,6 @@
+         readonly ExpeditionDelivery delivery;
+         readonly RaidBuildLock lobby;
+         readonly RaidBuildSeat[] admitted = new RaidBuildSeat[2];
+-        readonly string[] loadouts = new string[2];
+         readonly string[][] slots = new string[2][];
+         string[] pending = new string[2];
+         RaidBuildLock frozen;
+@@ -72,26 +71,23 @@
+             if (owners[seat].PlayerId != id) return "大厅名册与远征席位不一致";
+             if (!lobby.TryEnterWire(seat, id, rules, wire, out var entry, out string why)) return why;
+             admitted[seat] = entry;
+-            loadouts[seat] = wire;
+             return "";
+         }
+ 
+         bool Start(string id)
+         {
+-            var candidate = new RaidBuildLock(catalog, rules, id);
++            if (!lobby.TryFreeze(id, 2, host.LocalSeat, local, out var candidate, out var roster, out _)) return false;
+             try
+             {
+                 var jobs = new string[2];
+                 var builds = new CombatBuild[2];
+                 for (int seat = 0; seat < 2; seat++)
+                 {
+-                    if (!candidate.TryEnterWire(seat, owners[seat].PlayerId, rules, loadouts[seat], out var entry, out _) ||
+-                        entry.Fingerprint != admitted[seat].Fingerprint) return false;
++                    var entry = roster[seat];
+                     jobs[seat] = entry.ClassId;
+                     builds[seat] = entry.Build;
+                     slots[seat] = entry.Skills;
+                 }
+-                if (!candidate.BindLocal(host.LocalSeat, local) || !candidate.Seal(2)) return false;
+                 var next = new EraserRaid(catalog.Config, seed, jobs, builds);
+                 if (!host.SetRun(id)) return false;
+                 frozen = candidate;
+@@ -167,7 +163,16 @@
+             int seat = t.Seat;
+             switch (req.Action)
+             {
+-                case ExpeditionAction.Travel: return Party.Dispatch(seat, t, req.Command);
++                case ExpeditionAction.Travel:
++                    if (seat != host.PeerSeat || (req.Command != QuayCommand.Open && req.Command != QuayCommand.Retry))
++                        return Party.Dispatch(seat, t, req.Command);
++                    if (admitted[seat] == null || req.BuildFingerprint != admitted[seat].Fingerprint) return false;
++                    if (Party.Dispatch(seat, t, req.Command)) return true;
++                    // A conflicting vote can arrive in the same epoch. Fence it so the guest
++                    // learns it may safely release its pending build lock on the next snapshot.
++                    if (Party.Current(t) && (Party.Phase == QuayPhase.Quay || Party.Phase == QuayPhase.Results))
++                        Party.Cancel(t);
++                    return false;
+                 case ExpeditionAction.ConfirmFirst:
+                 case ExpeditionAction.ConfirmAgain:
+                     if (Party.Phase != QuayPhase.Settlement || !Party.Snapshot(seat).Arrived || Party.Snapshot(seat).Settled ||
+--- a/P19/Runtime/ExpeditionView.cs
++++ b/P19/Runtime/ExpeditionView.cs
+@@ -40,21 +40,6 @@
+             return v;
+         }
+ 
+-        // Bind on receipt of the first combat snapshot and keep this guard through a short break.
+-        // The remote campaign itself is never needed: only its original admission payload.
+-        public RaidBuildLock BindGuest(ExpeditionLink link, string rules, ProgressionCatalog shared,
+-            ProgressionService local, string originalBuild)
+-        {
+-            if (link.Host || !link.Joined || Quay.Phase != QuayPhase.Battle || Quay.RunId != link.RunId ||
+-                Quay.Ticket.Seat != link.LocalSeat || Quay.Ticket.PlayerId != link.PlayerId) return null;
+-            var guard = new RaidBuildLock(shared, rules, link.RunId);
+-            if (guard.TryEnterWire(link.PeerSeat, link.PeerId, rules, link.PeerBuild, out _, out _) &&
+-                guard.TryEnterWire(link.LocalSeat, link.PlayerId, rules, originalBuild, out _, out _) &&
+-                guard.BindLocal(link.LocalSeat, local) && guard.Seal(2)) return guard;
+-            guard.Dispose();
+-            return null;
+-        }
+-
+         // Only an accepted, current, recipient-specific host snapshot can be used. If the ACK
+         // is lost the same operation is safe to repeat after reloading the local character.
+         public ExpeditionClaim Claim(ExpeditionLink link, ProgressionService service, ExpeditionOwner owner,
+@@ -93,7 +78,7 @@
+         public QuayTicket Ticket;
+         public QuayCommand Command;
+         public ExpeditionAction Action;
+-        public string Receipt, WorldId;
++        public string Receipt, WorldId, BuildFingerprint;
+     }
+ 
+     internal static class ExpeditionJson<T> where T : class

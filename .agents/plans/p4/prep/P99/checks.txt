@@ -1,0 +1,8 @@
+Original drive/feather/wall, 3 x 30 simulated minutes idle, slots, class, low MP, jump, scaled CD-1/CD passed
+Rail: 16/17 depth steps, both facings, clipped end, duplicate collider, 1.5x scale, owner on edge whiffs; interrupt unchanged
+Latch: ages 1/23 redirect even at zero MP; age 24 locked; failed redirect, duplicate edge and moving target whiff passed
+Gap: old footprint, tracking to 36, frozen hole including boundary, strike at 48, projectile not blocked
+Cleanup: hurt/death/recall/focus/retry/change/leave/expiry/replacement x 3; no late strike
+C2-01: all three stopped by real mine shield; duplicate collider + two kills => two owner receipts, one pet hit per cast
+Replay: 2 x 200 ticks, 3 simultaneous pending orders, repeated HUD reads and gear receipts, identical CSV
+PASS 144

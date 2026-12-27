@@ -1,0 +1,31 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -84,6 +84,7 @@
+                 { controls.SetPaused(true); EnterPause(); return; }
+                 if (game.Practice != null) { PracticeHud(game.Practice); return; }
+                 if (game.Pending || game.Cleared || game.Defeated) { ResultMenu(); return; }
++                CloseResult();
+                 if (game.InRoom) FightHud(); else TownHud();
+             }
+             finally
+@@ -341,17 +342,9 @@
+         }
+         void ResultMenu()
+         {
+-            DrawReport();
+-            if (world.DoorResult) { DrawDoorResult(); return; }
+-            if (game.InTrial && game.Cleared) { DrawFinaleHud(); DrawEndingReceipt(); return; }
+-            if (game.InTrial && game.Defeated && !game.Pending) { TrialFailureMenu(); return; }
+-            Panel(302,165,676,310);
+-            string titleText = game.Pending ? "结算待重试" : game.Defeated ? "挑战失败" : "战斗胜利";
+-            Label(335,192,597,titleText,title);
+-            if (!FirstForgeReceipt()) Label(335,245,600,game.Defeated ? "重试会恢复本场生命、蓝量及冷却。" : game.Message, body,95);
+-            if (game.Defeated && Button(336,376,269,Key(Retry)+"   重试",true)) { game.Retry(); controls.Flush(); DrawStage(); return; }
+-            var verb = game.Pending ? "重试结算" : world.AtQuay ? "撤回门外" : "回镇";
+-            if (Button(624,376,314,Key(Interact)+"   "+verb,!game.Defeated)) Confirm();
++            GUI.BeginGroup(new Rect(190,143,900,450));
++            try { DrawResult(new Rect(0,0,900,450)); }
++            finally { GUI.EndGroup(); }
+         }
+ 
+         partial void ShowBoss1(BattleSimulation battle);

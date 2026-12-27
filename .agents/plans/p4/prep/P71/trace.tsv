@@ -1,0 +1,165 @@
+case	observed
+swordsman empty	True
+swordsman excluded IDs x 4 checks	125
+swordsman mock to real	pool_closed
+swordsman fake redeem	incompatible
+swordsman fake salvage	missing
+swordsman mock to real	pool_closed
+swordsman fake redeem	incompatible
+swordsman fake salvage	missing
+swordsman mock to real	pool_closed
+swordsman fake redeem	incompatible
+swordsman fake salvage	missing
+swordsman mock to real	pool_closed
+swordsman fake redeem	incompatible
+swordsman fake salvage	missing
+swordsman mock to real	pool_closed
+swordsman fake redeem	incompatible
+swordsman fake salvage	missing
+swordsman unchanged	{"Job":"swordsman","Samples":false,"Sand":0,"Active":0,"Locked":false,"Acting":false,"Remaining":0,"LastCastPreset":null,"LastCast":null,"a":[null,null,null],"b":[null,null,null],"stones":[]}
+summoner empty	True
+summoner excluded IDs x 4 checks	125
+summoner mock to real	pool_closed
+summoner fake redeem	incompatible
+summoner fake salvage	missing
+summoner mock to real	pool_closed
+summoner fake redeem	incompatible
+summoner fake salvage	missing
+summoner mock to real	pool_closed
+summoner fake redeem	incompatible
+summoner fake salvage	missing
+summoner mock to real	pool_closed
+summoner fake redeem	incompatible
+summoner fake salvage	missing
+summoner mock to real	pool_closed
+summoner fake redeem	incompatible
+summoner fake salvage	missing
+summoner unchanged	{"Job":"summoner","Samples":false,"Sand":0,"Active":0,"Locked":false,"Acting":false,"Remaining":0,"LastCastPreset":null,"LastCast":null,"a":[null,null,null],"b":[null,null,null],"stones":[]}
+level	level
+learned	unlearned
+bound	unbound
+no grant 0	proposal_only
+no grant 1	proposal_only
+no grant 2	proposal_only
+swordsman wrong owner	missing
+swordsman wrong pool	incompatible
+swordsman initial	ok
+same instance	duplicate
+same skill different type	same_skill
+same type different instance	same_skill
+stale	stale
+bad slot	invalid
+bad preset	invalid
+outside edits ignored	{"Job":"swordsman","Samples":true,"Sand":1,"Active":0,"Locked":false,"Acting":false,"Remaining":0,"LastCastPreset":null,"LastCast":null,"a":["swordsman:sample:0",null,null],"b":[null,null,null],"stones":[{"InstanceId":"swordsman:sample:0","StoneId":"mock_A"},{"InstanceId":"swordsman:sample:1","StoneId":"mock_A2"},{"InstanceId":"swordsman:sample:2","StoneId":"mock_B"},{"InstanceId":"swordsman:sample:3","StoneId":"sample_sword_3"},{"InstanceId":"swordsman:sample:4","StoneId":"mock_A"}]}
+alternate	ok
+fill 2	ok
+fill 3	ok
+reuse across rows	ok
+reference only	ok
+active takes priority	equipped
+other row blocks	referenced
+free instance	ok
+enough sand	ok
+no sand	no_sand
+overflow	invalid
+no conversion side effects	{"Job":"swordsman","Samples":true,"Sand":1,"Active":0,"Locked":false,"Acting":false,"Remaining":0,"LastCastPreset":null,"LastCast":null,"a":["swordsman:sample:1","swordsman:sample:2","swordsman:sample:3"],"b":["swordsman:sample:0","swordsman:sample:2",null],"stones":[{"InstanceId":"swordsman:sample:0","StoneId":"mock_A"},{"InstanceId":"swordsman:sample:1","StoneId":"mock_A2"},{"InstanceId":"swordsman:sample:2","StoneId":"mock_B"},{"InstanceId":"swordsman:sample:3","StoneId":"sample_sword_3"},{"InstanceId":"swordsman:sample:4","StoneId":"mock_A"}]}
+town switch	ok
+town switch back	ok
+remove	ok
+last reference cleared	ok
+room	ok
+start cast	ok
+lock A	locked
+lock B	locked
+lock salvage	locked
+lock redeem	locked
+no mid action	acting
+stop cast	ok
+first free switch	ok
+old cast	True
+cd	3600
+reconnect	{"Job":"swordsman","Samples":true,"Sand":1,"Active":1,"Locked":true,"Acting":false,"Remaining":1,"LastCastPreset":0,"LastCast":["swordsman:sample:1","swordsman:sample:2","swordsman:sample:3"],"a":["swordsman:sample:1","swordsman:sample:2","swordsman:sample:3"],"b":[null,"swordsman:sample:2",null],"stones":[{"InstanceId":"swordsman:sample:0","StoneId":"mock_A"},{"InstanceId":"swordsman:sample:1","StoneId":"mock_A2"},{"InstanceId":"swordsman:sample:2","StoneId":"mock_B"},{"InstanceId":"swordsman:sample:3","StoneId":"sample_sword_3"},{"InstanceId":"swordsman:sample:4","StoneId":"mock_A"}]}
+no re-enter reset	unchanged
+tick 3599	cooldown
+negative time	invalid
+1 tick left	1
+tick 3600	ok
+free	1
+no re-enter reset	unchanged
+tick 3599	cooldown
+negative time	invalid
+1 tick left	1
+tick 3600	ok
+free	1
+same after reconnect replay	{"Job":"swordsman","Samples":true,"Sand":1,"Active":0,"Locked":true,"Acting":false,"Remaining":3600,"LastCastPreset":0,"LastCast":["swordsman:sample:1","swordsman:sample:2","swordsman:sample:3"],"a":["swordsman:sample:1","swordsman:sample:2","swordsman:sample:3"],"b":[null,"swordsman:sample:2",null],"stones":[{"InstanceId":"swordsman:sample:0","StoneId":"mock_A"},{"InstanceId":"swordsman:sample:1","StoneId":"mock_A2"},{"InstanceId":"swordsman:sample:2","StoneId":"mock_B"},{"InstanceId":"swordsman:sample:3","StoneId":"sample_sword_3"},{"InstanceId":"swordsman:sample:4","StoneId":"mock_A"}]}
+edit on return	ok
+copy detached	swordsman:sample:2
+summoner wrong owner	missing
+summoner wrong pool	incompatible
+summoner initial	ok
+same instance	duplicate
+same skill different type	same_skill
+same type different instance	same_skill
+stale	stale
+bad slot	invalid
+bad preset	invalid
+outside edits ignored	{"Job":"summoner","Samples":true,"Sand":1,"Active":0,"Locked":false,"Acting":false,"Remaining":0,"LastCastPreset":null,"LastCast":null,"a":["summoner:sample:0",null,null],"b":[null,null,null],"stones":[{"InstanceId":"summoner:sample:0","StoneId":"mock_C"},{"InstanceId":"summoner:sample:1","StoneId":"mock_C2"},{"InstanceId":"summoner:sample:2","StoneId":"mock_D"},{"InstanceId":"summoner:sample:3","StoneId":"sample_summon_3"},{"InstanceId":"summoner:sample:4","StoneId":"mock_C"}]}
+alternate	ok
+fill 2	ok
+fill 3	ok
+reuse across rows	ok
+reference only	ok
+active takes priority	equipped
+other row blocks	referenced
+free instance	ok
+enough sand	ok
+no sand	no_sand
+overflow	invalid
+no conversion side effects	{"Job":"summoner","Samples":true,"Sand":1,"Active":0,"Locked":false,"Acting":false,"Remaining":0,"LastCastPreset":null,"LastCast":null,"a":["summoner:sample:1","summoner:sample:2","summoner:sample:3"],"b":["summoner:sample:0","summoner:sample:2",null],"stones":[{"InstanceId":"summoner:sample:0","StoneId":"mock_C"},{"InstanceId":"summoner:sample:1","StoneId":"mock_C2"},{"InstanceId":"summoner:sample:2","StoneId":"mock_D"},{"InstanceId":"summoner:sample:3","StoneId":"sample_summon_3"},{"InstanceId":"summoner:sample:4","StoneId":"mock_C"}]}
+town switch	ok
+town switch back	ok
+remove	ok
+last reference cleared	ok
+room	ok
+start cast	ok
+lock A	locked
+lock B	locked
+lock salvage	locked
+lock redeem	locked
+no mid action	acting
+stop cast	ok
+first free switch	ok
+old cast	True
+cd	3600
+reconnect	{"Job":"summoner","Samples":true,"Sand":1,"Active":1,"Locked":true,"Acting":false,"Remaining":1,"LastCastPreset":0,"LastCast":["summoner:sample:1","summoner:sample:2","summoner:sample:3"],"a":["summoner:sample:1","summoner:sample:2","summoner:sample:3"],"b":[null,"summoner:sample:2",null],"stones":[{"InstanceId":"summoner:sample:0","StoneId":"mock_C"},{"InstanceId":"summoner:sample:1","StoneId":"mock_C2"},{"InstanceId":"summoner:sample:2","StoneId":"mock_D"},{"InstanceId":"summoner:sample:3","StoneId":"sample_summon_3"},{"InstanceId":"summoner:sample:4","StoneId":"mock_C"}]}
+no re-enter reset	unchanged
+tick 3599	cooldown
+negative time	invalid
+1 tick left	1
+tick 3600	ok
+free	1
+no re-enter reset	unchanged
+tick 3599	cooldown
+negative time	invalid
+1 tick left	1
+tick 3600	ok
+free	1
+same after reconnect replay	{"Job":"summoner","Samples":true,"Sand":1,"Active":0,"Locked":true,"Acting":false,"Remaining":3600,"LastCastPreset":0,"LastCast":["summoner:sample:1","summoner:sample:2","summoner:sample:3"],"a":["summoner:sample:1","summoner:sample:2","summoner:sample:3"],"b":[null,"summoner:sample:2",null],"stones":[{"InstanceId":"summoner:sample:0","StoneId":"mock_C"},{"InstanceId":"summoner:sample:1","StoneId":"mock_C2"},{"InstanceId":"summoner:sample:2","StoneId":"mock_D"},{"InstanceId":"summoner:sample:3","StoneId":"sample_summon_3"},{"InstanceId":"summoner:sample:4","StoneId":"mock_C"}]}
+edit on return	ok
+copy detached	summoner:sample:2
+painted closed.png	False
+wave has no grant	True
+UI level	True
+UI skill missing	True
+UI slot missing	True
+closed pool	True
+UI conflict	True
+painted practice.png	False
+three occupied	3
+UI acting	0
+other job empty	True
+summon denied	True
+UI retained CD	3480
+painted locked.png	False
+UI switch back	0
+UI removed	

@@ -1,0 +1,11 @@
+diff --git a/Assets/Editor/PixelArtTextureImporter.cs b/Assets/Editor/PixelArtTextureImporter.cs
+--- a/Assets/Editor/PixelArtTextureImporter.cs
++++ b/Assets/Editor/PixelArtTextureImporter.cs
+@@ -13,6 +13,7 @@ public class PixelArtTextureImporter : AssetPostprocessor
+         {
+             var atlas = (TextureImporter)assetImporter;
+             atlas.textureType = TextureImporterType.Default;
++            atlas.textureShape = TextureImporterShape.Texture2D;
+             atlas.filterMode = FilterMode.Point;
+             atlas.wrapMode = TextureWrapMode.Clamp;
+             atlas.mipmapEnabled = false;

@@ -1,0 +1,45 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
+@@ -227,12 +227,20 @@
+                 // Check inactive and archived seats before publishing a migrated roster.
+                 // Existing user trees and damaged-but-present saves still go through J20.
+                 var roster = new CharacterRoster(working);
++                var identities = new HashSet<string>(StringComparer.Ordinal);
+                 foreach (var slot in roster.Slots)
+                 {
+                     string path = roster.SavePath(slot.Id);
+                     if (!File.Exists(path) && !File.Exists(path + ".bak"))
+                         throw new InvalidOperationException("名册中的角色缺少存档和备份。请恢复完整的旧档后重新读取。");
++                    string key = Path.Combine(Path.GetDirectoryName(path), "expedition.id");
++                    if (!File.Exists(key)) continue;
++                    string playerId = File.ReadAllText(key);
++                    if (!Expedition.ExpeditionIdentity.Valid(playerId) || !identities.Add(playerId))
++                        throw new InvalidOperationException("角色远征编号损坏或重复，请恢复完整旧档后重新读取。");
+                 }
++                try { new Expedition.ExpeditionLedger(Path.Combine(working, "Expedition")).ValidateMigration(); }
++                catch (InvalidDataException e) { throw new InvalidOperationException("远征凭据异常，请恢复完整旧档后重试。", e); }
+                 foreach (string folder in new[] { old, original, working })
+                     if (!Inspect(folder).SequenceEqual(names)) throw new IOException();
+                 // Two same-volume, non-overwriting renames. A failure between them
+--- a/Assets/Campaign/Runtime/Adventure/ExpeditionLedger.cs
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionLedger.cs
+@@ -69,6 +69,19 @@
+         }
+ 
++        // Validate only published outbox records. No ACK, identity allocation or claim on import.
++        internal void ValidateMigration()
++        {
++            if (!Directory.Exists(folder)) return;
++            var confirmed = new HashSet<string>(StringComparer.Ordinal);
++            foreach (string file in Directory.GetFiles(folder, "*.win"))
++                foreach (var row in Load(file))
++                    if (Unconfirmed(row) == null) confirmed.Add(AckFor(row.Ticket));
++            foreach (string file in Directory.GetFiles(folder, "*.ack"))
++                if (!confirmed.Contains(file))
++                    throw new InvalidDataException("远征回执缺少对应的胜利记录，请恢复完整旧档。");
++        }
++
+         bool Write(string file, Func<bool> action)
+         {
+             try
+             {

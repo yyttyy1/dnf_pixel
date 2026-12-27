@@ -1,0 +1,32 @@
+{
+  "ticksPerSecond": 120,
+  "axis": "top-left; right-facing; flip about origin for left; row-major, zero-based",
+  "summoner_return_arc": {
+    "hands": ["ReturnArc", "ReturnHook"], "image": "ember.png", "size": [64,64], "origin": [32,56], "columns": 8, "ppu": "64/3",
+    "clips": [
+      {"phase":"windup", "ticks":18, "hold":3, "frames":[0,1,2,3,4,5]},
+      {"phase":"out", "ticks":10, "hold":5, "frames":[6,7]},
+      {"phase":"pending", "ticks":110, "hold":9, "loop":true, "reverseFacing":true, "frames":[8,9,10,11]},
+      {"phase":"back", "ticks":16, "hold":4, "frames":[12,13,14,15]}
+    ]
+  },
+  "summoner_step_wall": {
+    "hands": ["StepWall"], "image": "stone.png", "size": [64,64], "origin": [32,56], "columns": 8, "ppu": "64/3",
+    "clips": [
+      {"phase":"windup", "ticks":24, "hold":4, "frames":[0,1,2,3,4,5]},
+      {"phase":"step", "ticks":8, "hold":4, "frames":[6,7]},
+      {"phase":"brace", "ticks":24, "hold":6, "frames":[8,9,10,11]},
+      {"phase":"rejoin", "ticks":16, "hold":4, "frames":[12,13,14,15]}
+    ]
+  },
+  "overlays": {
+    "image": "wall.png", "size":[128,128], "origin":[64,88], "columns":4, "ppu":32,
+    "clips": [
+      {"phase":"step", "ticks":16, "hold":4, "frames":[0,1,2,3]},
+      {"phase":"hold", "ticks":128, "hold":8, "loop":true, "frames":[4,5,6,7]},
+      {"phase":"block", "ticks":16, "hold":4, "frames":[8,9,10,11]},
+      {"phase":"ground", "ticks":144, "hold":8, "offsetX":-48, "loop":true, "frames":[12,13,14,15]},
+      {"phase":"back", "ticks":12, "hold":3, "frames":[16,17,18,19]}
+    ]
+  }
+}

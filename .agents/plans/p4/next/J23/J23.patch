@@ -1,0 +1,489 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -38,10 +38,12 @@
+             First.Completed || First.GateReached : Battle != null && route.Phase != ChapterPhase.Fighting && !Defeated && !Pending;
+         internal bool Running => InRoom && !Defeated && !Cleared && !Pending;
+         internal GameProfile P => Service.Profile;
++        internal bool FirstChapterOnly => CharacterClassCatalog.FirstChapterOnly(P.classId);
++        internal int RoomCount => FirstChapterOnly ? 4 : 16;
+         internal bool Ended => P.world.worldFlags.Contains(TrialGate.CompletionFlag);
+         internal Action<CombatEvent> Signal;
+         internal string LastSignal = "";
+-        internal string Objective => Options.Count > 0 ? Options[Selected].name : "暂无可用路线";
++        internal string Objective => Options.Count > 0 ? Options[Selected].name : FirstChapterOnly ? "首章已完成  ·  召唤师测试席" : "暂无可用路线";
+         internal readonly (SkillDefinition skill, int level)[] SkillChoices;
+         internal static readonly InputActionId[] Slots = {
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+@@ -141,6 +143,7 @@
+ 
+         internal bool StartSoloTrial()
+         {
++            if (FirstChapterOnly) { Message = "召唤师测试席仅开放首章。"; return false; }
+             if (!Walking || !Trial.Enter((ulong)P.seed)) { Message = "山门未开放，请核对主线交付。"; return false; }
+             NewRound();
+             DrainTrial();
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -115,8 +115,8 @@
+             {
+                 string near = world.Near;
+                 Panel(18,16,650,68);
+-                Label(38,28,312,game.Ended ? "旅程已完成" : "暮铃镇   /   铃庭环街",title);
+-                Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/16",small);
++                Label(38,28,312,game.FirstChapterOnly ? "暮铃镇  /  召唤师测试席" : game.Ended ? "旅程已完成" : "暮铃镇   /   铃庭环街",title);
++                Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/{game.RoomCount}",small);
+                 Panel(694,16,568,68);
+                 if(Button(704,25,87,world.Running ? "步行" : "跑步")) world.Running = !world.Running;
+                 if(Button(797,25,96,"街区图")) { Shortcut(5); return; }
+@@ -151,13 +151,13 @@
+             if (tab == 5) { StreetMap(); return; }
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+-            Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/16");
+-            if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
++            Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
++            if (!game.FirstChapterOnly && tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+             {
+                 bool routes = game.SiteRoutes;
+-                if (routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
++                if (!game.FirstChapterOnly && routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
+                 Panel(48,126,751,474);
+                 Label(76,138,306,SiteName(game.ActiveSite),title);
+                 if (routes && game.TownPages > 1)
+@@ -176,6 +176,8 @@
+                         game.PickSiteRow(i); controls.Flush(); SyncPanel(); DrawStage(); return;
+                     }
+                 }
++                if (routes && game.FirstChapterOnly && game.SiteCount == 0)
++                    Label(76,241,694,"首章测试已完成。回到街上，打开冒险册中的角色名册可切换角色。",body,100);
+                 if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+                 Panel(841,126,386,474);
+                 if (game.RumorPanel > 1) DrawRumorPanel();
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -57,7 +57,7 @@
+                 InitPreferences();
+                 world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+                 canvas = new TownCanvas();
+-                InitWardrobe();
++                if (!game.FirstChapterOnly) InitWardrobe();
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+                 game.Signal += view.OnMonsterSignal;
+--- a/Assets/Campaign/Runtime/Adventure/SummonArt.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonArt.cs
+@@ -15,7 +15,7 @@
+         static readonly int[] offset = { 75, -75, -58 }, lane = { -8, -42, 16 };
+         readonly float[] travelled = new float[3];
+         long run;
+-        int lastAge, stepStart, facing, turnStart, turnLength, turnBase;
++        int lastAge, facing, turnStart, turnLength, turnBase;
+         bool walking;
+         float previousX, previousY;
+ 
+@@ -52,6 +52,26 @@
+             layer.sortingOrder = z;
+         }
+ 
++        // Bridge endpoints duplicate a loop pose. Hold it on the new page, never on both.
++        internal static (string sheet, int frame) GroundFrame(int ticks, int turnBase, int turnLength, bool left, bool walking)
++        {
++            const int bridgeTicks = 4, strideTicks = 12;
++            int intro = System.Math.Max(0, turnLength - 1) * bridgeTicks;
++            if (ticks < intro) return ("bridge", turnBase + ticks / bridgeTicks);
++            int step = (ticks - intro) / strideTicks;
++            if (!walking) return ("idle", step % 60);
++
++            // Right start ends at walk 1; left start and turns land on a planted foot.
++            int support = left ? 0 : 4;
++            bool rightStart = !left && turnBase == 0;
++            int first = rightStart ? 1 : support;
++            int accelerate = rightStart ? 3 : 8;
++            if (step <= accelerate) return ("motion", (left ? 8 : 0) + (first + step) % 8);
++            int phase = step - accelerate;
++            if (phase < 4) return ("bridge", (left ? 36 : 18) + phase);
++            return ("motion", (left ? 24 : 16) + ((left ? 4 : 0) + phase - 4) % 8);
++        }
++
+         Sprite Ground(BattleSimulation b, SpriteRenderer body, int z)
+         {
+             var s = b.Summon;
+@@ -60,19 +80,11 @@
+             if (walking != b.Walking || facing != b.Facing)
+             {
+                 bool turn = facing != b.Facing && walking && b.Walking;
+-                walking = b.Walking; facing = b.Facing; stepStart = turnStart = age;
++                walking = b.Walking; facing = b.Facing; turnStart = age;
+                 turnBase = turn ? (left ? 46 : 55) : (left ? (walking ? 28 : 32) : (walking ? 0 : 9));
+                 turnLength = turn || !left ? 9 : 4;
+             }
+-            int t = (age - stepStart) / 12;
+-            // Short bridges are sampled faster in combat; they never move the collision anchor.
+-            int bridge = (age - turnStart) / 4;
+-            string sheet;
+-            int frame;
+-            if (bridge < turnLength) { sheet = "bridge"; frame = turnBase + bridge; }
+-            else if (!walking) { sheet = "idle"; frame = t % 60; }
+-            else if (t >= 8 && t < 13) { sheet = "bridge"; frame = (left ? 36 : 18) + t - 8; }
+-            else { sheet = "motion"; frame = (left ? 8 : 0) + (t >= 13 ? 16 : 0) + (t >= 13 ? t - 13 : t) % 8; }
++            var (sheet, frame) = GroundFrame(age - turnStart, turnBase, turnLength, left, walking);
+ 
+             Sprite Read(string key) => Frame("J38/" + key, frame, 256, 192, 179.5f, 32);
+             var sprite = Read(sheet);
+@@ -92,7 +104,7 @@
+             if (run != s.RunId)
+             {
+                 run = s.RunId; previousX = b.X; previousY = b.Y;
+-                facing = b.Facing; walking = false; stepStart = turnStart = lastAge = turnLength = 0;
++                facing = b.Facing; walking = false; turnStart = lastAge = turnLength = 0;
+                 System.Array.Clear(travelled, 0, travelled.Length);
+             }
+             int z = Mathf.RoundToInt(b.Y) * 3 + 2;
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -18,9 +18,12 @@
+             SceneManager.LoadScene(gameObject.scene.name);
+         }
+ 
++        bool TestSeatLocked(AtlasPage page) => game.FirstChapterOnly &&
++            (page == AtlasPage.Lobby || page == AtlasPage.EchoHunt || page == AtlasPage.Wardrobe || page == AtlasPage.Sword);
++
+         void SetAtlas(AtlasPage next)
+         {
+-            if (next == atlas || (next != AtlasPage.Closed && !game.Walking)) return;
++            if (TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && !game.Walking)) return;
+             if (atlas == AtlasPage.Lobby) CloseLobby();
+             atlas = next;
+             Fence();
+@@ -52,9 +55,11 @@
+             Label(80,69,294,"暮铃镇   /   冒险册",title);
+             Label(390,70,590,$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",small);
+             if (Button(1022,66,178,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
++            int visible = 0;
+             for (int i = 1; i < AtlasNames.Length; ++i)
+             {
+-                int col = (i - 1) % 2, row = (i - 1) / 2;
++                if (TestSeatLocked((AtlasPage)i)) continue;
++                int col = visible % 2, row = visible++ / 2;
+                 if (Button(63 + col * 122,146 + row * 70,116,AtlasNames[i],(int)atlas == i))
+                 {
+                     GUI.FocusControl(null);
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -109,15 +109,16 @@
+         }
+         internal void DrawWalker(WorldDriver world, int px, int py)
+         {
+-            var frame=world.Motion.Frame;
+-            var c=TownMotion.Look(frame.FrameId,world.Look);
+             GUI.color=new Color32(55,35,37,82);
+             GUI.DrawTexture(new Rect(px-20,py-4,40,8),Texture2D.whiteTexture);
+             GUI.DrawTexture(new Rect(px-26,py-2,52,4),Texture2D.whiteTexture);
+             GUI.color=Color.white;
++            var rect=new Rect(px-2*TownMotion.FootX,py-2*TownMotion.FootY,2*TownMotion.DrawWidth,2*TownMotion.DrawHeight);
++            if (world.SummonMotion != null) { DrawSummoner(world.SummonMotion, rect); return; }
++            var frame=world.Motion.Frame;
++            var c=TownMotion.Look(frame.FrameId,world.Look);
+             float u=(c.X+(frame.Face<0 ? c.Width : 0))/(float)c.PageWidth;
+             var source=new Rect(u,c.BottomY/(float)c.PageHeight,frame.Face*c.Width/(float)c.PageWidth,c.Height/(float)c.PageHeight);
+-            var rect=new Rect(px-2*TownMotion.FootX,py-2*TownMotion.FootY,2*TownMotion.DrawWidth,2*TownMotion.DrawHeight);
+             GUI.DrawTextureWithTexCoords(rect,atlas[world.Look,c.Page],source,true);
+         }
+         internal void Overview(WorldDriver world)
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -13,6 +13,7 @@
+         readonly TownInput input;
+         internal readonly TownWalkV02 Nav;
+         internal readonly TownMotion Motion = new TownMotion();
++        internal readonly SummonTownMotion SummonMotion;
+         internal TownVisualState Visual { get; private set; }
+         internal bool Running;
+         internal int Look;
+@@ -32,6 +33,7 @@
+         internal WorldDriver(Campaign game, CampaignControls controls, InputRouter keys, byte[] broken, byte[] repaired)
+         {
+             this.game = game; this.controls = controls; this.keys = keys;
++            if (game.P.classId == Progression.CharacterClassCatalog.Summoner) SummonMotion = new SummonTownMotion();
+             input = new TownInput(game, controls, keys);
+             Nav = new TownWalkV02(broken, repaired);
+             Sync();
+@@ -40,8 +42,8 @@
+         internal void Sync()
+         {
+             bool away = game.InRoom || game.Trail.Active;
+-            if (room && !away) { Nav.Reset(); Motion.Reset(1); }
+-            if (!room && away) Motion.Reset(1);
++            if (room && !away) Nav.Reset();
++            if (room != away) { Motion.Reset(1); SummonMotion?.Reset(); }
+             room = away;
+             if (room) { shortcut = 0; game.StopTracking(); }
+             else Visual = game.TownVisualState;
+@@ -66,11 +68,18 @@
+         internal void Freeze()
+         {
+             Motion.Reset();
++            SummonMotion?.Reset(SummonMotion.Face);
+             Nav.Move(0, 0, Visual.BridgeOpen, true);
+             controls.Flush();
+         }
+ 
+         bool Step(double dx, double dy) => Nav.Move(dx,dy,Visual.BridgeOpen,false);
++
++        void MoveWalker(float ms, int x, int y, Func<double,double,bool> move)
++        {
++            if (SummonMotion != null) SummonMotion.Advance(ms, x, y, Running, move);
++            else Motion.Advance(ms, x, y, Running, move);
++        }
+ 
+         internal void Frame(float ms, bool blocked)
+         {
+@@ -87,7 +96,8 @@
+             if (game.Trail.Active) { TrailFrame(ms); return; }
+             bool walking = input.Frame(ms, false, Near, out int x, out int y);
+             Sync();
+-            if (walking) Motion.Advance(ms,x,y,Running,Step);
++            if (walking) MoveWalker(ms,x,y,Step);
++            else if (SummonMotion != null) SummonMotion.Reset(SummonMotion.Face);
+             else if (Motion.Frame.State != "idle") Motion.Reset();
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
+@@ -11,11 +11,14 @@
+         internal sealed class Move
+         {
+             public readonly string Name, Path, DownPath, Tell, Answer;
++            readonly string attackId;
+             public readonly int WarningMs;
+ 
+             public Move(string root, EnemyAttackDefinition attack, string tell, string answer,
+                 string suffix = "", string name = null, int warningMs = 0)
+             {
++                // Named variants (e.g. the fissure after a missed rush) keep their own hint.
++                attackId = name == null ? attack.id : null;
+                 Name = name ?? attack.name;
+                 Path = root + suffix;
+                 if (attack.id == "gate_wall_charge") DownPath = root + "_extra";
+@@ -23,6 +26,13 @@
+                 Answer = answer;
+                 WarningMs = warningMs > 0 ? warningMs : (int)attack.warningMs;
+             }
++
++            internal string Advice(string classId) => classId != CharacterClassCatalog.Summoner ? Answer : attackId switch {
++                "watcher_charge" or "gate_charge" => "上下错开冲锋线，或面向目标发出铃鸮截令，打断蓄力。",
++                "gate_slam" => "砸击不能打断。移出锤圈，或在落锤前展开护阵。",
++                "gate_wall_charge" => "撞铃倒地 2.1 秒，最多回 25 蓝。要救点灯人，须引它错开铃线撞墙。",
++                _ => Answer
++            };
+         }
+ 
+         internal sealed class Habitat
+--- a/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
+@@ -23,6 +23,7 @@
+             if (codexBook == null || codexClass != game.P.classId)
+             {
+                 codexClass = game.P.classId;
++                CodexSelect(0);
+                 codexBook = new CodexBook(game.Service.Catalog.Config);
+                 codexBody = Style(18, Ivory);
+                 codexBody.padding = new RectOffset();
+@@ -33,7 +34,7 @@
+             try
+             {
+                 CodexFill(0, 0, area.width, area.height, CodexDark);
+-                for (int i = 0; i < CodexChapters.Length; ++i)
++                for (int i = 0; i < (game.FirstChapterOnly ? 1 : CodexChapters.Length); ++i)
+                 {
+                     int count = 0;
+                     var chapter = codexBook.Chapters[i];
+@@ -89,7 +90,7 @@
+                 CodexText(491, 161, 394, 50, move.Tell, Ivory);
+                 CodexFill(491, 219, 392, 1, CodexEdge);
+                 CodexText(491, 228, 394, 22, "应对", Jade, codexTag);
+-                CodexText(491, 251, 394, 63, move.Answer, Ivory);
++                CodexText(491, 251, 394, 63, move.Advice(game.P.classId), Ivory);
+ 
+                 var room = current.Places[codexPlace];
+                 CodexFill(0, 332, 900, 118, CodexPanel);
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -30,12 +30,12 @@
+             {
+                 guideSite = null;
+                 guideOption = guideMode = guideChapter = 0;
+-                while (guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
++                while (!game.FirstChapterOnly && guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
+             }
+             guideFrame = frame;
+-            Label(14, 0, 352, $"远行指南    Lv.{game.P.level}   ·   首胜 {game.P.encounterCounter}/16", guideTitle, 48);
++            Label(14, 0, 352, $"远行指南    Lv.{game.P.level}   ·   首胜 {game.P.encounterCounter}/{game.RoomCount}", guideTitle, 48);
+             if (GuideButton(373, 4, 158, "任务与找路", guideMode == 0)) guideMode = 0;
+-            if (GuideButton(543, 4, 158, "四章与试炼", guideMode == 1)) guideMode = 1;
++            if (GuideButton(543, 4, 158, game.FirstChapterOnly ? "首章测试" : "四章与试炼", guideMode == 1)) guideMode = 1;
+             if (GuideButton(713, 4, 174, "操作与备战", guideMode == 2)) guideMode = 2;
+             if (guideMode == 0) GuideRoutes();
+             else if (guideMode == 1) GuideJourney();
+@@ -120,7 +120,7 @@
+                 case "shift_board": return "沿轨找回铜牌。补齐班表后能查看轨铜的来源。";
+                 case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
+                 case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+-                case "dojo": return "装配已学的章节技能。抵达逆潮闸心前，若已学旋风和精挡反击，可查看舟册练习。";
++                case "dojo": return game.FirstChapterOnly ? "查看手击、伙伴指令、护阵和机动招式。" : "装配已学的章节技能。抵达逆潮闸心前，若已学旋风和精挡反击，可查看舟册练习。";
+                 case "notice_board": return "回报委托、领取经验，也可翻阅冒险手记。若只打开了手记，先到南门查看下一程。";
+                 case "workshop": return "用图纸和材料打造装备，点材料查首通来源。升阶会提升选中的原件。";
+                 case "storage": return "查看背包、比较属性，换上新装备。先选预设，再查看对应部位。";
+@@ -227,7 +227,7 @@
+         {
+             Panel(6,52,240,394);
+             Panel(256,52,638,394);
+-            for (int i = 0; i < 5; ++i)
++            for (int i = 0; i < (game.FirstChapterOnly ? 1 : 5); ++i)
+             {
+                 string status = GuideFinished(i) ? "已过" : i == 0 || GuideFinished(i-1) ? "当前" : "未到";
+                 if (GuideButton(17,65+i*74,217,GuideChapters[i]+"    "+status,i == guideChapter,61)) guideChapter=i;
+@@ -262,6 +262,15 @@
+             Label(24,112,401,$"上 {Key(MoveUp)}     下 {Key(MoveDown)}     左 {Key(MoveLeft)}     右 {Key(MoveRight)}",guideText,52);
+             Label(24,172,401,$"{Key(Interact)}  互动、确认和回镇\n{Key(Pause)}  返回或暂停\n{Key(QuickSave)}  街上保存      {Key(Mute)}  音效开关", guideText,104);
+             Label(24,282,401,"卡关先查装备和技能",guideTip,37);
++            if (game.FirstChapterOnly)
++            {
++                Label(24,323,401,"仓库换装，工坊制作短杖。伙伴只有收到命令才攻击；契约将尽时长按对应键续约。",guideText,97);
++                Label(470,65,401,"召唤师  ·  首章测试席",guideTitle);
++                Label(470,110,401,$"{Key(BasicAttack)} 手击回蓝，满共鸣长按合击\n{Key(Chase)} 火狐追令   {Key(Break)} 铃鸮截令   {Key(Guard)} 矿甲犰冲撞\n{Key(Interact)} 护阵，钟楼路线可敲钟时优先敲钟\n{Key(Jump)} 跳跃   {Key(Updraft)} 借风印   {Key(Traverse)} 星隙移",guideText,156);
++                Label(470,279,401,$"失败按 {Key(Retry)} 重试，重新立契。引守门人冲锋撞到边墙可救出点灯人。",guideText,81);
++                Label(470,365,401,"首章完成后可补打或回访；后续章节和双人大厅尚未开放。",guideTip,68);
++                return;
++            }
+             Label(24,323,401,$"仓库换装，工坊制作。去道场把已学技能装到 {Key(SkillSlotF)}、{Key(SkillSlotG)}、{Key(SkillSlotH)} 三个槽中。",guideText,97);
+             Label(470,65,401,"剑士战斗",guideTitle);
+             Label(470,110,401,$"{Key(BasicAttack)} 普攻命中可回蓝   ·   接 {Key(Chase)} 追斩\n{Key(Break)} 破势，打断可破的蓄力\n{Key(Guard)} 面向来招格挡，抓准时机可精挡\n{Key(Jump)} 跳过低震波，落石要走开", guideText,156);
+--- a/Assets/Campaign/Runtime/Features/j01/WhiteStoneTrail.cs
++++ b/Assets/Campaign/Runtime/Features/j01/WhiteStoneTrail.cs
+@@ -139,7 +139,7 @@
+                 if (keys.IsPressed(Interact) && game.Trail.Near != TrailStop.None) { TouchTrail(); return; }
+                 game.Trail.Advance(ms);
+                 int x = keys.Axis(MoveLeft, MoveRight), y = keys.Axis(MoveUp, MoveDown);
+-                Motion.Advance(ms, x, y, Running, game.Trail.Move);
++                MoveWalker(ms, x, y, game.Trail.Move);
+             }
+             finally { keys.ClearUnconsumed(); }
+         }
+--- a/Assets/Campaign/Runtime/Features/report/BattleReport.cs
++++ b/Assets/Campaign/Runtime/Features/report/BattleReport.cs
+@@ -134,6 +134,7 @@
+             switch (LastAttack)
+             {
+                 case "watcher_charge": case "gate_charge": case "rift_hammer":
++                    if (battle?.Summon != null) return $"上下错开冲锋线。蓄力时面向敌人，按 {smash} 发出铃鸮截令。";
+                     return $"冲锋蓄力时往上或下让出直线，等它冲过再追击。近身可用 {smash} 破势打断。";
+                 case "thrower_stone": case "mine_ore":
+                     return "落点在预警时锁定。走出圈后沿斜线接近投手，别站在第二个落点里。";
+--- a/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.IO;
+ using System.Linq;
++using DnfPixel.Input;
+ using DnfPixel.Progression;
+ using UnityEngine;
+ using UnityEngine.SceneManagement;
+@@ -49,7 +50,7 @@
+                             new GUIStyle(GUI.skin.textField) { font = font, fontSize = 22 });
+                         if (Button(365, 357, 310, "剑士", rosterClass == CharacterClassCatalog.Swordsman))
+                             rosterClass = CharacterClassCatalog.Swordsman;
+-                        if (Button(705, 357, 310, "召唤师", rosterClass == CharacterClassCatalog.Summoner))
++                        if (Button(705, 357, 310, "召唤师 · 首章测试", rosterClass == CharacterClassCatalog.Summoner))
+                             rosterClass = CharacterClassCatalog.Summoner;
+                         if (Button(743, 445, 340, "确认留档并新建角色")) RecoveryRun(() => {
+                             string name = roster.CheckName(rosterDraft);
+@@ -57,7 +58,8 @@
+                             SceneManager.LoadScene(gameObject.scene.name);
+                         });
+                     }
+-                    if (Button(165, 445, 230, "取消") || Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Escape)
++                    if (Button(165, 445, 230, "取消") || Event.current.type == EventType.KeyDown &&
++                        UnityKeyboardAdapter.FromKeyCode(Event.current.keyCode) == InputKey.Escape)
+                     {
+                         recoveryCreate = false;
+                         recoveryArchive = recoveryNotice = null;
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -192,6 +192,7 @@
+                 Label(540, 153, 324, $"已完成战斗   {profile.encounterCounter}", rosterText);
+             }
+             Label(412, 212, 465, rosterArchive ? "恢复后会回到原有进度，角色名和物品保留。" : active ?
++                game.FirstChapterOnly ? "召唤师首章测试席正在出战。可改名或切换角色。" :
+                 "正在出战。可改名，装束请到衣橱更换。" : "切换角色会重新进入暮铃镇。", rosterHint, 60);
+             if (rosterArchive)
+             {
+@@ -232,7 +233,7 @@
+                 Label(412, 24, 455, "新旅程   /   " + CharacterClassCatalog.Name(rosterClass) + " Lv.1", rosterHeading);
+                 Label(412, 87, 455, rosterDraft, rosterText);
+                 Label(412, 142, 455, rosterClass == CharacterClassCatalog.Summoner ?
+-                    "挥动短杖指挥三位伙伴作战，可用护阵支援、瞬移脱险。确认后自动切换到新角色。" :
++                    "首章测试席：指挥三位伙伴作战，用护阵和瞬移脱险。只开放暮铃山道的三条路线和救援，确认后切换角色。" :
+                     "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
+                 if (RosterButton(412, 324, 216, "确认创建"))
+                 {
+@@ -256,7 +257,7 @@
+             {
+                 if (RosterButton(412, 257, 216, "剑士 · 近战", rosterClass == CharacterClassCatalog.Swordsman))
+                     rosterClass = CharacterClassCatalog.Swordsman;
+-                if (RosterButton(646, 257, 216, "召唤师 · 指挥", rosterClass == CharacterClassCatalog.Summoner))
++                if (RosterButton(646, 257, 216, "召唤师 · 首章测试", rosterClass == CharacterClassCatalog.Summoner))
+                     rosterClass = CharacterClassCatalog.Summoner;
+             }
+             if (RosterButton(412, 324, 216, create ? "下一步" : "保存名字"))
+--- a/Assets/Campaign/Runtime/Progression/ChapterSession.cs
++++ b/Assets/Campaign/Runtime/Progression/ChapterSession.cs
+@@ -59,6 +59,11 @@
+             var battle = new BattleSimulation(combatConfig, enableEnemyAi, build, skills.Snapshot(build));
+             chapterRooms.Start(battle, nodeId);
+             if (!chapterRooms.IsCurrent(battle, nodeId)) { message = "房间与节点不符"; return false; }
++            if (progression.Profile.classId == CharacterClassCatalog.Summoner)
++            {
++                if (!build.HasUnlockedSkill("summoner_basic")) { message = "当前角色尚未学会手击"; return false; }
++                SummonGear.Attach(battle);
++            }
+             entryBuild = build;
+             entryLoadout = skills;
+             Battle = battle;
+--- a/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
++++ b/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
+@@ -5,6 +5,10 @@
+     public static class CharacterClassCatalog
+     {
+         public const string Swordsman = "swordsman", Summoner = "summoner";
++        // Shared by admission and the regional quest graph, including cached town actions.
++        internal static bool FirstChapterOnly(string classId) => classId == Summoner;
++        internal const string ChapterLimit = "召唤师测试席已完成首章。可在南门补打、回访旧塔，或在名册切换角色。";
++
+         static readonly (string sword, string staff)[] Pairs = {
+             ("worn_sword", "worn_staff"), ("watchman_blade", "watchman_staff"),
+             ("tempered_blade", "tempered_staff"), ("gatebreaker_edge", "gatebreaker_staff")
+--- a/Assets/Campaign/Runtime/World/ChapterBattle.cs
++++ b/Assets/Campaign/Runtime/World/ChapterBattle.cs
+@@ -8,6 +8,7 @@
+     {
+         public static BattleSimulation Start(ProgressionService service, string nodeId, string branchId)
+         {
++            if (CharacterClassCatalog.FirstChapterOnly(service.Profile.classId)) return null;
+             var build = service.CreateBuild();
+             var slots = service.Profile.skillLoadout.Snapshot(build);
+             var room = new BattleSimulation(service.Catalog.Config, true, build, slots);
+--- a/Assets/Campaign/Runtime/World/ChapterGraph.cs
++++ b/Assets/Campaign/Runtime/World/ChapterGraph.cs
+@@ -136,6 +136,8 @@
+             bool Flag(string id) => p.world.worldFlags.Contains(id);
+             if (!Flag("clear:C1-04") || !Has(bossReward) || !Has(closeReward))
+                 return options.Lock("请先打败守门人并交付首章任务");
++            if (CharacterClassCatalog.FirstChapterOnly(p.classId))
++                return options.Lock(CharacterClassCatalog.ChapterLimit);
+ 
+             string cursor = entry, branch = "";
+             var seen = new HashSet<string>();

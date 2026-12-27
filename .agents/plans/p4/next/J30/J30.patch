@@ -1,0 +1,866 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -51,6 +51,7 @@
+ 
+         internal Campaign(CombatConfig config, string path, string classId = null)
+         {
++            var common = config;
+             Service = new ProgressionService(config, new ProfileStorage(path), classId);
+             this.config = config = Service.Catalog.Config;
+             SkillChoices = config.progression.Where(row => row.level > 1)
+@@ -63,7 +64,7 @@
+             route = RegionalClaims.Open(Service, Regions, Nodes, Ledger, StartRegional);
+             route.Settled=Settled;
+             route.SettlementError=()=>Sound("UiError");
+-            Trial = new TrialGate(Service, route, config, Rules.Single(), Cues);
++            Trial = new TrialGate(Service, route, config, Rules.Single(), Cues, common);
+             if (P.echo.Pending != null) Message = "回响胜利已登记，确认领取。";
+             else Message = Service.LoadMessage;
+             Refresh();
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -71,6 +71,15 @@
+                 if (visitPage != VisitPage.Closed) { DrawHomecoming(); return; }
+                 if (atlas != AtlasPage.Closed) { DrawAtlas(); return; }
+                 if (world.Party != null) { ExpeditionPanel(); return; }
++#if UNITY_5_3_OR_NEWER
++                if (game.InTrial && game.Running && game.Trial.Sample != null)
++                {
++                    expeditionHud.Draw(game.Trial.Sample,keys,font);
++                    if (keys.Profile.GetKey(Pause)==InputKey.None && Button(1120,110,130,"暂停"))
++                    { controls.SetPaused(true); EnterPause(); }
++                    return;
++                }
++#endif
+                 if (game.Running && keys.Profile.GetKey(Pause)==InputKey.None && Button(1120,110,130,"暂停"))
+                 { controls.SetPaused(true); EnterPause(); return; }
+                 if (game.Practice != null) { PracticeHud(game.Practice); return; }
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionHall.cs
+@@ -0,0 +1,153 @@
++using System;
++using System.IO;
++using DnfPixel.Adventure;
++using DnfPixel.Combat;
++using DnfPixel.Input;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Expedition
++{
++    // A legacy slot called "default" exists on every installation. Allocate a persistent public
++    // identifier in the selected character's directory on first formal use, never in practice.
++    internal static class ExpeditionIdentity
++    {
++        internal static ExpeditionOwner Selected(string root, ProgressionService service)
++        {
++            var roster = new CharacterRoster(root);
++            var path = Path.Combine(Path.GetDirectoryName(roster.SavePath(roster.Selected)), "expedition.id");
++            ExpeditionSeat.Selected(roster, "check", service);
++            if (!File.Exists(path))
++            {
++                using var writer = new FileStream(path + ".writer", FileMode.OpenOrCreate, FileAccess.Write,
++                    FileShare.None, 1, FileOptions.DeleteOnClose);
++                if (!File.Exists(path))
++                {
++                    var bytes = ExpeditionOwner.Utf8.GetBytes(Guid.NewGuid().ToString("N"));
++                    ProfileStorage.WriteComplete(path + ".tmp", bytes);
++                    File.Move(path + ".tmp", path);
++                }
++            }
++            string id = File.ReadAllText(path);
++            if (!Valid(id)) throw new InvalidDataException("角色远征编号损坏，已保留原件。请恢复编号后再试。");
++            return ExpeditionSeat.Selected(roster, id, service);
++        }
++
++        internal static bool Valid(string id) => Guid.TryParseExact(id,"N",out var guid) &&
++            guid != Guid.Empty && guid.ToString("N") == id;
++    }
++
++    // The lobby owns only the public names and slot assignment. Keep the original connected
++    // socket, including unread E2 bytes; reconnects keep using E2's session and build checks.
++    internal sealed class ExpeditionHall : IQuayRoom
++    {
++        internal const string Version = "0.9-J30";
++        const string Hello = "DuskHall1";
++        readonly string root, bind;
++        readonly byte[] campaign;
++        readonly CombatConfig config;
++        readonly ProgressionService service;
++        readonly InputRouter keys;
++        readonly Action<InputActionId> action;
++        LanPeer pending;
++        QuaySeat active;
++        string address, room, status;
++        bool host, sent;
++        float elapsed;
++        public ExpeditionOwner Owner { get; private set; }
++        internal string Nickname, RoomName;
++        internal string PartnerName { get; private set; }
++        public ExpeditionSeat Seat => active?.Seat;
++        public bool Active => pending != null || active?.Active == true;
++        public string Status => active?.Status ?? status;
++        internal int Port => pending?.Port ?? Seat?.Link.Port ?? 0;
++        internal string AddressHint => bind == "0.0.0.0" ? string.Join("   /   ",LanPeer.LocalAddresses()) : bind;
++
++        internal ExpeditionHall(string root, byte[] raw, CombatConfig config, ProgressionService service,
++            InputRouter keys, Action<InputActionId> action, string bind = "0.0.0.0")
++        {
++            this.root = root;
++            campaign = raw;
++            this.config = config;
++            this.service = service;
++            this.keys = keys;
++            this.action = action;
++            this.bind = bind;
++        }
++
++        public void Open(bool host, string address, string port)
++        {
++            Close();
++            if (!int.TryParse(port, out var number) || number < 0 || number > 65535 || !host && number == 0)
++            { status = "请核对端口。"; return; }
++            try { Owner = ExpeditionIdentity.Selected(root, service); }
++            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is InvalidDataException)
++            { status = e is InvalidDataException || e is ArgumentException ? e.Message : "角色远征编号不可读写，请稍后重试。"; return; }
++            this.host = host;
++            Nickname = Nickname?.Trim(); RoomName = RoomName?.Trim();
++            if (!LobbySession.LabelValid(Nickname,12) || host && !LobbySession.LabelValid(RoomName,16))
++            { status = "请填写有效昵称和房名。"; return; }
++            this.address = host ? bind : address;
++            room = host ? Guid.NewGuid().ToString("N") : "";
++            pending = new LanPeer();
++            if (!(host ? pending.Host(number, bind) : pending.Join(address, number))) { Fail(pending.Error); return; }
++            status = host ? $"等待队友加入 · 端口 {Port}" : "正在加入远征…";
++        }
++
++        public void Poll(float seconds, bool focused, bool menu)
++        {
++            if (pending == null) { active?.Poll(seconds, focused, menu); return; }
++            pending.Tick();
++            if (!pending.Connected)
++            {
++                if (!pending.Connecting && !pending.Listening) Fail(pending.Error);
++                return;
++            }
++            if ((elapsed += seconds) >= 6) { Fail("确认远征名册超时，请重新组队。"); return; }
++            if (!sent)
++            {
++                sent = pending.Send(string.Join("|", Hello, Version, room, Owner.PlayerId, Owner.CharacterId, Nickname, host ? RoomName : ""));
++                if (!sent) { Fail("未能发送远征名册。"); return; }
++            }
++            if (!pending.TryReceive(out var packet)) return;
++            var fields = packet.Split('|');
++            if (fields.Length != 7 || fields[0] != Hello || fields[1] != Version ||
++                !LobbySession.LabelValid(fields[5],12) || !(host ? fields[6] == "" : LobbySession.LabelValid(fields[6],16)) ||
++                !(host ? fields[2] == "" : ExpeditionIdentity.Valid(fields[2])) ||
++                !ExpeditionIdentity.Valid(fields[3]) || fields[3] == Owner.PlayerId)
++            { Fail("请核对远征版本、房间类型与双方角色。"); return; }
++            PartnerName = fields[5];
++            if (!host) { room = fields[2]; RoomName = fields[6]; }
++            try
++            {
++                var partner = new ExpeditionOwner(fields[3], fields[4]);
++                int localSeat = string.CompareOrdinal(Owner.PlayerId, partner.PlayerId) < 0 ? 0 : 1;
++                int hostSeat = host ? localSeat : 1 - localSeat;
++                var ledger = host ? new ExpeditionLedger(Path.Combine(root, "Expedition")) : null;
++                ulong seed = BitConverter.ToUInt64(Guid.ParseExact(room, "N").ToByteArray(), 0);
++                var seat = new ExpeditionSeat(host, hostSeat, room, Version, campaign, config, keys, service,
++                    Owner, partner, ledger, seed);
++                seat.Controls.LocalAction = action;
++                if (!seat.Link.Adopt(pending, address, room))
++                { var reason = seat.Message; seat.Dispose(); Fail(reason); return; }
++                pending = null;
++                active = new QuaySeat(seat);
++                status = null;
++            }
++            catch (ArgumentException) { Fail("远征名册或构筑不完整，请重新选择角色。"); }
++        }
++        public bool Read(out QuaySnapshot snapshot)
++        {
++            snapshot = default;
++            return active != null && active.Read(out snapshot);
++        }
++        public void Send(QuayTicket ticket, QuayCommand command) => active?.Send(ticket, command);
++        void Fail(string reason) { Close(); status = reason; }
++        public void Close()
++        {
++            pending?.Dispose(); pending = null;
++            if (active != null) { status = active.Status; active.Close(); active = null; }
++            sent = false;
++            elapsed = 0;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionHall.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: bef9f6f76e29949a189d81ea019ef080
+--- a/Assets/Campaign/Runtime/Adventure/ExpeditionSession.cs
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionSession.cs
+@@ -1,4 +1,6 @@
+ using System;
++using System.IO;
++using System.Linq;
+ using DnfPixel.Combat;
+ using DnfPixel.Progression;
+ using DnfPixel.World;
+@@ -22,6 +24,7 @@
+         readonly RaidBuildSeat[] admitted = new RaidBuildSeat[2];
+         readonly string[][] slots = new string[2][];
+         string[] pending = new string[2];
++        readonly string[] carry = new string[2];
+         RaidBuildLock frozen;
+         EraserRaid raid;
+         int deliveries;
+@@ -60,8 +63,18 @@
+         public ExpeditionView Local => View(host.LocalSeat);
+         ExpeditionView View(int seat) => new ExpeditionView {
+             Quay = Party.Snapshot(seat), Battle = Party.RunId != null ? Frame : null, Slots = admitted[seat]?.Skills,
+-            Receipt = pending[seat], WorldId = delivery.WorldId, Deliveries = deliveries
++            Receipt = pending[seat], Undelivered = carry[seat], WorldId = delivery.WorldId, Deliveries = deliveries
+         };
++
++        public bool ConfirmsCarry(ExpeditionOwner owner, string token) => Party.Phase == QuayPhase.Lobby &&
++            owner.Key == owners[host.LocalSeat].Key && token == carry[host.LocalSeat] && ledger.Confirms(owner, token);
++
++        bool RefreshCarry(int seat)
++        {
++            try { carry[seat] = ledger.Undelivered(owners[seat]).FirstOrDefault(); return true; }
++            catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException)
++            { return false; }
++        }
+ 
+         public bool Confirms(ExpeditionOwner owner, string ticket) => owner.Key == owners[host.LocalSeat].Key &&
+             ticket == pending[host.LocalSeat] && ledger.Confirms(owner, ticket);
+@@ -69,6 +82,7 @@
+         string Admit(int seat, string id, string wire)
+         {
+             if (owners[seat].PlayerId != id) return "大厅名册与远征席位不一致";
++            if (!RefreshCarry(seat)) return "无法读取房主战果，请检查原账簿后重试。";
+             if (!lobby.TryEnterWire(seat, id, rules, wire, out var entry, out string why)) return why;
+             admitted[seat] = entry;
+             return "";
+@@ -164,6 +178,7 @@
+             switch (req.Action)
+             {
+                 case ExpeditionAction.Travel:
++                    if (req.Command == QuayCommand.Ready && carry[seat] != null) return false;
+                     if (seat != host.PeerSeat || (req.Command != QuayCommand.Open && req.Command != QuayCommand.Retry))
+                         return Party.Dispatch(seat, t, req.Command);
+                     if (admitted[seat] == null || req.BuildFingerprint != admitted[seat].Fingerprint) return false;
+@@ -173,6 +188,9 @@
+                     if (Party.Current(t) && (Party.Phase == QuayPhase.Quay || Party.Phase == QuayPhase.Results))
+                         Party.Cancel(t);
+                     return false;
++                case ExpeditionAction.ConfirmCarry:
++                    return Party.Phase == QuayPhase.Lobby && carry[seat] != null && req.Receipt == carry[seat] &&
++                        ledger.Acknowledge(owners[seat], req.Receipt) && RefreshCarry(seat);
+                 case ExpeditionAction.ConfirmFirst:
+                 case ExpeditionAction.ConfirmAgain:
+                     if (Party.Phase != QuayPhase.Settlement || !Party.Snapshot(seat).Arrived || Party.Snapshot(seat).Settled ||
+--- a/Assets/Campaign/Runtime/Adventure/ExpeditionView.cs
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionView.cs
+@@ -13,7 +13,7 @@
+     {
+         public QuaySnapshot Quay;
+         public RaidFrame Battle;
+-        public string Receipt, WorldId;
++        public string Receipt, WorldId, Undelivered;
+         public string[] Slots;
+         public int Deliveries;
+ 
+@@ -22,6 +22,23 @@
+                 Ticket = Quay.Ticket, Action = ExpeditionAction.Travel, Command = command }));
+ 
+         public bool RepairBridge(ExpeditionLink link) => Send(link, ExpeditionAction.RepairBridge);
++
++        public bool Recover(ExpeditionLink link, ProgressionService service, ExpeditionOwner owner, ExpeditionSession authority)
++        {
++            if (!link.Joined || link.WaitingRelease || Quay.Phase != QuayPhase.Lobby || Quay.Ticket.RoomId != link.RoomId ||
++                Quay.Ticket.Seat != link.LocalSeat || Quay.Ticket.PlayerId != link.PlayerId || owner?.PlayerId != link.PlayerId) return false;
++            var receipt = ExpeditionReceipt.Read(Undelivered);
++            if (receipt == null || receipt.Owner.Key != owner.Key) return false;
++            bool Check(ExpeditionOwner who, string ticket)
++            {
++                if (link.Host) return authority?.ConfirmsCarry(who, ticket) == true;
++                var copy = FromGuest(link);
++                return copy?.Undelivered == ticket && copy.Quay.Ticket.Equals(Quay.Ticket);
++            }
++            var result = ExpeditionSettlement.Resume(service,owner,Undelivered,Check);
++            return ExpeditionSettlement.TryConfirm(service,link.PlayerId,receipt.RunId,Undelivered,result,out _) &&
++                Send(link,ExpeditionAction.ConfirmCarry,Undelivered);
++        }
+ 
+         bool Send(ExpeditionLink link, ExpeditionAction action, string receipt = null)
+         {
+@@ -70,7 +87,7 @@
+         }
+     }
+ 
+-    internal enum ExpeditionAction { None, Travel, ConfirmFirst, ConfirmAgain, RepairBridge }
++    internal enum ExpeditionAction { None, Travel, ConfirmFirst, ConfirmAgain, RepairBridge, ConfirmCarry }
+ 
+     [Serializable]
+     internal sealed class ExpeditionRequest
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -58,6 +58,7 @@
+                 world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+                 canvas = new TownCanvas();
+                 AttachTravel();
++                ConfigureExpedition(DataFolder, combatConfig.bytes);
+                 InitWardrobe();
+                 canvas.Appearance = () => Appearance;
+                 bindings.Opened += world.Freeze;
+--- a/Assets/Campaign/Runtime/Adventure/QuayPanel.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayPanel.cs
+@@ -13,6 +13,7 @@
+             if (openingExpedition)
+             {
+                 Label(40,277,600,expedition.Status ?? "正在集结，等待对方确认。",small,74);
++                Label(40,370,805,lobbyHostIPs,small,64);
+                 if (Button(650,289,210,"取消集结")) StopExpedition();
+                 return;
+             }
+@@ -34,11 +35,22 @@
+         {
+             var client = world.Party;
+             var s = client.View;
++            if (HasCarry)
++            {
++                Panel(348,243,584,216);
++                Label(376,255,534,"上次远征已获胜 · 本席尚未确认",body,60);
++                if (Button(376,320,520,Key(InputActionId.Interact)+"  补领并确认",true)) RecoverExpedition();
++                Label(376,380,534,game.Message,small,66);
++                if (Button(376,465,520,"离队 · 稍后补领")) ReturnExpedition(ExpeditionDestination.Town);
++                return;
++            }
+             if (s.Phase == QuayPhase.Battle)
+             {
+ #if UNITY_5_3_OR_NEWER
+                 var seat = expedition.Seat;
+                 if (seat?.HudView?.Battle != null) expeditionHud.Draw(seat.HudView.Battle,keys,font,seat.Link);
++                if (seat?.Link.Reconnecting == true || keys.Profile.GetKey(InputActionId.Pause) == InputKey.None)
++                    if (Button(1022,76,218,"远征菜单")) ExpeditionAction(InputActionId.Pause);
+ #endif
+                 return;
+             }
+@@ -63,6 +75,11 @@
+             else note = s.Ready ? "等队友准备" : "请准备 · Enter";
+             Panel(18,14,1244,65);
+             Label(35,24,420,$"{s.Ticket.Seat+1:00} 席    {note}",body);
++            if (s.Phase==QuayPhase.Lobby && expedition is ExpeditionHall hall && !s.Ready)
++            {
++                Panel(18,85,660,60);
++                Label(35,94,626,hall.RoomName+"   /   "+(hall.Seat.Link.Host?"队友":"房主")+" · "+hall.PartnerName,small);
++            }
+             if (s.Phase==QuayPhase.Lobby && !s.Ready)
+             {
+                 if (Button(480,21,224,"准备",true)) client.Choose(QuayCommand.Ready);
+--- a/Assets/Campaign/Runtime/Adventure/QuayRoom.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayRoom.cs
+@@ -26,6 +26,40 @@
+         IQuayRoom expedition;
+         ExpeditionOwner expeditionOwner;
+         bool openingExpedition;
++        void ConfigureExpedition(string root,byte[] raw,string bind = "0.0.0.0") =>
++            BindExpedition(new ExpeditionHall(root,raw,config,game.Service,keys,ExpeditionAction,bind),null);
++
++        void ExpeditionAction(InputActionId action)
++        {
++            if (action == InputActionId.Pause) { controls.SetPaused(true); EnterPause(); }
++            else if (action == InputActionId.Mute) ToggleSfx();
++            else if (action == InputActionId.Interact) ConfirmExpedition();
++            else if (action == InputActionId.Retry && expedition?.Seat?.View?.Quay.Phase == QuayPhase.Results)
++                world.Party?.Choose(QuayCommand.Retry);
++        }
++
++        void ReturnExpedition(ExpeditionDestination destination)
++        {
++            void Navigate(ExpeditionDestination target)
++            {
++                StopExpedition();
++                controls.SetPaused(false);
++                if (world.LeaveQuay() && target == ExpeditionDestination.Lobby) SetAtlas(AtlasPage.Lobby);
++                Fence();
++            }
++            if (expedition?.Seat == null) Navigate(destination);
++            else expedition.Seat.Return(destination,Navigate);
++        }
++
++        bool HasCarry => expedition?.Seat?.View?.Undelivered != null;
++        void RecoverExpedition()
++        {
++            var seat = expedition?.Seat;
++            if (seat?.View == null) return;
++            bool sent = seat.View.Recover(seat.Link,game.Service,expeditionOwner,seat.Authority);
++            game.Message = sent ? "上次战果已保存，可在镇志重读。" : "未能确认，请检查存档并重试。";
++            Fence();
++        }
+         internal void BindExpedition(IQuayRoom room, ExpeditionOwner owner)
+         {
+             StopExpedition();
+@@ -49,9 +83,15 @@
+         {
+             if (!CanOfferExpedition || openingExpedition || !world.PartyEligible || world.TravelOpen ||
+                 atlas != AtlasPage.Lobby || settingsOpen || !focused || release || UnityEngine.Input.compositionString.Length != 0) return false;
++            if (expedition is ExpeditionHall lobby) { lobby.Nickname = lobbyNick; lobby.RoomName = lobbyRoom; }
+             expedition.Open(host,lobbyAddress,lobbyPort);
++            if (expedition is ExpeditionHall hall) expeditionOwner = hall.Owner;
+             openingExpedition = expedition.Active;
+-            if (openingExpedition) { LobbyBackground(true); Fence(); }
++            if (openingExpedition)
++            {
++                lobbyHostIPs = host && expedition is ExpeditionHall hosting ? hosting.AddressHint : "";
++                LobbyBackground(true); Fence();
++            }
+             return openingExpedition;
+         }
+         void StopExpedition()
+@@ -66,8 +106,13 @@
+         void PumpExpedition(float seconds)
+         {
+             if (expedition == null || !openingExpedition && world.Party == null) return;
+-            expedition.Poll(seconds,focused,settingsOpen || controls.Paused || bindings.IsOpen || openKeys);
+-            if (!expedition.Active) { StopExpedition(); return; }
++            expedition.Poll(seconds,focused,settingsOpen || controls.Paused || bindings.IsOpen || openKeys || release && MenuKeys.Held());
++            if (!expedition.Active)
++            {
++                if (world.Party != null && expedition is ExpeditionHall) ReturnExpedition(ExpeditionDestination.Lobby);
++                else StopExpedition();
++                return;
++            }
+             if (!expedition.Read(out var snap)) return;
+             if (snap.Phase == QuayPhase.Closed) { StopExpedition(); return; }
+             if (openingExpedition)
+@@ -94,6 +139,15 @@
+             if (world.Party == null || !focused || world.TravelOpen || controls.Paused || settingsOpen ||
+                 release || UnityEngine.Input.compositionString.Length != 0) return false;
+             var s = world.Party.View;
++            if (HasCarry)
++            {
++                if (UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Interact))) RecoverExpedition();
++                else if (UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Pause))) ExpeditionAction(InputActionId.Pause);
++                return true;
++            }
++            if (UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Pause)) &&
++                (expedition.Seat.Link.Reconnecting || s.Phase == QuayPhase.Settlement || s.Phase == QuayPhase.Results && s.Vote == QuayExit.None))
++            { ExpeditionAction(InputActionId.Pause); return true; }
+             if (s.Phase == QuayPhase.Battle) return false;
+             if (s.Phase == QuayPhase.Settlement)
+                 return UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Interact)) && ConfirmExpedition();
+--- a/Assets/Campaign/Runtime/Adventure/QuaySeat.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuaySeat.cs
+@@ -14,6 +14,8 @@
+         long seen = -1, seenEpoch = -1;
+         bool interrupted;
+         float nextConnect;
++
++        internal QuaySeat(ExpeditionSeat seat) { Seat = seat; }
+ 
+         internal QuaySeat(Func<bool,ExpeditionSeat> create, string bindAddress="127.0.0.1")
+         {
+--- a/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
+@@ -151,6 +151,7 @@
+             controls.SetPaused(false);
+             ReturnTown(true,true);
+         }
++        internal bool LeaveQuay() => Party == null && (!AtQuay || ReturnTown(false,false));
+         bool ReturnTown(bool spawn, bool titleOnFailure)
+         {
+             if (!Free) return false;
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -88,6 +88,11 @@
+         }
+         void PausePick(int i)
+         {
++            if (world.Party != null && i >= 3)
++            {
++                ReturnExpedition(i == 3 ? DnfPixel.Expedition.ExpeditionDestination.Lobby : DnfPixel.Expedition.ExpeditionDestination.Town);
++                return;
++            }
+             pauseRow=i;
+             if (danger)
+             {
+@@ -107,13 +112,14 @@
+             else { danger=true; pauseRow=0; }
+             Fence();
+         }
+-        int PauseCount => danger?2:game.Cleared || game.Pending ? 3 : world.CanRescue ? 5 : 4;
++        int PauseCount => world.Party != null ? 5 : danger?2:game.Cleared || game.Pending ? 3 : world.CanRescue ? 5 : 4;
+         string NavHelp => MenuKeys.Rescue(keys)?"导航未绑定 · 方向键 / Enter / Esc":$"{Key(MoveUp)} {Key(MoveDown)} 选择    {Key(Interact)} 确认    {Key(Pause)} 返回";
+         void PauseHud()
+         {
+             Panel(363,107,554,506);
+-            Label(406,128,470,danger ? (game.InRoom?(world.AtQuay?"撤回门外？":"撤回南门？"):"保存并退出？"):"旅程暂停",title);
++            Label(406,128,470,world.Party != null ? "远征菜单 · 战斗继续" : danger ? (game.InRoom?(world.AtQuay?"撤回门外？":"撤回南门？"):"保存并退出？"):"旅程暂停",title);
+             string[] items=danger ? new[]{"取消","确认"} : new[]{"继续","游戏设置",prefs.Mix.SfxMuted?"打开音效":"关闭音效",game.InRoom?(world.AtQuay?"撤回门外":"撤回南门"):"保存并退出","脱困回暮铃镇"};
++            if (world.Party != null) { items[3]="离队 · 回双人大厅"; items[4]="离队 · 回暮铃镇"; }
+             for (int i=0;i<PauseCount;i++) if (Button(406,196+i*63,468,items[i],i==pauseRow)) { PausePick(i); return; }
+             Label(406,486,472,danger && game.InRoom ? "本房未结算的收获会放弃，已保存的进度保留。" : prefs.Message,small,62);
+             Label(406,535,480,NavHelp,small);
+--- a/Assets/Campaign/Runtime/Eraser/EraserRaid.cs
++++ b/Assets/Campaign/Runtime/Eraser/EraserRaid.cs
+@@ -25,6 +25,7 @@
+         float hp;
+ 
+         bool Pair => team.Length == 2;
++        internal RaidFighter Solo => !Pair ? team[0] : throw new InvalidOperationException();
+         Cue Current => cues[step];
+         bool Fold => Current.Kind == Mechanic.Fold;
+         int Last => Current.LastTick + flankExtra + counterExtra + rescueExtra;
+--- a/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
++++ b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
+@@ -12,6 +12,9 @@
+     {
+         readonly TrialPlayer sword;
+         readonly BattleSimulation caster;
++        internal TrialPlayer Sword => sword;
++        internal BattleSimulation Caster => caster;
++        internal string PulseSignal { get; private set; }
+         readonly string job;
+         readonly float cost;
+         readonly int basicReach, breakReach;
+@@ -79,6 +82,7 @@
+             if (!Alive) return false;
+             string result = (sword != null ? sword.VisualJump > 0 : caster.IsJumping) ? "Evade" :
+                 sword?.Pulse(x, y, rules.PulseDamage) ?? caster.TrialPulse(x, y);
++            PulseSignal = result;
+             if (!Alive)
+             {
+                 caster?.SuspendSummons();
+@@ -100,6 +104,7 @@
+             bool warning, float pool)
+         {
+             Damage = 0;
++            PulseSignal = null;
+             HitAction = CombatAction.None;
+             if (!Alive) return;
+             if (messageTime > 0 && --messageTime == 0) feedback = null;
+--- a/Assets/Campaign/Runtime/Features/finale/Homecoming.cs
++++ b/Assets/Campaign/Runtime/Features/finale/Homecoming.cs
+@@ -65,6 +65,12 @@
+             storyIndex = book.Pages.Count - 1;
+             visitNote = first ? "首胜纪念已保存。以后可从暮铃镇志卷末回到这里。" : "传闻有了新进展，镇志尾页也会随之改写，无需再战。";
+             visitChoices.Add(("再战  ·  标路双钟院", StartFromSummit));
++            if (world.Party != null)
++            {
++                visitChoices.Add(("返回街上 · 继续组队", CloseVisit));
++                visitChoices.Add(("离队 · 回暮铃镇", () => { CloseVisit(); ReturnExpedition(DnfPixel.Expedition.ExpeditionDestination.Town); }));
++                return;
++            }
+             visitChoices.Add(("补遗  ·  回访四域", OpenRumorList));
+             visitChoices.Add(("换角色  ·  打开名册", () => {
+                 CloseVisit();
+--- a/Assets/Campaign/Runtime/Features/j28/ExpeditionLink.cs
++++ b/Assets/Campaign/Runtime/Features/j28/ExpeditionLink.cs
+@@ -10,7 +10,7 @@
+     {
+         public const int Hz = 120, SnapshotTicks = 6, GraceMs = 15000;
+         public const int MaxBuildBytes = 10000, MaxSnapshotBytes = 11000, MaxCommandBytes = 1024;
+-        readonly LanPeer peer = new LanPeer();
++        LanPeer peer = new LanPeer();
+         readonly string version, rules, build;
+         readonly int keyMask, tapMask;
+         readonly HashSet<string> runs = new HashSet<string>(StringComparer.Ordinal);
+@@ -68,13 +68,37 @@
+             this.tapMask = tapMask;
+         }
+ 
+-        public bool Listen(string roomId, int port = 0, string bindAddress = "127.0.0.1")
++        internal bool Adopt(LanPeer connection, string endpoint, string roomId)
++        {
++            if (opened || Closed || connection == null || !connection.Connected || connection.IsHost != Host ||
++                !Label(roomId)) return Finish("远征名册连接无效。");
++            if (Host)
++            {
++                if (!Prepare(roomId)) return false;
++                RoomId = roomId;
++                session = Guid.NewGuid().ToString("N");
++            }
++            peer.Dispose();
++            peer = connection;
++            Port = peer.Port;
++            address = endpoint;
++            opened = true;
++            return true;
++        }
++
++        bool Prepare(string roomId)
+         {
+             if (!Host || opened || Closed) return false;
+             if (!Label(roomId)) return Finish("房间号无效。");
+             if (ValidateBuild == null || Capture == null || Step == null) return Finish("远征规则尚未就绪。");
+             string reason = ValidateBuild(LocalSeat, PlayerId, build);
+             if (!string.IsNullOrEmpty(reason)) return Finish("房主构筑不可用：" + reason);
++            return true;
++        }
++
++        public bool Listen(string roomId, int port = 0, string bindAddress = "127.0.0.1")
++        {
++            if (!Prepare(roomId)) return false;
+             address = bindAddress;
+             if (!peer.Host(port, address)) return Finish(peer.Error);
+             opened = true;
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbySession.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbySession.cs
+@@ -37,7 +37,7 @@
+ 
+         // No rich text or separators in visible labels. Lengths are in UTF-16
+         // code units, matching the text fields and the other party's parser.
+-        static bool LabelValid(string value, int max)
++        internal static bool LabelValid(string value, int max)
+         {
+             if (string.IsNullOrWhiteSpace(value) || value.Length > max || value.Trim() != value) return false;
+             bool readable = false;
+--- a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using DnfPixel.Combat;
++using DnfPixel.Expedition;
+ using DnfPixel.Progression;
+ 
+ namespace M4.SoloTrial
+@@ -32,9 +33,9 @@
+         readonly CombatConfig config;
+         CombatBuild build;
+         TrialPlayer player;
+-        bool summoner;
++        EraserRaid raid;
++        internal RaidFrame Sample { get; private set; }
+         internal BattleSimulation Caster { get; private set; }
+-        int laneSign;
+         readonly Queue<string> events = new Queue<string>();
+         readonly HashSet<string> skills = new HashSet<string>();
+         readonly HashSet<string> sets = new HashSet<string>();
+@@ -64,10 +65,10 @@
+         public Mechanic Phase => Current.Kind;
+         public string Name => Current.Name;
+         public int OpensIn => Math.Max(0, Current.OpenTick - LocalTick);
+-        public int TicksLeft => Current.LastTick - LocalTick;
+-        public int NextPulseIn => Current.PulseEvery <= 0 ? 0 : Current.PulseEvery - LocalTick % Current.PulseEvery;
+-        public int TargetX => Marks == 0 ? Current.TargetX : Current.FarX;
+-        public int TargetY => rules.CenterY + laneSign * Current.DepthOffset;
++        public int TicksLeft => (Sample?.LastTick ?? Current.LastTick) - LocalTick;
++        public int NextPulseIn => Sample?.PulseIn ?? 0;
++        public int TargetX => Sample?.TargetX ?? Current.TargetX;
++        public int TargetY => Sample?.TargetY ?? rules.CenterY;
+ 
+         public TrialRoom(CombatConfig config, TrialRules rules, Cue[] cues)
+         {
+@@ -102,8 +103,7 @@
+                 !profile.claimedRewards.Contains(rules.ClearReward) || !profile.claimedRewards.Contains(rules.CloseReward))
+                 return false;
+             if (mage && (!equipped.HasUnlockedSkill("summoner_basic") || !equipped.HasUnlockedSkill("summoner_mist") ||
+-                rules.MaxMp < config.Skill("summoner_mist").mp)) return false;
+-            summoner = mage;
++                rules.MaxMp < SummonGrowth.Project(config,profile.classId).Skill("summoner_mist").mp)) return false;
+             build = equipped.Clone();
+             build.maxHp = rules.MaxHp;
+             build.maxMp = rules.MaxMp;
+@@ -111,31 +111,31 @@
+             build.damageReductionPercent = rules.Defense;
+             skills.UnionWith(profile.unlockedSkills);
+             sets.UnionWith(qualifiedSets);
+-            laneSign = DeterministicRng.Range(ref seed, 2) == 0 ? 1 : -1;
++            raid = new EraserRaid(config, seed, new[] { profile.classId }, new[] { build });
+             Start();
+             return true;
+         }
+ 
++        void Sync()
++        {
++            Sample = raid.Snapshot();
++            State = Sample.State; Failure = Sample.Failure;
++            Step = Sample.Step; Elapsed = Sample.Elapsed; LocalTick = Sample.LocalTick;
++            BossHp = Sample.BossHp; Marks = Sample.Marks;
++        }
++
+         void Start()
+         {
+-            if (summoner)
+-            {
+-                Caster = new BattleSimulation(config, false, build);
+-                SummonGear.Attach(Caster);
+-                Caster.StartTrialCaster(rules);
+-            }
+-            else player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY);
+-            State = TrialState.Fighting;
+-            Failure = null;
+-            Step = LocalTick = Elapsed = Marks = 0;
+-            BossHp = rules.BossHp;
++            Caster = raid.Solo.Caster;
++            player = raid.Solo.Sword;
++            Sync();
+             events.Clear();
+             Emit("Cue:" + Name);
+         }
+ 
+         public bool Retry()
+         {
+-            if (State != TrialState.Failed) return false;
++            if (State != TrialState.Failed || !raid.Retry()) return false;
+             Start();
+             return true;
+         }
+@@ -145,7 +145,7 @@
+             State = TrialState.Town;
+             Caster?.EndTrialCaster();
+             Caster = null;
+-            summoner = false;
++            raid = null; Sample = null;
+             player = null;
+             build = null;
+             skills.Clear();
+@@ -158,80 +158,22 @@
+ 
+         void Emit(string detail) => events.Enqueue(Elapsed + ":" + detail);
+ 
+-        void Fail(string reason)
+-        {
+-            State = TrialState.Failed;
+-            Caster?.EndTrialCaster();
+-            Failure = reason;
+-            Emit("Failed:" + reason);
+-        }
+-
++        // This adapter preserves the campaign signal format and ending transaction.
++        // The one-seat and two-seat encounters advance exactly the same rules.
+         public void Tick(CombatCommand input)
+         {
+             if (State != TrialState.Fighting) return;
+-            Elapsed++;
+-            LocalTick++;
+-            if (LocalTick == Current.OpenTick) Emit("Open:" + Name);
+-            int before = Step;
+-            if (Caster == null) player.Tick(input, Hit);
+-            else
+-            {
+-                float damage = Caster.TickTrialCaster(input, Phase, TargetX, TargetY, OpensIn == 0, BossHp);
+-                if (damage > 0) Resolve(damage);
+-            }
+-            // Resolve the last legal hit before pulses and expiry; never advance a new phase twice.
+-            if (State != TrialState.Fighting) return;
+-            if (Step != before)
+-            {
+-                if (Phase == Mechanic.Drain)
+-                {
+-                    if (Caster == null) player.Drain();
+-                    else Caster.DrainTrialCaster();
+-                }
+-                Emit("Cue:" + Name);
+-                return;
+-            }
+-            if (Current.PulseEvery > 0 && LocalTick % Current.PulseEvery == 0)
+-            {
+-                Emit(Caster == null ? player.Pulse(TargetX, TargetY, rules.PulseDamage) :
+-                    Caster.TrialPulse(TargetX, TargetY));
+-                if (Hp <= 0) { Fail("Defeated"); return; }
+-            }
+-            if (TicksLeft == 0) Fail("Expired:" + Phase);
+-        }
+-
+-        bool Hit(SkillEvent hit, float damage)
+-        {
+-            if (LocalTick < Current.OpenTick || Math.Abs(Y - TargetY) > 32 ||
+-                Math.Abs(X + player.Facing * hit.offset[0] - TargetX) > hit.size[0] * .5f + rules.TargetRadius)
+-                return false;
+-            return Resolve(damage);
+-        }
+-
+-        bool Resolve(float damage)
+-        {
+-            if (Phase == Mechanic.Core)
+-            {
+-                BossHp = Math.Max(0, BossHp - damage);
+-                if (BossHp == 0) { State = TrialState.Cleared; Caster?.EndTrialCaster(); Emit("Victory:" + rules.Node); }
+-                return true;
+-            }
+-            if (Phase == Mechanic.Drain)
+-            {
+-                if (Action != CombatAction.Break) return true; // conductor: real basic hit, no boss damage
+-                BossHp = Math.Max(1, BossHp - damage);
+-                Emit("Interrupt");
+-            }
+-            else
+-            {
+-                if (Action != CombatAction.BasicAttack && Action != CombatAction.Chase) return false;
+-                Marks++;
+-                Emit(Phase + ":" + Marks + ":" + Action);
+-                if (Marks < 2) return true;
+-            }
+-            Marks = LocalTick = 0;
+-            Step++;
+-            return true;
++            var previous = Sample;
++            raid.Step(new RaidPress(input));
++            Sync();
++            if (previous.LocalTick + 1 == previous.OpenTick) Emit("Open:" + previous.Name);
++            foreach (var e in Sample.Events)
++                if (e.Kind == RaidCreditKind.Interrupt) Emit("Interrupt");
++            if (raid.Solo.PulseSignal != null) Emit(raid.Solo.PulseSignal);
++            if (previous.Marks < Marks) Emit(Phase + ":" + Marks + ":" + Action);
++            if (previous.Step != Step) Emit("Cue:" + Name);
++            if (State == TrialState.Failed) Emit("Failed:" + Failure);
++            if (State == TrialState.Cleared) Emit("Victory:" + rules.Node);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+@@ -1,6 +1,7 @@
+ using System;
+ using System.Collections.Generic;
+ using DnfPixel.Combat;
++using DnfPixel.Expedition;
+ using DnfPixel.Progression;
+ using DnfPixel.World;
+ 
+@@ -15,6 +16,8 @@
+         private readonly ChapterRoute route;
+         private readonly TrialRules rules;
+         private readonly TrialRoom room;
++        private readonly CombatConfig common;
++        internal RaidFrame Sample => Active ? room.Sample : null;
+         private ChapterStep visit;
+         private GameProfile entry;
+         private string[] skills;
+@@ -48,14 +51,15 @@
+         public TrialDecision Ending => State == TrialState.Cleared ? TrialDecision.PendingReview : TrialDecision.Unavailable;
+ 
+         public TrialGate(ProgressionService service, ChapterRoute route, CombatConfig config,
+-            TrialRules rules, Cue[] cues)
++            TrialRules rules, Cue[] cues, CombatConfig common = null)
+         {
+             this.service = service ?? throw new ArgumentNullException(nameof(service));
+             this.route = route ?? throw new ArgumentNullException(nameof(route));
+             this.rules = rules ?? throw new ArgumentNullException(nameof(rules));
+             if (config != service.Catalog.Config || route.TrialProgression != service)
+                 throw new ArgumentException("Trial route and build must belong to the same profile and catalog");
+-            room = new TrialRoom(config, rules, cues);
++            this.common = common;
++            room = new TrialRoom(common ?? config, rules, cues);
+         }
+ 
+         public ItemInstance EquippedItem(string slot)
+@@ -80,6 +84,15 @@
+                 service.Catalog.ValidateProgress(source);
+                 snapshot = source.Clone();
+                 build = new CombatBuildFactory(service.Catalog).Create(snapshot);
++                if (common != null)
++                {
++                    // Check the same two snapshots as the party. The route owns the lasting
++                    // adventure guard; release the provisional one before entering the route.
++                    using var admission = new RaidBuildLock(new ProgressionCatalog(common), ExpeditionHall.Version, "solo");
++                    if (!admission.TryEnter(0,"solo",ExpeditionHall.Version,source,out _,out _) ||
++                        !admission.TryFreeze(Guid.NewGuid().ToString("N"),1,0,service,out var temporary,out var roster,out _)) return false;
++                    using (temporary) build = roster[0].Build;
++                }
+             }
+             catch (ArgumentException) { return false; }
+ 

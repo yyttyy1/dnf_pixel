@@ -1,0 +1,1395 @@
+diff --git a/Assets/Campaign/Runtime/Eraser/EraserRaid.cs b/Assets/Campaign/Runtime/Eraser/EraserRaid.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/EraserRaid.cs
+@@ -0,0 +1,316 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using DnfPixel.Adventure;
++using DnfPixel.Combat;
++using DnfPixel.Progression;
++using M4.SoloTrial;
++
++namespace DnfPixel.Expedition
++{
++    // Host-owned encounter only. Admission, run identity, persistence and awards belong to the caller.
++    public sealed class EraserRaid
++    {
++        readonly CombatConfig config;
++        readonly TrialRules rules = CampaignTables.Rules.Single();
++        readonly Cue[] cues = CampaignTables.Cues;
++        readonly string[] jobs;
++        readonly CombatBuild[] builds;
++        readonly RaidFighter[] team;
++        readonly List<RaidCredit> events = new List<RaidCredit>(6);
++        readonly int laneSign;
++        TrialState state;
++        string failure;
++        int step, local, elapsed, marks, hold, nextPulse, laneY, locked, flankExtra, counterExtra, rescueExtra;
++        float hp;
++
++        bool Pair => team.Length == 2;
++        Cue Current => cues[step];
++        bool Fold => Current.Kind == Mechanic.Fold;
++        int Last => Current.LastTick + flankExtra + counterExtra + rescueExtra;
++        int TargetY => rules.CenterY + laneSign * Current.DepthOffset;
++        int TargetX => Fold && !Pair && marks == 1 ? Current.FarX : Current.TargetX;
++        int PadX(int i) => i == 0 ? TargetX : Current.FarX;
++        int Period => Current.PulseEvery > 0 ? Current.PulseEvery :
++            Fold || Current.Kind == Mechanic.Core ? BellRaid.BeamPeriod : 0;
++        int Warning => Math.Min(BellRaid.Warning, Period * 2 / 3);
++        float Pool => rules.BossHp * team.Length;
++        bool Lit(int i) => Fold && team[i].Grounded && Math.Abs(team[i].X - PadX(i)) <= 50 && Math.Abs(team[i].Y - TargetY) <= 28;
++        bool InRange(RaidFighter p) => p.Grounded && Math.Abs(p.X - TargetX) <= 132 && Math.Abs(p.Y - TargetY) <= 52;
++        bool Flank => Pair && Current.Kind == Mechanic.Core && InRange(team[0]) && InRange(team[1]) &&
++            (team[0].X - TargetX) * (team[1].X - TargetX) < 0;
++
++        public EraserRaid(CombatConfig config, ulong seed, string[] jobs, CombatBuild[] builds)
++        {
++            if (config == null || jobs == null || builds == null || jobs.Length < 1 || jobs.Length > 2 || jobs.Length != builds.Length)
++                throw new ArgumentException("远征需要一或两席已锁定的构筑");
++            this.config = config;
++            this.jobs = (string[])jobs.Clone();
++            this.builds = new CombatBuild[jobs.Length];
++            team = new RaidFighter[jobs.Length];
++            // Reuse the campaign's validation of phase order, cue windows and arena bounds.
++            _ = new TrialRoom(config, rules, cues);
++            for (int i = 0; i < jobs.Length; i++)
++            {
++                var b = builds[i]?.Clone();
++                bool mage = CharacterClassCatalog.Require(jobs[i]) == CharacterClassCatalog.Summoner;
++                if (b == null || b.maxHp != rules.MaxHp || b.maxMp != rules.MaxMp || b.attackScale != rules.AttackScale ||
++                    b.damageReductionPercent != rules.Defense || !b.HasUnlockedSkill(mage ? "summoner_basic" : "swordsman_basic_attack") ||
++                    !b.HasUnlockedSkill(mage ? "summoner_mist" : "swordsman_break"))
++                    throw new ArgumentException("远征构筑尚未同步或缺少本人招式");
++                this.builds[i] = b;
++            }
++            laneSign = DeterministicRng.Range(ref seed, 2) == 0 ? 1 : -1;
++            Start();
++        }
++
++        void Start()
++        {
++            events.Clear();
++            for (int i = 0; i < team.Length; i++) team[i] = new RaidFighter(config, rules, jobs[i], builds[i]);
++            failure = null;
++            state = TrialState.Fighting;
++            hp = Pool;
++            elapsed = 0;
++            Begin(0);
++        }
++
++        void Begin(int index)
++        {
++            step = index;
++            local = hold = marks = flankExtra = counterExtra = rescueExtra = 0;
++            nextPulse = Period;
++            laneY = TargetY;
++            locked = -1;
++            foreach (var p in team)
++            {
++                p.Marked = false;
++                if (Current.Kind == Mechanic.Drain) p.Drain();
++            }
++        }
++
++        public bool Retry()
++        {
++            if (state != TrialState.Failed) return false;
++            Start();
++            return true;
++        }
++
++        public void ClearSeat(int seat)
++        {
++            if (seat < 0 || seat >= team.Length) throw new ArgumentOutOfRangeException(nameof(seat));
++            if (state != TrialState.Fighting) return;
++            team[seat].ClearInput();
++            if (Pair) team[1-seat].Rescue = 0;
++        }
++
++        void Finish(string reason)
++        {
++            failure = reason;
++            state = reason == null ? TrialState.Cleared : TrialState.Failed;
++            foreach (var p in team) p.End();
++        }
++
++        void Credit(RaidFighter p, RaidCreditKind kind, float amount = 1, int? source = null)
++        {
++            events.Add(new RaidCredit { Seat = p == team[0] ? 0 : 1, Step = source ?? step, Kind = kind, Amount = amount });
++            switch (kind)
++            {
++                case RaidCreditKind.Beat: p.Beats++; break;
++                case RaidCreditKind.Interrupt: p.Interrupts++; break;
++                case RaidCreditKind.Swap: p.Swaps++; break;
++                case RaidCreditKind.Save: p.Saves++; break;
++                case RaidCreditKind.Block: p.Blocks++; break;
++                case RaidCreditKind.Flank: p.Flanks++; break;
++                case RaidCreditKind.CoreDamage: p.CoreDamage += amount; break;
++            }
++        }
++
++        // Tick once per host clock, never again after the terminal frame. A disconnect cannot
++        // silently turn a two-person relay into a solo room or transfer somebody's mark.
++        public void Step(RaidPress a, RaidPress b = default)
++        {
++            if (state != TrialState.Fighting) return;
++            events.Clear();
++            local++;
++            elapsed++;
++            bool open = local >= Current.OpenTick;
++            bool attack = nextPulse > 0 && nextPulse <= Last;
++            if (attack && local == nextPulse - Warning)
++            {
++                int aim = (nextPulse / Period - 1) % team.Length;
++                locked = team[aim].Alive ? aim : 1 - aim;
++                laneY = (int)Math.Round(team[locked].Y);
++            }
++            // One snapshot of the target per tick: the second command cannot hit the next phase.
++            int prior = step;
++            for (int i = 0; i < team.Length; i++)
++            {
++                var press = i == 0 ? a : b;
++                var c = press.Combat;
++                if (Pair && press.InteractHeld && CanHelp(i))
++                {
++                    team[i].ClearInput();
++                    c = default; // rescue takes priority over a ward when in reach
++                }
++                team[i].Tick(c, Current.Kind, PadX(i), TargetY, open, !Fold || Lit(i),
++                    Current.Kind == Mechanic.Core && locked >= 0, hp);
++            }
++            if (open)
++            {
++                switch (Current.Kind)
++                {
++                    case Mechanic.Beat: Beat(); break;
++                    case Mechanic.Drain: Drain(); break;
++                    case Mechanic.Fold: FoldBells(); break;
++                    case Mechanic.Core: Core(); break;
++                }
++            }
++            if (state != TrialState.Fighting) return;
++            if (prior != step)
++            {
++                if (Pair) Rescue(a, b, prior);
++                return;
++            }
++            if (attack && local == nextPulse)
++            {
++                if (locked >= 0) foreach (var p in team)
++                    if (p.Pulse(TargetX, laneY)) Credit(p, RaidCreditKind.Block);
++                locked = -1;
++                nextPulse += Period;
++                if (!team[0].Alive && (!Pair || !team[1].Alive)) { Finish("Defeated"); return; }
++                if (Pair && Fold && (!team[0].Alive || !team[1].Alive))
++                {
++                    hold = 0;
++                    CountMarks();
++                    // A late knockdown otherwise leaves fewer ticks than revive + charge alone.
++                    // Allow one rescue and a walk back across the bells, with no repeat farming.
++                    rescueExtra = BellRaid.Revive + BellRaid.Charge + BellRaid.Hz;
++                }
++            }
++            if (Pair) Rescue(a, b, prior);
++            // Check after damage, interruptions, extensions and final legal hits.
++            if (local >= Last) Finish("Expired:" + Current.Kind);
++        }
++
++        static bool MarkHit(RaidFighter p) => p.Damage > 0 &&
++            (p.HitAction == CombatAction.BasicAttack || p.HitAction == CombatAction.Chase);
++
++        void Beat()
++        {
++            foreach (var p in team)
++            {
++                if (!MarkHit(p)) continue;
++                Credit(p, RaidCreditKind.Beat);
++                p.Say("本人留印");
++                if (++marks == 2) { Begin(step + 1); return; }
++            }
++        }
++
++        void Drain()
++        {
++            foreach (var p in team)
++            {
++                if (p.Damage <= 0 || p.HitAction != CombatAction.Break) continue;
++                hp = Math.Max(1, hp - p.Damage);
++                Credit(p, RaidCreditKind.Interrupt);
++                p.Say("打断");
++                Begin(step + 1);
++                return; // one shared conductor, even on simultaneous breaks
++            }
++        }
++
++        void CountMarks() => marks = (team[0].Marked ? 1 : 0) + (team[1].Marked ? 1 : 0);
++
++        void FoldBells()
++        {
++            if (!Pair)
++            {
++                var p = team[0];
++                if (!Lit(0) || !MarkHit(p)) return;
++                p.Say("本人留印");
++                if (++marks == 2) { Credit(p, RaidCreditKind.Swap); Begin(step + 1); }
++                return;
++            }
++            for (int i = 0; i < team.Length; i++)
++            {
++                var p = team[i];
++                if (p.Marked || !Lit(i) || !MarkHit(p)) continue;
++                p.Marked = true;
++                p.Say("本人留印");
++            }
++            CountMarks();
++            // A personal mark survives a dodge; occupancy and its hold do not.
++            hold = marks == 2 && Lit(0) && Lit(1) ? hold + 1 : 0;
++            if (hold < BellRaid.Charge) return;
++            foreach (var p in team) Credit(p, RaidCreditKind.Swap);
++            Begin(step + 1);
++        }
++
++        bool CanHelp(int i)
++        {
++            var p = team[i];
++            var ally = team[1-i];
++            return !ally.Alive && p.Free && Math.Abs(p.X - ally.X) <= 66 && Math.Abs(p.Y - ally.Y) <= 40;
++        }
++
++        void Rescue(RaidPress a, RaidPress b, int sourceStep)
++        {
++            if (team[0].Alive && team[1].Alive) return;
++            int i = team[0].Alive ? 0 : 1;
++            var target = team[1-i];
++            target.Rescue = (i == 0 ? a : b).InteractHeld && CanHelp(i) ? target.Rescue + 1 : 0;
++            if (target.Rescue < BellRaid.Revive) return;
++            target.Revive();
++            Credit(team[i], RaidCreditKind.Save, source: sourceStep);
++            team[i].Say("救起");
++        }
++
++        void Core()
++        {
++            // Extension requires a pair of actual opposite-side hits, never just an idle body.
++            // Pair each hit at most once. A single warning can similarly be stopped only once.
++            bool flank = Flank;
++            foreach (var p in team)
++            {
++                if (!flank) p.FlankTick = -1000;
++                if (p.Damage <= 0) continue;
++                if (flank) p.FlankTick = local;
++                if (locked >= 0 && p.HitAction == CombatAction.Break)
++                {
++                    locked = -1;
++                    nextPulse += Period;
++                    counterExtra = Math.Min(BellRaid.Hz * 2, counterExtra + BellRaid.Hz);
++                    Credit(p, RaidCreditKind.Interrupt);
++                    p.Say("打断");
++                }
++            }
++            if (flank && local - team[0].FlankTick <= 72 && local - team[1].FlankTick <= 72)
++            {
++                flankExtra = Math.Min(180, flankExtra + 60);
++                foreach (var p in team) { p.FlankTick = -1000; Credit(p, RaidCreditKind.Flank); p.Say("夹击"); }
++            }
++            float raw = team[0].Damage + (Pair ? team[1].Damage : 0);
++            if (!(raw > 0)) return;
++            // Share an overkill proportionally so the host cannot steal a simultaneous finish.
++            float removed = Math.Min(hp, raw);
++            foreach (var p in team) if (p.Damage > 0) Credit(p, RaidCreditKind.CoreDamage, removed * p.Damage / raw);
++            hp -= removed;
++            if (hp <= 0) Finish(null);
++        }
++
++        public RaidFrame Snapshot()
++        {
++            var seats = new RaidSeat[team.Length];
++            for (int i = 0; i < team.Length; i++) seats[i] = team[i].Read(Fold ? PadX(i) : 0, Fold ? TargetY : 0, Lit(i));
++            return new RaidFrame {
++                State = state, Failure = failure, Step = step, Name = Current.Name, LocalTick = local, Elapsed = elapsed,
++                OpenTick = Current.OpenTick, LastTick = Last, ExtraTicks = Last - Current.LastTick, Marks = marks,
++                TargetX = TargetX, TargetY = TargetY, BossHp = hp, MaxBossHp = Pool,
++                PulseIn = nextPulse > 0 && nextPulse <= Last ? nextPulse - local : 0,
++                LaneY = laneY, LockedSeat = locked, Hold = hold, HoldRequired = Pair && Fold ? BellRaid.Charge : 0,
++                RescueRequired = BellRaid.Revive, Flank = Flank, Seats = seats, Events = events.ToArray()
++            };
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/EraserRaid.cs.meta b/Assets/Campaign/Runtime/Eraser/EraserRaid.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/EraserRaid.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 50c7ba0c44ba5f16f60bd1b14347a65a
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidFighter.cs b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
+@@ -0,0 +1,147 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using DnfPixel.Combat;
++using DnfPixel.Progression;
++using M4.SoloTrial;
++
++namespace DnfPixel.Expedition
++{
++    // One actual M4 player per seat. A trial has no chapter enemies, XP, equipped F/G/H or AI.
++    internal sealed class RaidFighter
++    {
++        readonly TrialPlayer sword;
++        readonly BattleSimulation caster;
++        readonly string job;
++        readonly float cost;
++        readonly int basicReach, breakReach;
++        readonly TrialRules rules;
++        int messageTime;
++        string feedback;
++
++        internal float X => sword?.X ?? caster.X;
++        internal float Y => sword?.Y ?? caster.Y;
++        internal float Hp => sword?.Hp ?? caster.Hp;
++        internal bool Alive => Hp > 0;
++        internal bool Airborne => sword != null ? sword.VisualJump > 0 : caster.IsJumping || caster.Summon.Blink > 0;
++        internal bool Grounded => Alive && !Airborne;
++        internal bool Free => Grounded && (sword != null ? sword.Action == CombatAction.None && sword.VisualHurt <= 0 :
++            caster.HurtMs <= 0 && caster.Summon.Cast == 0);
++        internal CombatAction HitAction { get; private set; }
++        internal float Damage { get; private set; }
++        internal int Beats, Interrupts, Swaps, Saves, Blocks, Flanks, Rescue;
++        internal int FlankTick = -1000;
++        internal float CoreDamage;
++        internal bool Marked;
++
++        internal RaidFighter(CombatConfig config, TrialRules rules, string job, CombatBuild build)
++        {
++            this.rules = rules;
++            this.job = job;
++            if (job == CharacterClassCatalog.Summoner)
++            {
++                var data = SummonGrowth.Project(config, job);
++                caster = new BattleSimulation(data, false, build);
++                SummonGear.Attach(caster);
++                caster.StartTrialCaster(rules);
++                cost = caster.TrialInterceptCost;
++                // Same owner ranges as HandStrike and SelectTarget(owl), including conductor radius.
++                basicReach = 128 + rules.TargetRadius;
++                breakReach = 700 + rules.TargetRadius;
++                return;
++            }
++            var learned = new HashSet<string>(config.skills.Where(s => build.HasUnlockedSkill(s.id)).Select(s => s.id));
++            sword = new TrialPlayer(config, build, learned, rules.SpawnX, rules.CenterY);
++            cost = config.Skill("swordsman_break").mp;
++            int Reach(string id) => rules.TargetRadius + (int)config.Skill(id).segments
++                .SelectMany(seg => seg.events ?? Array.Empty<SkillEvent>()).Where(e => e.active && e.type == "hitbox")
++                .Max(e => e.offset[0] + e.size[0] * .5f);
++            basicReach = Reach("swordsman_basic_attack");
++            breakReach = Reach("swordsman_break");
++        }
++
++        internal void Say(string text) { feedback = text; messageTime = 72; }
++        internal void Drain()
++        {
++            if (sword != null) sword.Drain(); else caster.DrainTrialCaster();
++        }
++        internal void ClearInput() => caster?.Summon.CancelHolds();
++        internal void End() => caster?.EndTrialCaster();
++        internal void Revive()
++        {
++            if (sword != null) sword.RescueInTrial(60); else caster.RescueTrialCaster(60);
++            Rescue = 0;
++            Say("获救");
++        }
++
++        internal bool Pulse(int x, int y)
++        {
++            if (!Alive) return false;
++            string result = (sword != null ? sword.VisualJump > 0 : caster.IsJumping) ? "Evade" :
++                sword?.Pulse(x, y, rules.PulseDamage) ?? caster.TrialPulse(x, y);
++            if (!Alive)
++            {
++                caster?.SuspendSummons();
++                Marked = false;
++                FlankTick = -1000;
++                Say("倒下");
++            }
++            else if (result == "Block" || result == "PerfectBlock")
++            {
++                Say(result == "Block" ? "格挡" : "精挡");
++                return true;
++            }
++            else Say(result == "Hurt" ? "受击" : "脱线");
++            return false;
++        }
++
++        // Both players resolve against the same phase and pre-hit pool. No client-provided hits.
++        internal void Tick(CombatCommand c, Mechanic phase, int x, int y, bool open, bool occupied,
++            bool warning, float pool)
++        {
++            Damage = 0;
++            HitAction = CombatAction.None;
++            if (!Alive) return;
++            if (messageTime > 0 && --messageTime == 0) feedback = null;
++            string Miss() => !open ? "未开窗" : !occupied ? "换到本人钟" :
++                Math.Abs(Y - y) > 32 ? "未对线" : "背向或太远";
++            if (caster != null)
++            {
++                bool attempted = c.BasicAttack || c.Break;
++                bool dry = c.Break && (caster.Mp < cost || caster.Summon.OwlCooldown > 0);
++                Damage = caster.TickTrialCaster(c, phase, x, y, open && occupied, pool, warning);
++                HitAction = caster.TrialAction;
++                if (attempted && Damage <= 0 && !dry && (!open || !occupied || Math.Abs(Y-y) > 32 ||
++                    (x - X) * caster.Facing < -rules.TargetRadius || Math.Abs(x-X) > (c.Break ? breakReach : basicReach)))
++                    Say(Miss());
++                return;
++            }
++            sword.Tick(c, (hit, damage) => {
++                if (!open || !occupied || Math.Abs(Y - y) > 32 ||
++                    Math.Abs(X + sword.Facing * hit.offset[0] - x) > hit.size[0] * .5f + rules.TargetRadius)
++                { Say(Miss()); return false; }
++                if ((phase == Mechanic.Beat || phase == Mechanic.Fold) &&
++                    sword.Action != CombatAction.BasicAttack && sword.Action != CombatAction.Chase) return false;
++                HitAction = sword.Action;
++                Damage += damage;
++                return true;
++            });
++        }
++
++        internal RaidSeat Read(int padX, int padY, bool lit)
++        {
++            var pact = caster?.Summon;
++            return new RaidSeat {
++                Job = job, X = X, Y = Y, Hp = Hp, Mp = sword?.Mp ?? caster.Mp,
++                MaxHp = rules.MaxHp, MaxMp = rules.MaxMp, InterruptCost = cost,
++                Facing = sword?.Facing ?? caster.Facing, BasicReach = basicReach, InterruptReach = breakReach,
++                InterruptCooldown = pact?.OwlCooldown ?? (int)Math.Ceiling(sword.TrialBreakCooldown / CombatFrameClock.TickMs),
++                Bond = pact?.Bond ?? 0, FoxLife = pact?.Life(0) ?? 0,
++                OwlLife = pact?.Life(1) ?? 0, StoneLife = pact?.Life(2) ?? 0,
++                PadX = padX, PadY = padY, Lit = lit, Marked = Marked, Airborne = Airborne,
++                Beats = Beats, Interrupts = Interrupts, Swaps = Swaps, Saves = Saves,
++                Blocks = Blocks, Flanks = Flanks, Rescue = Rescue, CoreDamage = CoreDamage, Feedback = feedback
++            };
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidFighter.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 4727b7e6004370479f0a48860a2b182b
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidFrame.cs b/Assets/Campaign/Runtime/Eraser/RaidFrame.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidFrame.cs
+@@ -0,0 +1,59 @@
++using System;
++using DnfPixel.Combat;
++using M4.SoloTrial;
++
++namespace DnfPixel.Expedition
++{
++    public enum RaidCreditKind { Beat, Interrupt, Swap, Save, Block, Flank, CoreDamage }
++
++    // Only the host emits these. Step is the source phase, including a hit on its last tick.
++    // For sparse snapshots retain seat totals; never infer awards by replaying this array.
++    [Serializable]
++    public struct RaidCredit
++    {
++        public int Seat, Step;
++        public RaidCreditKind Kind;
++        public float Amount;
++    }
++
++    // Only player intent crosses into the host. Ward = Interact down; InteractHeld = rescue.
++    public readonly struct RaidPress
++    {
++        public readonly CombatCommand Combat;
++        public readonly bool InteractHeld;
++        public RaidPress(CombatCommand combat, bool interactHeld = false)
++        { Combat = combat; InteractHeld = interactHeld; }
++    }
++
++    // Detached host snapshot. All times are 120 Hz ticks; positions are battle foot coordinates
++    // (1194 x 672, positive Y down), not UI pixels. Seat indices and Step are zero based.
++    [Serializable]
++    public sealed class RaidFrame
++    {
++        public TrialState State;                 // Fighting, Failed or Cleared
++        public string Name, Failure;             // null unless Failed: Defeated or Expired:Beat/Drain/Fold/Core
++        public int Step, Elapsed, LocalTick, OpenTick, LastTick, Marks; // inclusive window; Marks 0..2
++        public int TargetX, TargetY;             // boss / solo current mirror; duo mirror = each Seat.PadX/Y
++        public float BossHp, MaxBossHp;
++        public int PulseIn, LaneY, LockedSeat;   // PulseIn 0 = none; LockedSeat -1 = not locked yet
++        public int Hold, HoldRequired, RescueRequired; // continuous, resets on interruption
++        public int ExtraTicks;                   // already included in LastTick (rescue grace or core)
++        public bool Flank;                       // both alive, within range and on opposite sides
++        public RaidSeat[] Seats;                 // never null, 1 or 2; roster order, independent of host
++        public RaidCredit[] Events;              // detached credits on this exact Elapsed tick
++    }
++
++    [Serializable]
++    public sealed class RaidSeat
++    {
++        public string Job, Feedback;             // swordsman / summoner; transient cue, null if none
++        public float X, Y, Hp, Mp, MaxHp, MaxMp, InterruptCost;
++        public int Facing, InterruptCooldown, Bond, FoxLife, OwlLife, StoneLife;
++        public int BasicReach, InterruptReach;   // forward limits including target radius, |dy| <= 32
++        public int PadX, PadY;                    // Fold only; duo assigned pad ±50 X, ±28 Y
++        public bool Lit, Marked, Airborne;        // grounded occupancy / personal mark / airborne
++        public int Rescue;                       // progress on fallen seat (Hp == 0), ally holds Interact ±66/40
++        public int Beats, Interrupts, Swaps, Saves, Blocks, Flanks;
++        public float CoreDamage;                 // actual HP removed in 留痕 only, capped at remaining HP
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidFrame.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidFrame.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidFrame.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 46af2b9c118efe2d9c6e7d88f197e7eb
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHud.cs b/Assets/Campaign/Runtime/Eraser/RaidHud.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHud.cs
+@@ -0,0 +1,116 @@
++using System;
++using System.Globalization;
++
++namespace DnfPixel.Expedition
++{
++    // Match the trial camera: contain the complete 1194 × 672 field, including both depth exits.
++    // Screen coordinates are snapped once, using shared edges rather than accumulated widths.
++    public static partial class RaidHud
++    {
++        const int W = 1194, H = 672;
++        const uint Ink = 0x111329ff, Panel = 0x202238fa, Bevel = 0x55506bff, White = 0xfff3daff,
++            Gold = 0xffcf78ff, Cyan = 0x87eafaff, Mint = 0x8af0b7ff, Red = 0xff847fff, Dim = 0xc4bfd7ff;
++        static readonly string[] Stages = Array.ConvertAll(Adventure.CampaignTables.Cues, cue => cue.Name);
++
++        public static void Render(RaidHudFrame frame, int width, int height, RaidHudCanvas canvas)
++        {
++            if (canvas == null) throw new ArgumentNullException(nameof(canvas));
++            canvas.Commands.Clear();
++            if (width <= 0 || height <= 0) return;
++            if (frame == null || frame.Keys == null || frame.Seats == null || frame.Step < 0 || frame.Step >= Stages.Length ||
++                frame.Seats.Length > 2 || frame.Seat < 0 || frame.Seat >= frame.Seats.Length)
++                throw new ArgumentException("Missing raid frame / seat / key labels");
++            var p = new Painter(canvas, width, height, frame);
++            p.Draw();
++        }
++
++        static string Count(float n) => n.ToString("0.#", CultureInfo.InvariantCulture);
++        // Keep the final playable tick visible and positive (1/120 s -> 0.01).
++        static string Time(int ticks) => ((Math.Max(0, ticks) * 100L + 119) / 120 / 100m)
++            .ToString("0.00", CultureInfo.InvariantCulture) + "秒";
++
++        sealed partial class Painter
++        {
++            readonly RaidHudCanvas canvas;
++            readonly RaidHudFrame f;
++            readonly RaidHudMember me, mate;
++            readonly RaidHudKeys key;
++            readonly double scale, left, top;
++            readonly int width, height;
++            bool Fold => f.Step == 3 || f.Step == 4;
++            bool Locked => f.LockedSeat >= 0 && f.PulseIn > 0;
++            bool Open => f.LocalTick >= f.OpenTick;
++            bool Live => f.State == RaidHudOutcome.Fighting;
++            bool Connected => f.Link == RaidHudLink.Offline || f.Link == RaidHudLink.Online;
++            bool HostPlaying => f.IsHost && f.Link == RaidHudLink.Reconnecting && Live;
++            // On small portrait windows borrow the letterbox space for controls, not camera zoom.
++            bool Tall => width<640 && top>=scale*235;
++            RaidHudMember Fallen => me.Down ? me : mate != null && mate.Down ? mate : null;
++
++            internal Painter(RaidHudCanvas sink, int width, int height, RaidHudFrame frame)
++            {
++                canvas = sink; f = frame; me = f.Player; mate = f.Mate; key = f.Keys;
++                this.width = width; this.height = height;
++                scale = Math.Min(width / (double)W, height / (double)H);
++                left = (width - W * scale) * .5;
++                top = (height - H * scale) * .5;
++            }
++
++            RaidHudCommand Box(int x, int y, int w, int h, uint color)
++            {
++                int x1 = (int)Math.Round(left + x * scale), y1 = (int)Math.Round(top + y * scale);
++                return new RaidHudCommand { X = x1, Y = y1, Color = color,
++                    Width = Math.Max(1, (int)Math.Round(left + (x+w) * scale) - x1),
++                    Height = Math.Max(1, (int)Math.Round(top + (y+h) * scale) - y1) };
++            }
++
++            void Block(int x, int y, int w, int h, uint tint)
++            {
++                if (w > 0 && h > 0) canvas.Commands.Add(Box(x,y,w,h,tint));
++            }
++
++            void Label(int x, int y, int w, int h, string s, uint color, int size = 21, bool bold = false)
++            {
++                if (string.IsNullOrEmpty(s)) return;
++                var c = Box(x,y,w,h,color);
++                c.Kind = RaidHudKind.Text; c.Value = s; c.Bold = bold;
++                c.Size = Math.Max(1, (int)Math.Round(size * scale));
++                canvas.Commands.Add(c);
++            }
++
++            void Sprite(string path, int x, int y, int w, int h, int sw, int sh, int col = 0, int row = 0,
++                uint tint = 0xffffffff, bool flip = false)
++            {
++                var c = Box(x,y,w,h,tint);
++                c.Kind = RaidHudKind.Sprite; c.Value = path; c.Flip = flip;
++                c.SourceX = col * sw; c.SourceY = row * sh; c.SourceW = sw; c.SourceH = sh;
++                canvas.Commands.Add(c);
++            }
++
++            void Bar(int x, int y, int w, int h, float value, float max, uint color)
++            {
++                Block(x,y,w,h,Ink);
++                if (max <= 0 || value <= 0) return;
++                Block(x,y,Math.Max(1,(int)Math.Round(Math.Min(1f,value/max)*w)),h,color);
++            }
++
++            void Card(int x, int y, int w, int h, uint edge)
++            {
++                Block(x+4,y,w-8,h,Ink); Block(x,y+4,w,h-8,Ink);
++                Block(x+3,y+4,w-6,h-8,Panel);
++                Block(x+6,y+2,w-12,2,edge); Block(x+6,y+h-5,w-12,2,Bevel);
++            }
++
++            public void Draw()
++            {
++                canvas.Commands.Add(new RaidHudCommand { Width = width, Height = height, Color = Ink });
++                Stage();
++                Header();
++                if (!Connected && !HostPlaying) Connection();
++                else if (Live) Instruction();
++                if (Live && (Connected || HostPlaying)) Hotbar();
++                if (!Live) Results();
++            }
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHud.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHud.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHud.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: e8878d7d70f855c463f7a59681ad2351
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudAdapter.cs b/Assets/Campaign/Runtime/Eraser/RaidHudAdapter.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudAdapter.cs
+@@ -0,0 +1,46 @@
++using System;
++using M4.SoloTrial;
++
++namespace DnfPixel.Expedition
++{
++    public static class RaidHudAdapter
++    {
++        public static RaidHudFrame Project(RaidFrame snapshot, int seat, RaidHudKeys keys, ExpeditionLink link = null)
++        {
++            var s = snapshot ?? throw new ArgumentNullException(nameof(snapshot));
++            if (s.State == TrialState.Town || s.Seats == null || s.Seats.Length < 1 || s.Seats.Length > 2 ||
++                seat < 0 || seat >= s.Seats.Length || (link != null && link.LocalSeat != seat))
++                throw new ArgumentException("Formal raid sample / local seat mismatch");
++            var f = new RaidHudFrame {
++                Seat = seat, HostSeat = link?.HostSeat ?? 0, Keys = keys ?? throw new ArgumentNullException(nameof(keys)),
++                State = s.State == TrialState.Fighting ? RaidHudOutcome.Fighting :
++                    s.State == TrialState.Cleared ? RaidHudOutcome.Cleared : RaidHudOutcome.Failed,
++                Step = s.Step, Elapsed = s.Elapsed, LocalTick = s.LocalTick, OpenTick = s.OpenTick,
++                LastTick = s.LastTick, Marks = s.Marks, Failure = s.Failure, TargetX = s.TargetX,
++                TargetY = s.TargetY, BossHp = s.BossHp, MaxBossHp = s.MaxBossHp,
++                PulseIn = s.PulseIn, LaneY = s.LaneY, LockedSeat = s.LockedSeat, Hold = s.Hold,
++                HoldRequired = s.HoldRequired, RescueRequired = s.RescueRequired, Flank = s.Flank,
++                ExtraTicks = s.ExtraTicks, Seats = new RaidHudMember[s.Seats.Length],
++                Link = link == null ? RaidHudLink.Offline : link.Closed ? RaidHudLink.Closed :
++                    link.Reconnecting ? RaidHudLink.Reconnecting : !link.Joined ? RaidHudLink.Joining :
++                    link.WaitingRelease ? RaidHudLink.Release : RaidHudLink.Online,
++                ReconnectMs = link?.ReconnectMs ?? 0, RttMs = link?.RttMs ?? -1
++            };
++            for (int i = 0; i < s.Seats.Length; ++i)
++            {
++                var p = s.Seats[i];
++                f.Seats[i] = new RaidHudMember {
++                    Summoner = p.Job == "summoner", X = p.X, Y = p.Y, Facing = p.Facing,
++                    Hp = p.Hp, MaxHp = p.MaxHp, Mp = p.Mp, MaxMp = p.MaxMp, Cost = p.InterruptCost,
++                    Cooldown = p.InterruptCooldown, BasicReach = p.BasicReach, InterruptReach = p.InterruptReach,
++                    Bond = p.Bond, FoxLife = p.FoxLife, OwlLife = p.OwlLife, StoneLife = p.StoneLife,
++                    PadX = p.PadX, PadY = p.PadY, Lit = p.Lit, Marked = p.Marked, Airborne = p.Airborne,
++                    Rescue = p.Rescue, Beats = p.Beats, Interrupts = p.Interrupts, Swaps = p.Swaps,
++                    Saves = p.Saves, Blocks = p.Blocks, Flanks = p.Flanks, CoreDamage = p.CoreDamage,
++                    Feedback = p.Feedback
++                };
++            }
++            return f;
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudAdapter.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHudAdapter.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudAdapter.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 656066fbdcef5c5147fc3be9214d36f5
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs b/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs
+@@ -0,0 +1,113 @@
++using System;
++
++namespace DnfPixel.Expedition
++{
++    public static partial class RaidHud
++    {
++        sealed partial class Painter
++        {
++            string Attack => key.Attack + (me.Summoner ? " 手击" : " 普攻");
++            string Interrupt => key.Break + (me.Summoner ? " 截令" : " 破势");
++            string Defend => me.Summoner ? key.Interact+" 护阵" : key.Guard+" 回风守";
++            string Side(float x) => x < me.X ? key.Left+" 向左" : key.Right+" 向右";
++            string Line(float y) => y < me.Y ? key.Up+" 向上" : key.Down+" 向下";
++            string Position(float x, float y, int wide, int deep)
++            {
++                if (Math.Abs(y-me.Y)>deep) return Line(y)+"换线";
++                if (Math.Abs(x-me.X)>wide) return Side(x)+"靠近";
++                return null;
++            }
++
++            string Advice()
++            {
++                if (f.Failure == "Defeated") return "红带锁线时按 "+key.Jump+" 起跳避开脉冲";
++                if (Fold && mate!=null && Fallen!=null) return "靠近倒地的队友，按住 "+key.Interact+" 救援";
++                if (Fold && mate!=null) return "换到"+PadName(me)+"，本人留印后守到双钟齐鸣";
++                if (Fold) return "第一印记亮起后，到另一座钟按 "+Attack;
++                if (f.Step==2) return Attack+" 回蓝到 "+Count(me.Cost)+"，对线按 "+Interrupt+" 打断";
++                if (f.Step==5) return "贴近中线，开核后连续按 "+Attack;
++                return "等命中窗口开启，对准目标按两次 "+Attack;
++            }
++
++            string NextAction()
++            {
++                if (me.Down) return "倒地待援  ·  等队友靠近";
++                if (Fallen != null) return Position(mate.X,mate.Y,66,40) ?? "按住 "+key.Interact+" 救援队友";
++                if (Locked && f.PulseIn<=60)
++                {
++                    if (Math.Abs(me.Y-f.LaneY)>32) return "已在红带外  ·  等脉冲过去";
++                    return Fold && me.Marked ? Defend+"  ·  守住钟台" : key.Jump+" 起跳  或  "+Defend;
++                }
++                if (Fold)
++                {
++                    if (me.Marked && me.Lit) return mate!=null && !mate.Marked ? "守住本人钟，等队友留印" : "守住钟台";
++                    string move = Position(me.PadX,me.PadY,50,28);
++                    if (move!=null) return move+"，站上"+PadName(me);
++                    if (me.Airborne) return "落到"+PadName(me)+"钟台";
++                    if ((me.PadX-me.X)*me.Facing<0) return Side(me.PadX)+"转身，面向钟心";
++                    return !Open ? "站稳，等开窗" : Attack+"  ·  本人留印";
++                }
++                bool cut = f.Step==2 || (f.Step==5 && Locked);
++                bool ready = me.Cooldown==0 && me.Mp>=me.Cost;
++                string align = Position(f.TargetX,f.TargetY,cut && ready ? me.InterruptReach : me.BasicReach,32);
++                if (align!=null) return align+"，面向目标";
++                if ((f.TargetX-me.X)*me.Facing < 0) return Side(f.TargetX)+"转身";
++                if (!Open) return "开窗后点按 "+Attack;
++                if (cut && ready) return Interrupt+"  ·  打断脉冲";
++                if (cut && me.Cooldown>0) return Interrupt+" 冷却 "+Time(me.Cooldown);
++                if (cut) return Attack+" 回蓝至 "+Count(me.Cost);
++                if (f.Step==5)
++                {
++                    if (me.Bond==100 && (me.FoxLife>0 || me.OwlLife>0 || me.StoneLife>0))
++                        return "长按 "+key.Attack+" 0.3秒合击";
++                    return (mate == null ? "对准核心" : f.Flank ? "夹击中" : "分站两侧")+"  ·  "+Attack;
++                }
++                return me.Summoner ? "本人点按 "+Attack+" 留印" : Attack+" 或 "+key.Chase+" 追斩";
++            }
++
++            void Instruction()
++            {
++                string timer = !Open ? Time(f.OpenTick-f.LocalTick)+"后开窗" : "命中窗口开启";
++                if (f.PulseIn>0 && (Open || Locked)) timer = (Locked ? (f.LockedSeat == f.Seat ? "锁你 " : "锁队友 ") : "脉冲 ")+Time(f.PulseIn);
++                string objective = Fold ? (mate==null ? "第"+(f.Marks+1)+"钟" : f.Step==3 ? "分站" : "换岗")+"  /  "+PadName(me) :
++                    f.Step==2 ? "打断倒流" : f.Step==5 ? (f.ExtraTicks>0 ? "延时  +"+Time(f.ExtraTicks) : "击破核心") : "印记  "+f.Marks+" / 2";
++                if (Fallen!=null) objective = "救援  "+Percent(Fallen.Rescue,f.RescueRequired);
++                else if (Fold && mate!=null && f.Hold>0) objective = "双钟  "+Percent(f.Hold,f.HoldRequired);
++                uint accent = Locked ? Red : Open ? Mint : Gold;
++                if (Tall)
++                {
++                    Card(10,28,1174,122,accent);
++                    Label(22,32,559,48,objective,Gold,31,true);
++                    Label(596,32,570,48,timer,accent,30,true);
++                    Label(22,89,1140,53,NextAction(),White,35,true);
++                }
++                else
++                {
++                    Card(79,104,1036,62,accent);
++                    Label(88,110,260,46,objective,Gold,23,true);
++                    Label(349,110,487,46,NextAction(),White,24,true);
++                    Label(840,110,262,46,timer,accent,23,true);
++                }
++                int barY = Tall ? 80 : 151;
++                if (Fallen != null) Bar(100,barY,Tall ? 383 : 235,6,Fallen.Rescue,f.RescueRequired,Mint);
++                else if (Fold && mate!=null) Bar(100,barY,Tall ? 383 : 235,6,f.Hold,f.HoldRequired,Mint);
++                if (Locked) Bar(Tall ? 691 : 860,barY,Tall ? 383 : 223,6,Charge,100,Red);
++                string status = mate==null ? "单人" : f.IsHost ? "远征 · 房主" : "远征 · 客机";
++                if (f.RttMs>=0 && f.Link==RaidHudLink.Online) status += " · "+f.RttMs+" ms";
++                if (me.Summoner) status += "   共鸣 "+me.Bond+(me.OwlLife>0 ? "   鸮 "+((me.OwlLife+119)/120)+"秒" : "");
++                if (HostPlaying) status = "队友断线  ·  重连剩余 "+((f.ReconnectMs+999)/1000)+" 秒";
++                int statusY = Tall ? 158 : 169;
++                Block(12,statusY,Tall ? 760 : 385,Tall ? 48 : 36,Ink);
++                Label(17,statusY,Tall ? 750 : 375,Tall ? 48 : 36,status,HostPlaying ? Red : Cyan,Tall ? 28 : 19);
++                string feedback = Fold && f.ExtraTicks>0 ? "救援宽限 +"+Time(f.ExtraTicks) : me.Feedback;
++                if (!string.IsNullOrEmpty(feedback))
++                {
++                    Block(Tall ? 784 : 927,statusY,Tall ? 397 : 254,Tall ? 48 : 36,Ink);
++                    Label(Tall ? 787 : 930,statusY,Tall ? 391 : 248,Tall ? 48 : 36,feedback,Gold,Tall ? 28 : 20,true);
++                }
++            }
++
++            static string Percent(int value,int total) => (total>0 ? (int)(value*100L/total) : 0)+"%";
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 9fc8f214412fe6cbfe968d98cd65fc99
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs b/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs
+@@ -0,0 +1,60 @@
++using System.Collections.Generic;
++
++namespace DnfPixel.Expedition
++{
++    // The adapter copies one host sample. Presentation never advances a timer or consumes input.
++    public enum RaidHudLink { Offline, Online, Joining, Reconnecting, Release, Closed }
++    public enum RaidHudOutcome { Fighting, Failed, Cleared }
++
++    public sealed class RaidHudKeys
++    {
++        public string Attack = "X", Chase = "A", Break = "S", Guard = "D", Interact = "Z", Retry = "R", Jump = "C";
++        public string Up = "↑", Down = "↓", Left = "←", Right = "→";
++    }
++
++    public sealed class RaidHudMember
++    {
++        public bool Summoner, Lit, Marked, Airborne;
++        public float X, Y, Hp, MaxHp, Mp, MaxMp, Cost, CoreDamage;
++        public int Facing, PadX, PadY, Rescue, Beats, Interrupts, Swaps, Saves, Bond, Cooldown;
++        public int Blocks, Flanks, BasicReach, InterruptReach, FoxLife, OwlLife, StoneLife;
++        public string Feedback;
++        public string Job => Summoner ? "召唤师" : "剑士";
++        public bool Down => Hp <= 0;
++    }
++
++    public sealed class RaidHudFrame
++    {
++        public RaidHudKeys Keys;
++        public RaidHudMember[] Seats;
++        public int Seat, Step, Elapsed, LocalTick, OpenTick, LastTick, Marks, TargetX, TargetY;
++        public int PulseIn, LaneY, LockedSeat, Hold, HoldRequired, RescueRequired, ExtraTicks;
++        public float BossHp, MaxBossHp;
++        public bool Flank;
++        public string Failure;
++        public RaidHudOutcome State;
++        public RaidHudLink Link;
++        public int HostSeat;
++        public bool IsHost => Seat == HostSeat;
++        public int ReconnectMs, RttMs = -1;
++        public RaidHudMember Player => Seats[Seat];
++        public RaidHudMember Mate => Seats.Length == 2 ? Seats[1-Seat] : null;
++    }
++
++    // Top-left destination in screen pixels. Sprite source in top-left atlas pixels.
++    // A colour is packed as 0xRRGGBBAA. One command stream feeds both IMGUI and the offline proof.
++    public enum RaidHudKind { Block, Text, Sprite }
++    public struct RaidHudCommand
++    {
++        public RaidHudKind Kind;
++        public string Value;
++        public int X, Y, Width, Height, Size, SourceX, SourceY, SourceW, SourceH;
++        public bool Flip, Bold;
++        public uint Color;
++    }
++
++    public sealed class RaidHudCanvas
++    {
++        public readonly List<RaidHudCommand> Commands = new List<RaidHudCommand>(192);
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: e96b928060a2d12d2b8f4a616f76ad95
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudPanels.cs b/Assets/Campaign/Runtime/Eraser/RaidHudPanels.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudPanels.cs
+@@ -0,0 +1,155 @@
++using System;
++
++namespace DnfPixel.Expedition
++{
++    public static partial class RaidHud
++    {
++        sealed partial class Painter
++        {
++            string PadName(RaidHudMember p)
++            {
++                var cue = Adventure.CampaignTables.Cues[f.Step];
++                return p.PadX == Math.Min(cue.TargetX, cue.FarX) ? "西钟" : "东钟";
++            }
++            string Role(RaidHudMember p) => p.Down ? "待援" : Fold ? PadName(p) + (p.Marked ? "已印" : p.Lit ? "到位" : "待站") :
++                f.Step == 5 ? "攻核 " + Count(p.CoreDamage) : "节拍 " + p.Beats;
++
++            void Vitals(int x, RaidHudMember p, bool local)
++            {
++                uint c = p.Down ? Red : local ? Cyan : Gold;
++                if (Tall)
++                {
++                    x = local ? 10 : 603;
++                    Card(x,-223,581,119,c);
++                    Label(x+6,-217,282,46,(local ? "你  " : "队友  ")+p.Job,c,32,true);
++                    Label(x+289,-217,282,46,Role(p),White,30);
++                    Bar(x+14,-171,261,7,p.Hp,p.MaxHp,p.Down ? Red : Mint);
++                    Bar(x+302,-171,261,7,p.Mp,p.MaxMp,Cyan);
++                    Label(x+7,-160,281,43,"生命 "+Count(p.Hp),White,29);
++                    Label(x+298,-160,271,43,"蓝量 "+Count(p.Mp),White,29);
++                    return;
++                }
++                Card(x,8,298,92,c);
++                Label(x+6,13,144,34,(local ? "你  " : "队友  ")+p.Job,c,22,true);
++                Label(x+151,13,140,34,Role(p),White,19);
++                Bar(x+14,50,127,7,p.Hp,p.MaxHp,p.Down ? Red : Mint);
++                Bar(x+154,50,130,7,p.Mp,p.MaxMp,Cyan);
++                Label(x+7,59,140,32,"生命 "+Count(p.Hp),White,19);
++                Label(x+150,59,138,32,"蓝量 "+Count(p.Mp),White,19);
++            }
++
++            void Header()
++            {
++                Vitals(10,me,true);
++                if (mate != null) Vitals(886,mate,false);
++                else if (Tall)
++                {
++                    Card(603,-223,581,119,Gold);
++                    Label(615,-210,557,46,"单人远征  ·  双钟院",Gold,32,true);
++                    Label(615,-162,557,45,Fold ? "先后换位  ·  本人留印" : "节拍 "+me.Beats+"   打断 "+me.Interrupts,White,29);
++                }
++                else
++                {
++                    Card(886,8,298,92,Gold);
++                    Label(891,16,288,35,"单人远征  ·  双钟院",Gold,22,true);
++                    Label(891,53,288,33,Fold ? "先后换位  ·  本人留印" : "节拍 "+me.Beats+"   打断 "+me.Interrupts,White,20);
++                }
++                if (Tall)
++                {
++                    Card(10,-95,1174,116,Gold);
++                    Label(17,-91,440,50,"抹平者  /  "+Stages[f.Step],Gold,34,true);
++                    Label(464,-91,291,50,"核 "+Count(f.BossHp),White,31);
++                    Label(757,-91,411,50,Live ? Time(f.LastTick-f.LocalTick) : "已结束",White,32,true);
++                    Bar(20,-41,1154,6,f.BossHp,f.MaxBossHp,Gold);
++                    for (int i=0;i<Stages.Length;i++)
++                    {
++                        int x = 23+i*192;
++                        if (i==f.Step) Block(x,-31,185,45,Gold);
++                        Label(x,-31,185,45,Stages[i],i==f.Step ? Ink : i<f.Step ? Mint : Dim,29,i==f.Step);
++                    }
++                    return;
++                }
++                Card(316,8,562,92,Gold);
++                Label(321,13,222,36,"抹平者  /  "+Stages[f.Step],Gold,24,true);
++                Label(545,13,157,36,"核 "+Count(f.BossHp),White,21);
++                Label(706,13,164,36,Live ? Time(f.LastTick-f.LocalTick) : "已结束",Live && f.LastTick-f.LocalTick<=60 ? Red : White,22,true);
++                Bar(329,49,536,6,f.BossHp,f.MaxBossHp,Gold);
++                for (int i=0; i<Stages.Length; ++i)
++                {
++                    int x = 327+i*90;
++                    if (i == f.Step) Block(x,60,86,31,Gold);
++                    Label(x,59,86,32,Stages[i],i == f.Step ? Ink : i<f.Step ? Mint : Dim,19,i == f.Step);
++                }
++            }
++
++            void Connection()
++            {
++                string message = f.Link == RaidHudLink.Closed ? "连接已结束  ·  返回大厅或本镇" :
++                    f.Link == RaidHudLink.Release ? "已同步  ·  先松开所有按键，再重新操作" :
++                    f.Link == RaidHudLink.Joining ? "等待房主同步战场" :
++                    (f.IsHost ? "队友断线" : "与房主失联")+"  ·  重连剩余 "+((f.ReconnectMs+999)/1000)+" 秒";
++                Card(211,103,772,59,Gold);
++                Label(218,110,758,43,message,White,25,true);
++            }
++
++            void Hotbar()
++            {
++                // Even a pulse aimed at the closest legal foot (582 + 32) clears this strip.
++                Card(10,618,1174,Tall ? 158 : 53,Bevel);
++                string Life(int ticks) => ticks<=0 ? "" : " " + ((ticks+119)/120)+"秒";
++                int slot = 0;
++                void Slot(int x,int w,string label,string action,uint color)
++                {
++                    if (Tall)
++                    {
++                        x = 31+(slot%3)*384;
++                        int y = 636+(slot++/3)*69;
++                        Block(x,y,139,53,color);
++                        Label(x,y,139,53,label,Ink,30,true);
++                        Label(x+140,y,232,53,action,White,30);
++                        return;
++                    }
++                    int wide = label.Length > 2 ? 75 : 42;
++                    Block(x,627,wide,34,color);
++                    Label(x,627,wide,34,label,Ink,19,true);
++                    Label(x+wide+2,623,w-wide-4,42,action,White,20);
++                }
++                string cd = me.Cooldown > 0 ? Life(me.Cooldown) : "";
++                if (Fallen != null)
++                {
++                    Label(26,623,1142,Tall?141:42,me.Down ? "你已倒下  ·  等队友靠近救援" : "靠近倒地标记，按住 "+key.Interact+" 救援  ·  进度中断会重置",White,Tall?31:23,true);
++                    return;
++                }
++                Slot(27,187,key.Attack,me.Summoner ? "手击" : "普攻",Cyan);
++                Slot(214,211,key.Chase,me.Summoner ? "火狐"+Life(me.FoxLife) : "追斩",Dim);
++                Slot(425,221,key.Break,(me.Summoner ? "截令" : "破势")+cd,me.Cooldown>0 || me.Mp<me.Cost ? Dim : Gold);
++                Slot(646,214,key.Guard,me.Summoner ? "矿甲犰"+Life(me.StoneLife) : "回风守",Dim);
++                Slot(860,156,key.Jump,"跳跃",Dim);
++                if (me.Summoner || mate!=null) Slot(1016,156,key.Interact,me.Summoner ? "护阵" : "救援",Mint);
++            }
++
++            void Results()
++            {
++                bool won = f.State == RaidHudOutcome.Cleared;
++                string reason = f.Failure == "Defeated" ? "队伍倒下" : "阶段超时";
++                Card(109,176,976,327,won ? Mint : Red);
++                Label(124,188,946,46,won ? "双钟远征  /  抹平者已击破" : Stages[f.Step]+"  /  "+reason,won ? Mint : Red,29,true);
++                Label(124,238,946,38,won ? "用时 "+Time(f.Elapsed)+"   ·   本场岗位贡献" : Advice(),White,23);
++                const int start = 128, stride = 108;
++                string[] titles = { "节拍", "打断", "换位", "救援", "格挡", "夹击", "攻核" };
++                for (int i=0; i<titles.Length; ++i) Label(start+180+i*stride,289,stride,32,titles[i],Dim,21);
++                for (int r=0; r<f.Seats.Length; ++r)
++                {
++                    var p = r==0 ? me : mate;
++                    int y=324+r*45;
++                    Block(start,y,936,41,Ink);
++                    Label(start,y,180,41,(r==0 ? "你  " : "队友  ")+p.Job,r==0 ? Cyan : Gold,21,true);
++                    float[] values = {p.Beats,p.Interrupts,p.Swaps,p.Saves,p.Blocks,p.Flanks,p.CoreDamage};
++                    for (int i=0;i<values.Length;++i) Label(start+180+i*stride,y,stride,41,Count(values[i]),White,22);
++                }
++                if (Connected) Label(124,434,946,46,won ? "战斗已结束  ·  等待结算" : key.Retry+
++                    (mate == null ? "   从起拍重试" : "   同意重试  ·  等待双方确认"),Gold,24,true);
++            }
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudPanels.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHudPanels.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudPanels.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 681a1188f9f87beff58e9642077bde1e
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudStage.cs b/Assets/Campaign/Runtime/Eraser/RaidHudStage.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudStage.cs
+@@ -0,0 +1,113 @@
++using System;
++
++namespace DnfPixel.Expedition
++{
++    public static partial class RaidHud
++    {
++        sealed partial class Painter
++        {
++            void Stage()
++            {
++                bool won = f.State == RaidHudOutcome.Cleared;
++                Sprite(won ? "P4/finale/dawn" : "P4/finale/twilight", 0,0,W,H,W,H);
++                if (won) return;
++                int x = f.TargetX, y = f.TargetY;
++                if (Locked && Live)
++                {
++                    // The two edges and closing bars remain legible with audio off and without hue.
++                    int lane = f.LaneY;
++                    Block(0,lane-32,W,65,0xfb405653);
++                    Block(0,lane-32,W,3,Red); Block(0,lane+30,W,3,Red);
++                    int extent = (W/2) * Charge / 100;
++                    Block(0,lane-2,extent,4,White); Block(W-extent,lane-2,extent,4,White);
++                    for (int a=24; a<W; a+=96)
++                    {
++                        Block(a,lane-29,12,5,White); Block(a,lane+25,12,5,White);
++                    }
++                }
++                if (Fold)
++                {
++                    if (mate != null) Pad(mate,false);
++                    Pad(me,true);
++                }
++                else Sprite("P4/finale/ring",x-66,y-23,132,46,72,72,tint: Open ? Mint : Gold);
++
++                // CoopDuel's 8×6 raidart: closed/open shell and the raised hammers are independent.
++                // Hover above the marked foot line so the actual pad edges stay visible.
++                int row = f.Step == 5 && Open ? 3 : 0;
++                int col = (f.Elapsed / 12) % 8;
++                if (Locked) { row++; col = Math.Min(7, Charge * 8 / 100); }
++                Sprite("P4/duel/eraser", x-200,y-266,400,240,160,96,col,row);
++                if (mate != null && me.Y < mate.Y && !Overlap) { Fighter(me,true); Fighter(mate,false); }
++                else { if (mate != null) Fighter(mate,false); Fighter(me,true); }
++                if (mate != null) Marker(mate,false);
++                Marker(me,true);
++            }
++
++            int Charge => Math.Max(0,100 - f.PulseIn*100/(f.Step == 2 ? 120 : 144));
++            bool Overlap => mate != null && Math.Abs(me.X-mate.X)<56 && Math.Abs(me.Y-mate.Y)<74;
++
++            void Pad(RaidHudMember p, bool local)
++            {
++                int x = p.PadX, y = p.PadY;
++                uint color = p.Marked ? Mint : local ? Cyan : Gold;
++                Block(x-50,y-28,101,57,(color & 0xffffff00) | 0x33);
++                Block(x-50,y-28,101,3,color); Block(x-50,y+26,101,3,color);
++                Block(x-50,y-28,3,57,color); Block(x+48,y-28,3,57,color);
++                if (p.Lit) Block(x-38,y+19,77,3,White);
++                // One notch denotes the local pad, two the partner's. The central tick marks its aim point.
++                Block(x-2,y-12,5,24,color);
++                Block(x-10,y-2,21,4,color);
++                Block(x-50,y+30,101,12,Ink);
++                if (local) Block(x-22,y+33,45,6,color);
++                else { Block(x-29,y+33,22,6,color); Block(x+8,y+33,22,6,color); }
++            }
++
++            void Fighter(RaidHudMember p, bool local)
++            {
++                int x = (int)Math.Round(p.X), y = (int)Math.Round(p.Y);
++                Sprite("P4/finale/shade",x-35,y-7,70,14,144,32);
++                if (p.Down) return;
++                int ground = y - (p.Airborne ? 42 : 0);
++                uint tint = local ? 0xffffffff : Overlap ? 0xffe3b686 : 0xffe3b6ff;
++                if (p.Summoner)
++                    Sprite("P4/mageart/hero",x-48,ground-90,96,96,64,64,(f.Elapsed/24)%4,0,tint,p.Facing < 0);
++                else Sprite("P4/duel/actors",x-80,ground-113,160,120,128,96,(f.Elapsed/12)%8,0,tint,p.Facing < 0);
++            }
++
++            void Marker(RaidHudMember p, bool local)
++            {
++                int x = (int)Math.Round(p.X), y = (int)Math.Round(p.Y);
++                uint color = local ? Cyan : Gold;
++                if (p.Down)
++                {
++                    // Lead the cross out of the rescuer's silhouette. Progress stays at the real foot.
++                    int cross = x;
++                    if (Overlap)
++                    {
++                        cross += x > W-108 || x>=108 && (local ? mate.X : me.X)>=x ? -72 : 72;
++                        Block(Math.Min(cross,x),y+2,72,3,Red);
++                        Block(cross-2,y-10,4,15,Red);
++                    }
++                    Block(cross-21,y-42,42,42,Ink);
++                    Block(cross-15,y-26,30,10,Red); Block(cross-5,y-36,10,30,Red);
++                    Bar(x-42,y+9,84,8,p.Rescue,f.RescueRequired,Mint);
++                    return;
++                }
++                Block(x-22,y+6,44,7,Ink); Block(x-19,y+8,38,3,color);
++                int a = y - (p.Airborne ? 42 : 0) - 108;
++                // Split coincident markers, never shift the players or the ground shadow.
++                if (Overlap && !mate.Down && !me.Down)
++                {
++                    int side = me.X<=mate.X ? 1 : -1;
++                    x += local ? -side*20 : side*20;
++                }
++                if (local)
++                {
++                    Block(x-16,a,32,6,color); Block(x-10,a+6,20,5,color); Block(x-5,a+11,10,5,color);
++                }
++                else { Block(x-12,a,9,12,color); Block(x+3,a,9,12,color); }
++            }
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudStage.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHudStage.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudStage.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: be4b08a5e08a39ea29ab2445c573bb51
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudUnity.cs b/Assets/Campaign/Runtime/Eraser/RaidHudUnity.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudUnity.cs
+@@ -0,0 +1,80 @@
++#if UNITY_5_3_OR_NEWER
++using System.Collections.Generic;
++using DnfPixel.Input;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Expedition
++{
++    // Call from the formal raid's root OnGUI, outside any scaled group. No buttons or key polling here.
++    public sealed class RaidHudUnity
++    {
++        readonly RaidHudCanvas canvas = new RaidHudCanvas();
++        readonly Dictionary<string,Texture2D> textures = new Dictionary<string,Texture2D>();
++        readonly GUIContent text = new GUIContent();
++        GUIStyle label;
++
++        public static RaidHudKeys ReadKeys(InputRouter router) => new RaidHudKeys {
++            Attack = router.KeyLabel(BasicAttack), Chase = router.KeyLabel(Chase), Break = router.KeyLabel(Break),
++            Guard = router.KeyLabel(Guard), Jump = router.KeyLabel(Jump), Interact = router.KeyLabel(Interact),
++            Retry = router.KeyLabel(Retry), Up = router.KeyLabel(MoveUp), Down = router.KeyLabel(MoveDown),
++            Left = router.KeyLabel(MoveLeft), Right = router.KeyLabel(MoveRight)
++        };
++
++        // The room owns its sampled frame. Repaints may only consume that sample, never tick it.
++        public void Draw(RaidFrame sample, InputRouter keys, Font font, ExpeditionLink link = null)
++        {
++            if (Event.current.type != EventType.Repaint) return;
++            Draw(RaidHudAdapter.Project(sample, link?.LocalSeat ?? 0, ReadKeys(keys), link), font);
++        }
++
++        public void Draw(RaidHudFrame frame, Font font)
++        {
++            if (Event.current.type != EventType.Repaint) return;
++            RaidHud.Render(frame,Screen.width,Screen.height,canvas);
++            if (label == null) label = new GUIStyle(GUI.skin.label) {
++                alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip,
++                padding = new RectOffset(), richText = false, wordWrap = false
++            };
++            label.font = font;
++            var color = GUI.color; var content = GUI.contentColor; var matrix = GUI.matrix;
++            try
++            {
++                GUI.matrix = Matrix4x4.identity;
++                GUI.contentColor = Color.white;
++                foreach (var c in canvas.Commands)
++                {
++                    var rect = new Rect(c.X,c.Y,c.Width,c.Height);
++                    var rgba = new Color32((byte)(c.Color>>24),(byte)(c.Color>>16),(byte)(c.Color>>8),(byte)c.Color);
++                    GUI.color = rgba;
++                    if (c.Kind == RaidHudKind.Block) GUI.DrawTexture(rect,Texture2D.whiteTexture);
++                    else if (c.Kind == RaidHudKind.Text)
++                    {
++                        GUI.color = Color.white;
++                        label.normal.textColor = rgba;
++                        label.fontStyle = c.Bold ? FontStyle.Bold : FontStyle.Normal;
++                        label.fontSize = c.Size; text.text = c.Value;
++                        while (label.fontSize>1)
++                        {
++                            var size = label.CalcSize(text);
++                            if (size.x<=c.Width && size.y<=c.Height) break;
++                            label.fontSize--;
++                        }
++                        GUI.Label(rect,text,label);
++                    }
++                    else
++                    {
++                        if (!textures.TryGetValue(c.Value,out var sheet))
++                            textures[c.Value] = sheet = Resources.Load<Texture2D>(c.Value);
++                        if (!sheet) continue;
++                        float w = sheet.width, h = sheet.height;
++                        GUI.DrawTextureWithTexCoords(rect,sheet,new Rect((c.SourceX+(c.Flip ? c.SourceW : 0))/w,
++                            1-(c.SourceY+c.SourceH)/h, (c.Flip ? -c.SourceW : c.SourceW)/w,c.SourceH/h));
++                    }
++                }
++            }
++            finally { GUI.matrix = matrix; GUI.color = color; GUI.contentColor = content; }
++        }
++    }
++}
++#endif
+diff --git a/Assets/Campaign/Runtime/Eraser/RaidHudUnity.cs.meta b/Assets/Campaign/Runtime/Eraser/RaidHudUnity.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudUnity.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 659c31f375ce3c86084f25b9890bf20b
+diff --git a/Assets/Campaign/Runtime/Eraser.meta b/Assets/Campaign/Runtime/Eraser.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 94fd0dee270ebb6e97b66b1e5c14011e
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+@@ -20,6 +20,15 @@
+             enemies = new[] { new CombatEnemy(target, new[] { pulse }, rules.Node, X, Y) };
+         }
+ 
++        // TrialPulse leaves a fallen caster in Fighting; its room stops ticking until pickup.
++        internal void RescueTrialCaster(float hp)
++        {
++            if (Hp > 0 || Summon == null || !RoomActive) return;
++            hurtMs = jumpRemainingMs = jumpBufferMs = 0;
++            Windborne = false;
++            Hp = Math.Min(MaxHp, hp);
++        }
++
+         internal void DrainTrialCaster() => Mp = 0;
+ 
+         internal void EndTrialCaster()
+@@ -30,7 +39,7 @@
+             TrialAction = CombatAction.None;
+         }
+ 
+-        internal float TickTrialCaster(CombatCommand input, Mechanic phase, int x, int y, bool open, float hp)
++        internal float TickTrialCaster(CombatCommand input, Mechanic phase, int x, int y, bool open, float hp, bool exposedCast = false)
+         {
+             var target = enemies[0];
+             // Keep movement, summons and misses live while the conductor is closed. The owner's
+@@ -38,7 +47,7 @@
+             bool aligned = open && Math.Abs(Y - y) <= 32;
+             target.X = x;
+             target.Y = aligned ? y : -Height;
+-            target.State = phase == Mechanic.Drain ? EnemyState.Warning : EnemyState.Approaching;
++            target.State = phase == Mechanic.Drain || exposedCast ? EnemyState.Warning : EnemyState.Approaching;
+             target.CurrentAttack = target.IsWarning ? target.Attacks[0] : null;
+             // Outside the core this is a nonlethal conductor; only an actual interrupt carries
+             // damage forward. It must survive a same-tick rally plus the owner's intercept.
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs b/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
+@@ -42,6 +42,19 @@
+             Add(CombatAction.Chase, "swordsman_chase");
+             Add(CombatAction.Break, "swordsman_break");
+             Add(CombatAction.Guard, "swordsman_guard");
++        }
++
++        internal float TrialBreakCooldown => times[CombatAction.Break].CooldownMs;
++
++        // A pickup keeps MP and paid cooldowns, but never resumes an interrupted strike.
++        internal void RescueInTrial(float hp)
++        {
++            if (Hp > 0) return;
++            foreach (var time in times.Values) time.CancelCurrent();
++            Action = CombatAction.None;
++            hurt = jump = chaseWindow = 0;
++            empowered = dashed = false;
++            Hp = Math.Min(build.maxHp, hp);
+         }
+ 
+         public void Drain() { Mp = 0; chaseWindow = 0; }

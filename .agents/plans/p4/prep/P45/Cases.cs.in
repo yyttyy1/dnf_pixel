@@ -1,0 +1,266 @@
+        void CheckLantern()
+        {
+            foreach(string job in new[]{"swordsman","summoner"})
+            foreach(string road in new[]{"unselected","bridge","clock"})
+            {
+                path=Path.Combine(Directory.CreateDirectory(job+road).FullName,"save.json");
+                new Campaign(config,path,job); LanternHost();
+                Must(P.classId==job && game.OpenSite("notice_board"),"starter");
+                Must(!Enumerable.Range(0,game.SiteCount).Any(i=>game.SiteRow(i).title.Contains("百工灯会")),"no early notice");
+                game.CloseSite(); Qualify(false);
+                if (road!="unselected")
+                {
+                    Must(game.Service.TryCommitAtomic(p=>{p.materials.Add(new MaterialStack{itemId=WorldService.KeyMaterial,quantity=1});return null;},out _),"key");
+                    Must(new WorldService(game.Service).Repair(road,"one").Ok,"repair");
+                }
+                LanternHost();
+                Must(game.Sides.State.Scene==LanternScene.Off && !world.GuardInFestivalDress && !game.Ended && !game.Sides.State.MistSail,"legacy 06B");
+                var before=File.ReadAllBytes(path); var original=world.Decorations;
+                bool ordered=road!="clock";
+                Board();
+                Must(!game.Festival.Decorate() && !game.Festival.Save(),"no unilateral unlock");
+                ClickLantern("试穿");
+                Key(InputKey.UpArrow); Key(); Key(InputKey.UpArrow); Key();
+                Key(InputKey.Z); Key();
+                Must(game.Festival.DraftKite && game.Festival.Suit && !world.GuardInFestivalDress && world.StreetLamps==LanternScene.Off,"preview isolated");
+                GUI.draws.Clear(); DrawLanternNotice();
+                Must(GUI.draws.Any(d=>d.name=="P4/idle/06A") && GUI.draws.Any(d=>d.name=="Festival/paper_kite"),"preview real images");
+                Key(InputKey.Escape); Key();
+                Must(!game.Festival.Open && !game.Festival.Accepted && game.Walking,"escape discards");
+                if (ordered)
+                {
+                    Board(); ClickLantern("换顺序"); ClickLantern("接下");
+                    Must(game.Walking && game.Festival.KiteFirst && world.MapId=="dusk_town" && !game.InRoom,"target only");
+                }
+                Walk(846,602); Key(InputKey.Z); Key(InputKey.Z); Key();
+                Must(world.AtQuay && world.FerrySign,"quay");
+                var q=world.Quay; q.Move(0,164-q.Y); q.Move(408-q.X,0);
+                Key(InputKey.Z); Key(); Must(world.FerryMenu && world.FerryOption==(ordered?1:0),"board order");
+                if (road=="bridge") {Key(InputKey.LeftArrow); Key();}
+                Must(world.FerryOption==(road=="unselected"?1:0),"order optional");
+                Key(InputKey.Escape); Key(); Enter(5); Key();
+                Must(!world.AtQuay && File.ReadAllBytes(path).SequenceEqual(before),"no save before win");
+                Must(!Finish(LanternEnding.None,Run()) && !Finish((LanternEnding)76,Run()) && Finish(LanternEnding.Guarded,Run(),true) &&
+                    !game.Festival.Unlocked && File.ReadAllBytes(path).SequenceEqual(before),"no false settlement");
+                int end=Array.IndexOf(new[]{"unselected","bridge","clock"},road);
+                var story=WithoutSide();
+                for(int order=0;order<2;order++) Win(order,end,order==0);
+                Must(game.Festival.Unlocked && world.StreetLamps==LanternScene.Off && !world.GuardInFestivalDress && !game.Festival.Accepted,"unlock only");
+                Must(story==WithoutSide() && original.Equals(world.Decorations),"progress untouched");
+                Wardrobe();
+                Must(story==WithoutSide(),"no economic change");
+                if(job=="swordsman" && road=="unselected") { MissingFestival(); SeatsFestival(); }
+                if(road=="bridge") People();
+                Walk(850,195); Must(world.Near=="workshop","workshop");
+                Walk(720,764); Must(world.Near=="gate","gate");
+                Walk(846,602); Must(world.Near=="south_ring","south ring");
+                Must(game.Service.TryCommitAtomic(p=>{p.world.worldFlags.Add(TrialGate.CompletionFlag);return null;},out _),"late trial");
+                LanternHost();
+                if(job=="swordsman" && road=="unselected")
+                {
+                    string old=path;
+                    path=Path.Combine(Directory.CreateDirectory("late").FullName,"save.json");
+                    File.Copy(old,path); LateFestival();
+                    Must(world.Visual.AllLit && world.Visual.LamplighterRescued && world.Decorations.Table==TownDecor.Full,"original event");
+                    path=old; LanternHost();
+                }
+                foreach(var title in new[]{TownDecor.Keep,TownDecor.Shift,TownDecor.Full})
+                {
+                    if(title!=TownDecor.Keep)
+                    {
+                        var ids=title==TownDecor.Shift ? new[]{"c1_h01_lamplighter"} : new[]{"c2_h01_shift","c3_h01_ferry","c4_h01_star"};
+                        Must(game.Service.TryCommitAtomic(p=>{
+                            p.claimedRewards.AddRange(ids);
+                            if(title==TownDecor.Shift)
+                            {
+                                p.world.discoveredEvents.Add(WorldService.HiddenEventId);
+                                foreach(var pair in new[]{("town.lamp","all_lit"),("town.lamplighter","rescued")})
+                                {
+                                    p.world.facilities.RemoveAll(x=>x.id==pair.Item1);
+                                    p.world.facilities.Add(new FacilityState{id=pair.Item1,state=pair.Item2});
+                                }
+                            }
+                            return null;
+                        },out _),"late addenda");
+                        LanternHost();
+                    }
+                    Must(world.Decorations.Table==title && world.Decorations.Route==original.Route,"end page");
+                    var snapshot=world.Decorations; var lights=world.Visual; var economic=WithoutSide();
+                    foreach(var scene in new[]{LanternScene.CopperLeaf,LanternScene.PaperKite,LanternScene.Off})
+                    {
+                        Must(game.Sides.Choose(scene,true)!=SideResult.Rejected && world.StreetLamps==scene,"theme");
+                        GUI.draws.Clear(); canvas.Overview(world);
+                        Must(GUI.draws.Any(d=>d.name=="town_lamps_all_on")== (title!=TownDecor.Keep),"story lights only when rescued");
+                        Must(GUI.draws.Count(d=>d.name.StartsWith("Festival/"))==(scene==LanternScene.Off?0:1),"one theme");
+                        if(scene!=LanternScene.Off) Must(GUI.draws.Last().name.StartsWith("Festival/"),"after decorations and rumors");
+                        Must(world.Decorations.Equals(snapshot) && world.Visual.Equals(lights) && economic==WithoutSide(),"story and hidden projection");
+                    }
+                }
+                Console.WriteLine("PASS "+job+"/"+road+" notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes");
+            }
+        }
+
+        string WithoutSide()
+        {
+            var copy=P.Clone();
+            copy.unlockedFeatures.RemoveAll(s=>s.StartsWith("cosmetic.adventure."));
+            return ProfileCodec.Encode(copy);
+        }
+        static string Run()=>Guid.NewGuid().ToString("N");
+        bool Finish(LanternEnding ending,string id,bool practice=false)
+        {
+            bool saved=false; string m=null;
+            FinishLantern(ending,id,practice,ref saved,ref m);
+            Must(!string.IsNullOrEmpty(m),"clear message");
+            return saved;
+        }
+        void Win(int order,int ending,bool first)
+        {
+            Walk(846,602); Key(InputKey.Z); Key(InputKey.Z); Key();
+            Must(world.AtQuay,"enter quay");
+            var q=world.Quay; q.Move(0,164-q.Y); q.Move(408-q.X,0);
+            Key(InputKey.Z); Key();
+            if(world.FerryOption!=order) {Key(InputKey.RightArrow); Key();}
+            Key(InputKey.Z); Key();
+            Must(world.FerryAway && world.MapId=="lantern_walk","lantern destination");
+            var visit=(LanternVisit)world.Ferries.Visit;
+            var sim=visit.Sim; var r=sim.Route;
+            Must(r.FirstCopper==(order==0),"selected order");
+            Pilot.Play(sim,(LanternEnding)(ending+1));
+            Must(r.Ending==(LanternEnding)(ending+1),"route ending");
+            if(first)
+            {
+                using(Lock()) {Key(InputKey.Z); Key(); Must(game.Pending && !game.Festival.Unlocked && world.FerryAway,"write lock");}
+                Key(InputKey.Escape); Key(); Must(world.FerryAway && sim.Pending && game.Pending,"cannot exit before settlement");
+                Must(!Finish(r.Ending,Run()) && !game.Walking && !r.Left,"wrong replay");
+            }
+            Key(InputKey.Z); Key();
+            Must(r.Left && !game.Pending && world.MapId=="dusk_town" && world.Nav.X==782 && world.Nav.Y==602,"raise");
+            var disk=File.ReadAllBytes(path);
+            Must(Finish(r.Ending,sim.RunId) && File.ReadAllBytes(path).SequenceEqual(disk),"repeat kept");
+        }
+
+        void ClickLantern(string token)
+        {
+            click=token; captions.Clear(); DrawLanternNotice(); click=null;
+            Must(captions.Any(c=>c.Contains(token)),"click "+token);
+        }
+
+        void LanternHost()
+        {
+            Host();
+            game.Sides = new SideStore(game.Service,"default",14);
+        }
+
+        // J43 records texture draws. P46's actor art is covered by the full C# compile, not this recorder.
+        static Color Ink,Gold;
+        sealed partial class LanternVisit
+        {
+            sealed class EmptyArt { internal void Dispose() {} }
+            EmptyArt swordArt=new EmptyArt();
+            void Owner() {}
+            internal LanternRun Sim => run;
+        }
+
+        void Board()
+        {
+            Walk(635,351); Key(InputKey.Z); Key();
+            Must(game.ActiveSite=="notice_board" && game.SiteCount>=2 && game.SiteRow(0).title=="冒险手记","notice board");
+            Key(InputKey.UpArrow); Key(); Key(InputKey.Z); Key();
+            Must(game.Festival.Open && game.SiteIndex==0 && !game.InRoom,"open commission");
+        }
+
+        void Wardrobe()
+        {
+            var before=File.ReadAllBytes(path);
+            Board(); ClickLantern("布置暮铃镇"); ClickLantern("换花灯"); ClickLantern("青棠");
+            Must(game.Festival.Decorating && game.Festival.Suit && game.Festival.Scene==LanternScene.CopperLeaf,"draft scene");
+            ClickLantern("返回街上");
+            Must(File.ReadAllBytes(path).SequenceEqual(before) && world.StreetLamps==LanternScene.Off && !world.GuardInFestivalDress,"declined");
+            Board(); ClickLantern("布置暮铃镇"); ClickLantern("换花灯"); ClickLantern("青棠");
+            using(Lock()) ClickLantern("保存");
+            Must(File.ReadAllBytes(path).SequenceEqual(before) && game.Festival.Failed && game.Festival.Scene==LanternScene.Off && !game.Festival.Suit,"failed preview restored");
+            ClickLantern("重试"); LanternHost();
+            Must(world.StreetLamps==LanternScene.CopperLeaf && world.GuardInFestivalDress,"saved pair");
+            void Edit(string field)
+            {
+                Board(); ClickLantern("布置暮铃镇"); ClickLantern(field); ClickLantern("保存"); LanternHost();
+            }
+            Edit("换花灯"); Must(world.StreetLamps==LanternScene.PaperKite && world.GuardInFestivalDress,"paper");
+            Edit("换花灯"); Must(world.StreetLamps==LanternScene.Off && world.GuardInFestivalDress,"off separately");
+            Edit("青棠"); Must(world.StreetLamps==LanternScene.Off && !world.GuardInFestivalDress,"06B");
+            Edit("换花灯"); Must(world.StreetLamps==LanternScene.CopperLeaf && !world.GuardInFestivalDress,"copper separately");
+            Edit("青棠"); Must(world.StreetLamps==LanternScene.CopperLeaf && world.GuardInFestivalDress,"06A");
+        }
+
+        void MissingFestival()
+        {
+            var original=File.ReadAllBytes(path);
+            var reset=typeof(ResidentStreet).GetField("triedDress", System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+            var cache=typeof(ResidentStreet).GetField("dress", System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+            void Drop() {reset.SetValue(null,false);cache.SetValue(null,null);}
+            Walk(756,676);
+            foreach(bool absent in new[]{true,false})
+            {
+                Drop();
+                Resources.Missing=absent?"P4/idle/06A":null;
+                Resources.WrongSize=absent?null:"P4/idle/06A";
+                GUI.draws.Clear(); canvas.Draw(world);
+                Must(GUI.draws.Single(d=>d.name=="P4/idle/06B").uv.width*24==1 && !GUI.draws.Any(d=>d.name=="P4/idle/06A"),"missing/wrong size 06A");
+            }
+            Drop(); Resources.WrongSize=null;
+            Resources.Missing="TownV02/Festival/copper_leaf";
+            using(var v=new TownCanvas())
+            {
+                GUI.draws.Clear();v.Draw(world); v.Overview(world);
+                Must(!GUI.draws.Any(d=>d.name.StartsWith("Festival/")) && GUI.draws.Any(d=>d.name=="P4/idle/06A"),"guard and original street");
+                Must(v.FestivalTexture(LanternScene.PaperKite),"independent resource");
+            }
+            Resources.Missing=null;
+            Must(File.ReadAllBytes(path).SequenceEqual(original),"fallback read only");
+            Console.WriteLine("PASS missing/wrong size 06A -> 06B; missing copper -> original + 06A, paper available");
+        }
+
+        void SeatsFestival()
+        {
+            var old=path; var data=File.ReadAllBytes(old);
+            var roster=new CharacterRoster(Path.GetDirectoryName(old));
+            var pref=game.Festival;
+            roster.CreateCampaign("桐灯","summoner",config);
+            path=roster.SavePath(roster.Selected); Host(); game.Sides=new SideStore(game.Service,roster.Selected,14);
+            Must(!pref.Owns(game.Sides) && world.StreetLamps==LanternScene.Off && !world.GuardInFestivalDress && !game.Festival.Unlocked,"fresh role");
+            roster.Select(CharacterRoster.Original); path=roster.SavePath(roster.Selected); LanternHost();
+            Must(path==old && File.ReadAllBytes(old).SequenceEqual(data) && world.StreetLamps==LanternScene.CopperLeaf && world.GuardInFestivalDress,"role preferences");
+            Console.WriteLine("PASS same roster switch to fresh summoner and back to decorated swordsman");
+            Board(); ClickLantern("布置暮铃镇");
+            foreach(string name in new[]{"copper","kite","base"})
+            {
+                if(name!="copper") ClickLantern("换花灯");
+                if(name=="base") ClickLantern("青棠");
+                GUI.draws.Clear(); DrawLanternNotice();
+                var calls=GUI.draws.Select(c=>new {name=c.name,x=c.rect.x,y=c.rect.y,w=c.rect.width,h=c.rect.height,
+                    u=c.uv.x,v=c.uv.y,du=c.uv.width,dv=c.uv.height});
+                File.WriteAllText(name+".json",JsonSerializer.Serialize(calls));
+            }
+            ClickLantern("返回街上");
+        }
+
+        void People()
+        {
+            for(int i=0;i<6;i++)
+            {
+                var npc=ResidentStories.People[i];
+                Walk(npc.x,npc.y);var f=world.Nav.Lens;
+                var id="P4/idle/"+"01A 02B 03B 04A 05B 06A".Split(' ')[i];
+                for(int t=0;t<24;t++)
+                {
+                    Time.unscaledTimeAsDouble=t*.120+.001; GUI.draws.Clear(); canvas.Draw(world);
+                    var d=GUI.draws.Single(row=>row.name==id);
+                    Must(d.rect.x+64==2*(npc.x-f.X) && d.rect.y+116==2*(npc.y-f.Y) && Math.Round(d.uv.x*24)==(t+i*3)%24,"foot & phase");
+                    Must(GUI.draws.FindIndex(r=>r.name=="Festival/copper_leaf")<GUI.draws.FindIndex(r=>r.name==id) && GUI.draws.Any(r=>r.name=="Festival/copper_leaf"),"under people");
+                }
+                Event.current.mousePosition=(2*(npc.x-f.X),2*(npc.y-f.Y)-54);
+                Must(ResidentClick() && residentIndex==i && ResidentStreet.Art(i,true).name=="P4/portraits/"+npc.id+"_face","same dialogue");
+            }
+            Console.WriteLine("PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering");
+        }

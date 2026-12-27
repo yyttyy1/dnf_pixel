@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月下染坊 · 暮铃镇衣装</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#ffda93;--ink:#171320;--edge:#50415c;--muted:#c1b6c9}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#372135 0,transparent 58%),#171320;color:#fff1dc;font:15px/1.65 "Microsoft YaHei",sans-serif}
+main{max-width:986px;margin:auto;padding:18px 20px 30px}header,.bar,.tools,.download,.tint,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.download,.legend{justify-content:space-between}header{border-bottom:1px solid var(--edge);padding-bottom:14px}h1,h2,p{margin:0}h1,h2,.name{font-family:"STZhongsong","SimSun",serif;letter-spacing:.09em}h1{font-size:30px;line-height:1.1}h2{font-size:19px;color:var(--gold)}.maker{font-size:12px;color:var(--gold);letter-spacing:.36em;margin-bottom:6px}
+button,select,summary,input{cursor:pointer;font:inherit}button,select{border:1px solid var(--edge);border-radius:5px;background:#2b2439;padding:6px 13px;color:inherit}button:hover,select:hover,button[aria-pressed=true]{background:#4c3447;border-color:var(--gold);color:var(--gold)}button.primary{background:var(--gold);border-color:var(--gold);color:#351d28;font-weight:700;padding:8px 19px}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #9ae6ef;outline-offset:3px}.bar{padding:14px 0}.tabs{display:flex;gap:6px}.tabs button{padding:8px 16px;font-size:16px}.tabs span{margin-right:10px;font-size:12px;color:var(--muted)}.tools{gap:6px}.tools label{color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stage{margin:0;position:relative;overflow:hidden;outline:1px solid #785761;border-radius:8px}.stage canvas{display:block;width:100%;height:auto;background:url(stage.png) center/100% 100%;image-rendering:pixelated}.stage figcaption{position:absolute;z-index:1;left:0;bottom:0;right:0;display:flex;justify-content:center;gap:14px;padding:8px 4px;background:#211b32df;color:var(--gold);pointer-events:none;letter-spacing:2px}.stage:first-child figcaption{color:#f2e7dc}.stage .name{position:absolute;top:15px;right:18px;font-size:19px;text-shadow:0 1px 4px #171320}.stage .name:before{content:'✦ ';color:var(--gold)}
+#views{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0}#views button{padding:5px 0 4px;line-height:1.4}#views canvas{display:block;max-width:100%;height:auto;margin:auto;image-rendering:pixelated}#views button:nth-child(n+6){background-image:linear-gradient(#77424f30,#77424f30)}
+small,.muted,footer{color:var(--muted);font-size:13px}.panel{border:1px solid var(--edge);background:#211b2c;padding:16px 18px;border-radius:8px}.tint{margin:14px 0 10px;gap:8px}.tint label{position:relative;flex:1;min-width:54px;cursor:pointer;text-align:center;font:11px/1.4 Consolas,monospace;color:var(--muted)}.tint input{padding:0;height:32px;width:100%;border:0;background:none;display:block}.tint input::-webkit-color-swatch-wrapper{padding:0}.tint input::-webkit-color-swatch{border-radius:4px;border:1px solid #ffffff40}.tint output{display:block;margin-top:5px}.download{border-top:1px solid var(--edge);margin-top:14px;padding-top:12px}.download input{padding:6px 8px;border-radius:4px;background:#161220;border:1px solid var(--edge);width:155px;color:inherit}.download label{color:var(--muted);font-size:13px}summary{color:var(--gold)}details{margin:14px 0}li{margin:6px 0}code{overflow-wrap:anywhere;color:#f7c989}#message{color:#fac378}footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:var(--gold)}
+@media(max-width:740px){main{padding:12px}.pair{gap:6px}.stage .name{font-size:13px;top:5px;right:7px}.stage figcaption{padding:2px 0;font-size:12px}h1{font-size:23px}.tabs button,button,select{padding:5px 9px}#views{gap:3px}#views button{font-size:12px}.download input{width:120px}.panel{padding:12px}.download .tools{width:100%}.download label{display:flex;justify-content:space-between;align-items:center;flex:1}.legend small{display:none}}
+#guide:not([open]){display:none}.tint label{min-width:49px}.stage .name{overflow:hidden;max-width:85%;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:480px){header .tools{font-size:13px}.maker{letter-spacing:.12em}.tint{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.tint label{min-width:0}}
+</style>
+<main>
+<header>
+  <div><div class="maker">暮铃镇　✦　衣装手册</div><h1>月下染坊</h1></div>
+  <div class="tools"><button id="help">使用说明</button><button class="primary" id="save" disabled>下载衣装包</button></div>
+</header>
+<details id="guide" class="panel">
+  <summary>安装、自制和关闭</summary>
+  <ol><li>选剑士或召唤师，点下方小图切换五个朝向或两招实战定格。可切换肤色或关闭右侧衣装对照。</li>
+  <li>直接下载示例，或点下方色块改衣料。做自己的版本时换一个编号和名字，避免覆盖旧包。这里会同步修改斜侧手绘裤装，金枫纹保留。</li>
+  <li>解压下载的 ZIP，把里面的 <code>Mods</code> 文件夹复制到 <code>%LOCALAPPDATA%\DnfPixel\</code>。确认文件位于 <code>Mods\Skins\编号\skin.json</code>。目录里只留清单和声明的 PNG。</li>
+  <li>在支持本地衣装的版本里，重进游戏，使用同职业的试衣镜试穿。关闭衣装可恢复原装。卸载时退出游戏，将对应编号文件夹移出 Skins。</li></ol>
+</details>
+<div class="bar"><div class="tabs"><button id="sword" aria-pressed="true"><span>剑士</span>赤枫行</button><button id="mage" aria-pressed="false"><span>召唤师</span>星藤裙</button></div>
+<div class="tools"><label for="tone">肤色</label><select id="tone"><option>原色</option><option>瓷白</option><option>蜜桃</option><option>浅麦</option><option>古铜</option><option>深栗</option></select><button id="toggle" aria-pressed="true">关闭衣装</button></div></div>
+<div class="pair">
+  <figure class="stage"><canvas width="465" height="450" id="before" aria-label="原装外观"></canvas><span class="name" id="pose">斜侧</span><figcaption>原装</figcaption></figure>
+  <figure class="stage"><canvas width="465" height="450" id="after" aria-label="试穿外观"></canvas><span class="name" id="outfit">赤枫行</span><figcaption id="caption">试穿中</figcaption></figure>
+</div>
+<nav id="views" aria-label="五个朝向与两招实战定格"></nav>
+<section class="panel"><div class="legend"><h2>衣料染色</h2><small>点击色块改色　·　原装始终在左</small><button id="reset">重置配色</button></div>
+<div class="tint" id="colors"></div><p class="muted" id="tip"></p>
+<div class="download"><div class="tools"><label>编号 <input id="packId" maxlength="48" spellcheck="false"></label><label>名称 <input id="packName" maxlength="32"></label></div><button class="primary" id="export" disabled>导出整包 ZIP</button></div>
+<p id="message" role="status"></p></section>
+<details><summary>关于预览</summary><p>本页用原始游戏图层绘制站姿和出招定格，手持按初始装备显示。预览与下载均在本机完成。肤色、武器与场景不写入衣装包。点右上角「使用说明」查看安装方法。</p></details>
+<footer><span>暮铃镇　/　月庭夜色</span><a href="README.md">查看作者说明</a></footer>
+</main>
+<script src="sheets.js"></script>
+<script src="studio.js"></script>
+</html>

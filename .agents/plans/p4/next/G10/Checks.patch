@@ -1,0 +1,100 @@
+--- a/P19/Checks/Driver.cs
++++ b/P19/Checks/Driver.cs
+@@ -38,7 +38,8 @@
+     ExpeditionLoop loop;
+     ExpeditionSession room;
+     ExpeditionView guest;
+-    RaidBuildLock guestGuard;
++    GuestBuildGate guestGuard;
++    int gateRejects;
+     ExpeditionLink H => links[0];
+     ExpeditionLink G => links[1];
+     ExpeditionView V(int seat) => seat == 0 ? room.Local : guest;
+@@ -201,9 +202,48 @@
+ 
+     void Both(QuayCommand command)
+     {
++        bool confirm = command == Open || command == Retry;
++        if (confirm)
++        {
++            var player = services[1];
++            string preset = player.Profile.activePresetId;
++            Check(player.SwitchPreset("build_c").Ok && !guestGuard.Send(guest,command,player) &&
++                player.ActiveAdventures == 0 && player.SwitchPreset(preset).Ok, "changed guest preset");
++            int denied = room.Rejected;
++            Check(guest.Send(G,command) && G.Request(ExpeditionJson<ExpeditionRequest>.Write(new ExpeditionRequest {
++                Ticket = guest.Quay.Ticket, Action = ExpeditionAction.Travel, Command = command,
++                BuildFingerprint = new string('f',64) })), "missing or wrong fingerprint queue");
++            Wait(() => room.Rejected == denied+2, "missing or wrong fingerprint");
++            gateRejects += 2;
++        }
+         int next = room.Accepted + 2;
+-        Check(room.Local.Send(H,command) && guest.Send(G,command), command+" queue");
++        Check(room.Local.Send(H,command) && (confirm ? guestGuard.Send(guest,command,services[1]) : guest.Send(G,command)), command+" queue");
++        if (confirm) Check(services[1].ActiveAdventures == 1 && !services[1].SwitchPreset("build_c").Ok &&
++            !guestGuard.Send(guest,command,services[1]), "guest pending lock");
+         Sync(next, command.ToString());
++    }
++
++    void CancelGate()
++    {
++        int next = room.Accepted + 1;
++        Check(guestGuard.Send(guest,Open,services[1]), "hold guest");
++        Sync(next,"held");
++        Check(guest.Quay.Confirmed && services[1].ActiveAdventures == 1, "wait without unlock");
++        Check(room.Local.Send(H,Cancel), "cancel");
++        Sync(next+1,"cancelled");
++        Check(services.All(s => s.ActiveAdventures == 0), "cancel unlock");
++        Both(NearGate);
++        string preset = services[0].Profile.activePresetId;
++        int denied = room.Rejected;
++        long epoch = guest.Quay.Ticket.Epoch;
++        Check(services[0].SwitchPreset("build_c").Ok && room.Local.Send(H,Open) &&
++            guestGuard.Send(guest,Open,services[1]), "changed host");
++        Wait(() => room.Rejected == denied+1 && guest.Quay.Ticket.Epoch != epoch, "deny changed host");
++        ++gateRejects;
++        Check(room.Starts == 0 && services.All(s => s.ActiveAdventures == 0) && services[0].SwitchPreset(preset).Ok,
++            "host change started or leaked a lock");
++        Log("changed-host",1);
++        Both(NearGate);
+     }
+ 
+     void Gather()
+@@ -212,7 +252,9 @@
+         Check(room.Party.TargetMap == QuayParty.Pier, "missing destination");
+         Both(Loaded); Both(Arrived);
+         Landing(224);
+-        Both(NearGate); Both(Open);
++        Both(NearGate);
++        if (room.Starts == 0) CancelGate();
++        Both(Open);
+     }
+ 
+     void Landing(int y)
+@@ -409,15 +451,11 @@
+     {
+         using var session = room = new ExpeditionSession(H,id,Rules,1,config,services[0],owners[0],owners[1],ledger);
+         using var network = loop = new ExpeditionLoop(H,G,rtt,jitter);
++        using var gate = guestGuard = new GuestBuildGate(G,Rules,new ProgressionCatalog(config),loadouts[1]);
+         G.SnapshotReceived = _ => {
+             guest = ExpeditionView.FromGuest(G);
+             Check(guest != null, "guest snapshot decode");
+-            if (guest.Quay.Phase == QuayPhase.Battle)
+-            {
+-                guestGuard ??= guest.BindGuest(G,Rules,new ProgressionCatalog(config),services[1],loadouts[1]);
+-                Check(guestGuard != null, "guest lock");
+-            }
+-            else { guestGuard?.Dispose(); guestGuard = null; }
++            Check(guestGuard.Sync(guest,services[1]), "guest lock");
+             Observe(1);
+         };
+         Check(loop.Open(id), "handshake");
+@@ -446,7 +484,7 @@
+             Settle();
+         }
+         Check(wins == rounds && losses == 1 && room.Starts == rounds+1 && returns == rounds &&
+-            first.All(v => v == (second ? 0 : 1)) && drops == (condition == "drop" ? 4 : 0) && room.Rejected == 2 &&
++            first.All(v => v == (second ? 0 : 1)) && drops == (condition == "drop" ? 4 : 0) && room.Rejected == 2+gateRejects &&
+             (!room.JournalBlocked && G.GuestSequence > 0 && G.HostSequence > 0), "round count");
+         double mean = loop.Bursts == 0 ? 0 : (double)loop.DelaySum / loop.Bursts;
+         Check(rtt == 0 ? loop.Bursts == 0 : loop.Bursts > 0 && (jitter > 0 ? loop.MaxDelayTicks > 8 &&

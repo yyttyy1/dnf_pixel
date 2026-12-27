@@ -1,0 +1,801 @@
+{
+  "ppu": 32,
+  "facing": -1,
+  "columns": 8,
+  "throwWarningMs": [
+    0,
+    90,
+    180,
+    285,
+    380,
+    450,
+    540,
+    675
+  ],
+  "sheets": {
+    "watcher_guard": {
+      "frame": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        116
+      ],
+      "unique": 40,
+      "sha256": "f4b9dbe5eb6906f61fa264fd93ad98be369c41f8702d770eefeb7aeb3c079b37",
+      "rows": [
+        {
+          "title": "idle",
+          "duration": 960,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "move",
+          "duration": 640,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "warning",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "active",
+          "duration": 500,
+          "indices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "title": "recover",
+          "duration": 1100,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "stagger",
+          "duration": 1100,
+          "indices": [
+            1,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "stone_thrower": {
+      "frame": [
+        128,
+        128
+      ],
+      "foot": [
+        64,
+        116
+      ],
+      "unique": 35,
+      "sha256": "e6f19f700c723c3090cd5c1f77e65ab79df7285bcd4c647a5b904e6bf8ae055d",
+      "rows": [
+        {
+          "title": "idle",
+          "duration": 1200,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "move",
+          "duration": 640,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "warning",
+          "duration": 750,
+          "indices": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ]
+        },
+        {
+          "title": "active",
+          "duration": 1,
+          "indices": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "title": "recover",
+          "duration": 350,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "title": "stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "gatekeeper": {
+      "frame": [
+        256,
+        224
+      ],
+      "foot": [
+        128,
+        212
+      ],
+      "unique": 35,
+      "sha256": "4ce1d536b7556631f8bf4600dd8c80af00a1d954109c84a99194acb1552a681b",
+      "rows": [
+        {
+          "title": "p1_idle/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p1_move/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "p1_gate_charge/warning",
+          "duration": 820,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "p1_gate_charge/active",
+          "duration": 500,
+          "indices": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "title": "p1_gate_charge/recovery",
+          "duration": 950,
+          "indices": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p1_break/stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "gatekeeper_p2": {
+      "frame": [
+        256,
+        224
+      ],
+      "foot": [
+        128,
+        212
+      ],
+      "unique": 35,
+      "sha256": "66f2732f9801ebacef76e4496121cdebaeaf9ef0c8668b01422fa60211f2b26b",
+      "rows": [
+        {
+          "title": "p2_idle/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p2_move/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "p2_gate_charge/warning",
+          "duration": 820,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "p2_gate_charge/active",
+          "duration": 500,
+          "indices": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "title": "p2_gate_charge/recovery",
+          "duration": 950,
+          "indices": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p2_break/stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "gatekeeper_slam": {
+      "frame": [
+        256,
+        224
+      ],
+      "foot": [
+        128,
+        212
+      ],
+      "unique": 33,
+      "sha256": "a012c2c9662be86d877c6c70c6627894af631e5f81bd78ddcf00233a0c0f4fd8",
+      "rows": [
+        {
+          "title": "p1_idle/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p1_move/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "p1_gate_slam/warning",
+          "duration": 520,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "p1_gate_slam/active",
+          "duration": 130,
+          "indices": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "title": "p1_gate_slam/recovery",
+          "duration": 880,
+          "indices": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p1_break/stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "gatekeeper_p2_slam": {
+      "frame": [
+        256,
+        224
+      ],
+      "foot": [
+        128,
+        212
+      ],
+      "unique": 33,
+      "sha256": "b37d9e6ce55ec03e89eca5a2d4cd51b9868c8ef3ef31f7d1824c945d60590dae",
+      "rows": [
+        {
+          "title": "p2_idle/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p2_move/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "p2_gate_slam/warning",
+          "duration": 520,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "p2_gate_slam/active",
+          "duration": 130,
+          "indices": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "title": "p2_gate_slam/recovery",
+          "duration": 880,
+          "indices": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p2_break/stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "gatekeeper_p2_wall": {
+      "frame": [
+        256,
+        224
+      ],
+      "foot": [
+        128,
+        212
+      ],
+      "unique": 35,
+      "sha256": "d583e8923f51a090d020dd1c02abf41f030a56aa7000d890dacc32873e046a43",
+      "rows": [
+        {
+          "title": "p2_idle/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p2_move/loop",
+          "duration": 800,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "p2_gate_wall_charge/warning",
+          "duration": 720,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "title": "p2_gate_wall_charge/active",
+          "duration": 500,
+          "indices": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ]
+        },
+        {
+          "title": "p2_gate_wall_charge/recovery",
+          "duration": 720,
+          "indices": [
+            0,
+            1,
+            2,
+            2,
+            3,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "title": "p2_break/stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "gatekeeper_extra": {
+      "frame": [
+        256,
+        224
+      ],
+      "foot": [
+        128,
+        212
+      ],
+      "unique": 30,
+      "sha256": "017f86533fd424bf4eb79f340b1af7ed761132d272b3cf9057b630f27c1c74a0",
+      "rows": [
+        {
+          "title": "p2_phase/stagger",
+          "duration": 900,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "title": "p1_bell/stagger",
+          "duration": 1800,
+          "indices": [
+            0,
+            2,
+            4,
+            5,
+            6,
+            7,
+            10,
+            12
+          ]
+        },
+        {
+          "title": "p2_bell/stagger",
+          "duration": 1800,
+          "indices": [
+            0,
+            2,
+            4,
+            5,
+            6,
+            7,
+            10,
+            12
+          ]
+        },
+        {
+          "title": "p1_hurt/flash",
+          "duration": 320,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "title": "p2_hurt/flash",
+          "duration": 320,
+          "indices": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "title": "p2_wall_stun/stagger",
+          "duration": 1400,
+          "indices": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10
+          ]
+        }
+      ]
+    }
+  }
+}

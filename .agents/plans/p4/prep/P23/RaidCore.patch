@@ -1,0 +1,152 @@
+diff --git a/P13/Runtime/EraserRaid.cs b/P13/Runtime/EraserRaid.cs
+--- a/P13/Runtime/EraserRaid.cs
++++ b/P13/Runtime/EraserRaid.cs
+@@ -14,6 +14,7 @@
+         readonly TrialRules rules = CampaignTables.Rules.Single();
+         readonly Cue[] cues = CampaignTables.Cues;
+         readonly string[] jobs;
++        readonly string[][] slots;
+         readonly CombatBuild[] builds;
+         readonly RaidFighter[] team;
+         readonly int laneSign;
+@@ -38,7 +39,7 @@
+         bool Flank => Pair && Current.Kind == Mechanic.Core && InRange(team[0]) && InRange(team[1]) &&
+             (team[0].X - TargetX) * (team[1].X - TargetX) < 0;
+ 
+-        public EraserRaid(CombatConfig config, ulong seed, string[] jobs, CombatBuild[] builds)
++        public EraserRaid(CombatConfig config, ulong seed, string[] jobs, CombatBuild[] builds, string[][] frozen = null)
+         {
+             if (config == null || jobs == null || builds == null || jobs.Length < 1 || jobs.Length > 2 || jobs.Length != builds.Length)
+                 throw new ArgumentException("远征需要一或两席已锁定的构筑");
+@@ -46,6 +47,8 @@
+             this.jobs = (string[])jobs.Clone();
+             this.builds = new CombatBuild[jobs.Length];
+             team = new RaidFighter[jobs.Length];
++            slots = new string[jobs.Length][];
++            if (frozen != null && frozen.Length != jobs.Length) throw new ArgumentException("席位数不符");
+             // Reuse the campaign's validation of phase order, cue windows and arena bounds.
+             _ = new TrialRoom(config, rules, cues);
+             for (int i = 0; i < jobs.Length; i++)
+@@ -57,6 +60,12 @@
+                     !b.HasUnlockedSkill(mage ? "summoner_mist" : "swordsman_break"))
+                     throw new ArgumentException("远征构筑尚未同步或缺少本人招式");
+                 this.builds[i] = b;
++                if (frozen == null || mage) { slots[i] = Array.Empty<string>(); continue; }
++                var row = frozen[i];
++                if (row == null || row.Length != 3 || row.Where(SwordForms.Includes).Any(id => !b.HasUnlockedSkill(id)) ||
++                    row.Where(SwordForms.Includes).Distinct().Count() != row.Count(SwordForms.Includes))
++                    throw new ArgumentException("试炼技能槽不符");
++                slots[i] = (string[])row.Clone();
+             }
+             laneSign = DeterministicRng.Range(ref seed, 2) == 0 ? 1 : -1;
+             Start();
+@@ -64,7 +73,7 @@
+ 
+         void Start()
+         {
+-            for (int i = 0; i < team.Length; i++) team[i] = new RaidFighter(config, rules, jobs[i], builds[i]);
++            for (int i = 0; i < team.Length; i++) team[i] = new RaidFighter(config, rules, jobs[i], builds[i], slots[i]);
+             failure = null;
+             state = TrialState.Fighting;
+             hp = Pool;
+diff --git a/P13/Runtime/RaidFighter.cs b/P13/Runtime/RaidFighter.cs
+--- a/P13/Runtime/RaidFighter.cs
++++ b/P13/Runtime/RaidFighter.cs
+@@ -7,7 +7,7 @@
+ 
+ namespace DnfPixel.Expedition
+ {
+-    // One actual M4 player per seat. A trial has no chapter enemies, XP, equipped F/G/H or AI.
++    // One actual M4 player per seat. Only the two locked sword forms can use optional slots, during open Core.
+     internal sealed class RaidFighter
+     {
+         readonly TrialPlayer sword;
+@@ -32,9 +32,10 @@
+         internal int Beats, Interrupts, Swaps, Saves, Blocks, Flanks, Rescue;
+         internal int FlankTick = -1000;
+         internal float CoreDamage;
++        int liftContacts, arcContacts;
+         internal bool Marked;
+ 
+-        internal RaidFighter(CombatConfig config, TrialRules rules, string job, CombatBuild build)
++        internal RaidFighter(CombatConfig config, TrialRules rules, string job, CombatBuild build, string[] slots)
+         {
+             this.rules = rules;
+             this.job = job;
+@@ -51,7 +52,7 @@
+                 return;
+             }
+             var learned = new HashSet<string>(config.skills.Where(s => build.HasUnlockedSkill(s.id)).Select(s => s.id));
+-            sword = new TrialPlayer(config, build, learned, rules.SpawnX, rules.CenterY);
++            sword = new TrialPlayer(config, build, learned, rules.SpawnX, rules.CenterY, slots);
+             cost = config.Skill("swordsman_break").mp;
+             int Reach(string id) => rules.TargetRadius + (int)config.Skill(id).segments
+                 .SelectMany(seg => seg.events ?? Array.Empty<SkillEvent>()).Where(e => e.active && e.type == "hitbox")
+@@ -116,15 +117,19 @@
+                 return;
+             }
+             sword.Tick(c, (hit, damage) => {
+-                if (!open || !occupied || Math.Abs(Y - y) > 32 ||
+-                    Math.Abs(X + sword.Facing * hit.offset[0] - x) > hit.size[0] * .5f + rules.TargetRadius)
++                bool form = sword.FormId != null;
++                if (!open || !occupied || (form ? phase != Mechanic.Core ||
++                    !SwordForms.Reaches(hit, x - X, y - Y, sword.Facing) : Math.Abs(Y - y) > 32 ||
++                    Math.Abs(X + sword.Facing * hit.offset[0] - x) > hit.size[0] * .5f + rules.TargetRadius))
+                 { Say(Miss()); return false; }
+                 if ((phase == Mechanic.Beat || phase == Mechanic.Fold) &&
+                     sword.Action != CombatAction.BasicAttack && sword.Action != CombatAction.Chase) return false;
++                if (sword.FormId == SwordForms.Lift) ++liftContacts;
++                if (sword.FormId == SwordForms.Arc) ++arcContacts;
+                 HitAction = sword.Action;
+                 Damage += damage;
+                 return true;
+-            });
++            }, phase == Mechanic.Core && open && occupied);
+         }
+ 
+         internal RaidSeat Read(int padX, int padY, bool lit)
+@@ -132,6 +137,11 @@
+             var pact = caster?.Summon;
+             return new RaidSeat {
+                 Job = job, X = X, Y = Y, Hp = Hp, Mp = sword?.Mp ?? caster.Mp,
++                FormId = sword?.FormId, LiftContacts = liftContacts, ArcContacts = arcContacts,
++                FormSegment = sword?.FormId == null ? null : sword.VisualSegment,
++                FormProgress = sword?.FormId == null ? 0 : sword.VisualProgress,
++                LiftCooldownMs = sword?.FormCooldown(SwordForms.Lift) ?? 0,
++                ArcCooldownMs = sword?.FormCooldown(SwordForms.Arc) ?? 0,
+                 MaxHp = rules.MaxHp, MaxMp = rules.MaxMp, InterruptCost = cost,
+                 Facing = sword?.Facing ?? caster.Facing, BasicReach = basicReach, InterruptReach = breakReach,
+                 InterruptCooldown = pact?.OwlCooldown ?? (int)Math.Ceiling(sword.TrialBreakCooldown / CombatFrameClock.TickMs),
+diff --git a/P13/Runtime/RaidFrame.cs b/P13/Runtime/RaidFrame.cs
+--- a/P13/Runtime/RaidFrame.cs
++++ b/P13/Runtime/RaidFrame.cs
+@@ -35,6 +35,9 @@
+     {
+         public string Job, Feedback;             // swordsman / summoner; transient cue, null if none
+         public float X, Y, Hp, Mp, MaxHp, MaxMp, InterruptCost;
++        public string FormId, FormSegment;
++        public float FormProgress, LiftCooldownMs, ArcCooldownMs;
++        public int LiftContacts, ArcContacts;
+         public int Facing, InterruptCooldown, Bond, FoxLife, OwlLife, StoneLife;
+         public int BasicReach, InterruptReach;   // forward limits including target radius, |dy| <= 32
+         public int PadX, PadY;                    // Fold only; duo assigned pad ±50 X, ±28 Y
+diff --git a/P19/Runtime/ExpeditionSession.cs b/P19/Runtime/ExpeditionSession.cs
+--- a/P19/Runtime/ExpeditionSession.cs
++++ b/P19/Runtime/ExpeditionSession.cs
+@@ -15,6 +15,7 @@
+         readonly ProgressionCatalog catalog;
+         readonly ProgressionService local;
+         readonly ExpeditionOwner[] owners;
++        public const string CoreRules = "raid-v1.1-sword-core-1";
+         readonly string rules;
+         readonly ulong seed;
+         readonly ExpeditionLedger ledger;
+@@ -91,7 +92,7 @@
+                     slots[seat] = entry.Skills;
+                 }
+                 if (!candidate.BindLocal(0, local) || !candidate.Seal(2)) return false;
+-                var next = new EraserRaid(catalog.Config, seed, jobs, builds);
++                var next = new EraserRaid(catalog.Config, seed, jobs, builds, rules == CoreRules ? slots : null);
+                 if (!host.SetRun(id)) return false;
+                 frozen = candidate;
+                 raid = next;

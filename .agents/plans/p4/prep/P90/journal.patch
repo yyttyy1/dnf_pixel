@@ -1,0 +1,30 @@
+--- a/Assets/Campaign/Runtime/Adventure/JournalTasks.cs
++++ b/Assets/Campaign/Runtime/Adventure/JournalTasks.cs
+@@ -181,6 +181,7 @@
+             ListRegionalTasks(graph, rows, Fight, Delivery);
+             AddRumors(rows);
+             AddBounties(rows);
++            AddOptionalTasks(rows);
+         }
+ 
+         void ListRegionalTasks(ChapterOptions graph, List<JournalTask> rows,
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -37,6 +37,7 @@
+         internal WorldDriver(Campaign game, CampaignControls controls, InputRouter keys, byte[] broken, byte[] repaired)
+         {
+             this.game = game; this.controls = controls; this.keys = keys;
++            game.AttachJournalRoutes(Ferries);
+             if (game.P.classId == Progression.CharacterClassCatalog.Summoner) SummonMotion = new SummonTownMotion();
+             input = new TownInput(game, controls, keys) { Touch = Touch };
+             Nav = new TownWalkV02(broken, repaired);
+--- a/Assets/Campaign/Runtime/Features/lanternTown/LanternBoard.cs
++++ b/Assets/Campaign/Runtime/Features/lanternTown/LanternBoard.cs
+@@ -40,6 +40,7 @@
+             if (!f.Open)
+             {
+                 if (!f.Begin()) { CloseSite(); return true; }
++                DiscoverSailings(true);
+                 lanternNotice = -1;
+                 index = 0;
+             }

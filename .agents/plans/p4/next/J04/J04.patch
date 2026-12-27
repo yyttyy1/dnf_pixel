@@ -1,0 +1,112 @@
+--- a/Assets/Campaign/Runtime/Features/bounty/BountyBook.cs
++++ b/Assets/Campaign/Runtime/Features/bounty/BountyBook.cs
+@@ -34,9 +34,19 @@
+         CombatEnemy[] wave;
+         int defeatedBoss = -1;
+         internal string Message { get; private set; }
+-        internal int Worn => (record >> 16) - 1;
+-        internal bool Claimed(int i) => (record & 1 << i) != 0;
+-        internal bool Gilt(int chapter) => ((record | giltPending) & 1 << (12 + chapter)) != 0;
++        // A main-save rollback can predate this sidecar. Keep the file intact but only
++        // expose awards backed by the current character's clears and a committed record.
++        internal int Worn
++        {
++            get
++            {
++                int index = (record >> 16) - 1;
++                return index >= 0 && Ready(index) ? index : -1;
++            }
++        }
++        internal bool Claimed(int i) => Ready(i) && (record & 1 << i) != 0;
++        internal bool Gilt(int chapter) => (record & 1 << (12 + chapter)) != 0 &&
++            cleared.Contains("C" + (chapter + 1) + "-04");
+         internal int Kills(int i) => kills[i];
+         internal bool Ready(int i) => kills[i] >= Jobs[i].goal;
+         internal bool NeedsSave => giltPending != 0;
+--- a/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
++++ b/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
+@@ -98,13 +98,24 @@
+             string name = CheckName(raw);
+             string id = Guid.NewGuid().ToString("N");
+             var next = new List<Slot>(slots) { new Slot(id, name) };
+-            Commit(next, id, () => {
+-                string file = SavePath(id);
+-                if (Directory.Exists(Path.GetDirectoryName(file))) throw new IOException("角色编号已使用，请重试。");
+-                // Finish a fresh campaign via its own service before publishing the slot.
+-                initialize(file);
+-                if (!File.Exists(file)) throw new IOException("未完成新角色存档。");
+-            });
++            Commit(next, id, initialize ?? throw new ArgumentNullException(nameof(initialize)));
++        }
++
++        // Called under the roster writer lock, only for a newly allocated, unpublished ID.
++        // Never recursively remove a directory or erase files if publication is uncertain.
++        void DiscardDraft(string file)
++        {
++            try
++            {
++                string folder = Path.GetDirectoryName(file);
++                if (Read(path) != observed || !Directory.Exists(folder) ||
++                    (File.GetAttributes(folder) & FileAttributes.ReparsePoint) != 0) return;
++                File.Delete(file + ".tmp");
++                File.Delete(file + ".bak");
++                File.Delete(file);
++                Directory.Delete(folder, false);
++            }
++            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
+         }
+
+         internal void Select(string id)
+@@ -170,7 +181,7 @@
+             return result;
+         }
+
+-        void Commit(List<Slot> next, string selected, Action prepare = null)
++        void Commit(List<Slot> next, string selected, Action<string> initialize = null)
+         {
+             if (locked) throw new InvalidOperationException(Notice);
+             if (next.Count(x => !x.Archived) > Capacity) throw new ArgumentException("席位已满，先归档一个角色。");
+@@ -182,16 +193,34 @@
+                     throw new InvalidOperationException("其他窗口已修改名册，请重新启动游戏。");
+                 string text = Encode(next, selected);
+                 string tmp = path + ".tmp";
+-                ProfileStorage.WriteComplete(tmp, Utf8.GetBytes(text));
+-                string check = Read(tmp);
+-                Decode(check, out _);
+-                if (check != text) throw new IOException("名册写入校验失败。");
+-                prepare?.Invoke();
+-                if (observed == null) File.Move(tmp, path);
+-                else
++                string draft = null;
++                try
+                 {
+-                    File.Replace(tmp, path, recovered ? path + ".rejected-" + Guid.NewGuid().ToString("N") : path + ".bak", true);
+-                    if (!recovered) observedBackup = observed;
++                    ProfileStorage.WriteComplete(tmp, Utf8.GetBytes(text));
++                    string check = Read(tmp);
++                    Decode(check, out _);
++                    if (check != text) throw new IOException("名册写入校验失败。");
++                    if (initialize != null)
++                    {
++                        string file = SavePath(selected);
++                        if (Directory.Exists(Path.GetDirectoryName(file))) throw new IOException("角色编号已使用，请重试。");
++                        draft = file;
++                        initialize(file);
++                        if (!File.Exists(file)) throw new IOException("未完成新角色存档。");
++                    }
++                    if (observed == null) File.Move(tmp, path);
++                    else
++                    {
++                        File.Replace(tmp, path, recovered ? path + ".rejected-" + Guid.NewGuid().ToString("N") : path + ".bak", true);
++                        if (!recovered) observedBackup = observed;
++                    }
++                }
++                catch
++                {
++                    if (draft != null) DiscardDraft(draft);
++                    try { File.Delete(tmp); }
++                    catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
++                    throw;
+                 }
+                 observed = text;
+                 slots = next;

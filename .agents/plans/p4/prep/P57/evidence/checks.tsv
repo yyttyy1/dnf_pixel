@@ -1,0 +1,93 @@
+1	PASS	empty directory is not a migration
+2	PASS	brand-new seat stamped before play
+3	PASS	v13 original intact
+4	PASS	no inferred awards
+5	PASS	future activities gated
+6	PASS	first journey lights pier
+7	PASS	second route idempotent
+8	PASS	sidecars and backup preserved
+9	PASS	idempotent migration
+10	PASS	v13 rollback via independent copy
+11	PASS	do not downgrade live tree
+12	PASS	v14 migrated with dormant festival
+13	PASS	lantern win unlocks without auto-equipping
+14	PASS	choose CopperLeaf dress=True
+15	PASS	restart CopperLeaf dress=True
+16	PASS	write lock preserves outfit CopperLeaf dress=True
+17	PASS	choose CopperLeaf dress=False
+18	PASS	restart CopperLeaf dress=False
+19	PASS	write lock preserves outfit CopperLeaf dress=False
+20	PASS	choose PaperKite dress=True
+21	PASS	restart PaperKite dress=True
+22	PASS	write lock preserves outfit PaperKite dress=True
+23	PASS	choose PaperKite dress=False
+24	PASS	restart PaperKite dress=False
+25	PASS	write lock preserves outfit PaperKite dress=False
+26	PASS	choose Off dress=True
+27	PASS	restart Off dress=True
+28	PASS	write lock preserves outfit Off dress=True
+29	PASS	choose Off dress=False
+30	PASS	restart Off dress=False
+31	PASS	write lock preserves outfit Off dress=False
+32	PASS	malformed choice and replay
+33	PASS	v14 rollback retains festival
+34	PASS	v15 solo complete preserves town
+35	PASS	all non-side profile fields unchanged
+36	PASS	MistCrossing practice/defeat/invalid
+37	PASS	MistCrossing durable request before retry
+38	PASS	MistCrossing no premature unlock
+39	PASS	MistCrossing cannot overwrite original request
+40	PASS	MistCrossing locked restart #0
+41	PASS	MistCrossing locked restart #1
+42	PASS	MistCrossing restart prevents abandoning or switching
+43	PASS	MistCrossing campaign retry resolves exactly once
+44	PASS	MistCrossing interrupted after commit before request removal
+45	PASS	LanternWalk practice/defeat/invalid
+46	PASS	LanternWalk durable request before retry
+47	PASS	LanternWalk no premature unlock
+48	PASS	LanternWalk cannot overwrite original request
+49	PASS	LanternWalk locked restart #0
+50	PASS	LanternWalk locked restart #1
+51	PASS	LanternWalk restart prevents abandoning or switching
+52	PASS	LanternWalk campaign retry resolves exactly once
+53	PASS	LanternWalk interrupted after commit before request removal
+54	PASS	MirrorHall practice/defeat/invalid
+55	PASS	MirrorHall durable request before retry
+56	PASS	MirrorHall no premature unlock
+57	PASS	MirrorHall cannot overwrite original request
+58	PASS	MirrorHall locked restart #0
+59	PASS	MirrorHall locked restart #1
+60	PASS	MirrorHall restart prevents abandoning or switching
+61	PASS	MirrorHall campaign retry resolves exactly once
+62	PASS	MirrorHall interrupted after commit before request removal
+63	PASS	reject ticket type, seat, run, handle
+64	PASS	reject ticket type, seat, run, handle
+65	PASS	reject ticket type, seat, run, handle
+66	PASS	reject ticket type, seat, run, handle
+67	PASS	reject ticket type, seat, run, handle
+68	PASS	missing host evidence
+69	PASS	pair write lock
+70	PASS	pair retry requires original verified receipt
+71	PASS	pair complete
+72	PASS	pair to solo share grant without changing expedition
+73	PASS	solo to pair shared grant
+74	PASS	summoner direct v11 to v15 skips mist
+75	PASS	reject swapped character path
+76	PASS	reused display name inherits no state
+77	PASS	switch back restores original stable character
+78	PASS	summoner pending on locked selected seat
+79	PASS	roster cannot switch while terminal request is pending
+80	PASS	no new seat while pending
+81	PASS	summoner first voyage after festival
+82	PASS	switch after settlement
+83	PASS	prepare paid state
+84	PASS	damaged main retained before upgrade
+85	PASS	backup restores paid copy without a second payout
+86	PASS	double damage blocks play
+87	PASS	double damage originals retained
+88	PASS	reject unknown profile version 
+89	PASS	preserve future file 
+90	PASS	reject unknown profile version .bak
+91	PASS	preserve future file .bak
+92	PASS	stale session cannot overwrite another win
+93	PASS	unqualified character

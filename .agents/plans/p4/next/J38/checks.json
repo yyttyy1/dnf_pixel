@@ -1,0 +1,142 @@
+{
+  "clips": {
+    "walk-right": {
+      "count": 8,
+      "ms": 800,
+      "loop": true,
+      "travel": 28,
+      "airborne": []
+    },
+    "walk-left": {
+      "count": 8,
+      "ms": 800,
+      "loop": true,
+      "travel": -28,
+      "airborne": []
+    },
+    "run-right": {
+      "count": 8,
+      "ms": 800,
+      "loop": true,
+      "travel": 48,
+      "airborne": [
+        3,
+        7
+      ]
+    },
+    "run-left": {
+      "count": 8,
+      "ms": 800,
+      "loop": true,
+      "travel": -48,
+      "airborne": [
+        3,
+        7
+      ]
+    },
+    "start-right": {
+      "count": 9,
+      "ms": 900,
+      "loop": false,
+      "travel": 18,
+      "airborne": []
+    },
+    "stop-right": {
+      "count": 9,
+      "ms": 900,
+      "loop": false,
+      "travel": 0,
+      "airborne": []
+    },
+    "accelerate-right": {
+      "count": 5,
+      "ms": 500,
+      "loop": false,
+      "travel": 21,
+      "airborne": [
+        3
+      ]
+    },
+    "brake-right": {
+      "count": 5,
+      "ms": 500,
+      "loop": false,
+      "travel": 17,
+      "airborne": [
+        3
+      ]
+    },
+    "start-left": {
+      "count": 4,
+      "ms": 400,
+      "loop": false,
+      "travel": 0,
+      "airborne": []
+    },
+    "stop-left": {
+      "count": 4,
+      "ms": 400,
+      "loop": false,
+      "travel": 0,
+      "airborne": []
+    },
+    "accelerate-left": {
+      "count": 5,
+      "ms": 500,
+      "loop": false,
+      "travel": -21,
+      "airborne": [
+        3
+      ]
+    },
+    "brake-left": {
+      "count": 5,
+      "ms": 500,
+      "loop": false,
+      "travel": -17,
+      "airborne": [
+        3
+      ]
+    },
+    "turn-right-to-left": {
+      "count": 9,
+      "ms": 900,
+      "loop": false,
+      "travel": 0,
+      "airborne": []
+    },
+    "turn-left-to-right": {
+      "count": 9,
+      "ms": 900,
+      "loop": false,
+      "travel": 0,
+      "airborne": []
+    },
+    "idle": {
+      "count": 60,
+      "ms": 6000,
+      "loop": true,
+      "travel": 0,
+      "airborne": []
+    }
+  },
+  "check": [
+    "grip/palm/tip",
+    "alpha",
+    "PNG + ORA roundtrip",
+    "spirit/FX separation",
+    "weapon removal and stack recomposition",
+    "grounded sole and planted travel",
+    "loop t0=t800",
+    "approved idle match 60x3"
+  ],
+  "review": {
+    "heights": [
+      36,
+      48
+    ],
+    "routeCount": 73,
+    "walkable": true,
+    "depth": 463
+  }
+}

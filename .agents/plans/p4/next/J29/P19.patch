@@ -1,0 +1,81 @@
+--- a/P19/Runtime/ExpeditionSession.cs
++++ b/P19/Runtime/ExpeditionSession.cs
+@@ -1,5 +1,4 @@
+ using System;
+-using System.IO;
+ using DnfPixel.Combat;
+ using DnfPixel.Progression;
+ using DnfPixel.World;
+@@ -23,7 +22,7 @@
+         readonly RaidBuildSeat[] admitted = new RaidBuildSeat[2];
+         readonly string[] loadouts = new string[2];
+         readonly string[][] slots = new string[2][];
+-        readonly string[] pending = new string[2];
++        string[] pending = new string[2];
+         RaidBuildLock frozen;
+         EraserRaid raid;
+         int deliveries;
+@@ -149,18 +148,10 @@
+ 
+         bool RecordBoth()
+         {
+-            try
+-            {
+-                if (!ledger.RecordVictory(host.RunId, false, true, owners)) return false;
+-                var a = ledger.Pending(host.RunId, owners[0]);
+-                var b = ledger.Pending(host.RunId, owners[1]);
+-                if (a == null || b == null) return false;
+-                pending[0] = a;
+-                pending[1] = b;
+-                return true;
+-            }
+-            catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException)
+-            { return false; }
++            if (!ExpeditionSettlement.CommitPair(ledger, host.RunId, false, Frame.State == TrialState.Cleared,
++                owners, out var pair)) return false;
++            pending = pair;
++            return true;
+         }
+ 
+         void Receive(int seat, string payload)
+@@ -179,11 +170,12 @@
+                 case ExpeditionAction.Travel: return Party.Dispatch(seat, t, req.Command);
+                 case ExpeditionAction.ConfirmFirst:
+                 case ExpeditionAction.ConfirmAgain:
+-                    if (Party.Phase != QuayPhase.Settlement || !Party.Snapshot(seat).Arrived ||
++                    if (Party.Phase != QuayPhase.Settlement || !Party.Snapshot(seat).Arrived || Party.Snapshot(seat).Settled ||
+                         string.IsNullOrEmpty(req.Receipt) || req.Receipt != pending[seat] ||
+                         !ledger.Acknowledge(owners[seat], req.Receipt)) return false;
++                    if (!Party.Settled(t, req.Action == ExpeditionAction.ConfirmFirst)) return false;
+                     pending[seat] = null;
+-                    return Party.Settled(t, req.Action == ExpeditionAction.ConfirmFirst);
++                    return true;
+                 case ExpeditionAction.RepairBridge:
+                     if (Party.Phase != QuayPhase.Lobby) return false;
+                     SharedRequests++;
+--- a/P19/Runtime/ExpeditionView.cs
++++ b/P19/Runtime/ExpeditionView.cs
+@@ -65,18 +65,17 @@
+                 string.IsNullOrEmpty(Receipt)) return ExpeditionClaim.Rejected;
+             var receipt = ExpeditionReceipt.Read(Receipt);
+             if (receipt == null || receipt.RunId != link.RunId) return ExpeditionClaim.Rejected;
+-            return ExpeditionPayout.Claim(service, owner, Receipt, (who, token) =>
++            return ExpeditionSettlement.Resume(service, owner, Receipt, (who, token) =>
+                 who.Key == owner.Key && token == Receipt && (link.Host
+                     ? authority?.Confirms(who, token) == true : FromGuest(link)?.Receipt == token));
+         }
+ 
+         public bool Confirm(ExpeditionLink link, ProgressionService service, ExpeditionClaim result)
+         {
+-            if (result != ExpeditionClaim.FirstWin && result != ExpeditionClaim.AlreadyCompleted) return false;
+-            var receipt = ExpeditionReceipt.Read(Receipt);
+-            if (receipt == null || receipt.RunId != link.RunId) return false;
+-            // The persisted key distinguishes a retry after ACK loss from a later victory.
+-            bool first = service.Profile.world.claimedWorldRewards.Contains(receipt.ClaimKey);
++            if (!link.Joined || Quay.Phase != QuayPhase.Settlement || !Quay.Arrived || Quay.Settled ||
++                Quay.Ticket.Seat != link.LocalSeat || Quay.Ticket.PlayerId != link.PlayerId || Quay.RunId != link.RunId ||
++                !ExpeditionSettlement.TryConfirm(service, link.PlayerId, link.RunId, Receipt, result, out bool first))
++                return false;
+             return Send(link, first ? ExpeditionAction.ConfirmFirst : ExpeditionAction.ConfirmAgain, Receipt);
+         }
+ 

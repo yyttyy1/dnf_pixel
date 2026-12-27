@@ -1,0 +1,18 @@
+P19 d5d668cbfa89bd2c78fa024047b5d911e4be772e6927d5b12875fade867d02c9
+compiled dac5909f44a704c4d1b2fc2cbdd668ba10dd1167d8a4a98d5378d5d43728039a
+90e876de7e5d6a4c6e8d0837faf061dc9c76e30b07bd162abd3630e0df9d6c9c  evidence.sha256
+1f54abc3bef7a5e30e983ca12eb908ef0906c130e9c361b3725c6806e02569ca  RaidCore.patch
+5254e915fb0e22642541154e502e1c4e6d6d00529ac907aa670a8faed0d217ce  RaidDriver.patch
+7b72ea07bf4b8db58e22047161d45039a8fe847f226b87230b8744944c7eb788  RaidCheck.cs
+7ce32a1b3ebe193d54d4ce935b1a6bf3ac81afa78f067f5f11cb225cddde0bee  raid_check.py
+same run resumed after G impact: one arc, MP and contribution kept, cooldown advanced
+local-SS raid-v1.1-sword-core-1: six phases, guest confirmed H lift tick=12, G arc tick=23
+PASS local-SS battles=2 returns=1 drops=1
+local-SM raid-v1.1-sword-core-1: six phases, guest confirmed H lift tick=12, G arc tick=0
+PASS local-SM battles=2 returns=1 drops=0
+local-MS raid-v1.1-sword-core-1: six phases, guest confirmed H lift tick=0, G arc tick=23
+PASS local-MS battles=2 returns=1 drops=0
+local-old raid-v1: six phases, guest confirmed H lift tick=0, G arc tick=0
+PASS local-old battles=2 returns=1 drops=0
+P23 passed=4/4
+PASS rollback: 227 files match original

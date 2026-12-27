@@ -1,0 +1,9 @@
+PASS seat 0 load/open/retry at 14999/15000 ms; peer leave, duplicate, first+repeat
+PASS seat 1 load/open/retry at 14999/15000 ms; peer leave, duplicate, first+repeat
+PASS SS-0,0,1,swordsman,swordsman,2,2,True,5781,1052
+PASS SS-1,1,0,swordsman,swordsman,2,2,False,5839,1069
+PASS SM-0,0,1,swordsman,summoner,2,2,True,5645,1019
+PASS SM-1,1,0,swordsman,summoner,2,2,False,5654,1020
+PASS MM-0,0,1,summoner,summoner,2,2,True,5451,972
+PASS MM-1,1,0,summoner,summoner,2,2,False,5418,964
+PASS 1260 checks, 300 observations; local E2 loopback, two map clients

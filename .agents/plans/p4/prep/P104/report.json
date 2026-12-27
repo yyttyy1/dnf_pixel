@@ -1,0 +1,295 @@
+{
+  "authorized": false,
+  "defaultOn": false,
+  "checks": 1584,
+  "pairedRestores": 84,
+  "comparisons": 726,
+  "rejected": [
+    "default-off",
+    "no-run",
+    "duplicate-owner",
+    "town",
+    "row-width",
+    "unknown-item",
+    "two-same-skill",
+    "job",
+    "pool-order",
+    "closed-pool",
+    "stale-tick",
+    "same-tick-before-switch",
+    "another-run",
+    "swapped-seats",
+    "missing-history",
+    "duplicate-hit",
+    "reordered-hit",
+    "missing-late-hit",
+    "new-preset-on-old-cast",
+    "player",
+    "wrong-revision",
+    "backup-edited",
+    "mp-reset",
+    "skill-cd-reset",
+    "switch-cd-reset",
+    "sequence-reset",
+    "cast-reuse",
+    "reverse-clock",
+    "old-instance",
+    "second-writer",
+    "reopen-after-leave"
+  ],
+  "cases": [
+    {
+      "pair": "SS",
+      "first": "swordsman",
+      "second": "swordsman",
+      "restores": 28,
+      "history": [
+        {
+          "AtQ": 780,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 0
+        },
+        {
+          "AtQ": 780,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 0
+        },
+        {
+          "AtQ": 1335,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 1
+        },
+        {
+          "AtQ": 1335,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 1
+        },
+        {
+          "AtQ": 1600,
+          "Seat": 0,
+          "Cast": 2,
+          "Preset": 1,
+          "Carrier": "actor",
+          "Event": 0
+        },
+        {
+          "AtQ": 1775,
+          "Seat": 1,
+          "Cast": 2,
+          "Preset": 0,
+          "Carrier": "actor",
+          "Event": 0
+        },
+        {
+          "AtQ": 1890,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 2
+        },
+        {
+          "AtQ": 1890,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 2
+        }
+      ],
+      "finish": [
+        {
+          "Mp": 35,
+          "Remaining": 3593,
+          "Active": 0
+        },
+        {
+          "Mp": 35,
+          "Remaining": 3600,
+          "Active": 1
+        }
+      ]
+    },
+    {
+      "pair": "SC",
+      "first": "swordsman",
+      "second": "summoner",
+      "restores": 28,
+      "history": [
+        {
+          "AtQ": 780,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 0
+        },
+        {
+          "AtQ": 780,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "mock_companion",
+          "Event": 0
+        },
+        {
+          "AtQ": 1335,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 1
+        },
+        {
+          "AtQ": 1335,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "mock_companion",
+          "Event": 1
+        },
+        {
+          "AtQ": 1600,
+          "Seat": 0,
+          "Cast": 2,
+          "Preset": 1,
+          "Carrier": "actor",
+          "Event": 0
+        },
+        {
+          "AtQ": 1775,
+          "Seat": 1,
+          "Cast": 2,
+          "Preset": 0,
+          "Carrier": "actor",
+          "Event": 0
+        },
+        {
+          "AtQ": 1890,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "entity:edge_storm_echo",
+          "Event": 2
+        },
+        {
+          "AtQ": 1890,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "mock_companion",
+          "Event": 2
+        }
+      ],
+      "finish": [
+        {
+          "Mp": 35,
+          "Remaining": 3593,
+          "Active": 0
+        },
+        {
+          "Mp": 80,
+          "Remaining": 3600,
+          "Active": 1
+        }
+      ]
+    },
+    {
+      "pair": "CC",
+      "first": "summoner",
+      "second": "summoner",
+      "restores": 28,
+      "history": [
+        {
+          "AtQ": 780,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "mock_companion",
+          "Event": 0
+        },
+        {
+          "AtQ": 780,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "mock_companion",
+          "Event": 0
+        },
+        {
+          "AtQ": 1335,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "mock_companion",
+          "Event": 1
+        },
+        {
+          "AtQ": 1335,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "mock_companion",
+          "Event": 1
+        },
+        {
+          "AtQ": 1600,
+          "Seat": 0,
+          "Cast": 2,
+          "Preset": 1,
+          "Carrier": "actor",
+          "Event": 0
+        },
+        {
+          "AtQ": 1775,
+          "Seat": 1,
+          "Cast": 2,
+          "Preset": 0,
+          "Carrier": "actor",
+          "Event": 0
+        },
+        {
+          "AtQ": 1890,
+          "Seat": 0,
+          "Cast": 1,
+          "Preset": 0,
+          "Carrier": "mock_companion",
+          "Event": 2
+        },
+        {
+          "AtQ": 1890,
+          "Seat": 1,
+          "Cast": 1,
+          "Preset": 1,
+          "Carrier": "mock_companion",
+          "Event": 2
+        }
+      ],
+      "finish": [
+        {
+          "Mp": 80,
+          "Remaining": 3593,
+          "Active": 0
+        },
+        {
+          "Mp": 80,
+          "Remaining": 3600,
+          "Active": 1
+        }
+      ]
+    }
+  ],
+  "inputDigest": "366732037824b341ce13393dd28c02a4891311b80df3fb5b91a387d77d76aed0"
+}

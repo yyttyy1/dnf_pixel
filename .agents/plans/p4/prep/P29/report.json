@@ -1,0 +1,620 @@
+{
+  "scope": "只读原招验证；载体时刻为提案，未实装；保底与转换仅用合成状态。",
+  "toolsSha256": {
+    "v2/shape-compat/check.py": "e96f95c0b125ef651257f86d95aecfc5b2fc6642e75b9eae65ce75fbfd3b8ace",
+    "v2/shape-compat/Probe.cs": "aa5c478f325fd4e7cfaea2ec4c8ea61076a1756f71c0699f167cf12c52e3fa3e",
+    "p4/next/G08/check.py": "bf4524d1216823e1a69eee7a435a6bc9e26fc7485ad9452a8e575fdd581b5297",
+    "Check.cs": "7a281305d06ebf48b00c53aab061d130755f5c0f1b90c9351a1ef9c72d7fedc2",
+    "FirstStone.json": "9f18f7f274c98818e094b6a54721cbca3158e30a601381ca86a4ac6b708361f8",
+    "probe.py": "d1a924010c1ac00f5dd92d5473a3f9a89924d92e4530f71e8a7c0de3b729f103",
+    "budget.py": "5b045effec3ba51e46c1dbb3deb255c9ee9c629d478171b0c70fed1e70cf8d42",
+    "check.py": "2cc87b7074c9c60f3d6e142a2c58c67fdf435502ef0257af8d1793a11cbf1149"
+  },
+  "j23": {
+    "manifestSha256": "0be224868f9b5e1cc01b43d387eac1a17fbbc4b3b742fae3b4d0f970fde77d22",
+    "verifiedFiles": 174,
+    "base": {
+      "skills": 8,
+      "segments": 24,
+      "events": 10,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 24,
+        "segments[].durationScale": 24,
+        "segments[].events[].active": 10
+      }
+    },
+    "cast120Hz": {
+      "before": 431,
+      "after": 371,
+      "cdAfterFirstTickMs": 13991.667,
+      "finishTick": 104,
+      "cdAtFinishMs": 13133.333
+    },
+    "jobs": [
+      {
+        "job": "swordsman",
+        "skills": 8,
+        "gear": 20,
+        "levelSlotChecks": 1500,
+        "legalLayouts": 73
+      },
+      {
+        "job": "summoner",
+        "skills": 9,
+        "gear": 20,
+        "levelSlotChecks": 2850,
+        "legalLayouts": 1
+      }
+    ]
+  },
+  "j25": {
+    "manifestSha256": "5ed7cac7584c4a96ae7a7a9f9fa83895bceb886dd75ae915c6c7a3b018102a7d",
+    "verifiedFiles": 176,
+    "base": {
+      "skills": 8,
+      "segments": 24,
+      "events": 10,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 24,
+        "segments[].durationScale": 24,
+        "segments[].events[].active": 10
+      }
+    },
+    "cast120Hz": {
+      "before": 431,
+      "after": 371,
+      "cdAfterFirstTickMs": 13991.667,
+      "finishTick": 104,
+      "cdAtFinishMs": 13133.333
+    },
+    "jobs": [
+      {
+        "job": "swordsman",
+        "skills": 8,
+        "gear": 20,
+        "levelSlotChecks": 1500,
+        "legalLayouts": 73
+      },
+      {
+        "job": "summoner",
+        "skills": 13,
+        "gear": 20,
+        "levelSlotChecks": 3300,
+        "legalLayouts": 73
+      }
+    ]
+  },
+  "reviewedRuntimeDeltaSha256": {
+    "Assets/Campaign/Runtime/Combat/BattleSimulation.cs": "130228df0b39920af14b7d8b9a8e647ce0be33d540806771ddd04026ffb6e293",
+    "Assets/Campaign/Runtime/Combat/CombatActor.cs": "3cfc61f2e79be0c343eadc1252f34b084b0a694c37d83891827ec0459956695c",
+    "Assets/Campaign/Runtime/Combat/CourtEncounter.cs": "b14afb8cd3f9e4651ff9042875c70604ffa61e14aa383ddecd2164df404c16e6",
+    "Assets/Campaign/Runtime/Combat/MineEncounter.cs": "b5fd3284e4002e819ba86328884ff3db9767a1d257c700bbe1cc30fc8d96f836",
+    "Assets/Campaign/Runtime/Combat/SummonBattle.cs": "0c43f5177a5810be5ec72382bc66c1ff6448426b261e8d9e22a77a5db7355dc9",
+    "Assets/Campaign/Runtime/Combat/SummonPact.cs": "587f3ddb5fa399d42a9be8c945a25151e903c5afa137becc13e557b9ccc1319e",
+    "Assets/Campaign/Runtime/Progression/AdventureSession.cs": "e4aa64e4a184d6d2ccce0a02319f195ec26bad9b316a6415c290f777f70e8f16",
+    "Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs": "e02961bac022e3b2e0f3aec1152c3991712357dce160b586661231f57b21b152",
+    "Assets/Campaign/Runtime/Progression/EchoLedger.cs": "813d1a5beb9d13b02319169562ebd4bea5a4217846472ba1c05416e7895d278e",
+    "Assets/Campaign/Runtime/Progression/SkillLoadout.cs": "746595333fc41f9a1ed991f2b2f45a2b28f7f1c015c357920adbd91af83bcef3",
+    "Assets/Campaign/Runtime/Progression/SummonGear.cs": "a06287bb454155de0cdaaf3f4f43f6e55f3fd4a54ec5db451ed507ddbf163b0e",
+    "Assets/Campaign/Runtime/Progression/SummonGrowth.cs": "bf12bafdb828a19de29fd50a02fcab4e4278e3e19299e8dc71a691283d06f57f",
+    "Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs": "32a2ad09cb24dd2481f9662ebb2046d8fc1cb4648096bd425fc8fbee97867a11",
+    "Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs": "bc4748f5ea7caf15cce590b18e35b9995c69d1c79b153e46898fa5ce30487869",
+    "Assets/Campaign/Runtime/SoloTrial/TrialGate.cs": "21cd5943fcc8b8823d2db1a9217a866d7dbcfee532c5f3e27ed13b02bb2096d1"
+  },
+  "sharedDataSha256": {
+    "Assets/Data/Campaign.json": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "Config/Campaign/Animations.csv": "fee0e093d932f52820651fadc6bab2f1f640fbdc82f0950b4f4f499e2b4eaa4a",
+    "Config/Campaign/EquipmentSlots.csv": "3b7386e1585a75b14627b8ebce7cfec8f902ffef8ce4062d24ab76f50a0f00df",
+    "Config/Campaign/Items.csv": "f5ce549ce19b1705d6046628d14b9bb3b1219c29ddca1ff110d25e3318fe9a36",
+    "Config/Campaign/Modifiers.csv": "daacbadc2982473c3a8f706b523dc93f7fb86ecc1e844876eed58cf739301802",
+    "Config/Campaign/Progression.csv": "21f0f8da0b170415e7d050550b394d7726710929789bf8b4bfeabc19f38c8027",
+    "Config/Campaign/SkillEvents.csv": "f84dd3296bd2f5948494d43cd962fe480e0a92ac8daa9654e7ab70db31f79272",
+    "Config/Campaign/SkillSegments.csv": "cebead343d9a409caacf53b46cb2cdf0a566839a5e49603611ce25a56efbe8bd",
+    "Config/Campaign/Skills.csv": "4b6ccf05f7ca4db12f62565dde98b433228e6a49505fa2dd3551c024038bbffa"
+  },
+  "first": {
+    "proposal": {
+      "id": "edge_storm_echo",
+      "name": "刃风·留岚",
+      "class": "swordsman",
+      "skill": "swordsman_edge_storm",
+      "segment": "wave",
+      "field": "segments[].carrier",
+      "from": "actor",
+      "to": "entity:edge_storm_echo"
+    },
+    "level": 44,
+    "mp": 60,
+    "cdSeconds": 14,
+    "comparisonMs": {
+      "allMiss": {
+        "baselineCallbacksMs": [
+          260.0,
+          420.0,
+          580.0
+        ],
+        "baselineFinishMs": 860,
+        "hitstopMs": 0,
+        "proposedOwnerFreeMs": 460,
+        "proposedEntityFinishMs": 620
+      },
+      "allHit": {
+        "baselineCallbacksMs": [
+          260.0,
+          445.0,
+          630.0
+        ],
+        "baselineFinishMs": 955,
+        "hitstopMs": 95,
+        "proposedOwnerFreeMs": 460,
+        "proposedEntityFinishMs": 715
+      }
+    },
+    "carrierRuntime": "unsupported"
+  },
+  "equipment": {
+    "sourceRows": 68,
+    "modifiersAcrossJobs": 50,
+    "directConflicts": [],
+    "G09": {
+      "sha256": {
+        "summary.json": "98a66620efee6f9bd217882d24b2e2e02715c4c9081b8973f8215bb4213ab11b",
+        "faces.csv": "83db734715857ba0f02b2accff0e0d5afcd57b5740241772634c11c428e4788d",
+        "routes.csv": "bfbe7af3c0e71b4854a46559e0fa81a3f993706c2916d6e956b0bdd88fa3fdd6"
+      },
+      "routes": 18,
+      "faceRows": 378,
+      "derivedSwordCdMs": [
+        9380,
+        9800,
+        10500,
+        12880,
+        13300,
+        14000
+      ],
+      "maxUnintendedCdGainMs": 95
+    }
+  },
+  "rejected": {
+    "跨职业": "CLASS",
+    "错技能": "SKILL",
+    "错段": "SEGMENT",
+    "无变化": "CARRIER",
+    "未审实体": "CARRIER",
+    "伪造来源": "CARRIER",
+    "改伤害": "NOT_WHITELISTED",
+    "兼改倍率": "EXTRA_FIELD",
+    "兼改事件": "EXTRA_FIELD",
+    "召唤师持有剑士表": "CLASS",
+    "低等级": "UNLEARNED",
+    "超上限": "UNLEARNED",
+    "未学": "UNLEARNED",
+    "未装": "LOADOUT",
+    "重复": "LOADOUT",
+    "四槽": "LOADOUT",
+    "夹带异职": "LOADOUT",
+    "撤销授权": "NOT_WHITELISTED",
+    "漏一击": "HITS",
+    "重复装备.CooldownReductionPercent": "EQUIPMENT_CONFLICT",
+    "重复装备.DamageTakenPercent": "EQUIPMENT_CONFLICT",
+    "重复装备.EmpowerNextBreakPercent": "EQUIPMENT_CONFLICT",
+    "重复装备.RefundCooldownMs": "EQUIPMENT_CONFLICT",
+    "重复装备.RestoreMp": "EQUIPMENT_CONFLICT",
+    "装备.segments[].carrier": "MODIFIER_SHAPE_CONFLICT",
+    "装备.Other": "UNKNOWN_EFFECT"
+  },
+  "budget": {
+    "firstOutOf10000": {
+      "4": 2500,
+      "5": 1875,
+      "6": 5625
+    },
+    "threeOutOf1e12": {
+      "12": 15625000000,
+      "13": 35156250000,
+      "14": 131835937500,
+      "15": 164794921875,
+      "16": 296630859375,
+      "17": 177978515625,
+      "18": 177978515625
+    },
+    "expectedWins": 5.3125,
+    "expectedThreeWins": 15.9375,
+    "boundaries": {
+      "columns": "key, action, [target], outcome, progress, itemCount, sand",
+      "transactions": [
+        [
+          "run1/p1/stone",
+          "echo",
+          "ok",
+          1,
+          0,
+          0
+        ],
+        [
+          "run2/p1/stone",
+          "raid",
+          "ok",
+          2,
+          0,
+          0
+        ],
+        [
+          "run3/p1/stone",
+          "echo",
+          "ok",
+          3,
+          0,
+          0
+        ],
+        [
+          "run4/p1/stone",
+          "raid",
+          "ok",
+          4,
+          0,
+          0
+        ],
+        [
+          "run5/p1/stone",
+          "echo",
+          "ok",
+          5,
+          0,
+          0
+        ],
+        [
+          "run5/p1/stone",
+          "echo",
+          "replay",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "practice",
+          "ineligible",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "optional-elite",
+          "ineligible",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "afk",
+          "ineligible",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "loss",
+          "ineligible",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "disconnect",
+          "ineligible",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "midnight",
+          "ineligible",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "raid",
+          "preview-or-abort",
+          5,
+          0,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "raid",
+          "ok",
+          0,
+          1,
+          0
+        ],
+        [
+          "run6/p1/stone",
+          "raid",
+          "replay",
+          0,
+          1,
+          0
+        ],
+        [
+          "run7/p1/stone",
+          "echo",
+          "ok",
+          1,
+          1,
+          0
+        ],
+        [
+          "run8/p1/stone",
+          "raid",
+          "ok",
+          2,
+          1,
+          0
+        ],
+        [
+          "run9/p1/stone",
+          "echo",
+          "ok",
+          3,
+          1,
+          0
+        ],
+        [
+          "run10/p1/stone",
+          "raid",
+          "ok",
+          4,
+          1,
+          0
+        ],
+        [
+          "run11/p1/stone",
+          "echo",
+          "ok",
+          5,
+          1,
+          0
+        ],
+        [
+          "run12/p1/stone",
+          "raid",
+          "ok",
+          0,
+          2,
+          0
+        ],
+        [
+          "run13/p1/stone",
+          "echo",
+          "ok",
+          1,
+          2,
+          0
+        ],
+        [
+          "run14/p1/stone",
+          "raid",
+          "ok",
+          2,
+          2,
+          0
+        ],
+        [
+          "run15/p1/stone",
+          "echo",
+          "ok",
+          3,
+          2,
+          0
+        ],
+        [
+          "run16/p1/stone",
+          "raid",
+          "ok",
+          4,
+          2,
+          0
+        ],
+        [
+          "run17/p1/stone",
+          "echo",
+          "ok",
+          5,
+          2,
+          0
+        ],
+        [
+          "run18/p1/stone",
+          "raid",
+          "ok",
+          0,
+          3,
+          0
+        ],
+        [
+          "run18/p1/stone",
+          "raid",
+          "replay",
+          0,
+          3,
+          0
+        ],
+        [
+          "run18/p1/stone",
+          "echo",
+          "mismatch",
+          0,
+          3,
+          0
+        ],
+        [
+          "g1",
+          "grind",
+          "run6/p1/stone",
+          "bound",
+          0,
+          3,
+          0
+        ],
+        [
+          "g2",
+          "grind",
+          "run12/p1/stone",
+          "bound",
+          0,
+          3,
+          0
+        ],
+        [
+          "s1",
+          "select",
+          "mock_B",
+          "insufficient",
+          0,
+          3,
+          0
+        ],
+        [
+          "run19/p1/stone",
+          "echo",
+          "ok",
+          1,
+          3,
+          0
+        ],
+        [
+          "g3",
+          "grind",
+          "run18/p1/stone",
+          "preview-or-abort",
+          1,
+          3,
+          0
+        ],
+        [
+          "g3",
+          "grind",
+          "run18/p1/stone",
+          "ok",
+          1,
+          2,
+          1
+        ],
+        [
+          "g3",
+          "grind",
+          "run18/p1/stone",
+          "replay",
+          1,
+          2,
+          1
+        ],
+        [
+          "g4",
+          "grind",
+          "run18/p1/stone",
+          "missing",
+          1,
+          2,
+          1
+        ],
+        [
+          "s1",
+          "select",
+          "other_job",
+          "wrong-pool",
+          1,
+          2,
+          1
+        ],
+        [
+          "s1",
+          "select",
+          "echo_shard",
+          "wrong-pool",
+          1,
+          2,
+          1
+        ],
+        [
+          "s1",
+          "select",
+          "iron_ore",
+          "wrong-pool",
+          1,
+          2,
+          1
+        ],
+        [
+          "s1",
+          "select",
+          "unknown",
+          "wrong-pool",
+          1,
+          2,
+          1
+        ],
+        [
+          "s1",
+          "select",
+          "mock_B",
+          "preview-or-abort",
+          1,
+          2,
+          1
+        ],
+        [
+          "s1",
+          "select",
+          "mock_B",
+          "ok",
+          1,
+          3,
+          0
+        ],
+        [
+          "s1",
+          "select",
+          "mock_B",
+          "replay",
+          1,
+          3,
+          0
+        ],
+        [
+          "s1",
+          "select",
+          "mock_A",
+          "mismatch",
+          1,
+          3,
+          0
+        ],
+        [
+          "s2",
+          "select",
+          "mock_B",
+          "insufficient",
+          1,
+          3,
+          0
+        ]
+      ],
+      "slotScenarios": 7
+    }
+  }
+}

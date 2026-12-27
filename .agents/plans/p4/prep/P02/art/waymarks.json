@@ -1,0 +1,817 @@
+{
+  "origin": "top-left",
+  "units": "pixels",
+  "mapSize": {
+    "bell_quay": [
+      640,
+      360
+    ],
+    "dusk_town": [
+      1536,
+      864
+    ]
+  },
+  "atlas": {
+    "24": {
+      "file": "waymarks-24.png",
+      "dimensions": [
+        168,
+        48
+      ],
+      "pivot": [
+        12,
+        12
+      ],
+      "unityPivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 32
+    },
+    "16": {
+      "file": "waymarks-16.png",
+      "dimensions": [
+        112,
+        32
+      ],
+      "pivot": [
+        8,
+        8
+      ],
+      "unityPivot": [
+        0.5,
+        0.5
+      ],
+      "ppu": 32
+    }
+  },
+  "sites": [
+    {
+      "id": "echo_road",
+      "label": "悬铃棚",
+      "name": "山道守门人",
+      "map": "bell_quay",
+      "destination": "C1-04",
+      "interaction": [
+        116,
+        112
+      ],
+      "radiusExclusive": 32,
+      "markerOffset": [
+        -58,
+        -10
+      ],
+      "markerCenter": [
+        58,
+        102
+      ],
+      "landingMap": "bell_quay",
+      "landings": [
+        [
+          160,
+          112
+        ]
+      ],
+      "echoIndex": 0
+    },
+    {
+      "id": "echo_mine",
+      "label": "吊斗房",
+      "name": "铜矿督工",
+      "map": "bell_quay",
+      "destination": "C2-04",
+      "interaction": [
+        116,
+        220
+      ],
+      "radiusExclusive": 32,
+      "markerOffset": [
+        -58,
+        -10
+      ],
+      "markerCenter": [
+        58,
+        210
+      ],
+      "landingMap": "bell_quay",
+      "landings": [
+        [
+          160,
+          220
+        ]
+      ],
+      "echoIndex": 1
+    },
+    {
+      "id": "echo_rift",
+      "label": "潮尺亭",
+      "name": "裂谷司闸",
+      "map": "bell_quay",
+      "destination": "C3-04",
+      "interaction": [
+        524,
+        220
+      ],
+      "radiusExclusive": 32,
+      "markerOffset": [
+        58,
+        -10
+      ],
+      "markerCenter": [
+        582,
+        210
+      ],
+      "landingMap": "bell_quay",
+      "landings": [
+        [
+          480,
+          220
+        ]
+      ],
+      "echoIndex": 2
+    },
+    {
+      "id": "echo_court",
+      "label": "月镜窗",
+      "name": "深庭守晷人",
+      "map": "bell_quay",
+      "destination": "C4-04",
+      "interaction": [
+        524,
+        112
+      ],
+      "radiusExclusive": 32,
+      "markerOffset": [
+        58,
+        -10
+      ],
+      "markerCenter": [
+        582,
+        102
+      ],
+      "landingMap": "bell_quay",
+      "landings": [
+        [
+          480,
+          112
+        ]
+      ],
+      "echoIndex": 3
+    },
+    {
+      "id": "summit",
+      "label": "双钟院",
+      "name": "抹平者",
+      "map": "bell_quay",
+      "destination": "ENDGAME_TRIAL",
+      "interaction": [
+        320,
+        92
+      ],
+      "radiusExclusive": 32,
+      "markerOffset": [
+        -68,
+        10
+      ],
+      "markerCenter": [
+        252,
+        102
+      ],
+      "landingMap": "bell_quay",
+      "landings": [
+        [
+          320,
+          140
+        ],
+        [
+          296,
+          140
+        ],
+        [
+          344,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "home_ring",
+      "label": "回暮铃镇",
+      "name": "南栈桥",
+      "map": "bell_quay",
+      "destination": "dusk_town",
+      "interaction": [
+        320,
+        280
+      ],
+      "radiusExclusive": 32,
+      "markerOffset": [
+        64,
+        -10
+      ],
+      "markerCenter": [
+        384,
+        270
+      ],
+      "landingMap": "dusk_town",
+      "landings": [
+        [
+          782,
+          602
+        ]
+      ]
+    },
+    {
+      "id": "south_ring",
+      "label": "去候钟埠",
+      "name": "南街铜阵",
+      "map": "dusk_town",
+      "destination": "bell_quay",
+      "interaction": [
+        846,
+        602
+      ],
+      "radiusExclusive": 40,
+      "markerOffset": [
+        68,
+        -24
+      ],
+      "markerCenter": [
+        914,
+        578
+      ],
+      "landingMap": "bell_quay",
+      "landings": [
+        [
+          320,
+          224
+        ],
+        [
+          296,
+          224
+        ],
+        [
+          344,
+          224
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "id": "echo_road",
+      "state": "idle",
+      "size": 24,
+      "file": "24/echo_road_idle.png",
+      "rect": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        0,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_road",
+      "state": "near",
+      "size": 24,
+      "file": "24/echo_road_near.png",
+      "rect": [
+        0,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        0,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_mine",
+      "state": "idle",
+      "size": 24,
+      "file": "24/echo_mine_idle.png",
+      "rect": [
+        24,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        24,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_mine",
+      "state": "near",
+      "size": 24,
+      "file": "24/echo_mine_near.png",
+      "rect": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        24,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_rift",
+      "state": "idle",
+      "size": 24,
+      "file": "24/echo_rift_idle.png",
+      "rect": [
+        48,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        48,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_rift",
+      "state": "near",
+      "size": 24,
+      "file": "24/echo_rift_near.png",
+      "rect": [
+        48,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        48,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_court",
+      "state": "idle",
+      "size": 24,
+      "file": "24/echo_court_idle.png",
+      "rect": [
+        72,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        72,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_court",
+      "state": "near",
+      "size": 24,
+      "file": "24/echo_court_near.png",
+      "rect": [
+        72,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        72,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "summit",
+      "state": "idle",
+      "size": 24,
+      "file": "24/summit_idle.png",
+      "rect": [
+        96,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        96,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "summit",
+      "state": "near",
+      "size": 24,
+      "file": "24/summit_near.png",
+      "rect": [
+        96,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        96,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "home_ring",
+      "state": "idle",
+      "size": 24,
+      "file": "24/home_ring_idle.png",
+      "rect": [
+        120,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        120,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "home_ring",
+      "state": "near",
+      "size": 24,
+      "file": "24/home_ring_near.png",
+      "rect": [
+        120,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        120,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "south_ring",
+      "state": "idle",
+      "size": 24,
+      "file": "24/south_ring_idle.png",
+      "rect": [
+        144,
+        0,
+        24,
+        24
+      ],
+      "unityRect": [
+        144,
+        24,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "south_ring",
+      "state": "near",
+      "size": 24,
+      "file": "24/south_ring_near.png",
+      "rect": [
+        144,
+        24,
+        24,
+        24
+      ],
+      "unityRect": [
+        144,
+        0,
+        24,
+        24
+      ]
+    },
+    {
+      "id": "echo_road",
+      "state": "idle",
+      "size": 16,
+      "file": "16/echo_road_idle.png",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_road",
+      "state": "near",
+      "size": 16,
+      "file": "16/echo_road_near.png",
+      "rect": [
+        0,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_mine",
+      "state": "idle",
+      "size": 16,
+      "file": "16/echo_mine_idle.png",
+      "rect": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_mine",
+      "state": "near",
+      "size": 16,
+      "file": "16/echo_mine_near.png",
+      "rect": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        16,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_rift",
+      "state": "idle",
+      "size": 16,
+      "file": "16/echo_rift_idle.png",
+      "rect": [
+        32,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        32,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_rift",
+      "state": "near",
+      "size": 16,
+      "file": "16/echo_rift_near.png",
+      "rect": [
+        32,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        32,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_court",
+      "state": "idle",
+      "size": 16,
+      "file": "16/echo_court_idle.png",
+      "rect": [
+        48,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        48,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "echo_court",
+      "state": "near",
+      "size": 16,
+      "file": "16/echo_court_near.png",
+      "rect": [
+        48,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        48,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "summit",
+      "state": "idle",
+      "size": 16,
+      "file": "16/summit_idle.png",
+      "rect": [
+        64,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        64,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "summit",
+      "state": "near",
+      "size": 16,
+      "file": "16/summit_near.png",
+      "rect": [
+        64,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        64,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "home_ring",
+      "state": "idle",
+      "size": 16,
+      "file": "16/home_ring_idle.png",
+      "rect": [
+        80,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        80,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "home_ring",
+      "state": "near",
+      "size": 16,
+      "file": "16/home_ring_near.png",
+      "rect": [
+        80,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        80,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "south_ring",
+      "state": "idle",
+      "size": 16,
+      "file": "16/south_ring_idle.png",
+      "rect": [
+        96,
+        0,
+        16,
+        16
+      ],
+      "unityRect": [
+        96,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "id": "south_ring",
+      "state": "near",
+      "size": 16,
+      "file": "16/south_ring_near.png",
+      "rect": [
+        96,
+        16,
+        16,
+        16
+      ],
+      "unityRect": [
+        96,
+        0,
+        16,
+        16
+      ]
+    }
+  ],
+  "townUI": {
+    "overview": {
+      "rect": [
+        160,
+        90,
+        960,
+        540
+      ],
+      "target": [
+        689,
+        466
+      ],
+      "size": 24,
+      "labelOffset": [
+        -58,
+        -46
+      ],
+      "iconCenterInLabel": [
+        18,
+        19
+      ]
+    },
+    "guide": {
+      "rect": [
+        14,
+        60,
+        448,
+        252
+      ],
+      "target": [
+        260,
+        235
+      ],
+      "size": 16,
+      "iconCenterOffsets": [
+        [
+          28,
+          -16
+        ],
+        [
+          -12,
+          -16
+        ]
+      ],
+      "group": [
+        314,
+        132,
+        900,
+        450
+      ]
+    }
+  }
+}

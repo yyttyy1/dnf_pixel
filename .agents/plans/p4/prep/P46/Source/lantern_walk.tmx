@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="24" tilewidth="16" tileheight="15" infinite="0" nextlayerid="7" nextobjectid="12">
+ <properties>
+  <property name="mapId" value="lantern_walk"/>
+ </properties>
+ <tileset firstgid="1" source="signs.tsx"/>
+ <imagelayer id="1" name="夜航水岸"><image source="water.png" width="640" height="360"/></imagelayer>
+ <imagelayer id="2" name="百工夜市"><image source="market.png" width="640" height="360"/></imagelayer>
+ <imagelayer id="3" name="铜轨木台"><image source="pier.png" width="640" height="360"/></imagelayer>
+ <imagelayer id="4" name="近岸栏杆"><image source="rail.png" width="640" height="360"/></imagelayer>
+ <objectgroup id="5" name="脚区与锚点" visible="0">
+  <object id="1" name="walk" x="48" y="152" width="545" height="133"/>
+  <object id="2" name="entry" x="320" y="224"><point/></object>
+  <object id="3" name="copper" x="144" y="204"><point/></object>
+  <object id="4" name="kite" x="496" y="204"><point/></object>
+  <object id="5" name="copper_touch" x="112" y="172" width="64" height="64"><ellipse/></object>
+  <object id="6" name="kite_touch" x="464" y="172" width="64" height="64"><ellipse/></object>
+  <object id="7" name="rail" x="144" y="224"><polyline points="0,0 352,0"/></object>
+ </objectgroup>
+ <objectgroup id="6" name="预览 · 运行时替换" visible="0">
+  <object id="8" name="copper" gid="2" x="104" y="208" width="80" height="80"/>
+  <object id="9" name="kite" gid="5" x="456" y="208" width="80" height="80"/>
+  <object id="10" name="cart" gid="10" x="280" y="287" width="80" height="80"/>
+  <object id="11" name="target" gid="14" x="456" y="198" width="80" height="80"/>
+ </objectgroup>
+</map>

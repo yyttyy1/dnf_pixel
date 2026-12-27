@@ -9,6 +9,18 @@ public class PixelArtTextureImporter : AssetPostprocessor
 {
     private void OnPreprocessTexture()
     {
+        if (assetPath.StartsWith("Assets/Resources/P4/"))
+        {
+            var atlas = (TextureImporter)assetImporter;
+            atlas.textureType = TextureImporterType.Default;
+            atlas.filterMode = FilterMode.Point;
+            atlas.wrapMode = TextureWrapMode.Clamp;
+            atlas.mipmapEnabled = false;
+            atlas.npotScale = TextureImporterNPOTScale.None;
+            atlas.maxTextureSize = 4096;
+            atlas.textureCompression = TextureImporterCompression.Uncompressed;
+            return;
+        }
         if (!assetPath.StartsWith("Assets/Art/")) return;
 
         var importer = (TextureImporter)assetImporter;

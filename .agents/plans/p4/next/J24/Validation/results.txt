@@ -1,0 +1,24 @@
+2026-12-26 Asia/Shanghai, .agents/tmp/p4-j24/replay-cpjnvvlz/
+python -B .agents/plans/p4/next/J24/Validation/check.py
+PASS J16 8/8 pinned; J22 forward + reverse check; 5/5 approved output hashes
+PASS A hosts direct down0 R1: 3643 ticks, 2 shields, damage 422+438, rescues 0+1; 32/32 fields match
+PASS A hosts direct down1 R2: 3637 ticks, 2 shields, damage 422+438, rescues 1+0; 32/32 fields match
+PASS A hosts direct attack R1: 1797 ticks, 2 shields, damage 434+426, rescues 0+0; 32/32 fields match
+PASS A hosts direct: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS B hosts direct down0 R1: 3643 ticks, 2 shields, damage 422+438, rescues 0+1; 32/32 fields match
+PASS B hosts direct down1 R2: 3637 ticks, 2 shields, damage 422+438, rescues 1+0; 32/32 fields match
+PASS B hosts direct attack R1: 1797 ticks, 2 shields, damage 434+426, rescues 0+0; 32/32 fields match
+PASS B hosts direct: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS A hosts jitter down0 R1: 3771 ticks, 2 shields, damage 430+430, rescues 0+1; 32/32 fields match
+PASS A hosts jitter down1 R2: 3719 ticks, 2 shields, damage 430+430, rescues 1+0; 32/32 fields match
+PASS A hosts jitter H>G 1540 bursts, 2..6 frames; G>H 1545 bursts, 2..6 frames
+PASS A hosts jitter attack R1: 1943 ticks, 2 shields, damage 430+430, rescues 0+0; 32/32 fields match
+PASS A hosts jitter: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS B hosts jitter down0 R1: 3771 ticks, 2 shields, damage 430+430, rescues 0+1; 32/32 fields match
+PASS B hosts jitter down1 R2: 3719 ticks, 2 shields, damage 430+430, rescues 1+0; 32/32 fields match
+PASS B hosts jitter H>G 1540 bursts, 2..6 frames; G>H 1545 bursts, 2..6 frames
+PASS B hosts jitter blackout: both timed out after 12.03s wall
+PASS B hosts jitter attack R1: 1943 ticks, 2 shields, damage 430+430, rescues 0+0; 32/32 fields match
+PASS B hosts jitter: wipe, 3 vote/reset cycles, both returns, disconnect + fresh victory
+PASS 2 processes, 4 host/network cases. Practice-only build: no campaign/storage linkage; both scratch profiles empty.
+exit 0

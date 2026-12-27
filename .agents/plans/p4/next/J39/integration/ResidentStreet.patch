@@ -1,0 +1,72 @@
+diff --git a/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs b/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
+@@ -6,13 +6,34 @@
+     {
+         static readonly Texture2D[] Figures = new Texture2D[ResidentStories.People.Length];
+         static readonly Texture2D[] Faces = new Texture2D[ResidentStories.People.Length];
++        static readonly bool[] HasIdle = new bool[ResidentStories.People.Length];
++        const int IdleCount = 24;
++
++        static string DefaultSkin(string id) => id switch
++        {
++            "smith" => "01A", "bard" => "02B", "granny" => "03B",
++            "mage" => "04A", "mayor" => "05B", "guard" => "06B",
++            _ => null
++        };
+ 
+         internal static Texture2D Art(int index, bool face)
+         {
+             var textures = face ? Faces : Figures;
+             if (textures[index]) return textures[index];
+-            string resource = "P4/portraits/" + ResidentStories.People[index].id + (face ? "_face" : "");
+-            var image = Resources.Load<Texture2D>(resource);
++            string id = ResidentStories.People[index].id;
++            Texture2D image = null;
++            if (!face)
++            {
++                string skin = DefaultSkin(id);
++                if (skin != null) image = Resources.Load<Texture2D>("P4/idle/" + skin);
++                HasIdle[index] = image && image.width == 64 * IdleCount && image.height == 64;
++                if (!HasIdle[index]) image = null;
++            }
++            if (!image)
++            {
++                string resource = "P4/portraits/" + id + (face ? "_face" : "");
++                image = Resources.Load<Texture2D>(resource);
++            }
+             if (image) { image.filterMode = FilterMode.Point; image.wrapMode = TextureWrapMode.Clamp; }
+             return textures[index] = image;
+         }
+@@ -39,8 +60,11 @@
+                 GUI.DrawTexture(new Rect(rect.x + 44, rect.y + 111, 40, 8), Texture2D.whiteTexture);
+                 GUI.DrawTexture(new Rect(rect.x + 38, rect.y + 113, 52, 4), Texture2D.whiteTexture);
+                 GUI.color = Color.white;
+-                int frame = ((int)(Time.unscaledTimeAsDouble * 4) + i) % 4;
+-                GUI.DrawTextureWithTexCoords(rect, image, new Rect(frame * .25f, 0, .25f, 1));
++                int count = HasIdle[i] ? IdleCount : 4;
++                int frame = HasIdle[i]
++                    ? ((int)(Time.unscaledTimeAsDouble / .120) + i * 3) % IdleCount
++                    : ((int)(Time.unscaledTimeAsDouble * 4) + i) % 4;
++                GUI.DrawTextureWithTexCoords(rect, image, new Rect(frame / (float)count, 0, 1f / count, 1));
+             }
+             GUI.color = color;
+         }
+@@ -76,12 +100,13 @@
+                 var hit = new Rect(rect.x + 20, y, 88, h);
+                 bool hover = hit.Contains(Event.current.mousePosition);
+                 float x = Mathf.Clamp(rect.center.x - 51, 2, 1176);
+-                if (y - 36 >= top)
++                float captionY = rect.y - 34;
++                if (captionY >= top)
+                 {
+-                    Panel(x, y - 36, 102, 32);
++                    Panel(x, captionY, 102, 32);
+                     string text = hover ? "交谈" : ResidentStories.People[i].name;
+-                    Label((int)x + 51 - text.Length * 10, (int)y - 36, 94, text, small, 32);
+-                    hit.yMin = y - 36;
++                    Label((int)x + 51 - text.Length * 10, (int)captionY, 94, text, small, 32);
++                    hit.yMin = captionY;
+                 }
+                 if (GUI.Button(hit, GUIContent.none, GUIStyle.none))
+                 {

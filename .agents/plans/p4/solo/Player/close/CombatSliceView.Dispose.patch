@@ -1,0 +1,60 @@
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -31,11 +31,14 @@
+         private readonly HeroIdle idle;
+         private readonly Animator animator;
+         private readonly List<EnemyView> enemyViews = new List<EnemyView>();
++        private bool disposed;
+         internal string AppearanceIssue => layers.Issue;
+ 
+         private sealed class EnemyView
+         {
+             public SpriteRenderer Body, Shadow, Warning, Edge;
++            // These generated sprites outlive their renderers during scene teardown.
++            public Sprite WarningMask, WarningOutline;
+             public Rect WarningBounds;
+             public int Direction;
+             public bool Ellipse;
+@@ -207,7 +210,7 @@
+                 bounds = Rect.MinMaxRect(enemy.TargetX - rx, enemy.TargetY - ry, enemy.TargetX + rx, enemy.TargetY + ry);
+             }
+ 
+-            if (view.Warning.sprite && view.WarningBounds == bounds && view.Direction == direction && view.Ellipse == ellipse)
++            if (view.WarningMask && view.WarningBounds == bounds && view.Direction == direction && view.Ellipse == ellipse)
+                 return;
+             view.WarningBounds = bounds;
+             view.Direction = direction;
+@@ -248,12 +251,12 @@
+                     : guide < 3f ? new Color32(55, 42, 96, 255) : new Color32(255, 132, 155, 84);
+             }
+             texture.Apply(false, true);
+-            ReleaseWarning(view.Warning.sprite);
+-            view.Warning.sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0, 1),
++            ReleaseWarning(view.WarningMask);
++            view.Warning.sprite = view.WarningMask = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0, 1),
+                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
+             edge.Apply(false, true);
+-            ReleaseWarning(view.Edge.sprite);
+-            view.Edge.sprite = Sprite.Create(edge, new Rect(0, 0, width, height), new Vector2(0, 1),
++            ReleaseWarning(view.WarningOutline);
++            view.Edge.sprite = view.WarningOutline = Sprite.Create(edge, new Rect(0, 0, width, height), new Vector2(0, 1),
+                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
+             view.Edge.transform.position = view.Warning.transform.position = Position(left, top);
+         }
+@@ -267,12 +270,14 @@
+ 
+         public void Dispose()
+         {
++            if (disposed) return;
++            disposed = true;
+             mine.Dispose(); rift.Dispose(); court.Dispose();
+             art.Dispose();
+             foreach (var view in enemyViews)
+             {
+-                ReleaseWarning(view.Warning.sprite);
+-                ReleaseWarning(view.Edge.sprite);
++                ReleaseWarning(view.WarningMask);
++                ReleaseWarning(view.WarningOutline);
+             }
+             layers.Dispose();
+             summoner?.Dispose(); monsterFx.Dispose(); motion.Dispose(); monsters.Dispose(); scenery.Dispose();

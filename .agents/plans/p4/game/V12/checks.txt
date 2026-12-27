@@ -1,0 +1,52 @@
+V12 1651 files / 841 unique GUIDs / rollback 1541 items / 137 changes (restore 27, omit 110)
+seed: both Lv50 legacy trios and J remap OK
+from-j34: user migration, J remap, cancel, both choices, original trios, sword → summon → sword, no reimport
+rollback: both Lv50 legacy trios and J remap OK
+j34 source originals unchanged: 7 files
+seed: both Lv50 legacy trios and J remap OK
+from-v11: user migration, J remap, cancel, both choices, original trios, sword → summon → sword, no reimport
+rollback: both Lv50 legacy trios and J remap OK
+v11 source originals unchanged: 7 files
+PASS J34 panel chain: journal pin / X / Z held / C collision / held Z ignored / default cancel / K saved / held Esc fenced / review Esc+Z / unpin; same profile
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+v1 old → chorus → old: remaps preserved; 6 collisions, cancel, swap, digit guard, restore, malformed and duplicate rejected
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P80 keyboard: dojo K/J -> relay -> buffered input, pause, fox recall, wall, HUD, sound, retry, town; no save change
+Admission: real command catalog, gates 15/30, unlearned, duplicate, empty pet, MP-1, unequipped, jump, miss, CD-1 and exact CD OK
+Arc: MP 52 -> 20 -> 0; 18 ticks; duplicate collider, group receipts 32/21, two owner deaths, same command across ward OK
+Geometry: both facings, clipped endpoints, vertical/diagonal return to moved owner, 1.5x attack, no pursuit refund or interrupt OK
+Wall: 24 + 144 ticks, 18 damage, front projectile once, depth and distance edge, high/charge/boss/rear pass, no precision or MP OK
+Cleanup: 9 reasons x windup/live, 35/36 renewal, same pet, return at age 137 only, no autonomous damage OK
+Host/replay: 165 ticks x 4; same IDs after buffer clear and repeated read-only HUD queries; no second press expires at tick 140
+PASS 159
+original: P96 constants, level/role/MP/partner gates; one charge 36, CD 2304 at 0.8, 35/36 and 17/18 OK
+Geometry: 48/480, caps, duplicate collider, 42/43 and 16/17, moving targets, reverse and diagonal, two deaths OK
+Lifecycle: 9 cancellations x 2 phases (recall on exact echo tick), pause/restore, 359/360, CD 2879/2880 OK
+Priority: jump/blink/renewal/F-G-H, perfect defense, 1.5x attack + rally, no gear proc or interruption, P99 mask 7 OK
+C1-01 Lv49 MP 390->390 phase idle, scale 12, HP 5000
+C1-01 Lv50 MP 399->363 phase echo, scale 12.2, HP 4219.1997
+P98 real C1-01 Lv49/50 + P99 mask 7, chapter damage and effective cost OK
+120-tick replay twice, clear + P97 live sampling; PASS 299
+swordsman: 6 XP gates (-1/at), stable IDs, no displacement; 15/30/44 manual only
+swordsman: Lv50 cancel, writer lock, stale request/save, explicit study+equip, backup replay byte equal, restore, malformed slots rejected
+swordsman: dojo, mouse/guide flips, rectangle bounds, lock reason, learned, explicit cancel/study, live key, unequip, replace
+swordsman: 1 + 18 + 90 + 120 = 229 saved/reopened loadouts; 1832 rebound action masks in C1-01
+summoner: 6 XP gates (-1/at), stable IDs, no displacement; 15/30/44 manual only
+summoner: Lv50 cancel, writer lock, stale request/save, explicit study+equip, backup replay byte equal, restore, malformed slots rejected
+summoner: dojo, mouse/guide flips, rectangle bounds, lock reason, learned, explicit cancel/study, live key, unequip, replace
+summoner: 1 + 18 + 90 + 120 = 229 saved/reopened loadouts; 1832 rebound action masks in C1-01
+CharacterRoster: sword > summoner > sword, isolated slots and skills
+P39+P60: real C1 commands, G recall edge, K wall, visible poses, 36-tick renewal, C jump, locked echo snapshot
+PASS double-class skill book
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+summoner: 229 loadouts × two doors, original IDs and key labels retained
+summoner: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+summoner: 18 echo retries and 18 trial retries / all six stages
+PASS P98 chorus page and controls

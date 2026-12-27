@@ -1,0 +1,208 @@
+--- a/Assets/Campaign/Runtime/Features/j50/WornBook.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornBook.cs
+@@ -5,9 +5,8 @@
+ namespace DnfPixel.Adventure
+ {
+     // Shared by IMGUI and J49. Select a complete pose before either path emits a single layer.
+-    internal sealed class WornBook
++    internal sealed partial class WornBook
+     {
+-        internal const int Count = 7, Weapon = 3, Body = 1;
+         internal readonly int[] Id = new int[Count];
+         internal Atlas Source { get; private set; }
+         internal bool Flip { get; private set; }
+@@ -38,36 +37,8 @@
+         static int Cell(int[] ids, int n) => ids != null && (uint)n < ids.Length ? ids[n] : 0;
+ 
+         bool Select(Atlas a, string clip, int slot, WornAppearance worn)
+-        {
+-            if (a == null || a.cells == null || a.weapons == null) return false;
+-            foreach (var entry in a.clips)
+-            {
+-                if (entry == null || entry.id != clip || entry.frames == null || (uint)slot >= entry.frames.Length) continue;
+-                var f = entry.frames[slot];
+-                if (f == null) return false;
+-                int tone = worn.Look.Tone;
+-                int sleeve = tone + (worn.Hand.Sleeve == "sleeve" ? a.tones.Length : 0);
+-                Id[0] = f.rearFx > 0 ? f.rearFx : -1;
+-                Id[Body] = Cell(f.body,tone);
+-                Id[2] = Cell(f.back,sleeve);
+-                Id[Weapon] = -1;
+-                Id[4] = Cell(f.front,sleeve);
+-                Id[5] = Cell(f.hands,tone);
+-                Id[6] = f.frontFx > 0 ? f.frontFx : -1;
+-                if (Id[Body] <= 0) return false;
+-                foreach (int id in Id) if (!Valid(a,id)) return false;
+-                Status = Result.Exact;
+-                if (worn.Hand.State != "empty")
+-                {
+-                    int w = Cell(f.weapon,Array.IndexOf(a.weapons,worn.Hand.Visual));
+-                    if (worn.Hand.Visual != "none" && w > 0 && Valid(a,w)) Id[Weapon] = w;
+-                    else Status = Result.Unarmed;
+-                }
+-                Source = a; Behind = f.behind;
+-                return true;
+-            }
+-            return false;
+-        }
++            => Compose(a,FrameAt(a,clip,slot),worn.Look.Tone,worn.Hand.Sleeve == "sleeve" ? 1 : 0,
++                worn.Hand.Visual,worn.Hand.State == "empty");
+ 
+         // Do not invent a clock for an uncovered clip. A missing motion uses the same equipped
+         // idle; a missing weapon uses the exact same body without its weapon; never a baked hero.
+@@ -79,18 +50,15 @@
+             {
+                 actor = worn.Hand.Class;
+                 standing = Open("P4/j56/",actor);
+-                moves = null; attempted = false;
++                moves = town = battle = null;
++                attempted = openedTown = openedBattle = false;
+             }
+             Flip = actor == "swordsman" && face < 0;
+             if (clip == "idle")
+             {
+                 if (Select(standing,"angled",slot,worn)) return true;
+             }
+-            else
+-            {
+-                if (!attempted) { attempted = true; moves = Open("P4/j50/",actor); }
+-                if (Select(moves,clip,slot,worn)) return true;
+-            }
++            else if (Select(Motion(actor,clip),clip,slot,worn)) return true;
+             if (!Select(standing,"angled",0,worn)) return false;
+             if (Status == Result.Exact) Status = Result.Standing;
+             return true;
+@@ -99,12 +67,7 @@
+         internal bool Paint(Rect rect, WornAppearance worn, string clip, int slot, int face)
+         {
+             if (!Prepare(worn,clip,slot,face)) return false;
+-            for (int i = 0; i < Count; ++i)
+-            {
+-                if (Behind && i == Body) Source.Paint(rect,Id[Weapon],Flip);
+-                if (Behind && i == Weapon) continue;
+-                Source.Paint(rect,Id[i],Flip);
+-            }
++            PaintPose(rect,Flip);
+             return true;
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
++++ b/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
+@@ -9,7 +9,7 @@
+ {
+     internal sealed class LayeredHeroSprites : IDisposable
+     {
+-        static readonly string[] Names = { "RearFX", "Body", "SleeveBack", "Weapon", "SleeveFront", "Hands", "FrontFX" };
++        static readonly string[] Names = { "RearFX", "Body", "SleeveBack", "Weapon", "SleeveFront", "Hands", "FrontFX", "TrailSilhouette", "UnderBladeFX", "TipLight" };
+         readonly WornBook book = new WornBook();
+         readonly Dictionary<WardrobeMirror.Cell,Sprite> sprites = new Dictionary<WardrobeMirror.Cell,Sprite>();
+         readonly SpriteRenderer[] layers = new SpriteRenderer[WornBook.Count];
+@@ -59,8 +59,8 @@
+                     sprites[cell] = sprite;
+                 }
+                 layer.gameObject.layer = fallback.gameObject.layer;
+-                layer.sortingOrder = i == 0 ? -2 : i == WornBook.Weapon && book.Behind ? -1 : i;
+-                layer.color = i == 0 || i == layers.Length - 1 ? Color.white : fallback.color;
++                layer.sortingOrder = book.Order(i);
++                layer.color = WornBook.IsLight(i) ? Color.white : fallback.color;
+                 layer.flipX = book.Flip;
+                 layer.sprite = sprite;
+                 layer.enabled = true;
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
+@@ -12,11 +12,13 @@
+             public float ms;
+             public int[] body, back, weapon, front, hands;
+             public bool behind;
+-            public int rearFx, frontFx;
++            public int rearFx, frontFx, underBlade;
++            public int[] rearByWeapon, frontByWeapon, ghosts, glints;
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+             public int[] grip, off;
+             public int x, y, w, h, dx, dy;
+-            public string sheet, key;
++            public string sheet, key, route;
++            public int slot;
+             public bool inspect;
+ #endif
+         }
+@@ -69,18 +71,14 @@
+                 GUI.DrawTextureWithTexCoords(dst, p.texture, uv, true);
+             }
+ 
++            [NonSerialized] WornBook preview;
+             internal void Draw(Rect rect, Frame frame, WardrobeLook look, string visual, bool flip)
+             {
+-                int w = Array.IndexOf(weapons, visual);
+-                if (w < 0) throw new InvalidOperationException();
++                if (preview == null) preview = new WornBook();
+                 int sleeve = actor == "swordsman" ? look.Sleeve : 0;
+-                int s = sleeve * tones.Length + look.Tone;
+-                if (frame.behind) Paint(rect, frame.weapon[w], flip);
+-                Paint(rect, frame.body[look.Tone], flip);
+-                Paint(rect, frame.back[s], flip);
+-                if (!frame.behind) Paint(rect, frame.weapon[w], flip);
+-                Paint(rect, frame.front[s], flip);
+-                Paint(rect, frame.hands[look.Tone], flip);
++                if (!preview.Compose(this,frame,look.Tone,sleeve,visual,visual == "none") ||
++                    preview.Status != WornBook.Result.Exact) throw new InvalidOperationException();
++                preview.PaintPose(rect,flip);
+             }
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
+@@ -16,6 +16,7 @@
+     internal sealed partial class WardrobeMirror
+     {
+         Atlas lab;
++        readonly WornBook actions = new WornBook();
+         int action = -1, occlusion;
+         bool paused, slow, grip, flip;
+         Texture2D raw;
+@@ -30,9 +31,9 @@
+         internal bool Grip => grip;
+         internal string Layers => occlusion == 0 ? "全层" : occlusion == 1 ? "藏武器" : "仅武器";
+         internal string StepText => (FrameIndex + 1) + "/" + Active.frames.Length + "  " + Current.ms + " ms";
+-        internal string LayerHint => Current.sheet != null ? "旧合图 · 原色" :
++        internal string LayerHint => !Layered ? "旧合图 · 原色" :
+             (Current.behind ? "武器在身后" : "手指在前") + (Current.inspect ? " · 核遮挡" : "");
+-        internal bool Layered => Current.sheet == null;
++        internal bool Layered => string.IsNullOrEmpty(Current.sheet);
+ 
+         internal void ToggleLab()
+         {
+@@ -81,6 +82,13 @@
+         {
+             Atlas atlas = action == -1 ? standing : lab;
+             Frame f = Current;
++            if (Actor == "swordsman" && !string.IsNullOrEmpty(f.route))
++            {
++                // Use the actual in-game cells. Give the forward reach of J14 room in the panel.
++                if (f.route == "j14") rect.x += flip ? 36 : -36;
++                atlas = actions.Motion(Actor,f.route);
++                f = WornBook.FrameAt(atlas,f.route,f.slot) ?? throw new InvalidOperationException();
++            }
+             float x = rect.x, y = rect.y;
+             int width = 256;
+             if (!Layered)
+@@ -114,7 +122,7 @@
+                 GUI.DrawTexture(new Rect(cx, cy-4, 1, 9), Texture2D.whiteTexture);
+             }
+             var previous = GUI.color;
+-            try { Cross(f.grip, Color.cyan); Cross(f.off, Color.magenta); }
++            try { Cross(Current.grip, Color.cyan); Cross(Current.off, Color.magenta); }
+             finally { GUI.color = previous; }
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
++++ b/Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
+@@ -42,7 +42,7 @@
+             }
+             int index = frames.Count-1;
+             while (index > 0 && frames[index].ms > pose.Ms + .0001f) --index;
+-            view.Draw(worn,pose.Clip,index,face);
++            view.Draw(worn,pose.Clip == "idle" ? "combatIdle" : pose.Clip,index,face);
+         }
+ 
+         public void Draw(BattleSimulation battle, Transform heroRoot, SpriteRenderer hero,

@@ -1,0 +1,3653 @@
+{
+  "cell": [
+    256,
+    192
+  ],
+  "columns": 8,
+  "origin": "top-left",
+  "ground": [
+    128,
+    179.5
+  ],
+  "motion": [
+    "walk-right",
+    "walk-left",
+    "run-right",
+    "run-left"
+  ],
+  "idle": [
+    "idle"
+  ],
+  "bridge": [
+    "start-right",
+    "stop-right",
+    "accelerate-right",
+    "brake-right",
+    "start-left",
+    "stop-left",
+    "accelerate-left",
+    "brake-left",
+    "turn-right-to-left",
+    "turn-left-to-right"
+  ],
+  "clips": {
+    "walk-right": [
+      {
+        "slot": 0,
+        "dx": 3,
+        "ms": 100,
+        "grip": [
+          117,
+          155
+        ],
+        "gesture": [
+          142,
+          152
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          108,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 1,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          118,
+          157
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          126,
+          147
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 12
+      },
+      {
+        "slot": 2,
+        "dx": 3,
+        "ms": 100,
+        "grip": [
+          120,
+          157
+        ],
+        "gesture": [
+          136,
+          155
+        ],
+        "weaponTip": [
+          128,
+          148
+        ],
+        "weaponBow": [
+          111,
+          166
+        ],
+        "weaponAngleDeg": 41.634,
+        "weaponTurnDeg": 13
+      },
+      {
+        "slot": 3,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          122,
+          155
+        ],
+        "gesture": [
+          132,
+          155
+        ],
+        "weaponTip": [
+          130,
+          145
+        ],
+        "weaponBow": [
+          113,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 12
+      },
+      {
+        "slot": 4,
+        "dx": 3,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 5,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          122,
+          157
+        ],
+        "gesture": [
+          132,
+          157
+        ],
+        "weaponTip": [
+          130,
+          147
+        ],
+        "weaponBow": [
+          113,
+          167
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 6,
+        "dx": 3,
+        "ms": 100,
+        "grip": [
+          120,
+          156
+        ],
+        "gesture": [
+          136,
+          155
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          111,
+          166
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 7,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          118,
+          154
+        ],
+        "gesture": [
+          140,
+          152
+        ],
+        "weaponTip": [
+          126,
+          144
+        ],
+        "weaponBow": [
+          109,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      }
+    ],
+    "walk-left": [
+      {
+        "slot": 8,
+        "dx": -3,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      },
+      {
+        "slot": 9,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          138,
+          157
+        ],
+        "gesture": [
+          116,
+          155
+        ],
+        "weaponTip": [
+          130,
+          147
+        ],
+        "weaponBow": [
+          147,
+          166
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -12
+      },
+      {
+        "slot": 10,
+        "dx": -3,
+        "ms": 100,
+        "grip": [
+          136,
+          157
+        ],
+        "gesture": [
+          120,
+          155
+        ],
+        "weaponTip": [
+          128,
+          148
+        ],
+        "weaponBow": [
+          145,
+          166
+        ],
+        "weaponAngleDeg": -41.634,
+        "weaponTurnDeg": -13
+      },
+      {
+        "slot": 11,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          134,
+          155
+        ],
+        "gesture": [
+          124,
+          155
+        ],
+        "weaponTip": [
+          126,
+          145
+        ],
+        "weaponBow": [
+          143,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -12
+      },
+      {
+        "slot": 12,
+        "dx": -3,
+        "ms": 100,
+        "grip": [
+          133,
+          155
+        ],
+        "gesture": [
+          126,
+          157
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          142,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      },
+      {
+        "slot": 13,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          134,
+          157
+        ],
+        "gesture": [
+          124,
+          157
+        ],
+        "weaponTip": [
+          126,
+          147
+        ],
+        "weaponBow": [
+          143,
+          167
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -10
+      },
+      {
+        "slot": 14,
+        "dx": -3,
+        "ms": 100,
+        "grip": [
+          136,
+          156
+        ],
+        "gesture": [
+          120,
+          155
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          145,
+          166
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -10
+      },
+      {
+        "slot": 15,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          138,
+          154
+        ],
+        "gesture": [
+          116,
+          152
+        ],
+        "weaponTip": [
+          130,
+          144
+        ],
+        "weaponBow": [
+          147,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -10
+      }
+    ],
+    "run-right": [
+      {
+        "slot": 16,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          114,
+          149
+        ],
+        "gesture": [
+          146,
+          143
+        ],
+        "weaponTip": [
+          125,
+          143
+        ],
+        "weaponBow": [
+          102,
+          154
+        ],
+        "weaponAngleDeg": 61.39,
+        "weaponTurnDeg": 34
+      },
+      {
+        "slot": 17,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          115,
+          152
+        ],
+        "gesture": [
+          144,
+          148
+        ],
+        "weaponTip": [
+          126,
+          146
+        ],
+        "weaponBow": [
+          103,
+          158
+        ],
+        "weaponAngleDeg": 61.39,
+        "weaponTurnDeg": 31
+      },
+      {
+        "slot": 18,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          117,
+          150
+        ],
+        "gesture": [
+          138,
+          150
+        ],
+        "weaponTip": [
+          128,
+          143
+        ],
+        "weaponBow": [
+          105,
+          156
+        ],
+        "weaponAngleDeg": 57.529,
+        "weaponTurnDeg": 30
+      },
+      {
+        "slot": 19,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          119,
+          147
+        ],
+        "gesture": [
+          132,
+          150
+        ],
+        "weaponTip": [
+          130,
+          140
+        ],
+        "weaponBow": [
+          108,
+          153
+        ],
+        "weaponAngleDeg": 57.529,
+        "weaponTurnDeg": 29
+      },
+      {
+        "slot": 20,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          120,
+          150
+        ],
+        "gesture": [
+          127,
+          155
+        ],
+        "weaponTip": [
+          131,
+          143
+        ],
+        "weaponBow": [
+          109,
+          156
+        ],
+        "weaponAngleDeg": 57.529,
+        "weaponTurnDeg": 29
+      },
+      {
+        "slot": 21,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          119,
+          152
+        ],
+        "gesture": [
+          131,
+          156
+        ],
+        "weaponTip": [
+          130,
+          145
+        ],
+        "weaponBow": [
+          108,
+          158
+        ],
+        "weaponAngleDeg": 57.529,
+        "weaponTurnDeg": 29
+      },
+      {
+        "slot": 22,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          118,
+          149
+        ],
+        "gesture": [
+          138,
+          149
+        ],
+        "weaponTip": [
+          129,
+          142
+        ],
+        "weaponBow": [
+          106,
+          155
+        ],
+        "weaponAngleDeg": 57.529,
+        "weaponTurnDeg": 30
+      },
+      {
+        "slot": 23,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          115,
+          145
+        ],
+        "gesture": [
+          144,
+          141
+        ],
+        "weaponTip": [
+          126,
+          139
+        ],
+        "weaponBow": [
+          103,
+          150
+        ],
+        "weaponAngleDeg": 61.39,
+        "weaponTurnDeg": 35
+      }
+    ],
+    "run-left": [
+      {
+        "slot": 24,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          142,
+          149
+        ],
+        "gesture": [
+          110,
+          143
+        ],
+        "weaponTip": [
+          131,
+          143
+        ],
+        "weaponBow": [
+          154,
+          154
+        ],
+        "weaponAngleDeg": -61.39,
+        "weaponTurnDeg": -34
+      },
+      {
+        "slot": 25,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          141,
+          152
+        ],
+        "gesture": [
+          112,
+          148
+        ],
+        "weaponTip": [
+          130,
+          146
+        ],
+        "weaponBow": [
+          153,
+          158
+        ],
+        "weaponAngleDeg": -61.39,
+        "weaponTurnDeg": -31
+      },
+      {
+        "slot": 26,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          139,
+          150
+        ],
+        "gesture": [
+          118,
+          150
+        ],
+        "weaponTip": [
+          128,
+          143
+        ],
+        "weaponBow": [
+          151,
+          156
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -30
+      },
+      {
+        "slot": 27,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          137,
+          147
+        ],
+        "gesture": [
+          124,
+          150
+        ],
+        "weaponTip": [
+          126,
+          140
+        ],
+        "weaponBow": [
+          148,
+          153
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -29
+      },
+      {
+        "slot": 28,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          136,
+          150
+        ],
+        "gesture": [
+          129,
+          155
+        ],
+        "weaponTip": [
+          125,
+          143
+        ],
+        "weaponBow": [
+          147,
+          156
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -29
+      },
+      {
+        "slot": 29,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          137,
+          152
+        ],
+        "gesture": [
+          125,
+          156
+        ],
+        "weaponTip": [
+          126,
+          145
+        ],
+        "weaponBow": [
+          148,
+          158
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -29
+      },
+      {
+        "slot": 30,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          138,
+          149
+        ],
+        "gesture": [
+          118,
+          149
+        ],
+        "weaponTip": [
+          127,
+          142
+        ],
+        "weaponBow": [
+          150,
+          155
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -30
+      },
+      {
+        "slot": 31,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          141,
+          145
+        ],
+        "gesture": [
+          112,
+          141
+        ],
+        "weaponTip": [
+          130,
+          139
+        ],
+        "weaponBow": [
+          153,
+          150
+        ],
+        "weaponAngleDeg": -61.39,
+        "weaponTurnDeg": -35
+      }
+    ],
+    "idle": [
+      {
+        "slot": 0,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 1,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 2,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 1
+      },
+      {
+        "slot": 3,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          123,
+          146
+        ],
+        "weaponBow": [
+          108,
+          168
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 3
+      },
+      {
+        "slot": 4,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          123,
+          146
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 4
+      },
+      {
+        "slot": 5,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          123,
+          146
+        ],
+        "weaponBow": [
+          108,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 6,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          107,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 7,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          107,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 8,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          107,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 5
+      },
+      {
+        "slot": 9,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          122,
+          145
+        ],
+        "weaponBow": [
+          107,
+          167
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 3
+      },
+      {
+        "slot": 10,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          121,
+          145
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 2
+      },
+      {
+        "slot": 11,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          121,
+          145
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 12,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          156
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          121,
+          145
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": -2
+      },
+      {
+        "slot": 13,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          157
+        ],
+        "gesture": [
+          140,
+          156
+        ],
+        "weaponTip": [
+          120,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 24.444,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 14,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          157
+        ],
+        "gesture": [
+          140,
+          156
+        ],
+        "weaponTip": [
+          120,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 24.444,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 15,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          120,
+          147
+        ],
+        "weaponBow": [
+          109,
+          169
+        ],
+        "weaponAngleDeg": 24.444,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 16,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": -2
+      },
+      {
+        "slot": 17,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": -2
+      },
+      {
+        "slot": 18,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": -1
+      },
+      {
+        "slot": 19,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          158
+        ],
+        "gesture": [
+          141,
+          157
+        ],
+        "weaponTip": [
+          122,
+          147
+        ],
+        "weaponBow": [
+          109,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 20,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          158
+        ],
+        "gesture": [
+          141,
+          157
+        ],
+        "weaponTip": [
+          122,
+          147
+        ],
+        "weaponBow": [
+          109,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 21,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 1
+      },
+      {
+        "slot": 22,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 2
+      },
+      {
+        "slot": 23,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          123,
+          147
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 5
+      },
+      {
+        "slot": 24,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          123,
+          147
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 25,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          124,
+          147
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 26,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 27,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 28,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 29,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 6
+      },
+      {
+        "slot": 30,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 5
+      },
+      {
+        "slot": 31,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          124,
+          145
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 3
+      },
+      {
+        "slot": 32,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          156
+        ],
+        "gesture": [
+          142,
+          155
+        ],
+        "weaponTip": [
+          123,
+          145
+        ],
+        "weaponBow": [
+          110,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 1
+      },
+      {
+        "slot": 33,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          123,
+          146
+        ],
+        "weaponBow": [
+          110,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 34,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          158
+        ],
+        "gesture": [
+          142,
+          157
+        ],
+        "weaponTip": [
+          124,
+          147
+        ],
+        "weaponBow": [
+          109,
+          169
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 3
+      },
+      {
+        "slot": 35,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          158
+        ],
+        "gesture": [
+          142,
+          157
+        ],
+        "weaponTip": [
+          125,
+          148
+        ],
+        "weaponBow": [
+          108,
+          168
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 36,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          158
+        ],
+        "gesture": [
+          142,
+          157
+        ],
+        "weaponTip": [
+          125,
+          149
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 41.634,
+        "weaponTurnDeg": 13
+      },
+      {
+        "slot": 37,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          158
+        ],
+        "gesture": [
+          142,
+          157
+        ],
+        "weaponTip": [
+          125,
+          149
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 41.634,
+        "weaponTurnDeg": 13
+      },
+      {
+        "slot": 38,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          158
+        ],
+        "gesture": [
+          142,
+          157
+        ],
+        "weaponTip": [
+          125,
+          148
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 12
+      },
+      {
+        "slot": 39,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          158
+        ],
+        "gesture": [
+          142,
+          157
+        ],
+        "weaponTip": [
+          125,
+          148
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 40,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          125,
+          147
+        ],
+        "weaponBow": [
+          108,
+          166
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 41,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          125,
+          147
+        ],
+        "weaponBow": [
+          108,
+          167
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 42,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          124,
+          147
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 43,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 4
+      },
+      {
+        "slot": 44,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          117,
+          157
+        ],
+        "gesture": [
+          142,
+          156
+        ],
+        "weaponTip": [
+          123,
+          146
+        ],
+        "weaponBow": [
+          110,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 45,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          121,
+          145
+        ],
+        "weaponBow": [
+          110,
+          167
+        ],
+        "weaponAngleDeg": 24.444,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 46,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          121,
+          145
+        ],
+        "weaponBow": [
+          110,
+          167
+        ],
+        "weaponAngleDeg": 24.444,
+        "weaponTurnDeg": -4
+      },
+      {
+        "slot": 47,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          121,
+          145
+        ],
+        "weaponBow": [
+          110,
+          167
+        ],
+        "weaponAngleDeg": 24.444,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 48,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          122,
+          145
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": -2
+      },
+      {
+        "slot": 49,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          122,
+          145
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 1
+      },
+      {
+        "slot": 50,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          156
+        ],
+        "gesture": [
+          141,
+          155
+        ],
+        "weaponTip": [
+          122,
+          145
+        ],
+        "weaponBow": [
+          109,
+          167
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 2
+      },
+      {
+        "slot": 51,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          157
+        ],
+        "gesture": [
+          140,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          107,
+          168
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 3
+      },
+      {
+        "slot": 52,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          157
+        ],
+        "gesture": [
+          140,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          107,
+          168
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 3
+      },
+      {
+        "slot": 53,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 2
+      },
+      {
+        "slot": 54,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 1
+      },
+      {
+        "slot": 55,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 56,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 57,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          115,
+          158
+        ],
+        "gesture": [
+          140,
+          157
+        ],
+        "weaponTip": [
+          121,
+          147
+        ],
+        "weaponBow": [
+          108,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 58,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          158
+        ],
+        "gesture": [
+          141,
+          157
+        ],
+        "weaponTip": [
+          122,
+          147
+        ],
+        "weaponBow": [
+          109,
+          169
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 59,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      }
+    ],
+    "start-right": [
+      {
+        "slot": 0,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 1,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          118,
+          156
+        ],
+        "gesture": [
+          137,
+          156
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          110,
+          166
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 4
+      },
+      {
+        "slot": 2,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          121,
+          156
+        ],
+        "gesture": [
+          134,
+          157
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          113,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 3,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 4,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          122,
+          157
+        ],
+        "gesture": [
+          132,
+          157
+        ],
+        "weaponTip": [
+          130,
+          147
+        ],
+        "weaponBow": [
+          113,
+          167
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 5,
+        "dx": 3,
+        "ms": 100,
+        "grip": [
+          120,
+          156
+        ],
+        "gesture": [
+          136,
+          155
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          111,
+          166
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 6,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          118,
+          154
+        ],
+        "gesture": [
+          140,
+          152
+        ],
+        "weaponTip": [
+          126,
+          144
+        ],
+        "weaponBow": [
+          109,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 10
+      },
+      {
+        "slot": 7,
+        "dx": 3,
+        "ms": 100,
+        "grip": [
+          117,
+          155
+        ],
+        "gesture": [
+          142,
+          152
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          108,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 8,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          118,
+          157
+        ],
+        "gesture": [
+          140,
+          155
+        ],
+        "weaponTip": [
+          126,
+          147
+        ],
+        "weaponBow": [
+          109,
+          166
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 12
+      }
+    ],
+    "stop-right": [
+      {
+        "slot": 9,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 10,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          121,
+          156
+        ],
+        "gesture": [
+          134,
+          157
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          113,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 11,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          118,
+          156
+        ],
+        "gesture": [
+          137,
+          156
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          110,
+          166
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 4
+      },
+      {
+        "slot": 12,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 13,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 14,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 15,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 16,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 17,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      }
+    ],
+    "accelerate-right": [
+      {
+        "slot": 18,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 19,
+        "dx": 5,
+        "ms": 100,
+        "grip": [
+          121,
+          155
+        ],
+        "gesture": [
+          132,
+          157
+        ],
+        "weaponTip": [
+          130,
+          146
+        ],
+        "weaponBow": [
+          111,
+          164
+        ],
+        "weaponAngleDeg": 45.0,
+        "weaponTurnDeg": 15
+      },
+      {
+        "slot": 20,
+        "dx": 5,
+        "ms": 100,
+        "grip": [
+          119,
+          153
+        ],
+        "gesture": [
+          137,
+          152
+        ],
+        "weaponTip": [
+          128,
+          145
+        ],
+        "weaponBow": [
+          109,
+          161
+        ],
+        "weaponAngleDeg": 48.366,
+        "weaponTurnDeg": 20
+      },
+      {
+        "slot": 21,
+        "dx": 5,
+        "ms": 100,
+        "grip": [
+          116,
+          147
+        ],
+        "gesture": [
+          143,
+          144
+        ],
+        "weaponTip": [
+          127,
+          140
+        ],
+        "weaponBow": [
+          105,
+          153
+        ],
+        "weaponAngleDeg": 57.529,
+        "weaponTurnDeg": 29
+      },
+      {
+        "slot": 22,
+        "dx": 6,
+        "ms": 100,
+        "grip": [
+          114,
+          149
+        ],
+        "gesture": [
+          146,
+          143
+        ],
+        "weaponTip": [
+          125,
+          143
+        ],
+        "weaponBow": [
+          102,
+          154
+        ],
+        "weaponAngleDeg": 61.39,
+        "weaponTurnDeg": 34
+      }
+    ],
+    "brake-right": [
+      {
+        "slot": 23,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          114,
+          149
+        ],
+        "gesture": [
+          146,
+          143
+        ],
+        "weaponTip": [
+          125,
+          143
+        ],
+        "weaponBow": [
+          102,
+          154
+        ],
+        "weaponAngleDeg": 61.39,
+        "weaponTurnDeg": 34
+      },
+      {
+        "slot": 24,
+        "dx": 5,
+        "ms": 100,
+        "grip": [
+          116,
+          154
+        ],
+        "gesture": [
+          143,
+          150
+        ],
+        "weaponTip": [
+          126,
+          147
+        ],
+        "weaponBow": [
+          105,
+          161
+        ],
+        "weaponAngleDeg": 55.008,
+        "weaponTurnDeg": 26
+      },
+      {
+        "slot": 25,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          118,
+          154
+        ],
+        "gesture": [
+          137,
+          153
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          107,
+          162
+        ],
+        "weaponAngleDeg": 51.34,
+        "weaponTurnDeg": 22
+      },
+      {
+        "slot": 26,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          121,
+          153
+        ],
+        "gesture": [
+          132,
+          154
+        ],
+        "weaponTip": [
+          130,
+          144
+        ],
+        "weaponBow": [
+          111,
+          162
+        ],
+        "weaponAngleDeg": 45.0,
+        "weaponTurnDeg": 16
+      },
+      {
+        "slot": 27,
+        "dx": 4,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      }
+    ],
+    "start-left": [
+      {
+        "slot": 28,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 29,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          124,
+          156
+        ],
+        "gesture": [
+          132,
+          155
+        ],
+        "weaponTip": [
+          117,
+          145
+        ],
+        "weaponBow": [
+          132,
+          166
+        ],
+        "weaponAngleDeg": -32.471,
+        "weaponTurnDeg": -4
+      },
+      {
+        "slot": 30,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          131,
+          156
+        ],
+        "gesture": [
+          123,
+          153
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          139,
+          166
+        ],
+        "weaponAngleDeg": -34.992,
+        "weaponTurnDeg": -7
+      },
+      {
+        "slot": 31,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      }
+    ],
+    "stop-left": [
+      {
+        "slot": 32,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      },
+      {
+        "slot": 33,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          131,
+          156
+        ],
+        "gesture": [
+          123,
+          153
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          139,
+          166
+        ],
+        "weaponAngleDeg": -34.992,
+        "weaponTurnDeg": -7
+      },
+      {
+        "slot": 34,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          124,
+          156
+        ],
+        "gesture": [
+          132,
+          155
+        ],
+        "weaponTip": [
+          117,
+          145
+        ],
+        "weaponBow": [
+          132,
+          166
+        ],
+        "weaponAngleDeg": -32.471,
+        "weaponTurnDeg": -4
+      },
+      {
+        "slot": 35,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      }
+    ],
+    "accelerate-left": [
+      {
+        "slot": 36,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      },
+      {
+        "slot": 37,
+        "dx": -5,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          115,
+          153
+        ],
+        "weaponTip": [
+          130,
+          146
+        ],
+        "weaponBow": [
+          149,
+          163
+        ],
+        "weaponAngleDeg": -45.0,
+        "weaponTurnDeg": -17
+      },
+      {
+        "slot": 38,
+        "dx": -5,
+        "ms": 100,
+        "grip": [
+          138,
+          154
+        ],
+        "gesture": [
+          119,
+          153
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          149,
+          162
+        ],
+        "weaponAngleDeg": -51.34,
+        "weaponTurnDeg": -22
+      },
+      {
+        "slot": 39,
+        "dx": -5,
+        "ms": 100,
+        "grip": [
+          136,
+          149
+        ],
+        "gesture": [
+          124,
+          151
+        ],
+        "weaponTip": [
+          126,
+          142
+        ],
+        "weaponBow": [
+          147,
+          156
+        ],
+        "weaponAngleDeg": -55.008,
+        "weaponTurnDeg": -25
+      },
+      {
+        "slot": 40,
+        "dx": -6,
+        "ms": 100,
+        "grip": [
+          136,
+          150
+        ],
+        "gesture": [
+          129,
+          155
+        ],
+        "weaponTip": [
+          125,
+          143
+        ],
+        "weaponBow": [
+          147,
+          156
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -29
+      }
+    ],
+    "brake-left": [
+      {
+        "slot": 41,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          136,
+          150
+        ],
+        "gesture": [
+          129,
+          155
+        ],
+        "weaponTip": [
+          125,
+          143
+        ],
+        "weaponBow": [
+          147,
+          156
+        ],
+        "weaponAngleDeg": -57.529,
+        "weaponTurnDeg": -29
+      },
+      {
+        "slot": 42,
+        "dx": -5,
+        "ms": 100,
+        "grip": [
+          136,
+          154
+        ],
+        "gesture": [
+          125,
+          156
+        ],
+        "weaponTip": [
+          126,
+          146
+        ],
+        "weaponBow": [
+          147,
+          161
+        ],
+        "weaponAngleDeg": -51.34,
+        "weaponTurnDeg": -24
+      },
+      {
+        "slot": 43,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          137,
+          153
+        ],
+        "gesture": [
+          119,
+          152
+        ],
+        "weaponTip": [
+          128,
+          145
+        ],
+        "weaponBow": [
+          147,
+          161
+        ],
+        "weaponAngleDeg": -48.366,
+        "weaponTurnDeg": -20
+      },
+      {
+        "slot": 44,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          139,
+          152
+        ],
+        "gesture": [
+          115,
+          149
+        ],
+        "weaponTip": [
+          130,
+          143
+        ],
+        "weaponBow": [
+          149,
+          161
+        ],
+        "weaponAngleDeg": -45.0,
+        "weaponTurnDeg": -16
+      },
+      {
+        "slot": 45,
+        "dx": -4,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      }
+    ],
+    "turn-right-to-left": [
+      {
+        "slot": 46,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      },
+      {
+        "slot": 47,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          121,
+          156
+        ],
+        "gesture": [
+          134,
+          157
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          113,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 48,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          118,
+          156
+        ],
+        "gesture": [
+          137,
+          156
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          110,
+          166
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 4
+      },
+      {
+        "slot": 49,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 50,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          122,
+          156
+        ],
+        "gesture": [
+          133,
+          155
+        ],
+        "weaponTip": [
+          115,
+          145
+        ],
+        "weaponBow": [
+          130,
+          167
+        ],
+        "weaponAngleDeg": -32.471,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 51,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          127,
+          156
+        ],
+        "gesture": [
+          128,
+          154
+        ],
+        "weaponTip": [
+          120,
+          146
+        ],
+        "weaponBow": [
+          135,
+          166
+        ],
+        "weaponAngleDeg": -34.992,
+        "weaponTurnDeg": -5
+      },
+      {
+        "slot": 52,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          131,
+          156
+        ],
+        "gesture": [
+          123,
+          153
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          139,
+          166
+        ],
+        "weaponAngleDeg": -34.992,
+        "weaponTurnDeg": -7
+      },
+      {
+        "slot": 53,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          135,
+          155
+        ],
+        "gesture": [
+          119,
+          153
+        ],
+        "weaponTip": [
+          127,
+          145
+        ],
+        "weaponBow": [
+          144,
+          165
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -9
+      },
+      {
+        "slot": 54,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      }
+    ],
+    "turn-left-to-right": [
+      {
+        "slot": 55,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          139,
+          155
+        ],
+        "gesture": [
+          114,
+          152
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          148,
+          164
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -11
+      },
+      {
+        "slot": 56,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          135,
+          155
+        ],
+        "gesture": [
+          119,
+          153
+        ],
+        "weaponTip": [
+          127,
+          145
+        ],
+        "weaponBow": [
+          144,
+          165
+        ],
+        "weaponAngleDeg": -38.66,
+        "weaponTurnDeg": -9
+      },
+      {
+        "slot": 57,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          131,
+          156
+        ],
+        "gesture": [
+          123,
+          153
+        ],
+        "weaponTip": [
+          124,
+          146
+        ],
+        "weaponBow": [
+          139,
+          166
+        ],
+        "weaponAngleDeg": -34.992,
+        "weaponTurnDeg": -7
+      },
+      {
+        "slot": 58,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          127,
+          156
+        ],
+        "gesture": [
+          128,
+          154
+        ],
+        "weaponTip": [
+          120,
+          146
+        ],
+        "weaponBow": [
+          135,
+          166
+        ],
+        "weaponAngleDeg": -34.992,
+        "weaponTurnDeg": -5
+      },
+      {
+        "slot": 59,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          122,
+          156
+        ],
+        "gesture": [
+          133,
+          155
+        ],
+        "weaponTip": [
+          115,
+          145
+        ],
+        "weaponBow": [
+          130,
+          167
+        ],
+        "weaponAngleDeg": -32.471,
+        "weaponTurnDeg": -3
+      },
+      {
+        "slot": 60,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          116,
+          157
+        ],
+        "gesture": [
+          141,
+          156
+        ],
+        "weaponTip": [
+          122,
+          146
+        ],
+        "weaponBow": [
+          109,
+          168
+        ],
+        "weaponAngleDeg": 28.61,
+        "weaponTurnDeg": 0
+      },
+      {
+        "slot": 61,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          118,
+          156
+        ],
+        "gesture": [
+          137,
+          156
+        ],
+        "weaponTip": [
+          125,
+          145
+        ],
+        "weaponBow": [
+          110,
+          166
+        ],
+        "weaponAngleDeg": 32.471,
+        "weaponTurnDeg": 4
+      },
+      {
+        "slot": 62,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          121,
+          156
+        ],
+        "gesture": [
+          134,
+          157
+        ],
+        "weaponTip": [
+          128,
+          146
+        ],
+        "weaponBow": [
+          113,
+          166
+        ],
+        "weaponAngleDeg": 34.992,
+        "weaponTurnDeg": 7
+      },
+      {
+        "slot": 63,
+        "dx": 0,
+        "ms": 100,
+        "grip": [
+          123,
+          155
+        ],
+        "gesture": [
+          130,
+          157
+        ],
+        "weaponTip": [
+          131,
+          145
+        ],
+        "weaponBow": [
+          114,
+          164
+        ],
+        "weaponAngleDeg": 38.66,
+        "weaponTurnDeg": 11
+      }
+    ]
+  }
+}

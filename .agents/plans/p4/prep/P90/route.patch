@@ -1,0 +1,95 @@
+--- a/Assets/Campaign/Runtime/Adventure/FerryDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/FerryDriver.cs
+@@ -23,7 +23,8 @@
+             FerryMenu = true;
+             try { kiteFirst = PreferKite?.Invoke() == true; }
+             catch (Exception) { kiteFirst = false; }
+-            PickFerry(0);
++            game.DiscoverSailings(false);
++            PickFerry(JournalBoat());
+             FaceLanding(Motion.Frame.Face);
+             BlockTravelInput();
+         }
+@@ -78,6 +79,7 @@
+             Ferries.Close();
+             // Keep the loaded pier until town is fully staged, even on a forced evacuation.
+             Quay.Land(QuayMap.Home);
++            SyncJournalRoute();
+             FaceLanding(1);
+             BlockTravelInput();
+             if (exit == FerryExit.Town) { ReturnTown(false, false); return; }
+--- a/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
+@@ -96,7 +96,7 @@
+                     Quay = next;
+                 }
+                 catch (Exception) { game.Message = "栈桥未接通，仍在南街。靠近阵心重试。"; return; }
+-                game.StopTracking(); FaceLanding(1); BlockTravelInput();
++                CrossWithJournal(); FaceLanding(1); BlockTravelInput();
+                 arrived = true; elapsed = 0;
+                 game.Message = "南边的铜圈可随时回镇。";
+             }
+@@ -170,7 +170,8 @@
+                 if (titleOnFailure) TitleRetry?.Invoke();
+                 return false;
+             }
+-            entered = -1; Quay = null; UnmarkDoor(); game.StopTracking();
++            entered = -1; Quay = null; UnmarkDoor();
++            if (spawn || game.OptionalLead == null) game.StopTracking();
+             arrived = !spawn; elapsed = 0;
+             FaceLanding(spawn ? 1 : -1);
+             game.Message = spawn ? "已回到暮铃镇南门。" : "已回到南街。";
+@@ -182,6 +183,7 @@
+             {
+                 Millis += ms; elapsed += ms;
+                 if (game.TrackedSite != null && Destination >= 0) UnmarkDoor();
++                SyncJournalRoute();
+                 if (Departing)
+                 {
+                     if (elapsed >= 600)
+--- a/Assets/Campaign/Runtime/Adventure/QuayWalk.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayWalk.cs
+@@ -98,12 +98,13 @@
+         internal int Guide { get; private set; } = -1;
+         internal void PointTo(int gate)
+         {
++            FerryGuide = false;
+             Guide = gate;
+             if (gate >= 0) Flood(Map.sites[gate].center);
+         }
+         internal IEnumerable<int> Route()
+         {
+-            if (Guide < 0) yield break;
++            if (Guide < 0 && !FerryGuide) yield break;
+             int p = (int)X + 640*(int)Y;
+             while (p >= 0) { yield return p; p = parent[p] - 1; }
+         }
+--- a/Assets/Campaign/Runtime/Adventure/QuayCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayCanvas.cs
+@@ -97,7 +97,7 @@
+                 var marker = q.Map.sites[i].marker;
+                 Mark(i,2*marker[0],2*marker[1],i==near);
+             }
+-            if (q.Guide >= 0 && near != q.Guide)
++            if (q.FerryGuide ? !q.CanTouchFerry() : q.Guide >= 0 && near != q.Guide)
+             {
+                 int step = 0;
+                 var color = GUI.color;
+--- a/Assets/Campaign/Runtime/Adventure/QuayHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayHud.cs
+@@ -27,7 +27,14 @@
+             Panel(18,14,1244,62);
+             Label(38,22,300,"候钟埠   /   云栈街",title);
+             int target = world.Destination;
+-            Label(373,23,350,target < 0 ? "北院终局 · 四角回响 · 南阵回镇" : "引路 · " + QuayMap.Names[target],small);
++            var journalTarget = world.QuayLead;
++            if (journalTarget != null)
++            {
++                string via = journalTarget.Site == "south_ring" ? "摆渡牌" : "南阵回镇";
++                Label(373,23,350,via + " · " + journalTarget.Title,small);
++                if (Button(730,20,137,"取消追踪")) world.CancelQuayLead();
++            }
++            else Label(373,23,350,target < 0 ? "北院终局 · 四角回响 · 南阵回镇" : "引路 · " + QuayMap.Names[target],small);
+             if (target >= 0 && Button(730,20,137,"停止引路")) world.UnmarkDoor();
+             if (Button(877,20,131,world.Animate ? "关闭动效" : "开启动效")) world.Animate = !world.Animate;
+             if (Button(1017,20,110,world.Running ? "步行" : "跑步")) world.Running = !world.Running;

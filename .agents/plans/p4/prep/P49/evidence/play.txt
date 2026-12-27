@@ -1,0 +1,40 @@
+PASS SS-0-normal
+PASS SS-0-rtt120
+PASS SS-0-jitter
+PASS SS-0-drop
+PASS SS-0-returns
+PASS SS-1-normal
+PASS SS-1-rtt120
+PASS SS-1-jitter
+PASS SS-1-drop
+PASS SS-1-returns
+PASS SM-0-normal
+PASS SM-0-rtt120
+PASS SM-0-jitter
+PASS SM-0-drop
+PASS SM-0-returns
+PASS SM-1-normal
+PASS SM-1-rtt120
+PASS SM-1-jitter
+PASS SM-1-drop
+PASS SM-1-returns
+PASS MM-0-normal
+PASS MM-0-rtt120
+PASS MM-0-jitter
+PASS MM-0-drop
+PASS MM-0-returns
+PASS MM-1-normal
+PASS MM-1-rtt120
+PASS MM-1-jitter
+PASS MM-1-drop
+PASS MM-1-returns
+PASS mirror matrix 30
+PASS wrong version refused
+PASS practice refused and formal/mirror separated, formalHost=True
+PASS host exit and release: 0
+PASS leave at next mark, solo clear, no departed ticket: 0
+PASS restart blocked save + lost ACK, wrong fixed roster rejected: 0
+PASS practice refused and formal/mirror separated, formalHost=False
+PASS host exit and release: 1
+PASS leave at next mark, solo clear, no departed ticket: 1
+PASS restart blocked save + lost ACK, wrong fixed roster rejected: 1

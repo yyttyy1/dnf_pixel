@@ -1,0 +1,25 @@
+diff --git a/Assets/Campaign/Runtime/Adventure/M4Game.cs b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -32,8 +32,7 @@ namespace DnfPixel.Adventure
+         Font font;
+         string error;
+         int tab, page;
+-        internal static string DataFolder => Path.GetFullPath(Path.Combine(Application.dataPath,
+-            Application.isEditor ? "../.agents/tmp/campaign-editor-save" : "../CampaignProfile"));
++        string DataFolder { get; set; }
+ 
+         void Awake()
+         {
+@@ -42,8 +41,11 @@ namespace DnfPixel.Adventure
+             {
+                 stage = GetComponent<Camera>();
+                 config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
++                DataFolder = CampaignDataFolder.Open(Application.dataPath,
++                    Application.isEditor ? null : Application.persistentDataPath, Application.isEditor, out string folderNotice);
+                 string savePath = RosterSavePath();
+                 game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
++                if (folderNotice != null) game.Message += "  " + folderNotice;
+                 game.ShowSummit = OpenSummit;
+                 game.ShowHomecoming = OpenHomecoming;
+                 keys = new InputRouter(new InputSettingsStore(Path.Combine(DataFolder, "input.json")));

@@ -1,0 +1,109 @@
+--- a/Assets/Campaign/Runtime/Adventure/JournalHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/JournalHud.cs
+@@ -8,5 +8,5 @@
+     public sealed partial class M4Game
+     {
+-        static readonly string[] journalGroups = { "主线", "委托", "传闻与补遗", "已完成" };
++        static readonly string[] journalGroups = { "主线", "委托", "支线", "已完成" };
+         const int JournalPageSize = 5;
+         JournalGroup journalGroup;
+@@ -16,4 +16,5 @@
+         void JournalFilter(JournalGroup group, JournalTask focus = null)
+         {
++            journalFeedback = null;
+             journalGroup = group;
+             journalRows = journal.Tasks.Where(t => t.In(group))
+@@ -31,4 +32,5 @@
+             {
+                 int row = keys.IsPressed(MoveDown) ? 1 : keys.IsPressed(MoveUp) ? -1 : 0;
++                if (row != 0) journalFeedback = null;
+                 journalIndex = (journalIndex + row + journalRows.Length) % journalRows.Length;
+             }
+@@ -41,5 +43,10 @@
+             if (!row.CanTrack) return;
+             if (game.JournalPinned(row)) game.StopTracking();
+-            else if (!game.TrackJournal(row.Id)) { OpenJournal(); return; }
++            else if (!game.TrackJournal(row.Id))
++            {
++                OpenJournal();
++                journalFeedback = game.Pending ? "请先保存结算，再追踪任务。" : "任务已变动，请重新选择。";
++                return;
++            }
+             world.UnmarkDoor();
+             game.Sound("UiConfirm");
+@@ -51,55 +58,5 @@
+         string JournalInteract => keys.Profile.GetKey(Interact) == InputKey.None ? "点击互动提示" : "按 " + Key(Interact) + " 互动";
+ 
+-        void JournalPanel()
+-        {
+-            Panel(48,120,1180,82);
+-            if (Button(72,136,116,"返回")) { tab = page = 0; return; }
+-            Label(205,138,155,"冒险手记",title);
+-            for (int g = 0; g < 4; ++g)
+-                if (Button(368+211*g,136,201,journalGroups[g],(int)journalGroup == g))
+-                { JournalFilter((JournalGroup)g); return; }
+-
+-            Panel(48,213,468,387);
+-            Panel(528,213,700,387);
+-            int count = journalRows.Length;
+-            int first = journalIndex / JournalPageSize * JournalPageSize;
+-            for (int i = first; i < Math.Min(first+JournalPageSize,count); ++i)
+-            {
+-                var entry = journalRows[i];
+-                string marker = game.JournalPinned(entry) ? "追踪 · " : "";
+-                if (Button(65,229+(i-first)*58,434,marker+"一二三四"[entry.Chapter-1]+"章   "+entry.Title, i == journalIndex))
+-                { journalIndex = i; return; }
+-            }
+-            if (count > JournalPageSize)
+-            {
+-                int pages = (count + JournalPageSize - 1) / JournalPageSize;
+-                int current = first / JournalPageSize;
+-                if (Button(65,532,135,"上一页")) { journalIndex = (current+pages-1)%pages*JournalPageSize; return; }
+-                Label(245,536,95,$"{current+1} / {pages}",small);
+-                if (Button(364,532,135,"下一页")) { journalIndex = (current+1)%pages*JournalPageSize; return; }
+-            }
+-            if (count == 0)
+-            {
+-                Label(75,230,420,"暂无" + journalGroups[(int)journalGroup] + "条目",body);
+-                Label(554,235,640,game.Ended ? "旅程已完成，可回看已完成的手记。" : "随旅程推进，新的记录会出现在这里。",body,76);
+-                return;
+-            }
+-            var row = journalRows[journalIndex];
+-            var chapter = journal.Chapters[row.Chapter-1];
+-            Label(550,222,648,chapter.Summary,small,36);
+-            Label(550,260,648,row.Title + "   /   " + row.Progress,body,50);
+-            Label(550,310,648,"目标   " + row.Goal,body,58);
+-            Label(550,369,648,"地点   " + row.Place,small,37);
+-            Label(550,407,648,"交付   " + row.Contact,small,37);
+-            Label(550,446,648,"奖励   " + row.Reward,small,78);
+-            if (row.CanTrack)
+-            {
+-                Label(550,525,340,row.Site == "atlas" ? "回街上打开冒险册" : "到达后" + JournalInteract,small,59);
+-                string action = game.JournalPinned(row) ? "取消追踪" : "追踪此项";
+-                if (keys.Profile.GetKey(Interact) != InputKey.None) action = Key(Interact) + "  " + action;
+-                if (Button(905,532,295,action,true)) PinJournal();
+-            }
+-            else Label(550,522,645,row.Done ? "记录已归档" : "条件未满足，暂不能追踪。",small,60);
+-        }
++        void JournalPanel() => DrawJournalBoard();
+ 
+         string journalNotice;
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -448,6 +448,5 @@
+         {
+             journal = game.ReadJournal();
+-            var focus = journal.Tasks.Find(t => t.CanTrack && game.JournalPinned(t));
+-            JournalFilter(focus?.Category ?? (game.Ended ? JournalGroup.Rumor : JournalGroup.Main),focus);
++            JournalFirstPage();
+             world.JournalInput = JournalKeys;
+             tab = 4;
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -113,5 +113,5 @@
+                     bool journal = id == "notice_board";
+                     int tab = journal ? 4 : 3;
+-                    dialog.Add((journal ? "冒险手记" : "技能装配", journal ? "查看各章进度与传闻" : "查看和装配已学技能", -1, tab));
++                    dialog.Add((journal ? "任务  ·  冒险手记" : "技能装配", journal ? "查看主线、支线和委托。交付请选下方的委托。" : "查看和装配已学技能", -1, tab));
+                     foreach (var offer in siteOffers)
+                         if (offer.site == id) AddSiteOption(offer.index);

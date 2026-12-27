@@ -1,0 +1,79 @@
+{
+  "baseline": "951819aa3da2fcd8b80f8c0e5279ad5de135cb62fddb27dca48c2ba01bfdb4b6",
+  "originalFiles": 2154,
+  "rollback": "951819aa3da2fcd8b80f8c0e5279ad5de135cb62fddb27dca48c2ba01bfdb4b6",
+  "integrated": "3f9d9e3b4ef26a754ada8bb290f6da55b19bc0e99b53dfee39431b21c593629d",
+  "prepared": "62f3d714ec93152b7c1d45c91ac4dc82f503236a7fd3e83b75888648834ffd53",
+  "rules": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+  "sourceAudit": {
+    "ok": true,
+    "input_files": 1414,
+    "source_sha256": "62f3d714ec93152b7c1d45c91ac4dc82f503236a7fd3e83b75888648834ffd53",
+    "rules_sha256": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "errors": [],
+    "notes": [],
+    "indexes": {
+      "Assets/Resources/P4/j50/swordsman/index.json": {
+        "frames": 35,
+        "debug_frames": 0,
+        "debug_fields": []
+      },
+      "Assets/Resources/P4/j50/summoner/index.json": {
+        "frames": 96,
+        "debug_frames": 0,
+        "debug_fields": []
+      },
+      "Assets/Resources/P4/j56/swordsman/index.json": {
+        "frames": 30,
+        "debug_frames": 0,
+        "debug_fields": []
+      },
+      "Assets/Resources/P4/j56/summoner/index.json": {
+        "frames": 300,
+        "debug_frames": 0,
+        "debug_fields": []
+      }
+    },
+    "scope": "source inventory only",
+    "guids": 717,
+    "sceneReferences": 14,
+    "compiledRuntimeGroups": 3,
+    "rejected": [
+      "SOURCE_HASH",
+      "DEV_TRACE",
+      "duplicate P22"
+    ]
+  },
+  "offline": {
+    "DnfPixel.Characters": {
+      "files": 1,
+      "J16_rsp": "93251ae43d4f3ba143545291c400b467a956c91e29f4f21235c36e573867176a"
+    },
+    "DnfPixel.Campaign": {
+      "files": 183,
+      "J16_rsp": "b1c0b7461413bf33f321d2838973f4606ae5a6e1d451032b9ed9081b16ae39c6"
+    },
+    "Assembly-CSharp": {
+      "files": 49,
+      "J16_rsp": "4d8869e058c6a8512bb7fc437328e534165b45dbefdef23d9ca54acb485718a5"
+    },
+    "Assembly-CSharp-Editor": {
+      "files": 10,
+      "J16_rsp": "bf232b68d0a64435095a213a4806a2832ae136c578eb1a7ba9c7ae22d4e45294"
+    }
+  },
+  "checks": {
+    "settings": 104,
+    "migration": 123
+  },
+  "unity": "NOT_RUN",
+  "player": "NOT_RUN",
+  "published": false,
+  "logs": {
+    "migration/run.log": "315ac700c81c367c528cec0c85bd8c590d648bb7fd495eb5a8fe25990a39760e",
+    "events/replay.log": "4d9b53ad941114a1f4c0fa09071e9f7faf538c1d60365f7ac1ea573d777ebb15",
+    "changes.sha256": "ef9e90a58f0820d26f49e50ab246e42ee87ba40d3864897dd9fb0a121197e368",
+    "audit.json": "a9010e3bb8ebd7b4147385377a18962bd76d09dffe06fac3aaa8975900c858b2",
+    "entry.patch": "f36483c83f04fea22af3720fadc98adabe4b52309cbce2f25707ea7b6949f550"
+  }
+}

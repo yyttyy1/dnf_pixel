@@ -1,0 +1,15 @@
+Both TownV02 masks: 1,885 / 1,885 pad pixels walkable each. Town return foot walkable. All 4 landings outside interaction radii.
+idle: 24 frames, 2400 ms; alpha extent x[-32,31] y[-25,14] incl.
+  Adjacent changes (80x80 area equivalent): peak mean |delta luma|=1.53/255; max pixels changing >=80=43 / 6400; loops include seam.
+respond: 16 frames, 1600 ms; alpha extent x[-32,31] y[-26,14] incl.
+  Adjacent changes (80x80 area equivalent): peak mean |delta luma|=3.13/255; max pixels changing >=80=90 / 6400; loops include seam.
+depart: 12 frames, 600 ms; alpha extent x[-35,34] y[-53,14] incl.
+  Adjacent changes (80x80 area equivalent): peak mean |delta luma|=7.97/255; max pixels changing >=80=249 / 6400; loops include seam.
+arrive: 12 frames, 600 ms; alpha extent x[-24,23] y[-29,9] incl.
+  Adjacent changes (80x80 area equivalent): peak mean |delta luma|=3.73/255; max pixels changing >=80=131 / 6400; loops include seam.
+APNG: 64 decoded frames / 5200 ms. Feet: 25x7 px clear in both loops. Arrival alpha stays within a 48 px cell across all frames.
+P02: 4 review glyphs present. No intersection at specified centre offsets.
+34b43f036e2fa840a78e1a14cc9434246f4fe892fb17f3f3d5f9d8f5ca2fc641  quay.png
+10788298337f6cc26721ab3dda95b761f6ceab6dee32519f688b55b150f2152f  quay.json
+005600c906463f5a788f08d2d7e0507d2d3202368a6931ae77468c43f385d90e  review/contact.png
+a51a85f894fed3affd5a9c5f56df7f24ade006fc1f5335fd4454057a1b7f19f6  review/motion.png

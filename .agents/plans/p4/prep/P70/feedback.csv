@@ -1,0 +1,1179 @@
+case,tick,id,target,damage,text
+order,2,V12FoxCast,,0,火狐  ·  折返令
+order,6,V12StoneCast,,0,矿甲犰  ·  踏垒令
+order,20,V12FoxOut,thrower-1,16,去程 →   −16
+order,20,V12FoxOut,thrower-2,16,去程 →   −16
+order,30,V12StoneStep,thrower-1,18,立垒 →   −18
+order,30,V12StoneStep,thrower-2,18,立垒 →   −18
+order,35,V12StoneBlock,,0,护垒挡下  ·  已消耗
+order,65,V12FoxBackAir,,0,回程 ←  未命中
+no-return,2,V12FoxCast,,0,火狐  ·  折返令
+no-return,6,V12StoneCast,,0,矿甲犰  ·  踏垒令
+no-return,20,V12FoxOut,thrower-1,16,去程 →   −16
+no-return,20,V12FoxOut,thrower-2,16,去程 →   −16
+no-return,30,V12StoneStep,thrower-1,18,立垒 →   −18
+no-return,30,V12StoneStep,thrower-2,18,立垒 →   −18
+no-return,35,V12StoneBlock,,0,护垒挡下  ·  已消耗
+no-return,140,V12Expire,,0,收令超时  ·  火狐归队
+swordsman-build_a-old-Relay,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_a-old-Relay,56,V12Near,near,34,命中  近桩 −34
+swordsman-build_a-old-Relay,133,V12Near,near,10,命中  近桩 −10
+swordsman-build_a-old-Relay,158,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-old-Relay,221,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_a-old-Relay,222,V12Swap,,0,远桩前移
+swordsman-build_a-old-Relay,329,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,401,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,473,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,545,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,617,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,685,V12Far,far,10,命中  远桩 −10
+swordsman-build_a-old-Relay,710,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,773,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,845,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,940,V12Far,far,34,命中  远桩 −34
+swordsman-build_a-old-Relay,1021,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,1093,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,1165,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Relay,1200,V12Clear,,0,练习达成
+swordsman-build_a-old-Cross,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_a-old-Cross,56,V12Near,near,34,命中  近桩 −34
+swordsman-build_a-old-Cross,133,V12Near,near,10,命中  近桩 −10
+swordsman-build_a-old-Cross,158,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-old-Cross,221,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_a-old-Cross,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-old-Cross,393,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,465,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,537,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_a-old-Cross,737,V12Far,far,10,命中  远桩 −10
+swordsman-build_a-old-Cross,762,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,825,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-old-Cross,1057,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,1129,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Cross,1200,V12Clear,,0,练习达成
+swordsman-build_a-old-Escort,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_a-old-Escort,42,V12Volley,,0,下路来箭  ←
+swordsman-build_a-old-Escort,88,V12Near,near,34,命中  近桩 −34
+swordsman-build_a-old-Escort,150,V12Guard,,0,已挡箭
+swordsman-build_a-old-Escort,204,V12Near,near,16,命中  近桩 −16
+swordsman-build_a-old-Escort,277,V12Near,near,10,命中  近桩 −10  击倒
+swordsman-build_a-old-Escort,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-old-Escort,342,V12Volley,,0,上路来箭  ←
+swordsman-build_a-old-Escort,437,V12Far,far,10,命中  远桩 −10
+swordsman-build_a-old-Escort,450,V12Hurt,,0,中箭  ·  生命 −23.5
+swordsman-build_a-old-Escort,529,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Escort,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_a-old-Escort,642,V12Volley,,0,下路来箭  ←
+swordsman-build_a-old-Escort,750,V12Guard,,0,已挡箭
+swordsman-build_a-old-Escort,804,V12Far,far,16,命中  远桩 −16
+swordsman-build_a-old-Escort,865,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Escort,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-old-Escort,942,V12Volley,,0,上路来箭  ←
+swordsman-build_a-old-Escort,1017,V12Far,far,22,命中  远桩 −22
+swordsman-build_a-old-Escort,1050,V12Hurt,,0,中箭  ·  生命 −23.5
+swordsman-build_a-old-Escort,1129,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-old-Escort,1200,V12Clear,,0,练习达成
+swordsman-build_a-swap-Relay,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_a-swap-Relay,26,V12Near,near,20,命中  近桩 −20
+swordsman-build_a-swap-Relay,91,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-swap-Relay,161,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-swap-Relay,233,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-swap-Relay,305,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_a-swap-Relay,306,V12Swap,,0,远桩前移
+swordsman-build_a-swap-Relay,375,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,445,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,510,V12Far,far,20,命中  远桩 −20
+swordsman-build_a-swap-Relay,597,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,651,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,721,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,793,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,865,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,919,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,982,V12Far,far,20,命中  远桩 −20
+swordsman-build_a-swap-Relay,1061,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,1133,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,1187,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Relay,1200,V12Clear,,0,练习达成
+swordsman-build_a-swap-Cross,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_a-swap-Cross,26,V12Near,near,20,命中  近桩 −20
+swordsman-build_a-swap-Cross,91,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-swap-Cross,161,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-swap-Cross,233,V12Near,near,12,命中  近桩 −12
+swordsman-build_a-swap-Cross,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-swap-Cross,383,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_a-swap-Cross,514,V12Far,far,20,命中  远桩 −20
+swordsman-build_a-swap-Cross,593,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_a-swap-Cross,715,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,785,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,857,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-swap-Cross,1039,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,1109,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,1181,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Cross,1200,V12Clear,,0,练习达成
+swordsman-build_a-swap-Escort,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_a-swap-Escort,42,V12Volley,,0,下路来箭  ←
+swordsman-build_a-swap-Escort,58,V12Near,near,20,命中  近桩 −20
+swordsman-build_a-swap-Escort,150,V12Guard,,0,已挡箭
+swordsman-build_a-swap-Escort,204,V12Near,near,16,命中  近桩 −16
+swordsman-build_a-swap-Escort,277,V12Near,near,22,命中  近桩 −22
+swordsman-build_a-swap-Escort,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-swap-Escort,342,V12Volley,,0,上路来箭  ←
+swordsman-build_a-swap-Escort,399,V12Near,near,2,命中  近桩 −2  击倒
+swordsman-build_a-swap-Escort,450,V12Hurt,,0,中箭  ·  生命 −23.5
+swordsman-build_a-swap-Escort,526,V12Far,far,20,命中  远桩 −20
+swordsman-build_a-swap-Escort,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_a-swap-Escort,642,V12Volley,,0,下路来箭  ←
+swordsman-build_a-swap-Escort,750,V12Guard,,0,已挡箭
+swordsman-build_a-swap-Escort,804,V12Far,far,16,命中  远桩 −16
+swordsman-build_a-swap-Escort,847,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Escort,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_a-swap-Escort,942,V12Volley,,0,上路来箭  ←
+swordsman-build_a-swap-Escort,1049,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Escort,1050,V12Hurt,,0,中箭  ·  生命 −23.5
+swordsman-build_a-swap-Escort,1133,V12Far,far,12,命中  远桩 −12
+swordsman-build_a-swap-Escort,1200,V12Clear,,0,练习达成
+swordsman-build_b-old-Relay,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_b-old-Relay,56,V12Near,near,34,命中  近桩 −34
+swordsman-build_b-old-Relay,133,V12Near,near,10,命中  近桩 −10
+swordsman-build_b-old-Relay,158,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-old-Relay,221,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_b-old-Relay,222,V12Swap,,0,远桩前移
+swordsman-build_b-old-Relay,329,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,401,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,473,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,545,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,617,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,689,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,761,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,833,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,901,V12Far,far,10,命中  远桩 −10
+swordsman-build_b-old-Relay,926,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,989,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,1061,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,1133,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Relay,1200,V12Clear,,0,练习达成
+swordsman-build_b-old-Cross,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_b-old-Cross,56,V12Near,near,34,命中  近桩 −34
+swordsman-build_b-old-Cross,133,V12Near,near,10,命中  近桩 −10
+swordsman-build_b-old-Cross,158,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-old-Cross,221,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_b-old-Cross,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-old-Cross,393,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,465,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,537,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_b-old-Cross,741,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,813,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,881,V12Far,far,10,命中  远桩 −10
+swordsman-build_b-old-Cross,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-old-Cross,1029,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,1101,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,1173,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Cross,1200,V12Clear,,0,练习达成
+swordsman-build_b-old-Escort,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_b-old-Escort,42,V12Volley,,0,下路来箭  ←
+swordsman-build_b-old-Escort,88,V12Near,near,34,命中  近桩 −34
+swordsman-build_b-old-Escort,150,V12Guard,,0,已挡箭
+swordsman-build_b-old-Escort,204,V12Near,near,16,命中  近桩 −16
+swordsman-build_b-old-Escort,277,V12Near,near,10,命中  近桩 −10  击倒
+swordsman-build_b-old-Escort,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-old-Escort,342,V12Volley,,0,上路来箭  ←
+swordsman-build_b-old-Escort,437,V12Far,far,10,命中  远桩 −10
+swordsman-build_b-old-Escort,450,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_b-old-Escort,529,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Escort,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_b-old-Escort,642,V12Volley,,0,下路来箭  ←
+swordsman-build_b-old-Escort,750,V12Guard,,0,已挡箭
+swordsman-build_b-old-Escort,821,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Escort,893,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Escort,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-old-Escort,942,V12Volley,,0,上路来箭  ←
+swordsman-build_b-old-Escort,1033,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Escort,1050,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_b-old-Escort,1129,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-old-Escort,1197,V12Far,far,10,命中  远桩 −10
+swordsman-build_b-old-Escort,1200,V12Clear,,0,练习达成
+swordsman-build_b-swap-Relay,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_b-swap-Relay,26,V12Near,near,20,命中  近桩 −20
+swordsman-build_b-swap-Relay,91,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-swap-Relay,161,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-swap-Relay,233,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-swap-Relay,305,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_b-swap-Relay,306,V12Swap,,0,远桩前移
+swordsman-build_b-swap-Relay,393,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,465,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,519,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,589,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,661,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,726,V12Far,far,20,命中  远桩 −20
+swordsman-build_b-swap-Relay,805,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,877,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,931,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,1001,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,1073,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,1145,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Relay,1200,V12Clear,,0,练习达成
+swordsman-build_b-swap-Cross,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_b-swap-Cross,26,V12Near,near,20,命中  近桩 −20
+swordsman-build_b-swap-Cross,91,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-swap-Cross,161,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-swap-Cross,233,V12Near,near,12,命中  近桩 −12
+swordsman-build_b-swap-Cross,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-swap-Cross,401,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_b-swap-Cross,523,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,593,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_b-swap-Cross,722,V12Far,far,20,命中  远桩 −20
+swordsman-build_b-swap-Cross,801,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,873,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-swap-Cross,991,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,1061,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,1133,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Cross,1200,V12Clear,,0,练习达成
+swordsman-build_b-swap-Escort,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_b-swap-Escort,42,V12Volley,,0,下路来箭  ←
+swordsman-build_b-swap-Escort,58,V12Near,near,20,命中  近桩 −20
+swordsman-build_b-swap-Escort,150,V12Guard,,0,已挡箭
+swordsman-build_b-swap-Escort,204,V12Near,near,16,命中  近桩 −16
+swordsman-build_b-swap-Escort,277,V12Near,near,24,命中  近桩 −24  击倒
+swordsman-build_b-swap-Escort,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-swap-Escort,342,V12Volley,,0,上路来箭  ←
+swordsman-build_b-swap-Escort,415,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Escort,450,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_b-swap-Escort,529,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Escort,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_b-swap-Escort,642,V12Volley,,0,下路来箭  ←
+swordsman-build_b-swap-Escort,750,V12Guard,,0,已挡箭
+swordsman-build_b-swap-Escort,814,V12Far,far,20,命中  远桩 −20
+swordsman-build_b-swap-Escort,875,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Escort,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_b-swap-Escort,942,V12Volley,,0,上路来箭  ←
+swordsman-build_b-swap-Escort,1013,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Escort,1050,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_b-swap-Escort,1125,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Escort,1197,V12Far,far,12,命中  远桩 −12
+swordsman-build_b-swap-Escort,1200,V12Clear,,0,练习达成
+swordsman-build_c-old-Relay,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_c-old-Relay,56,V12Near,near,34,命中  近桩 −34
+swordsman-build_c-old-Relay,133,V12Near,near,10,命中  近桩 −10
+swordsman-build_c-old-Relay,158,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-old-Relay,221,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_c-old-Relay,222,V12Swap,,0,远桩前移
+swordsman-build_c-old-Relay,329,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,401,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,473,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,545,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,617,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,689,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,761,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,833,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,901,V12Far,far,10,命中  远桩 −10
+swordsman-build_c-old-Relay,926,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,989,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,1061,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,1133,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Relay,1200,V12Clear,,0,练习达成
+swordsman-build_c-old-Cross,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_c-old-Cross,56,V12Near,near,34,命中  近桩 −34
+swordsman-build_c-old-Cross,133,V12Near,near,10,命中  近桩 −10
+swordsman-build_c-old-Cross,158,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-old-Cross,221,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_c-old-Cross,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-old-Cross,393,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,465,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,537,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_c-old-Cross,741,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,813,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,881,V12Far,far,10,命中  远桩 −10
+swordsman-build_c-old-Cross,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-old-Cross,1029,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,1101,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,1173,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Cross,1200,V12Clear,,0,练习达成
+swordsman-build_c-old-Escort,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_c-old-Escort,42,V12Volley,,0,下路来箭  ←
+swordsman-build_c-old-Escort,88,V12Near,near,34,命中  近桩 −34
+swordsman-build_c-old-Escort,150,V12Guard,,0,已挡箭
+swordsman-build_c-old-Escort,204,V12Near,near,16,命中  近桩 −16
+swordsman-build_c-old-Escort,277,V12Near,near,10,命中  近桩 −10  击倒
+swordsman-build_c-old-Escort,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-old-Escort,342,V12Volley,,0,上路来箭  ←
+swordsman-build_c-old-Escort,437,V12Far,far,10,命中  远桩 −10
+swordsman-build_c-old-Escort,450,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_c-old-Escort,529,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Escort,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_c-old-Escort,642,V12Volley,,0,下路来箭  ←
+swordsman-build_c-old-Escort,750,V12Guard,,0,已挡箭
+swordsman-build_c-old-Escort,821,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Escort,893,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Escort,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-old-Escort,942,V12Volley,,0,上路来箭  ←
+swordsman-build_c-old-Escort,1033,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Escort,1050,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_c-old-Escort,1129,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-old-Escort,1197,V12Far,far,10,命中  远桩 −10
+swordsman-build_c-old-Escort,1200,V12Clear,,0,练习达成
+swordsman-build_c-swap-Relay,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_c-swap-Relay,26,V12Near,near,20,命中  近桩 −20
+swordsman-build_c-swap-Relay,91,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-swap-Relay,161,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-swap-Relay,233,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-swap-Relay,305,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_c-swap-Relay,306,V12Swap,,0,远桩前移
+swordsman-build_c-swap-Relay,393,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,465,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,519,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,589,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,661,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,726,V12Far,far,20,命中  远桩 −20
+swordsman-build_c-swap-Relay,805,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,877,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,931,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,1001,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,1073,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,1145,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Relay,1200,V12Clear,,0,练习达成
+swordsman-build_c-swap-Cross,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_c-swap-Cross,26,V12Near,near,20,命中  近桩 −20
+swordsman-build_c-swap-Cross,91,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-swap-Cross,161,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-swap-Cross,233,V12Near,near,12,命中  近桩 −12
+swordsman-build_c-swap-Cross,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-swap-Cross,401,V12Near,near,4,命中  近桩 −4  击倒
+swordsman-build_c-swap-Cross,523,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,593,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_c-swap-Cross,722,V12Far,far,20,命中  远桩 −20
+swordsman-build_c-swap-Cross,801,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,873,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-swap-Cross,991,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,1061,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,1133,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Cross,1200,V12Clear,,0,练习达成
+swordsman-build_c-swap-Escort,1,V12Open,,0,三桩阵  ·  开始
+swordsman-build_c-swap-Escort,42,V12Volley,,0,下路来箭  ←
+swordsman-build_c-swap-Escort,58,V12Near,near,20,命中  近桩 −20
+swordsman-build_c-swap-Escort,150,V12Guard,,0,已挡箭
+swordsman-build_c-swap-Escort,204,V12Near,near,16,命中  近桩 −16
+swordsman-build_c-swap-Escort,277,V12Near,near,22,命中  近桩 −22
+swordsman-build_c-swap-Escort,300,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-swap-Escort,342,V12Volley,,0,上路来箭  ←
+swordsman-build_c-swap-Escort,399,V12Near,near,2,命中  近桩 −2  击倒
+swordsman-build_c-swap-Escort,450,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_c-swap-Escort,553,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Escort,600,V12Swap,,0,远桩换到下路 ↓
+swordsman-build_c-swap-Escort,642,V12Volley,,0,下路来箭  ←
+swordsman-build_c-swap-Escort,750,V12Guard,,0,已挡箭
+swordsman-build_c-swap-Escort,814,V12Far,far,20,命中  远桩 −20
+swordsman-build_c-swap-Escort,875,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Escort,900,V12Swap,,0,远桩换到上路 ↑
+swordsman-build_c-swap-Escort,942,V12Volley,,0,上路来箭  ←
+swordsman-build_c-swap-Escort,1009,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Escort,1050,V12Hurt,,0,中箭  ·  生命 −19.58
+swordsman-build_c-swap-Escort,1125,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Escort,1197,V12Far,far,12,命中  远桩 −12
+swordsman-build_c-swap-Escort,1200,V12Clear,,0,练习达成
+summoner-build_a-old-Relay,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_a-old-Relay,3,V12Far,far,23,命中  远桩 −23
+summoner-build_a-old-Relay,6,V12Near,near,42,命中  近桩 −42
+summoner-build_a-old-Relay,12,V12Near,near,12,命中  近桩 −12
+summoner-build_a-old-Relay,54,V12Near,near,6,命中  近桩 −6  击倒
+summoner-build_a-old-Relay,55,V12Swap,,0,远桩前移
+summoner-build_a-old-Relay,60,V12Far,far,27,命中  远桩 −27
+summoner-build_a-old-Relay,96,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,138,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,180,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,222,V12Far,far,66,命中  远桩 −66
+summoner-build_a-old-Relay,223,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,265,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,307,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,349,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,391,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,433,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,475,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,516,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Relay,523,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,565,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,607,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,649,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,691,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,733,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,775,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,817,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,859,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,901,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,943,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,985,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,1026,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Relay,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,1068,V12Far,far,66,命中  远桩 −66
+summoner-build_a-old-Relay,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Relay,1200,V12Clear,,0,练习达成
+summoner-build_a-old-Cross,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_a-old-Cross,3,V12Near,near,23,命中  近桩 −23
+summoner-build_a-old-Cross,6,V12Near,near,37,命中  近桩 −37  击倒
+summoner-build_a-old-Cross,6,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Cross,30,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,72,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,114,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,156,V12Far,far,66,命中  远桩 −66
+summoner-build_a-old-Cross,156,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,198,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,240,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,282,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-old-Cross,355,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,397,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,439,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,481,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,516,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Cross,523,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,565,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_a-old-Cross,655,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,697,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,739,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,781,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,823,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,865,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-old-Cross,955,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,997,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,1002,V12Far,far,66,命中  远桩 −66
+summoner-build_a-old-Cross,1026,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Cross,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Cross,1200,V12Clear,,0,练习达成
+summoner-build_a-old-Escort,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_a-old-Escort,3,V12Far,far,23,命中  远桩 −23
+summoner-build_a-old-Escort,24,V12Near,near,42,命中  近桩 −42
+summoner-build_a-old-Escort,24,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Escort,30,V12Near,near,12,命中  近桩 −12
+summoner-build_a-old-Escort,42,V12Volley,,0,下路来箭  ←
+summoner-build_a-old-Escort,72,V12Near,near,6,命中  近桩 −6  击倒
+summoner-build_a-old-Escort,78,V12Far,far,27,命中  远桩 −27
+summoner-build_a-old-Escort,114,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,150,V12Guard,,0,已挡箭
+summoner-build_a-old-Escort,156,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,198,V12Far,far,66,命中  远桩 −66
+summoner-build_a-old-Escort,198,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,241,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,283,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-old-Escort,342,V12Volley,,0,上路来箭  ←
+summoner-build_a-old-Escort,355,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,397,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,439,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,450,V12Hurt,,0,中箭  ·  生命 −23.5
+summoner-build_a-old-Escort,499,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,534,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Escort,541,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,583,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_a-old-Escort,642,V12Volley,,0,下路来箭  ←
+summoner-build_a-old-Escort,655,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,697,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,739,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,750,V12Hurt,,0,中箭  ·  生命 −23.5
+summoner-build_a-old-Escort,799,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,841,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,883,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-old-Escort,942,V12Volley,,0,上路来箭  ←
+summoner-build_a-old-Escort,955,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,997,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,1044,V12Far,far,66,命中  远桩 −66
+summoner-build_a-old-Escort,1044,V12Far,far,42,命中  远桩 −42
+summoner-build_a-old-Escort,1050,V12Guard,,0,已挡箭
+summoner-build_a-old-Escort,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_a-old-Escort,1200,V12Clear,,0,练习达成
+summoner-build_a-swap-Relay,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_a-swap-Relay,6,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_a-swap-Relay,12,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Relay,18,V12Near,near,12,命中  近桩 −12
+summoner-build_a-swap-Relay,30,V12FoxOut,near,16,去程 →  近桩 −16
+summoner-build_a-swap-Relay,30,V12StoneStep,near,18,立垒 →  近桩 −18
+summoner-build_a-swap-Relay,36,V12FoxBack,near,14,回程 ←  近桩 −14  击倒
+summoner-build_a-swap-Relay,37,V12Swap,,0,远桩前移
+summoner-build_a-swap-Relay,60,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,84,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,102,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,144,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,174,V12Expire,,0,护垒消散
+summoner-build_a-swap-Relay,186,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,228,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,258,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,271,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,313,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,355,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,397,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,432,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,438,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Relay,445,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,456,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_a-swap-Relay,462,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Relay,487,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,529,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,571,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,606,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,613,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,655,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,684,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_a-swap-Relay,697,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,708,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_a-swap-Relay,739,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,780,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,787,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,829,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,852,V12Expire,,0,护垒消散
+summoner-build_a-swap-Relay,864,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Relay,871,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,882,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_a-swap-Relay,888,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Relay,913,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,954,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,961,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,1003,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,1045,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,1087,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,1128,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Relay,1135,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,1177,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Relay,1200,V12Clear,,0,练习达成
+summoner-build_a-swap-Cross,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_a-swap-Cross,5,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Cross,23,V12FoxOut,near,16,去程 →  近桩 −16
+summoner-build_a-swap-Cross,53,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Cross,90,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_a-swap-Cross,96,V12Near,near,13,命中  近桩 −13
+summoner-build_a-swap-Cross,102,V12Near,near,12,命中  近桩 −12
+summoner-build_a-swap-Cross,114,V12StoneStep,near,18,立垒 →  近桩 −18
+summoner-build_a-swap-Cross,144,V12Near,near,1,命中  近桩 −1  击倒
+summoner-build_a-swap-Cross,186,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,228,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,258,V12Expire,,0,护垒消散
+summoner-build_a-swap-Cross,270,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Cross,276,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-swap-Cross,355,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,397,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,426,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Cross,439,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,444,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_a-swap-Cross,444,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Cross,450,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Cross,481,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,523,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,565,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_a-swap-Cross,654,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Cross,661,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,703,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,745,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,768,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_a-swap-Cross,787,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,792,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_a-swap-Cross,828,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Cross,835,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,852,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Cross,870,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_a-swap-Cross,876,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Cross,883,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-swap-Cross,936,V12Expire,,0,护垒消散
+summoner-build_a-swap-Cross,955,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,997,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,1002,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Cross,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Cross,1176,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Cross,1200,V12Clear,,0,练习达成
+summoner-build_a-swap-Escort,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_a-swap-Escort,24,V12Near,near,12,命中  近桩 −12
+summoner-build_a-swap-Escort,42,V12Volley,,0,下路来箭  ←
+summoner-build_a-swap-Escort,66,V12Near,near,12,命中  近桩 −12
+summoner-build_a-swap-Escort,84,V12Near,near,13,命中  近桩 −13
+summoner-build_a-swap-Escort,102,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_a-swap-Escort,108,V12Near,near,12,命中  近桩 −12
+summoner-build_a-swap-Escort,126,V12StoneStep,near,11,立垒 →  近桩 −11  击倒
+summoner-build_a-swap-Escort,132,V12Far,far,27,命中  远桩 −27
+summoner-build_a-swap-Escort,150,V12StoneBlock,,0,护垒挡下  ·  已消耗
+summoner-build_a-swap-Escort,156,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,162,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Escort,180,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_a-swap-Escort,186,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Escort,198,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,241,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,258,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Escort,283,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-swap-Escort,342,V12Volley,,0,上路来箭  ←
+summoner-build_a-swap-Escort,355,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,397,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,432,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Escort,439,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,450,V12Guard,,0,已挡箭
+summoner-build_a-swap-Escort,481,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,523,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,565,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,588,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Escort,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_a-swap-Escort,606,V12FoxOutAir,,0,去程 →  未命中
+summoner-build_a-swap-Escort,612,V12FoxBackAir,,0,回程 ←  未命中
+summoner-build_a-swap-Escort,642,V12Volley,,0,下路来箭  ←
+summoner-build_a-swap-Escort,654,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Escort,661,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,703,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,745,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,750,V12Hurt,,0,中箭  ·  生命 −15.5
+summoner-build_a-swap-Escort,799,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,828,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Escort,841,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,883,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_a-swap-Escort,942,V12Volley,,0,上路来箭  ←
+summoner-build_a-swap-Escort,955,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,997,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,1002,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_a-swap-Escort,1008,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Escort,1014,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_a-swap-Escort,1026,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_a-swap-Escort,1032,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_a-swap-Escort,1038,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_a-swap-Escort,1045,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,1050,V12StoneBlock,,0,护垒挡下  ·  已消耗
+summoner-build_a-swap-Escort,1087,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,1129,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,1171,V12Far,far,12,命中  远桩 −12
+summoner-build_a-swap-Escort,1182,V12Far,far,13,命中  远桩 −13
+summoner-build_a-swap-Escort,1200,V12Clear,,0,练习达成
+summoner-build_b-old-Relay,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_b-old-Relay,3,V12Far,far,23,命中  远桩 −23
+summoner-build_b-old-Relay,6,V12Near,near,42,命中  近桩 −42
+summoner-build_b-old-Relay,12,V12Near,near,12,命中  近桩 −12
+summoner-build_b-old-Relay,54,V12Near,near,6,命中  近桩 −6  击倒
+summoner-build_b-old-Relay,55,V12Swap,,0,远桩前移
+summoner-build_b-old-Relay,60,V12Far,far,27,命中  远桩 −27
+summoner-build_b-old-Relay,96,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,138,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,180,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,222,V12Far,far,66,命中  远桩 −66
+summoner-build_b-old-Relay,223,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,265,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,307,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,349,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,391,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,433,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,475,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,517,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,559,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,601,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,643,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,685,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,727,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,732,V12Far,far,42,命中  远桩 −42
+summoner-build_b-old-Relay,769,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,811,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,853,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,895,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,937,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,979,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,1021,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,1063,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,1105,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,1147,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,1189,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Relay,1200,V12Clear,,0,练习达成
+summoner-build_b-old-Cross,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_b-old-Cross,3,V12Near,near,23,命中  近桩 −23
+summoner-build_b-old-Cross,6,V12Near,near,37,命中  近桩 −37  击倒
+summoner-build_b-old-Cross,6,V12Far,far,42,命中  远桩 −42
+summoner-build_b-old-Cross,30,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,72,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,114,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,156,V12Far,far,66,命中  远桩 −66
+summoner-build_b-old-Cross,156,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,198,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,240,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,282,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-old-Cross,355,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,397,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,439,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,481,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,523,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,565,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_b-old-Cross,655,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,697,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,732,V12Far,far,42,命中  远桩 −42
+summoner-build_b-old-Cross,739,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,781,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,823,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,865,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-old-Cross,955,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,997,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Cross,1200,V12Clear,,0,练习达成
+summoner-build_b-old-Escort,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_b-old-Escort,3,V12Far,far,23,命中  远桩 −23
+summoner-build_b-old-Escort,24,V12Near,near,42,命中  近桩 −42
+summoner-build_b-old-Escort,24,V12Far,far,42,命中  远桩 −42
+summoner-build_b-old-Escort,30,V12Near,near,12,命中  近桩 −12
+summoner-build_b-old-Escort,42,V12Volley,,0,下路来箭  ←
+summoner-build_b-old-Escort,72,V12Near,near,6,命中  近桩 −6  击倒
+summoner-build_b-old-Escort,78,V12Far,far,27,命中  远桩 −27
+summoner-build_b-old-Escort,114,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,150,V12Guard,,0,已挡箭
+summoner-build_b-old-Escort,156,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,198,V12Far,far,66,命中  远桩 −66
+summoner-build_b-old-Escort,198,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,241,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,283,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-old-Escort,342,V12Volley,,0,上路来箭  ←
+summoner-build_b-old-Escort,355,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,397,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,439,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,450,V12Hurt,,0,中箭  ·  生命 −19.58
+summoner-build_b-old-Escort,499,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,541,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,583,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_b-old-Escort,642,V12Volley,,0,下路来箭  ←
+summoner-build_b-old-Escort,655,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,697,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,739,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,750,V12Far,far,42,命中  远桩 −42
+summoner-build_b-old-Escort,750,V12Hurt,,0,中箭  ·  生命 −19.58
+summoner-build_b-old-Escort,799,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,841,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,883,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-old-Escort,942,V12Volley,,0,上路来箭  ←
+summoner-build_b-old-Escort,955,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,997,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,1050,V12Guard,,0,已挡箭
+summoner-build_b-old-Escort,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_b-old-Escort,1200,V12Clear,,0,练习达成
+summoner-build_b-swap-Relay,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_b-swap-Relay,6,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_b-swap-Relay,12,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_b-swap-Relay,18,V12Near,near,12,命中  近桩 −12
+summoner-build_b-swap-Relay,30,V12FoxOut,near,16,去程 →  近桩 −16
+summoner-build_b-swap-Relay,30,V12StoneStep,near,18,立垒 →  近桩 −18
+summoner-build_b-swap-Relay,36,V12FoxBack,near,14,回程 ←  近桩 −14  击倒
+summoner-build_b-swap-Relay,37,V12Swap,,0,远桩前移
+summoner-build_b-swap-Relay,60,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,84,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Relay,102,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,144,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,174,V12Expire,,0,护垒消散
+summoner-build_b-swap-Relay,186,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,228,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,270,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,313,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,330,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Relay,355,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,397,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,439,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,481,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,523,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,565,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,576,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Relay,607,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,618,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_b-swap-Relay,636,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_b-swap-Relay,642,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_b-swap-Relay,649,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,691,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,733,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,775,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,817,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,822,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Relay,859,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,901,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,943,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,972,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_b-swap-Relay,985,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,996,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_b-swap-Relay,1027,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,1068,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Relay,1075,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,1117,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,1140,V12Expire,,0,护垒消散
+summoner-build_b-swap-Relay,1159,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Relay,1200,V12Clear,,0,练习达成
+summoner-build_b-swap-Cross,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_b-swap-Cross,5,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_b-swap-Cross,23,V12FoxOut,near,16,去程 →  近桩 −16
+summoner-build_b-swap-Cross,53,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_b-swap-Cross,90,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_b-swap-Cross,96,V12Near,near,13,命中  近桩 −13
+summoner-build_b-swap-Cross,102,V12Near,near,12,命中  近桩 −12
+summoner-build_b-swap-Cross,114,V12StoneStep,near,18,立垒 →  近桩 −18
+summoner-build_b-swap-Cross,144,V12Near,near,1,命中  近桩 −1  击倒
+summoner-build_b-swap-Cross,186,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,228,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,258,V12Expire,,0,护垒消散
+summoner-build_b-swap-Cross,270,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-swap-Cross,354,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Cross,361,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,403,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,445,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,487,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,529,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,571,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_b-swap-Cross,655,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,660,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_b-swap-Cross,678,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_b-swap-Cross,684,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_b-swap-Cross,697,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,739,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,781,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,823,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,846,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Cross,865,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-swap-Cross,955,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,997,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,1056,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_b-swap-Cross,1080,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_b-swap-Cross,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,1092,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Cross,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Cross,1200,V12Clear,,0,练习达成
+summoner-build_b-swap-Escort,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_b-swap-Escort,24,V12Near,near,12,命中  近桩 −12
+summoner-build_b-swap-Escort,42,V12Volley,,0,下路来箭  ←
+summoner-build_b-swap-Escort,66,V12Near,near,12,命中  近桩 −12
+summoner-build_b-swap-Escort,84,V12Near,near,13,命中  近桩 −13
+summoner-build_b-swap-Escort,102,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_b-swap-Escort,108,V12Near,near,12,命中  近桩 −12
+summoner-build_b-swap-Escort,126,V12StoneStep,near,11,立垒 →  近桩 −11  击倒
+summoner-build_b-swap-Escort,132,V12Far,far,27,命中  远桩 −27
+summoner-build_b-swap-Escort,150,V12StoneBlock,,0,护垒挡下  ·  已消耗
+summoner-build_b-swap-Escort,156,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,162,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_b-swap-Escort,180,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_b-swap-Escort,186,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_b-swap-Escort,198,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,241,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,283,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-swap-Escort,342,V12Volley,,0,上路来箭  ←
+summoner-build_b-swap-Escort,354,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Escort,361,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,403,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,445,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,450,V12Guard,,0,已挡箭
+summoner-build_b-swap-Escort,487,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,529,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,571,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_b-swap-Escort,642,V12Volley,,0,下路来箭  ←
+summoner-build_b-swap-Escort,655,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,697,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,739,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,750,V12Hurt,,0,中箭  ·  生命 −11.58
+summoner-build_b-swap-Escort,798,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_b-swap-Escort,805,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,816,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_b-swap-Escort,822,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_b-swap-Escort,846,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Escort,853,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,895,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_b-swap-Escort,942,V12Volley,,0,上路来箭  ←
+summoner-build_b-swap-Escort,955,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,997,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,1050,V12Hurt,,0,中箭  ·  生命 −11.58
+summoner-build_b-swap-Escort,1098,V12Far,far,13,命中  远桩 −13
+summoner-build_b-swap-Escort,1105,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,1147,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,1189,V12Far,far,12,命中  远桩 −12
+summoner-build_b-swap-Escort,1200,V12Clear,,0,练习达成
+summoner-build_c-old-Relay,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_c-old-Relay,3,V12Far,far,23,命中  远桩 −23
+summoner-build_c-old-Relay,6,V12Near,near,42,命中  近桩 −42
+summoner-build_c-old-Relay,12,V12Near,near,12,命中  近桩 −12
+summoner-build_c-old-Relay,54,V12Near,near,6,命中  近桩 −6  击倒
+summoner-build_c-old-Relay,55,V12Swap,,0,远桩前移
+summoner-build_c-old-Relay,96,V12Far,far,66,命中  远桩 −66
+summoner-build_c-old-Relay,96,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,138,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,180,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,222,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,264,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,307,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,349,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,391,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,433,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,475,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,517,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,559,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,601,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,643,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,685,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,727,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,732,V12Far,far,42,命中  远桩 −42
+summoner-build_c-old-Relay,769,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,811,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,853,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,895,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,937,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,979,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,1021,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,1063,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,1105,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,1147,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,1189,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Relay,1200,V12Clear,,0,练习达成
+summoner-build_c-old-Cross,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_c-old-Cross,3,V12Near,near,23,命中  近桩 −23
+summoner-build_c-old-Cross,6,V12Near,near,37,命中  近桩 −37  击倒
+summoner-build_c-old-Cross,6,V12Far,far,42,命中  远桩 −42
+summoner-build_c-old-Cross,30,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,72,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,114,V12Far,far,66,命中  远桩 −66
+summoner-build_c-old-Cross,114,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,156,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,198,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,240,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,282,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-old-Cross,355,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,397,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,439,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,481,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,523,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,565,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_c-old-Cross,655,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,697,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,732,V12Far,far,42,命中  远桩 −42
+summoner-build_c-old-Cross,739,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,781,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,823,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,865,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-old-Cross,955,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,997,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Cross,1200,V12Clear,,0,练习达成
+summoner-build_c-old-Escort,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_c-old-Escort,3,V12Far,far,23,命中  远桩 −23
+summoner-build_c-old-Escort,24,V12Near,near,42,命中  近桩 −42
+summoner-build_c-old-Escort,24,V12Far,far,42,命中  远桩 −42
+summoner-build_c-old-Escort,30,V12Near,near,12,命中  近桩 −12
+summoner-build_c-old-Escort,42,V12Volley,,0,下路来箭  ←
+summoner-build_c-old-Escort,72,V12Near,near,6,命中  近桩 −6  击倒
+summoner-build_c-old-Escort,114,V12Far,far,66,命中  远桩 −66
+summoner-build_c-old-Escort,114,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,150,V12Guard,,0,已挡箭
+summoner-build_c-old-Escort,156,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,198,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,240,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,282,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-old-Escort,342,V12Volley,,0,上路来箭  ←
+summoner-build_c-old-Escort,355,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,397,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,439,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,450,V12Hurt,,0,中箭  ·  生命 −19.58
+summoner-build_c-old-Escort,499,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,541,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,583,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_c-old-Escort,642,V12Volley,,0,下路来箭  ←
+summoner-build_c-old-Escort,655,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,697,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,739,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,750,V12Far,far,42,命中  远桩 −42
+summoner-build_c-old-Escort,750,V12Hurt,,0,中箭  ·  生命 −19.58
+summoner-build_c-old-Escort,799,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,841,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,883,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-old-Escort,942,V12Volley,,0,上路来箭  ←
+summoner-build_c-old-Escort,955,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,997,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,1050,V12Guard,,0,已挡箭
+summoner-build_c-old-Escort,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_c-old-Escort,1200,V12Clear,,0,练习达成
+summoner-build_c-swap-Relay,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_c-swap-Relay,6,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_c-swap-Relay,12,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_c-swap-Relay,18,V12Near,near,12,命中  近桩 −12
+summoner-build_c-swap-Relay,30,V12FoxOut,near,16,去程 →  近桩 −16
+summoner-build_c-swap-Relay,30,V12StoneStep,near,18,立垒 →  近桩 −18
+summoner-build_c-swap-Relay,36,V12FoxBack,near,14,回程 ←  近桩 −14  击倒
+summoner-build_c-swap-Relay,37,V12Swap,,0,远桩前移
+summoner-build_c-swap-Relay,42,V12Far,far,27,命中  远桩 −27
+summoner-build_c-swap-Relay,60,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,84,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Relay,102,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,144,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,174,V12Expire,,0,护垒消散
+summoner-build_c-swap-Relay,186,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,229,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,271,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,313,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,330,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Relay,355,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,397,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,439,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,481,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,523,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,565,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,576,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Relay,607,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,618,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_c-swap-Relay,636,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_c-swap-Relay,642,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_c-swap-Relay,649,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,691,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,733,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,775,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,817,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,822,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Relay,859,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,901,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,943,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,972,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_c-swap-Relay,985,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,996,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_c-swap-Relay,1027,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,1068,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Relay,1075,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,1117,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,1140,V12Expire,,0,护垒消散
+summoner-build_c-swap-Relay,1159,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Relay,1200,V12Clear,,0,练习达成
+summoner-build_c-swap-Cross,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_c-swap-Cross,5,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_c-swap-Cross,23,V12FoxOut,near,16,去程 →  近桩 −16
+summoner-build_c-swap-Cross,53,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_c-swap-Cross,90,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_c-swap-Cross,96,V12Near,near,13,命中  近桩 −13
+summoner-build_c-swap-Cross,102,V12Near,near,12,命中  近桩 −12
+summoner-build_c-swap-Cross,114,V12StoneStep,near,18,立垒 →  近桩 −18
+summoner-build_c-swap-Cross,144,V12Near,near,1,命中  近桩 −1  击倒
+summoner-build_c-swap-Cross,186,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,228,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,258,V12Expire,,0,护垒消散
+summoner-build_c-swap-Cross,270,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-swap-Cross,354,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Cross,361,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,403,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,445,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,487,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,529,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,571,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_c-swap-Cross,655,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,660,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_c-swap-Cross,678,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_c-swap-Cross,684,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_c-swap-Cross,697,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,739,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,781,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,823,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,846,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Cross,865,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-swap-Cross,955,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,997,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,1056,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_c-swap-Cross,1080,V12StoneStep,far,18,立垒 →  远桩 −18
+summoner-build_c-swap-Cross,1081,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,1092,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Cross,1123,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,1165,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Cross,1200,V12Clear,,0,练习达成
+summoner-build_c-swap-Escort,1,V12Open,,0,三桩阵  ·  开始
+summoner-build_c-swap-Escort,24,V12Near,near,12,命中  近桩 −12
+summoner-build_c-swap-Escort,42,V12Volley,,0,下路来箭  ←
+summoner-build_c-swap-Escort,66,V12Near,near,12,命中  近桩 −12
+summoner-build_c-swap-Escort,84,V12Near,near,13,命中  近桩 −13
+summoner-build_c-swap-Escort,102,V12StoneCast,,0,矿甲犰  ·  踏垒令
+summoner-build_c-swap-Escort,108,V12Near,near,12,命中  近桩 −12
+summoner-build_c-swap-Escort,126,V12StoneStep,near,11,立垒 →  近桩 −11  击倒
+summoner-build_c-swap-Escort,132,V12Far,far,27,命中  远桩 −27
+summoner-build_c-swap-Escort,150,V12StoneBlock,,0,护垒挡下  ·  已消耗
+summoner-build_c-swap-Escort,156,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,162,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_c-swap-Escort,180,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_c-swap-Escort,186,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_c-swap-Escort,198,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,241,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,283,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,300,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-swap-Escort,342,V12Volley,,0,上路来箭  ←
+summoner-build_c-swap-Escort,354,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Escort,361,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,403,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,445,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,450,V12Guard,,0,已挡箭
+summoner-build_c-swap-Escort,487,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,529,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,571,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,600,V12Swap,,0,远桩换到下路 ↓
+summoner-build_c-swap-Escort,642,V12Volley,,0,下路来箭  ←
+summoner-build_c-swap-Escort,655,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,697,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,739,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,750,V12Hurt,,0,中箭  ·  生命 −11.58
+summoner-build_c-swap-Escort,798,V12FoxCast,,0,火狐  ·  折返令
+summoner-build_c-swap-Escort,805,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,816,V12FoxOut,far,16,去程 →  远桩 −16
+summoner-build_c-swap-Escort,822,V12FoxBack,far,16,回程 ←  远桩 −16
+summoner-build_c-swap-Escort,846,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Escort,853,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,895,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,900,V12Swap,,0,远桩换到上路 ↑
+summoner-build_c-swap-Escort,942,V12Volley,,0,上路来箭  ←
+summoner-build_c-swap-Escort,955,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,997,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,1039,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,1050,V12Hurt,,0,中箭  ·  生命 −11.58
+summoner-build_c-swap-Escort,1098,V12Far,far,13,命中  远桩 −13
+summoner-build_c-swap-Escort,1105,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,1147,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,1189,V12Far,far,12,命中  远桩 −12
+summoner-build_c-swap-Escort,1200,V12Clear,,0,练习达成

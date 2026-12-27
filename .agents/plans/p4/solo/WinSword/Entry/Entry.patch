@@ -1,0 +1,311 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -146,5 +146,4 @@
+             }
+             OfferEcho();
+-            OfferPractice(options);
+             OfferFirstBacktrack();
+             OfferTowerVisit();
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -148,5 +148,5 @@
+                 string near = world.Near;
+                 Panel(18,16,650,68);
+-                Label(38,28,312,game.Ended ? "旅程已完成" : game.Summoner ? "暮铃镇  /  召唤师" : "暮铃镇   /   铃庭环街",title);
++                Label(38,28,312,game.Ended ? "旅程已完成" : "暮铃镇   /   剑士",title);
+                 Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/{game.RoomCount}",small);
+                 Panel(694,16,568,68);
+@@ -193,5 +193,5 @@
+             if (tab == 5) { StreetMap(); return; }
+             Panel(28,24,1224,82);
+-            Label(58,42,389,"暮铃镇   /   远征手记",title);
++            Label(58,42,389,"暮铃镇   /   冒险手记",title);
+             Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
+             if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -59,5 +59,4 @@
+                 canvas = new TownCanvas();
+                 AttachTravel();
+-                ConfigureExpedition(DataFolder, combatConfig.bytes);
+                 InitWardrobe();
+                 canvas.Appearance = () => Appearance;
+--- a/Assets/Campaign/Runtime/Adventure/QuayHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayHud.cs
+@@ -55,6 +55,4 @@
+                 note = south ? "双人远征 · 两席确认后前往候钟埠。" : home ? "两人同意后一起回镇，或退组独自返回。" :
+                     "双人远征 · 两席到齐并确认后开战，首胜纪念各自领取。";
+-            if (south && CanOfferExpedition && world.PartyEligible && Button(442,524,396,"双人远征 · 打开组队大厅"))
+-            { RingLobby(); return; }
+             Panel(276,194,728,320);
+             Label(315,221,658,name,title);
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -9,5 +9,5 @@
+         enum AtlasPage { Closed, Guide, Roster, Wardrobe, Residents, Codex, Bounty, Forge, Story, Saves, Sword, Summon, Lobby, EchoHunt = 102 }
+         static readonly string[] AtlasNames = { "", "远行指南", "角色名册", "衣橱", "居民", "怪物图鉴", "委托册",
+-            "装备工坊", "暮铃镇志", "旧档继承", "剑技道场", "召唤试炼", "双人大厅" };
++            "装备工坊", "暮铃镇志", "旧档继承" };
+         AtlasPage atlas;
+         bool clearAtlasFocus;
+@@ -26,7 +26,5 @@
+         {
+             var rosterKey = AtlasShortcut(InputKey.F2);
+-            var hallKey = TestSeatLocked(AtlasPage.Lobby) ? InputKey.None : AtlasShortcut(InputKey.F3);
+-            return (rosterKey == InputKey.None ? "" : rosterKey + " 名册    ") +
+-                   (hallKey == InputKey.None ? "" : hallKey + " 双人大厅");
++            return (rosterKey == InputKey.None ? "冒险册 → 名册" : rosterKey + " 名册") + "    新建或切换剑士";
+         }
+ 
+@@ -43,5 +41,4 @@
+             if (blocked) return false;
+             if (UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F2))) SetAtlas(AtlasPage.Roster);
+-            else if (!TestSeatLocked(AtlasPage.Lobby) && UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F3))) SetAtlas(AtlasPage.Lobby);
+             else return false;
+             return true;
+@@ -67,10 +64,9 @@
+         }
+ 
+-        bool TestSeatLocked(AtlasPage page) => game.Summoner &&
+-            (page == AtlasPage.Lobby && !HasExpedition || page == AtlasPage.Sword);
+-
+         void SetAtlas(AtlasPage next)
+         {
+-            if (world.Party != null && next != AtlasPage.Closed || TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
++            // The echo board has its own route, outside the numbered town tabs.
++            if (next != AtlasPage.EchoHunt && (uint)next >= AtlasNames.Length) return;
++            if (world.Party != null && next != AtlasPage.Closed || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+             if (atlas == AtlasPage.Lobby) { if (openingExpedition) StopExpedition(); CloseLobby(); }
+             CancelRosterForm();
+@@ -86,6 +82,4 @@
+             if (atlas == AtlasPage.Closed) return OpenAtlasShortcut();
+             if (!game.Walking) { SetAtlas(AtlasPage.Closed); return false; }
+-            // Lobby heartbeats must continue even when focus is on another window.
+-            if (atlas == AtlasPage.Lobby) { TickLobby(!PreferencesFrame()); return true; }
+             if (PreferencesFrame()) return true;
+             if (atlas == AtlasPage.EchoHunt) { EchoBoardKeys(); return true; }
+@@ -98,6 +92,4 @@
+                 else SetAtlas(AtlasPage.Closed);
+             }
+-            else if (atlas == AtlasPage.Sword) TickSword(Time.unscaledDeltaTime);
+-            else if (atlas == AtlasPage.Summon) TickSummon(Time.unscaledDeltaTime);
+             return true;
+         }
+@@ -112,9 +104,8 @@
+             if (Button(1022,66,178,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
+-            int visible = 0;
+             for (int i = 1; i < AtlasNames.Length; ++i)
+             {
+-                if (TestSeatLocked((AtlasPage)i)) continue;
+-                int col = visible % 2, row = visible++ / 2;
+-                if (Button(63 + col * 122,146 + row * 70,116,AtlasNames[i],(int)atlas == i))
++                int col = (i - 1) % 2, row = (i - 1) / 2;
++                int width = col == 0 && i == AtlasNames.Length - 1 ? 238 : 116;
++                if (Button(63 + col * 122,146 + row * 70,width,AtlasNames[i],(int)atlas == i))
+                 {
+                     GUI.FocusControl(null);
+@@ -123,5 +114,5 @@
+                 }
+             }
+-            Label(76,595,1126,atlas == AtlasPage.Lobby && HasExpedition ? "Enter 创建远征，Shift + Enter 加入，Esc 返回。练习不结算奖励。" : atlas == AtlasPage.Lobby ? "Esc 逐级返回：练习 → 房间 → 连接 → 街上。切换页签会断开连接，练习不结算奖励。" : StoryLine,small,54);
++            Label(76,595,1126,StoryLine,small,54);
+             var area = new Rect(0,0,900,450);
+             GUI.BeginGroup(new Rect(314,132,area.width,area.height));
+@@ -139,7 +130,4 @@
+                     case AtlasPage.Story: DrawStory(area); break;
+                     case AtlasPage.Saves: DrawSaves(area); break;
+-                    case AtlasPage.Sword: DrawSword(area); break;
+-                    case AtlasPage.Summon: DrawSummon(area); break;
+-                    case AtlasPage.Lobby: DrawLobby(area); break;
+                 }
+             }
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -129,5 +129,5 @@
+                 case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
+                 case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+-                case "dojo": return Tactics.Summoner ? "选槽装配已学的章节指令。带上对应伙伴，站在地面再发令。" : "选槽装配已学的章节技能。抵达逆潮闸心前，若已学旋风和招架，可查看舟册练习。";
++                case "dojo": return "选槽装配已学的章节技能。最多带三招，站在地面施放。";
+                 case "notice_board": return "回报委托、领取经验，也可翻阅冒险手记。若只打开了手记，先到南门查看下一程。";
+                 case "workshop": return "用图纸和材料打造装备，点材料查首通来源。升阶会提升选中的原件。";
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStories.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStories.cs
+@@ -38,5 +38,5 @@
+             { "我的星灯从来不指北。它只指向想回家的人。", "井底也有星星，只是得先学会听。", "别踩碎浅滩上的月亮，我在量它离天有多远。", "月晷投下的影子会分岔。你想沿哪一条走？", "深庭照亮了山门。今夜，连影子都不肯先睡。", "新画的星图挂好了。你瞧，暮铃镇在正中央。" },
+             { "把巡山见闻挂在公告栏上，再谈镇里的修缮。", "首章的朱印干透了。矿井来信，说缺一双好耳朵。", "铜轨重开，下一封信却湿透了，还沾着白沙。", "从水路运回的刻盘指向月相。镇志得添一卷了。", "山门钥匙交给你。去之前，先看看谁还在等消息。", "你回得正好。镇志最后一页，得由当事人念。" },
+-            { "第一次出门？先看对手脚底，再看他手里的家伙。", "听说井里要绕到盾后。别跟一块铁板较劲。", "浪头起时别抢招。去道场看看有没有新练习。", "镜里有两个我。笨的那个，是先动手的那个。", "轮到你守最后一段路。别忘了躲和跳。", "门我替你守过了。下次轮到你，我要去逛果摊。" }
++            { "第一次出门？先看对手脚底，再看他手里的家伙。", "听说井里要绕到盾后。别跟一块铁板较劲。", "浪头起时别抢招。新学的招式，记得去道场装上。", "镜里有两个我。笨的那个，是先动手的那个。", "轮到你守最后一段路。别忘了躲和跳。", "门我替你守过了。下次轮到你，我要去逛果摊。" }
+         };
+ 
+--- a/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
++++ b/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
+@@ -34,4 +34,12 @@
+         internal bool Locked => locked;
+         internal Slot Get(string id) => slots.Single(x => x.Id == id);
++        internal void UseSwordSeat()
++        {
++            // Original is always an active sword. Opening a different edition must not rewrite the roster.
++            if (Get(Selected).ClassId == CharacterClassCatalog.Swordsman) return;
++            Selected = Original;
++            Notice = (Notice ?? "") + "本版仅开放剑士，已使用首位剑士。其他职业的进度已保留。";
++        }
++
+         internal ProgressionCatalog CatalogFor(string id, CombatConfig source) =>
+             new ProgressionCatalog(SummonGrowth.Project(source, Get(id).ClassId));
+--- a/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
+@@ -49,11 +49,8 @@
+                         rosterDraft = GUI.TextField(new Rect(365, 290, 650, 48), rosterDraft, 40,
+                             new GUIStyle(GUI.skin.textField) { font = font, fontSize = 22 });
+-                        if (Button(365, 357, 310, "剑士", rosterClass == CharacterClassCatalog.Swordsman))
+-                            rosterClass = CharacterClassCatalog.Swordsman;
+-                        if (Button(705, 357, 310, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
+-                            rosterClass = CharacterClassCatalog.Summoner;
+-                        if (Button(743, 445, 340, "确认留档并新建角色")) RecoveryRun(() => {
++                        Label(365, 357, 650, "单人旅程  /  剑士 Lv.1    ·    角色名 1–12 个字", body);
++                        if (Button(743, 445, 340, "确认留档并新建剑士")) RecoveryRun(() => {
+                             string name = roster.CheckName(rosterDraft);
+-                            recovery.Confirm(() => roster.CreateCampaign(name, rosterClass, config));
++                            recovery.Confirm(() => roster.CreateCampaign(name, CharacterClassCatalog.Swordsman, config));
+                             SceneManager.LoadScene(gameObject.scene.name);
+                         });
+@@ -73,7 +70,10 @@
+                 foreach (var slot in roster.Slots.Where(s => !s.Archived && s.Id != RosterId))
+                 {
++                    bool sword = slot.ClassId == CharacterClassCatalog.Swordsman;
++                    if (!sword && !full) continue;
+                     int x = 165 + i % 2 * 480, y = 290 + i / 2 * 70;
+                     bool archive = full && slot.Id != CharacterRoster.Original;
+-                    if (Button(x, y, archive ? 329 : 450, "切换 · " + slot.Name))
++                    if (!sword) Label(x, y, 329, "保留 · " + slot.Name, small);
++                    else if (Button(x, y, archive ? 329 : 450, "切换 · " + slot.Name))
+                     {
+                         RecoveryRun(() => {
+@@ -88,5 +88,5 @@
+                     i++;
+                 }
+-                if (!full && Button(740, 582, 355, "留档并新建角色"))
++                if (!full && Button(740, 582, 355, "留档并新建剑士"))
+                 { recoveryCreate = true; recoveryNotice = null; return; }
+                 Label(165, 500, 925, recoveryNotice ?? (full ? "席位已满，可先归档另一位角色。" : "原角色保留在名册中，修复后仍可切回。"), small, 70);
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -15,5 +15,4 @@
+         GUIStyle rosterAction, rosterText, rosterHeading, rosterHint, rosterField, rosterAlert;
+         string rosterTarget, rosterDraft = "", rosterNote;
+-        string rosterClass = CharacterClassCatalog.Swordsman;
+         bool rosterArchive, rosterFocusField, rosterConfirm;
+         int rosterPage, rosterCursor, rosterIndex, rosterButtonCount;
+@@ -26,4 +25,5 @@
+             if (roster != null) return roster.SavePath(RosterId);
+             roster = new CharacterRoster(DataFolder);
++            roster.UseSwordSeat();
+             rosterTarget = RosterId;
+             rosterNote = roster.Notice;
+@@ -47,5 +47,5 @@
+             rosterCursor = 0;
+             GUI.FocusControl(null);
+-            if (id == null || id == RosterId) return;
++            if (id == null || id == RosterId || roster.Get(id).ClassId != CharacterClassCatalog.Swordsman) return;
+             try { rosterPreview = roster.Preview(id, config); }
+             catch (Exception) { rosterPreview = null; }
+@@ -57,5 +57,4 @@
+             rosterForm = create ? RosterForm.Create : RosterForm.Rename;
+             rosterDraft = create ? "" : roster.Get(rosterTarget).Name;
+-            if (create) rosterClass = CharacterClassCatalog.Swordsman;
+             rosterFocusField = true;
+             rosterCursor = 0;
+@@ -133,8 +132,13 @@
+                     if (pos >= list.Length) { Label(38, y, 304, rosterArchive ? "" : "—  空席", rosterHint); continue; }
+                     var slot = list[pos];
+-                    string text = (slot.Id == RosterId ? "出战  ·  " : "") + slot.Name;
++                    string text = (slot.Id == RosterId ? "出战  ·  " : slot.ClassId == CharacterClassCatalog.Swordsman ? "" : "保留  ·  ") + slot.Name;
+                     if (!browsing) Label(38, y, 314, text, rosterText);
+                     else if (RosterButton(19, y, 344, text, slot.Id == rosterTarget))
+-                    { RosterPick(slot.Id); rosterCursor = Math.Min(list.Length, size) + 1; return; }
++                    {
++                        RosterPick(slot.Id);
++                        int rows = Math.Min(list.Length - rosterPage * size, size);
++                        rosterCursor = rows + 1 + ((rosterArchive ? pages > 1 : roster.Count < size) ? 1 : 0);
++                        return;
++                    }
+                 }
+                 if (browsing)
+@@ -149,5 +153,5 @@
+                     if (rosterArchive && pages > 1 && RosterButton(195, 343, 168, "下一页"))
+                     { rosterPage = (rosterPage + 1) % pages; RosterPick(list[rosterPage * size].Id); return; }
+-                    if (!rosterArchive && roster.Count < size && RosterButton(195, 343, 168, "新建角色"))
++                    if (!rosterArchive && roster.Count < size && RosterButton(195, 343, 168, "新建剑士"))
+                     { RosterEdit(true); return; }
+                 }
+@@ -162,5 +166,5 @@
+                     if (rosterCursor >= rosterIndex) rosterCursor = 0;
+                 }
+-                Label(18, 401, 865, rosterNote ?? "Tab  选择操作      Enter  确认      角色进度独立，声音、按键与显示设置共用。",
++                Label(18, 401, 865, rosterNote ?? "Tab  选择操作    Enter  确认    Esc  返回      剑士进度独立，声音、按键与显示设置共用。",
+                     rosterNote == null ? rosterHint : rosterAlert, 46);
+             }
+@@ -174,4 +178,11 @@
+             Label(412, 14, 458, roster.Get(rosterTarget).Name, rosterHeading);
+             string classId = roster.Get(rosterTarget).ClassId;
++            if (classId != CharacterClassCatalog.Swordsman)
++            {
++                Label(412, 105, 450, "其他职业的存档已保留。本版仅开放剑士，无法使用这位角色出战。", rosterText, 96);
++                if (!rosterArchive && RosterButton(412, 319, 320, "归档保留角色，腾出空席"))
++                { rosterForm = RosterForm.ConfirmArchive; rosterCursor = 0; rosterNote = null; }
++                return;
++            }
+             RosterAppearance(active,profile,classId);
+             Label(540, 62, 324, CharacterClassCatalog.Name(classId) +
+@@ -183,6 +194,5 @@
+             }
+             Label(412, 212, 465, rosterArchive ? "恢复后会回到原有进度，角色名和物品保留。" : active ?
+-                game.Summoner ? "召唤师单人测试席正在出战。可改名或切换角色。" :
+-                "正在出战。可改名，装束请到衣橱更换。" : "切换角色会重新进入暮铃镇。", rosterHint, 60);
++                "正在出战。返回街上继续冒险，或新建剑士开始独立旅程。" : "切换出战后，将读取这位剑士的进度并回到暮铃镇。", rosterHint, 60);
+             if (rosterArchive)
+             {
+@@ -212,5 +222,5 @@
+                 Label(412, 26, 456, "将这位角色转入归档室？", rosterHeading);
+                 Label(412, 82, 456, roster.Get(rosterTarget).Name, rosterText);
+-                Label(412, 154, 450, "进度、名字和装备都会保留。需要时可从归档室恢复到空席。", rosterText, 90);
++                Label(412, 154, 450, "进度、名字和装备都会保留。请在支持该职业的版本中从归档室恢复。", rosterText, 90);
+                 if (RosterButton(412, 324, 216, "取消")) { RosterPick(rosterTarget); return; }
+                 if (RosterButton(646, 324, 216, "确认归档")) RosterRun(() => {
+@@ -221,13 +231,11 @@
+             if (rosterForm == RosterForm.ConfirmCreate)
+             {
+-                Label(412, 24, 455, "新旅程   /   " + CharacterClassCatalog.Name(rosterClass) + " Lv.1", rosterHeading);
++                Label(412, 24, 455, "新旅程   /   剑士 Lv.1", rosterHeading);
+                 Label(412, 87, 455, rosterDraft, rosterText);
+-                Label(412, 142, 455, rosterClass == CharacterClassCatalog.Summoner ?
+-                    "单人测试席：四章中指挥三位伙伴作战，用护阵和瞬移脱险。机关要亲自操作。确认后切换角色。" :
+-                    "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
++                Label(412, 142, 455, "确认后切换到新剑士，从暮铃镇南门开始。原角色的进度会保留，随时可在名册切换。", rosterText, 120);
+                 if (RosterButton(412, 324, 216, "确认创建"))
+                 {
+                     RosterRun(() => {
+-                        roster.CreateCampaign(rosterDraft, rosterClass, config);
++                        roster.CreateCampaign(rosterDraft, CharacterClassCatalog.Swordsman, config);
+                         ReloadRoster();
+                     });
+@@ -238,5 +246,5 @@
+             }
+             bool create = rosterForm == RosterForm.Create;
+-            Label(412, 24, 455, create ? "新建角色" : "修改角色名", rosterHeading);
++            Label(412, 24, 455, create ? "新建剑士   /   单人旅程" : "修改角色名", rosterHeading);
+             Label(412, 84, 455, "角色名   /   1–12 个字", rosterText);
+             GUI.SetNextControlName("P4RosterName");
+@@ -244,11 +252,5 @@
+             if (rosterFocusField) { GUI.FocusControl("P4RosterName"); rosterFocusField = false; }
+             Label(412, 185, 455, "可用汉字、字母、数字、下划线、中点和短横线。名字不区分大小写与全半角。", rosterHint, 64);
+-            if (create)
+-            {
+-                if (RosterButton(412, 257, 216, "剑士 · 近战", rosterClass == CharacterClassCatalog.Swordsman))
+-                    rosterClass = CharacterClassCatalog.Swordsman;
+-                if (RosterButton(646, 257, 216, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
+-                    rosterClass = CharacterClassCatalog.Summoner;
+-            }
++            if (create) Label(412, 257, 455, "近战剑士   ·   追斩接近，破势进攻，回风守防御。", rosterHint, 54);
+             if (RosterButton(412, 324, 216, create ? "下一步" : "保存名字"))
+             {

@@ -1,0 +1,358 @@
+{
+  "canvas": [
+    1536,
+    864
+  ],
+  "origin": "top left, bounds exclusive right & bottom",
+  "atlas": "Assets/Resources/TownV02/chapter_decor.bytes",
+  "sha256": "258089e19b49bcdfc1bba2c0f98556cdc66ad07e07d67e3325937fc0ad3b66f8",
+  "cell": [
+    96,
+    96
+  ],
+  "columns": 4,
+  "rows": 4,
+  "layers": [
+    {
+      "id": "route_standard",
+      "frame": 0,
+      "worldOffset": [
+        560,
+        680
+      ],
+      "worldAnchor": [
+        603,
+        714
+      ],
+      "alphaBounds": [
+        585,
+        711,
+        606,
+        745
+      ],
+      "file": "layers/route_standard.png",
+      "sha256": "4623784fbda72b5086c42e888398bcdf6d7e244e5699c4fd0c936c99d796c6bb"
+    },
+    {
+      "id": "route_bridge",
+      "frame": 1,
+      "worldOffset": [
+        560,
+        680
+      ],
+      "worldAnchor": [
+        603,
+        714
+      ],
+      "alphaBounds": [
+        584,
+        711,
+        606,
+        747
+      ],
+      "file": "layers/route_bridge.png",
+      "sha256": "efe335fc131f2722ada80895368d43e0bdf91f7241d13e9d050f451f9a09302d"
+    },
+    {
+      "id": "route_clock",
+      "frame": 2,
+      "worldOffset": [
+        560,
+        680
+      ],
+      "worldAnchor": [
+        603,
+        714
+      ],
+      "alphaBounds": [
+        584,
+        711,
+        606,
+        744
+      ],
+      "file": "layers/route_clock.png",
+      "sha256": "507488eef3ed2bde9e9b165df8bdd97fd96f0b24dbd460bce5693048f7dc2473"
+    },
+    {
+      "id": "chapter2_wind",
+      "frame": 3,
+      "worldOffset": [
+        816,
+        74
+      ],
+      "worldAnchor": [
+        821,
+        133
+      ],
+      "alphaBounds": [
+        820,
+        112,
+        911,
+        149
+      ],
+      "file": "layers/chapter2_wind.png",
+      "sha256": "e51992777ee868bb0bcfb2258f1b8c24441692acda576865c14d8b1372ef9b0e"
+    },
+    {
+      "id": "chapter2_pump",
+      "frame": 4,
+      "worldOffset": [
+        816,
+        74
+      ],
+      "worldAnchor": [
+        821,
+        133
+      ],
+      "alphaBounds": [
+        819,
+        112,
+        911,
+        149
+      ],
+      "file": "layers/chapter2_pump.png",
+      "sha256": "035c612f6f0ffcd2212bf0bf5dac7c47c09d1ea60067bbd748c6a29a2c43d4ac"
+    },
+    {
+      "id": "chapter3_east",
+      "frame": 5,
+      "worldOffset": [
+        76,
+        458
+      ],
+      "worldAnchor": [
+        106,
+        527
+      ],
+      "alphaBounds": [
+        100,
+        483,
+        149,
+        530
+      ],
+      "file": "layers/chapter3_east.png",
+      "sha256": "fe33eda4751a74ed173c484bbac6d5c2cf7157ff15d53e1abbb34e487f11c80b"
+    },
+    {
+      "id": "chapter3_west",
+      "frame": 6,
+      "worldOffset": [
+        76,
+        458
+      ],
+      "worldAnchor": [
+        106,
+        527
+      ],
+      "alphaBounds": [
+        100,
+        483,
+        149,
+        530
+      ],
+      "file": "layers/chapter3_west.png",
+      "sha256": "30ea80e721a8fd767ddf1c7aecc1202a5a1410f964aa2b06cc83b84c02a24418"
+    },
+    {
+      "id": "chapter4_morning",
+      "frame": 7,
+      "worldOffset": [
+        808,
+        498
+      ],
+      "worldAnchor": [
+        860,
+        502
+      ],
+      "alphaBounds": [
+        843,
+        502,
+        879,
+        588
+      ],
+      "file": "layers/chapter4_morning.png",
+      "sha256": "037ca65b38c624c5544ec06bc99a11aaaf56fa21745959e114602ed51dea648d"
+    },
+    {
+      "id": "chapter4_evening",
+      "frame": 8,
+      "worldOffset": [
+        808,
+        498
+      ],
+      "worldAnchor": [
+        860,
+        502
+      ],
+      "alphaBounds": [
+        843,
+        502,
+        879,
+        588
+      ],
+      "file": "layers/chapter4_evening.png",
+      "sha256": "3dec0e283e6b1a787aa3dda2b11320a9c388adefebb317e55269aa293c3982d7"
+    },
+    {
+      "id": "ending_keep",
+      "frame": 9,
+      "worldOffset": [
+        444,
+        516
+      ],
+      "worldAnchor": [
+        492,
+        564
+      ],
+      "alphaBounds": [
+        470,
+        545,
+        517,
+        577
+      ],
+      "file": "layers/ending_keep.png",
+      "sha256": "e78ce29461b000e699c4577e92fe5f746d8fce460e6eea5cf7b240b3922a81bf"
+    },
+    {
+      "id": "ending_shift",
+      "frame": 10,
+      "worldOffset": [
+        444,
+        516
+      ],
+      "worldAnchor": [
+        492,
+        564
+      ],
+      "alphaBounds": [
+        470,
+        545,
+        517,
+        577
+      ],
+      "file": "layers/ending_shift.png",
+      "sha256": "932eb2db05f1c457321a39b4ccafebcddc502c15063199d10949cee7f3712b90"
+    },
+    {
+      "id": "ending_full",
+      "frame": 11,
+      "worldOffset": [
+        444,
+        516
+      ],
+      "worldAnchor": [
+        492,
+        564
+      ],
+      "alphaBounds": [
+        463,
+        545,
+        524,
+        578
+      ],
+      "file": "layers/ending_full.png",
+      "sha256": "3ade7247aec47597c613a06da14086da4d539bf682c37e0c1633b8e161ae51da"
+    },
+    {
+      "id": "ring_stone",
+      "frame": 12,
+      "worldOffset": [
+        798,
+        554
+      ],
+      "worldAnchor": [
+        846,
+        602
+      ],
+      "alphaBounds": [
+        814,
+        588,
+        879,
+        617
+      ],
+      "file": "layers/ring_stone.png",
+      "sha256": "4224ed32bb4433675ffca20fb9f69e690aa5477315e14160355ab14bb3fd6ceb"
+    },
+    {
+      "id": "ring_copper",
+      "frame": 13,
+      "worldOffset": [
+        798,
+        554
+      ],
+      "worldAnchor": [
+        846,
+        602
+      ],
+      "alphaBounds": [
+        814,
+        588,
+        879,
+        617
+      ],
+      "file": "layers/ring_copper.png",
+      "sha256": "6e6d67c82fff78070f0ea9cfc2db3e40db2257ca4076a97a3208e70e72aeb1d1"
+    },
+    {
+      "id": "ring_joined",
+      "frame": 14,
+      "worldOffset": [
+        798,
+        554
+      ],
+      "worldAnchor": [
+        846,
+        602
+      ],
+      "alphaBounds": [
+        814,
+        588,
+        879,
+        617
+      ],
+      "file": "layers/ring_joined.png",
+      "sha256": "b33bbe78ff2c81cf633628de037ddf678f7c6cdf6fb7d0115dce92a902bd2fe0"
+    }
+  ],
+  "legend": {
+    "owner": "P02 via J42",
+    "town": [
+      914,
+      578
+    ],
+    "overviewTarget": [
+      689,
+      466
+    ],
+    "guideFlag": [
+      260,
+      235
+    ],
+    "files": [
+      {
+        "file": "legend/south_ring_16_idle.png",
+        "size": 16,
+        "state": "idle",
+        "sha256": "216342c24ae21ddea6068ad008ef5c42ae08e2ec8b2717ea3d74b9ebaf938b68"
+      },
+      {
+        "file": "legend/south_ring_16_near.png",
+        "size": 16,
+        "state": "near",
+        "sha256": "9d0672ccf79c3f278668bfd1ba65dcaa988da10f2ab2aa03afbeb993a0d88fed"
+      },
+      {
+        "file": "legend/south_ring_24_idle.png",
+        "size": 24,
+        "state": "idle",
+        "sha256": "d1cf8e5567c32465b08af463807b15458389197979b5a16e3cf5cea45429ba59"
+      },
+      {
+        "file": "legend/south_ring_24_near.png",
+        "size": 24,
+        "state": "near",
+        "sha256": "b00675d7c7564f13729b62e8ce0b1c6cdc0429f467fa124e272fa9f92863597f"
+      }
+    ]
+  }
+}

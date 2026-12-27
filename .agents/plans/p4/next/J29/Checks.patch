@@ -1,0 +1,85 @@
+--- a/P19/Checks/Driver.cs
++++ b/P19/Checks/Driver.cs
+@@ -12,7 +12,7 @@
+ 
+ // Two independent local profiles; the guest only reads its own accepted P14 snapshot. No direct
+ // writes to simulated state: movement/skills use the mask, all other intents go through Request.
+-sealed class Driver
++sealed partial class Driver
+ {
+     static CombatConfig config;
+     static StreamWriter matrix, trace;
+@@ -48,9 +48,11 @@
+     static int Main(string[] args)
+     {
+         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
++        global::Check.RunP15();
+         MismatchedRoster();
+         config = JsonSerializer.Deserialize<CombatConfig>(File.ReadAllText("Assets/Data/Campaign.json"),
+             new JsonSerializerOptions { IncludeFields = true });
++        RestartChecks();
+         using var summary = matrix = new StreamWriter("matrix.csv") { AutoFlush = true };
+         using var details = trace = new StreamWriter("trace.csv") { AutoFlush = true };
+         matrix.WriteLine("case,host,guest,hostClass,guestClass,rtt,jitter,minTicks,maxTicks,meanTicks,bursts,starts,losses,wins,returns,reconnects,hostFirst,guestFirst,ackRetry,shared,hud,hostSeq,guestSeq,guestSeenHost,guestSeenSelf,pair,pass,result");
+@@ -358,6 +360,7 @@
+     void Settle()
+     {
+         bool initial = !second && wins == 1;
++        ProbePair(initial);
+         if (condition == "drop") Drop("unwritten-reconnect");
+         string run = H.RunId;
+         int next = room.Accepted + 2;
+@@ -365,9 +368,12 @@
+         {
+             string ticket = V(i).Receipt;
+             Check(ticket == ledger.Pending(run,owners[i]) && ledger.Confirms(owners[i],ticket), "ticket");
++            ProbeLocal(i, initial);
++            string before = ProfileCodec.Encode(services[i].Profile);
+             var result = V(i).Claim(links[i],services[i],owners[i], i == 0 ? room : null);
+             Check(result == (initial ? ExpeditionClaim.FirstWin : ExpeditionClaim.AlreadyCompleted), "claim: "+result);
+             if (initial) { ++first[i]; firstKey[i] = ExpeditionReceipt.Read(ticket).ClaimKey; }
++            VerifySave(i, before, ticket, initial);
+             Log("claim",i, result.ToString());
+             if (i == 1 && condition == "drop")
+             {
+@@ -377,6 +383,7 @@
+                     "replayed payout");
+                 next++;
+                 replays++;
++                ProbeAck(ticket, result);
+             }
+             Check(V(i).Confirm(links[i],services[i],result), "ACK queue");
+         }
+@@ -427,10 +434,11 @@
+         Check(guest.Send(H,Ready) && room.Local.Send(G,Ready), "cross-seat request");
+         Wait(() => room.Rejected==2, "cross-seat reject");
+         Check(room.Accepted==0 && !room.Local.Quay.Ready && !room.Local.Quay.PartnerReady,"cross-seat ready");
++        ProbeDelivery();
+         Check(room.Local.RepairBridge(H) && guest.RepairBridge(G), "shared request");
+         Sync(2,"bridge");
+         Wait(() => guest.Deliveries == 1, "shared update");
+-        Check(room.SharedRequests == 2 && services[0].MaterialCount(WorldService.KeyMaterial) == 0 &&
++        Check(room.SharedRequests == 3 && services[0].MaterialCount(WorldService.KeyMaterial) == 0 &&
+             services[1].MaterialCount(WorldService.KeyMaterial) == (second ? 0 : 1), "shared cost");
+         Gather();
+         Battle(false);
+@@ -446,7 +454,7 @@
+             Settle();
+         }
+         Check(wins == rounds && losses == 1 && room.Starts == rounds+1 && returns == rounds &&
+-            first.All(v => v == (second ? 0 : 1)) && drops == (condition == "drop" ? 4 : 0) && room.Rejected == 2 &&
++            first.All(v => v == (second ? 0 : 1)) && drops == (condition == "drop" ? 4 : 0) && room.Rejected == 4 &&
+             (!room.JournalBlocked && G.GuestSequence > 0 && G.HostSequence > 0), "round count");
+         double mean = loop.Bursts == 0 ? 0 : (double)loop.DelaySum / loop.Bursts;
+         Check(rtt == 0 ? loop.Bursts == 0 : loop.Bursts > 0 && (jitter > 0 ? loop.MaxDelayTicks > 8 &&
+--- a/P15/Verify/Check.cs
++++ b/P15/Verify/Check.cs
+@@ -40,7 +40,7 @@
+         Need(version == 6 && Memory(s) == ProfileCodec.Encode(expected) && Memory(s) == ProfileCodec.Encode(actual),
+             "only receipt and ending may change");
+     }
+-    public static void Main()
++    public static void RunP15()
+     {
+         config = JsonSerializer.Deserialize<CombatConfig>(File.ReadAllText("Assets/Data/Campaign.json"),
+             new JsonSerializerOptions { IncludeFields = true });

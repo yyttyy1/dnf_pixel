@@ -1,0 +1,11 @@
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -114,7 +114,7 @@
+ 
+         string GuidePick(string id)
+         {
+-            if (id == "bridge" || id == "clock") return "确认修复前仍能返回。";
++            if (id == "bridge" || id == "clock") return game.P.world.landmarkChoice == id ? "此处已修好，选同名项即可交付或出发。" : "确认修复前仍能返回。";
+             if (id == "shift_board" || id == "ferry_pier" || id == "star_well") return "按线索调查。";
+             if (id == "gate") return $"选第 {guideOption / Campaign.TownRows + 1} 页第 {guideOption % Campaign.TownRows + 1} 项。";
+             return "选择上方同名选项，或到南门选路线。";

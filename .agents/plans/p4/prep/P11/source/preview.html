@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星钥手令 · 女召唤师 C3</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px 16px 40px;max-width:970px;color:#f5e9ce;background:#10192c;font:16px/1.6 "Microsoft Yahei",sans-serif}
+h1{font-size:26px;margin:0 0 16px;color:#ffcf83}small{font-size:14px;color:#91b6ce;font-weight:400}
+main{display:flex;gap:18px;flex-wrap:wrap}section{background:#1d2d46;padding:15px;border-radius:12px}
+section:first-child{flex:1 1 420px}section+section{flex:1 1 300px}
+canvas{image-rendering:pixelated;display:block;max-width:100%;margin:auto;background:#344c64;border-radius:6px}
+select,button{font:inherit;color:inherit;background:#30455d;border:1px solid #58738e;border-radius:6px;padding:6px 11px;margin:4px 0;cursor:pointer}
+button:hover,select:hover{background:#435e79}button.on{color:#0d2833;background:#7ae0cc}select{width:100%}
+label{display:block;margin-bottom:12px}input{accent-color:#88e3d0}#seek{width:100%;display:block;margin:14px 0}
+output{color:#88e3d0;font-family:monospace}#readout{display:flex;justify-content:space-between;margin-top:10px}
+#info{min-height:78px;color:#f5d9a4}footer{margin:12px 0;color:#a1bcd4;font-size:14px}
+</style>
+<h1>星钥手令　<small>女召唤师 C3　/　地面指令</small></h1>
+<main><section>
+<canvas id="stage" width="448" height="416" aria-label="四倍像素动作预览"></canvas>
+<div id="readout"><output id="time"></output><output id="frame"></output></div>
+<input id="seek" type="range" min="0" value="0" aria-label="动作时刻">
+<button id="play" class="on">暂停</button> <button id="prev">上一帧</button> <button id="next">下一帧</button> <button id="slow">¼ 速</button>
+</section><section>
+<label>手令<select id="action"></select></label>
+<label>朝向<select id="side"><option value="right">向右</option><option value="left">向左</option></select></label>
+<label>星钥<select id="weapon"></select></label>
+<label>肤色<select id="tone"></select></label>
+<label><input type="checkbox" id="markers"> 显示锚点　<span style="color:#79ffe3">握点</span> · <span style="color:#ffaddc">手令</span> · <span style="color:#ffdf70">冠心</span></label>
+<div id="info"></div><small>原寸</small><canvas id="native" width="112" height="104" aria-label="原寸预览"></canvas>
+</section></main>
+<footer>每秒 120 拍。每段单独循环展示，伙伴、阵光、命中反馈独立。键名为默认键位。</footer>
+<script>
+window.J55=@palette@;
+@apply@
+const index=@index@, parts=@parts@, names=@names@;
+const $=id=>document.getElementById(id), sprite=new Image(), flat=document.createElement('canvas');
+const rows=new Map(index.frames.map(r=>[r.key,r]));
+const ctx=flat.getContext('2d',{willReadFrequently:true});flat.width=256;flat.height=192;
+const current=()=>index.clips[$('action').value+'-'+$('side').value];
+for(const [id,text] of Object.entries(names))$('action').add(new Option(text,id));
+for(const w of index.weapons)$('weapon').add(new Option(w.name,w.id));
+for(const t of J55.tones)$('tone').add(new Option(t.name,t.id));
+let tick=0,prev=0,playing=true,speed=1,last='',ordinal=0;
+function show(){
+ const clip=current(), at=Math.floor(tick), weapon=$('weapon').value, tone=$('tone').value;
+ ordinal=clip.frames.findIndex(k=>rows.get(k).tick+rows.get(k).durationTicks>at);
+ const row=rows.get(clip.frames[ordinal]), gear=row.weapons[weapon];
+ $('seek').max=clip.ticks-1;$('seek').value=at;
+ $('time').textContent=`${at+1} / ${clip.ticks} 拍`;
+ $('frame').textContent=`${ordinal+1} / ${clip.frames.length} 帧`;
+ const stamp=[row.id,weapon,tone,$('markers').checked].join('|');if(last===stamp)return;last=stamp;
+ $('info').textContent=({hold:'待确认的前 35 拍。第 36 拍按战斗回执切换，提前松手或被打断即退出。',
+    perfect:'仅护阵前 18 拍正面挡下时成立。成功动作从回执起算，保留护阵原时钟。',
+    success:'普通格挡从成功回执起算，最多显示至护阵结束。',
+    cast_and_summon:'首次立契同时下达截令。伙伴是否命中由战斗回执决定。'})[row.outcome]||
+    (row.action==='ward'?'护阵共 108 拍，前 18 拍为正面精拦窗口。':'首拍发令，随后收势。切换武器和朝向保留动作进度。');
+ for(const id of ['native','stage']){
+   const canvas=$(id), g=canvas.getContext('2d'), scale=canvas.width/112;
+   g.clearRect(0,0,canvas.width,canvas.height);g.imageSmoothingEnabled=false;
+   g.fillStyle='#54708b';g.fillRect(0,96*scale,canvas.width,1);
+   for(const path of [row.body,gear.image,row.hands]){
+     const [x,y,w,h,u,v]=parts[path];ctx.clearRect(0,0,256,192);ctx.drawImage(sprite,x,y,w,h,u,v,w,h);
+     if(tone!=='original' && path!==gear.image){
+       const image=ctx.getImageData(0,0,256,192);
+       ctx.putImageData(J55.apply(image,'summoner',tone,'P11/'+path),0,0);
+     }
+     g.drawImage(flat,72,84,112,104,0,0,canvas.width,canvas.height);
+   }
+   if(scale===4 && $('markers').checked){
+     for(const [xy,color] of [[row.gripMain,'#79ffe3'],[row.gesture,'#ffaddc'],[gear.bow,'#ffdf70']]){
+       if(!xy)continue;let x=(xy[0]-72)*4+2,y=(xy[1]-84)*4+2;
+       g.fillStyle=color;g.fillRect(x-1,y-8,2,16);g.fillRect(x-8,y-1,16,2);
+     }
+   }
+ }
+}
+function setPlay(value){playing=value;$('play').textContent=value?'暂停':'播放';$('play').classList.toggle('on',value)}
+function loop(now){
+ if(playing&&prev){tick=(tick+(now-prev)*.12*speed)%current().ticks;show()}
+ prev=now;requestAnimationFrame(loop);
+}
+sprite.onload=()=>{
+ $('play').onclick=()=>setPlay(!playing);
+ $('slow').onclick=()=>{speed=speed===1?.25:1;$('slow').classList.toggle('on',speed!==1)};
+ $('seek').oninput=()=>{setPlay(false);tick=+$('seek').value;show()};
+ $('action').onchange=()=>{tick=0;show()};
+ for(const id of ['side','weapon','tone','markers'])$(id).onchange=show;
+ for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{
+   setPlay(false);
+   const ids=current().frames;
+   tick=rows.get(ids[(ordinal+delta+ids.length)%ids.length]).tick;show();
+ };
+ show();requestAnimationFrame(loop);
+};
+sprite.src='data:image/png;base64,@image@';
+</script></html>

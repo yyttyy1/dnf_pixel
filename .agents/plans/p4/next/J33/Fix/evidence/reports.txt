@@ -1,0 +1,12 @@
+candidate 69fc6c32fd3571b65af2757da863d50ec5c81a394a1071e14ac10d1339116389 2235; compiled 47e37a27b23444d5d875a228ab4485ce53e12c11a087322dbf193d2666647047 149
+J30/Fix 29 30e92ca7202ed065515e93ca3f645ab233fbb00f5c2f0edfbd2cbf345c67e13b
+J31/Fix 11 13359ec654e82c14932a28333a792f49b758fb36b03a443945937aaa703d010f
+PASS J31 30 rooms; 1980 observations; 72307 input pairs; {'starts': 72, 'wins': 42, 'losses': 30, 'resumes': 18, 'deliveries': 30, 'firsts': 30}; 492 saves, 42 win, 84 ack
+PASS J31/Fix first-win recovery: 30 blocked premature ACK; 84 restored and no extra payout; world backup one save behind in 21 seat samples
+J32/Fix 11 e2b27b4961f81ae3af92f575041ac00fadc6061847866a5b3db8e069effd0653
+PASS J32/Fix: 6 fresh reports and independent restart.csv identical
+G11/Fix 10 e26bed44a340469cabd6bfefd3e46bd6e1453a7185130c79441ebc727dc9a641
+PASS J30 G11 | 15 rooms, 12 formal wins, 6 practice clears, 24 ACKs, 3 prior solo endings | {'ticks': 17158, 'resumes': 33, 'first': 9, 'snapshots': 366}
+PASS J30 Fix backup | 9 rooms, 6 wins, 15 reconnects, 6 blocked ACKs, 6 restored, 12 ACKs, 180 profiles, 8738 frames
+J45/Fix 9 8754255e7a8877f96dbc29b94eed3d64bd3fe30578d971203cd932876192969f
+PASS J45/Fix: 12 rooms; 480 client rows; 2430 requests; 36 resumes; 42 rejected replays; 36 saves; 6 locked and 12 pre-ACK backups; 6 wins; 12 ACKs

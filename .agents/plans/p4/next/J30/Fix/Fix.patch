@@ -1,0 +1,117 @@
+--- a/Assets/Campaign/Runtime/Adventure/ExpeditionSettlement.cs
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionSettlement.cs
+@@ -52,15 +52,42 @@
+             var receipt = ExpeditionReceipt.Read(ticket);
+             if (receipt == null || receipt.RunId != run || receipt.Owner.PlayerId != player || !receipt.Owner.Matches(local))
+                 return false;
+             lock (local)
++            try
+             {
+-                var disk = new ProfileStorage(local.StorageDescription).Load();
++                var store = new ProfileStorage(local.StorageDescription).WithCatalog(local.Catalog);
++                var disk = store.Load();
+                 if (disk.Status != ProfileLoadStatus.Current || !disk.Profile.world.worldFlags.Contains(TrialGate.CompletionFlag) ||
+                     ProfileCodec.Encode(disk.Profile) != ProfileCodec.Encode(local.Profile)) return false;
+                 bool firstForRun = disk.Profile.world.claimedWorldRewards.Contains(receipt.ClaimKey);
+                 if (result == ExpeditionClaim.FirstWin && !firstForRun) return false;
++
++                // The host can retire this receipt only when losing the main file will not
++                // also lose its first-win key. A repeat may refer to a different original run.
++                bool BackedUp()
++                {
++                    var copy = new ProfileStorage(store.BackupPath).WithCatalog(local.Catalog).Load();
++                    if (copy.Status != ProfileLoadStatus.Current || copy.Profile.classId != disk.Profile.classId ||
++                        !copy.Profile.world.worldFlags.Contains(TrialGate.CompletionFlag)) return false;
++                    foreach (string claim in disk.Profile.world.claimedWorldRewards)
++                        if (claim.StartsWith("expedition.v1.", StringComparison.Ordinal) &&
++                            !copy.Profile.world.claimedWorldRewards.Contains(claim)) return false;
++                    return true;
++                }
++                if (!BackedUp())
++                {
++                    // Reuse the catalog-bound writer's observed-file check. Never replay the
++                    // award or write an older in-memory character over another session.
++                    store.Save(disk.Profile);
++                    if (!BackedUp()) return false;
++                }
++                var current = store.Load();
++                if (current.Status != ProfileLoadStatus.Current ||
++                    ProfileCodec.Encode(current.Profile) != ProfileCodec.Encode(disk.Profile)) return false;
+                 first = firstForRun;
+                 return true;
+             }
++            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidDataException)
++            { return false; }
+         }
+     }
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -31,11 +31,14 @@
+         private readonly HeroIdle idle;
+         private readonly Animator animator;
+         private readonly List<EnemyView> enemyViews = new List<EnemyView>();
++        private bool disposed;
+         internal string AppearanceIssue => layers.Issue;
+ 
+         private sealed class EnemyView
+         {
+             public SpriteRenderer Body, Shadow, Warning, Edge;
++            // These generated sprites outlive their renderers during scene teardown.
++            public Sprite WarningMask, WarningOutline;
+             public Rect WarningBounds;
+             public int Direction;
+             public bool Ellipse;
+@@ -207,7 +210,7 @@
+                 bounds = Rect.MinMaxRect(enemy.TargetX - rx, enemy.TargetY - ry, enemy.TargetX + rx, enemy.TargetY + ry);
+             }
+ 
+-            if (view.Warning.sprite && view.WarningBounds == bounds && view.Direction == direction && view.Ellipse == ellipse)
++            if (view.WarningMask && view.WarningBounds == bounds && view.Direction == direction && view.Ellipse == ellipse)
+                 return;
+             view.WarningBounds = bounds;
+             view.Direction = direction;
+@@ -248,12 +251,12 @@
+                     : guide < 3f ? new Color32(55, 42, 96, 255) : new Color32(255, 132, 155, 84);
+             }
+             texture.Apply(false, true);
+-            ReleaseWarning(view.Warning.sprite);
+-            view.Warning.sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0, 1),
++            ReleaseWarning(view.WarningMask);
++            view.Warning.sprite = view.WarningMask = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0, 1),
+                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
+             edge.Apply(false, true);
+-            ReleaseWarning(view.Edge.sprite);
+-            view.Edge.sprite = Sprite.Create(edge, new Rect(0, 0, width, height), new Vector2(0, 1),
++            ReleaseWarning(view.WarningOutline);
++            view.Edge.sprite = view.WarningOutline = Sprite.Create(edge, new Rect(0, 0, width, height), new Vector2(0, 1),
+                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
+             view.Edge.transform.position = view.Warning.transform.position = Position(left, top);
+         }
+@@ -267,12 +270,14 @@
+ 
+         public void Dispose()
+         {
++            if (disposed) return;
++            disposed = true;
+             mine.Dispose(); rift.Dispose(); court.Dispose();
+             art.Dispose();
+             foreach (var view in enemyViews)
+             {
+-                ReleaseWarning(view.Warning.sprite);
+-                ReleaseWarning(view.Edge.sprite);
++                ReleaseWarning(view.WarningMask);
++                ReleaseWarning(view.WarningOutline);
+             }
+             layers.Dispose();
+             summoner?.Dispose(); monsterFx.Dispose(); motion.Dispose(); monsters.Dispose(); scenery.Dispose();
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -114,7 +114,7 @@
+ 
+         string GuidePick(string id)
+         {
+-            if (id == "bridge" || id == "clock") return "确认修复前仍能返回。";
++            if (id == "bridge" || id == "clock") return game.P.world.landmarkChoice == id ? "此处已修好，选同名项即可交付或出发。" : "确认修复前仍能返回。";
+             if (id == "shift_board" || id == "ferry_pier" || id == "star_well") return "按线索调查。";
+             if (id == "gate") return $"选第 {guideOption / Campaign.TownRows + 1} 页第 {guideOption % Campaign.TownRows + 1} 项。";
+             return "选择上方同名选项，或到南门选路线。";

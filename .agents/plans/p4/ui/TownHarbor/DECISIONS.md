@@ -1,0 +1,8 @@
+Deliverable: still — 雾港水城，暮铃镇海路选稿。Anchor: none
+
+FRAME 1536×864 J34 town, 640×360 orthographic camera ×2. Native pixel, 4 px portholes, 29 px skiff heights, 42 px tiled eaves. OPENING VIEW 400,504 to 1040,864: sea approach and ship masts bordering an open dock.
+INPUT Project Tiled v02 15-layer stack, original quest silhouettes and overlays, immutable navigation masks and state. Unity town uses static bytes. Preserve bell, bridge, door, wall and lamp anchors. No third party images.
+PLANES Aqua sea L40–77, broken reflections and fine fog, pale carved quay L68–93, copper and navy architecture L15–95, fittings at front. Separate seven journey overlays stay outside the still. Raised warm stone curb and cool pier edges model depth.
+SHAPES Water and narrow embankments surround the town at x<.08 or x>.93, lower edge y>.87, upper y<.07. Reef steps, two-mast boats and fish flags. 11 houses with seaward stepped attic, round lit windows and glazed turquoise canopy, a brass compass rose at .46,.52.
+FORMS Curved sails, pitched shingle courses, stacked sandstone blocks, cylindrical copper lanterns, planked beam edges, reflective ripples and mooring posts. MATERIALS Sea flecks 4–16 px, stepped tiles 5 px, limestone 8–12 px, sail stripes 6 px, reflective brass trim. LIGHT Upper left, 135° at 45° elevation; teal fog, shallow cast southeast, broken boat reflections and marine glow. Native truecolour paletted ramps.
+MOTION none: still. PALETTE sea 193e56→459d9e→bbeadc; limestone 735b52→f6e9c5; roofs 113547→21929d→9ee7df; sail d6503f→ffe6b4. FORMAT static RGB PNG, source, comparison. QA camera, bridge, port boats, inn, seaward wall, clock. No changes to sources, masks or interactions.

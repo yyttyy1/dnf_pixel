@@ -1,0 +1,89 @@
+case,mode,tick,frame,keys,command,zone,contact,hpBeforeAfterDelta,signals,label,render
+road,normal,41,41,RightArrow,1:0||False:False:1:0:False:None|::,,False,100:100:0,EnemyWarning:watcher-1::watcher_charge:728.56683:500:0;,!  巡山冲撞   0.9 秒,True
+road,normal,119,119,RightArrow,1:0||False:False:1:0:False:None|::,,False,100:100:0,,!  巡山冲撞   0.3 秒,True
+road,normal,123,123,,0:0||False:False:0:0:False:None|::,,False,100:100:0,,!  巡山冲撞   0.3 秒,True
+road,normal,150,150,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:watcher-1::watcher_charge:728.56683:500:24;,,True
+road,normal,182,182,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=569.9995:500|sweep:594.23413:589.9008:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:watcher-1:player:watcher_charge:535.9995:500:24;,,True
+road,combo,41,4,L,1:0||False:False:1:0:False:None|::,,False,100:100:0,EnemyWarning:watcher-1::watcher_charge:728.56683:500:0;,!  巡山冲撞   0.9 秒,False
+road,combo,119,10,L,1:0||False:False:1:0:False:None|::,,False,100:100:0,,!  巡山冲撞   0.3 秒,False
+road,combo,123,11,,0:0||False:False:0:0:False:None|::,,False,100:100:0,,!  巡山冲撞   0.3 秒,False
+road,combo,150,13,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:watcher-1::watcher_charge:728.56683:500:24;,,False
+road,combo,182,16,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=569.9995:500|sweep:594.23413:589.9008:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:watcher-1:player:watcher_charge:535.9995:500:24;,,False
+near,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+near,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+near,normal,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+near,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:500:24;,,True
+inner,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:514.0005:0;,!  巡山冲撞   0.9 秒,True
+inner,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:514.0005:24;,,True
+inner,normal,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:551.0005|sweep:325.33325:320.9999:24:axis=514.0005:dy=37|projected=True,False,100:100:0,,,True
+inner,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:551.0005|sweep:307.99988:303.66653:24:axis=514.0005:dy=37|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:551.0005:24;,,True
+edge,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:513.0005:0;,!  巡山冲撞   0.9 秒,True
+edge,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:513.0005:24;,,True
+edge,normal,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:551.0005|sweep:325.33325:320.9999:24:axis=513.0005:dy=38|projected=True,False,100:100:0,,,True
+edge,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:551.0005|sweep:307.99988:303.66653:24:axis=513.0005:dy=38|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:551.0005:24;,,True
+outer,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:512.0005:0;,!  巡山冲撞   0.9 秒,True
+outer,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:512.0005:24;,,True
+outer,normal,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:551.0005|sweep:325.33325:320.9999:24:axis=512.0005:dy=39|projected=False,False,100:100:0,,,True
+outer,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:551.0005|sweep:307.99988:303.66653:24:axis=512.0005:dy=39|projected=False,False,100:100:0,,,True
+interrupt,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+interrupt,normal,13,13,S,0:0|Break|False:False:0:0:False:None|::,,False,100:100:0,ActionStarted:player::Break:280:500:0;,!  巡山冲撞   0.8 秒,True
+interrupt,normal,54,54,,0:0||False:False:0:0:False:None|::,,False,100:100:0,Interrupted:player:fixture-1:watcher_charge:360:500:24;Hit:player::Break:280:500:24;,,True
+interrupt,normal,119,119,,0:0||False:False:0:0:False:None|::,,False,100:100:0,,,True
+interrupt,normal,123,123,,0:0||False:False:0:0:False:None|::,,False,100:100:0,,,True
+interrupt,stale,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+interrupt,stale,13,13,S,0:0||False:False:0:0:False:None|::,,False,100:100:0,,!  巡山冲撞   0.8 秒,True
+interrupt,stale,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+interrupt,stale,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+interrupt,stale,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:500:24;,,True
+block,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+block,normal,97,97,D,0:0|Guard|False:False:0:0:False:None|::,,False,100:100:0,ActionStarted:player::Guard:280:500:0;,!  巡山冲撞   0.2 秒,True
+block,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+block,normal,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+block,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:100:0,Blocked:player:fixture-1:watcher_charge:280:500:0;,,True
+perfect,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+perfect,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+perfect,normal,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+perfect,normal,121,121,D,0:0|Guard|False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:316.66656:312.33322:24:axis=500:dy=0|projected=True,False,100:100:0,ActionStarted:player::Guard:280:500:0;,,True
+perfect,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:100:0,PerfectBlocked:player:fixture-1:watcher_charge:280:500:0;,,True
+perfect,mute,1,1,M,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+perfect,mute,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+perfect,mute,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+perfect,mute,121,121,D,0:0|Guard|False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:316.66656:312.33322:24:axis=500:dy=0|projected=True,False,100:100:0,ActionStarted:player::Guard:280:500:0;,,True
+perfect,mute,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:100:0,PerfectBlocked:player:fixture-1:watcher_charge:280:500:0;,,True
+perfect,master,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+perfect,master,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+perfect,master,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+perfect,master,121,121,D,0:0|Guard|False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:316.66656:312.33322:24:axis=500:dy=0|projected=True,False,100:100:0,ActionStarted:player::Guard:280:500:0;,,True
+perfect,master,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:100:0,PerfectBlocked:player:fixture-1:watcher_charge:280:500:0;,,True
+perfect,remap,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+perfect,remap,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+perfect,remap,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+perfect,remap,121,121,J,0:0|Guard|False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:316.66656:312.33322:24:axis=500:dy=0|projected=True,False,100:100:0,ActionStarted:player::Guard:280:500:0;,,True
+perfect,remap,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:100:0,PerfectBlocked:player:fixture-1:watcher_charge:280:500:0;,,True
+perfect,stale,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+perfect,stale,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+perfect,stale,119,119,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+perfect,stale,121,121,D,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:316.66656:312.33322:24:axis=500:dy=0|projected=True,False,100:100:0,,,True
+perfect,stale,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:500:24;,,True
+tap,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,True
+tap,normal,110,110,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,True
+tap,normal,119,119,D,0:0|Guard|False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,ActionStarted:player::Guard:280:500:0;,,True
+tap,normal,123,123,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:100:0,PerfectBlocked:player:fixture-1:watcher_charge:280:500:0;,,True
+tap,low,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,False
+tap,low,110,19,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,False
+tap,low,119,20,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,False
+tap,low,123,21,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:500:24;,,False
+tap,combo,1,1,M,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::watcher_charge:360:500:0;,!  巡山冲撞   0.9 秒,False
+tap,combo,110,10,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::watcher_charge:360:500:24;,,False
+tap,combo,119,10,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:325.33325:320.9999:24:axis=500:dy=0|projected=True,False,100:100:0,,,False
+tap,combo,123,11,,0:0||False:False:0:0:False:None|::,watcher_charge|feet=280:500|sweep:307.99988:303.66653:24:axis=500:dy=0|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:watcher_charge:246:500:24;,,False
+stone,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::thrower_stone:660:500.1625:0;,!  抛石落点   0.8 秒,True
+stone,normal,92,92,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::thrower_stone:660:500.1625:22;,,True
+stone,normal,93,93,,0:0||False:False:0:0:False:None|::,thrower_stone|feet=280:500|area:280:500:dx=0:dy=0|projected=True,True,100:78:22,PlayerHurt:fixture-1:player:thrower_stone:246:500:22;,,True
+stone,normal,119,119,,0:0||False:False:0:0:False:None|::,,False,78:78:0,,,True
+evade,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::thrower_stone:660:500.1625:0;,!  抛石落点   0.8 秒,True
+evade,normal,92,92,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::thrower_stone:660:500.1625:22;,,True
+evade,normal,119,119,,0:0||False:False:0:0:False:None|::,,False,100:100:0,,,True
+slam,normal,1,1,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyWarning:fixture-1::gate_slam:350:500:0;,!  短距砸击   0.6 秒,True
+slam,normal,64,64,,0:0||False:False:0:0:False:None|::,,False,100:100:0,EnemyAttack:fixture-1::gate_slam:350:500:24;,,True
+slam,normal,65,65,,0:0||False:False:0:0:False:None|::,gate_slam|feet=280:500|area:350:500:dx=-70:dy=0|projected=True,True,100:76:24,PlayerHurt:fixture-1:player:gate_slam:246:500:24;,,True

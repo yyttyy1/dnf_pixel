@@ -1,0 +1,46 @@
+record/run.log
+summoner defeat defeat 6340 ticks hp=0 pets=1 counters=False wins=0
+summoner win-1 clear 1918 ticks hp=826.592 pets=13 counters=True wins=1
+summoner win-2 clear 1865 ticks hp=723.75195 pets=14 counters=True wins=2
+summoner win-3 clear 1600 ticks hp=971.2 pets=12 counters=True wins=3
+summoner win-4 clear 1601 ticks hp=1015.8544 pets=12 counters=True wins=4
+summoner win-5 clear 1918 ticks hp=751.936 pets=13 counters=False wins=5
+PASS summoner EchoPilot.Read() 4/4 doors
+PASS summoner slot remap and fresh snapshot after retreat
+PASS summoner gear MP and pursuit refund, suspend, preset swap
+PASS summoner checks=615 ticks=15599 petFinishers=5 runs=11 registrationLock=ok grantLock=ok replayReceipt=blocked
+swordsman defeat defeat 6340 ticks hp=0 pets=0 counters=False wins=0
+swordsman win-1 clear 3276 ticks hp=520.18396 pets=0 counters=True wins=1
+swordsman win-2 clear 2616 ticks hp=518.5039 pets=0 counters=True wins=2
+swordsman win-3 clear 2866 ticks hp=761.5999 pets=0 counters=True wins=3
+swordsman win-4 clear 2495 ticks hp=916.69763 pets=0 counters=True wins=4
+swordsman win-5 clear 2760 ticks hp=520.18396 pets=0 counters=False wins=5
+PASS swordsman EchoPilot.Read() 4/4 doors
+PASS swordsman slot remap and fresh snapshot after retreat
+PASS swordsman checks=92 ticks=20357 petFinishers=0 runs=0 registrationLock=ok grantLock=ok replayReceipt=blocked
+play/run.log
+summoner defeat defeat 6340 ticks hp=0 pets=1 counters=False wins=0
+summoner win-1 clear 1918 ticks hp=826.592 pets=13 counters=True wins=1
+summoner win-2 clear 1865 ticks hp=723.75195 pets=14 counters=True wins=2
+summoner win-3 clear 1600 ticks hp=971.2 pets=12 counters=True wins=3
+summoner win-4 clear 1601 ticks hp=1015.8544 pets=12 counters=True wins=4
+summoner win-5 clear 1918 ticks hp=751.936 pets=13 counters=False wins=5
+PASS summoner EchoPilot.Read() 4/4 doors
+PASS summoner slot remap and fresh snapshot after retreat
+PASS summoner gear MP and pursuit refund, suspend, preset swap
+PASS summoner checks=615 ticks=15599 petFinishers=5 runs=11 registrationLock=ok grantLock=ok replayReceipt=blocked
+swordsman defeat defeat 6340 ticks hp=0 pets=0 counters=False wins=0
+swordsman win-1 clear 3276 ticks hp=520.18396 pets=0 counters=True wins=1
+swordsman win-2 clear 2616 ticks hp=518.5039 pets=0 counters=True wins=2
+swordsman win-3 clear 2866 ticks hp=761.5999 pets=0 counters=True wins=3
+swordsman win-4 clear 2495 ticks hp=916.69763 pets=0 counters=True wins=4
+swordsman win-5 clear 2760 ticks hp=520.18396 pets=0 counters=False wins=5
+PASS swordsman EchoPilot.Read() 4/4 doors
+PASS swordsman slot remap and fresh snapshot after retreat
+PASS swordsman checks=92 ticks=20357 petFinishers=0 runs=0 registrationLock=ok grantLock=ok replayReceipt=blocked
+trial/record/run.log
+PASS swordsman checks=48 frames=4557 six stages, 4 gates, retry, blocked save x2, one flag, rematch, reload
+PASS summoner checks=170 frames=4739 six stages, 4 gates, retry, blocked save x2, one flag, rematch, reload
+trial/play/run.log
+PASS swordsman checks=48 frames=4557 six stages, 4 gates, retry, blocked save x2, one flag, rematch, reload
+PASS summoner checks=170 frames=4739 six stages, 4 gates, retry, blocked save x2, one flag, rematch, reload

@@ -1,0 +1,208 @@
+--- a/Replay.cs
++++ b/Replay.cs
+@@ -15,12 +15,13 @@
+     internal static class UnityKeyboardAdapter
+     {
+         static readonly HashSet<InputKey> previous = new(), held = new();
+-        internal static void Set(int x, int y, InputKey button)
++        internal static void Set(int x, int y, InputKey button, InputKey extra=None)
+         {
+             previous.Clear(); previous.UnionWith(held); held.Clear();
+             if (x != 0) held.Add(x > 0 ? RightArrow : LeftArrow);
+             if (y != 0) held.Add(y > 0 ? DownArrow : UpArrow);
+             if (button != None) held.Add(button);
++            if (extra != None) held.Add(extra);
+         }
+         internal static bool IsDown(InputKey key) => held.Contains(key) && !previous.Contains(key);
+         internal static bool IsHeld(InputKey key) => held.Contains(key);
+@@ -31,8 +32,9 @@
+ sealed class Replay
+ {
+     static CombatConfig shared;
+-    static bool integrated;
+-    static StreamWriter csv;
++    static Queue<string> tape;
++    static StreamWriter csv, frames, checkpoints;
++    int frame, checks;
+     readonly string job, file;
+     readonly bool mage;
+     Campaign game;
+@@ -45,19 +47,27 @@
+     int victories;
+     public static void Main(string[] args)
+     {
+-        integrated=args.Single()=="integrated";
++        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
++        if(args.Single()=="play") tape=new Queue<string>(File.ReadLines("../record/trial-frames.csv").Skip(1));
+         shared=JsonSerializer.Deserialize<CombatConfig>(File.ReadAllText("../Assets/Data/Campaign.json"),
+             new JsonSerializerOptions { IncludeFields=true });
++        using(frames=new StreamWriter("trial-frames.csv"))
++        using(checkpoints=new StreamWriter("checks.csv"))
+         using(csv=new StreamWriter("result.csv"){AutoFlush=true})
+         {
++            frames.WriteLine("job,frame,x,y,key,extra,state,step,local,hp,mp,core,marks,pets,bond,pending,ended");
++            checkpoints.WriteLine("job,frame,status,assertion_or_failure_message");
+             csv.WriteLine("job,attempt,step,ticks,hp,mp,core,signal");
+             foreach(string id in new[]{"swordsman","summoner"}) new Replay(id).Run();
++            if(tape!=null && tape.Count!=0) throw new Exception("unused input");
+         }
+     }
+     Replay(string id) { job=id; mage=id=="summoner"; file=Path.GetFullPath(id+".json"); }
+     void Check(bool ok,string why)
+     {
+         if (!ok) throw new Exception($"{job} {T.Step+1} @{T.LocalTick} {why}: {game.Message} {game.LastSignal}");
++        ++checks;
++        checkpoints.WriteLine($"{job},{frame},PASS,\"{(string.IsNullOrEmpty(why) ? "fixture commit" : why)}\"");
+     }
+     void Load(string path)
+     {
+@@ -82,16 +92,21 @@
+         },out string why),why);
+         game.Refresh();
+     }
+-    void Frame(InputKey key=None,int x=0,int y=0)
+-    {
+-        UnityKeyboardAdapter.Set(x,y,key);
+-        if(integrated) controls.Frame(CombatFrameClock.TickMs);
+-        else
+-        {
+-            keys.Poll();
+-            game.Tick(SummonControls.Read(x,y,keys.IsPressed,keys.IsHeld,false));
+-            keys.ClearUnconsumed();
+-        }
++    void Frame(InputKey key=None,int x=0,int y=0,InputKey extra=None)
++    {
++        if(++frame>10000) throw new Exception("trial timeout");
++        string line=tape?.Dequeue();
++        if(line!=null)
++        {
++            var cols=line.Split(',');
++            x=int.Parse(cols[2]); y=int.Parse(cols[3]);
++            key=Enum.Parse<InputKey>(cols[4]); extra=Enum.Parse<InputKey>(cols[5]);
++        }
++        UnityKeyboardAdapter.Set(x,y,key,extra);
++        controls.Frame(CombatFrameClock.TickMs);
++        string result=$"{job},{frame},{x},{y},{key},{extra},{T.State},{T.Step+1},{T.LocalTick},{T.Hp},{T.Mp},{T.BossHp},{T.Marks},{T.Caster?.Summon.Active},{T.Caster?.Summon.Bond},{game.Pending},{game.Ended}";
++        if(line!=null && line!=result) throw new Exception($"replay drift {line} -> {result}");
++        frames.WriteLine(result);
+     }
+     void Until(int localTick)
+     {
+@@ -102,12 +117,33 @@
+     void Record(string attempt,int step,int ticks) => csv.WriteLine($"{job},{attempt},{step+1},{ticks},{T.Hp},{T.Mp},{T.BossHp},{game.LastSignal}");
+     void Enter()
+     {
+-        Check(game.P.level==50 && game.ReadSummit().Ready && game.StartSoloTrial(),"level 50 admission");
++        Check(game.P.level==50 && game.ReadSummit().Ready,"level 50 admission");
++        var index=game.Options.FindIndex(o=>o.name.Contains("抹平者"));
++        Check(index>=0,"trial option");
++        Frame();
++        for(int i=0;i<index;i++) { Frame(DownArrow); Frame(); }
++        Frame(Z);
++        Check(game.InTrial && game.Running && game.Service.ActiveAdventures==1,"confirm entry");
+         Check(T.Hp==100 && T.Mp==100 && T.BossHp==100 && T.Build.attackScale==1 && T.Step==0 && T.Elapsed==0,"sync");
+         Check((T.Caster!=null)==mage && game.Battle==null,"ownership");
+     }
++    void Clean()
++    {
++        Check(game.Walking && !game.InRoom && !game.Pending && game.Service.ActiveAdventures==0 &&
++            game.Battle==null && T.Caster==null && T.Build==null && T.Elapsed==0 && T.PendingEndingId==null,
++            "no room, pact, build, clock or receipt");
++    }
+     void FailAndRetry()
+     {
++        string disk=Disk, state=Raw;
++        if(mage) { Frame(A); Frame(Z); Check(S.Active==1 && S.Ward>0,"pact before leave"); }
++        else Frame(X);
++        var abandoned=T.Caster;
++        game.Leave(); controls.Flush(); Clean();
++        Check(!mage || abandoned.Enemies.Length==0 && abandoned.Summon.Active+abandoned.Summon.Ward==0,"abandoned room");
++        Load(file); Clean();
++        Check(Raw==state && Disk==disk && !game.Ended,"leave and reload unpaid");
++        Enter();
+         var old=T.Caster;
+         if(mage)
+         {
+@@ -124,16 +160,17 @@
+         Until(360);
+         Check(game.Defeated && !game.Ended && T.PendingEndingId==null,"timeout is no win");
+         if(mage) Check(S.Active+S.Ward+S.Bond==0 && old.Enemies.Length==0,"failed room leak");
+-        game.Retry();
++        Frame(R);
++        Check(Raw==state && Disk==disk,"retry unpaid");
+         Check(game.Running && T.Mp==100 && T.Hp==100 && T.Step==0 && T.Elapsed==0,"retry");
+         if(!mage) return;
+         Check(old!=T.Caster && S.RunId!=old.Summon.RunId && S.Active+S.Bond+S.FoxCooldown+S.StoneCooldown==0 &&
+             S.Gear.Target!=old.Summon.Gear.Target,"pact retry reset");
+         game.Tick(new CombatCommand(equippedSkillId:"summoner_drive",secondSkillId:"summoner_recall",thirdSkillId:"swordsman_parry"));
+         Check(T.Mp==100 && S.Sequence==0,"forged slots");
+-        game.Tick(new CombatCommand(traverse:true,traverseX:1, traverseY:0));
++        Frame(E,x:1);
+         Until(31); Check(T.X==706 && S.BlinkCooldown>0,"blink");
+-        game.Tick(new CombatCommand(jump:true,updraft:true));
++        Frame(C,extra:Q);
+         Check(T.Caster.Windborne && T.Caster.IsJumping,"wind jump");
+         var leaving=T.Caster;
+         game.Leave();
+@@ -173,7 +210,7 @@
+         Check(T.Step==2 && S.OwlCooldown==cd-35,"duplicate cast");
+         Until(840);
+         Check(game.Defeated && T.Caster.Enemies.Length==0 && S.Active==0,"drain cleanup");
+-        game.Retry();
++        Frame(R);
+         Check(S.OwlCooldown==0 && T.Elapsed==0,"retry after wrong lane");
+     }
+     const InputKey SKey=InputKey.S;
+@@ -226,7 +263,10 @@
+         {
+             for(int i=0;i<35;i++) Frame(X);
+             Check(T.BossHp==77 && gear.ComboCount==0,"early release");
+-            T.ClearPendingInput(); Frame();
++            int paused=T.Elapsed;
++            Frame(Escape); Frame();
++            Check(controls.Paused && T.Elapsed==paused,"pause freezes battle");
++            Frame(Escape); Frame();
+             Check(T.BossHp==77,"pause release");
+             for(int i=0;i<36;i++) Frame(X);
+             Check(gear.ComboCount==1 && gear.PetAttackCount==3 && T.BossHp==0,"combo capped to two hits");
+@@ -262,8 +302,8 @@
+                 // The old chase tape assumed MP gear. Use the same frontal guard on a starter weapon.
+                 var c=(step>=2 ? guard : script).Next(T);
+                 if(attempt=="again" && step==3 && ticks<=37) c=new CombatCommand(-1);
+-                game.Tick(new CombatCommand(c.Horizontal,c.Depth,c.BasicAttack,c.Chase,c.Break,c.Guard,c.Jump,
+-                    "swordsman_parry","swordsman_skyfall","swordsman_whirlwind"));
++                Frame(c.BasicAttack ? X : c.Chase ? A : c.Break ? SKey : c.Guard ? D : c.Jump ? C : None,
++                    c.Horizontal,c.Depth);
+                 if(step!=T.Step || game.Cleared) Record(attempt,step,ticks);
+             }
+             Check(seen==63,"six stages");
+@@ -287,21 +327,23 @@
+         Check(token!=null && victories==0 && !game.Ended && Raw==original && Disk==disk,"uncommitted win");
+         using(new FileStream(file+".writer",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None))
+         {
+-            game.Confirm(); game.Confirm();
++            Frame(Z); Frame(); Frame(Z);
++            game.Leave(); game.Retry();
+             Check(game.Pending && T.PendingEndingId==token && Raw==original && Disk==disk,"locked");
+         }
+-        game.Confirm();
++        Frame(); Frame(Z); Clean();
+         Check(game.Ended && victories==1 && game.Walking && !T.TryRecordEnding(token,out _),"one win");
+         var copy=game.P.Clone();
+         Check(copy.world.worldFlags.Remove(TrialGate.CompletionFlag) && ProfileCodec.Encode(copy)==original,"only ending");
+         string saved=Raw;
+-        Load(file);
++        Load(file); Clean();
+         Check(saved==Raw && game.Ended && game.Rumors.EndingTitle=="留门","read ending");
+         disk=Disk; Enter(); Play("again");
+         Check(T.PendingEndingId==null,"no repeat token");
+-        using(new FileStream(file+".writer",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) game.Confirm();
++        using(new FileStream(file+".writer",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None)) Frame(Z);
++        Clean();
+         Check(game.Walking && !game.Pending && Raw==saved && Disk==disk && victories==2,"rematch changed disk");
+-        Load(file); Check(game.Ended && Raw==saved && Disk==disk,"reload");
+-        Console.WriteLine($"PASS {job} level 50 six stages, 4 gates, retry, blocked save x2, one flag, rematch, reload");
++        Load(file); Clean(); Check(game.Ended && Raw==saved && Disk==disk,"reload");
++        Console.WriteLine($"PASS {job} checks={checks} frames={frame} six stages, 4 gates, retry, blocked save x2, one flag, rematch, reload");
+     }
+ }

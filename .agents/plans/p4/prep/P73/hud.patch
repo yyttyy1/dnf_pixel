@@ -1,0 +1,144 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -148,7 +148,8 @@
+                 // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+                 int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
+                 bool trackingRumor = game.TrackedSite != null;
+-                if (game.GateLead || trackingRumor || world.Destination >= 0) DrawGateLead();
++                if (trackingRumor || world.Destination >= 0) DrawGateLead();
++                else if (game.JournalLead?.Site is string site && site != "atlas") DrawGateLead(site);
+                 Panel(18,y,1244,84);
+                 if (world.Destination >= 0 && !trackingRumor)
+                 {
+@@ -163,11 +164,7 @@
+                     Label(40,y+37,520,r.Directions,small,44);
+                     if (Button(571,y+17,148,"停止引路")) { game.StopTracking(); return; }
+                 }
+-                else
+-                {
+-                    Label(40,y+3,692,game.GateLead ? "去山道入口   /   南门路牌" : game.Objective,body,36);
+-                    Label(40,y+37,702,GateAdvice(),small,44);
+-                }
++                else JournalStreet(y);
+                 if (near != null)
+                 {
+                     if (Button(746,y+17,498,Key(Interact)+"   "+(near == "south_ring" ? "去候钟埠" : game.SitePrompt(near)),true)) TouchSite();
+@@ -231,7 +228,9 @@
+             }
+             if (tab == 1 && page == 0 && gearSlot == "weapon") return;
+             Panel(28,615,1224,80);
+-            Label(52,619,1176,game.Message,body,72);
++            if (tab == 4)
++                Label(52,619,1176,Key(MoveLeft)+" / "+Key(MoveRight)+" 分类     "+Key(MoveUp)+" / "+Key(MoveDown)+" 选条目     "+Key(Pause)+" 返回    ·    翻阅和追踪不领取奖励",small,72);
++            else Label(52,619,1176,game.Message,body,72);
+         }
+ 
+         void Skills()
+@@ -434,51 +433,17 @@
+     public sealed partial class M4Game
+     {
+         JournalBook journal;
+-        int journalChapter;
+ 
+         void OpenJournal()
+         {
+             journal = game.ReadJournal();
+-            journalChapter = Math.Max(0, journal.Current);
++            var focus = journal.Tasks.Find(t => t.CanTrack && game.JournalPinned(t));
++            JournalFilter(focus?.Category ?? (game.Ended ? JournalGroup.Rumor : JournalGroup.Main),focus);
++            world.JournalInput = JournalKeys;
+             tab = 4;
+         }
+ 
+-        void ShowJournal()
+-        {
+-            Panel(48,120,1180,82);
+-            if (Button(72,136,126,"返回")) { tab = page = 0; return; }
+-            Label(220,138,160,"冒险手记",title);
+-            for (int i = 0; i < journal.Chapters.Length; ++i)
+-            {
+-                int x = 395 + 204*i;
+-                string caption = "第" + "一二三四"[i] + "章";
+-                if (!journal.Chapters[i].Known) Label(x+14,139,175,caption + " · 未到达",small);
+-                else if (Button(x,136,190,caption + (i == journal.Current ? " · 当前" : ""),i == journalChapter))
+-                    journalChapter = i;
+-            }
+-
+-            Panel(48,213,652,387);
+-            var chapter = journal.Chapters[journalChapter];
+-            Label(76,223,600,chapter.Summary,body);
+-            for (int i = 0; i < chapter.Rows.Count; ++i)
+-            {
+-                var row = chapter.Rows[i];
+-                int y = 269 + 36*i;
+-                Label(76,y,285,row.title,body,36);
+-                Label(368,y,310,row.state,row.todo ? small : body,36);
+-            }
+-            Label(76,489,600,chapter.Note,small,50);
+-            Label(76,539,600,chapter.Side,small,50);
+-
+-            Panel(712,213,516,387);
+-            Label(737,223,463,"镇里现在能做的事",body);
+-            for (int i = 0; i < journal.Actions.Length; ++i)
+-            {
+-                bool marked = i == journal.Selected;
+-                Label(737,264 + 45*i,473,(marked ? "›   " : "") + journal.Actions[i],marked ? small : body,45);
+-            }
+-            Label(737,541,468,Key(Pause) + " 返回镇里，再选行动。翻阅不领取奖励。",small,52);
+-        }
++        void ShowJournal() => JournalPanel();
+     }
+ }
+ 
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -84,14 +84,16 @@
+             else Motion.Advance(ms, x, y, Running, move);
+         }
+ 
++        internal Action JournalInput;
+         internal void Frame(float ms, bool blocked)
+         {
+             if (blocked) { Freeze(); return; }
+-            if (shortcut != 0)
++            if (shortcut != 0 || Panel == 4)
+             {
+                 keys.Poll();
+                 if (keys.IsPressed(Mute)) controls.ToggleSound?.Invoke();
+                 if (keys.IsPressed(Pause)) Close();
++                else if (Panel == 4) JournalInput?.Invoke();
+                 keys.ClearUnconsumed();
+                 return;
+             }
+--- a/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
++++ b/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
+@@ -15,10 +15,10 @@
+             return "青棠：巡山偶守着门外的白石。先看它脚下。";
+         }
+ 
+-        void DrawGateLead()
++        void DrawGateLead(string journalSite = null)
+         {
+             if (Event.current.type != EventType.Repaint) return;
+-            var gate = Array.Find(mapSites, p => p.id == (game.TrackedSite ?? (world.Destination >= 0 ? "south_ring" : "gate")));
++            var gate = Array.Find(mapSites, p => p.id == (journalSite ?? game.TrackedSite ?? (world.Destination >= 0 ? "south_ring" : "gate")));
+             var lens = world.Nav.Lens;
+             int tx = (gate.x - lens.X)*2, ty = (gate.y - lens.Y)*2;
+             // Share GuideHud's mask, search and last result. A marker is never a move command.
+--- a/Assets/Campaign/Runtime/Features/bounty/BountyHud.cs
++++ b/Assets/Campaign/Runtime/Features/bounty/BountyHud.cs
+@@ -9,11 +9,10 @@
+         static readonly string[] BountyRegions = { "暮铃山道", "回声铜矿", "逆潮裂谷", "月痕深庭" };
+         readonly Texture2D[] bountyArt = new Texture2D[BountyBook.Jobs.Length];
+         GUIStyle bountySmall, bountyGold, bountyName, bountyBody, bountyClick;
+-        BountyBook bounty;
+         int bountyRegion;
+-        BountyBook BookOfMarks => bounty ??= new BountyBook(config, RosterSavePath(), game.P);
+-        string BountyTitle => game == null || BookOfMarks.Worn < 0 || !bounty.Ready(bounty.Worn)
+-            ? "" : BountyBook.Jobs[bounty.Worn].title;
++        BountyBook BookOfMarks => game.Marks;
++        string BountyTitle => game == null || BookOfMarks.Worn < 0 || !BookOfMarks.Ready(BookOfMarks.Worn)
++            ? "" : BountyBook.Jobs[BookOfMarks.Worn].title;
+ 
+         void ObserveBounty(CombatEvent e)
+         {

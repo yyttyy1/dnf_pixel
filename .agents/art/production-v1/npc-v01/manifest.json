@@ -1,0 +1,406 @@
+{
+  "series": "暮铃镇 · NPC v01",
+  "canvas": [
+    64,
+    64
+  ],
+  "baseline": [
+    32,
+    58
+  ],
+  "status": "静态选稿，未接入",
+  "references_from_art": {
+    "maps\\dusk-town-rework-v1\\production-a\\districts-v02\\world.png": "87c6f6bdc1cfb89871cd8b73b74e921f880f3588d04b06414b85cf5380ea2123",
+    "maps\\dusk-town-rework-v1\\production-a\\stroll-v02\\views\\01-gate.png": "539672e42926fd0d954d5d1b40d68536e9e11283b94c0909ea3f5931d06fa255",
+    "maps\\dusk-town-rework-v1\\production-a\\stroll-v02\\views\\09-turn.png": "5536cb25bf9e86a48731d5c0bf4b5299c2079e640eaf93074c0ef30cec84e0ef",
+    "maps\\dusk-town-rework-v1\\production-a\\nav-v02\\walk-broken.png": "821460c9538f6ceac6653f844e74866e89b8ce794fc888aa509b4446397e4a98",
+    "swordsman\\2026-12-25\\H11\\overview.png": "3abed8ac681678607ba65696077aad764297ee78a330fb1e9672e8909d873731",
+    "swordsman\\2026-12-25\\H11\\parts\\H4\\000\\Full.png": "668ae7aa815789c542aad97de7efc4511045483b5dbd739fd06969c9479b0fb2"
+  },
+  "figures": [
+    {
+      "id": "01A",
+      "role": "铁匠",
+      "design": "炉火巾 · 肩扛锻锤",
+      "bbox": [
+        2,
+        8,
+        49,
+        58
+      ],
+      "height": 50,
+      "sole_x": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "foot": [
+        804,
+        233
+      ],
+      "district": "工坊街",
+      "readable_edge_fraction": 1.0,
+      "layers": 5,
+      "alpha": "0/255",
+      "native": "sprites/01A.png",
+      "source": "source/layers/01A.ora"
+    },
+    {
+      "id": "01B",
+      "role": "铁匠",
+      "design": "铜风镜 · 火钳夹坯",
+      "bbox": [
+        2,
+        7,
+        62,
+        58
+      ],
+      "height": 51,
+      "sole_x": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "foot": [
+        888,
+        233
+      ],
+      "district": "工坊街",
+      "readable_edge_fraction": 1.0,
+      "layers": 5,
+      "alpha": "0/255",
+      "native": "sprites/01B.png",
+      "source": "source/layers/01B.ora"
+    },
+    {
+      "id": "02A",
+      "role": "吟游诗人",
+      "design": "翠羽帽 · 琉特琴",
+      "bbox": [
+        3,
+        5,
+        61,
+        58
+      ],
+      "height": 53,
+      "sole_x": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "foot": [
+        662,
+        479
+      ],
+      "district": "铃花圆庭",
+      "readable_edge_fraction": 1.0,
+      "layers": 6,
+      "alpha": "0/255",
+      "native": "sprites/02A.png",
+      "source": "source/layers/02A.ora"
+    },
+    {
+      "id": "02B",
+      "role": "吟游诗人",
+      "design": "海蓝辫 · 里拉琴",
+      "bbox": [
+        1,
+        9,
+        60,
+        58
+      ],
+      "height": 49,
+      "sole_x": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "foot": [
+        746,
+        479
+      ],
+      "district": "铃花圆庭",
+      "readable_edge_fraction": 0.96,
+      "layers": 6,
+      "alpha": "0/255",
+      "native": "sprites/02B.png",
+      "source": "source/layers/02B.ora"
+    },
+    {
+      "id": "03A",
+      "role": "杂货铺老奶奶",
+      "design": "银发髻 · 时果篮",
+      "bbox": [
+        14,
+        13,
+        52,
+        58
+      ],
+      "height": 45,
+      "sole_x": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "foot": [
+        840,
+        619
+      ],
+      "district": "花车小市",
+      "readable_edge_fraction": 0.985,
+      "layers": 5,
+      "alpha": "0/255",
+      "native": "sprites/03A.png",
+      "source": "source/layers/03A.ora"
+    },
+    {
+      "id": "03B",
+      "role": "杂货铺老奶奶",
+      "design": "花头巾 · 行商背架",
+      "bbox": [
+        7,
+        14,
+        58,
+        58
+      ],
+      "height": 44,
+      "sole_x": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        44,
+        45
+      ],
+      "foot": [
+        924,
+        619
+      ],
+      "district": "花车小市",
+      "readable_edge_fraction": 0.996,
+      "layers": 6,
+      "alpha": "0/255",
+      "native": "sprites/03B.png",
+      "source": "source/layers/03B.ora"
+    },
+    {
+      "id": "04A",
+      "role": "女魔法师",
+      "design": "折尖帽 · 弦月杖",
+      "bbox": [
+        5,
+        2,
+        62,
+        58
+      ],
+      "height": 56,
+      "sole_x": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "foot": [
+        1231,
+        350
+      ],
+      "district": "东钟楼",
+      "readable_edge_fraction": 0.967,
+      "layers": 6,
+      "alpha": "0/255",
+      "native": "sprites/04A.png",
+      "source": "source/layers/04A.ora"
+    },
+    {
+      "id": "04B",
+      "role": "女魔法师",
+      "design": "环髻 · 星盘法书",
+      "bbox": [
+        1,
+        7,
+        59,
+        58
+      ],
+      "height": 51,
+      "sole_x": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "foot": [
+        1315,
+        350
+      ],
+      "district": "东钟楼",
+      "readable_edge_fraction": 0.968,
+      "layers": 6,
+      "alpha": "0/255",
+      "native": "sprites/04B.png",
+      "source": "source/layers/04B.ora"
+    },
+    {
+      "id": "05A",
+      "role": "村长",
+      "design": "铃徽官帽 · 封印公文",
+      "bbox": [
+        17,
+        7,
+        53,
+        58
+      ],
+      "height": 51,
+      "sole_x": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "foot": [
+        632,
+        417
+      ],
+      "district": "公告栏",
+      "readable_edge_fraction": 1.0,
+      "layers": 5,
+      "alpha": "0/255",
+      "native": "sprites/05A.png",
+      "source": "source/layers/05A.ora"
+    },
+    {
+      "id": "05B",
+      "role": "村长",
+      "design": "霜鬓半镜 · 镇簿铜钥",
+      "bbox": [
+        6,
+        9,
+        49,
+        58
+      ],
+      "height": 49,
+      "sole_x": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "foot": [
+        716,
+        417
+      ],
+      "district": "公告栏",
+      "readable_edge_fraction": 1.0,
+      "layers": 5,
+      "alpha": "0/255",
+      "native": "sprites/05B.png",
+      "source": "source/layers/05B.ora"
+    },
+    {
+      "id": "06A",
+      "role": "村庄剑士",
+      "design": "红缨盔 · 铃盾直剑",
+      "bbox": [
+        3,
+        3,
+        59,
+        58
+      ],
+      "height": 55,
+      "sole_x": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "foot": [
+        370,
+        258
+      ],
+      "district": "道场前院",
+      "readable_edge_fraction": 1.0,
+      "layers": 7,
+      "alpha": "0/255",
+      "native": "sprites/06A.png",
+      "source": "source/layers/06A.ora"
+    },
+    {
+      "id": "06B",
+      "role": "村庄剑士",
+      "design": "束发青衫 · 按剑守街",
+      "bbox": [
+        5,
+        4,
+        61,
+        58
+      ],
+      "height": 54,
+      "sole_x": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "foot": [
+        454,
+        258
+      ],
+      "district": "道场前院",
+      "readable_edge_fraction": 0.997,
+      "layers": 6,
+      "alpha": "0/255",
+      "native": "sprites/06B.png",
+      "source": "source/layers/06B.ora"
+    }
+  ]
+}

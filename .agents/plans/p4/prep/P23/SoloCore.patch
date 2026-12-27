@@ -1,0 +1,248 @@
+diff --git a/Assets/Campaign/Runtime/Adventure/Campaign.cs b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -98,9 +98,13 @@
+ 
+         CombatCommand LoadoutCommand(int x, int y, Func<InputActionId, bool> pressed)
+         {
+-            if (InTrial) return new CombatCommand(x, y, pressed(InputActionId.BasicAttack),
+-                pressed(InputActionId.Chase), pressed(InputActionId.Break), pressed(InputActionId.Guard),
+-                pressed(InputActionId.Jump));
++            if (InTrial)
++            {
++                string Form(int i) => Trial.FormSlot(i) is string id && pressed(Slots[i]) ? id : null;
++                return new CombatCommand(x, y, pressed(InputActionId.BasicAttack),
++                    pressed(InputActionId.Chase), pressed(InputActionId.Break), pressed(InputActionId.Guard),
++                    pressed(InputActionId.Jump), Form(0), Form(1), Form(2));
++            }
+             if (First.Active) return First.BuildCommand(x, y, pressed);
+             string Resolve(InputActionId id, int slot) => pressed(id) && regionalSkills != null && slot < regionalSkills.Length
+                 ? regionalSkills[slot] : null;
+diff --git a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -212,7 +212,8 @@
+                 Label(80,310,1080,string.Join("  ·  ", game.P.unlockedSkills.Select(id => game.Service.Catalog.Config.Skill(id).name)),small,110);
+                 return;
+             }
+-            Label(475,145,705,"选择槽位再装配，变更自动保存。终局试炼仅可用基础技能。",small);
++            Label(475,145,705,game.Summoner ? "选择槽位再装配，变更自动保存。终局试炼仅可用基础技能。" :
++                "选槽换招，自动保存。单人试炼仅留痕开核可用挑星和远岫。",small);
+             var build = game.Service.CreateBuild();
+             var equipped = game.P.skillLoadout.Snapshot(build);
+             for (int i = 0; i < Campaign.Slots.Length; i++)
+diff --git a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+@@ -46,6 +46,16 @@
+             if (cue.PulseSoon) TrialLine(415,69,358,5,accent);
+ 
+             if (t.Caster != null) { TrialSummonBar(t.Caster); return; }
++            for (int i = 0; i < Campaign.Slots.Length; i++)
++            {
++                string id = t.FormSlot(i);
++                if (id == null) continue;
++                var skill = config.Skill(id);
++                float cd = t.FormCooldown(id);
++                string status = cd > 0 ? $"{cd/1000:0.0} 秒" : t.Mp < skill.mp ? "蓝量不足" : $"{skill.mp:0} 蓝";
++                Panel(22+i*412,592,410,36);
++                Label(44+i*412,593,374,Key(Campaign.Slots[i])+"    "+skill.name+"    "+status,small,34);
++            }
+             Panel(22,630,1236,72);
+             Label(45,646,188,Key(BasicAttack)+" 普攻");
+             Label(243,646,188,Key(Chase)+" 追斩");
+diff --git a/Assets/Campaign/Runtime/Features/finale/FinalePose.cs b/Assets/Campaign/Runtime/Features/finale/FinalePose.cs
+--- a/Assets/Campaign/Runtime/Features/finale/FinalePose.cs
++++ b/Assets/Campaign/Runtime/Features/finale/FinalePose.cs
+@@ -34,6 +34,8 @@
+             var u = t.VisualProgress;
+             if (t.State == TrialState.Cleared) Set("idle", 0);
+             else if (t.Hp <= 0) Set("hurt", 110);
++            else if (t.FormId == SwordForms.Lift) Slash("A", segment, u, 0, 128.5f, 128.5f, 200, 380);
++            else if (t.FormId == SwordForms.Arc) Slash("X", segment, u, 0, 249, 249, 340, 520);
+             else if (t.Action == CombatAction.Guard)
+                 Set("D", segment == "perfect" ? 150*u : segment == "guard" ? 150+160*u : 310+100*u);
+             else if (t.Action == CombatAction.Break) Slash("S", segment, u, .45f, 280, 343, 420, 600);
+diff --git a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+@@ -32,6 +32,9 @@
+         readonly CombatConfig config;
+         CombatBuild build;
+         TrialPlayer player;
++        string[] lockedSlots;
++        internal string FormId => player?.FormId;
++        internal float FormCooldown(string id) => player?.FormCooldown(id) ?? 0;
+         bool summoner;
+         internal BattleSimulation Caster { get; private set; }
+         int laneSign;
+@@ -109,6 +112,7 @@
+             build.maxMp = rules.MaxMp;
+             build.attackScale = rules.AttackScale;
+             build.damageReductionPercent = rules.Defense;
++            lockedSlots = profile.skillLoadout.Snapshot(build);
+             skills.UnionWith(profile.unlockedSkills);
+             sets.UnionWith(qualifiedSets);
+             laneSign = DeterministicRng.Range(ref seed, 2) == 0 ? 1 : -1;
+@@ -124,7 +128,7 @@
+                 SummonGear.Attach(Caster);
+                 Caster.StartTrialCaster(rules);
+             }
+-            else player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY);
++            else player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY, lockedSlots);
+             State = TrialState.Fighting;
+             Failure = null;
+             Step = LocalTick = Elapsed = Marks = 0;
+@@ -147,6 +151,7 @@
+             Caster = null;
+             summoner = false;
+             player = null;
++            lockedSlots = null;
+             build = null;
+             skills.Clear();
+             sets.Clear();
+@@ -173,7 +178,7 @@
+             LocalTick++;
+             if (LocalTick == Current.OpenTick) Emit("Open:" + Name);
+             int before = Step;
+-            if (Caster == null) player.Tick(input, Hit);
++            if (Caster == null) player.Tick(input, Hit, Phase == Mechanic.Core && OpensIn == 0);
+             else
+             {
+                 float damage = Caster.TickTrialCaster(input, Phase, TargetX, TargetY, OpensIn == 0, BossHp);
+@@ -202,6 +207,9 @@
+ 
+         bool Hit(SkillEvent hit, float damage)
+         {
++            if (FormId != null)
++                return Phase == Mechanic.Core && OpensIn == 0 &&
++                    SwordForms.Reaches(hit, TargetX - X, TargetY - Y, player.Facing) && Resolve(damage);
+             if (LocalTick < Current.OpenTick || Math.Abs(Y - TargetY) > 32 ||
+                 Math.Abs(X + player.Facing * hit.offset[0] - TargetX) > hit.size[0] * .5f + rules.TargetRadius)
+                 return false;
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+@@ -44,6 +44,11 @@
+         public CombatBuild Build => Active ? room.Build : null;
+         public string PresetId => Active ? entry.activePresetId : null;
+         public string[] EquippedSkills => Active ? (string[])skills.Clone() : Array.Empty<string>();
++        internal string FormId => Active ? room.FormId : null;
++        internal float FormCooldown(string id) => Active ? room.FormCooldown(id) : 0;
++        internal string FormSlot(int index) => Active && Caster == null && room.State == TrialState.Fighting &&
++            room.Phase == Mechanic.Core && room.OpensIn == 0 && index >= 0 && index < skills.Length &&
++            SwordForms.Includes(skills[index]) ? skills[index] : null;
+         public TrialDecision ExtraSkills => Active ? TrialDecision.PendingReview : TrialDecision.Unavailable;
+         public TrialDecision Ending => State == TrialState.Cleared ? TrialDecision.PendingReview : TrialDecision.Unavailable;
+ 
+@@ -109,9 +114,11 @@
+         public void Tick(CombatCommand input)
+         {
+             if (!Active) return;
+-            // Both adapters discard extra slots. Keep the summoner's press/hold and traversal edges.
++            // A sword slot can only address its own entry snapshot, and only during open Core.
++            string Accept(int i, string id) => FormSlot(i) == id ? id : null;
+             room.Tick(Caster != null ? input : new CombatCommand(input.Horizontal, input.Depth,
+-                input.BasicAttack, input.Chase, input.Break, input.Guard, input.Jump));
++                input.BasicAttack, input.Chase, input.Break, input.Guard, input.Jump,
++                Accept(0,input.EquippedSkillId), Accept(1,input.SecondSkillId), Accept(2,input.ThirdSkillId)));
+         }
+ 
+         public bool Retry() => Active && room.Retry();
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs b/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
+@@ -11,12 +11,17 @@
+         readonly CombatBuild build;
+         readonly Dictionary<CombatAction, SkillTimeline> times = new Dictionary<CombatAction, SkillTimeline>();
+         readonly Dictionary<CombatAction, float> costs = new Dictionary<CombatAction, float>();
++        readonly Dictionary<string, SkillTimeline> forms = new Dictionary<string, SkillTimeline>();
++        readonly string[] slots;
++        internal string FormId { get; private set; }
++        SkillTimeline Current => FormId != null ? forms[FormId] : times[Action];
++        internal float FormCooldown(string id) => forms.TryGetValue(id, out var timeline) ? timeline.CooldownMs : 0;
+         float chaseWindow, jump, hurt, breakScale;
+         bool empowered, dashed;
+         public int Facing { get; private set; } = 1;
+         // Presentation reads the same normalized skill clock as collision and guard checks.
+-        internal string VisualSegment => Action == CombatAction.None ? null : times[Action].SegmentId;
+-        internal float VisualProgress => Action == CombatAction.None ? 0 : times[Action].SegmentProgress;
++        internal string VisualSegment => Action == CombatAction.None ? null : Current.SegmentId;
++        internal float VisualProgress => Action == CombatAction.None ? 0 : Current.SegmentProgress;
+         internal float VisualJump => jump;
+         internal float VisualHurt => hurt;
+         public CombatAction Action { get; private set; }
+@@ -25,9 +30,13 @@
+         public float Hp { get; private set; }
+         public float Mp { get; private set; }
+ 
+-        public TrialPlayer(CombatConfig config, CombatBuild build, ISet<string> skills, int x, int y)
++        public TrialPlayer(CombatConfig config, CombatBuild build, ISet<string> skills, int x, int y, string[] lockedSlots = null)
+         {
+             this.build = build;
++            slots = lockedSlots == null ? Array.Empty<string>() : (string[])lockedSlots.Clone();
++            foreach (string id in slots)
++                if (SwordForms.Includes(id) && skills.Contains(id) && build.HasUnlockedSkill(id))
++                    forms.Add(id, new SkillTimeline(config, id));
+             X = x;
+             Y = y;
+             Hp = build.maxHp;
+@@ -62,6 +71,12 @@
+             float taken = damage * (1 + build.damageTakenPercent / 100f) * (1 - build.damageReductionPercent / 100f);
+             Hp = Math.Max(0, Hp - Math.Max(1, taken));
+             hurt = 360;
++            if (FormId != null)
++            {
++                Current.CancelCurrent();
++                FormId = null;
++                Action = CombatAction.None;
++            }
+             return "Hurt";
+         }
+ 
+@@ -87,20 +102,33 @@
+             Action = next;
+         }
+ 
+-        public void Tick(CombatCommand input, Func<SkillEvent, float, bool> hit)
++        public void Tick(CombatCommand input, Func<SkillEvent, float, bool> hit, bool coreOpen = false)
+         {
+-            if (input.Horizontal != 0) Facing = input.Horizontal;
++            if (FormId == null && input.Horizontal != 0) Facing = input.Horizontal;
+             if (hurt <= 0 && jump <= 0)
+             {
+                 if (input.Jump && Action == CombatAction.None) jump = BattleSimulation.JumpDurationMs;
+                 else Cast(input.Chase ? CombatAction.Chase : input.Break ? CombatAction.Break :
+                     input.Guard ? CombatAction.Guard : input.BasicAttack ? CombatAction.BasicAttack : CombatAction.None);
+             }
++            if (coreOpen && hurt <= 0 && jump <= 0 && Action == CombatAction.None)
++            {
++                foreach (string id in slots)
++                {
++                    if (id == null || !input.Requests(id) || !forms.TryGetValue(id, out var form) ||
++                        Mp < form.MpCost || !form.TryStart(build.cooldownScale)) continue;
++                    Mp -= form.MpCost;
++                    FormId = id;
++                    Action = CombatAction.EquippedSkill;
++                    break;
++                }
++            }
++            foreach (var pair in forms) if (pair.Key != FormId) pair.Value.Advance(Dt, null);
+             foreach (var pair in times) if (pair.Key != Action) pair.Value.Advance(Dt, null);
+             float active = Dt;
+             if (Action != CombatAction.None)
+             {
+-                var time = times[Action];
++                var time = Current;
+                 active = time.Advance(Dt, e => {
+                     float scale = Action == CombatAction.Break ? breakScale : 1;
+                     if (!hit(e, e.damage * build.attackScale * scale)) return false;
+@@ -118,7 +146,7 @@
+                     X = Math.Clamp(X + Facing * 90, BattleSimulation.Left, BattleSimulation.Right);
+                     dashed = true;
+                 }
+-                if (!time.IsCasting) Action = CombatAction.None;
++                if (!time.IsCasting) { Action = CombatAction.None; FormId = null; }
+             }
+             chaseWindow = Math.Max(0, chaseWindow - active);
+             jump = Math.Max(0, jump - active);

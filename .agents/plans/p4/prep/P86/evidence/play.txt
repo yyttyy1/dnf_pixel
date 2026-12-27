@@ -1,0 +1,11 @@
+PASS old J30 room admits formal seats, no mirror
+PASS host exits mid-run: both lobby, no ticket, locks released
+PASS host offline durable request, original local outbox only, guest untouched
+PASS J30 formal/mirror mismatch oldHost=False
+PASS SS host=0 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=0 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+PASS SM host=0 guest pause → leave → next mark seat retained → solo win; no departed award
+PASS J30 formal/mirror mismatch oldHost=True
+PASS MM host=1 J30 lobby + J44 map + short drop + old epoch refused + loss + retry + win + return
+PASS SM host=1 locked guest pending + lost ACK + swapped host rejected + original receipt resumed
+PASS SM host=1 guest pause → leave → next mark seat retained → solo win; no departed award

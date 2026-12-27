@@ -1,0 +1,649 @@
+{
+  "skin": "06B",
+  "npc": "guard",
+  "name": "青棠",
+  "worldFoot": [
+    756,
+    676
+  ],
+  "footEdge": [
+    32,
+    58
+  ],
+  "cell": [
+    64,
+    64
+  ],
+  "frameMs": 120,
+  "repeat": true,
+  "durationMs": 2880,
+  "action": "按鞘巡街",
+  "keys": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20
+  ],
+  "socketUnits": "pixel index; origin top left; round at display",
+  "socketParts": {
+    "grip": "forearm",
+    "support": "sword",
+    "tip": "sword"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "ms": 120,
+      "blenderFrame": 0,
+      "sockets": {
+        "grip": [
+          28.0,
+          43.0
+        ],
+        "support": [
+          17.0,
+          42.0
+        ],
+        "tip": [
+          57.0,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 1,
+      "ms": 120,
+      "blenderFrame": 3,
+      "sockets": {
+        "grip": [
+          28.0,
+          43.0
+        ],
+        "support": [
+          17.0,
+          42.0
+        ],
+        "tip": [
+          57.0,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 2,
+      "ms": 120,
+      "blenderFrame": 6,
+      "sockets": {
+        "grip": [
+          28.0,
+          43.0
+        ],
+        "support": [
+          17.0,
+          42.0
+        ],
+        "tip": [
+          57.0,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 3,
+      "ms": 120,
+      "blenderFrame": 9,
+      "sockets": {
+        "grip": [
+          27.985,
+          43.0
+        ],
+        "support": [
+          17.016,
+          42.0
+        ],
+        "tip": [
+          57.013,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 4,
+      "ms": 120,
+      "blenderFrame": 12,
+      "sockets": {
+        "grip": [
+          26.97,
+          44.001
+        ],
+        "support": [
+          16.008,
+          43.326
+        ],
+        "tip": [
+          55.98,
+          42.139
+        ]
+      },
+      "bounds": [
+        4,
+        4,
+        60,
+        58
+      ]
+    },
+    {
+      "index": 5,
+      "ms": 120,
+      "blenderFrame": 15,
+      "sockets": {
+        "grip": [
+          26.955,
+          45.003
+        ],
+        "support": [
+          16.012,
+          44.651
+        ],
+        "tip": [
+          55.917,
+          42.28
+        ]
+      },
+      "bounds": [
+        4,
+        3,
+        60,
+        58
+      ]
+    },
+    {
+      "index": 6,
+      "ms": 120,
+      "blenderFrame": 18,
+      "sockets": {
+        "grip": [
+          26.955,
+          45.003
+        ],
+        "support": [
+          16.012,
+          44.651
+        ],
+        "tip": [
+          55.917,
+          42.28
+        ]
+      },
+      "bounds": [
+        4,
+        3,
+        60,
+        58
+      ]
+    },
+    {
+      "index": 7,
+      "ms": 120,
+      "blenderFrame": 21,
+      "sockets": {
+        "grip": [
+          26.955,
+          45.003
+        ],
+        "support": [
+          16.012,
+          44.651
+        ],
+        "tip": [
+          55.917,
+          42.28
+        ]
+      },
+      "bounds": [
+        4,
+        3,
+        60,
+        58
+      ]
+    },
+    {
+      "index": 8,
+      "ms": 120,
+      "blenderFrame": 24,
+      "sockets": {
+        "grip": [
+          26.955,
+          45.003
+        ],
+        "support": [
+          16.012,
+          44.651
+        ],
+        "tip": [
+          55.917,
+          42.28
+        ]
+      },
+      "bounds": [
+        4,
+        3,
+        60,
+        58
+      ]
+    },
+    {
+      "index": 9,
+      "ms": 120,
+      "blenderFrame": 27,
+      "sockets": {
+        "grip": [
+          26.97,
+          45.001
+        ],
+        "support": [
+          16.0,
+          44.489
+        ],
+        "tip": [
+          55.949,
+          42.71
+        ]
+      },
+      "bounds": [
+        4,
+        4,
+        60,
+        58
+      ]
+    },
+    {
+      "index": 10,
+      "ms": 120,
+      "blenderFrame": 30,
+      "sockets": {
+        "grip": [
+          27.985,
+          44.0
+        ],
+        "support": [
+          16.991,
+          43.326
+        ],
+        "tip": [
+          56.971,
+          42.14
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 11,
+      "ms": 120,
+      "blenderFrame": 33,
+      "sockets": {
+        "grip": [
+          28.0,
+          43.0
+        ],
+        "support": [
+          16.986,
+          42.163
+        ],
+        "tip": [
+          56.982,
+          41.57
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 12,
+      "ms": 120,
+      "blenderFrame": 36,
+      "sockets": {
+        "grip": [
+          28.011,
+          43.0
+        ],
+        "support": [
+          16.989,
+          42.0
+        ],
+        "tip": [
+          56.988,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 13,
+      "ms": 120,
+      "blenderFrame": 39,
+      "sockets": {
+        "grip": [
+          28.023,
+          43.0
+        ],
+        "support": [
+          16.979,
+          42.0
+        ],
+        "tip": [
+          56.973,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 14,
+      "ms": 120,
+      "blenderFrame": 42,
+      "sockets": {
+        "grip": [
+          29.034,
+          43.0
+        ],
+        "support": [
+          17.97,
+          42.0
+        ],
+        "tip": [
+          57.956,
+          42.0
+        ]
+      },
+      "bounds": [
+        6,
+        4,
+        62,
+        58
+      ]
+    },
+    {
+      "index": 15,
+      "ms": 120,
+      "blenderFrame": 45,
+      "sockets": {
+        "grip": [
+          29.045,
+          43.0
+        ],
+        "support": [
+          17.961,
+          42.0
+        ],
+        "tip": [
+          57.937,
+          42.0
+        ]
+      },
+      "bounds": [
+        6,
+        5,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 16,
+      "ms": 120,
+      "blenderFrame": 48,
+      "sockets": {
+        "grip": [
+          29.045,
+          42.999
+        ],
+        "support": [
+          17.948,
+          42.164
+        ],
+        "tip": [
+          57.919,
+          41.571
+        ]
+      },
+      "bounds": [
+        6,
+        5,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 17,
+      "ms": 120,
+      "blenderFrame": 51,
+      "sockets": {
+        "grip": [
+          29.045,
+          43.999
+        ],
+        "support": [
+          17.937,
+          43.328
+        ],
+        "tip": [
+          57.895,
+          42.142
+        ]
+      },
+      "bounds": [
+        6,
+        5,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 18,
+      "ms": 120,
+      "blenderFrame": 54,
+      "sockets": {
+        "grip": [
+          29.045,
+          43.999
+        ],
+        "support": [
+          17.944,
+          43.218
+        ],
+        "tip": [
+          57.912,
+          42.43
+        ]
+      },
+      "bounds": [
+        6,
+        5,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 19,
+      "ms": 120,
+      "blenderFrame": 57,
+      "sockets": {
+        "grip": [
+          29.034,
+          43.0
+        ],
+        "support": [
+          17.96,
+          42.11
+        ],
+        "tip": [
+          57.945,
+          41.712
+        ]
+      },
+      "bounds": [
+        6,
+        4,
+        62,
+        58
+      ]
+    },
+    {
+      "index": 20,
+      "ms": 120,
+      "blenderFrame": 60,
+      "sockets": {
+        "grip": [
+          28.023,
+          43.0
+        ],
+        "support": [
+          16.979,
+          42.0
+        ],
+        "tip": [
+          56.973,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 21,
+      "ms": 120,
+      "blenderFrame": 63,
+      "sockets": {
+        "grip": [
+          28.011,
+          43.0
+        ],
+        "support": [
+          16.989,
+          42.0
+        ],
+        "tip": [
+          56.988,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 22,
+      "ms": 120,
+      "blenderFrame": 66,
+      "sockets": {
+        "grip": [
+          28.0,
+          43.0
+        ],
+        "support": [
+          17.0,
+          42.0
+        ],
+        "tip": [
+          57.0,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    },
+    {
+      "index": 23,
+      "ms": 120,
+      "blenderFrame": 69,
+      "sockets": {
+        "grip": [
+          28.0,
+          43.0
+        ],
+        "support": [
+          17.0,
+          42.0
+        ],
+        "tip": [
+          57.0,
+          42.0
+        ]
+      },
+      "bounds": [
+        5,
+        4,
+        61,
+        58
+      ]
+    }
+  ],
+  "qa": {
+    "propRange": [
+      2.039,
+      1.14
+    ],
+    "maxSocketRoundError": 0.489,
+    "distinctiveComposites": 18,
+    "supportDrift": 0,
+    "closure": 72,
+    "closureEqualsFirst": true,
+    "firstEqualsApprovedStill": true
+  }
+}

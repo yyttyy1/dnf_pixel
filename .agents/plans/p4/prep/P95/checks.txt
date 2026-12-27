@@ -1,0 +1,31 @@
+Admission: real command catalog, gates 15/30, unlearned, duplicate, empty pet, MP-1, unequipped, jump, miss, CD-1 and exact CD OK
+Arc: MP 52 -> 20 -> 0; 18 ticks; duplicate collider, group receipts 32/21, two owner deaths, same command across ward OK
+Geometry: both facings, clipped endpoints, vertical/diagonal return to moved owner, 1.5x attack, no pursuit refund or interrupt OK
+Wall: 24 + 144 ticks, 18 damage, front projectile once, depth and distance edge, high/charge/boss/rear pass, no precision or MP OK
+Cleanup: 9 reasons x windup/live, 35/36 renewal, same pet, return at age 137 only, no autonomous damage OK
+Host/replay: 165 ticks x 4; same IDs after buffer clear and repeated read-only HUD queries; no second press expires at tick 140
+PASS 159
+original: P96 constants, level/role/MP/partner gates; one charge 36, CD 2304 at 0.8, 35/36 and 17/18 OK
+Geometry: 48/480, caps, duplicate collider, 42/43 and 16/17, moving targets, reverse and diagonal, two deaths OK
+Lifecycle: 9 cancellations x 2 phases (recall on exact echo tick), pause/restore, 359/360, CD 2879/2880 OK
+Priority: jump/blink/renewal/F-G-H, perfect defense, 1.5x attack + rally, no gear proc or interruption, P99 mask 7 OK
+C1-01 Lv49 MP 390->390 phase idle, scale 12, HP 5000
+C1-01 Lv50 MP 399->363 phase echo, scale 12.2, HP 4219.1997
+P98 real C1-01 Lv49/50 + P99 mask 7, chapter damage and effective cost OK
+120-tick replay twice, clear + P97 live sampling; PASS 299
+light: P96 constants, level/role/MP/partner gates; one charge 16, CD 2304 at 0.8, 35/36 and 17/18 OK
+Geometry: 48/480, caps, duplicate collider, 42/43 and 16/17, moving targets, reverse and diagonal, two deaths OK
+Lifecycle: 9 cancellations x 2 phases (recall on exact echo tick), pause/restore, 359/360, CD 2879/2880 OK
+Priority: jump/blink/renewal/F-G-H, perfect defense, 1.5x attack + rally, no gear proc or interruption, P99 mask 7 OK
+C1-01 Lv49 MP 414->414 phase idle, scale 12, HP 5000
+C1-01 Lv50 MP 423->407 phase echo, scale 12.2, HP 4219.1997
+P98 real C1-01 Lv49/50 + P99 mask 7, chapter damage and effective cost OK
+120-tick replay twice, clear + P97 live sampling; PASS 299
+cd: P96 constants, level/role/MP/partner gates; one charge 0, CD 2304 at 0.8, 35/36 and 17/18 OK
+Geometry: 48/480, caps, duplicate collider, 42/43 and 16/17, moving targets, reverse and diagonal, two deaths OK
+Lifecycle: 9 cancellations x 2 phases (recall on exact echo tick), pause/restore, 359/360, CD 2879/2880 OK
+Priority: jump/blink/renewal/F-G-H, perfect defense, 1.5x attack + rally, no gear proc or interruption, P99 mask 7 OK
+C1-01 Lv49 MP 422->422 phase idle, scale 12, HP 5000
+C1-01 Lv50 MP 431->431 phase echo, scale 12.2, HP 4219.1997
+P98 real C1-01 Lv49/50 + P99 mask 7, chapter damage and effective cost OK
+120-tick replay twice, clear + P97 live sampling; PASS 297

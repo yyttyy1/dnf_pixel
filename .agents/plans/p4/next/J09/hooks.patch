@@ -1,0 +1,353 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -112,6 +112,7 @@
+                     }));
+                     continue;
+                 }
++                if (next.Action == ChapterAction.Resolve) { OfferRumorLead(next); continue; }
+                 string verb = next.Action == ChapterAction.Fight ? "出发" : next.Action == ChapterAction.Deliver ?
+                     "交付" : next.Action == ChapterAction.Choose ? "选路" : "调查";
+                 string hint = next.Action == ChapterAction.Deliver ? Nodes.Single(x => x.NodeId == next.NodeId).VisibleReturn : Hint(next.NodeId);
+@@ -306,6 +307,7 @@
+             string label = way == "clock" ? " · 钟楼旧门" : way == "bridge" ? " · 哨塔侧路" : "";
+             string hint = backtrack ? "勘察已领经验，本次只发首胜物品" : way == "clock" ?
+                 "守门人预警或出招时按交互键敲钟，每场一次" : Hint(node);
++            if (node == "C1-04" && !Rumors.Chapter(1).Done) MarkSiteOffer("cracked_wall");
+             if (node == "C1-01")
+             {
+                 trailOffer = Options.Count;
+@@ -588,7 +590,7 @@
+                         else if (Offered(id) && progress.Side.Any(step => step.NodeId == id))
+                         {
+                             bool pastBoss = nodes.Any(n => n.EncounterKind == "boss" && progress.Changes.ContainsKey(n.NodeId));
+-                            chapter.Side = "支线 · " + node.Name + (pastBoss ? "    可补做" : "    可调查");
++                            chapter.Side = node.Name + (pastBoss ? " · 可补做  " : " · 可调查  ") + Rumors.Chapter(i + 1).Directions;
+                         }
+                         continue;
+                     }
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -59,6 +59,7 @@
+             ActiveSite = null;
+             SiteTab = dialogIndex = 0;
+             dialog.Clear();
++            inspectingRumor = false;
+         }
+ 
+         internal void CloseSite()
+@@ -68,7 +69,9 @@
+ 
+         internal string SitePrompt(string id)
+         {
+-            if (!Walking || id == null) return "";
++            if (!Walking || id == null || !LandmarkVisible(id)) return "";
++            int chapter = SiteChapter(id);
++            if (chapter != 0) return LandmarkPrompt(chapter);
+             var row = TownWorld.Interactables.FirstOrDefault(r => r.id == id);
+             if (row == null || (id == "cracked_wall" && TownVisualState.ClueHidden)) return "";
+             if (row.kind == "repair" && P.world.landmarkChoice != "unselected")
+@@ -83,7 +86,17 @@
+ 
+         internal bool OpenSite(string id)
+         {
+-            if (!Walking || id == null) return false;
++            if (!Walking || id == null || !LandmarkVisible(id)) return false;
++            int chapter = SiteChapter(id);
++            if (id == TrackedSite) StopTracking();
++            if (chapter > 1)
++            {
++                Refresh();
++                ActiveSite = id;
++                Sound("UiConfirm");
++                InspectLandmark(chapter);
++                return true;
++            }
+             var row = TownWorld.Interactables.FirstOrDefault(r => r.id == id);
+             if (row == null || (id == "cracked_wall" && TownVisualState.ClueHidden)) return false;
+             Refresh(); // rebuild Offers from the current profile, including OfferFirstChapter
+@@ -131,7 +144,7 @@
+                 case "cracked_wall":
+                     Message = row.successText;
+                     dialog.Add(("返回街上", row.description, -1, 0));
+-                    if (CanRevisitTower)
++                    if (Rumors.Chapter(1).Available)
+                         foreach (var offer in siteOffers)
+                             if (offer.site == id) AddSiteOption(offer.index);
+                     break;
+@@ -160,6 +173,7 @@
+                 Confirm(); // entering repair review replaces the menu and sets ActiveSite again
+                 return;
+             }
++            if (RumorPanel > 1) { RespondAtLandmark(RumorPanel, index); return; }
+             var item = dialog[index];
+             if (item.tab != 0) { SiteTab = item.tab; return; }
+             bool rest = ActiveSite == "inn" && index == 1;
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -16,7 +16,15 @@
+         internal TownVisualState Visual { get; private set; }
+         internal bool Running;
+         internal int Look;
+-        internal string Near => Nav.Nearby(Visual.ClueHidden);
++        internal string Near
++        {
++            get
++            {
++                var site = Nav.Nearby(Visual.ClueHidden);
++                return site != null && game.LandmarkVisible(site) ? site : null;
++            }
++        }
++        internal TownRumors Rumors => game.Rumors;
+         int shortcut;
+         bool room;
+         internal int Panel => shortcut != 0 ? shortcut : game.SiteTab;
+@@ -35,7 +43,7 @@
+             if (room && !away) { Nav.Reset(); Motion.Reset(1); }
+             if (!room && away) Motion.Reset(1);
+             room = away;
+-            if (room) shortcut = 0;
++            if (room) { shortcut = 0; game.StopTracking(); }
+             else Visual = game.TownVisualState;
+             Nav.Move(0, 0, Visual.BridgeOpen, !input.CanWalk || shortcut != 0);
+         }
+--- a/Assets/Campaign/Runtime/Adventure/TownWalkV02.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownWalkV02.cs
+@@ -10,11 +10,12 @@
+         readonly byte[] broken, repaired;
+         bool frozen;
+ 
+-        // nav-v02/nav.json in interaction order. These are centers, not walkable approach points.
+-        static readonly (string id, int x, int y)[] Sites = {
+-            ("dojo", 408, 207), ("notice_board", 635, 351), ("workshop", 850, 195),
+-            ("storage", 1052, 213), ("inn", 1100, 586), ("gate", 720, 764),
+-            ("bridge", 228, 466), ("clock", 1304, 303), ("cracked_wall", 1385, 567)
++        // nav-v02 centers plus the three optional street landmarks. Interaction radius is 40 px.
++        internal static readonly (string id, string name, int x, int y)[] Sites = {
++            ("dojo", "道场", 408, 207), ("notice_board", "公告栏", 635, 351), ("workshop", "工坊", 850, 195),
++            ("storage", "仓库", 1052, 213), ("inn", "旅馆", 1100, 586), ("gate", "南门", 720, 764),
++            ("bridge", "断桥", 228, 466), ("clock", "钟楼", 1304, 303), ("cracked_wall", "裂墙", 1385, 567),
++            ("shift_board", "班次牌", 724, 168), ("ferry_pier", "西河渡口", 203, 584), ("star_well", "星井", 552, 539)
+         };
+ 
+         internal double X { get; private set; }
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -86,9 +86,10 @@
+             int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+             foreach(var site in mapSites)
+             {
+-                if (site.id == "cracked_wall" && world.Visual.ClueHidden) continue;
++                if (!game.LandmarkVisible(site.id)) continue;
+                 int x=160+(int)Math.Round(site.x*.625), y=90+(int)Math.Round(site.y*.625);
+                 int labelY=Math.Abs(px-x)<76 && Math.Abs(py-y+26)<23 ? y+10 : y-46;
++                if (site.id == "shift_board") labelY = y - 85;
+                 Panel(x-58,labelY,116,38);
+                 Label(x-47,labelY,112,site.name,small,38);
+                 TrialLine(x-4,y-4,9,9,Gold);
+@@ -97,17 +98,7 @@
+             TrialLine(px-7,py-7,15,15,Jade);
+             Label(166,646,935,"青色方块是你的位置。靠近金色地标后按 "+Key(Interact)+" 互动，南门可选择出战路线。",body);
+         }
+-        static readonly (string id,string name,int x,int y)[] mapSites = {
+-            ("dojo","道场",408,207),
+-            ("notice_board","公告栏",635,351),
+-            ("workshop","工坊",850,195),
+-            ("storage","仓库",1052,213),
+-            ("inn","旅馆",1100,586),
+-            ("gate","南门",720,764),
+-            ("bridge","断桥",228,466),
+-            ("clock","钟楼",1304,303),
+-            ("cracked_wall","裂墙",1385,567),
+-        };
++        static readonly (string id,string name,int x,int y)[] mapSites = TownWalkV02.Sites;
+         string SiteName(string id) => id == "gate" ? "南门   /   选择下一步" : mapSites.FirstOrDefault(s=>s.id==id).name ?? "路线";
+         void Shortcut(int id) { world.Shortcut(id); SyncPanel(); }
+         void TouchSite()
+@@ -133,10 +124,21 @@
+                 if(Button(1159,25,92,"设置")) { OpenPreferences(); return; }
+                 // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+                 int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
+-                if (game.GateLead) DrawGateLead();
++                bool trackingRumor = game.TrackedSite != null;
++                if (game.GateLead || trackingRumor) DrawGateLead();
+                 Panel(18,y,1244,84);
+-                Label(40,y+3,692,game.GateLead ? "去山道入口   /   南门路牌" : game.Objective,body,36);
+-                Label(40,y+37,702,GateAdvice(),small,44);
++                if (trackingRumor)
++                {
++                    var r = game.Rumors.Chapter(game.TrackedChapter);
++                    Label(40,y+3,497,"引路 · " + r.Name,body,36);
++                    Label(40,y+37,520,r.Directions,small,44);
++                    if (Button(571,y+17,148,"停止引路")) { game.StopTracking(); return; }
++                }
++                else
++                {
++                    Label(40,y+3,692,game.GateLead ? "去山道入口   /   南门路牌" : game.Objective,body,36);
++                    Label(40,y+37,702,GateAdvice(),small,44);
++                }
+                 if (near != null)
+                 {
+                     if (Button(746,y+17,498,Key(Interact)+"   "+game.SitePrompt(near),true)) TouchSite();
+@@ -174,11 +176,15 @@
+                 }
+                 if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+                 Panel(841,126,386,474);
+-                Label(879,151,309,"随身菜单",title);
+-                if (Button(879,224,309,"冒险手记")) { Shortcut(4); return; }
+-                if (Button(879,286,309,"技能  ·  装配")) { Shortcut(3); return; }
+-                if (Button(879,348,309,"装备  ·  预设")) { Shortcut(1); return; }
+-                if (Button(879,410,309,"制作  ·  升阶")) { Shortcut(2); return; }
++                if (game.RumorPanel > 1) DrawRumorPanel();
++                else
++                {
++                    Label(879,151,309,"随身菜单",title);
++                    if (Button(879,224,309,"冒险手记")) { Shortcut(4); return; }
++                    if (Button(879,286,309,"技能  ·  装配")) { Shortcut(3); return; }
++                    if (Button(879,348,309,"装备  ·  预设")) { Shortcut(1); return; }
++                    if (Button(879,410,309,"制作  ·  升阶")) { Shortcut(2); return; }
++                }
+                 if (Button(879,514,309,"返回街上")) { world.Close(); SyncPanel(); return; }
+             }
+             else
+--- a/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
++++ b/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
+@@ -18,11 +18,11 @@
+         void DrawGateLead()
+         {
+             if (Event.current.type != EventType.Repaint) return;
+-            var gate = Array.Find(mapSites, p => p.id == "gate");
++            var gate = Array.Find(mapSites, p => p.id == (game.TrackedSite ?? "gate"));
+             var lens = world.Nav.Lens;
+             int tx = (gate.x - lens.X)*2, ty = (gate.y - lens.Y)*2;
+             // Share GuideHud's mask, search and last result. A marker is never a move command.
+-            if (world.Near != "gate")
++            if (world.Near != gate.id)
+             {
+                 if (guideDestination != gate.id || guideBridge != world.Visual.BridgeOpen || Now >= j01NextPath)
+                 {
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -69,8 +69,8 @@
+             for (int i = 0; i < mapSites.Length; ++i)
+             {
+                 var site = mapSites[i];
+-                if (site.id == "cracked_wall" && world.Visual.ClueHidden) continue;
+-                if (GuideButton(14+(i%3)*151, 320+(i/3)*41, 145, site.name, id == site.id, 36))
++                if (!game.LandmarkVisible(site.id)) continue;
++                if (GuideButton(14+(i%4)*113, 320+(i/4)*41, 109, site.name, id == site.id, 36))
+                     id = guideSite = site.id;
+             }
+             var target = Array.Find(mapSites, s => s.id == id);
+@@ -108,6 +108,7 @@
+         string GuidePick(string id)
+         {
+             if (id == "bridge" || id == "clock") return "确认修复前仍能返回。";
++            if (id == "shift_board" || id == "ferry_pier" || id == "star_well") return "按线索调查。";
+             if (id == "gate") return $"选第 {guideOption / Campaign.TownRows + 1} 页第 {guideOption % Campaign.TownRows + 1} 项。";
+             return "选择上方同名选项，或到南门选路线。";
+         }
+@@ -116,6 +117,9 @@
+         {
+             switch (id)
+             {
++                case "shift_board": return "沿轨找回铜牌。补齐班表后能查看轨铜的来源。";
++                case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
++                case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+                 case "dojo": return "装配已学的章节技能。抵达逆潮闸心前，若已学旋风和精挡反击，可查看舟册练习。";
+                 case "notice_board": return "回报委托、领取经验，也可翻阅冒险手记。若只打开了手记，先到南门查看下一程。";
+                 case "workshop": return "用图纸和材料打造装备，点材料查首通来源。升阶会提升选中的原件。";
+@@ -126,7 +130,7 @@
+                     if (game.P.world.landmarkChoice != "unselected") return game.P.world.landmarkChoice == id ?
+                         "此处已修好。跳过的关卡可从南门补打，领取首胜物品。" : "本次旅程已修复另一处地标，不能再改选。";
+                     return "首章出现修复委托时可选一处。" + (id == "bridge" ? "断桥通往哨塔侧路。" : "修好钟楼，守门人预警或出招时可敲钟一次。");
+-                default: return game.CanRevisitTower ? "旧塔还能回访。引发怒的守门人撞上边墙，别让它只撞到悬铃。" : "裂墙透着微光，击败守门人后再回来看看。";
++                default: return game.Rumors.Chapter(1).Available ? "裂墙通向旧塔。引发怒的守门人撞上边墙，别让它只撞到悬铃。" : "裂墙透着微光，听过守门人简报后再回来看看。";
+             }
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStories.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStories.cs
+@@ -59,24 +59,24 @@
+                     if (Paid("c2_h01_shift")) return new ResidentThread(ResidentStage.Home, "第七班 · 铜牌",
+                         "空着的那格挂上了新铜牌。今后夜班收工，我给他们留一炉热炭。", "铜牌背面刻了什么？", "七个人的名字。正面写的是班次，背面才是咱们要记住的。");
+                     if (Paid("c2_q04_bell")) return new ResidentThread(available ? ResidentStage.Open : ResidentStage.Rumor, "缺了一格的班表",
+-                        available ? "第七盏灯还暗着。南门有去「第七班」的路，找回夜班的消息再来。" : "提升井复鸣了，班次牌上却缺了一格。", "数错了么？", "七下铃，六盏灯。我敲了半辈子铁，不会数错拍子。");
++                        available ? "第七盏灯还暗着。沿工坊西边的小段铜轨，看看班次牌底下。" : "提升井复鸣了，班次牌上却缺了一格。", "数错了么？", "七下铃，六盏灯。我敲了半辈子铁，不会数错拍子。");
+                     return new ResidentThread(ResidentStage.Waiting, "铁匠的节拍", "严砧停了锤，侧耳听远处的动静。", "等什么呢？", "等一声收工铃。井里的人都出来了，我这边才好落锁。");
+                 case 1:
+                     if (Paid("c3_h01_ferry")) return new ResidentThread(ResidentStage.Home, "迟归渡口 · 终曲",
+                         "夜航灯亮起时，船头有人用桨敲出了我缺的那一拍。", "唱给我听吧", "一桨来，一桨往，水上长灯影，岸上小儿郎。猜猜最后一拍？是靠岸的响。");
+                     if (Paid("c3_q04_record")) return new ResidentThread(available ? ResidentStage.Open : ResidentStage.Rumor, "无灯的船号",
+-                        available ? "渡口重新开了。去南门找「迟归渡口」，听到桨声后回来和我对一拍。" : "潮盘归位，舟册上多了一条无灯船号。得先等水路重开。", "你认得那条船？", "小时候我拿第一支曲子换过它的船票。船家说，夜里听歌就不怕了。");
++                        available ? "渡口重新开了。桥南的缆绳露出来了，去西河渡口找找。" : "潮盘归位，舟册上多了一条无灯船号。得先等水路重开。", "你认得那条船？", "小时候我拿第一支曲子换过它的船票。船家说，夜里听歌就不怕了。");
+                     return new ResidentThread(ResidentStage.Waiting, "渡船小调", "栖笛给琴拧紧了最后一根弦。", "这是什么调？", "渡船上学的。曲子唱完才许靠岸，所以我每次都多唱一遍。");
+                 case 2:
+                     if (rescued || Paid("c1_h01_lamplighter")) return new ResidentThread(ResidentStage.Home, "一篮灯火 · 团圆",
+                         "点灯人回来了！你看，连我这小摊上的梨都映着一街的灯。", "他的那份还在吗？", "早吃光了。果核他拿去种了，说往后要让每盏灯旁都长一棵梨树。");
+-                    if (available) return new ResidentThread(ResidentStage.Open, "旧塔微光", "镇口亮了，深巷里却还是黑的。从南门回访旧塔，留心墙缝里的微光。", "石墙怎么开？", "我哪推得动石墙？倒是守门人发起怒来，一头能撞裂半座山。");
++                    if (available) return new ResidentThread(ResidentStage.Open, "旧塔微光", "深巷里还是黑的。从东街裂墙去旧塔，留心墙缝里的微光。", "石墙怎么开？", "我哪推得动石墙？倒是守门人发起怒来，一头能撞裂半座山。");
+                     return new ResidentThread(ResidentStage.Waiting, "留着的梨", "篮底垫着一块手帕，上面放着一颗金黄的梨。", "这颗也卖吗？", "这颗留给点灯人。他走街串巷，总是最后一个回家。");
+                 case 3:
+                     if (Paid("c4_h01_star")) return new ResidentThread(ResidentStage.Home, "无名星位 · 倒影",
+                         "井面拼出了完整的星图。我拿灯去照，井里的我也举起了灯。", "那颗星叫什么？", "先不取名。给每个晚归的人，都留一个可以写下名字的地方。");
+                     if (Paid("c4_q04_map")) return new ResidentThread(available ? ResidentStage.Open : ResidentStage.Rumor, "星图上的暗点",
+-                        available ? "连镜回廊还藏着一道倒影。南门可查「无名星位」，再来告诉我看见了什么。" : "门上三道刻痕，星图却少了一点。", "会藏在哪里？", "有些星只在倒影里出现。试试把目光从天上挪下来。");
++                        available ? "试着去南街果摊西边的井里找找，星光会落在倒影上。" : "门上三道刻痕，星图却少了一点。", "会藏在哪里？", "有些星只在倒影里出现。试试把目光从天上挪下来。");
+                     return new ResidentThread(ResidentStage.Waiting, "井底观星", "璃灯在杖尖系了一只小水桶。", "要打水吗？", "要打一桶星。水面一晃，它们就全跑了。");
+                 case 4:
+                     if (route == "bridge") return new ResidentThread(ResidentStage.Home, "镇志 · 桥已通",
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
+@@ -94,7 +94,7 @@
+ 
+         bool ResidentOffered(int i)
+         {
+-            if (i == 2) return game.CanRevisitTower;
++            if (i == 2) return game.Rumors.Chapter(1).Available;
+             string prefix = i switch { 0 => "C2-H1 ", 1 => "C3-H1 ", 3 => "C4-H1 ", 4 => "捷径 · 修复", _ => null };
+             if (prefix == null) return false;
+             foreach (var option in game.Options)
+@@ -134,7 +134,8 @@
+                 game.Sound("UiConfirm");
+             }
+             if (Button(636, 328, 232, "拜访下一位")) VisitResident((index + 1) % residentThreads.Length);
+-            Label(266, 389, 608, "镇里可点击居民交谈。完成沿途事件后，回来听听新消息。", small, 37);
++            if (!ResidentLandmark(index))
++                Label(266, 389, 608, "镇里可点击居民交谈。完成沿途事件后，回来听听新消息。", small, 37);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -3,7 +3,7 @@
+ 
+ namespace DnfPixel.Adventure
+ {
+-    internal sealed class TownCanvas : IDisposable
++    internal sealed partial class TownCanvas : IDisposable
+     {
+         static readonly string[] Layers = {"base", "bridge_open", "clock_stopped", "clock_ringing", "lamp_gate_on", "lamps_all_on", "inn_open", "lamplighter_rescued"};
+         readonly Texture2D[] maps = new Texture2D[8];
+@@ -102,6 +102,7 @@
+             if (s.AllLit) Paint(5);
+             if (s.InnOpen) Paint(6);
+             if (s.LamplighterRescued) Paint(7);
++            DrawLandmarks(world.Rumors, -2*f.X, -2*f.Y, 2);
+             ResidentStreet.Draw(world, false);
+             DrawWalker(world, 2*f.FootX, 2*f.FootY);
+             ResidentStreet.Draw(world, true);
+@@ -132,12 +133,14 @@
+             if(s.AllLit) Paint(5);
+             if(s.InnOpen) Paint(6);
+             if(s.LamplighterRescued) Paint(7);
++            DrawLandmarks(world.Rumors, 160, 90, .625f);
+             GUI.color=new Color32(22,29,42,91);
+             GUI.DrawTexture(r,Texture2D.whiteTexture);
+             GUI.color=Color.white;
+         }
+         public void Dispose()
+         {
++            foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in maps) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in atlas) if(image) UnityEngine.Object.Destroy(image);
+         }

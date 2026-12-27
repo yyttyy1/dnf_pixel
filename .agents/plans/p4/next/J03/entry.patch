@@ -1,0 +1,55 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -283,5 +283,5 @@
+             string titleText = game.Pending ? "结算待重试" : game.Defeated ? "挑战失败" : game.InTrial ? "战胜抹平者" : "战斗胜利";
+             Label(335,192,597,titleText,title);
+-            Label(335,245,600,game.Defeated ? "重试会恢复本场生命、蓝量及冷却。" : game.Message, body,95);
++            if (!FirstForgeReceipt()) Label(335,245,600,game.Defeated ? "重试会恢复本场生命、蓝量及冷却。" : game.Message, body,95);
+             if (game.Defeated && Button(336,376,269,Key(Retry)+"   重试",true)) { game.Retry(); controls.Flush(); DrawStage(); return; }
+             var verb = game.Pending ? "重试结算" : game.InTrial && game.Cleared ? "记录通关并回镇" : "回镇";
+@@ -742,4 +742,5 @@
+             {
+                 if (page == -2 && craft?.Request != null) game.Message = "档案有变，请重新选择。";
++                trailCraftOpen = false;
+                 CraftOpen(0);
+                 page = -2;
+@@ -748,4 +749,5 @@
+             if (craft.Request != null) { CraftReview(); return; }
+             if (craft.Picking) { CraftTargets(); return; }
++            if (DrawTrail(true)) return;
+             if (Button(72,138,94,"返回")) { tab = page = 0; craft = null; return; }
+             int split = config.recipes.Length;
+@@ -773,6 +775,7 @@
+             if (first+6 < count && Button(276,537,100,"下一页")) { CraftOpen(offset+first+6); return; }
+ 
+-            Label(412,138,590,craft.Name,title);
+-            Label(1010,138,198,$"背包 {game.P.inventory.Count}/{game.P.inventoryCapacity}",small);
++            Label(412,138,380,craft.Name,title);
++            Label(802,138,208,$"背包 {game.P.inventory.Count}/{game.P.inventoryCapacity}",small);
++            if (Button(1010,134,188,"留料与来源")) { TrailOpen(true); return; }
+             Label(412,181,794,craft.Requirement,small);
+             for (int i = 0; i < craft.Costs.Length; ++i)
+--- a/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
+@@ -96,4 +96,5 @@
+             if (forgeBook == null || game.P != forgeBook.Profile) ForgeReload();
+             ForgeFill(area,new Color32(24,28,44,255));
++            if (forgeTicket == null && DrawTrail(false)) return;
+             var preset = forgeBook.Preset;
+             ForgeLabel(new Rect(9,4,216,34),$"{preset.name}   ·   Lv.{game.P.level}",17,Gold);
+@@ -191,5 +192,6 @@
+             int top = recipe == null && step == null ? 263 : 301;
+             foreach (string line in sources) { ForgeLabel(new Rect(355,top,540,25),line,15,Ivory); top += 25; }
+-            ForgeLabel(new Rect(355,411,534,33),forgeNote ?? $"背包 {game.P.inventory.Count}/{game.P.inventoryCapacity}   ·   点击材料查来源，选中装备查增减。",
++            if (ForgeButton(new Rect(731,410,160,34),"留料与来源")) { TrailOpen(false); return; }
++            ForgeLabel(new Rect(355,411,373,33),forgeNote ?? $"背包 {game.P.inventory.Count}/{game.P.inventoryCapacity}   ·   点材料查来源。",
+                 16,forgeNote == null ? ForgeMuted : forgeFailed ? ForgeRose : Jade);
+         }
+--- a/Assets/Campaign/Runtime/Features/forge/ForgeBook.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgeBook.cs
+@@ -103,4 +103,5 @@
+             var recipe = row.Recipe;
+             if (step == null && recipe == null) return "没有制作配方";
++            if ((step?.materialCosts ?? recipe.materialCosts).Any(c => c.itemId == ForgeTrail.Cord)) return "桥钟专用材料";
+             if (step != null && (selected == null || selected.itemId != step.item || selected.rank != step.fromRank))
+                 return "装备阶数已变";

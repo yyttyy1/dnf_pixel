@@ -1,0 +1,248 @@
+        void Record(string key)
+        {
+            bool quay=world.AtQuay;
+            string available=game.Pending ? "settle" : game.Running ? "battle" : world.DoorResult ? "repeat|leave|home" :
+                world.Prompt>=0 ? "confirm|cancel" : game.ActiveSite ?? (visitPage!=VisitPage.Closed ? visitPage.ToString() :
+                (quay ? "pause|move" : "roster|guide|residents") + (world.Near==null?"":"|"+world.Near));
+            string row=$"{key},{P.classId},{world.MapId},{world.Quay?.X??world.Nav.X},{world.Quay?.Y??world.Nav.Y},{world.Quay?.Heading??(world.Motion.Frame.Face<0?"west":"east")},{world.Near},{available},{P.level},{P.world.landmarkChoice},{P.gold},{P.claimedRewards.Count},{P.echo.Wins},{P.echo.Pieces},{game.Ended},{game.Rumors.Count},{world.Decorations.Table}";
+            if(!File.Exists("events.csv")) File.WriteAllText("events.csv","case,class,map,x,y,heading,near,actions,level,choice,gold,claims,echoWins,echoPieces,ended,rumors,table\n");
+            File.AppendAllText("events.csv",row+"\n");
+        }
+        void Frame(InputKey down=InputKey.None,InputKey held=InputKey.None,int ms=17)
+        {
+            UnityKeyboardAdapter.Down=down; UnityKeyboardAdapter.Held=held;
+            if (!TickHomecoming() && !TickAtlas() && !PreferencesFrame()) world.Frame(ms,false);
+            world.Sync();
+            UnityKeyboardAdapter.Down=UnityKeyboardAdapter.Held=InputKey.None;
+        }
+        void Host()
+        {
+            Load(); release=false; atlas=AtlasPage.Closed; tab=0;
+            canvas?.Dispose(); canvas=new TownCanvas(); AttachTravel();
+            world.Animate=false;
+        }
+        void Walk(int x,int y)
+        {
+            var guide=new GuidePath(); bool bridge=world.Visual.BridgeOpen;
+            Must(guide.Find(TownCanvas.Bytes(bridge?"repaired":"broken"),world.Nav.X,world.Nav.Y,x,y),$"unreachable {x}/{y}");
+            foreach(int pt in guide.Points.Skip(1))
+                if (!world.Nav.Move(pt%1536-world.Nav.X,pt/1536-world.Nav.Y,bridge,false)) throw new Exception("route stalled");
+        }
+        void RouteSites(string route)
+        {
+            path=Path.GetFullPath(route+".json"); Host(); Qualify(false);
+            var service=new WorldService(game.Service);
+            Must(game.Service.TryCommitAtomic(p=>{ p.materials.Add(new MaterialStack {itemId=WorldService.KeyMaterial,quantity=1}); return null; },out var issue),issue);
+            if(route!="unselected")
+            {
+                using(Lock()) Must(!service.Repair(route,"failed").Ok && P.world.landmarkChoice=="unselected" && service.MaterialCount(WorldService.KeyMaterial)==1,"repair rollback");
+                Must(service.Repair(route,"paid").Ok && service.MaterialCount(WorldService.KeyMaterial)==0,"repair once");
+                Must(!service.Repair(route=="clock"?"bridge":"clock","twice").Ok,"exclusive repair");
+            }
+            Host();
+            Must(world.Visual.BridgeOpen==(route=="bridge") && world.Visual.ClockRinging==(route=="clock"),"repair projection");
+            var before=File.ReadAllBytes(path);
+            foreach(var site in TownWalkV02.Sites)
+            {
+                Walk(site.x,site.y);
+                Must(world.Near==site.id && game.SitePrompt(site.id).Length>0,"reach "+site.id);
+                Record("near-"+site.id); Frame(InputKey.Z);
+                Must(game.ActiveSite==site.id && !game.Walking,"open "+site.id);
+                if(site.id=="workshop")
+                {
+                    var trail=new ForgeTrail(game.Service,new ForgeBook(game.Service));
+                    var goal=ForgeRoute.ForMaterial(trail,"rail_copper");
+                    Must(world.Panel==2 && goal!=null && trail.Sources("rail_copper").Any(s=>s.Node.StartsWith("C2-") && s.Fixed>0),"forge and copper sources");
+                }
+                Frame(InputKey.F2); Must(atlas==AtlasPage.Closed,"stay at site");
+                world.Close(); world.Sync();
+            }
+            Walk(846,602); Must(world.Near=="south_ring","13th target"); Record("near-south_ring");
+            Key(InputKey.Z); Key(InputKey.Z); Must(world.AtQuay,"ring"); Enter(5);
+            Must(!world.AtQuay && world.Nav.X==782 && world.Nav.Y==602 && File.ReadAllBytes(path).SequenceEqual(before),"no travel cost");
+            Walk(850,195); Must(world.Near=="workshop","return to workshop");
+        }
+        void AssertBlocked(string label)
+        {
+            Frame(InputKey.F2); Frame(InputKey.F3);
+            SetAtlas(AtlasPage.Roster); SetAtlas(AtlasPage.Lobby);
+            Must(atlas==AtlasPage.Closed,"no cross-map atlas "+label);
+        }
+        void Hotkeys()
+        {
+            Host(); Must(AtlasShortcutHint().Contains("F3"),"sword lobby hint");
+            Frame(InputKey.F2); Frame(); Must(atlas==AtlasPage.Roster,"street roster");
+            rosterForm=RosterForm.Create; rosterDraft="草稿"; rosterFocusField=rosterConfirm=true;
+            Frame(InputKey.Escape); Must(atlas==AtlasPage.Roster && rosterForm==RosterForm.Browse && rosterDraft=="" && !rosterConfirm && !rosterFocusField,"cancel only form");
+            Frame(); Frame(InputKey.Escape); Frame(); Frame(InputKey.F3);
+            Must(atlas==AtlasPage.Lobby,"street lobby"); SetAtlas(AtlasPage.Closed); Frame();
+            Must(keys.Assign(InputActionId.Interact,InputKey.F2).Changed && keys.Assign(InputActionId.QuickSave,InputKey.F3).Changed,"rebind");
+            Must(AtlasShortcutHint().Contains("F6") && AtlasShortcutHint().Contains("F7"),"shortcut fallback");
+            Frame(InputKey.F6); Must(atlas==AtlasPage.Roster,"roster F6"); SetAtlas(AtlasPage.Closed); Frame();
+            Frame(InputKey.F7); Must(atlas==AtlasPage.Lobby,"lobby F7"); SetAtlas(AtlasPage.Closed); Frame();
+            Street(); Frame(InputKey.Z); Must(!world.TravelOpen,"old key inert");
+            Frame(InputKey.F2,InputKey.F2); Must(world.Prompt==6,"rebound prompt");
+            focused=false; Fence(); Frame(InputKey.F2,InputKey.F2);
+            focused=true; Fence(); for(int n=0;n<6;n++) Frame(InputKey.F2,InputKey.F2);
+            Must(world.Prompt==6 && !world.AtQuay,"focus loss hold"); Frame(); Frame();
+            Frame(InputKey.F6); Frame(InputKey.F7); Must(atlas==AtlasPage.Closed && world.Prompt==6,"shortcut prompt");
+            keys.RestoreDefaults(); world.Decide(false); Frame(); Frame();
+            Frame(InputKey.Z); Frame(); AssertBlocked("prompt"); Frame(InputKey.Z); Frame();
+            Must(world.AtQuay,"entered after releasing rebound key"); AssertBlocked("quay");
+            Enter(5); Frame(); Frame(); Frame(InputKey.F2); Must(atlas==AtlasPage.Roster,"west restored roster");
+            SetAtlas(AtlasPage.Closed); Frame(); Frame(InputKey.F3); Must(atlas==AtlasPage.Lobby,"west restored lobby");
+            SetAtlas(AtlasPage.Closed);
+            Console.WriteLine("PASS street F2/F3, Esc draft, rebind fallback F6/F7, held and focus fences, prompt/quay blocked, return restored");
+        }
+        void Seats()
+        {
+            string dir=Directory.CreateDirectory("slots").FullName;
+            var roster=new CharacterRoster(dir); string original=roster.Selected;
+            path=roster.SavePath(original); Host(); Qualify(false); Host();
+            var old=ProfileCodec.Encode(P).Replace("\"classId\":\"swordsman\",","").Replace("\"level\":50,\"experience\":0,","\"level\":90,\"experience\":0,");
+            Must(old.Contains("\"level\":90"),"v5 fixture");
+            var bytes=System.Text.Encoding.UTF8.GetBytes(SaveEnvelope.Create(old,5)); File.WriteAllBytes(path,bytes);
+            Host(); Must(P.level==50 && world.SouthRingOpen && P.classId=="swordsman","migrated old slot");
+            Crossing(); Enter(5); Must(game.Service.SaveNow(out _) && File.ReadAllBytes(path+".v5.original").SequenceEqual(bytes),"v5 archive");
+            var saved=File.ReadAllBytes(path);
+            roster.CreateCampaign("月梢","summoner",config); string staff=roster.Selected;
+            path=roster.SavePath(staff); Host();
+            Must(world.SummonMotion!=null && !world.SouthRingOpen && world.Decorations.Ring==TownDecor.Stone && world.Near=="gate","clean staff");
+            Record("summoner-seat"); Frame(InputKey.F2); Frame(); captions.Clear(); DrawAtlas();
+            Must(atlas==AtlasPage.Roster && captions.Contains("居民") && captions.Contains("装备工坊"),"staff access");
+            Must(!captions.Contains("双人大厅") && captions.Contains("衣橱")==!TestSeatLocked(AtlasPage.Wardrobe) &&
+                !captions.Contains("剑技道场") && !AtlasShortcutHint().Contains("F3"),"staff visible tabs");
+            SetAtlas(AtlasPage.Closed); Frame(); Frame(InputKey.F3); Must(atlas==AtlasPage.Closed,"staff F3");
+            SetAtlas(AtlasPage.Closed); Frame(); GUI.draws.Clear(); canvas.Draw(world);
+            Must(GUI.draws.Any(d=>d.name=="P4/J38/idle"),"staff render");
+            bool rejected=false;
+            using (var stream=new FileStream(Path.Combine(dir,"characters.json.writer"),FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None))
+                try { roster.Select(original); } catch(IOException) { rejected=true; }
+            Must(rejected && roster.Selected==staff && new CharacterRoster(dir).Selected==staff,"locked roster");
+            roster.Select(original); path=roster.SavePath(original); Host();
+            Must(saved.SequenceEqual(File.ReadAllBytes(path)) && world.SummonMotion==null && world.Near=="gate" && world.SouthRingOpen && world.Decorations.Ring==TownDecor.Joined,"restore sword");
+            Record("restored-sword");
+            Console.WriteLine("PASS eligible v5 level 90 -> v6 level 50 + archived bytes, both slot projections, locked selection, staff page filtering");
+        }
+        void Residents()
+        {
+            Host();
+            var art=(Texture2D[])typeof(ResidentStreet).GetField("Figures",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).GetValue(null);
+            var codes="01A 02B 03B 04A 05B 06B".Split(' ');
+            for(int i=0;i<codes.Length;i++)
+            {
+                var npc=ResidentStories.People[i]; var id="P4/idle/"+codes[i];
+                art[i]=null; Resources.Missing=id;
+                Must(ResidentStreet.Art(i,false).name=="P4/portraits/"+npc.id,"missing idle fallback "+id);
+                art[i]=null; Resources.Missing=null; Resources.WrongSize=id;
+                Must(ResidentStreet.Art(i,false).name=="P4/portraits/"+npc.id,"malformed idle fallback "+id);
+                art[i]=null; Resources.WrongSize=null;
+                Must(ResidentStreet.Art(i,true).name=="P4/portraits/"+npc.id+"_face","face "+id);
+                Walk(npc.x,npc.y); var f=world.Nav.Lens;
+                for(int t=0;t<24;t++)
+                {
+                    Time.unscaledTimeAsDouble=t*.120+.001; GUI.draws.Clear(); canvas.Draw(world);
+                    var row=GUI.draws.Single(d=>d.name==id);
+                    Must(row.rect.x+64==2*(npc.x-f.X) && row.rect.y+116==2*(npc.y-f.Y) && row.rect.height==128 &&
+                         Math.Round(row.uv.x*24)==(t+i*3)%24 && Math.Abs(row.uv.width*24-1)<.0001,"idle UV and foot "+id);
+                    int body=GUI.draws.FindIndex(d=>d.name==id), hero=GUI.draws.FindIndex(d=>d.name.StartsWith("Hero/"));
+                    Must(hero>0 && (body>hero)==(npc.y>f.Y+f.FootY),"resident depth "+id);
+                }
+                Event.current.mousePosition=(-1,-1); captions.Clear(); ResidentClick(); Must(captions.Contains(npc.name),"name "+id);
+                Event.current.mousePosition=(2*(npc.x-f.X),2*(npc.y-f.Y)-54);
+                Must(ResidentClick() && residentIndex==i,"resident click "+id);
+                Record("resident-"+codes[i]);
+            }
+            Console.WriteLine("PASS 6 NPCs x 24 frames: UV, feet, draw order, names, portrait fallback (missing and wrong size), hit rectangles");
+        }
+        void Missing()
+        {
+            Resources.Missing="TownV02/Quay/quay"; Host(); Must(!world.HasLight,"optional light");
+            Resources.Missing="TownV02/chapter_decor"; canvas.Draw(world); canvas.Draw(world); Must(Debug.warnings==1,"missing decor once");
+            Resources.Missing="TownV02/Quay/waymarks-24"; Host(); Street();
+            Resources.Missing="TownV02/Quay/bell_quay_foreground"; var initial=File.ReadAllBytes(path);
+            Frame(InputKey.Z); Frame(); Frame(InputKey.Z); Frame();
+            Must(!world.AtQuay && world.Near=="south_ring","missing outbound");
+            GUI.draws.Clear(); canvas.Draw(world); Must(GUI.draws[0].name=="town_base","old town textures");
+            Record("missing-out"); Resources.Missing=null; Crossing();
+            GUI.draws.Clear(); canvas.Draw(world); QuayHud();
+            Must(GUI.draws.First().name=="Quay/bell_quay_base" && GUI.draws.Last().name=="Quay/bell_quay_foreground" &&
+                !GUI.draws.Any(d=>d.name.StartsWith("P4/idle/") || d.name.Contains("waymarks")) && GUI.draws.Any(d=>d.name.StartsWith("Hero/")),"whole quay; optional signs");
+            Resources.Missing="TownV02/town_lamplighter_rescued"; Enter(5);
+            Must(world.AtQuay && world.Near=="home_ring","missing return"); Record("missing-return");
+            GUI.draws.Clear(); canvas.Draw(world); Must(GUI.draws.Last().name=="Quay/bell_quay_foreground","old quay textures");
+            controls.SetPaused(true); world.Rescue(); Must(error!=null && world.AtQuay,"title retry"); error=null;
+            Resources.Missing=null; Enter(5); Must(!world.AtQuay && initial.SequenceEqual(File.ReadAllBytes(path)),"retry without save");
+            Host(); world.Animate=true; Street(); Frame(InputKey.Z); Frame(); Frame(InputKey.Z); Frame();
+            Must(world.Departing,"light transition"); AssertBlocked("departing");
+            Frame(ms:600); Must(world.AtQuay,"transition complete");
+            GUI.draws.Clear(); canvas.Draw(world);
+            Must(GUI.draws.Count(d=>d.name=="Quay/waymarks-24")==6 && GUI.draws.Count(d=>d.name=="Quay/quay")==2,"six waymarks, home & arrive");
+            Console.WriteLine("PASS actual PrepareQuay/PrepareTown with late missing texture, title retry, atomic swaps, optional decor/light/sign, P01/P02 draw counts");
+        }
+        void Doors()
+        {
+            path=Path.GetFullPath("synth.json"); Host(); var unchanged=File.ReadAllBytes(path);
+            Crossing();
+            for(int i=0;i<5;i++)
+            {
+                Enter(i); Must(game.Running,"start from gate"); AssertBlocked("battle");
+                game.Leave(); Landing(i); Must(File.ReadAllBytes(path).SequenceEqual(unchanged),"unpaid exit");
+                Enter(i); Must(game.Running,"reenter same gate"); game.Leave(); Landing(i);
+            }
+            Enter(5); Must(world.MapId=="dusk_town" && world.Nav.X==782 && File.ReadAllBytes(path).SequenceEqual(unchanged),"no progress on retreat");
+            Console.WriteLine("PASS all 5 doors x 2: walk, explicit prompt, retreat, same door x/y/heading and no reward");
+        }
+        void LateRumors()
+        {
+            Host();
+            Must(game.Ended && game.Rumors.Count==0 && world.Decorations.Table==TownDecor.Keep,"zero hidden ending");
+            var original=world.Decorations;
+            Walk(1385,567); Frame(InputKey.Z); Must(game.ActiveSite=="cracked_wall" && game.CanRevisitTower,"late tower");
+            game.PickSiteRow(1); world.Sync(); Must(game.Running,"tower revisit");
+            for(int n=0;n<13000 && game.Running;n++)
+            {
+                var b=game.Battle; var e=b.Enemies.FirstOrDefault(z=>z.IsAlive);
+                if(e==null) { game.Tick(default); continue; }
+                if (!game.First.HiddenEventResolved && e.Phase>=2)
+                {
+                    game.Tick(new CombatCommand(e.X>BattleSimulation.Width/2?1:-1,e.IsWarning||e.IsAttacking?(e.Y>480?-1:1):Math.Sign(e.Y-b.Y)));
+                    continue;
+                }
+                int x=Math.Sign(e.X-b.X),y=Math.Abs(e.Y-b.Y)>12?Math.Sign(e.Y-b.Y):0;
+                bool near=Math.Abs(e.X-b.X)<=65+e.Radius && Math.Abs(e.Y-b.Y)<25;
+                game.Tick(new CombatCommand(near||Math.Abs(e.X-b.X)>52 ? x:0,y,near && n%7==0));
+            }
+            Must(game.Cleared && game.First.HiddenEventResolved,"wall rescue");
+            game.Confirm(); Host();
+            Must(world.Visual.AllLit && game.Rumors.Count==1 && world.Decorations.Table==TownDecor.Shift && !game.LandmarkVisible("cracked_wall"),"lit street");
+            Record("late-tower");
+            for(int c=2;c<=4;c++)
+            {
+                Must(game.TrackRumor(c),"late mark "+c);
+                var site=TownWalkV02.Sites.Single(s=>s.id==game.TrackedSite);
+                Walk(site.x,site.y); Frame(InputKey.Z); Must(game.RumorPanel==c,"late site");
+                game.PickSiteRow(1); Must(game.RumorPuzzle,"puzzle");
+                var disk=File.ReadAllBytes(path); var old=world.Decorations;
+                using(Lock())
+                {
+                    game.PickSiteRow(c==2?2:c==3?1:3);
+                    Must(game.Pending && old.Equals(world.Decorations) && game.Rumors.Count==c-1 && File.ReadAllBytes(path).SequenceEqual(disk),"late lock");
+                    AssertBlocked("pending"); Must(!world.MarkDoor(4),"no travel while pending"); Record("locked-"+site.id);
+                }
+                Frame(InputKey.Z); Host();
+                var d=world.Decorations;
+                Must(!game.Pending && game.Rumors.Count==c && d.Table==(c==4?TownDecor.Full:TownDecor.Shift) &&
+                     d.Route==original.Route && d.Awning==original.Awning && d.Sail==original.Sail && d.Ruler==original.Ruler && d.Ring==original.Ring,"late payout");
+                Must(TownCanvas.LandmarkLayer(game.Rumors,c).EndsWith("_lit"),"landmark light");
+                Record("late-"+site.id);
+            }
+            Must(P.echo.Wins==4 && game.Ended,"late no echo or trial repayment");
+            Console.WriteLine("PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending");
+        }
+        void More()
+        {
+            foreach(string route in new[]{"unselected","bridge","clock"}) RouteSites(route);
+            Console.WriteLine("PASS 12 sites + south_ring, full guide walks, forge/rail_copper, broken/bridge/clock, lock and exclusive repair, west return to workshop");
+            Hotkeys(); Residents(); Missing(); Seats(); Doors(); LateRumors();
+        }

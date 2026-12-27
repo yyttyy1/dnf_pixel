@@ -1,0 +1,60 @@
+1	PASS	fixture
+2	PASS	no practice/defeat/duplicate
+3	PASS	no victory on client
+4	PASS	record victory
+5	PASS	private tickets
+6	PASS	locked roster
+7	PASS	wrong character
+8	PASS	plausible but uncommitted
+9	PASS	host first win
+10	PASS	only receipt and ending may change
+11	PASS	lost ACK: no re-save under lock
+12	PASS	durable duplicate ACK
+13	PASS	client lock: no partial claim
+14	PASS	new build
+15	PASS	concurrent personal claim
+16	PASS	only receipt and ending may change
+17	PASS	unwritten disconnect and reload
+18	PASS	host swap
+19	PASS	subsequent victory: only acknowledge
+20	PASS	subsequent victory: only acknowledge
+21	PASS	switched character
+22	PASS	C independent
+23	PASS	only receipt and ending may change
+24	PASS	new character ACK
+25	PASS	delivery authority
+26	PASS	delivery atomic rollback
+27	PASS	simultaneous delivery
+28	PASS	one cord only
+29	PASS	simulate recent request eviction
+30	PASS	durable world choice after eviction
+31	PASS	delivery authority
+32	PASS	delivery atomic rollback
+33	PASS	simultaneous delivery
+34	PASS	one cord only
+35	PASS	simulate recent request eviction
+36	PASS	durable world choice after eviction
+37	PASS	host cannot publish
+38	PASS	host retry
+39	PASS	solo finish
+40	PASS	offline solo beat reconnect
+41	PASS	UTF8 limit
+42	PASS	create corruption target
+43	PASS	corruption fails closed
+44	PASS	host writer locked
+45	PASS	ignore uncommitted tmp
+46	PASS	stale copy cannot commit over a new build
+47	PASS	offline solo formal grant
+48	PASS	only receipt and ending may change
+49	PASS	ACK locked remains pending
+50	PASS	unreadable primary never ACKed
+51	PASS	restart after ACK lock, unchanged save
+52	PASS	damaged ACK preserved
+53	PASS	fixture missing level
+54	PASS	gate missing level
+55	PASS	fixture missing clear
+56	PASS	gate missing clear
+57	PASS	fixture missing first
+58	PASS	gate missing first
+59	PASS	fixture missing close
+60	PASS	gate missing close

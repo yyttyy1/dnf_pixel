@@ -1,0 +1,736 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -47,13 +47,14 @@
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+         };
+ 
+-        internal Campaign(CombatConfig config, string path)
+-        {
+-            this.config = config;
++        internal Campaign(CombatConfig config, string path, string classId = null)
++        {
++            Service = new ProgressionService(config, new ProfileStorage(path), classId);
++            this.config = config = Service.Catalog.Config;
+             SkillChoices = config.progression.Where(row => row.level > 1)
+-                .SelectMany(row => row.unlocks.Where(key => key.StartsWith("skill.", StringComparison.Ordinal))
+-                    .Select(key => (config.Skill(key.Substring(6)), row.level))).ToArray();
+-            Service = new ProgressionService(config, new ProfileStorage(path));
++                .SelectMany(row => (row.unlocks ?? Array.Empty<string>()).Where(key => key.StartsWith("skill.", StringComparison.Ordinal))
++                    .Select(key => (skill: config.Skill(key.Substring(6)), row.level)))
++                .Where(entry => entry.skill.@class == P.classId && SkillLoadout.IsChoice(entry.skill.id)).ToArray();
+             First = new AdventureSession(config, Service, true, new WorldService(Service));
+             if (!First.OpenChapter(Ledger.Where(r => r.RewardId.StartsWith("c1_")).ToArray(), Routes,
+                 new ChapterRoomAdapter(), Array.Empty<string>(), out string reason)) throw new InvalidOperationException(reason);
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -53,7 +53,7 @@
+                 Quaternion.identity, new Vector3(s,s,1));
+             try
+             {
+-                if (error != null) { Panel(200,180,900,320); Label(230,210,840,"无法打开战役：" + error, body,240); return; }
++                if (error != null) { DrawStartupError(); return; }
+                 if (game.Trail.Active) DrawTrailWorld();
+                 else if (!game.InRoom) canvas.Draw(world);
+                 if (!focused) return;
+@@ -151,7 +151,7 @@
+             if (tab == 5) { StreetMap(); return; }
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+-            Label(451,43,462,$"剑士    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/16");
++            Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/16");
+             if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+@@ -206,12 +206,18 @@
+             Panel(48,120,1180,480);
+             if (Button(76,143,125,"返回")) { tab = page = 0; return; }
+             Label(225,145,240,"章节技能",title);
++            if (game.SkillChoices.Length == 0)
++            {
++                Label(80,235,1080,"当前职业暂时没有可换装的章节技能。",body);
++                Label(80,310,1080,string.Join("  ·  ", game.P.unlockedSkills.Select(id => game.Service.Catalog.Config.Skill(id).name)),small,110);
++                return;
++            }
+             Label(475,145,705,"选择槽位再装配，变更自动保存。终局试炼仅可用基础技能。",small);
+             var build = game.Service.CreateBuild();
+             var equipped = game.P.skillLoadout.Snapshot(build);
+             for (int i = 0; i < Campaign.Slots.Length; i++)
+             {
+-                string name = equipped[i] == null ? "空槽" : config.Skill(equipped[i]).name;
++                string name = equipped[i] == null ? "空槽" : game.Service.Catalog.Config.Skill(equipped[i]).name;
+                 if (Button(76 + i*302,210,288,Key(Campaign.Slots[i])+"    "+name,page == i)) page = i;
+             }
+             var selected = Campaign.Slots[page];
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -42,7 +42,8 @@
+             {
+                 stage = GetComponent<Camera>();
+                 config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
+-                game = new Campaign(config, RosterSavePath());
++                string savePath = RosterSavePath();
++                game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
+                 game.ShowSummit = OpenSummit;
+                 game.ShowHomecoming = OpenHomecoming;
+                 keys = new InputRouter(new InputSettingsStore(Path.Combine(DataFolder, "input.json")));
+--- a/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
++++ b/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
+@@ -4,6 +4,7 @@
+ using System.Linq;
+ using System.Security.Cryptography;
+ using System.Text;
++using DnfPixel.Combat;
+ using DnfPixel.Progression;
+ 
+ namespace DnfPixel.Adventure
+@@ -15,10 +16,10 @@
+         internal const int Capacity = 6;
+         internal sealed class Slot
+         {
+-            internal readonly string Id, Name;
++            internal readonly string Id, Name, ClassId;
+             internal readonly bool Archived;
+-            internal Slot(string id, string name, bool archived = false)
+-            { Id = id; Name = name; Archived = archived; }
++            internal Slot(string id, string name, bool archived = false, string classId = CharacterClassCatalog.Swordsman)
++            { Id = id; Name = name; Archived = archived; ClassId = CharacterClassCatalog.Require(classId); }
+         }
+ 
+         readonly string root, path;
+@@ -30,11 +31,21 @@
+         internal string Selected { get; private set; } = Original;
+         internal string Notice { get; private set; }
+         internal int Count => slots.Count(x => !x.Archived);
++        internal bool Locked => locked;
+         internal Slot Get(string id) => slots.Single(x => x.Id == id);
+-        internal void FallBackToOriginal()
+-        {
+-            Selected = Original;
+-            Notice = "上次的角色档无法读取，已暂时切回原始剑士。";
++        internal ProgressionCatalog CatalogFor(string id, CombatConfig source) =>
++            new ProgressionCatalog(SummonGrowth.Project(source, Get(id).ClassId));
++
++        internal GameProfile Preview(string id, CombatConfig source)
++        {
++            var disk = new ProfileStorage(SavePath(id));
++            var raw = disk.Load().Profile;
++            if (raw != null && raw.classId != Get(id).ClassId)
++                throw new InvalidOperationException("名册与存档职业不符，原件已保留。");
++            var profile = disk.WithCatalog(CatalogFor(id, source)).Load().Profile;
++            if (profile != null && profile.classId != Get(id).ClassId)
++                throw new InvalidOperationException("名册与存档职业不符，原件已保留。");
++            return profile;
+         }
+         internal string SavePath(string id)
+         {
+@@ -64,7 +75,7 @@
+             string name = Clean(raw);
+             var duplicate = slots.FirstOrDefault(x => x.Id != except && Key(x.Name) == Key(name));
+             if (duplicate != null) throw new ArgumentException(duplicate.Archived ?
+-                "归档中已有同名剑士，可直接恢复。" : "名册中已有同名剑士，请换个名字。");
++                "归档中已有同名角色，可直接恢复。" : "名册中已有同名角色，请换个名字。");
+             return name;
+         }
+ 
+@@ -94,10 +105,24 @@
+         }
+ 
+         internal void Create(string raw, Action<string> initialize)
++            => Create(raw, CharacterClassCatalog.Swordsman, initialize);
++
++        internal void CreateCampaign(string raw, string classId, CombatConfig source)
++        {
++            Create(raw, classId, file => {
++                var campaign = new Campaign(source, file, classId);
++                var check = new ProfileStorage(file).WithCatalog(campaign.Service.Catalog).Load();
++                if (check.Status != ProfileLoadStatus.Current || check.Profile?.classId != classId ||
++                    ProfileCodec.Encode(check.Profile) != ProfileCodec.Encode(campaign.P))
++                    throw new IOException("新角色存档核验失败。");
++            });
++        }
++
++        internal void Create(string raw, string classId, Action<string> initialize)
+         {
+             string name = CheckName(raw);
+             string id = Guid.NewGuid().ToString("N");
+-            var next = new List<Slot>(slots) { new Slot(id, name) };
++            var next = new List<Slot>(slots) { new Slot(id, name, false, classId) };
+             Commit(next, id, initialize ?? throw new ArgumentNullException(nameof(initialize)));
+         }
+ 
+@@ -128,7 +153,7 @@
+         {
+             var old = Get(id);
+             var next = new List<Slot>(slots);
+-            next[slots.IndexOf(old)] = new Slot(id, CheckName(raw, id), old.Archived);
++            next[slots.IndexOf(old)] = new Slot(id, CheckName(raw, id), old.Archived, old.ClassId);
+             Commit(next, Selected);
+         }
+ 
+@@ -137,7 +162,7 @@
+             if (id == Original || id == Selected) throw new ArgumentException("原始档与出战中的角色不能归档。");
+             var old = Get(id);
+             var next = new List<Slot>(slots);
+-            next[slots.IndexOf(old)] = new Slot(id, old.Name, archive);
++            next[slots.IndexOf(old)] = new Slot(id, old.Name, archive, old.ClassId);
+             Commit(next, Selected);
+         }
+ 
+@@ -151,15 +176,16 @@
+         {
+             string payload = "{\"selected\":" + SaveJson.Quote(id) + ",\"slots\":[" +
+                 string.Join(",", entries.Select(x => "[" + SaveJson.Quote(x.Id) + "," + SaveJson.Quote(x.Name) +
+-                    (x.Archived ? ",true]" : ",false]"))) + "]}";
+-            return "{\"version\":1,\"checksum\":" + SaveJson.Quote(Checksum(payload)) +
++                    (x.Archived ? ",true," : ",false,") + SaveJson.Quote(x.ClassId) + "]")) + "]}";
++            return "{\"version\":2,\"checksum\":" + SaveJson.Quote(Checksum(payload)) +
+                 ",\"payload\":" + SaveJson.Quote(payload) + "}";
+         }
+ 
+         static List<Slot> Decode(string text, out string selected)
+         {
+             var envelope = (Dictionary<string, object>)SaveJson.Parse(text);
+-            if ((long)envelope["version"] != 1) throw new NotSupportedException("名册版本不受支持");
++            long version = (long)envelope["version"];
++            if (version != 1 && version != 2) throw new NotSupportedException("名册版本不受支持");
+             var payload = (string)envelope["payload"];
+             if (Checksum(payload) != (string)envelope["checksum"]) throw new InvalidDataException();
+             var data = (Dictionary<string, object>)SaveJson.Parse(payload);
+@@ -169,12 +195,15 @@
+             var names = new HashSet<string>();
+             foreach (List<object> row in (List<object>)data["slots"])
+             {
+-                var slot = new Slot((string)row[0], (string)row[1], (bool)row[2]);
++                if (row.Count != (version == 1 ? 3 : 4)) throw new InvalidDataException();
++                var slot = new Slot((string)row[0], (string)row[1], (bool)row[2],
++                    version == 1 ? CharacterClassCatalog.Swordsman : (string)row[3]);
+                 if (!ValidId(slot.Id) || Clean(slot.Name) != slot.Name || !ids.Add(slot.Id) ||
+                     !names.Add(Key(slot.Name))) throw new InvalidDataException();
+                 result.Add(slot);
+             }
+             if (result.Count == 0 || result[0].Id != Original || result[0].Archived ||
++                result[0].ClassId != CharacterClassCatalog.Swordsman ||
+                 result.Count(x => !x.Archived) > Capacity || !result.Any(x => x.Id == id && !x.Archived))
+                 throw new InvalidDataException();
+             selected = id;
+@@ -207,6 +236,9 @@
+                         draft = file;
+                         initialize(file);
+                         if (!File.Exists(file)) throw new IOException("未完成新角色存档。");
++                        var preview = new ProfileStorage(file).Load();
++                        if (preview.Status != ProfileLoadStatus.Current || preview.Profile?.classId != next.Single(x => x.Id == selected).ClassId)
++                            throw new IOException("角色职业与新建档案不符。");
+                     }
+                     if (observed == null) File.Move(tmp, path);
+                     else
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -12,9 +12,10 @@
+         enum RosterForm { Browse, Create, Rename, ConfirmCreate, ConfirmArchive }
+         CharacterRoster roster;
+         RosterForm rosterForm;
+-        Texture2D rosterPortrait;
++        Texture2D rosterPortrait, summonPortrait;
+         GUIStyle rosterAction, rosterText, rosterHeading, rosterHint, rosterField, rosterAlert;
+         string rosterTarget, rosterDraft = "", rosterNote;
++        string rosterClass = CharacterClassCatalog.Swordsman;
+         bool rosterArchive, rosterFocusField, rosterConfirm;
+         int rosterPage, rosterCursor, rosterIndex, rosterButtonCount;
+         GameProfile rosterPreview;
+@@ -25,21 +26,18 @@
+         {
+             if (roster != null) return roster.SavePath(RosterId);
+             roster = new CharacterRoster(DataFolder);
+-            if (RosterId != CharacterRoster.Original)
+-            {
+-                try
+-                {
+-                    if (RosterRead(RosterId, new ProgressionCatalog(config)) == null) roster.FallBackToOriginal();
+-                }
+-                catch (Exception) { roster.FallBackToOriginal(); }
+-            }
+             rosterTarget = RosterId;
+             rosterNote = roster.Notice;
+-            return roster.SavePath(RosterId);
+-        }
+-
+-        GameProfile RosterRead(string id, ProgressionCatalog catalog) =>
+-            new ProfileStorage(roster.SavePath(id)).WithCatalog(catalog).Load().Profile;
++            string path = roster.SavePath(RosterId);
++            if (!roster.Locked && roster.Preview(RosterId, config) == null)
++            {
++                recovery = ProfileRecovery.Capture(path, roster.CatalogFor(RosterId, config));
++                if (recovery != null) throw new InvalidDataException("该角色没有可用的存档或备份。");
++                if (RosterId != CharacterRoster.Original || File.Exists(path) || File.Exists(path + ".bak"))
++                    throw new InvalidDataException("该角色档案缺失或版本不兼容，原件已保留。");
++            }
++            return path;
++        }
+ 
+         void RosterPick(string id)
+         {
+@@ -50,7 +48,7 @@
+             rosterCursor = 0;
+             GUI.FocusControl(null);
+             if (id == null || id == RosterId) return;
+-            try { rosterPreview = RosterRead(id, game.Service.Catalog); }
++            try { rosterPreview = roster.Preview(id, config); }
+             catch (Exception) { rosterPreview = null; }
+             if (rosterPreview == null) rosterNote = "这个角色的档案和备份无法读取，原件已保留。";
+         }
+@@ -59,6 +57,7 @@
+         {
+             rosterForm = create ? RosterForm.Create : RosterForm.Rename;
+             rosterDraft = create ? "" : roster.Get(rosterTarget).Name;
++            if (create) rosterClass = CharacterClassCatalog.Swordsman;
+             rosterFocusField = true;
+             rosterCursor = 0;
+             rosterNote = null;
+@@ -116,7 +115,9 @@
+                 rosterAlert = Style(17, Gold);
+                 rosterField = new GUIStyle(GUI.skin.textField) { font = font, fontSize = 21, alignment = TextAnchor.MiddleLeft };
+                 rosterPortrait = Resources.Load<Texture2D>("P4/roster/swordsman");
++                summonPortrait = Resources.Load<Texture2D>("P4/J38/idle");
+                 if (rosterPortrait) rosterPortrait.filterMode = FilterMode.Point;
++                if (summonPortrait) summonPortrait.filterMode = FilterMode.Point;
+             }
+             RosterNavigate();
+             Panel(6, 4, 370, 394);
+@@ -129,7 +130,7 @@
+                 rosterPage = Math.Min(rosterPage, pages - 1);
+                 bool browsing = rosterForm == RosterForm.Browse;
+                 Label(20, 10, 335, rosterArchive ? $"归档室   {rosterPage + 1} / {pages}" :
+-                    $"剑士名册   {roster.Count} / {size}", rosterHeading);
++                    $"角色名册   {roster.Count} / {size}", rosterHeading);
+                 for (int i = 0; i < size; i++)
+                 {
+                     int pos = rosterPage * size + i;
+@@ -152,7 +153,7 @@
+                     }
+                     if (rosterArchive && pages > 1 && RosterButton(195, 343, 168, "下一页"))
+                     { rosterPage = (rosterPage + 1) % pages; RosterPick(list[rosterPage * size].Id); return; }
+-                    if (!rosterArchive && roster.Count < size && RosterButton(195, 343, 168, "新建剑士"))
++                    if (!rosterArchive && roster.Count < size && RosterButton(195, 343, 168, "新建角色"))
+                     { RosterEdit(true); return; }
+                 }
+                 if (browsing) RosterDetails();
+@@ -176,8 +177,15 @@
+             bool active = rosterTarget == RosterId;
+             var profile = active ? game.P : rosterPreview;
+             Label(412, 14, 458, roster.Get(rosterTarget).Name, rosterHeading);
+-            if (rosterPortrait) GUI.DrawTexture(new Rect(425, 72, 88, 128), rosterPortrait);
+-            Label(540, 62, 324, profile == null ? "剑士   /   档案异常" : $"剑士   /   Lv.{profile.level}", rosterHeading);
++            string classId = roster.Get(rosterTarget).ClassId;
++            if (classId == CharacterClassCatalog.Swordsman && rosterPortrait)
++                GUI.DrawTexture(new Rect(425, 72, 88, 128), rosterPortrait);
++            else if (classId == CharacterClassCatalog.Summoner && summonPortrait)
++                GUI.DrawTextureWithTexCoords(new Rect(406, 72, 128, 128), summonPortrait,
++                    new Rect(98f/2048, 1382f/1536, 64f/2048, 64f/1536));
++            else Label(425, 90, 105, CharacterClassCatalog.Name(classId), rosterHeading, 80);
++            Label(540, 62, 324, CharacterClassCatalog.Name(classId) +
++                (profile == null ? "   /   档案异常" : $"   /   Lv.{profile.level}"), rosterHeading);
+             if (profile != null)
+             {
+                 Label(540, 111, 324, $"金币   {profile.gold}", rosterText);
+@@ -195,7 +203,7 @@
+             if (!active && profile != null && RosterButton(412, 278, 454, "切换出战"))
+             {
+                 RosterRun(() => {
+-                    if (RosterRead(rosterTarget, game.Service.Catalog) == null) throw new InvalidOperationException("进度档无法读取。");
++                    if (roster.Preview(rosterTarget, config) == null) throw new InvalidOperationException("进度档无法读取。");
+                     roster.Select(rosterTarget);
+                     ReloadRoster();
+                 });
+@@ -210,7 +218,7 @@
+         {
+             if (rosterForm == RosterForm.ConfirmArchive)
+             {
+-                Label(412, 26, 456, "将这位剑士转入归档室？", rosterHeading);
++                Label(412, 26, 456, "将这位角色转入归档室？", rosterHeading);
+                 Label(412, 82, 456, roster.Get(rosterTarget).Name, rosterText);
+                 Label(412, 154, 450, "进度、名字和装备都会保留。需要时可从归档室恢复到空席。", rosterText, 90);
+                 if (RosterButton(412, 324, 216, "取消")) { RosterPick(rosterTarget); return; }
+@@ -221,13 +229,15 @@
+             }
+             if (rosterForm == RosterForm.ConfirmCreate)
+             {
+-                Label(412, 24, 455, "新旅程   /   剑士 Lv.1", rosterHeading);
++                Label(412, 24, 455, "新旅程   /   " + CharacterClassCatalog.Name(rosterClass) + " Lv.1", rosterHeading);
+                 Label(412, 87, 455, rosterDraft, rosterText);
+-                Label(412, 142, 455, "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
++                Label(412, 142, 455, rosterClass == CharacterClassCatalog.Summoner ?
++                    "挥动短杖指挥三位伙伴作战，可用护阵支援、瞬移脱险。确认后自动切换到新角色。" :
++                    "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
+                 if (RosterButton(412, 324, 216, "确认创建"))
+                 {
+                     RosterRun(() => {
+-                        roster.Create(rosterDraft, file => { new Campaign(config, file); });
++                        roster.CreateCampaign(rosterDraft, rosterClass, config);
+                         ReloadRoster();
+                     });
+                     return;
+@@ -236,12 +246,19 @@
+                 return;
+             }
+             bool create = rosterForm == RosterForm.Create;
+-            Label(412, 24, 455, create ? "新建剑士" : "修改角色名", rosterHeading);
++            Label(412, 24, 455, create ? "新建角色" : "修改角色名", rosterHeading);
+             Label(412, 84, 455, "角色名   /   1–12 个字", rosterText);
+             GUI.SetNextControlName("P4RosterName");
+             rosterDraft = GUI.TextField(new Rect(412, 132, 448, 48), rosterDraft, 40, rosterField);
+             if (rosterFocusField) { GUI.FocusControl("P4RosterName"); rosterFocusField = false; }
+-            Label(412, 191, 455, "可用汉字、字母、数字、下划线、中点和短横线。名字不区分大小写与全半角。", rosterHint, 78);
++            Label(412, 185, 455, "可用汉字、字母、数字、下划线、中点和短横线。名字不区分大小写与全半角。", rosterHint, 64);
++            if (create)
++            {
++                if (RosterButton(412, 257, 216, "剑士 · 近战", rosterClass == CharacterClassCatalog.Swordsman))
++                    rosterClass = CharacterClassCatalog.Swordsman;
++                if (RosterButton(646, 257, 216, "召唤师 · 指挥", rosterClass == CharacterClassCatalog.Summoner))
++                    rosterClass = CharacterClassCatalog.Summoner;
++            }
+             if (RosterButton(412, 324, 216, create ? "下一步" : "保存名字"))
+             {
+                 RosterRun(() => {
+--- a/Assets/Campaign/Runtime/Features/saves/SavesHud.cs
++++ b/Assets/Campaign/Runtime/Features/saves/SavesHud.cs
+@@ -31,7 +31,7 @@
+                 Label(25, 167, 844, @"可在资源管理器地址栏输入 %LOCALAPPDATA%\DnfPixel\profiles，选中 save.json 后复制文件地址。", savesHint, 62);
+                 Label(25, 240, 841, "检查时不写入。确认后会创建一位独立剑士，保留旧版进度与现有名册。", savesLine, 55);
+                 if (Button(545, 326, 324, "检查旧档", true)) SavesRun(() => {
+-                    savesPreview = new LegacyImport(savesPath, game.Service.Catalog);
++                    savesPreview = new LegacyImport(savesPath, roster.CatalogFor(CharacterRoster.Original, config));
+                     savesConfirm = false;
+                     GUI.FocusControl(null);
+                 });
+--- a/Assets/Campaign/Runtime/Progression/ProfileCodec.cs
++++ b/Assets/Campaign/Runtime/Progression/ProfileCodec.cs
+@@ -87,7 +87,7 @@
+             if (version == 0) return DecodeV0(root, LegacyForgeState(payload));
+ 
+             var profile = new GameProfile {
+-                classId = RequiredString(root, "classId"),
++                classId = ReadClass(root, version),
+                 level = RequiredInt(root, "level"),
+                 experience = RequiredInt(root, "experience"),
+                 gold = RequiredLong(root, "gold"),
+@@ -111,9 +111,14 @@
+             profile.presets = RequiredPresets(root, "presets", version <= 2 ? LegacySlots : EquipmentPreset.Slots);
+             if (version >= 2) profile.world = RequiredWorld(root, "world");
+             if (version >= 5) DecodeSeals(profile, root);
++            if (version < 6) MigrateLevels(profile);
+             Validate(profile);
+             return profile;
+         }
++
++        private static string ReadClass(Dictionary<string, object> root, int version) =>
++            version < 6 && !root.ContainsKey("classId") ? CharacterClassCatalog.Swordsman
++                : CharacterClassCatalog.Require(RequiredString(root, "classId"));
+ 
+         private static int MigratedCapacity(Dictionary<string, object> root, int count)
+         {
+@@ -127,7 +132,7 @@
+         {
+             var profile = new GameProfile {
+                 weaponForge = forge,
+-                classId = RequiredString(root, "classId"),
++                classId = ReadClass(root, 0),
+                 level = RequiredInt(root, "level"),
+                 experience = RequiredInt(root, "experience"),
+             };
+@@ -148,9 +153,10 @@
+             profile.itemSequence = sequence;
+             string weapon = null;
+             foreach (var item in profile.inventory)
+-                if (item.itemId == "worn_sword") { weapon = item.instanceId; break; }
++                if (item.itemId == CharacterClassCatalog.WeaponItemId(profile.classId)) { weapon = item.instanceId; break; }
+             profile.presets.Add(new EquipmentPreset { id = "build_a", name = "预设 A", weapon = weapon });
+             profile.presets.Add(new EquipmentPreset { id = "build_b", name = "预设 B", weapon = weapon });
++            MigrateLevels(profile);
+             Validate(profile);
+             return profile;
+         }
+@@ -158,7 +164,7 @@
+         public static void Validate(GameProfile profile)
+         {
+             if (profile == null) throw new ArgumentException("Profile is null");
+-            if (string.IsNullOrEmpty(profile.classId)) throw new ArgumentException("Missing classId");
++            CharacterClassCatalog.Require(profile.classId);
+             if (profile.level < 1 || profile.level > ProgressionCatalog.MaxLevel)
+                 throw new ArgumentException("Level out of range");
+             if (profile.experience < 0) throw new ArgumentException("Experience cannot be negative");
+@@ -185,6 +191,8 @@
+                 if (item == null || string.IsNullOrEmpty(item.instanceId) || string.IsNullOrEmpty(item.itemId))
+                     throw new ArgumentException("Invalid item instance");
+                 if (!itemIds.Add(item.instanceId)) throw new ArgumentException("Duplicate item instance");
++                if (CharacterClassCatalog.ForClass(profile.classId, item.itemId) != item.itemId)
++                    throw new ArgumentException("武器与角色职业不符：" + item.itemId);
+                 if (item.rank < 0 || item.rank > 2) throw new ArgumentException("Rank out of range");
+                 if (item.enhancement < 0 || item.enhancement > 3) throw new ArgumentException("Enhancement out of range");
+             }
+@@ -489,7 +497,7 @@
+ 
+     public static class SaveEnvelope
+     {
+-        public const int CurrentVersion = 5;
++        public const int CurrentVersion = 6;
+         public const string Format = "dnf_pixel_save";
+ 
+         public static string Create(string payload, int version)
+--- a/Assets/Campaign/Runtime/Progression/ProfileStorage.cs
++++ b/Assets/Campaign/Runtime/Progression/ProfileStorage.cs
+@@ -18,7 +18,8 @@
+     public sealed class ProfileLoad
+     {
+         public ProfileLoadStatus Status;
+-        internal string V3Payload;
++        internal string LegacyPayload;
++        internal int LegacyVersion;
+         public GameProfile Profile;
+         public string Message;
+     }
+@@ -64,16 +65,19 @@
+             return loaded;
+         }
+ 
+-        private V3Original pendingOriginal;
++        private LegacyOriginal pendingOriginal;
+ 
+         internal ProfileLoad LoadForPlay()
+         {
+             var result = Load();
+-            if (result.V3Payload == null) return result;
++            if (unreadable) throw new IOException("正式档与备份均不可用，已保留原件。");
++            if (result.LegacyPayload == null) return result;
+             using (AcquireWriter())
+             {
+-                pendingOriginal = new V3Original(SavePath, result.Status == ProfileLoadStatus.RecoveredBackup, result.V3Payload);
++                pendingOriginal = new LegacyOriginal(SavePath, result.Status == ProfileLoadStatus.RecoveredBackup,
++                    result.LegacyVersion, result.LegacyPayload);
+                 result.Profile = pendingOriginal.WorkingCopy();
++                if (result.LegacyVersion <= 2) catalog?.BackfillLegacySlots(result.Profile);
+             }
+             return result;
+         }
+@@ -86,9 +90,9 @@
+             if (TryRead(SavePath, out profile, out version, out payload, out error))
+             {
+                 return new ProfileLoad {
+-                    Status = version == 0 ? ProfileLoadStatus.Current : ProfileLoadStatus.Current,
++                    Status = ProfileLoadStatus.Current,
+                     Profile = profile,
+-                    V3Payload = version == 3 ? payload : null,
++                    LegacyVersion = version, LegacyPayload = version < SaveEnvelope.CurrentVersion ? payload : null,
+                     Message = version < SaveEnvelope.CurrentVersion
+                         ? $"已从 v{version} 存档迁移到 v{SaveEnvelope.CurrentVersion}（下次写档落盘）"
+                         : "已读取存档"
+@@ -100,7 +104,7 @@
+                 return new ProfileLoad {
+                     Status = ProfileLoadStatus.RecoveredBackup,
+                     Profile = profile,
+-                    V3Payload = version == 3 ? payload : null,
++                    LegacyVersion = version, LegacyPayload = version < SaveEnvelope.CurrentVersion ? payload : null,
+                     Message = "正式档不可用，已回退上一份可用备份：" + formalError
+                 };
+             }
+@@ -108,7 +112,7 @@
+                 Status = ProfileLoadStatus.New,
+                 Profile = null,
+                 Message = File.Exists(SavePath) || File.Exists(BackupPath)
+-                    ? "正式档与备份均不可用，已打开新档（旧文件未覆盖）"
++                    ? "正式档与备份均不可用，已保留原件。"
+                     : "新档"
+             };
+         }
+--- a/Assets/Campaign/Runtime/Progression/ProgressionCatalog.cs
++++ b/Assets/Campaign/Runtime/Progression/ProgressionCatalog.cs
+@@ -62,6 +62,11 @@
+                 reason = "装备槽不匹配";
+                 return ProgressionCode.InvalidSlot;
+             }
++            if (row.slot == "weapon" && !CharacterClassCatalog.CanUseWeapon(profile.classId, item.id))
++            {
++                reason = "该武器不适用于" + CharacterClassCatalog.Name(profile.classId);
++                return ProgressionCode.Locked;
++            }
+             int required = Math.Max(item.requiredLevel, row.level);
+             if (profile.level < required)
+             {
+@@ -101,6 +106,10 @@
+ 
+         public void ValidateProgress(GameProfile profile)
+         {
++            CharacterClassCatalog.Require(profile.classId);
++            foreach (string skill in profile.unlockedSkills)
++                if (Config.Skill(skill).@class != profile.classId)
++                    throw new ArgumentException("技能与角色职业不符：" + skill);
+             foreach (var item in profile.inventory)
+                 if (item.rank != 0) AscensionAttack(profile, item);
+             int threshold = Level(profile.level).expToNext;
+--- a/Assets/Campaign/Runtime/Progression/ProgressionService.cs
++++ b/Assets/Campaign/Runtime/Progression/ProgressionService.cs
+@@ -67,15 +67,22 @@
+         public ProgressionCatalog Catalog => catalog;
+         public string StorageDescription => store.Description;
+ 
+-        public ProgressionService(CombatConfig config, IProfileStore store)
+-        {
+-            catalog = new ProgressionCatalog(config);
++        public ProgressionService(CombatConfig config, IProfileStore store, string classId = null)
++        {
+             if (store == null) throw new ArgumentNullException(nameof(store));
++            // The roster supplies the expected class. Standalone callers with an existing
++            // file need a read-only preview before choosing the seat-local item catalog.
++            var preview = store.Load();
++            classId = CharacterClassCatalog.Require(classId ?? preview?.Profile?.classId ?? CharacterClassCatalog.Swordsman);
++            if (preview?.Profile != null && preview.Profile.classId != classId)
++                throw new ArgumentException("名册与存档职业不符，原件已保留。");
++            catalog = new ProgressionCatalog(SummonGrowth.Project(config, classId));
+             this.store = store is ProfileStorage disk ? disk.WithCatalog(catalog) : store;
+             buildFactory = new CombatBuildFactory(catalog);
+-            var loaded = this.store is ProfileStorage slot ? slot.LoadForPlay() : this.store.Load();
++            var loaded = this.store is ProfileStorage slot ? slot.LoadForPlay() : preview;
+             LoadMessage = loaded.Message;
+-            Profile = loaded.Profile ?? NewProfile();
++            Profile = loaded.Profile ?? NewProfile(classId);
++            if (Profile.classId != classId) throw new ArgumentException("名册与存档职业不符，原件已保留。");
+             catalog.ValidateProgress(Profile);
+         }
+ 
+@@ -367,7 +374,7 @@
+             try
+             {
+                 store.MoveToTrash();
+-                var fresh = NewProfile();
++                var fresh = NewProfile(Profile.classId);
+                 SaveCandidate(fresh);
+                 Profile = fresh;
+                 ChapterRequested = false;
+@@ -547,18 +554,19 @@
+                 if (unlock.StartsWith("skill.", StringComparison.Ordinal))
+                 {
+                     string skill = unlock.Substring("skill.".Length);
+-                    if (!profile.unlockedSkills.Contains(skill)) profile.unlockedSkills.Add(skill);
++                    if (catalog.Config.Skill(skill).@class == profile.classId && !profile.unlockedSkills.Contains(skill))
++                        profile.unlockedSkills.Add(skill);
+                 }
+                 else if (!profile.unlockedFeatures.Contains(unlock))
+                     profile.unlockedFeatures.Add(unlock);
+             }
+         }
+ 
+-        private GameProfile NewProfile()
+-        {
+-            var profile = new GameProfile();
++        private GameProfile NewProfile(string classId)
++        {
++            var profile = new GameProfile { classId = CharacterClassCatalog.Require(classId) };
+             RefreshUnlocks(profile);
+-            var starter = CreateInstance(profile, "worn_sword");
++            var starter = CreateInstance(profile, CharacterClassCatalog.WeaponItemId(classId));
+             profile.presets.Add(new EquipmentPreset {
+                 id = "build_a", name = "预设 A · 基础", weapon = starter.instanceId
+             });
+--- a/Assets/Campaign/Runtime/Progression/SaveJson.cs
++++ b/Assets/Campaign/Runtime/Progression/SaveJson.cs
+@@ -43,13 +43,14 @@
+ 
+         public static string Number(long value) => value.ToString(CultureInfo.InvariantCulture);
+ 
+-        private static object ReadValue(string text, ref int index)
++        private static object ReadValue(string text, ref int index, int depth = 0)
+         {
++            if (depth > 32) throw new ArgumentException("存档嵌套层数异常");
+             Skip(text, ref index);
+             if (index >= text.Length) throw new ArgumentException("Unexpected end of JSON");
+             char ch = text[index];
+-            if (ch == '{') return ReadObject(text, ref index);
+-            if (ch == '[') return ReadArray(text, ref index);
++            if (ch == '{') return ReadObject(text, ref index, depth + 1);
++            if (ch == '[') return ReadArray(text, ref index, depth + 1);
+             if (ch == '"') return ReadString(text, ref index);
+             if (ch == 't' && Match(text, ref index, "true")) return true;
+             if (ch == 'f' && Match(text, ref index, "false")) return false;
+@@ -58,7 +59,7 @@
+             throw new ArgumentException($"Unexpected JSON token at {index}");
+         }
+ 
+-        private static Dictionary<string, object> ReadObject(string text, ref int index)
++        private static Dictionary<string, object> ReadObject(string text, ref int index, int depth)
+         {
+             var result = new Dictionary<string, object>(StringComparer.Ordinal);
+             index++;
+@@ -73,7 +74,7 @@
+                 if (Peek(text, index) != ':') throw new ArgumentException($"Expected ':' at {index}");
+                 index++;
+                 if (result.ContainsKey(key)) throw new ArgumentException($"Duplicate JSON key: {key}");
+-                result[key] = ReadValue(text, ref index);
++                result[key] = ReadValue(text, ref index, depth);
+                 Skip(text, ref index);
+                 char next = Peek(text, index++);
+                 if (next == '}') return result;
+@@ -81,7 +82,7 @@
+             }
+         }
+ 
+-        private static List<object> ReadArray(string text, ref int index)
++        private static List<object> ReadArray(string text, ref int index, int depth)
+         {
+             var result = new List<object>();
+             index++;
+@@ -89,7 +90,7 @@
+             if (Peek(text, index) == ']') { index++; return result; }
+             while (true)
+             {
+-                result.Add(ReadValue(text, ref index));
++                result.Add(ReadValue(text, ref index, depth));
+                 Skip(text, ref index);
+                 char next = Peek(text, index++);
+                 if (next == ']') return result;
+--- a/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
++++ b/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
+@@ -13,8 +13,10 @@
+         };
+         // SkillPlan.csv: first three prefer the matching slot; the fourth never displaces one.
+         private static readonly string[] Choices = {
+-            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm"
++            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm",
++            "summoner_drive", "summoner_recall", "summoner_feather", "summoner_shelter"
+         };
++        internal static bool IsChoice(string id) => Array.IndexOf(Choices, id) >= 0;
+         internal static readonly SkillLoadout Empty = new SkillLoadout(new string[Slots.Length]);
+         private readonly string[] ids;
+         private SkillLoadout(string[] ids) { this.ids = ids; }
+@@ -30,7 +32,7 @@
+ 
+         public InputActionId PreferredEmptySlot(string id, CombatBuild build)
+         {
+-            int index = Array.IndexOf(Choices, id);
++            int index = Array.IndexOf(Choices, id) % 4;
+             return index >= 0 && index < Slots.Length && ids[index] == null &&
+                 Array.IndexOf(ids, id) < 0 && build != null && build.HasUnlockedSkill(id)
+                 ? Slots[index] : InputActionId.None;
+--- a/Assets/Campaign/Runtime/Progression/V3Original.cs
++++ b/Assets/Campaign/Runtime/Progression/V3Original.cs
+@@ -7,18 +7,18 @@
+ {
+     // One immutable archive per existing slot, separate from the rotating .bak. Only the
+     // profile writer holds this object; the roster's read-only preview never creates files.
+-    internal sealed class V3Original
++    internal sealed class LegacyOriginal
+     {
+         readonly string source, archive;
+         readonly byte[] snapshot;
+ 
+-        internal V3Original(string slot, bool recovered, string observedPayload)
++        internal LegacyOriginal(string slot, bool recovered, int expectedVersion, string observedPayload)
+         {
+             source = recovered ? slot + ".bak" : slot;
+-            archive = slot + ".v3.original";
++            archive = slot + ".v" + expectedVersion.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".original";
+             snapshot = File.ReadAllBytes(source);
+             SaveEnvelope.Decode(Encoding.UTF8.GetString(snapshot), out int version, out string payload);
+-            if (version != 3 || payload != observedPayload)
++            if (version != expectedVersion || payload != observedPayload)
+                 throw new IOException("旧席位在读取期间发生变化，请重新进入。");
+             if (!File.Exists(archive)) Publish();
+         }

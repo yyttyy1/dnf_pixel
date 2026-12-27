@@ -1,0 +1,22 @@
+PASS Private P80 modes + P94 + P107
+PASS Missing anchor / duplicate install / locally modified remove all refused without mutation
+development: C# 9 PASS, 3 CS0169
+Campaign: 252 sources, P109_SOLO_ORDERS + P94_LIGHT
+disabled: C# 9 PASS, 3 CS0169
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+summoner: 229 loadouts × two doors, original IDs and key labels retained
+summoner: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+summoner: 18 echo retries and 18 trial retries / all six stages
+original: C# 9 PASS, 3 CS0169
+original: 229 admitted, 1832 masks, six-stage base clears
+PASS 18 paid/zero-cost commands, 18 failures and 18 fresh-pact clears
+PASS both default loadouts clear, idle fox and raw order spam cannot leave Beat
+PASS warning pulse, mitigation, hurt cancel, recall boost/expiry, priority, focus, no partner/target/MP, leave
+light: C# 9 PASS, 3 CS0169
+light: 229 admitted, 1832 masks, six-stage base clears
+PASS 18 paid/zero-cost commands, 18 failures and 18 fresh-pact clears
+PASS both default loadouts clear, idle fox and raw order spam cannot leave Beat
+PASS warning pulse, mitigation, hurt cancel, recall boost/expiry, priority, focus, no partner/target/MP, leave
+PASS Rollback: 502 upstream runtime files identical

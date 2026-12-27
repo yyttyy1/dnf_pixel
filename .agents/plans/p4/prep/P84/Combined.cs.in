@@ -1,0 +1,159 @@
+        Font font;
+        readonly CampaignSounds sounds = new CampaignSounds(new GameObject());
+        readonly System.Collections.Generic.HashSet<string> played = new();
+        string backup;
+        bool sailed;
+        byte[] previous;
+        int journeys;
+        string rosterRoot, seat;
+        bool silent;
+        string guardResult;
+
+        void StartSeat(string job,string road)
+        {
+            rosterRoot=Directory.CreateDirectory(job+road).FullName;
+            var roster=new CharacterRoster(rosterRoot);
+            new Campaign(config,roster.SavePath(CharacterRoster.Original));
+            if(job=="summoner") roster.CreateCampaign("桐灯",job,config);
+            seat=roster.Selected;
+            path=roster.SavePath(seat);
+        }
+
+        void PrepareVersion(string road)
+        {
+            string root = rosterRoot;
+            sailed = road == "bridge";
+            if (sailed)
+            {
+                CampaignDataFolder.MarkFirstCampaign(root,13);
+                var old = new SideStore(game.Service,seat,13);
+                Must(old.FinishSolo(SideActivity.MistCrossing,Run(),true,false)==SideResult.Applied,"prior voyage");
+            }
+            previous = File.ReadAllBytes(path);
+            backup = CampaignDataFolder.UpgradeAdventures(root,config,14);
+            Must(Directory.Exists(backup) && File.ReadAllBytes(path).SequenceEqual(previous),"backup before V14");
+            LanternHost(); CheckLamp();
+            if (sailed && P.classId=="swordsman") BeforeAddenda();
+        }
+
+        void BeforeAddenda()
+        {
+            string main=path;
+            path=Path.Combine(Directory.CreateDirectory("addenda-first").FullName,"save.json");
+            File.Copy(main,path);
+            LanternHost();
+            Must(game.Service.TryCommitAtomic(p=>{p.world.worldFlags.Add(TrialGate.CompletionFlag);return null;},out _),"prior ending");
+            EarlyFestival();
+            string economic=WithoutSide();
+            silent=true; Win(1,0,true); silent=false;
+            Must(game.Festival.Unlocked && world.Visual.AllLit && game.Rumors.Count==4 && world.Decorations.Table==TownDecor.Full &&
+                economic==WithoutSide(),"prior rescue and addenda retained");
+            CheckLamp();
+            path=main; LanternHost();
+            Console.WriteLine("PASS all addenda first, silent guard, no grant to original seat, lamp retained");
+        }
+
+        void RestartLocked()
+        {
+            byte[] saved=File.ReadAllBytes(path), ticket=File.ReadAllBytes(path+".side.pending");
+            for (int n=0;n<2;n++)
+            {
+                var fresh=new Campaign(config,path);
+                fresh.Sides=new SideStore(fresh.Service,seat,14);
+                fresh.Confirm();
+                Must(fresh.Pending && !fresh.Sides.State.LanternUnlocked && ticket.SequenceEqual(File.ReadAllBytes(path+".side.pending")) &&
+                    saved.SequenceEqual(File.ReadAllBytes(path)),"pending survives locked reload");
+            }
+        }
+
+        void CheckBackup()
+        {
+            string old=new CharacterRoster(backup).SavePath(seat);
+            Must(previous.SequenceEqual(File.ReadAllBytes(old)),"untouched migration copy");
+            var archived = new Campaign(config,old);
+            var original = new SideStore(archived.Service,seat,13).State;
+            Must(original.FerryLamp==sailed && !original.LanternUnlocked && original.Scene==LanternScene.Off && !original.QingTang06A,"old profile independent");
+            bool refused=false;
+            try { CampaignDataFolder.UpgradeAdventures(rosterRoot,config,13); }
+            catch (InvalidDataException) { refused=true; }
+            Must(refused && game.Festival.Unlocked,"downgrade rejected");
+        }
+
+        void CheckLamp()
+        {
+            Must(CurrentKeepsakes().FerryLamp==sailed,"no inherited or lost voyage");
+            GUI.draws.Clear(); canvas.Overview(world);
+            Must(GUI.draws.Count(d=>d.name=="side_keepsakes")== (sailed ? 1 : 0),"correct lamp count");
+            if(!sailed) return;
+            int lamp=GUI.draws.FindIndex(d=>d.name=="side_keepsakes");
+            var pos=GUI.draws[lamp].rect;
+            Must(pos.x==250 && pos.y==455 && pos.width==30 && pos.height==40,"P72 pier coordinates");
+            if(world.StreetLamps!=LanternScene.Off)
+                Must(lamp<GUI.draws.FindIndex(d=>d.name.StartsWith("Festival/")),"lamp before festival");
+        }
+
+        void SyncAudio()
+        {
+            var mix=AudioPrefs.Default; mix.Muted=silent;
+            Time.realtimeSinceStartupAsDouble += 1.0/120;
+            sounds.Sync(Score.None,mix,false,true);
+        }
+
+        void CheckRetreat()
+        {
+            var before = File.ReadAllBytes(path);
+            Walk(846,602); Key(InputKey.Z); Key(InputKey.Z); Key();
+            var q=world.Quay; q.Move(0,164-q.Y); q.Move(408-q.X,0);
+            Resources.Missing="TownV02/Lantern/masks";
+            Key(InputKey.Z); Key(); Key(InputKey.Z); Key();
+            Resources.Missing=null;
+            Must(world.AtQuay && !world.FerryAway && !game.Festival.Unlocked,"missing mask stays on quay");
+            Key(InputKey.Z); Key(); Key(InputKey.Z); Key();
+            Must(world.FerryAway,"second boarding succeeds");
+            Key(InputKey.Escape); Key();
+            Must(world.AtQuay && !world.FerryAway && world.Quay.X==320 && world.Quay.Y==224,"retreat safe");
+            Enter(5); Key();
+            Must(!world.AtQuay && before.SequenceEqual(File.ReadAllBytes(path)),"no exit grant");
+        }
+
+        void PlayWithCues(LanternVisit visit,LanternRun sim,LanternEnding ending)
+        {
+            AudioSource.Plays.Clear();
+            bool truth=false, back=false;
+            Pilot.Play(sim,ending,()=>{
+                SyncAudio();
+                if (!sim.Route.InCombat) return;
+                if (!truth || !back && sim.Duel.SafeSide)
+                {
+                    captions.Clear(); GUI.draws.Clear(); visit.Draw();
+                    truth |= captions.Any(s=>s.Contains("真身："));
+                    back |= captions.Any(s=>s.Contains("背侧："));
+                }
+            });
+            Must(truth && back,"HUD true silhouette and safe side");
+            string result=$"{sim.Duel.Tick}:{sim.Duel.Hp}:{sim.Duel.Mp}:{sim.Route.Ending}:{sim.Route.Kite}:{sim.Route.Copper}";
+            if(silent)
+            {
+                Must(guardResult==result && AudioSource.Plays.Count==0,"silent guard matched audible result");
+                return;
+            }
+            if(P.classId=="swordsman" && sim.Route.Order==LanternOrder.KiteFirst && ending==LanternEnding.Guarded) guardResult=result;
+            int Count(string suffix) => AudioSource.Plays.Count(p=>p.id=="Lantern"+suffix);
+            Must(Count("Dock")==2 && Count("Wheel")>0 && Count("Copper")==1 && Count("Kite")==1,"rail sounds");
+            Must(Count("Grab")==1 && Count("Theft")== (ending==LanternEnding.Guarded?0:1),"theft sounds");
+            Must(Count("Reclaim")== (ending==LanternEnding.Reclaimed?1:0),"reclaim sound");
+            Must(Count("Open")>0 && Count("Open")==Count("Raise") && Count("Seal")==Count("Free") &&
+                Count("Free")== (ending==LanternEnding.Uncovered?1:0),"puppet sounds");
+            foreach(var sound in AudioSource.Plays) played.Add(sound.id);
+            string row=$"{P.classId},{sim.Route.Order},{ending},{sim.Duel.Tick},{sim.Duel.Hp},{sailed},{AudioSource.Plays.Count}";
+            if(journeys++==0) File.WriteAllText("routes.csv","class,order,outcome,ticks,hp,voyageLamp,plays\n");
+            File.AppendAllText("routes.csv",row+"\n");
+            Console.WriteLine("PASS "+row);
+        }
+
+        void DoneFestival()
+        {
+            Must(journeys==12 && played.Count==12,"12 journeys and 12 sounds");
+            Console.WriteLine("PASS 12 journeys, 12 cues, V13 lamp + skip, backup, missing art, safe return");
+            sounds.Dispose(); canvas.Dispose();
+        }

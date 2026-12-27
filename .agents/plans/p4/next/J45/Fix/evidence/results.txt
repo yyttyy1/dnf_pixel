@@ -1,0 +1,18 @@
+PASS solo swordsman C seed=103 failed→retry→63→write lock→ending→reload
+PASS solo summoner C seed=103 failed→retry→63→write lock→ending→reload
+PASS SS0-town room=0c3a69c5fb774c4494772255997fbdf6 starts=0 resumes=0 replay=0
+PASS SS0-raid both writer locks blocked ACK; saved original receipt
+PASS SS0-raid room=6ee62000db874735be417c647b2fc38c starts=2 resumes=6 replay=7
+PASS SS1-town room=505c5c6f910040f19d0979639c685a19 starts=0 resumes=0 replay=0
+PASS SS1-raid room=98f141e4b78e4fd39e9f991f37bb9e91 starts=2 resumes=6 replay=7
+PASS SM0-town room=f76fc988b94244bd834f5f2d1e732c8b starts=0 resumes=0 replay=0
+PASS SM0-raid both writer locks blocked ACK; saved original receipt
+PASS SM0-raid room=2935e123beb74a64889f9ce685e15a6d starts=2 resumes=6 replay=7
+PASS SM1-town room=14a1c08471654bbdac549ea81b3c610c starts=0 resumes=0 replay=0
+PASS SM1-raid room=b50dea0799be4f0284effd2dccb64e08 starts=2 resumes=6 replay=7
+PASS MM0-town room=c9f090ccdcf54bcc8046d01b2ce80a71 starts=0 resumes=0 replay=0
+PASS MM0-raid both writer locks blocked ACK; saved original receipt
+PASS MM0-raid room=f87817877fe94e82a899a9302af8c4d5 starts=2 resumes=6 replay=7
+PASS MM1-town room=dce6858be0e04ce59d1d15af7ab333ad starts=0 resumes=0 replay=0
+PASS MM1-raid room=12d047de66c642718572e18f8db5ec0c starts=2 resumes=6 replay=7
+PASS J45/Fix 4645 checks; 12 rooms; E2 TCP 127.0.0.1; v6

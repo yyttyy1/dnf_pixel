@@ -1,0 +1,56 @@
+PASS standard: Lv10, 1880 XP, 4 wins at close, 0 rings, replay safe, C2-01 entered
+PASS bridge: recovery, exclusive bridge, 690 XP once, 1 real win(s)
+PASS bridge: Lv10, 1880 XP, 2 wins at close, 0 rings, replay safe, C2-01 entered
+PASS clock: recovery, exclusive clock, 690 XP once, 1 real win(s)
+PASS clock: Lv10, 1880 XP, 2 wins at close, 2 rings, replay safe, C2-01 entered
+PASS mixed: recovery, exclusive clock, 420 XP once, 2 real win(s)
+PASS mixed: Lv10, 1880 XP, 4 wins at close, 2 rings, replay safe, C2-01 entered
+PASS standard: mountain_trial, 0 bell, failed fight + R, repeat win unpaid, lock/retry, wall +80 XP, lit, 4 clears, reload -> 公告栏 · 交付首章委托
+PASS bridge: sentry_route, 0 bell, failed fight + R, repeat win unpaid, lock/retry, wall +80 XP, lit, 2 clears, reload -> C2-01   出发 · 空车轨道
+PASS clock: bell_gate, 1 bell, failed fight + R, repeat win unpaid, lock/retry, wall +80 XP, lit, 2 clears, reload -> C2-01   出发 · 空车轨道
+PASS all C2-01 entries; initial rescue hides revisit
+PASS immediate-1 c1_h01_lamplighter +80 XP grants=8 reload ending=灯下交班
+PASS immediate-2 c2_h01_shift +1450 XP grants=17 reload ending=留门
+PASS immediate-3 c3_h01_ferry +2590 XP grants=28 reload ending=留门
+PASS immediate-4 c4_h01_star +3000 XP grants=35 reload ending=留门
+TRIAL rematch=False ticks=1953 phases=6 hp=0
+TRIAL rematch=True ticks=1953 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 control rooms=16 grants=36 operations=31 reloads=41 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+PASS postgame c3_h01_ferry +0 XP grants=37 reload ending=留门
+PASS postgame c1_h01_lamplighter +0 XP grants=38 reload ending=灯下交班
+PASS postgame c2_h01_shift +0 XP grants=39 reload ending=灯下交班
+PASS postgame c4_h01_star +0 XP grants=40 reload ending=满座
+PASS damaged main: backup, ending, resave and reload
+LIMIT corrupt pair: both retained, campaign blocked: 原子结算未提交：原档与备份均无效，已保留原件，请先恢复或显式新建
+PASS concurrent c2_h01_shift +0 XP grants=37 reload ending=留门
+PASS stale session: cannot overwrite newer rumor
+ZERO chase four C1 optionalPool=0, guaranteed grants retained
+TRIAL rematch=False ticks=1953 phases=6 hp=0
+TRIAL rematch=True ticks=1953 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 chase-standard-AAA rooms=16 grants=36 operations=31 reloads=41 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+TRIAL rematch=False ticks=1953 phases=6 hp=0
+TRIAL rematch=True ticks=1953 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 chase-bridge-BBB rooms=14 grants=36 operations=31 reloads=39 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+TRIAL rematch=False ticks=1953 phases=6 hp=0
+TRIAL rematch=True ticks=1953 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 chase-clock-ABA rooms=14 grants=36 operations=31 reloads=39 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+ZERO guard four C1 optionalPool=0, guaranteed grants retained
+TRIAL rematch=False ticks=1951 phases=6 hp=0
+TRIAL rematch=True ticks=1951 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 guard-standard-AAA rooms=16 grants=36 operations=29 reloads=41 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+TRIAL rematch=False ticks=1951 phases=6 hp=0
+TRIAL rematch=True ticks=1951 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 guard-bridge-BBB rooms=14 grants=36 operations=29 reloads=39 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+TRIAL rematch=False ticks=1951 phases=6 hp=0
+TRIAL rematch=True ticks=1951 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 guard-clock-ABA rooms=14 grants=36 operations=29 reloads=39 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+ZERO flow four C1 optionalPool=0, guaranteed grants retained
+TRIAL rematch=False ticks=2111 phases=6 hp=0
+TRIAL rematch=True ticks=2111 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 flow-standard-AAA rooms=16 grants=36 operations=30 reloads=41 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+TRIAL rematch=False ticks=2111 phases=6 hp=0
+TRIAL rematch=True ticks=2111 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 flow-bridge-BBB rooms=14 grants=36 operations=30 reloads=39 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged
+TRIAL rematch=False ticks=2111 phases=6 hp=0
+TRIAL rematch=True ticks=2111 phases=6 hp=0
+COMPLETE fresh-to-reload seed=20261224 flow-clock-ABA rooms=14 grants=36 operations=30 reloads=39 withdrawal=unpaid locked=retry first=ending-only tail=留门 rematch=unchanged

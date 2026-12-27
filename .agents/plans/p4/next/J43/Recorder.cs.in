@@ -1,0 +1,110 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Buffers.Binary;
+using UnityEngine;
+using DnfPixel.Input;
+
+// IMGUI boundary only. Record texture calls and hit rectangles; do not start the engine.
+namespace UnityEngine.SceneManagement { static class SceneManager { public static void LoadScene(string s)=>throw new Exception("scene"); } }
+namespace UnityEngine
+{
+    enum TextureFormat { RGBA32 } enum FilterMode { Point } enum TextureWrapMode { Clamp }
+    enum ScaleMode { ScaleToFit } enum EventType { Repaint }
+    class Object
+    {
+        public string name;
+        bool dead;
+        public static implicit operator bool(Object o)=>o!=null&&!o.dead;
+        public static void Destroy(Object o) { if(o!=null) o.dead=true; }
+    }
+    class TextAsset:Object { public byte[] bytes; }
+    class Texture2D:Object
+    {
+        public static Texture2D whiteTexture=new Texture2D(1,1) { name="white" };
+        public int width,height; public FilterMode filterMode; public TextureWrapMode wrapMode;
+        public Texture2D(int w,int h,TextureFormat f=default,bool m=false){width=w;height=h;}
+        public bool LoadImage(byte[] b,bool ro=true)
+        {
+            if(b.Length<24||b[0]!=137) return false;
+            width=BinaryPrimitives.ReadInt32BigEndian(b.AsSpan(16)); height=BinaryPrimitives.ReadInt32BigEndian(b.AsSpan(20)); return true;
+        }
+    }
+    static class Resources
+    {
+        internal static string Missing, WrongSize;
+        public static T Load<T>(string name) where T:Object
+        {
+            string file="Project/Assets/Resources/"+name+(typeof(T)==typeof(TextAsset)?".bytes":".png");
+            if (name==Missing || !File.Exists(file)) return null;
+            var b=File.ReadAllBytes(file);
+            if(typeof(T)==typeof(TextAsset)) return new TextAsset {bytes=b,name=name} as T;
+            var t=new Texture2D(0,0){name=name}; if(!t.LoadImage(b)) return null;
+            if (name==WrongSize) t.width=1;
+            return t as T;
+        }
+        public static void UnloadAsset(Object o) {}
+    }
+    static class JsonUtility { public static T FromJson<T>(string s)=> JsonSerializer.Deserialize<T>(s,new JsonSerializerOptions{IncludeFields=true}); }
+    static class Debug { public static int warnings; public static void LogWarning(string s)=>warnings++; }
+    struct Color { public static Color white=>default; }
+    struct Color32 { public Color32(int a,int b,int c,int d){} public static implicit operator Color(Color32 c)=>default; }
+    struct Rect
+    {
+        public float x,y,width,height;
+        public Rect(float a,float b,float c,float d) { x=a;y=b;width=c;height=d; }
+        public float xMax=>x+width; public float yMax=>y+height;
+        public float yMin { get=>y; set { height=yMax-value; y=value; } }
+        public (float x,float y) center=>(x+width/2,y+height/2);
+        public bool Contains((float x,float y) p)=>p.x>=x&&p.x<xMax&&p.y>=y&&p.y<yMax;
+    }
+    static class Mathf { public static float Clamp(float x,float a,float b)=>Math.Clamp(x,a,b); public static float Round(float v)=>MathF.Round(v); public static float Max(float x,float y)=>Math.Max(x,y); public static float Min(float x,float y)=>Math.Min(x,y); }
+    class Event { public static Event current=new Event(); public EventType type; public (float,float) mousePosition; }
+    static class Input { public static string compositionString=""; }
+    static class Time { public static double unscaledTimeAsDouble; public static float unscaledDeltaTime; }
+    static class GUIContent { public static object none; } static class GUIStyle { public static object none; }
+    static class GUI
+    {
+        public static Color color;
+        public static List<(string name,Rect rect,Rect uv)> draws=new();
+        public static bool Button(Rect rect,object a,object b)=>rect.Contains(Event.current.mousePosition);
+        public static void Label(Rect r,string s) {throw new Exception(s);}
+        public static void BeginGroup(Rect r){} public static void EndGroup(){} public static void FocusControl(object o){}
+        public static void DrawTexture(Rect r,Texture2D t,ScaleMode mode=default)=>DrawTextureWithTexCoords(r,t,new Rect(0,0,1,1));
+        public static void DrawTextureWithTexCoords(Rect r,Texture2D t,Rect uv,bool alpha=true)
+        { if (!t) throw new Exception("invalid texture"); if (t.name!="white") draws.Add((t.name,r,uv)); }
+    }
+}
+namespace DnfPixel.Adventure
+{
+    public sealed partial class M4Game
+    {
+        enum RosterForm { Browse, Create }
+        RosterForm rosterForm;
+        bool rosterFocusField,rosterConfirm,focused=true,release,openKeys;
+        string rosterDraft,rosterNote,error,guideSite,guideDestination;
+        string RosterName="seat",BountyTitle="",StoryLine="";
+        int tab,rosterCursor; double Now=>0;
+        GuidePath guidePath; TownCanvas canvas;
+        class Binding { public bool IsOpen; public void Navigate(){} }
+        Binding bindings=new Binding();
+        class Preferences { public bool Testing; public void Check(double t,bool b){} }
+        Preferences prefs=new Preferences();
+        class Scene { public string name; public Scene scene=>this; }
+        Scene gameObject=new Scene();
+        object title,small,body;
+        void Panel(float x,float y,float w,float h){}
+        List<string> captions=new();
+        void Label(int x,int y,int w,string s,object style=null,int height=42)=>captions.Add(s);
+        bool Button(int x,int y,int w,string s,bool on=false){captions.Add(s); return false;}
+        string Key(InputActionId a)=>keys.KeyLabel(a);
+        void TouchSite()=>world.Touch(world.Near);
+        void EnterPause()=>Fence();
+        bool ResidentLandmark(int i)=>false;
+        void CloseLobby(){} void TickLobby(bool allow){} void TickSword(float n){} void TickSummon(float n){} void EchoBoardKeys(){}
+        void DrawEchoHunt(){} void DrawGuide(Rect r){} void DrawRoster(Rect r){} void DrawWardrobe(Rect r){} void DrawCodex(Rect r){}
+        void DrawBounty(Rect r){} void DrawForge(Rect r){} void DrawStory(Rect r){} void DrawSaves(Rect r){} void DrawSword(Rect r){}
+        void DrawSummon(Rect r){} void DrawLobby(Rect r){}
+    }
+}

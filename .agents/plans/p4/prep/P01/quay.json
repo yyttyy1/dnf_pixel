@@ -1,0 +1,86 @@
+{
+  "image": "quay.png",
+  "size": [
+    640,
+    640
+  ],
+  "columns": 8,
+  "cell": [
+    80,
+    80
+  ],
+  "pivot": [
+    40,
+    60
+  ],
+  "units": "world px, top left, +x east, +y south",
+  "frameOrder": "row major, zero based",
+  "maps": {
+    "dusk_town": {
+      "ring": "south_ring",
+      "center": [
+        846,
+        602
+      ],
+      "solo": [
+        782,
+        602
+      ]
+    },
+    "bell_quay": {
+      "ring": "home_ring",
+      "center": [
+        320,
+        280
+      ],
+      "solo": [
+        320,
+        224
+      ],
+      "pair": [
+        [
+          296,
+          224
+        ],
+        [
+          344,
+          224
+        ]
+      ]
+    }
+  },
+  "clips": {
+    "idle": {
+      "first": 0,
+      "count": 24,
+      "frameMs": 100,
+      "durationMs": 2400,
+      "loop": true,
+      "anchor": "center"
+    },
+    "respond": {
+      "first": 24,
+      "count": 16,
+      "frameMs": 100,
+      "durationMs": 1600,
+      "loop": true,
+      "anchor": "center"
+    },
+    "depart": {
+      "first": 40,
+      "count": 12,
+      "frameMs": 50,
+      "durationMs": 600,
+      "loop": false,
+      "anchor": "center"
+    },
+    "arrive": {
+      "first": 52,
+      "count": 12,
+      "frameMs": 50,
+      "durationMs": 600,
+      "loop": false,
+      "anchor": "landing"
+    }
+  }
+}

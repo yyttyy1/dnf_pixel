@@ -1,0 +1,84 @@
+diff --git a/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs b/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
+--- a/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
+@@ -21,7 +21,13 @@
+         internal bool EnterEcho(int index)
+         {
+             if (!CanEcho || index < 0 || index >= EchoLedger.Rooms.Length) return false;
+-            Echo = new EchoEncounter(Service, index);
++            var build = Service.CreateBuild();
++            if (P.classId == CharacterClassCatalog.Summoner && !build.HasUnlockedSkill("summoner_basic"))
++            {
++                Message = "当前角色尚未学会手击";
++                return false;
++            }
++            Echo = new EchoEncounter(Service, index, build);
+             Battle = Echo.Room;
+             regionalSkills = Echo.Slots;
+             Service.SetBattleActive(true);
+@@ -62,6 +68,9 @@
+         void LeaveEcho()
+         {
+             if (Echo.Victory == null) Message = "已撤回，目标和回响片保留。";
++            // A voluntary exit bypasses the simulation's defeat/clear cleanup.
++            Battle.ClearPendingInput();
++            Battle.DismissSummons();
+             Echo = null;
+             Battle = null;
+             regionalSkills = null;
+diff --git a/Assets/Campaign/Runtime/Adventure/EchoEncounter.cs b/Assets/Campaign/Runtime/Adventure/EchoEncounter.cs
+--- a/Assets/Campaign/Runtime/Adventure/EchoEncounter.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoEncounter.cs
+@@ -22,7 +22,7 @@
+         readonly string node, target;
+         readonly long number, seed;
+ 
+-        internal EchoEncounter(ProgressionService service, int index)
++        internal EchoEncounter(ProgressionService service, int index, CombatBuild build)
+         {
+             var p = service.Profile;
+             Index = index;
+@@ -32,13 +32,14 @@
+             seed = EchoReceipt.SeedFor(p, number);
+             string region = node.Substring(0, 2);
+             string branch = index == 0 ? null : region + (p.world.worldFlags.Contains("choice:" + region + "-B") ? "-B" : "-A");
+-            var build = service.CreateBuild();
+             Slots = p.skillLoadout.Snapshot(build);
+             Room = new BattleSimulation(Tune(service.Catalog.Config), true, build, Slots);
+             Room.StartEncounter(node, branch);
++            // RetryRoom renews the pact and gear observer from this one admission snapshot.
++            if (p.classId == CharacterClassCatalog.Summoner) SummonGear.Attach(Room);
+         }
+ 
+-        // Balance the four openings around a level-50 sword. Copy only the definitions whose
++        // Both professions share the level-50 opponents. Copy only the definitions whose
+         // numerical values differ. The choreography still uses the real room and branch IDs.
+         static CombatConfig Tune(CombatConfig source) => new CombatConfig {
+             animations = source.animations, skills = source.skills, chapterRooms = source.chapterRooms,
+diff --git a/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs b/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
+@@ -115,3 +115,3 @@
+                 ForgeLabel(new Rect(129,y+33,199,28),"推荐" + row.style + (marked ? " · 反制已录" : ""),16,marked ? Jade : Ivory);
+-                ForgeLabel(new Rect(65,y+64,364,32),row.challenge,17,Ivory);
++                ForgeLabel(new Rect(65,y+64,364,32),SummonGrowth.Caption(p,row.challenge),17,Ivory);
+                 if (ForgeButton(new Rect(329,y+12,95,44),"挑战",echoColumn == 0 && echoRow == i,ready && echoReview == null))
+@@ -132,3 +132,3 @@
+                 ForgeLabel(new Rect(507,y+28,119,24),status,16,reversed || pinned ? Jade : Ivory);
+-                ForgeLabel(new Rect(626,y+3,379,50),row.Trade,17,Ivory);
++                ForgeLabel(new Rect(626,y+3,379,50),SummonGrowth.Caption(p,row.Trade),17,Ivory);
+                 if (owned)
+diff --git a/Assets/Campaign/Runtime/Progression/EchoLedger.cs b/Assets/Campaign/Runtime/Progression/EchoLedger.cs
+--- a/Assets/Campaign/Runtime/Progression/EchoLedger.cs
++++ b/Assets/Campaign/Runtime/Progression/EchoLedger.cs
+@@ -67,7 +67,9 @@
+         }
+ 
+         // This predicate is deliberately one-way: the story and the trial never require echo progress.
+-        internal static bool Open(GameProfile p) => p.classId == "swordsman" && p.level == ProgressionCatalog.MaxLevel &&
++        internal static bool Open(GameProfile p) =>
++            (p.classId == CharacterClassCatalog.Swordsman || p.classId == CharacterClassCatalog.Summoner) &&
++            p.level == ProgressionCatalog.MaxLevel &&
+             p.world.worldFlags.Contains("clear:C4-04") && p.claimedRewards.Contains("c4_c04_boss") &&
+             p.claimedRewards.Contains("c4_q05_close");
+ 

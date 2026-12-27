@@ -1,0 +1,128 @@
+{
+  "scope": "只读预检，未加载正式授权表。职业槽位不等于护石槽位。",
+  "authorized": 0,
+  "proposalOnly": {
+    "id": "edge_storm_echo",
+    "name": "刃风·留岚",
+    "class": "swordsman",
+    "skill": "swordsman_edge_storm",
+    "segment": "wave",
+    "field": "segments[].carrier",
+    "from": "actor",
+    "to": "entity:edge_storm_echo"
+  },
+  "stages": {
+    "J26": {
+      "rows": 37,
+      "skills": 8,
+      "segments": 24,
+      "events": 10,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 24,
+        "segments[].durationScale": 24,
+        "segments[].events[].active": 10
+      },
+      "originalCommandsReplayedTwice": 13,
+      "legalLayouts": [
+        73,
+        73
+      ],
+      "levelAndSlotChecks": 4800,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 25
+    },
+    "P23": {
+      "rows": 43,
+      "skills": 10,
+      "segments": 30,
+      "events": 12,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 30,
+        "segments[].durationScale": 30,
+        "segments[].events[].active": 12
+      },
+      "originalCommandsReplayedTwice": 13,
+      "legalLayouts": [
+        229,
+        73
+      ],
+      "levelAndSlotChecks": 5100,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 25
+    },
+    "P39": {
+      "rows": 45,
+      "skills": 10,
+      "segments": 30,
+      "events": 12,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 30,
+        "segments[].durationScale": 30,
+        "segments[].events[].active": 12
+      },
+      "originalCommandsReplayedTwice": 15,
+      "legalLayouts": [
+        229,
+        229
+      ],
+      "levelAndSlotChecks": 5400,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 27
+    }
+  },
+  "trace": {
+    "cases": 16,
+    "events": 145,
+    "hits": 39,
+    "refused": [
+      "wrong attack source",
+      "wrong action or command",
+      "wrong pet",
+      "wrong action or command",
+      "unknown segment or command label",
+      "duplicate hit"
+    ]
+  },
+  "P53Original": "allMiss/allHit equal",
+  "refusals": [
+    "MISSING_SKILL",
+    "MISSING_SKILL",
+    "CLASS",
+    "MISSING_SEGMENT",
+    "OUT_OF_SCOPE",
+    "OUT_OF_SCOPE",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "TRACE_LABEL_ONLY",
+    "COMMAND_DRIFT",
+    "SHAPE_DRIFT",
+    "NO_FIELD",
+    "AMBIGUOUS_FIELD",
+    "AMBIGUOUS_SEGMENT",
+    "AMBIGUOUS_SKILL"
+  ]
+}

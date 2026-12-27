@@ -1,0 +1,34 @@
+--- a/Assets/Campaign/Runtime/Features/report/BattleReport.cs
++++ b/Assets/Campaign/Runtime/Features/report/BattleReport.cs
+@@ -150,7 +150,9 @@
+                 case "rift_ebb": case "rift_flood":
+-                    return $"汲能从脚下涌出，格挡无效。往画面上沿或下沿的干岸撤，也能在蓄力时用 {smash} 打断。";
++                    return battle.RiftBranch == null ? $"贴近汲能桩，读条刚亮时按 {smash} 打断。" :
++                        $"双桩汲能时，退到{(battle.RiftBranch == "C3-A" ? "上" : "下")}方绿岸等水退。";
+                 case "rift_flash":
+-                    return "青闪不能打断。第一阶段远离司闸，第二阶段飞扑锁定你原来的位置，亮圈后继续移动。";
++                    return battle.Enemies[0].Phase == 2 ? "飞扑能打中干岸。看见落点圈就朝场内纵移出圈。" : "青闪亮圈时上下错开司闸。";
+                 case "rift_reflux":
+-                    return "全场回流时去上、下干岸，或绕背踩黄框。追踪潮印则引到司闸身旁，锁红后立即出圈。";
++                    return battle.RiftStampHit ? "潮印变红就离开虚线圈，等水花落下再回来。" :
++                        $"回流一开始就往{(battle.RiftBranch == "C3-A" ? "上" : "下")}方绿岸撤，站稳等水退。";
+                 case "court_glint":
+--- a/Config/Campaign/ChapterSpawns.csv
++++ b/Config/Campaign/ChapterSpawns.csv
+@@ -15,9 +15,9 @@
+ C2-04,mine_slinger,ore-1,762,500
+-C3-01,rift_siphon,c3-01-post,380,500
+-C3-02,rift_siphon,c3-02-post,408,500
+-C3-02,rift_warden,c3-02-hammer,510,500
+-C3-03,rift_siphon,c3-03-near,380,500
+-C3-03,rift_warden,c3-03-hammer,666,548
+-C3-03,rift_siphon,c3-03-far,559,506
+-C3-04,rift_lockmaster,c3-04-boss,398,500
++C3-01,rift_siphon,c3-01-post,422,500
++C3-02,rift_siphon,c3-02-post,426,500
++C3-02,rift_warden,c3-02-hammer,578,534
++C3-03,rift_siphon,c3-03-near,424,500
++C3-03,rift_warden,c3-03-hammer,768,548
++C3-03,rift_siphon,c3-03-far,606,484
++C3-04,rift_lockmaster,c3-04-boss,482,500
+ C4-01,court_mirror,mirror-1,580,500

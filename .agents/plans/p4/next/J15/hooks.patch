@@ -1,0 +1,163 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -28,5 +28,9 @@
+         internal bool InTrial => Trial.State != TrialState.Town;
+         internal bool InRoom => InTrial || Battle != null;
+-        internal bool Pending => First.RewardBlocked || route.PendingNode != null;
++        internal bool Pending => EndingRetry || First.RewardBlocked || route.PendingNode != null;
++        internal bool EndingRetry { get; private set; }
++        internal Action ShowSummit;
++        internal Action<bool> ShowHomecoming;
++        internal int PatrolOffer { get; private set; } = -1;
+         internal bool Defeated => Practice != null ? Practice.Done && !Practice.Passed : Battle?.Phase == BattlePhase.Defeated || Trial.State == TrialState.Failed;
+         internal bool Cleared => Practice != null ? Practice.Passed : InTrial ? Trial.State == TrialState.Cleared : First.Active ?
+@@ -98,4 +102,5 @@
+             if (InRoom || Trail.Active) return;
+             ResetSiteOffers();
++            PatrolOffer = -1;
+             Options.Clear();
+             Selected = 0;
+@@ -107,7 +112,7 @@
+                 if (next.Action == ChapterAction.EnterTrial)
+                 {
+-                    Options.Add(((Ended ? "已通关 · 再战" : "终局试炼") + " · 抹平者", "仅可用普攻、追斩、破势、回风守和跳跃", () => {
+-                        if (!Trial.Enter((ulong)P.seed)) Message = "试炼未开放";
+-                        else { NewRound(); DrainTrial(); }
++                    Options.Add(((Ended ? "已通关 · 再战" : "终局试炼") + " · 抹平者", "查看山门 · 单人挑战、回响追件与回镇补遗", () => {
++                        if (ShowSummit != null) ShowSummit();
++                        else StartSoloTrial();
+                     }));
+                     continue;
+@@ -130,7 +135,33 @@
+         }
+ 
++        internal bool StartSoloTrial()
++        {
++            if (!Walking || !Trial.Enter((ulong)P.seed)) { Message = "山门未开放，请核对主线交付。"; return false; }
++            NewRound();
++            DrainTrial();
++            return true;
++        }
++
++        void ConfirmEnding()
++        {
++            bool first = !Ended;
++            if (first && !Trial.TryRecordEnding(Trial.PendingEndingId, out Message))
++            {
++                EndingRetry = true;
++                Sound("UiError");
++                return;
++            }
++            EndingRetry = false;
++            if (first) Win("TrialVictory");
++            Trial.ReturnToTown();
++            Refresh();
++            Message = first ? "青棠在南门等你交班。" : "已回南门，可重读镇志尾页。";
++            ShowHomecoming?.Invoke(first);
++        }
++
+         internal void Confirm()
+         {
+             if (Trail.Active) return;
++            if (InTrial && Cleared) { ConfirmEnding(); return; }
+             if (Practice != null) { Leave(); return; }
+             if (Pending)
+@@ -151,9 +182,5 @@
+             if (InTrial)
+             {
+-                if (Cleared && !Ended)
+-                {
+-                    if (!Trial.TryRecordEnding(Trial.PendingEndingId, out Message)) { Sound("UiError"); return; }
+-                    if (Ended) Win("TrialVictory");
+-                }
++                if (Cleared) return; // Only explicit confirmation may settle the last bell.
+                 Trial.ReturnToTown();
+             }
+@@ -302,4 +329,5 @@
+         void OfferFirstRoom(string way, string node, bool backtrack)
+         {
++            if (backtrack) PatrolOffer = Options.Count;
+             string title = config.chapterRooms.Single(r => r.nodeId == node).name;
+             string verb = backtrack ? "补打" : "出发";
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -62,4 +62,5 @@
+                 if (controls.Paused) { PauseHud(); return; }
+                 if (game.Trail.Active) { DrawTrailHud(); return; }
++                if (visitPage != VisitPage.Closed) { DrawHomecoming(); return; }
+                 if (atlas != AtlasPage.Closed) { DrawAtlas(); return; }
+                 if (game.Running && keys.Profile.GetKey(Pause)==InputKey.None && Button(1120,110,130,"暂停"))
+@@ -155,4 +156,5 @@
+             {
+                 bool routes = game.SiteRoutes;
++                if (routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
+                 Panel(48,126,751,474);
+                 Label(76,138,306,SiteName(game.ActiveSite),title);
+@@ -280,12 +282,12 @@
+         {
+             DrawReport();
+-            if (game.InTrial && game.Cleared) DrawFinaleHud();
++            if (game.InTrial && game.Cleared) { DrawFinaleHud(); DrawEndingReceipt(); return; }
+             if (game.InTrial && game.Defeated && !game.Pending) { TrialFailureMenu(); return; }
+             Panel(302,165,676,310);
+-            string titleText = game.Pending ? "结算待重试" : game.Defeated ? "挑战失败" : game.InTrial ? "战胜抹平者" : "战斗胜利";
++            string titleText = game.Pending ? "结算待重试" : game.Defeated ? "挑战失败" : "战斗胜利";
+             Label(335,192,597,titleText,title);
+             if (!FirstForgeReceipt()) Label(335,245,600,game.Defeated ? "重试会恢复本场生命、蓝量及冷却。" : game.Message, body,95);
+             if (game.Defeated && Button(336,376,269,Key(Retry)+"   重试",true)) { game.Retry(); controls.Flush(); DrawStage(); return; }
+-            var verb = game.Pending ? "重试结算" : game.InTrial && game.Cleared ? "记录通关并回镇" : "回镇";
++            var verb = game.Pending ? "重试结算" : "回镇";
+             if (Button(624,376,314,Key(Interact)+"   "+verb,!game.Defeated)) Confirm();
+         }
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -44,4 +44,6 @@
+                 config = JsonUtility.FromJson<CombatConfig>(combatConfig.text);
+                 game = new Campaign(config, RosterSavePath());
++                game.ShowSummit = OpenSummit;
++                game.ShowHomecoming = OpenHomecoming;
+                 keys = new InputRouter(new InputSettingsStore(Path.Combine(DataFolder, "input.json")));
+                 controls = new CampaignControls(game, keys);
+@@ -86,5 +88,5 @@
+         {
+             if (error != null) return;
+-            if (TickAtlas()) { SyncSound(); return; }
++            if (TickHomecoming() || TickAtlas()) { SyncSound(); return; }
+             bool paused=controls.Paused;
+             if (!PreferencesFrame()) world.Frame(Time.unscaledDeltaTime * 1000f,false);
+--- a/Assets/Campaign/Runtime/Features/story/StoryHud.cs
++++ b/Assets/Campaign/Runtime/Features/story/StoryHud.cs
+@@ -59,19 +59,26 @@
+             if (storyIndex > 0 && Button(236, 379, 131, "上一页")) StoryTurn(storyIndex - 1);
+             if (storyIndex < last && Button(744, 379, 131, "下一页")) StoryTurn(storyIndex + 1);
++            else if (storyIndex == last && game.Ended && Button(744, 379, 131, "南门交班", true))
++            { OpenHomecoming(false); return; }
+             if (Button(398, 379, 148, "翻至卷末")) StoryTurn(last);
+             if (Button(562, 379, 151, "回到卷首")) StoryTurn(0);
+ 
+             var entry = book.Pages[storyIndex];
+-            if (storyImage != entry.art)
+-            {
+-                storyImage = entry.art;
+-                storyPicture = Resources.Load<Texture2D>("P4/story/" + entry.art);
+-                if (storyPicture) storyPicture.filterMode = FilterMode.Point;
+-            }
+-            if (storyPicture) GUI.DrawTexture(new Rect(236, 20, 640, 176), storyPicture);
++            DrawStoryArt(entry.art, new Rect(236, 20, 640, 176));
+             Label(236, 203, 440, entry.title, title, 46);
+             Label(690, 208, 184, "已记   " + (storyIndex + 1) + " / " + book.Pages.Count, small, 40);
+             Label(236, 252, 640, entry.text, storyType, 112);
+         }
++
++        void DrawStoryArt(string art, Rect destination)
++        {
++            if (storyImage != art)
++            {
++                storyImage = art;
++                storyPicture = Resources.Load<Texture2D>("P4/story/" + art);
++                if (storyPicture) storyPicture.filterMode = FilterMode.Point;
++            }
++            if (storyPicture) GUI.DrawTexture(destination, storyPicture);
++        }
+     }
+ }

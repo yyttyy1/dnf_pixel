@@ -1,0 +1,2401 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -38,12 +38,12 @@
+             First.Completed || First.GateReached : Battle != null && route.Phase != ChapterPhase.Fighting && !Defeated && !Pending;
+         internal bool Running => InRoom && !Defeated && !Cleared && !Pending;
+         internal GameProfile P => Service.Profile;
+-        internal bool FirstChapterOnly => CharacterClassCatalog.FirstChapterOnly(P.classId);
+-        internal int RoomCount => FirstChapterOnly ? 4 : 16;
++        internal bool Summoner => P.classId == CharacterClassCatalog.Summoner;
++        internal int RoomCount => 16;
+         internal bool Ended => P.world.worldFlags.Contains(TrialGate.CompletionFlag);
+         internal Action<CombatEvent> Signal;
+         internal string LastSignal = "";
+-        internal string Objective => Options.Count > 0 ? Options[Selected].name : FirstChapterOnly ? "首章已完成  ·  召唤师测试席" : "暂无可用路线";
++        internal string Objective => Options.Count > 0 ? Options[Selected].name : "暂无可用路线";
+         internal readonly (SkillDefinition skill, int level)[] SkillChoices;
+         internal static readonly InputActionId[] Slots = {
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+@@ -81,15 +81,23 @@
+         BattleSimulation StartRegional(string id, string branch)
+         {
+             Battle = ChapterBattle.Start(Service, id, branch);
++            if (Battle == null) return null;
+             NewRound();
+             regionalBuild = Battle.Build;
+             regionalSkills = P.skillLoadout.Snapshot(regionalBuild);
+             return Battle;
+         }
+ 
+-        internal CombatCommand Command(int x, int y, Func<InputActionId, bool> pressed)
++        internal CombatCommand Command(int x, int y, Func<InputActionId, bool> pressed,
++            Func<InputActionId, bool> held = null, bool consumed = false, int? dx = null, int? dy = null)
+         {
+             if (Practice != null) return Practice.Command(pressed);
++            var input = LoadoutCommand(x, y, pressed);
++            return Summoner ? SummonControls.Read(x, y, pressed, held ?? (_ => false), consumed, dx, dy, input) : input;
++        }
++
++        CombatCommand LoadoutCommand(int x, int y, Func<InputActionId, bool> pressed)
++        {
+             if (InTrial) return new CombatCommand(x, y, pressed(InputActionId.BasicAttack),
+                 pressed(InputActionId.Chase), pressed(InputActionId.Break), pressed(InputActionId.Guard),
+                 pressed(InputActionId.Jump));
+@@ -143,7 +151,6 @@
+ 
+         internal bool StartSoloTrial()
+         {
+-            if (FirstChapterOnly) { Message = "召唤师测试席仅开放首章。"; return false; }
+             if (!Walking || !Trial.Enter((ulong)P.seed)) { Message = "山门未开放，请核对主线交付。"; return false; }
+             NewRound();
+             DrainTrial();
+@@ -368,7 +375,7 @@
+     {
+         internal TideDrill Practice { get; private set; }
+ 
+-        bool PracticeOpen(ChapterOptions options) => !InRoom && !Pending && !First.Active &&
++        bool PracticeOpen(ChapterOptions options) => !Summoner && !InRoom && !Pending && !First.Active &&
+             route.Phase == ChapterPhase.Town && P.level >= 28 && P.level <= 32 &&
+             options.Main.Any(s => s.NodeId == "C3-04" && s.Action == ChapterAction.Fight) &&
+             P.claimedRewards.Contains("c3_c03_clear") && P.claimedRewards.Contains("c3_q04_record") &&
+--- a/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
+@@ -24,6 +24,7 @@
+             traverseX = traverseY = null;
+             keys.ClearUnconsumed();
+             game.Battle?.ClearPendingInput();
++            game.Trial.ClearPendingInput();
+         }
+ 
+         internal void SetPaused(bool value) { Paused = value; Flush(); }
+@@ -56,18 +57,19 @@
+             // Keep the direction of the first short tap separate from current walking axes.
+             if (ticks == 0)
+             {
+-                if (keys.IsPressed(Traverse) && !traverseX.HasValue && game.Battle != null && game.Practice == null)
++                if (keys.IsPressed(Traverse) && !traverseX.HasValue && game.Practice == null &&
++                    (game.Battle != null || game.InTrial && game.Summoner))
+                 {
+-                    traverseX = x == 0 && y == 0 && game.Battle.Summon == null ? game.Battle.Facing : x;
++                    traverseX = x == 0 && y == 0 && !game.Summoner ? game.Battle.Facing : x;
+                     traverseY = y;
+                 }
+                 return;
+             }
+             bool interact = keys.IsPressed(Interact);
+             bool rang = game.ClockFight && interact && game.First.UseBell();
+-            if (game.Battle?.Summon != null && game.Practice == null)
++            if (game.Summoner && game.Practice == null)
+             {
+-                var first = SummonControls.Read(x, y, keys.IsPressed, keys.IsHeld, rang, traverseX, traverseY);
++                var first = game.Command(x, y, keys.IsPressed, keys.IsHeld, rang, traverseX, traverseY);
+                 var repeat = new CombatCommand(x, y, held: first.Held);
+                 traverseX = traverseY = null;
+                 keys.ClearUnconsumed();
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -129,7 +129,7 @@
+             {
+                 string near = world.Near;
+                 Panel(18,16,650,68);
+-                Label(38,28,312,game.FirstChapterOnly ? "暮铃镇  /  召唤师测试席" : game.Ended ? "旅程已完成" : "暮铃镇   /   铃庭环街",title);
++                Label(38,28,312,game.Ended ? "旅程已完成" : game.Summoner ? "暮铃镇  /  召唤师" : "暮铃镇   /   铃庭环街",title);
+                 Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/{game.RoomCount}",small);
+                 Panel(694,16,568,68);
+                 if(Button(704,25,87,world.Running ? "步行" : "跑步")) world.Running = !world.Running;
+@@ -171,7 +171,7 @@
+             if (tab == 0)
+             {
+                 bool routes = game.SiteRoutes;
+-                if (!game.FirstChapterOnly && routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
++                if (routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
+                 Panel(48,126,751,474);
+                 Label(76,138,306,SiteName(game.ActiveSite),title);
+                 if (routes && game.TownPages > 1)
+@@ -190,8 +190,6 @@
+                         game.PickSiteRow(i); controls.Flush(); SyncPanel(); DrawStage(); return;
+                     }
+                 }
+-                if (routes && game.FirstChapterOnly && game.SiteCount == 0)
+-                    Label(76,241,694,"首章测试已完成。回到街上，打开冒险册中的角色名册可切换角色。",body,100);
+                 if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+                 Panel(841,126,386,474);
+                 if (game.RumorPanel > 1) DrawRumorPanel();
+@@ -246,7 +244,14 @@
+                 int y = 290 + i*72;
+                 int slot = Array.IndexOf(equipped,skill.id);
+                 Label(80,y,230,$"Lv.{level}    {skill.name}");
+-                string rule = skill.id == "swordsman_parry" ? "    完美格挡后使用" : "";
++                string rule = skill.id switch {
++                    "swordsman_parry" => "    完美格挡后使用",
++                    "summoner_drive" => "    火狐扫近身群敌",
++                    "summoner_recall" => "    召回伙伴，强化下一令",
++                    "summoner_feather" => "    铃鸮锁前方最远敌脚下",
++                    "summoner_shelter" => "    矿甲犰减伤一半，持续3秒",
++                    _ => ""
++                };
+                 Label(332,y,600,$"蓝量 {skill.mp:0}    基础冷却 {skill.cooldown:0.#} 秒{rule}",small);
+                 if (!build.HasUnlockedSkill(skill.id)) Label(1020,y,166,"未学会",small);
+                 else if (slot >= 0) Label(1000,y,200,"已装配 · " + Key(Campaign.Slots[slot]),small);
+--- a/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
+@@ -21,7 +21,13 @@
+         internal bool EnterEcho(int index)
+         {
+             if (!CanEcho || index < 0 || index >= EchoLedger.Rooms.Length) return false;
+-            Echo = new EchoEncounter(Service, index);
++            var build = Service.CreateBuild();
++            if (P.classId == CharacterClassCatalog.Summoner && !build.HasUnlockedSkill("summoner_basic"))
++            {
++                Message = "当前角色尚未学会手击";
++                return false;
++            }
++            Echo = new EchoEncounter(Service, index, build);
+             Battle = Echo.Room;
+             regionalSkills = Echo.Slots;
+             Service.SetBattleActive(true);
+@@ -62,6 +68,9 @@
+         void LeaveEcho()
+         {
+             if (Echo.Victory == null) Message = "已撤回，目标和回响片保留。";
++            // A voluntary exit bypasses the simulation's defeat/clear cleanup.
++            Battle.ClearPendingInput();
++            Battle.DismissSummons();
+             Echo = null;
+             Battle = null;
+             regionalSkills = null;
+--- a/Assets/Campaign/Runtime/Adventure/EchoEncounter.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoEncounter.cs
+@@ -22,7 +22,7 @@
+         readonly string node, target;
+         readonly long number, seed;
+ 
+-        internal EchoEncounter(ProgressionService service, int index)
++        internal EchoEncounter(ProgressionService service, int index, CombatBuild build)
+         {
+             var p = service.Profile;
+             Index = index;
+@@ -32,13 +32,14 @@
+             seed = EchoReceipt.SeedFor(p, number);
+             string region = node.Substring(0, 2);
+             string branch = index == 0 ? null : region + (p.world.worldFlags.Contains("choice:" + region + "-B") ? "-B" : "-A");
+-            var build = service.CreateBuild();
+             Slots = p.skillLoadout.Snapshot(build);
+             Room = new BattleSimulation(Tune(service.Catalog.Config), true, build, Slots);
+             Room.StartEncounter(node, branch);
++            // RetryRoom renews the pact and gear observer from this one admission snapshot.
++            if (p.classId == CharacterClassCatalog.Summoner) SummonGear.Attach(Room);
+         }
+ 
+-        // Balance the four openings around a level-50 sword. Copy only the definitions whose
++        // Both professions share the level-50 opponents. Copy only the definitions whose
+         // numerical values differ. The choreography still uses the real room and branch IDs.
+         static CombatConfig Tune(CombatConfig source) => new CombatConfig {
+             animations = source.animations, skills = source.skills, chapterRooms = source.chapterRooms,
+--- a/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoHuntHud.cs
+@@ -113,7 +113,7 @@
+                 if (echoPortraits[i]) GUI.DrawTextureWithTexCoords(new Rect(53,y+7,70,60), echoPortraits[i], new Rect(0,5f/6,1f/8,1f/6));
+                 ForgeLabel(new Rect(129,y+4,198,32),row.title,20,Gold);
+                 ForgeLabel(new Rect(129,y+33,199,28),"推荐" + row.style + (marked ? " · 反制已录" : ""),16,marked ? Jade : Ivory);
+-                ForgeLabel(new Rect(65,y+64,364,32),row.challenge,17,Ivory);
++                ForgeLabel(new Rect(65,y+64,364,32),SummonGrowth.Caption(p,row.challenge),17,Ivory);
+                 if (ForgeButton(new Rect(329,y+12,95,44),"挑战",echoColumn == 0 && echoRow == i,ready && echoReview == null))
+                 { EchoAction(0,i); return; }
+             }
+@@ -130,7 +130,7 @@
+                 ForgeTile(row.Item,466,y+12,32);
+                 ForgeLabel(new Rect(507,y+3,119,26),row.Name,18,Gold);
+                 ForgeLabel(new Rect(507,y+28,119,24),status,16,reversed || pinned ? Jade : Ivory);
+-                ForgeLabel(new Rect(626,y+3,379,50),row.Trade,17,Ivory);
++                ForgeLabel(new Rect(626,y+3,379,50),SummonGrowth.Caption(p,row.Trade),17,Ivory);
+                 if (owned)
+                 {
+                     string action = reversed ? "免费还原" : equipped ? "启用反面" : "需穿原件";
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -137,6 +137,7 @@
+             FocusPreferences(focused);
+             if (focused) return;
+             game?.Battle?.SuspendSummons();
++            game?.Trial.SuspendSummons();
+             world.Freeze();
+             if (game.Running && !controls.Paused) { controls.SetPaused(true); EnterPause(); }
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SummonArt.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonArt.cs
+@@ -17,7 +17,7 @@
+         long run;
+         int lastAge, facing, turnStart, turnLength, turnBase;
+         bool walking;
+-        float previousX, previousY;
++        float previousX, previousY, stride;
+ 
+         internal SummonArt(Transform root)
+         {
+@@ -72,7 +72,7 @@
+             return ("motion", (left ? 24 : 16) + ((left ? 4 : 0) + phase - 4) % 8);
+         }
+ 
+-        void Ground(BattleSimulation b, LayeredHeroSprites view, WornAppearance worn)
++        (string sheet, int frame) Ground(BattleSimulation b)
+         {
+             var s = b.Summon;
+             bool left = b.Facing < 0;
+@@ -86,7 +86,7 @@
+             }
+             var (sheet, frame) = GroundFrame(age - turnStart, turnBase, turnLength, left, walking);
+ 
+-            view.Draw(worn,sheet,frame,b.Facing);
++            return (sheet,frame);
+         }
+ 
+         internal void Draw(BattleSimulation b, Transform root, SpriteRenderer body, SpriteRenderer shadow,
+@@ -96,24 +96,46 @@
+             Hide();
+             if (run != s.RunId)
+             {
+-                run = s.RunId; previousX = b.X; previousY = b.Y;
++                run = s.RunId; stride = 0; previousX = b.X; previousY = b.Y;
+                 facing = b.Facing; walking = false; turnStart = lastAge = turnLength = 0;
+                 System.Array.Clear(travelled, 0, travelled.Length);
+             }
+             int z = Mathf.RoundToInt(b.Y) * 3 + 2;
+-            float y = b.Y - b.JumpHeight;
++            float y = b.Hp <= 0 ? b.Y : b.Y - b.JumpHeight;
+             bool left = b.Facing < 0;
+             root.position = CombatSliceView.Position(b.X, y);
+             root.localScale = Vector3.one; root.localRotation = Quaternion.identity;
+             shadow.enabled = true; shadow.transform.position = CombatSliceView.Position(b.X, b.Y);
+             body.flipX = left; body.sortingOrder = z;
+-            body.color = s.Phased ? new Color(.6f,.88f,1,.45f) : Color.white;
+-            int phase = (SummonPact.BlinkTime - s.Blink) * 8 / SummonPact.BlinkTime;
+-            if (b.HurtMs > 0 || b.Hp <= 0) view.Draw(worn,"hurt",Mathf.Clamp((int)((360-b.HurtMs)/120),0,2),b.Facing);
+-            else if (s.Blink > 0) view.Draw(worn,"blink",phase,b.Facing);
+-            else if (b.IsJumping) view.Draw(worn,"jump",Mathf.Clamp((int)(b.HeroFlightMs / 70),0,7),b.Facing);
+-            else if (s.Cast > 0) view.Draw(worn,"cast",(60 - s.Cast) / 10,b.Facing);
+-            else Ground(b,view,worn);
++            body.color = Color.white;
++            int age = SummonPact.BlinkTime - s.Blink;
++            int phase = age * 8 / SummonPact.BlinkTime;
++            var ground = Ground(b);
++            var pose = Signal.Sample(b, out int tick);
++            float delta = Vector2.Distance(new Vector2(previousX, previousY), new Vector2(b.X,b.Y));
++            if (s.Age != lastAge && s.Blink == 0 && b.Walking && !b.IsJumping && b.HurtMs <= 0)
++                stride = (stride + delta) % 48f;
++            if (pose == null) view.Draw(worn, ground.sheet, ground.frame, b.Facing);
++            else if (pose == Signal.BlinkCast && s.Phased) view.Conceal();
++            else
++            {
++                int slot = pose.Slot(tick,b.Facing);
++                bool stepping = slot < 256 && b.Walking;
++                if (stepping) slot = slot * 8 + ((int)(stride / 6) + (left ? 4 : 0)) % 8;
++                view.Draw(worn,stepping ? "stride" : "action",slot,b.Facing);
++            }
++
++            // The rabbit and glints are already in J48. P11/12 have no attached art; use
++            // J38's separate native-side sheets only on complete figures, never during a cut.
++            bool attached = s.Blink == 0 || age < 3 || age >= 14;
++            if (pose != null && attached && b.Hp > 0)
++            {
++                int star = (left ? 24 : 16) + s.Age / 12 % 8;
++                float x = b.X - b.Facing * 15;
++                Place(3, Frame("J38/spirit",star,256,192,180,32), x, y, z-1, false);
++                Place(4, Frame("J38/fx",star,256,192,180,32), x, y, z-1, false);
++            }
++            if (b.Hp <= 0) return;
+ 
+             Sprite Wind(int index) => Frame("mobility/wind", index, 80, 80, 68);
+             if (s.Blink > 0)
+@@ -122,9 +144,8 @@
+                 Place(6, Wind(16 + phase), s.ToX, s.ToY, z + 1, left);
+             }
+             else if (b.WindTicks > 0 || b.Windborne) Place(5, Wind(s.Age / 6 % 8), b.X, y, z - 1, left);
+-            if (s.Ward > 0) Place(7, Wind(24 + s.Age / 6 % 8), b.X, y, z + 1, left);
++            if (s.Ward > 0 && attached) Place(7, Wind(24 + s.Age / 6 % 8), b.X, y, z + 1, left);
+ 
+-            float delta = Vector2.Distance(new Vector2(previousX, previousY), new Vector2(b.X,b.Y));
+             for (int i = 0; i < 3; ++i)
+             {
+                 if (!s.IsActive(i)) { travelled[i] = 0; continue; }
+@@ -140,9 +161,18 @@
+                 else if (attack > 0) frame = Frame(extra, 16 + (32-attack)/4, ppu: 64f/3);
+                 else frame = Frame("familiar/" + name, s.Age/15%8, ppu: 64f/3);
+                 float x = b.X + b.Facing * (offset[i] + (attack > 32 ? attack - 32 : 0));
++                float petY = b.Y + lane[i];
++                if (s.Recall > 0) x = b.X + b.Facing * (i == 0 ? 47 : -43);
++                if (i == 2 && s.Shelter > 0) x = b.X + b.Facing * 78;
++                if (i == 1 && s.Feather > 0)
++                {
++                    float t = 1f - s.Feather / (float)SummonPact.FeatherDelay;
++                    x = Mathf.Lerp(x, s.FeatherX, t);
++                    petY = Mathf.Lerp(petY, s.FeatherY - 27, t) - 48 * Mathf.Sin(Mathf.PI * t);
++                }
+                 // Reflect the formation instead of stacking followers on the owner at the room edge.
+                 if (x < 32 || x > BattleSimulation.Width - 32) x = 2 * b.X - x;
+-                Place(i, frame, x, b.Y + lane[i], z + (i == 2 ? 2 : -2), left);
++                Place(i, frame, x, petY, z + (i == 2 ? 2 : -2), left);
+             }
+             lastAge = s.Age; previousX = b.X; previousY = b.Y;
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SummonBar.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonBar.cs
+@@ -7,7 +7,7 @@
+     {
+         void SummonBar(SummonPact s)
+         {
+-            Panel(22,634,1236,79);
++            Panel(22,624,1236,89);
+             string Status(int slot, int cd, string order, string cost)
+             {
+                 int life = s.Life(slot);
+@@ -15,18 +15,40 @@
+                 if (life <= SummonPact.Renewal) return $"剩 {life/120f:0.0}秒 · 长按续约";
+                 return $"{life/120f:0.0}秒 · " + (cd > 0 ? $"冷却 {cd/120f:0.0}" : order);
+             }
+-            Label(42,637,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,"追令 20蓝","32蓝"),small,33);
+-            Label(436,637,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,"截令 25蓝","并截令 25蓝"),small,33);
+-            Label(838,637,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞","22蓝"),small,33);
++            Label(42,626,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,"追令 20蓝","32蓝"),small,28);
++            Label(436,626,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,"截令 25蓝","并截令 25蓝"),small,28);
++            Label(838,626,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞","22蓝"),small,28);
++            for (int i = 0; i < Campaign.Slots.Length; ++i)
++            {
++                var id = game.Battle.SummonSlot(i);
++                int k = SummonPact.ChoiceSlot(id);
++                string text = "空槽";
++                if (k >= 0)
++                {
++                    float cd = game.Battle.GetSkillCooldownMs(id) / 1000;
++                    int active = k == 1 ? s.Recall : k == 2 ? s.Feather : k == 3 ? s.Shelter : 0;
++                    string hint = game.Battle.GetSkillAvailability(id) switch {
++                        SkillAvailability.NeedsPartner => k == 0 ? "需火狐" : k == 2 ? "需铃鸮" : k == 3 ? "需矿甲犰" : "需伙伴",
++                        SkillAvailability.NeedsTarget => "面向目标",
++                        SkillAvailability.LowMp => "蓝量不足",
++                        SkillAvailability.Busy => "稍候",
++                        _ => ""
++                    };
++                    text = SummonPact.ChoiceName(k) + "  " + (cd > 0 ?
++                        (active > 0 ? $"生效 {active/120f:0.0}  " : "") + $"冷却 {cd:0.0}秒" :
++                        $"{SummonPact.ChoiceCost(k)}蓝  {hint}");
++                }
++                Label(42 + 398*i,654,394,Key(Campaign.Slots[i])+" "+text,small,28);
++            }
+             string ward = s.Ward > 0 ? "护阵中" : s.WardCooldown > 0 ? $"护阵 {s.WardCooldown/120f:0.0}秒" : "护阵";
+             if (game.ClockFight && game.First.BellAvailable)
+                 foreach (var e in game.Battle.Enemies)
+                     if (e.IsAlive && e.Definition.kind == "boss" && e.CurrentAttack != null && (e.IsAttacking || e.IsWarning))
+                         ward = "敲钟优先";
+             string attack = s.Bond == 100 && s.Active > 0 ? "点按手击 · 长按 0.3秒合击" : "手击回蓝";
+-            Label(42,672,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,36);
+-            Label(540,672,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,36);
+-            Label(850,672,392,s.Hint ?? (Key(Pause)+" 暂停"),small,36);
++            Label(42,682,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,28);
++            Label(540,682,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,28);
++            Label(850,682,392,s.Hint ?? (Key(Pause)+" 暂停"),small,28);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/SummonControls.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonControls.cs
+@@ -9,7 +9,8 @@
+     {
+         // Use rebound actions. A successful context interaction owns its entire key-down edge.
+         internal static CombatCommand Read(int x, int y, Func<InputActionId, bool> down,
+-            Func<InputActionId, bool> held, bool consumed, int? dx = null, int? dy = null)
++            Func<InputActionId, bool> held, bool consumed, int? dx = null, int? dy = null,
++            CombatCommand slots = default)
+         {
+             var mask = SummonHold.None;
+             if (held(BasicAttack)) mask |= SummonHold.Attack;
+@@ -17,7 +18,8 @@
+             if (held(Break)) mask |= SummonHold.Owl;
+             if (held(Guard)) mask |= SummonHold.Stone;
+             return new CombatCommand(x, y, down(BasicAttack), down(Chase), down(Break), down(Guard),
+-                down(Jump), updraft: down(Updraft), traverse: down(Traverse), traverseX: dx, traverseY: dy,
++                down(Jump), slots.EquippedSkillId, slots.SecondSkillId, slots.ThirdSkillId,
++                updraft: down(Updraft), traverse: down(Traverse), traverseX: dx, traverseY: dy,
+                 ward: !consumed && down(Interact), held: mask);
+         }
+     }
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -18,8 +18,8 @@
+             SceneManager.LoadScene(gameObject.scene.name);
+         }
+ 
+-        bool TestSeatLocked(AtlasPage page) => game.FirstChapterOnly &&
+-            (page == AtlasPage.Lobby || page == AtlasPage.EchoHunt || page == AtlasPage.Sword);
++        bool TestSeatLocked(AtlasPage page) => game.Summoner &&
++            (page == AtlasPage.Lobby || page == AtlasPage.Sword);
+ 
+         void SetAtlas(AtlasPage next)
+         {
+--- a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+@@ -45,6 +45,7 @@
+             TrialLine(cx-24,cy+3,48,4,accent);
+             if (cue.PulseSoon) TrialLine(415,69,358,5,accent);
+ 
++            if (t.Caster != null) { TrialSummonBar(t.Caster); return; }
+             Panel(22,630,1236,72);
+             Label(45,646,188,Key(BasicAttack)+" 普攻");
+             Label(243,646,188,Key(Chase)+" 追斩");
+@@ -52,6 +53,31 @@
+             Label(639,646,202,Key(Guard)+" 回风守");
+             Label(851,646,188,Key(Jump)+" 跳跃");
+             Label(1049,646,188,Key(Pause)+" 暂停");
++        }
++
++        // The summit owns its simulation. Regional battle slots are deliberately unavailable here.
++        void TrialSummonBar(BattleSimulation caster)
++        {
++            var s = caster.Summon;
++            string Cool(int ticks) => ticks > 0 ? $" {ticks/120f:0.0}秒" : "";
++            string Pet(int i, int cd, string summon, string command, int renew)
++            {
++                if (!s.IsActive(i)) return i == 1 && cd > 0 ? "截令冷却" + Cool(cd) : summon;
++                string status = cd > 0 ? "冷却" + Cool(cd) : command;
++                if (s.Life(i) <= SummonPact.Renewal) status += $" · 续{renew}蓝";
++                return Cool(s.Life(i)) + " · " + status;
++            }
++            Panel(22,620,1236,94);
++            Label(42,622,390,Key(Chase)+" 火狐  "+Pet(0,s.FoxCooldown,"召唤32蓝","追令20蓝",32),small,29);
++            Label(439,622,395,Key(Break)+" 铃鸮  "+Pet(1,s.OwlCooldown,"召唤并截令25蓝","截令25蓝",28),small,29);
++            Label(840,622,390,Key(Guard)+" 矿甲犰  "+Pet(2,s.StoneCooldown,"召唤22蓝","冲撞",22),small,29);
++            bool rally = s.Bond == 100 && s.Active > 0;
++            string attack = rally ? "点按手击 · 长按0.3秒合击" : "手击回蓝";
++            Label(42,651,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,29);
++            Label(535,651,303,Key(Interact)+(s.Ward > 0 ? " 护阵中" : " 护阵"+Cool(s.WardCooldown)),small,29);
++            Label(840,651,390,s.Hint ?? "剩余3秒内长按契约键续约",small,29);
++            Label(42,680,795,$"{Key(Jump)} 跳跃    {Key(Updraft)} 借风{Cool(caster.WindCooldown)}    {Key(Traverse)} 瞬移{Cool(s.BlinkCooldown)}",small,29);
++            Label(840,680,390,Key(Pause)+" 暂停",small,29);
+         }
+ 
+         void TrialFailureMenu()
+--- a/Assets/Campaign/Runtime/Adventure/TrialCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCues.cs
+@@ -28,6 +28,7 @@
+             TargetX = t.TargetX;
+             TargetY = t.TargetY;
+             string key(InputActionId action) => keys.KeyLabel(action);
++            var pact = t.Caster?.Summon;
+             string side = TargetX > t.X ? "右侧" : TargetX < t.X ? "左侧" : "身边";
+             // TrialRoom.Hit and TrialPlayer.Pulse use the same inclusive 32-unit depth band.
+             float dy = TargetY - t.Y;
+@@ -44,24 +45,45 @@
+                     bool incoming = t.State == TrialState.Fighting && pulse > 0 && pulse <= t.TicksLeft;
+                     PulseSoon = incoming && pulse * CombatFrameClock.TickMs <= 500f;
+                     Objective = t.Failure != null ? "未能打断倒流" : incoming ? "脉冲倒计时  " + Seconds(pulse) : "脉冲已结束";
+-                    float mp = config.Skill("swordsman_break").mp;
+-                    Hint = t.Mp < mp ? $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面格挡，攒到 {mp:0} 蓝" :
+-                        $"{key(Break)} 破势命中打断倒流";
++                    if (pact != null)
++                    {
++                        float cost = t.Caster.TrialInterceptCost;
++                        Hint = pact.OwlCooldown > 0 ? $"截令冷却 {Seconds(pact.OwlCooldown)}，先躲脉冲" :
++                            t.Mp < cost ? $"{key(BasicAttack)} 手击或 {key(Interact)} 护阵，攒到 {cost:0} 蓝" :
++                            $"回中线，面向目标按 {key(Break)} 截令打断倒流";
++                        Advice = $"倒流前留好截令。{key(BasicAttack)} 手击或 {key(Interact)} 护阵回蓝，够 {cost:0} 蓝按 {key(Break)}。";
++                    }
++                    else
++                    {
++                        float mp = config.Skill("swordsman_break").mp;
++                        Hint = t.Mp < mp ? $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面格挡，攒到 {mp:0} 蓝" :
++                            $"{key(Break)} 破势命中打断倒流";
++                        Advice = $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面挡回蓝，再按 {key(Break)} 破势。";
++                    }
+                     if (PulseSoon && Math.Abs(dy) > 32)
+                     {
+                         Direction = "已在脉冲线外";
+                         Hint = "等脉冲过后再回中线";
+                     }
+-                    Advice = $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面挡回蓝，再按 {key(Break)} 破势。";
+                     break;
+                 case Mechanic.Core:
+                     Objective = $"核心剩余  {t.BossHp:0.#}";
+-                    Hint = "贴近核心，持续攻击";
+-                    Advice = "回到中线，贴近核心，开窗后持续攻击。";
++                    Hint = pact == null ? "贴近核心，持续攻击" : pact.Bond == 100 && pact.Active > 0 ?
++                        $"面向核心，长按 {key(BasicAttack)} 0.3 秒合击" : $"对准中线，{key(BasicAttack)} 手击或发令攻核";
++                    Advice = pact == null ? "回到中线，贴近核心，开窗后持续攻击。" :
++                        $"对准中线手击或发令。伙伴在场且共鸣满时，长按 {key(BasicAttack)} 合击。";
+                     break;
+                 default:
+                     bool fold = cue.Kind == Mechanic.Fold;
+                     Objective = "印记  " + t.Marks + " / 2" + (fold ? t.Marks == 0 ? "  ·  第一镜" : "  ·  第二镜" : "");
++                    if (pact != null)
++                    {
++                        Hint = fold && t.Marks == 1 ? $"追向第二镜，点按 {key(BasicAttack)} 手击" :
++                            $"本人对线，点按 {key(BasicAttack)} 手击留印";
++                        Advice = fold ? "本人换到镜面所在的线，第一镜命中后，跟到第二镜再手击。" :
++                            $"开窗后靠近目标，点按 {key(BasicAttack)} 手击两次。伙伴攻击不留印。";
++                        break;
++                    }
+                     if (t.Marks == 0)
+                         Hint = fold ? $"{key(BasicAttack)} 普攻第一镜，命中后目标换位" :
+                             $"{key(BasicAttack)} 普攻两次，或普攻命中接 {key(Chase)} 追斩";
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -137,12 +137,14 @@
+             // 只接受整备时锁定的有序快照；跳过空槽，不留外部数组引用。
+             if (equippedSkillIds != null && equippedSkillIds.Length > 3)
+                 throw new ArgumentException("At most three extra slots", nameof(equippedSkillIds));
+-            foreach (var id in equippedSkillIds ?? Array.Empty<string>())
+-            {
++            for (int i = 0; i < (equippedSkillIds?.Length ?? 0); i++)
++            {
++                string id = equippedSkillIds[i];
+                 if (string.IsNullOrEmpty(id)) continue;
+                 if (GetSkillAvailability(id) != SkillAvailability.NotEquipped)
+                     throw new ArgumentException($"Unknown, locked or duplicate skill: {id}", nameof(equippedSkillIds));
+-                equipped.Add(new EquippedSkill(config, id));
++                if (SummonPact.ChoiceSlot(id) >= 0) summonSlots[i] = id;
++                else equipped.Add(new EquippedSkill(config, id));
+             }
+             timelines = AllTimelines();
+             ResetRun();
+@@ -162,8 +164,10 @@
+ 
+         public SkillAvailability GetSkillAvailability(string id)
+         {
++            int choice = SummonPact.ChoiceSlot(id);
++            if (choice >= 0) return SummonAvailability(choice);
+             if (BufferDuration(id) == 0) return SkillAvailability.Unknown;
+-            if (!build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
++            if (build.HasUnlockedSkill("summoner_basic") || !build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
+             foreach (var slot in equipped)
+                 if (slot.Definition.id == id) return Availability(slot);
+             return SkillAvailability.NotEquipped;
+@@ -171,6 +175,8 @@
+ 
+         public float GetSkillCooldownMs(string id)
+         {
++            int choice = SummonPact.ChoiceSlot(id);
++            if (choice >= 0) return Summon == null ? 0 : Summon.ChoiceTimers[choice] * TickMs;
+             foreach (var slot in equipped)
+                 if (slot.Definition.id == id) return slot.Timeline.CooldownMs;
+             return 0;
+@@ -808,6 +814,8 @@
+                 (1f + Math.Max(-50, build.damageTakenPercent) / 100f) *
+                 (1f - Math.Clamp(build.damageReductionPercent, 0, 90) / 100f));
+             if (Summon != null && Summon.IsActive(2)) taken = Math.Max(1, taken - 8);
++            if (Summon != null && Summon.Shelter > 0) taken = Math.Max(1, taken * .5f);
++            Summon?.CancelFeather();
+             Hp = Math.Max(0, Hp - taken);
+             hurtMs = 360;
+             if (Crossing > 0) FinishCrossing();
+--- a/Assets/Campaign/Runtime/Combat/CombatActor.cs
++++ b/Assets/Campaign/Runtime/Combat/CombatActor.cs
+@@ -3,7 +3,7 @@
+ namespace DnfPixel.Combat
+ {
+     public enum CombatAction { None, BasicAttack, Chase, Break, Guard, EquippedSkill, Traverse }
+-    public enum SkillAvailability { Unknown, Locked, NotEquipped, Inactive, Busy, Cooldown, LowMp, NeedsPerfectBlock, Ready }
++    public enum SkillAvailability { Unknown, Locked, NotEquipped, Inactive, Busy, Cooldown, LowMp, NeedsPerfectBlock, Ready, NeedsPartner, NeedsTarget }
+     public enum BattlePhase { Fighting, RoomCleared, Completed, Defeated }
+     public enum EnemyState { Approaching, Warning, Attacking, Recovering, Staggered, Dead }
+ 
+--- a/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
++++ b/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
+@@ -198,9 +198,10 @@
+             if (!w.Upper && !w.Lower) CourtWall = null;
+         }
+ 
+-        private void CourtPlayerHit(CombatEnemy e, float raw, ref bool landed, ref bool interrupted, ref bool blocked)
+-        {
+-            bool smash = action == CombatAction.Break;
++        private void CourtPlayerHit(CombatEnemy e, float raw, ref bool landed, ref bool interrupted, ref bool blocked,
++            bool intercept = false, string detail = null)
++        {
++            bool smash = action == CombatAction.Break || intercept;
+             bool mirrorBlocks = CourtMirrorGuarded(e) && (X - e.X) * e.Facing >= 0;
+             if (mirrorBlocks || (smash && e == keeper && !e.IsInterruptible && !CourtCoreOpen))
+             {
+@@ -211,7 +212,7 @@
+             string attack = e.CurrentAttack?.id;
+             int phase = e.Phase;
+             float damage = Math.Min(e.Health, raw * (e == keeper && !CourtCoreOpen ? CasingMultiplier : 1));
+-            DamageEnemy(e, damage, smash ? "break" : null);
++            DamageEnemy(e, damage, detail ?? (smash ? "break" : null));
+             landed = true;
+             interrupted |= smash; // M1's break branch tests whether any target accepted a hit.
+             if (!e.IsAlive)
+@@ -352,7 +353,7 @@
+                 float dy = (Y - e.TargetY) * 2 / a.rangeDepth;
+                 if (dx >= 0 && dx * dx + dy * dy <= 1)
+                 {
+-                    bool countered = PerfectGuardActive && (e.X - X) * Facing >= -8 && hurtMs <= 0;
++                    bool countered = (PerfectGuardActive || PerfectWard) && (e.X - X) * Facing >= -8 && hurtMs <= 0;
+                     ReceiveEnemyHit(e, a);
+                     if (countered) courtCounter = "弹反断针";
+                 }
+--- a/Assets/Campaign/Runtime/Combat/MineEncounter.cs
++++ b/Assets/Campaign/Runtime/Combat/MineEncounter.cs
+@@ -103,12 +103,13 @@
+             (mineBoss.State == EnemyState.Approaching || (mineBoss.IsWarning && mineBoss.WarningProgress < 2f / 3f)) &&
+             Math.Abs(mineBoss.X - mineRear.X) <= 260 && Math.Abs(mineBoss.Y - mineRear.Y) <= 34;
+ 
+-        private bool MineBlocked(CombatEnemy e)
++        private bool MineBlocked(CombatEnemy e, bool intercept = false, bool preview = false)
+         {
+             if (!InMine) return false;
+             bool covered = e == mineRear && MineLinkActive;
+-            bool guarded = MineShieldFacingPlayer(e) && action != CombatAction.Break;
++            bool guarded = MineShieldFacingPlayer(e) && action != CombatAction.Break && !intercept;
+             if (!covered && !guarded) return false;
++            if (preview) return true;
+             Emit(CombatEventType.Blocked, covered ? mineBoss.InstanceId : e.InstanceId, e.InstanceId,
+                 0, e.X, e.Y, covered ? "mine.link" : "mine.guard");
+             return true;
+@@ -181,7 +182,9 @@
+                 else
+                 {
+                     bool facing = (e.X - X) * Facing >= -8;
+-                    MineVentResponse = !GuardActive ? MineResponse.Scalded : !facing ? MineResponse.BackTurned :
++                    MineVentResponse = Summon?.Phased == true ? MineResponse.Escaped :
++                        Summon?.Ward > 0 ? (facing && PerfectWard ? MineResponse.Parried : MineResponse.Blocked) :
++                        !GuardActive ? MineResponse.Scalded : !facing ? MineResponse.BackTurned :
+                         PerfectGuardActive ? MineResponse.Parried : MineResponse.Blocked;
+                     ReceiveEnemyHit(e, mineVent, facing);
+                 }
+--- a/Assets/Campaign/Runtime/Combat/SummonBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/SummonBattle.cs
+@@ -7,16 +7,19 @@
+         public SummonPact Summon { get; private set; }
+         public event Action<SummonEvent> SummonSignal;
+         Func<long, Func<SummonEvent, bool, SummonBonus>> summonGear;
++        readonly string[] summonSlots = new string[3];
++        public string SummonSlot(int slot) => summonSlots[slot];
+         static readonly string[] familiarKeys = { "ember", "mist", "stone" };
+         static readonly int[] pactCosts = { 32, 28, 22 };
+ 
+-        // J23 opts in once after entering a test seat. A retry gets a new run and a fresh gear ledger.
++        // Attach once on admission. A retry gets a new run and a fresh gear ledger.
+         public void EnableSummoner(Func<long, Func<SummonEvent, bool, SummonBonus>> gearFactory = null)
+         {
+             if (Summon != null) return;
+             if (!RoomActive || ElapsedMs != 0 || action != CombatAction.None)
+                 throw new InvalidOperationException("Choose a profession before the first combat tick.");
+             summonGear = gearFactory;
++            SummonSignal += RememberSummonPose;
+             Summon = new SummonPact(summonGear);
+         }
+ 
+@@ -33,6 +36,7 @@
+                 WardCooldown = old.WardCooldown, BlinkCooldown = old.BlinkCooldown,
+                 FoxCooldown = old.FoxCooldown, OwlCooldown = old.OwlCooldown, StoneCooldown = old.StoneCooldown
+             };
++            old.ChoiceTimers.CopyTo(Summon.ChoiceTimers, 0);
+         }
+ 
+         int ReportSummon(string kind, string outcome, float amount, long command, int slot = -1, bool hit = false)
+@@ -61,6 +65,12 @@
+         {
+             var s = Summon;
+             s.AgeOneTick();
++            if (s.Feather > 0 && --s.Feather == 0)
++            {
++                Sweep(2, s.FeatherX, s.FeatherY, s.FeatherCommand);
++                s.CancelFeather();
++                if (EnemiesRemaining() == 0) return default;
++            }
+             if (hurtMs > 0) { s.CancelHolds(); return new CombatCommand(c.Horizontal, c.Depth); }
+             if (s.Blink > 0)
+             {
+@@ -93,8 +103,101 @@
+                     if (s.Read(i + 1, down, c.Held, s.IsActive(i) && s.Life(i) <= SummonPact.Renewal,
+                         out bool renew)) DirectPet(i, renew);
+                 }
++                if (EnemiesRemaining() > 0) IssueChoice(c);
+             }
+             return new CombatCommand(c.Horizontal, c.Depth, jump: c.Jump, updraft: c.Updraft);
++        }
++
++        CombatEnemy FeatherTarget()
++        {
++            CombatEnemy farthest = null;
++            float distance = -1;
++            foreach (var enemy in enemies)
++            {
++                float dx = (enemy.X - X) * Facing;
++                if (!enemy.IsAlive || dx < 0 || dx > 700 || dx <= distance ||
++                    Math.Abs(enemy.Y - Y) > 88 || MineBlocked(enemy, preview: true)) continue;
++                distance = dx;
++                farthest = enemy;
++            }
++            return farthest;
++        }
++
++        SkillAvailability SummonAvailability(int choice)
++        {
++            string id = SummonPact.ChoiceId(choice);
++            if (!build.HasUnlockedSkill("summoner_basic") || !build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
++            if (Array.IndexOf(summonSlots, id) < 0) return SkillAvailability.NotEquipped;
++            var s = Summon;
++            if (s == null || !RoomActive || Hp <= 0) return SkillAvailability.Inactive;
++            if (hurtMs > 0 || IsJumping || s.Blink > 0) return SkillAvailability.Busy;
++            if (s.ChoiceTimers[choice] > 0) return SkillAvailability.Cooldown;
++            int pet = SummonPact.ChoicePet(choice);
++            if (pet < 0 ? s.Active == 0 : !s.IsActive(pet)) return SkillAvailability.NeedsPartner;
++            if (Mp < SummonPact.ChoiceCost(choice)) return SkillAvailability.LowMp;
++            if (choice == 2 && FeatherTarget() == null) return SkillAvailability.NeedsTarget;
++            return SkillAvailability.Ready;
++        }
++
++        // Resolve at most one learned command per edge, in the immutable F/G/H order.
++        void IssueChoice(CombatCommand command)
++        {
++            var s = Summon;
++            foreach (string id in summonSlots)
++            {
++                if (id == null || !command.Requests(id)) continue;
++                int choice = SummonPact.ChoiceSlot(id);
++                var status = SummonAvailability(choice);
++                if (status != SkillAvailability.Ready)
++                {
++                    if (status == SkillAvailability.NeedsPartner) s.Notice("请先召唤对应伙伴");
++                    if (status == SkillAvailability.NeedsTarget) s.Notice("面向目标后再发落羽");
++                    if (status == SkillAvailability.LowMp) s.Notice("蓝量不足，手击命中可回蓝");
++                    if (status == SkillAvailability.Cooldown) s.Notice("指令冷却中");
++                    continue;
++                }
++                int pet = SummonPact.ChoicePet(choice);
++                s.ChoiceTimers[choice] = Math.Max(1, (int)Math.Round(SummonPact.ChoiceRest(choice) * build.cooldownScale));
++                s.Cast = 60;
++                if (pet >= 0) s.Attack[pet] = 62;
++                if (choice == 2)
++                {
++                    var mark = FeatherTarget();
++                    s.FeatherX = mark.X;
++                    s.FeatherY = mark.Y;
++                    s.Feather = SummonPact.FeatherDelay;
++                    s.FeatherCommand = s.Sequence + 1;
++                }
++                else if (choice == 1)
++                {
++                    s.CancelFeather();
++                    Array.Clear(s.Attack, 0, s.Attack.Length);
++                    s.Recall = SummonPact.RecallTime;
++                }
++                else if (choice == 3) s.Shelter = SummonPact.ShelterTime;
++                Order(id.Substring("summoner_".Length), "cast", SummonPact.ChoiceCost(choice), pet);
++                if (choice == 0) Sweep(choice, X, Y, s.Sequence);
++                else s.Notice(choice == 1 ? "回哨 · 下一次指令增伤" : choice == 2 ? "落羽 · 已锁定" : "镇场 · 受到伤害减半");
++                return;
++            }
++        }
++
++        // One attack receipt for the group. Individual deaths stay with ApplySummonHit.
++        void Sweep(int choice, float x, float y, long sequence)
++        {
++            int pet = SummonPact.ChoicePet(choice);
++            if (!Summon.IsActive(pet)) return;
++            string kind = "summon.hit." + familiarKeys[pet];
++            float damage = 0, power = SummonPact.ChoicePower(choice) * Math.Max(0, AttackScale);
++            foreach (var enemy in enemies)
++            {
++                if (!enemy.IsAlive || Math.Abs(enemy.X - x) > (choice == 0 ? 230 : 110) ||
++                    Math.Abs(enemy.Y - y) > (choice == 0 ? 64 : 56)) continue;
++                damage += ApplySummonHit(enemy, power, kind);
++            }
++            if (damage <= 0) { Summon.Notice("未命中 · 留意敌人脚下"); return; }
++            ReportSummon(kind, choice == 0 ? "drive" : "feather", damage, sequence, pet, true);
++            Emit(CombatEventType.Hit, "pet." + familiarKeys[pet] + "." + Summon.Instance[pet], null, damage, x, y, kind);
+         }
+ 
+         bool StartBlink(CombatCommand c)
+@@ -119,13 +222,16 @@
+             return true;
+         }
+ 
++        bool PerfectWard => Summon != null && !Summon.Phased &&
++            Summon.Ward > SummonPact.WardTime - SummonPact.PerfectTime;
++
+         // Ward covers all directions. Only an early frontal catch is a precision block.
+         bool DefendSummon(CombatEnemy enemy, EnemyAttackDefinition attack, bool front)
+         {
+             var s = Summon;
+             if (s.Phased) return true;
+-            if (s.Ward <= 0) { s.Blink = 0; s.CancelHolds(); return false; }
+-            bool perfect = front && s.Ward > SummonPact.WardTime - SummonPact.PerfectTime;
++            if (s.Ward <= 0) { PoseReceipt = default; s.Blink = 0; s.CancelHolds(); return false; }
++            bool perfect = front && PerfectWard;
+             if (!s.WardConsumed)
+             {
+                 s.WardConsumed = true;
+@@ -162,7 +268,9 @@
+             int bonus = Order(familiarKeys[i], outcome, cost, i);
+             if (renew || !intercept && summon) { s.Notice(renew ? "续约成功" : "契约成立，再按一次发令"); return; }
+             // The interruption is the owner's command; companion hits cannot operate a mechanism.
+-            PetStrike(i, outcome, intercept ? 23 * (1 + bonus / 100f) : pursuit ? 27 : 13, intercept);
++            float power = intercept ? 23 * (1 + bonus / 100f) : pursuit ? 27 : 13;
++            if (s.Recall > 0) power *= 1.5f;
++            if (PetStrike(i, outcome, power, intercept) > 0) s.Recall = 0;
+         }
+ 
+         void HandStrike()
+@@ -171,15 +279,15 @@
+             s.Hand = s.Cast = 40;
+             Order("basic", "cast");
+             Emit(CombatEventType.Swing, "player");
++            // Only the player's own hand can dispel a reflection or strike the gate panels.
++            if (inCourt) StrikeCourtProps(X + 64 * Facing, 64);
+             float damage = 0;
+             foreach (var enemy in enemies)
+             {
+                 float dx = (enemy.X - X) * Facing;
+                 if (!enemy.IsAlive || dx < -enemy.Radius || dx > 128 + enemy.Radius ||
+-                    Math.Abs(enemy.Y - Y) > 32 || MineBlocked(enemy)) continue;
+-                float dealt = Math.Min(enemy.Health, 12 * Math.Max(0, AttackScale));
+-                DamageEnemy(enemy, dealt, "summon.hit.basic");
+-                damage += dealt;
++                    Math.Abs(enemy.Y - Y) > 32) continue;
++                damage += ApplySummonHit(enemy, 12 * AttackScale, "summon.hit.basic");
+             }
+             if (damage <= 0) return;
+             Mp = Math.Min(MaxMp, Mp + 8);
+@@ -188,13 +296,37 @@
+             Emit(CombatEventType.Hit, "player", null, damage, X, Y, "summon.hit.basic");
+         }
+ 
++        // Shared by direct hits, commanded pets and delayed skills. The battle owns the
++        // death receipt, while the caller emits the one actually landed attack signal.
++        float ApplySummonHit(CombatEnemy target, float power, string kind, bool intercept = false)
++        {
++            if (!target.IsAlive || power <= 0 || MineBlocked(target, intercept)) return 0;
++            if (inCourt)
++            {
++                bool landed = false, cut = false, blocked = false;
++                CourtPlayerHit(target, power, ref landed, ref cut, ref blocked, intercept, kind);
++                return landed ? target.Damage : 0;
++            }
++            string attack = intercept && target.IsInterruptible ? target.CurrentAttack.id : null;
++            float open = InMine ? target.Attacks[0].recoveryMs : RiftOpenMs(target, 900);
++            float damage = Math.Min(target.Health, power);
++            DamageEnemy(target, damage, kind);
++            if (target.IsAlive && (attack != null || intercept && MineShieldRaised(target)))
++            {
++                EnemyBrain.Interrupt(target, open);
++                Emit(CombatEventType.Interrupted, "player", target.InstanceId, 0, target.X, target.Y, attack);
++            }
++            return damage;
++        }
++
+         CombatEnemy SelectTarget(int i, bool rally)
+         {
+             float best = float.MaxValue;
+             CombatEnemy target = null;
+             foreach (var e in enemies)
+             {
+-                if (!e.IsAlive || MineBlocked(e)) continue;
++                if (!e.IsAlive || MineBlocked(e, i == 1 && !rally, preview: true)) continue;
++                if (inCourt && CourtMirrorGuarded(e) && (X - e.X) * e.Facing >= 0) continue;
+                 float x = (e.X - X) * Facing, y = Math.Abs(e.Y - Y);
+                 int reach = rally ? 620 : i == 0 ? 320 : i == 1 ? 700 : 150;
+                 if (x < -e.Radius || x > reach + e.Radius || y > (rally || i == 1 ? 88 : 48)) continue;
+@@ -212,18 +344,11 @@
+             bool rally = outcome == "rally";
+             var target = SelectTarget(i, rally);
+             if (target == null) { s.Notice("面向敌人，靠近后再发令"); return 0; }
+-            float damage = Math.Min(target.Health, power * Math.Max(0, AttackScale));
+-            if (damage <= 0) return 0;
+-            string attack = interrupt && target.IsInterruptible ? target.CurrentAttack.id : null;
+             string source = "pet." + familiarKeys[i] + "." + s.Instance[i];
+             string kind = "summon.hit." + familiarKeys[i];
+             // The owner gets the single EnemyDied receipt for bounty/settlement; Hit retains the pet identity.
+-            DamageEnemy(target, damage, kind);
+-            if (attack != null && target.IsAlive)
+-            {
+-                EnemyBrain.Interrupt(target, 900);
+-                Emit(CombatEventType.Interrupted, "player", target.InstanceId, 0, target.X, target.Y, attack);
+-            }
++            float damage = ApplySummonHit(target, power * AttackScale, kind, interrupt);
++            if (damage <= 0) return 0;
+             if (!rally)
+             {
+                 s.Attack[i] = 62;
+--- a/Assets/Campaign/Runtime/Combat/SummonPact.cs
++++ b/Assets/Campaign/Runtime/Combat/SummonPact.cs
+@@ -33,6 +33,41 @@
+         public const int Duration = 13 * 120, Renewal = 3 * 120, Confirm = 36;
+         public const int WardTime = 108, PerfectTime = 18, WardRest = 600;
+         public const int BlinkTime = 26, BlinkRest = 384, FoxRest = 480, OwlRest = 960;
++        public const int RecallTime = 360, ShelterTime = 360, FeatherDelay = 36;
++
++        // Stable order in the skill book, independent of the three physical slots.
++        static readonly (string id, string name, int level, int cost, int rest, int power, int pet)[] choices = {
++            ("summoner_drive",   "齐驱", 14, 32,  720, 42,  0),
++            ("summoner_recall",  "回哨", 22, 12,  600,  0, -1),
++            ("summoner_feather", "落羽", 32, 46, 1200, 66,  1),
++            ("summoner_shelter", "镇场", 44, 40, 1680,  0,  2)
++        };
++        public static int ChoiceSlot(string id)
++        {
++            for (int i = 0; i < choices.Length; ++i) if (choices[i].id == id) return i;
++            return -1;
++        }
++        public static int ChoiceCount => choices.Length;
++        public static string ChoiceId(int i) => choices[i].id;
++        public static string ChoiceName(int i) => choices[i].name;
++        public static int ChoiceLevel(int i) => choices[i].level;
++        public static int ChoiceCost(int i) => choices[i].cost;
++        public static int ChoiceRest(int i) => choices[i].rest;
++        public static int ChoicePower(int i) => choices[i].power;
++        public static int ChoicePet(int i) => choices[i].pet;
++
++        internal readonly int[] ChoiceTimers = new int[choices.Length];
++        public int Recall { get; internal set; }
++        public int Shelter { get; internal set; }
++        public int Feather { get; internal set; }
++        public float FeatherX { get; internal set; }
++        public float FeatherY { get; internal set; }
++        internal long FeatherCommand;
++
++        public int HoldTicks(SummonHold key) => key switch {
++            SummonHold.Attack => holdAge[0], SummonHold.Fox => holdAge[1],
++            SummonHold.Owl => holdAge[2], SummonHold.Stone => holdAge[3], _ => 0
++        };
+         static long nextRun;
+         public long RunId { get; } = Interlocked.Increment(ref nextRun);
+         internal readonly Func<SummonEvent, bool, SummonBonus> Gear;
+@@ -84,9 +119,18 @@
+ 
+         internal void CancelHolds() => Array.Clear(holdAge, 0, holdAge.Length);
+ 
++        internal void CancelFeather()
++        {
++            Feather = 0;
++            FeatherCommand = 0;
++            FeatherX = FeatherY = 0;
++        }
++
+         internal void Dismiss()
+         {
+             CancelHolds();
++            CancelFeather();
++            Recall = Shelter = 0;
+             Array.Clear(Remaining, 0, Remaining.Length);
+             Array.Clear(Attack, 0, Attack.Length);
+             Bond = Burst = Ward = Blink = Hand = Cast = HintTime = 0;
+@@ -96,6 +140,9 @@
+         internal void AgeOneTick()
+         {
+             Age++;
++            for (int i = 0; i < ChoiceTimers.Length; i++) if (ChoiceTimers[i] > 0) ChoiceTimers[i]--;
++            if (Recall > 0) Recall--;
++            if (Shelter > 0) Shelter--;
+             if (HintTime > 0 && --HintTime == 0) Hint = null;
+             if (Hand > 0) Hand--;
+             if (Cast > 0) Cast--;
+@@ -115,6 +162,9 @@
+                     // Never turn the release of a lapsed renewal into a new purchase.
+                     holdAge[i + 1] = 0;
+                     Attack[i] = 0;
++                    if (i == 1) CancelFeather();
++                    if (i == 2) Shelter = 0;
++                    if (Active == 0) Recall = 0;
+                 }
+             }
+         }
+--- a/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
+@@ -6,6 +6,9 @@
+ {
+     public sealed partial class M4Game
+     {
++        static bool ReadyToInterrupt(BattleSimulation b) => b.Mp >= 25 &&
++            (b.Summon == null ? b.BreakCooldownMs <= 0 : b.Summon.OwlCooldown == 0);
++
+         void ShowMineCart(BattleSimulation battle)
+         {
+             CombatEnemy rush = null;
+@@ -25,8 +28,8 @@
+             else if (battle.MineSlinger != null)
+                 move = guards == 0 ? "只剩运石手 · 贴近截断抛石" : "绕到盾后 · 先打 1 号运石手";
+             else if (focus != null) move = battle.MineShieldRaised(focus) ? "转火 1 号 · 趁它背对你出手" : "转火 1 号 · 收盾时可正面追击";
+-            else if (battle.BreakCooldownMs <= 0 && battle.Mp >= 25)
+-                move = $"正面举盾 · 贴近用 {Key(InputActionId.Break)} 破势，或绕背";
++            else if (ReadyToInterrupt(battle))
++                move = $"正面举盾 · 面向它用 {Tactics.Stop}，或绕背";
+             else move = "正面举盾 · 引它冲过头再回身追击";
+             // Leave both ends clear for the combo and guard notices in ReportHud.
+             Panel(198,149,884,64);
+@@ -118,14 +121,15 @@
+                     Arrows(Jade,0);
+                 }
+                 string move = exit == 0 ? "已在安全轨" : exit < 0 ? "上移避险" : "下移避险";
+-                string counter = battle.GuardCooldownMs > 0 ? "" : $" / {Key(InputActionId.Guard)} 迎面精挡";
++                bool ready = battle.Summon == null ? battle.GuardCooldownMs <= 0 : battle.Summon.WardCooldown == 0;
++                string counter = ready ? $" / 迎面 {Tactics.Counter}" : "";
+                 hint = $"{track}泄压 {(boss.IsWarning ? seconds : 0):0.0} 秒 · {move}   叉纹上 {Key(InputActionId.Jump)} 跳起{counter}可反震";
+                 progress = boss.IsWarning ? advance : 1;
+             }
+             else if (battle.MineExposed)
+             {
+                 string reward = battle.MineCounterExposure
+-                    ? (battle.MineVentResponse == MineResponse.Jumped ? "起跳反震" : "精挡反震") + " · 炉心熄火"
++                    ? (battle.MineVentResponse == MineResponse.Jumped ? "起跳反震" : game.Summoner ? "精拦反震" : "精挡反震") + " · 炉心熄火"
+                     : "铜栓崩断 · 护链已毁";
+                 hint = $"{reward}   趁机追击！余 {seconds:0.0} 秒";
+                 bar = Jade;
+@@ -133,20 +137,20 @@
+             }
+             else if (battle.MineHammerStopped)
+             {
+-                hint = boss.Phase == 2 ? "破势截锤 · 本轮不再泄压，贴身追击" :
+-                    battle.MinePinPresent ? "破势截锤 · 铜栓还在，下次引锤后侧移" : "破势截锤 · 贴身追击";
++                hint = "截锤成功 · " + (boss.Phase == 2 ? "本轮不再泄压，趁机追击" :
++                    battle.MinePinPresent ? "铜栓还在，下次引锤后侧移" : "趁机追击");
+                 bar = Jade;
+                 progress = 1-advance;
+             }
+             else if (battle.MineVentResponse != MineResponse.None && (battle.MineVenting || boss.State == EnemyState.Recovering))
+             {
+                 hint = track + "泄压 · " + (battle.MineVentResponse switch {
+-                    MineResponse.Escaped => "换轨避开 · 炉心仍在运转",
+-                    MineResponse.Blocked => "普通格挡 · 临近喷发再按回风守可反震",
++                    MineResponse.Escaped => "避开泄压 · 炉心仍在运转",
++                    MineResponse.Blocked => $"已挡住 · 临近喷发迎面 {Tactics.Counter} 可反震",
+                     MineResponse.BackTurned => "背对督工受击 · 转身迎锤再挡",
+                     MineResponse.Scalded => "被蒸汽灼伤 · 下次沿绿箭头换轨",
+                     MineResponse.Jumped => "跳过冲击 · 蒸汽倒灌",
+-                    _ => "迎面精挡 · 蒸汽倒灌"
++                    _ => game.Summoner ? "迎面精拦 · 蒸汽倒灌" : "迎面精挡 · 蒸汽倒灌"
+                 });
+                 bar = battle.MineVentResponse == MineResponse.BackTurned || battle.MineVentResponse == MineResponse.Scalded ? hot : Jade;
+             }
+@@ -166,8 +170,8 @@
+             }
+             else if (boss.Phase == 2)
+             {
+-                hint = boss.IsWarning && battle.BreakCooldownMs <= 0 && battle.Mp >= 25 && seconds > .35f
+-                    ? $"炉心过载 · 贴身 {Key(InputActionId.Break)} 破势截锤可阻止泄压"
++                hint = boss.IsWarning && ReadyToInterrupt(battle) && seconds > .35f
++                    ? $"炉心过载 · 用 {Tactics.Stop} 截锤可阻止泄压"
+                     : "炉心过载 · 让开锤圈，落锤后内外轨交替泄压";
+                 progress = boss.WarningProgress;
+             }
+--- a/Assets/Campaign/Runtime/Features/boss3/TideHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss3/TideHud.cs
+@@ -43,8 +43,8 @@
+                 {
+                     hint = battle.RiftStamp ? (good ? "已罩住司闸　·　等印变红再出圈" : "引潮印贴近司闸　·　锁定后出圈可反噬") :
+                         (good ? "闸线接通　·　站稳至锁定" : "绕到司闸背后金框内　·　锁定时引潮反噬");
+-                    if (!good && battle.BreakCooldownMs <= 0 && battle.Mp >= 25)
+-                        hint += "　/　近身 " + Key(InputActionId.Break) + " 破势";
++                    if (!good && ReadyToInterrupt(battle))
++                        hint += "　/　" + Tactics.Stop;
+                 }
+                 else if (battle.RiftStamp)
+                 {
+@@ -84,8 +84,8 @@
+             else if (battle.RiftBranch != null)
+                 hint = dry ? "已到" + shore + "干岸　·　汲能无效" + (warden ? "，留意突槌" : "") : "潮眼　·　退至" + shore + "绿带可避汲能";
+             else if (next != null || battle.ElapsedMs < 900)
+-                hint = battle.BreakCooldownMs > 0 || battle.Mp < 25 ? "破势未就绪　·　离开紫色水域避开汲能" :
+-                    "汲能不能格挡　·　靠近水桩，读条时按 " + Key(InputActionId.Break) + " 破势";
++                hint = !ReadyToInterrupt(battle) ? "打断未就绪　·　离开紫色水域避开汲能" :
++                    "汲能不能格挡　·　面向水桩，读条时用 " + Tactics.Stop;
+             else return;
+             TideBanner(hint, dry && next?.CurrentAttack.id != "rift_hammer", next == null ? 0 : 1 - next.WarningProgress);
+         }
+--- a/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
+@@ -32,17 +32,17 @@
+             {
+                 string result = battle.CourtResult == CourtEchoResult.Struck ? "旧圈命中" :
+                     battle.CourtResult == CourtEchoResult.Guarded ? "挡住回刻" : "已避回刻";
+-                hint = result + "，核心仍锁　·　汲能离圈或 " + Key(InputActionId.Break) + " 破势截断";
++                hint = result + "，核心仍锁　·　汲能离圈或用 " + Tactics.Stop;
+                 if (!boss.IsWarning) { ShowCourtHint(hint); return; }
+             }
+             else if (boss.State == EnemyState.Staggered)
+                 hint = "晷轮倒转　·　下一招封墙，穿过缺口找青色表盘";
+             else if (!boss.IsWarning) return;
+             else if (boss.CurrentAttack.id == "court_arc")
+-                hint = "分昼弧　·　贴身绕背或 " + Key(InputActionId.Guard) + " 完美格挡可破防";
++                hint = "分昼弧　·　贴身绕背或迎面 " + Tactics.Counter + " 可破防";
+             else if (boss.CurrentAttack.id == "court_drain")
+-                hint = "漏刻汲能　·　离开落点，或用 " + Key(InputActionId.Break) + " 破势打断开核";
+-            else hint = "封时镜　·　亮口可穿，落墙后打碎屏障追击";
++                hint = "漏刻汲能　·　离开落点，或用 " + Tactics.Stop + " 开核";
++            else hint = "封时镜　·　穿亮口，落墙后用 " + Tactics.Strike + " 破墙";
+ 
+             ShowCourtHint(hint, good, remaining, fraction);
+         }
+@@ -67,11 +67,11 @@
+             {
+                 string gap = gate.GapTop - BattleSimulation.Back < 32 ? "上" : "下";
+                 if (!gate.Active)
+-                    ShowCourtHint("复写吏封路　·　" + Key(InputActionId.Break) + " 破势截笔，或等落墙再穿" + gap + "方亮口",
++                    ShowCourtHint("复写吏封路　·　" + Tactics.Stop + " 或等落墙穿" + gap + "方亮口",
+                         false, scribe.StateDurationMs - scribe.StateMs, 1 - scribe.StateProgress);
+                 else if (count > 0)
+                     ShowCourtHint("穿过" + gap + "方亮口　·　" + (count > 1 ? "双镜" : "月镜影") + "正面会短暂失守");
+-                else ShowCourtHint("复写吏　·　穿" + gap + "方亮口，或斩开镜墙");
++                else ShowCourtHint("复写吏　·　穿" + gap + "方亮口，或用 " + Tactics.Strike + " 破墙");
+             }
+             else if (scribe != null && scribe.State == EnemyState.Staggered)
+                 ShowCourtHint("落笔中断　·　趁现在先清复写吏", true, scribe.StateDurationMs - scribe.StateMs, 1 - scribe.StateProgress);
+--- a/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
+@@ -10,29 +10,20 @@
+     {
+         internal sealed class Move
+         {
+-            public readonly string Name, Path, DownPath, Tell, Answer;
+-            readonly string attackId;
++            public readonly string Name, Path, DownPath, Tell;
++            internal readonly Func<JourneyTips, string> Advice;
+             public readonly int WarningMs;
+ 
+-            public Move(string root, EnemyAttackDefinition attack, string tell, string answer,
++            public Move(string root, EnemyAttackDefinition attack, string tell, Func<JourneyTips, string> answer,
+                 string suffix = "", string name = null, int warningMs = 0)
+             {
+-                // Named variants (e.g. the fissure after a missed rush) keep their own hint.
+-                attackId = name == null ? attack.id : null;
+                 Name = name ?? attack.name;
+                 Path = root + suffix;
+                 if (attack.id == "gate_wall_charge") DownPath = root + "_extra";
+                 Tell = tell;
+-                Answer = answer;
++                Advice = answer;
+                 WarningMs = warningMs > 0 ? warningMs : (int)attack.warningMs;
+             }
+-
+-            internal string Advice(string classId) => classId != CharacterClassCatalog.Summoner ? Answer : attackId switch {
+-                "watcher_charge" or "gate_charge" => "上下错开冲锋线，或面向目标发出铃鸮截令，打断蓄力。",
+-                "gate_slam" => "砸击不能打断。移出锤圈，或在落锤前展开护阵。",
+-                "gate_wall_charge" => "撞铃倒地 2.1 秒，最多回 25 蓝。要救点灯人，须引它错开铃线撞墙。",
+-                _ => Answer
+-            };
+         }
+ 
+         internal sealed class Habitat
+@@ -87,7 +78,7 @@
+                 Role = role;
+                 Places = rooms.Where((_, i) => config.chapterRooms[i].spawns.Any(s => s.enemyId == id)).ToArray();
+                 var root = EnemyPose.SheetPath(id);
+-                Move Skill(int index, string tell, string answer, string suffix = "", string name = null, int ms = 0)
++                Move Skill(int index, string tell, Func<JourneyTips, string> answer, string suffix = "", string name = null, int ms = 0)
+                     => new Move(root, config.EnemyAttack(Enemy.attacks[index]), tell, answer, suffix, name, ms);
+                 Move[] Sequence(bool late)
+                 {
+@@ -95,45 +86,45 @@
+                     switch (id)
+                     {
+                         case "watcher_guard": return new[] {
+-                            Skill(0, "低头蓄力时锁定横线，起跑后不再转向。", "上下走出冲锋线。等它停稳再贴近，趁收招连打；破势也能截停。") };
++                            Skill(0, "低头蓄力时锁定横线，起跑后不再转向。", t => $"上下让开冲锋线。对准蓄力的敌人用 {t.Stop}，或等它停稳后用 {t.Strike}。") };
+                         case "stone_thrower": return new[] {
+-                            Skill(0, "举石就记下你的脚位。两只同时在场时，留意地上第二个落点。", "先迈出圆圈，再往它身边压。别沿原路折返吃到第二颗石头。") };
++                            Skill(0, "举石就记下你的脚位。两只同时在场时，留意地上第二个落点。", _ => "先迈出圆圈，再往它身边压。别沿原路折返吃到第二颗石头。") };
+                         case "gatekeeper":
+-                            var rush = Skill(0, "身体前倾，瞄准同一条横线。", "上下错开后从侧面追斩；也可以用破势截住蓄力。", phase);
+-                            var slam = Skill(1, "抬臂砸向自己脚下，起手比分线冲撞更快。", "拉开身位或正面格挡。砸击有霸体，别把破势交在这里。", phase + "_slam");
++                            var rush = Skill(0, "身体前倾，瞄准同一条横线。", t => $"上下让开冲锋线后用 {t.Strike}，也可趁蓄力用 {t.Stop}。", phase);
++                            var slam = Skill(1, "抬臂砸向自己脚下，起手比分线冲撞更快。", t => $"砸击不能打断。走出锤圈，或面向来招用 {t.Block}。" + (t.Summoner ? "可敲钟时优先敲钟。" : ""), phase + "_slam");
+                             return late ? new[] {
+-                                Skill(2, "金铃出现先引它对齐铃线，等冲锋锁定再上下闪。", "撞铃倒地 2.1 秒，追斩刷新，最多回 25 蓝。救点灯人仍需撞墙。", "_p2_wall"),
+-                                Skill(1, "引铃落空后，脚下出现纵向裂缝，守门人还会砸地。", "横移离开裂缝与锤圈，或在落锤时跳起，别只上下跑。", "_p2_slam", "追震", 960),
++                                Skill(2, "金铃出现先引它对齐铃线，等冲锋锁定再上下闪。", t => "撞铃倒地 2.1 秒，最多回 25 蓝。" + (t.Summoner ? $"贴近用 {t.Strike}。" : "追斩刷新。") + "救点灯人要错开金铃引它撞墙。", "_p2_wall"),
++                                Skill(1, "引铃落空后，脚下出现纵向裂缝，守门人还会砸地。", t => $"横移离开裂缝和锤圈，或在落锤时用 {t.Leap}，别只上下跑。", "_p2_slam", "追震", 960),
+                                 rush, slam } : new[] { rush, slam };
+                         case "mine_shield": return new[] {
+-                            Skill(0, "车盾正面挡住普通攻击，冲撞期间也不会收盾。", "上下换轨绕背，或用破势正面打断。等它停车再打，盾就挡不住了。") };
++                            Skill(0, "车盾正面挡住普通攻击，冲撞期间也不会收盾。", t => $"冲撞蓄力时正面用 {t.Stop}，或上下换轨绕背，停车后用 {t.Strike}。") };
+                         case "mine_slinger": return new[] {
+-                            Skill(0, "抬斗时锁定落点。若和督工之间亮起护链，攻击它不会生效。", "走出落点，趁护链消失抢攻。也可引督工把铜栓砸断，一并震晕它。") };
++                            Skill(0, "抬斗时锁定落点。若和督工之间亮起护链，攻击它不会生效。", _ => "走出落点，趁护链消失抢攻。也可引督工把铜栓砸断，一并震晕它。") };
+                         case "mine_overseer": return late ? new[] {
+-                            Skill(0, "半血后每次落锤都紧接泄压，原先的空当消失。", "提前上下换轨，别在锤落后贪刀。破势打断起手可以阻止这一轮泄压。", phase),
+-                            Skill(0, "第一次泄压锁住你所在的轨道，之后内轨、外轨交替喷发。", "换轨保命；留在热轨起跳或迎面精挡，可反震 8% 生命并开炉 2.22 秒。", phase, "铜轨泄压", 960)
++                            Skill(0, "半血后每次落锤都紧接泄压，原先的空当消失。", t => $"提前换轨，落锤后别停留。用 {t.Stop} 打断蓄力可阻止这轮泄压。", phase),
++                            Skill(0, "第一次泄压锁住你所在的轨道，之后内轨、外轨交替喷发。", t => $"换轨避开；留在热轨用 {t.Leap} 或迎面 {t.Counter}，可反震 8% 并开炉 2.22 秒。", phase, "铜轨泄压", 960)
+                         } : new[] {
+-                            Skill(0, "铜栓在高坡上轨或泵房下轨。站到栓旁，让督工的锤圈盖住它。", "锁定后上下闪开，让锤落地。断链震晕运石手，督工自损 6%，开炉 2.5 秒。") };
++                            Skill(0, "铜栓在高坡上轨或泵房下轨。站到栓旁，让督工的锤圈盖住它。", _ => "锁定后上下闪开，让锤落地。断链震晕运石手，督工自损 6%，开炉 2.5 秒。") };
+                         case "rift_siphon": return new[] {
+-                            Skill(0, "水圈以桩为中心，命中最多抽走 36 蓝，正面格挡无效。", "先出圈，再回头追击；也能趁蓄力用破势打断。"),
+-                            Skill(1, "潮眼的远桩覆盖更宽，最多抽走 48 蓝。", "东泄口走上岸，西泄口走下岸。干岸能避水，却挡不住守堤者。", "_flood") };
++                            Skill(0, "水圈以桩为中心，命中最多抽走 36 蓝，避开水圈才能保蓝。", t => $"水圈初亮时对准桩用 {t.Stop}。冷却时先出圈再回头追击。"),
++                            Skill(1, "潮眼的远桩覆盖更宽，最多抽走 48 蓝。", _ => "东泄口走上岸，西泄口走下岸。干岸能避水，却挡不住守堤者。", "_flood") };
+                         case "rift_warden": return new[] {
+-                            Skill(0, "举槌后沿固定横线突进。干岸不能挡槌。", "横线亮起就上下错位；两座汲能桩同时蓄力时，优先破势截槌。") };
++                            Skill(0, "举槌后沿固定横线突进。干岸不能挡槌。", t => $"横线亮起就上下错位。对准举槌的敌人用 {t.Stop}，不要站在水圈中。") };
+                         case "rift_lockmaster":
+-                            var tide = Skill(1, "回流覆盖全场。沿拍浪时的朝向绕背，锁定时站在背后黄框。", "诱导反噬能追击 2.35 秒，最多回 24 蓝。赶不上就上干岸或用破势。", phase + "_reflux");
++                            var tide = Skill(1, "回流覆盖全场。沿拍浪时的朝向绕背，锁定时站在背后黄框。", t => $"反噬后可追击 2.35 秒，最多回 24 蓝。赶不上就上干岸或用 {t.Stop}。", phase + "_reflux");
+                             return late ? new[] {
+-                                Skill(0, "青闪改为飞扑，起跳前就选定落点。", "先离开落点，再顺势贴回司闸。下一招可能是追踪潮印。", phase, "锁点飞扑", 680),
+-                                Skill(1, "潮印跟着脚下走。先让圈盖住司闸，变红锁定后再撤。", "离圈诱发反噬，站在圈里则会挨打。留意随后交替的全场回流。", phase + "_reflux", "追踪潮印"), tide
+-                            } : new[] { Skill(0, "青闪起手极快，只拍身前一片水面，不吃打断。", "错开水花后保留破势，准备绕到背后迎接真正的回流。"), tide };
++                                Skill(0, "青闪改为飞扑，起跳前就选定落点。", _ => "先离开落点，再顺势贴回司闸。下一招可能是追踪潮印。", phase, "锁点飞扑", 680),
++                                Skill(1, "潮印跟着脚下走。先让圈盖住司闸，变红锁定后再撤。", _ => "离圈诱发反噬，站在圈里则会挨打。留意随后交替的全场回流。", phase + "_reflux", "追踪潮印"), tide
++                            } : new[] { Skill(0, "青闪起手极快，只拍身前一片水面，不吃打断。", t => $"上下躲开水花。把 {t.Stop} 留给回流，或趁拍浪绕到背后黄框。"), tide };
+                         case "court_mirror": return new[] {
+-                            Skill(0, "镜面挡住正面伤害，蓄力时另一条线上会多出一道假影。", "看脚下落点，绕到真身背后；来不及时等映月落下，趁收招打正面。") };
++                            Skill(0, "镜面挡住正面伤害，蓄力时另一条线上会多出一道假影。", _ => "看脚下落点，绕到真身背后；来不及时等映月落下，趁收招打正面。") };
+                         case "court_scribe": return new[] {
+-                            Skill(0, "双笔落下立起镜墙，上下缺口交替。追斩也穿不过实体墙。", "破势打断书写，或把脚对准缺口再走。墙已成形时，用攻击打碎挡路的那段。") };
++                            Skill(0, "双笔落下立起镜墙，上下缺口交替。实体墙会挡住去路。", t => $"用 {t.Stop} 打断书写。墙已成形就走亮口，或贴近用 {t.Strike} 破墙。") };
+                         case "court_keeper":
+-                            var arc = Skill(0, "挥刃只扫前方半圆。半血前先挥刃，半血后最后挥刃。", "贴身绕背或完美格挡可破防。三招结束有 1.92 秒开核时间，留好连招。", phase);
+-                            var drain = Skill(1, "漏斗倒转时锁定脚位，受伤还会被抽蓝。", "用破势打断汲能可露核；也可以离开落点，或面对首领格挡。", phase + "_drain");
+-                            var seal = late ? Skill(2, "半血顺序反转。封墙起手留下金圈，落墙后 1.2 秒回刻。", "穿过亮口，站到对面青色表盘上逆转破防。来不及就先离开金圈。", "_p2_seal") :
+-                                Skill(2, "第三招封住两列，缺口以外会挡住移动。", "沿缺口靠近或打碎镜墙，趁三招后的开核时间集中攻击。", "_seal");
++                            var arc = Skill(0, "挥刃只扫前方半圆。半血前先挥刃，半血后最后挥刃。", t => $"贴身绕背或迎面 {t.Counter} 可破防。三招后开核 1.92 秒，趁机追击。", phase);
++                            var drain = Skill(1, "漏斗倒转时锁定脚位，受伤还会被抽蓝。", t => $"面向守晷人用 {t.Stop} 断汲能开核。赶不上就离开落点，或迎面用 {t.Block}。", phase + "_drain");
++                            var seal = late ? Skill(2, "半血顺序反转。封墙起手留下金圈，落墙后 1.2 秒回刻。", _ => "穿亮口，亲自站稳对面青盘逆转破防。赶不上就先离开金圈。", "_p2_seal") :
++                                Skill(2, "第三招封住两列，缺口以外会挡住移动。", t => $"走缺口或贴近用 {t.Strike} 打破镜墙，趁三招后开核猛攻。", "_seal");
+                             return late ? new[] { seal, drain, arc } : new[] { arc, drain, seal };
+                         default: throw new ArgumentException(id);
+                     }
+--- a/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
+@@ -34,7 +34,7 @@
+             try
+             {
+                 CodexFill(0, 0, area.width, area.height, CodexDark);
+-                for (int i = 0; i < (game.FirstChapterOnly ? 1 : CodexChapters.Length); ++i)
++                for (int i = 0; i < CodexChapters.Length; ++i)
+                 {
+                     int count = 0;
+                     var chapter = codexBook.Chapters[i];
+@@ -89,8 +89,8 @@
+                 CodexText(491, 137, 394, 24, "读招    /    预警 " + (move.WarningMs / 1000f).ToString("0.##") + " 秒", Gold, codexTag);
+                 CodexText(491, 161, 394, 50, move.Tell, Ivory);
+                 CodexFill(491, 219, 392, 1, CodexEdge);
+-                CodexText(491, 228, 394, 22, "应对", Jade, codexTag);
+-                CodexText(491, 251, 394, 63, move.Advice(game.P.classId), Ivory);
++                CodexText(491, 228, 394, 22, Tactics.Summoner ? "召唤师 · 应对" : "剑士 · 应对", Jade, codexTag);
++                CodexText(491, 250, 394, 72, move.Advice(Tactics), Ivory);
+ 
+                 var room = current.Places[codexPlace];
+                 CodexFill(0, 332, 900, 118, CodexPanel);
+--- a/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
++++ b/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
+@@ -13,6 +13,7 @@
+         Texture2D finalAtlas;
+         BattleHeroArt finalSwordsman;
+         LayeredHeroSprites finalLayers;
++        SummonArt finalCaster;
+         float finaleTime = -1;
+         bool finaleReady;
+ 
+@@ -67,7 +68,16 @@
+             float jump = Mathf.Sin(Mathf.PI*t.VisualJump/BattleSimulation.JumpDurationMs)*BattleSimulation.JumpPeakPixels;
+             hero.localPosition = CombatSliceView.Position(t.X,t.Y-jump);
+             finalHero.color = t.VisualHurt > 0 && (int)(t.VisualHurt/80)%2 == 0 ? new Color(1,.5f,.46f) : Color.white;
+-            finalSwordsman.DrawTrial(t,finalLayers,worn);
++            if (t.Caster != null)
++            {
++                if (finalCaster == null) finalCaster = new SummonArt(trial.transform);
++                finalCaster.Draw(t.Caster, hero, finalHero, finalHeroShade, finalLayers, worn);
++            }
++            else
++            {
++                finalCaster?.Hide();
++                finalSwordsman.DrawTrial(t,finalLayers,worn);
++            }
+             if (!finalBody) return;
+             var cue = CampaignTables.Cues[t.Step];
+             bool won = t.State == TrialState.Cleared;
+@@ -106,6 +116,7 @@
+         void DisposeFinale()
+         {
+             finalLayers?.Dispose();
++            finalCaster?.Dispose();
+             finalSwordsman?.Dispose();
+             foreach (var pose in finalPoses) if (pose) Destroy(pose);
+             if (finalDusk) Destroy(finalDusk);
+--- a/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
++++ b/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
+@@ -58,6 +58,13 @@
+                 Label(204,y+32,581,row.direction,small,31);
+             }
+             TrialLine(110,424,650,1,Gold);
++            if (game.P.classId == CharacterClassCatalog.Summoner)
++            {
++                Label(110,437,680,"手击留印，截令破倒流。双镜本人换线，合击攻核。",body);
++                Label(110,480,680,"手击、三契、护阵、跳跃、借风与瞬移可用。伙伴不能代站。",small);
++                Label(110,516,680,"额外技能槽停用。倒流前留好铃鸮截令，打断需 25 蓝。",small);
++                return;
++            }
+             Label(110,437,680,"起拍、错拍先留印。破势截倒流，折线与返照要换位。",body);
+             Label(110,480,680,"留痕时攻核心。只可用普攻、追斩、破势、回风守与跳跃。",small);
+             Label(110,516,680,"额外技能槽在试炼中停用，回镇后保留原装配。",small);
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -15,6 +15,7 @@
+         GuidePath guidePath;
+         Texture2D guideMap;
+         GUIStyle guideBtn, guideText, guideTip, guideTitle;
++        JourneyTips Tactics => new JourneyTips(game.P.classId, keys.Profile);
+ 
+         void DrawGuide(Rect area)
+         {
+@@ -30,12 +31,12 @@
+             {
+                 guideSite = null;
+                 guideOption = guideMode = guideChapter = 0;
+-                while (!game.FirstChapterOnly && guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
++                while (guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
+             }
+             guideFrame = frame;
+             Label(14, 0, 352, $"远行指南    Lv.{game.P.level}   ·   首胜 {game.P.encounterCounter}/{game.RoomCount}", guideTitle, 48);
+             if (GuideButton(373, 4, 158, "任务与找路", guideMode == 0)) guideMode = 0;
+-            if (GuideButton(543, 4, 158, game.FirstChapterOnly ? "首章测试" : "四章与试炼", guideMode == 1)) guideMode = 1;
++            if (GuideButton(543, 4, 158, "四章与试炼", guideMode == 1)) guideMode = 1;
+             if (GuideButton(713, 4, 174, "操作与备战", guideMode == 2)) guideMode = 2;
+             if (guideMode == 0) GuideRoutes();
+             else if (guideMode == 1) GuideJourney();
+@@ -94,14 +95,15 @@
+         {
+             var option = game.Options[index];
+             if (index == 0 && game.P.claimedRewards.Contains("c4_q05_close"))
+-                return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : "仅使用基础招式。起拍等窗口亮起后，普攻两次或普攻接追斩。";
+-            if (option.name.StartsWith("C1-01 ", StringComparison.Ordinal))
+-                return $"先到山道前场。北坡有盏残灯，西南木牌可回镇。走到白石旁按 {Key(Interact)} 接战。";
++                return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : $"仅使用基础招式。起拍等窗口亮起后，对齐目标用 {Tactics.Strike} 两次。";
+             if (option.name.Contains("选路"))
+                 return option.hint + "。两路只选一条，确认后会保存。点「下项」或「上项」对比路线。";
+             if (option.name.Contains("修复")) return "断桥和钟楼共用一套材料，只能修一处。也可沿普通山道前进。";
+-            if (option.name.Contains("出发") && option.name.Length >= 5 && option.name.Substring(2, 3) == "-04")
+-                return GuideBoss(option.name[1] - '1');
++            if (option.name.Contains("出发") && option.name.Length >= 5)
++            {
++                string node = option.name.Substring(0, 5);
++                return node.EndsWith("-04", StringComparison.Ordinal) ? Tactics.Boss(node[1] - '1') : Tactics.Room(node) ?? option.hint;
++            }
+             return option.hint;
+         }
+ 
+@@ -120,7 +122,7 @@
+                 case "shift_board": return "沿轨找回铜牌。补齐班表后能查看轨铜的来源。";
+                 case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
+                 case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+-                case "dojo": return game.FirstChapterOnly ? "查看手击、伙伴指令、护阵和机动招式。" : "装配已学的章节技能。抵达逆潮闸心前，若已学旋风和精挡反击，可查看舟册练习。";
++                case "dojo": return Tactics.Summoner ? "选槽装配已学的章节指令。带上对应伙伴，站在地面再发令。" : "选槽装配已学的章节技能。抵达逆潮闸心前，若已学旋风和招架，可查看舟册练习。";
+                 case "notice_board": return "回报委托、领取经验，也可翻阅冒险手记。若只打开了手记，先到南门查看下一程。";
+                 case "workshop": return "用图纸和材料打造装备，点材料查首通来源。升阶会提升选中的原件。";
+                 case "storage": return "查看背包、比较属性，换上新装备。先选预设，再查看对应部位。";
+@@ -191,18 +193,6 @@
+         static readonly string[] GuideEndings = { "c1_q05_chapter_close", "c2_q05_close", "c3_q05_close", "c4_q05_close" };
+         bool GuideFinished(int chapter) => chapter == 4 ? game.Ended : game.P.claimedRewards.Contains(GuideEndings[chapter]);
+ 
+-        string GuideBoss(int chapter)
+-        {
+-            switch (chapter)
+-            {
+-                case 0: return "半血后站到金铃线上。等冲锋线变红再上下闪开，引它撞铃，趁倒地反打。";
+-                case 1: return $"引锤砸断铜栓。第二阶段看轨道预警，按 {Key(Jump)} 跳过热浪，或正面精挡反震炉心。";
+-                case 2: return "绕到背后引潮反噬。半血后把潮印引到首领身边，锁红后离圈，回流时退上干岸。";
+-                case 3: return $"绕背躲弧刃，按 {Key(Break)} 打断汲能。走缺口踩钟盘逆转回刻，见核心打开再猛攻。";
+-                default: return $"起拍、错拍等开窗打两次。倒流用 {Key(Break)} 打断。折线、返照换位追击，留痕贴近核心连打。";
+-            }
+-        }
+-
+         string GuideBranch(int i)
+         {
+             if (i == 4) return "50 级且交付第四章后，从南门进入。只能用基础招式，击败后记得记录通关并回镇。";
+@@ -211,7 +201,7 @@
+                 switch (game.P.world.landmarkChoice)
+                 {
+                     case "bridge": return "已修断桥。交勘察可补经验，南门补打可领首胜物品。";
+-                    case "clock": return $"已修钟楼。守门人预警或出招时按 {Key(Interact)} 敲钟，每场一次。跳过的关卡可补打。";
++                    case "clock": return $"已修钟楼。守门人预警或出招时用 {Tactics.Use(Interact, "敲钟")}，每场一次。跳过的关卡可补打。";
+                     default: return "山道可逐关直走。出现修复委托时，也可以只修断桥或钟楼，交勘察走捷径。";
+                 }
+             }
+@@ -227,7 +217,7 @@
+         {
+             Panel(6,52,240,394);
+             Panel(256,52,638,394);
+-            for (int i = 0; i < (game.FirstChapterOnly ? 1 : 5); ++i)
++            for (int i = 0; i < GuideChapters.Length; ++i)
+             {
+                 string status = GuideFinished(i) ? "已过" : i == 0 || GuideFinished(i-1) ? "当前" : "未到";
+                 if (GuideButton(17,65+i*74,217,GuideChapters[i]+"    "+status,i == guideChapter,61)) guideChapter=i;
+@@ -251,8 +241,8 @@
+             Label(275,184,600,chapter == 4 ? "入场须知" : "路线选择  ·  每场胜利后回镇交付", guideTip,30);
+             Label(275,215,602,GuideBranch(chapter),guideText,70);
+             TrialLine(275,294,590,1,Gold);
+-            Label(275,299,590,"首领破招",guideTip,33);
+-            Label(275,332,596,GuideBoss(chapter),guideText,88);
++            Label(275,299,590,Tactics.Summoner ? "召唤师  ·  首领破招" : "剑士  ·  首领破招",guideTip,33);
++            Label(275,332,596,Tactics.Boss(chapter),guideText,100);
+         }
+ 
+         void GuideKeys()
+@@ -260,22 +250,28 @@
+             Panel(6,52,436,394); Panel(452,52,442,394);
+             Label(24,65,399,"镇内与菜单",guideTitle);
+             Label(24,112,401,$"上 {Key(MoveUp)}     下 {Key(MoveDown)}     左 {Key(MoveLeft)}     右 {Key(MoveRight)}",guideText,52);
+-            Label(24,172,401,$"{Key(Interact)}  互动、确认和回镇\n{Key(Pause)}  返回或暂停\n{Key(QuickSave)}  街上保存      {Key(Mute)}  音效开关", guideText,104);
+-            Label(24,282,401,"卡关先查装备和技能",guideTip,37);
+-            if (game.FirstChapterOnly)
+-            {
+-                Label(24,323,401,"仓库换装，工坊制作短杖。伙伴只有收到命令才攻击；契约将尽时长按对应键续约。",guideText,97);
+-                Label(470,65,401,"召唤师  ·  首章测试席",guideTitle);
+-                Label(470,110,401,$"{Key(BasicAttack)} 手击回蓝，满共鸣长按合击\n{Key(Chase)} 火狐追令   {Key(Break)} 铃鸮截令   {Key(Guard)} 矿甲犰冲撞\n{Key(Interact)} 护阵，钟楼路线可敲钟时优先敲钟\n{Key(Jump)} 跳跃   {Key(Updraft)} 借风印   {Key(Traverse)} 星隙移",guideText,156);
+-                Label(470,279,401,$"失败按 {Key(Retry)} 重试，重新立契。引守门人冲锋撞到边墙可救出点灯人。",guideText,81);
+-                Label(470,365,401,"首章完成后可补打或回访；后续章节和双人大厅尚未开放。",guideTip,68);
+-                return;
+-            }
+-            Label(24,323,401,$"仓库换装，工坊制作。去道场把已学技能装到 {Key(SkillSlotF)}、{Key(SkillSlotG)}、{Key(SkillSlotH)} 三个槽中。",guideText,97);
+-            Label(470,65,401,"剑士战斗",guideTitle);
+-            Label(470,110,401,$"{Key(BasicAttack)} 普攻命中可回蓝   ·   接 {Key(Chase)} 追斩\n{Key(Break)} 破势，打断可破的蓄力\n{Key(Guard)} 面向来招格挡，抓准时机可精挡\n{Key(Jump)} 跳过低震波，落石要走开", guideText,156);
+-            Label(470,279,401,$"失败后按 {Key(Retry)} 重试本场，恢复生命、蓝量和冷却。也可先回镇调整装备。",guideText,81);
+-            Label(470,365,401,"这里显示当前按键。若提示未绑定，请到游戏设置中改键。",guideTip,68);
++            Label(24,164,401,$"{Key(Interact)}  互动、确认和回镇    {Key(Pause)}  返回\n{Key(QuickSave)}  街上保存    {Key(Mute)}  音效开关", guideText,66);
++            TrialLine(24,238,398,1,Gold);
++            Label(24,244,401,"道场  ·  章节技能选三招，地面施放",guideTip,36);
++            var tips = Tactics;
++            var build = game.Service.CreateBuild();
++            for (int i = 0; i < game.SkillChoices.Length; ++i)
++            {
++                var (skill, level) = game.SkillChoices[i];
++                Label(24,283+i*38,406,tips.Lesson(skill,level,game.P.skillLoadout,build),guideTip,36);
++            }
++            Label(470,65,401,tips.Summoner ? "召唤师  ·  立契与发令" : "剑士  ·  进攻与防守",guideTitle);
++            if (tips.Summoner)
++            {
++                Label(470,110,401,$"{tips.Strike} 回蓝，有伙伴且满共鸣时长按合击。\n{tips.Follow}。\n{tips.Stop}，首召即可打断。\n{tips.Use(Guard, "召矿甲犰")}，再按同键冲撞。\n{tips.Block}，可敲钟时优先敲钟。",guideText,168);
++                Label(470,278,401,$"{tips.Leap}   {tips.Use(Updraft, "借风印")}   {tips.Use(Traverse, "星隙移")}\n契约将尽长按续约，重试后重新立契。",guideText,70);
++            }
++            else
++            {
++                Label(470,110,401,$"{tips.Strike} 命中回蓝，接 {tips.Follow}。\n{tips.Stop} 近身打断可破的蓄力。\n面向来招用 {tips.Block}，抓准时机可精挡。\n{tips.Leap} 越过低震波，落石要走开。",guideText,168);
++                Label(470,278,401,$"{tips.Use(Updraft, "借风印")} 增强跳跃。\n{tips.Use(Traverse, "折霞三渡")} 配合方向换位。",guideText,70);
++            }
++            Label(470,351,401,$"失败后用 {tips.Use(Retry, "重试")}，也可回镇换装。\n未绑定的动作可到游戏设置中改键。",guideTip,80);
+         }
+     }
+ }
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs
+@@ -0,0 +1,82 @@
++using DnfPixel.Combat;
++using DnfPixel.Input;
++using DnfPixel.Progression;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    // Resolve on display: a cached codex entry can outlive a key change or a new loadout.
++    internal readonly struct JourneyTips
++    {
++        readonly InputProfile keys;
++        internal readonly bool Summoner;
++
++        internal JourneyTips(string classId, InputProfile keys)
++        {
++            Summoner = classId == CharacterClassCatalog.Summoner;
++            this.keys = keys;
++        }
++
++        internal string Use(InputActionId action, string name)
++        {
++            var key = keys.GetKey(action);
++            return key == InputKey.None ? name + "（需绑键）" : InputKeyCatalog.DisplayName(key) + " " + name;
++        }
++
++        internal string Strike => Use(BasicAttack, Summoner ? "手击" : "普攻");
++        internal string Stop => Use(Break, Summoner ? "铃鸮截令" : "破势");
++        internal string Block => Summoner ? Use(Interact, "护阵") : Use(Guard, "回风守");
++        internal string Counter => Summoner ? Use(Interact, "护阵精拦") : Use(Guard, "精挡");
++        internal string Leap => Use(Jump, "跳跃");
++        internal string Follow => Summoner ? Use(Chase, "召火狐，再按同键追令") : Use(Chase, "追斩");
++
++        internal string Room(string node) => node switch {
++            "C1-01" => $"北坡查残灯，西南木牌回镇。白石旁 {Use(Interact, "接战")}，上下让开冲锋后用 {Strike}。",
++            "C1-02" => $"斜走避开两个落点，靠近投手后用 {Strike} 回蓝。",
++            "C1-03" => $"先让开落石圈，面向冲锋线，用 {Stop} 截停蓄力。",
++            "C2-01" => $"车盾横冲蓄力时用 {Stop}，或换轨绕背用 {Strike}。",
++            "C2-02" => $"从上下侧道绕到运石手旁，躲开落点后用 {Strike}。",
++            "C2-03" => $"引双盾冲向同一轨，换轨切后排。面向投手用 {Strike}。",
++            "C3-01" => $"水圈出现就对准桩用 {Stop}。冷却时先出圈。",
++            "C3-02" => $"上下让开槌线，贴桩用 {Strike} 回蓝。留 {Stop} 断汲能。",
++            "C3-03" => $"双桩蓄力时用 {Stop} 截一个，退上绿岸等水退，别站在槌线上。",
++            "C4-01" => $"看脚下找真身。正面持镜时绕背，或等收镜后用 {Strike}。",
++            "C4-02" => $"对准书写者，用 {Stop} 打断。墙成形就走亮口，或用 {Strike} 破墙。",
++            "C4-03" => $"避开假影，先用 {Stop} 截书写。移到真身背后用 {Strike} 回蓝。",
++            _ => null
++        };
++
++        internal string Boss(int chapter) => chapter switch {
++            0 => $"半血后对齐金铃，锁红再上下闪。撞铃倒地后贴近用 {Strike}，接 {Follow}。",
++            1 => $"引锤砸铜栓，锁定后换轨。泄压时离开热轨，或在热轨用 {Leap} 或正面 {Counter} 反震。",
++            2 => $"绕背站黄框引回流反噬。潮印盖住司闸，锁红后离圈。反噬时贴近用 {Strike}。",
++            3 => $"绕背避弧刃，用 {Stop} 断汲能。穿亮口，亲自踩青盘逆转回刻，开核用 {Strike}。",
++            _ => $"起拍、错拍等开窗用 {Strike} 两次。倒流用 {Strike} 或 {Block} 回蓝，接 {Stop}。折线、返照换线追第二镜；留痕贴核连打。"
++        };
++
++        // The build filters rewards by profession, level and learned IDs. Only a resolved
++        // slot is playable; an unlocked fourth choice does not replace a previous one.
++        internal string Lesson(SkillDefinition skill, int level, SkillLoadout slots, CombatBuild build)
++        {
++            if (!build.HasUnlockedSkill(skill.id)) return $"Lv.{level}   {skill.name}  ·  未学会";
++            foreach (var slot in Campaign.Slots)
++            {
++                if (slots.Resolve(slot, build) != skill.id) continue;
++                if (keys.GetKey(slot) == InputKey.None) return skill.name + "  ·  请到设置绑定技能槽";
++                string how = skill.id switch {
++                    "summoner_drive" => "先" + Use(Chase, "召火狐") + "，前后扫",
++                    "summoner_recall" => "召回伙伴，3秒内再发令",
++                    "summoner_feather" => "先" + Use(Break, "召铃鸮") + "，锁前方远敌",
++                    "summoner_shelter" => "先" + Use(Guard, "召矿甲犰") + "，减伤3秒",
++                    "swordsman_whirlwind" => "站到敌群中间，前后双扫",
++                    "swordsman_parry" => Use(Guard, "正面精挡后反击"),
++                    "swordsman_skyfall" => "对准前方，趁收招重击",
++                    "swordsman_edge_storm" => "面朝核心，开核后出招",
++                    _ => "地面施放"
++                };
++                return Use(slot, skill.name) + "：" + how;
++            }
++            return skill.name + "  ·  已学，去道场选槽装配";
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/report/BattleReport.cs
++++ b/Assets/Campaign/Runtime/Features/report/BattleReport.cs
+@@ -109,11 +109,11 @@
+                     Combo = 0;
+                     break;
+                 case CombatEventType.Blocked:
+-                    if (e.SourceId == "player") { Guards++; Cue("格挡", false); }
++                    if (e.SourceId == "player") { Guards++; Cue(battle.Summon == null ? "格挡" : "护阵", false); }
+                     else Cue(e.Detail == "mine.link" ? "护链未断" : "敌盾挡下", false);
+                     break;
+                 case CombatEventType.PerfectBlocked:
+-                    Perfect++; Cue("精准防御");
++                    Perfect++; Cue(battle.Summon == null ? "精准防御" : "护阵精拦");
+                     break;
+                 case CombatEventType.BreakFailed:
+                     if (e.Detail == "armored") Cue("未破甲", false);
+@@ -129,27 +129,27 @@
+             }
+         }
+ 
+-        internal string Advice(string guard, string smash, string jump)
++        internal string Advice(JourneyTips t)
+         {
+             switch (LastAttack)
+             {
+                 case "watcher_charge": case "gate_charge": case "rift_hammer":
+-                    if (battle?.Summon != null) return $"上下错开冲锋线。蓄力时面向敌人，按 {smash} 发出铃鸮截令。";
+-                    return $"冲锋蓄力时往上或下让出直线，等它冲过再追击。近身可用 {smash} 破势打断。";
++                    return $"上下错开冲锋线。面向正在蓄力的敌人用 {t.Stop}，或等它冲过再追击。";
+                 case "thrower_stone": case "mine_ore":
+                     return "落点在预警时锁定。走出圈后沿斜线接近投手，别站在第二个落点里。";
+                 case "gate_slam":
+-                    return "砸击不能打断。短砸就撤出圆圈；撞空后的追震要左右移出裂缝，或按「" + jump + "」跳过。";
++                    return $"砸击不能打断。短砸就撤出圆圈；撞空后的追震要左右移出裂缝，或用 {t.Leap} 越过。";
+                 case "gate_wall_charge":
+                     return "金铃显形时，先把守门人引到与铃同一行。冲锋锁线后上下闪开，撞铃倒地再反攻。";
+                 case "mine_cart":
+-                    return $"正面车盾会挡下普攻。用 {smash} 破势掀盾，或上下让开冲锋，绕到背后反击。";
++                    return $"车盾横冲蓄力时用 {t.Stop} 截停，或上下让开冲锋，绕到背后用 {t.Strike}。";
+                 case "mine_hammer":
+-                    return "铜栓还在时，先站到栓上引锤，锁定后撤出落点。锤子砸断护链就能追击督工。";
++                    return battle.MinePinPresent ? "站到铜栓上引锤，锁定后撤出落点。让锤子砸断护链再追击督工。" :
++                        $"落锤前向上或下换轨，或用 {t.Stop} 打断蓄力。半血后还要看热轨预警。";
+                 case "mine_vent":
+-                    return $"落锤后先看哪条轨道发热。换轨避开，或在热浪到达时按 {jump} 跳过、面向督工按 {guard} 精挡。";
++                    return $"落锤后先看哪条轨道发热。换轨避开，或在热浪到达时用 {t.Leap}、面向督工用 {t.Counter} 反震。";
+                 case "rift_ebb": case "rift_flood":
+-                    return battle.RiftBranch == null ? $"贴近汲能桩，读条刚亮时按 {smash} 打断。" :
++                    return battle.RiftBranch == null ? $"贴近汲能桩，读条刚亮时用 {t.Stop} 打断。冷却中就先出圈。" :
+                         $"双桩汲能时，退到{(battle.RiftBranch == "C3-A" ? "上" : "下")}方绿岸等水退。";
+                 case "rift_flash":
+                     return battle.Enemies[0].Phase == 2 ? "飞扑能打中干岸。看见落点圈就朝场内纵移出圈。" : "青闪亮圈时上下错开司闸。";
+@@ -157,16 +157,16 @@
+                     return battle.RiftStampHit ? "潮印变红就离开虚线圈，等水花落下再回来。" :
+                         $"回流一开始就往{(battle.RiftBranch == "C3-A" ? "上" : "下")}方绿岸撤，站稳等水退。";
+                 case "court_glint":
+-                    return "月镜影正面持镜会挡剑。映月锁定后移出落点，绕背打本体，或等它收镜再上。";
++                    return $"月镜影持镜时正面挡伤。映月锁定后移出落点，绕背或等收镜后用 {t.Strike}。";
+                 case "court_script": case "court_seal":
+-                    return "先看墙上的亮口，沿缺口穿过去。墙已合拢时，用攻击斩开拦路的上段或下段。";
++                    return $"沿墙上亮口穿过去。墙已合拢时，贴近用 {t.Strike} 打碎挡路的一段。";
+                 case "court_arc":
+-                    return "分昼弧只扫守晷人面前。看到举刃就错开上下身位，或穿到背后，别交破势。";
++                    return $"分昼弧只扫守晷人面前。看到举刃就穿到背后，或在弧刃命中前迎面用 {t.Counter}。";
+                 case "court_drain":
+-                    return $"漏刻汲能同时扣血扣蓝。看到漏斗就用 {smash} 破势，离得远时直接走出锁定圈。";
++                    return $"漏刻汲能同时扣血扣蓝。看到漏斗就用 {t.Stop} 打断开核，离得远时直接走出锁定圈。";
+                 case "court_echo":
+                     return "逆时回刻会击中旧脚印。离开金圈，从亮口穿到另一侧，站稳青色表盘能让守晷人破防。";
+-                default: return "先看地面预警，错开上下身位。等敌人收招时再接普攻，给下一次防御留出时间。";
++                default: return $"先看地面预警，错开上下身位。等敌人收招时再接 {t.Strike}，给下一次防御留出时间。";
+             }
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/report/ReportHud.cs
++++ b/Assets/Campaign/Runtime/Features/report/ReportHud.cs
+@@ -1,5 +1,4 @@
+ using DnfPixel.Combat;
+-using DnfPixel.Input;
+ using UnityEngine;
+ 
+ namespace DnfPixel.Adventure
+@@ -64,7 +63,7 @@
+             {
+                 Panel(165,493,950,121);
+                 Label(188,501,906,$"最后受击 · {ReportCause(r.LastAttack)}     受击 {r.HitsTaken} 次     最长 {r.Best} 连击     破招 {r.Breaks} 次     精准防御 {r.Perfect} 次",small,34);
+-                Label(188,534,906,r.Advice(Key(InputActionId.Guard),Key(InputActionId.Break),Key(InputActionId.Jump)),reportTip,68);
++                Label(188,534,906,r.Advice(Tactics),reportTip,68);
+                 return;
+             }
+             if (!game.Running) return;
+--- a/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
+@@ -50,7 +50,7 @@
+                             new GUIStyle(GUI.skin.textField) { font = font, fontSize = 22 });
+                         if (Button(365, 357, 310, "剑士", rosterClass == CharacterClassCatalog.Swordsman))
+                             rosterClass = CharacterClassCatalog.Swordsman;
+-                        if (Button(705, 357, 310, "召唤师 · 首章测试", rosterClass == CharacterClassCatalog.Summoner))
++                        if (Button(705, 357, 310, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
+                             rosterClass = CharacterClassCatalog.Summoner;
+                         if (Button(743, 445, 340, "确认留档并新建角色")) RecoveryRun(() => {
+                             string name = roster.CheckName(rosterDraft);
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -182,7 +182,7 @@
+                 Label(540, 153, 324, $"已完成战斗   {profile.encounterCounter}", rosterText);
+             }
+             Label(412, 212, 465, rosterArchive ? "恢复后会回到原有进度，角色名和物品保留。" : active ?
+-                game.FirstChapterOnly ? "召唤师首章测试席正在出战。可改名或切换角色。" :
++                game.Summoner ? "召唤师单人测试席正在出战。可改名或切换角色。" :
+                 "正在出战。可改名，装束请到衣橱更换。" : "切换角色会重新进入暮铃镇。", rosterHint, 60);
+             if (rosterArchive)
+             {
+@@ -223,7 +223,7 @@
+                 Label(412, 24, 455, "新旅程   /   " + CharacterClassCatalog.Name(rosterClass) + " Lv.1", rosterHeading);
+                 Label(412, 87, 455, rosterDraft, rosterText);
+                 Label(412, 142, 455, rosterClass == CharacterClassCatalog.Summoner ?
+-                    "首章测试席：指挥三位伙伴作战，用护阵和瞬移脱险。只开放暮铃山道的三条路线和救援，确认后切换角色。" :
++                    "单人测试席：四章中指挥三位伙伴作战，用护阵和瞬移脱险。机关要亲自操作。确认后切换角色。" :
+                     "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
+                 if (RosterButton(412, 324, 216, "确认创建"))
+                 {
+@@ -247,7 +247,7 @@
+             {
+                 if (RosterButton(412, 257, 216, "剑士 · 近战", rosterClass == CharacterClassCatalog.Swordsman))
+                     rosterClass = CharacterClassCatalog.Swordsman;
+-                if (RosterButton(646, 257, 216, "召唤师 · 首章测试", rosterClass == CharacterClassCatalog.Summoner))
++                if (RosterButton(646, 257, 216, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
+                     rosterClass = CharacterClassCatalog.Summoner;
+             }
+             if (RosterButton(412, 324, 216, create ? "下一步" : "保存名字"))
+--- a/Assets/Campaign/Runtime/Progression/AdventureSession.cs
++++ b/Assets/Campaign/Runtime/Progression/AdventureSession.cs
+@@ -236,6 +236,7 @@
+                 if (RewardBlocked) { message = "请先重试结算"; return false; }
+                 message = "已返回暮铃镇，已提交的进度保留";
+                 Battle?.ClearPendingInput();
++                Battle?.DismissSummons();
+                 Battle = null;
+                 combatEvents.Clear();
+                 BellAvailable = false;
+--- a/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
++++ b/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
+@@ -5,16 +5,14 @@
+     public static class CharacterClassCatalog
+     {
+         public const string Swordsman = "swordsman", Summoner = "summoner";
+-        // Shared by admission and the regional quest graph, including cached town actions.
+-        internal static bool FirstChapterOnly(string classId) => classId == Summoner;
+-        internal const string ChapterLimit = "召唤师测试席已完成首章。可在南门补打、回访旧塔，或在名册切换角色。";
++        internal static bool JourneyClass(string classId) => classId == Swordsman || classId == Summoner;
+ 
+         static readonly (string sword, string staff)[] Pairs = {
+             ("worn_sword", "worn_staff"), ("watchman_blade", "watchman_staff"),
+             ("tempered_blade", "tempered_staff"), ("gatebreaker_edge", "gatebreaker_staff")
+         };
+ 
+-        public static string Require(string classId) => classId == Swordsman || classId == Summoner
++        public static string Require(string classId) => JourneyClass(classId)
+             ? classId : throw new ArgumentException("未知职业：" + classId);
+         public static string Name(string classId) => Require(classId) == Summoner ? "召唤师" : "剑士";
+         public static string WeaponItemId(string classId) => ForClass(classId, "worn_sword");
+--- a/Assets/Campaign/Runtime/Progression/EchoLedger.cs
++++ b/Assets/Campaign/Runtime/Progression/EchoLedger.cs
+@@ -67,7 +67,9 @@
+         }
+ 
+         // This predicate is deliberately one-way: the story and the trial never require echo progress.
+-        internal static bool Open(GameProfile p) => p.classId == "swordsman" && p.level == ProgressionCatalog.MaxLevel &&
++        internal static bool Open(GameProfile p) =>
++            (p.classId == CharacterClassCatalog.Swordsman || p.classId == CharacterClassCatalog.Summoner) &&
++            p.level == ProgressionCatalog.MaxLevel &&
+             p.world.worldFlags.Contains("clear:C4-04") && p.claimedRewards.Contains("c4_c04_boss") &&
+             p.claimedRewards.Contains("c4_q05_close");
+ 
+--- a/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
++++ b/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
+@@ -12,11 +12,11 @@
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+         };
+         // SkillPlan.csv: first three prefer the matching slot; the fourth never displaces one.
+-        private static readonly string[] Choices = {
+-            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm",
+-            "summoner_drive", "summoner_recall", "summoner_feather", "summoner_shelter"
++        private static readonly string[] SwordChoices = {
++            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm"
+         };
+-        internal static bool IsChoice(string id) => Array.IndexOf(Choices, id) >= 0;
++        static int ChoiceIndex(string id) => Math.Max(Array.IndexOf(SwordChoices, id), SummonPact.ChoiceSlot(id));
++        internal static bool IsChoice(string id) => ChoiceIndex(id) >= 0;
+         internal static readonly SkillLoadout Empty = new SkillLoadout(new string[Slots.Length]);
+         private readonly string[] ids;
+         private SkillLoadout(string[] ids) { this.ids = ids; }
+@@ -32,7 +32,7 @@
+ 
+         public InputActionId PreferredEmptySlot(string id, CombatBuild build)
+         {
+-            int index = Array.IndexOf(Choices, id) % 4;
++            int index = ChoiceIndex(id);
+             return index >= 0 && index < Slots.Length && ids[index] == null &&
+                 Array.IndexOf(ids, id) < 0 && build != null && build.HasUnlockedSkill(id)
+                 ? Slots[index] : InputActionId.None;
+@@ -49,7 +49,7 @@
+             if (expected == next) return "装配未变化";
+             if (next != null)
+             {
+-                if (Array.IndexOf(Choices, next) < 0) return "该技能不能装配";
++                if (!IsChoice(next)) return "该技能不能装配";
+                 if (!build.HasUnlockedSkill(next)) return "尚未学会该技能";
+                 if (Array.IndexOf(ids, next) >= 0) return "该技能已装在其他槽位";
+             }
+@@ -84,7 +84,7 @@
+             {
+                 if (!InputActionCatalog.TryGet(row.Key, out var action)) throw new ArgumentException("Unknown action");
+                 int index = Array.IndexOf(Slots, action.Id);
+-                if (index < 0 || !(row.Value is string id) || Array.IndexOf(Choices, id) < 0 ||
++                if (index < 0 || !(row.Value is string id) || !IsChoice(id) ||
+                     Array.IndexOf(ids, id) >= 0) throw new ArgumentException("Invalid skill binding: " + row.Key);
+                 ids[index] = id;
+             }
+--- a/Assets/Campaign/Runtime/Progression/SummonGear.cs
++++ b/Assets/Campaign/Runtime/Progression/SummonGear.cs
+@@ -5,7 +5,7 @@
+ namespace DnfPixel.Progression
+ {
+     // J21 emits accepted commands in strictly increasing order. Basic, pursuit and rally hits
+-    // resolve within that command; only the ward can resolve after a different button press.
++    // resolve within that command; ward and feather can resolve after a different button press.
+     public sealed class SummonGear
+     {
+         readonly long run;
+@@ -55,7 +55,13 @@
+                     case "summon.command.wind":
+                     case "summon.command.blink":
+                     case "summon.command.jump":
++                    case "summon.command.recall":
+                         if (e.Outcome != "cast" || e.PetInstanceId != 0) return default;
++                        break;
++                    case "summon.command.drive":
++                    case "summon.command.feather":
++                    case "summon.command.shelter":
++                        if (e.Outcome != "cast" || e.PetInstanceId <= 0) return default;
+                         break;
+                     case "summon.command.ember":
+                         if (e.PetInstanceId <= 0 || (e.Outcome != "summon" && e.Outcome != "renew" && e.Outcome != "pursuit")) return default;
+--- a/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
++++ b/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
+@@ -24,11 +24,12 @@
+             Action("wind", "风跃", 0, 1680), Action("blink", "瞬移", 0, 384), Action("jump", "跳跃", 0, 0)
+         };
+ 
+-        // These unlocks are reserved until the four combat implementations and F/G/H bindings ship.
+-        public static string PlannedChoice(int level) => level switch {
+-            14 => "summoner_drive", 22 => "summoner_recall", 32 => "summoner_feather",
+-            44 => "summoner_shelter", _ => null
+-        };
++        public static string PlannedChoice(int level)
++        {
++            for (int i = 0; i < SummonPact.ChoiceCount; ++i)
++                if (SummonPact.ChoiceLevel(i) == level) return SummonPact.ChoiceId(i);
++            return null;
++        }
+ 
+         static string Map(string id) => CharacterClassCatalog.ForClass(Class, id);
+ 
+@@ -56,6 +57,8 @@
+                 if (!token.StartsWith("skill.", StringComparison.Ordinal)) unlocks.Add(token);
+             if (src.level == 1)
+                 foreach (var skill in actions) unlocks.Add("skill." + skill.id);
++            string choice = PlannedChoice(src.level);
++            if (choice != null) unlocks.Add("skill." + choice);
+             return new CharacterLevelData { id = src.id, level = src.level, expToNext = src.expToNext,
+                 baseHp = src.baseHp, baseMp = src.baseMp, baseAttack = src.baseAttack,
+                 unlocks = unlocks.ToArray() };
+@@ -75,6 +78,9 @@
+             // Sword timelines remain available to the shared simulation constructor, never to the loadout.
+             var skills = new List<SkillDefinition>(source.skills);
+             skills.AddRange(actions);
++            for (int i = 0; i < SummonPact.ChoiceCount; ++i)
++                skills.Add(Action(SummonPact.ChoiceId(i).Substring("summoner_".Length),
++                    SummonPact.ChoiceName(i), SummonPact.ChoiceCost(i), SummonPact.ChoiceRest(i)));
+             return new CombatConfig {
+                 animations = source.animations, skills = skills.ToArray(), enemies = source.enemies,
+                 enemyAttacks = source.enemyAttacks, equipmentSlots = source.equipmentSlots,
+--- a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+@@ -32,6 +32,8 @@
+         readonly CombatConfig config;
+         CombatBuild build;
+         TrialPlayer player;
++        bool summoner;
++        internal BattleSimulation Caster { get; private set; }
+         int laneSign;
+         readonly Queue<string> events = new Queue<string>();
+         readonly HashSet<string> skills = new HashSet<string>();
+@@ -44,16 +46,16 @@
+         public int LocalTick { get; private set; }
+         public int Marks { get; private set; }
+         public float BossHp { get; private set; }
+-        public float Hp => player?.Hp ?? 0;
+-        public float Mp => player?.Mp ?? 0;
+-        public float X => player?.X ?? 0;
+-        public float Y => player?.Y ?? 0;
+-        internal int Facing => player?.Facing ?? 1;
++        public float Hp => player?.Hp ?? Caster?.Hp ?? 0;
++        public float Mp => player?.Mp ?? Caster?.Mp ?? 0;
++        public float X => player?.X ?? Caster?.X ?? 0;
++        public float Y => player?.Y ?? Caster?.Y ?? 0;
++        internal int Facing => player?.Facing ?? Caster?.Facing ?? 1;
+         internal float VisualJump => player?.VisualJump ?? 0;
+         internal float VisualHurt => player?.VisualHurt ?? 0;
+         internal string VisualSegment => player?.VisualSegment;
+         internal float VisualProgress => player?.VisualProgress ?? 0;
+-        public CombatAction Action => player?.Action ?? CombatAction.None;
++        public CombatAction Action => player?.Action ?? Caster?.TrialAction ?? CombatAction.None;
+         public CombatBuild Build => build?.Clone();
+         public bool HasSkill(string id) => skills.Contains(id);
+         public bool HasSet(string id) => sets.Contains(id);
+@@ -94,10 +96,14 @@
+         public bool Enter(string node, GameProfile profile, ISet<string> actualClears,
+             CombatBuild equipped, IEnumerable<string> qualifiedSets, ulong seed)
+         {
+-            if (State != TrialState.Town || node != rules.Node || profile.classId != "swordsman" ||
++            bool mage = profile.classId == CharacterClassCatalog.Summoner;
++            if (State != TrialState.Town || node != rules.Node || (!mage && profile.classId != CharacterClassCatalog.Swordsman) ||
+                 profile.level != rules.RequiredLevel || !actualClears.Contains(rules.Clear) ||
+                 !profile.claimedRewards.Contains(rules.ClearReward) || !profile.claimedRewards.Contains(rules.CloseReward))
+                 return false;
++            if (mage && (!equipped.HasUnlockedSkill("summoner_basic") || !equipped.HasUnlockedSkill("summoner_mist") ||
++                rules.MaxMp < config.Skill("summoner_mist").mp)) return false;
++            summoner = mage;
+             build = equipped.Clone();
+             build.maxHp = rules.MaxHp;
+             build.maxMp = rules.MaxMp;
+@@ -112,7 +118,13 @@
+ 
+         void Start()
+         {
+-            player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY);
++            if (summoner)
++            {
++                Caster = new BattleSimulation(config, false, build);
++                SummonGear.Attach(Caster);
++                Caster.StartTrialCaster(rules);
++            }
++            else player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY);
+             State = TrialState.Fighting;
+             Failure = null;
+             Step = LocalTick = Elapsed = Marks = 0;
+@@ -131,6 +143,9 @@
+         public void Leave()
+         {
+             State = TrialState.Town;
++            Caster?.EndTrialCaster();
++            Caster = null;
++            summoner = false;
+             player = null;
+             build = null;
+             skills.Clear();
+@@ -146,6 +161,7 @@
+         void Fail(string reason)
+         {
+             State = TrialState.Failed;
++            Caster?.EndTrialCaster();
+             Failure = reason;
+             Emit("Failed:" + reason);
+         }
+@@ -157,18 +173,28 @@
+             LocalTick++;
+             if (LocalTick == Current.OpenTick) Emit("Open:" + Name);
+             int before = Step;
+-            player.Tick(input, Hit);
++            if (Caster == null) player.Tick(input, Hit);
++            else
++            {
++                float damage = Caster.TickTrialCaster(input, Phase, TargetX, TargetY, OpensIn == 0, BossHp);
++                if (damage > 0) Resolve(damage);
++            }
+             // Resolve the last legal hit before pulses and expiry; never advance a new phase twice.
+             if (State != TrialState.Fighting) return;
+             if (Step != before)
+             {
+-                if (Phase == Mechanic.Drain) player.Drain();
++                if (Phase == Mechanic.Drain)
++                {
++                    if (Caster == null) player.Drain();
++                    else Caster.DrainTrialCaster();
++                }
+                 Emit("Cue:" + Name);
+                 return;
+             }
+             if (Current.PulseEvery > 0 && LocalTick % Current.PulseEvery == 0)
+             {
+-                Emit(player.Pulse(TargetX, TargetY, rules.PulseDamage));
++                Emit(Caster == null ? player.Pulse(TargetX, TargetY, rules.PulseDamage) :
++                    Caster.TrialPulse(TargetX, TargetY));
+                 if (Hp <= 0) { Fail("Defeated"); return; }
+             }
+             if (TicksLeft == 0) Fail("Expired:" + Phase);
+@@ -179,10 +205,15 @@
+             if (LocalTick < Current.OpenTick || Math.Abs(Y - TargetY) > 32 ||
+                 Math.Abs(X + player.Facing * hit.offset[0] - TargetX) > hit.size[0] * .5f + rules.TargetRadius)
+                 return false;
++            return Resolve(damage);
++        }
++
++        bool Resolve(float damage)
++        {
+             if (Phase == Mechanic.Core)
+             {
+                 BossHp = Math.Max(0, BossHp - damage);
+-                if (BossHp == 0) { State = TrialState.Cleared; Emit("Victory:" + rules.Node); }
++                if (BossHp == 0) { State = TrialState.Cleared; Caster?.EndTrialCaster(); Emit("Victory:" + rules.Node); }
+                 return true;
+             }
+             if (Phase == Mechanic.Drain)
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+@@ -0,0 +1,87 @@
++using System;
++using M4.SoloTrial;
++
++namespace DnfPixel.Combat
++{
++    // This simulation belongs only to TrialRoom. The usual pact, equipment ledger, movement and
++    // target selection run once per tick. No chapter settlement or AI is attached to this target.
++    public sealed partial class BattleSimulation
++    {
++        internal CombatAction TrialAction { get; private set; }
++        internal float TrialInterceptCost => config.Skill("summoner_mist").mp;
++
++        internal void StartTrialCaster(TrialRules rules)
++        {
++            X = rules.SpawnX;
++            Y = rules.CenterY;
++            var target = new EnemyDefinition { id = rules.Node, kind = "trial", radius = rules.TargetRadius,
++                maxHp = rules.BossHp };
++            var pulse = new EnemyAttackDefinition { id = "trial_pulse", damage = rules.PulseDamage, interruptible = true };
++            enemies = new[] { new CombatEnemy(target, new[] { pulse }, rules.Node, X, Y) };
++        }
++
++        internal void DrainTrialCaster() => Mp = 0;
++
++        internal void EndTrialCaster()
++        {
++            DismissSummons();
++            enemies = Array.Empty<CombatEnemy>();
++            events.Clear();
++            TrialAction = CombatAction.None;
++        }
++
++        internal float TickTrialCaster(CombatCommand input, Mechanic phase, int x, int y, bool open, float hp)
++        {
++            var target = enemies[0];
++            // Keep movement, summons and misses live while the conductor is closed. The owner's
++            // depth at command time gates every hit, even the owl's otherwise wider reach.
++            bool aligned = open && Math.Abs(Y - y) <= 32;
++            target.X = x;
++            target.Y = aligned ? y : -Height;
++            target.State = phase == Mechanic.Drain ? EnemyState.Warning : EnemyState.Approaching;
++            target.CurrentAttack = target.IsWarning ? target.Attacks[0] : null;
++            // Outside the core this is a nonlethal conductor; only an actual interrupt carries
++            // damage forward. It must survive a same-tick rally plus the owner's intercept.
++            target.Health = phase == Mechanic.Core ? hp : float.MaxValue;
++            TrialAction = CombatAction.None;
++            Tick(new CombatCommand(input.Horizontal, input.Depth, input.BasicAttack, input.Chase,
++                input.Break, input.Guard, input.Jump, updraft: input.Updraft, traverse: input.Traverse,
++                traverseX: input.TraverseX, traverseY: input.TraverseY, ward: input.Ward, held: input.Held));
++
++            float hit = 0;
++            while (TryDrainEvent(out var e))
++            {
++                if (e.Type == CombatEventType.Interrupted && e.SourceId == "player" &&
++                    e.TargetId == target.InstanceId && e.Detail == target.Attacks[0].id)
++                    TrialAction = CombatAction.Break;
++                if (e.Type != CombatEventType.Hit) continue;
++                if (e.SourceId == "player" && e.Detail == "summon.hit.basic")
++                {
++                    TrialAction = CombatAction.BasicAttack;
++                    hit = e.Damage;
++                }
++                else if (TrialAction == CombatAction.Break && e.Detail == "summon.hit.mist") hit = e.Damage;
++            }
++            // Count health loss once. A combo receipt describes its pet hits, not another strike.
++            return phase == Mechanic.Core ? hp - target.Health : hit;
++        }
++
++        internal string TrialPulse(int x, int y)
++        {
++            if (Math.Abs(Y - y) > 32 || Summon.Phased) return "Evade";
++            var target = enemies[0];
++            target.X = x;
++            target.Y = y;
++            float anchor = X;
++            ReceiveEnemyHit(target, target.Attacks[0]);
++            X = anchor; // Trial pulses have no knockback for either profession.
++            string result = "Hurt";
++            while (TryDrainEvent(out var e))
++            {
++                if (e.Type == CombatEventType.PerfectBlocked) result = "PerfectBlock";
++                if (e.Type == CombatEventType.Blocked) result = "Block";
++            }
++            return result;
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+@@ -35,6 +35,12 @@
+         public float Mp => Active ? room.Mp : 0;
+         public float BossHp => Active ? room.BossHp : 0;
+         public CombatAction Action => Active ? room.Action : CombatAction.None;
++        internal BattleSimulation Caster => Active ? room.Caster : null;
++        internal void ClearPendingInput() => Caster?.Summon.CancelHolds();
++        internal void SuspendSummons()
++        {
++            if (State == TrialState.Fighting) Caster?.SuspendSummons();
++        }
+         public CombatBuild Build => Active ? room.Build : null;
+         public string PresetId => Active ? entry.activePresetId : null;
+         public string[] EquippedSkills => Active ? (string[])skills.Clone() : Array.Empty<string>();
+@@ -103,10 +109,9 @@
+         public void Tick(CombatCommand input)
+         {
+             if (!Active) return;
+-            // TrialPlayer defines only the original four actions and jump. Suppress all extra IDs,
+-            // including forged ones, even if a later player adapter starts consuming them.
+-            room.Tick(new CombatCommand(input.Horizontal, input.Depth, input.BasicAttack,
+-                input.Chase, input.Break, input.Guard, input.Jump));
++            // Both adapters discard extra slots. Keep the summoner's press/hold and traversal edges.
++            room.Tick(Caster != null ? input : new CombatCommand(input.Horizontal, input.Depth,
++                input.BasicAttack, input.Chase, input.Break, input.Guard, input.Jump));
+         }
+ 
+         public bool Retry() => Active && room.Retry();
+--- a/Assets/Campaign/Runtime/World/ChapterBattle.cs
++++ b/Assets/Campaign/Runtime/World/ChapterBattle.cs
+@@ -8,11 +8,16 @@
+     {
+         public static BattleSimulation Start(ProgressionService service, string nodeId, string branchId)
+         {
+-            if (CharacterClassCatalog.FirstChapterOnly(service.Profile.classId)) return null;
++            string profession = service.Profile.classId;
++            if (!CharacterClassCatalog.JourneyClass(profession)) return null;
+             var build = service.CreateBuild();
++            bool summoner = profession == CharacterClassCatalog.Summoner;
++            if (summoner && !build.HasUnlockedSkill("summoner_basic")) return null;
+             var slots = service.Profile.skillLoadout.Snapshot(build);
+             var room = new BattleSimulation(service.Catalog.Config, true, build, slots);
+             room.StartEncounter(nodeId, branchId);
++            if (!room.RoomActive || room.EncounterId != nodeId || room.EncounterBranch != (branchId ?? "")) return null;
++            if (summoner) SummonGear.Attach(room);
+             return room;
+         }
+     }
+--- a/Assets/Campaign/Runtime/World/ChapterGraph.cs
++++ b/Assets/Campaign/Runtime/World/ChapterGraph.cs
+@@ -136,8 +136,7 @@
+             bool Flag(string id) => p.world.worldFlags.Contains(id);
+             if (!Flag("clear:C1-04") || !Has(bossReward) || !Has(closeReward))
+                 return options.Lock("请先打败守门人并交付首章任务");
+-            if (CharacterClassCatalog.FirstChapterOnly(p.classId))
+-                return options.Lock(CharacterClassCatalog.ChapterLimit);
++            if (!CharacterClassCatalog.JourneyClass(p.classId)) return options.Lock("当前角色无法出战");
+ 
+             string cursor = entry, branch = "";
+             var seen = new HashSet<string>();
+--- a/Assets/Campaign/Runtime/World/ChapterRoute.cs
++++ b/Assets/Campaign/Runtime/World/ChapterRoute.cs
+@@ -88,6 +88,8 @@
+ 
+         public void ReturnToTown()
+         {
++            battle?.ClearPendingInput();
++            battle?.DismissSummons();
+             battle = null;
+             Current = null;
+             Phase = returnTo = ChapterPhase.Town;
+--- a/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
++++ b/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
+@@ -70,6 +70,15 @@
+             return true;
+         }
+ 
++        // A deliberate star-gate transit must not trigger a fallback to the equipped idle.
++        internal void Conceal()
++        {
++            if (disposed) return;
++            if (fallback) { fallback.enabled = false; fallback.sprite = null; }
++            foreach (var layer in layers) if (layer) { layer.enabled = false; layer.sprite = null; }
++            Hide();
++        }
++
+         bool Hide()
+         {
+             if (group) group.gameObject.SetActive(false);
+--- a/Assets/Campaign/Runtime/Features/j50/WornBook.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornBook.cs
+@@ -13,7 +13,7 @@
+         internal bool Behind { get; private set; }
+         internal enum Result { Missing, Exact, Unarmed, Standing }
+         internal Result Status { get; private set; }
+-        Atlas standing, moves;
++        Atlas standing, moves, signals;
+         string actor;
+         bool attempted;
+ 
+@@ -54,7 +54,12 @@
+                 attempted = openedTown = openedBattle = false;
+             }
+             Flip = actor == "swordsman" && face < 0;
+-            if (clip == "idle")
++            if (actor == "summoner" && (clip == "action" || clip == "stride"))
++            {
++                if (signals == null) signals = Open("P4/j52/",actor);
++                if (Select(signals,clip,slot,worn)) return true;
++            }
++            else if (clip == "idle")
+             {
+                 if (Select(standing,"angled",slot,worn)) return true;
+             }
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/j52/SignalTable.cs
+@@ -0,0 +1,63 @@
++// Generated by J52/pack.py from P11/12 and J25 timing.
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class Signal
++    {
++        internal static readonly Signal BasicCast = new Signal("basic-cast", 40,
++            new[]{0,4,9,15,22,31}, new[]{0,1,2,3,4,5}, new[]{6,7,8,9,10,11});
++        internal static readonly Signal RallyHold = new Signal("rally-hold", 35,
++            new[]{0,6,13,21,29}, new[]{12,13,14,15,16}, new[]{17,18,19,20,21});
++        internal static readonly Signal RallyCast = new Signal("rally-cast", 60,
++            new[]{0,4,10,17,25,34,43,50,56}, new[]{22,23,24,25,26,27,28,29,30}, new[]{31,32,33,34,35,36,37,38,39});
++        internal static readonly Signal EmberSummon = new Signal("ember-summon", 60,
++            new[]{0,6,12,18,26,35,44,52}, new[]{40,41,42,43,44,45,46,47}, new[]{48,49,50,51,52,53,54,55});
++        internal static readonly Signal EmberHold = new Signal("ember-hold", 35,
++            new[]{0,7,14,21,28}, new[]{56,57,58,59,60}, new[]{61,62,63,64,65});
++        internal static readonly Signal EmberRenew = new Signal("ember-renew", 60,
++            new[]{0,6,12,18,26,35,44,52}, new[]{66,67,68,69,70,71,72,73}, new[]{74,75,76,77,78,79,80,81});
++        internal static readonly Signal EmberPursuit = new Signal("ember-pursuit", 60,
++            new[]{0,4,10,17,25,34,43,52}, new[]{82,83,84,85,86,87,88,89}, new[]{90,91,92,93,94,95,96,97});
++        internal static readonly Signal MistCastAndSummon = new Signal("mist-cast_and_summon", 60,
++            new[]{0,5,11,18,26,35,44,52}, new[]{98,99,100,101,102,103,104,105}, new[]{106,107,108,109,110,111,112,113});
++        internal static readonly Signal MistHold = new Signal("mist-hold", 35,
++            new[]{0,7,14,21,28}, new[]{114,115,116,117,118}, new[]{119,120,121,122,123});
++        internal static readonly Signal MistRenew = new Signal("mist-renew", 60,
++            new[]{0,6,12,18,26,35,44,52}, new[]{124,125,126,127,128,129,130,131}, new[]{132,133,134,135,136,137,138,139});
++        internal static readonly Signal MistIntercept = new Signal("mist-intercept", 60,
++            new[]{0,4,10,17,25,34,43,52}, new[]{140,141,142,143,144,145,146,147}, new[]{148,149,150,151,152,153,154,155});
++        internal static readonly Signal StoneSummon = new Signal("stone-summon", 60,
++            new[]{0,6,12,18,26,35,44,52}, new[]{156,157,158,159,160,161,162,163}, new[]{164,165,166,167,168,169,170,171});
++        internal static readonly Signal StoneHold = new Signal("stone-hold", 35,
++            new[]{0,7,14,21,28}, new[]{172,173,174,175,176}, new[]{177,178,179,180,181});
++        internal static readonly Signal StoneRenew = new Signal("stone-renew", 60,
++            new[]{0,6,12,18,26,35,44,52}, new[]{182,183,184,185,186,187,188,189}, new[]{190,191,192,193,194,195,196,197});
++        internal static readonly Signal StoneBash = new Signal("stone-bash", 60,
++            new[]{0,4,10,17,25,34,43,52}, new[]{198,199,200,201,202,203,204,205}, new[]{206,207,208,209,210,211,212,213});
++        internal static readonly Signal WardCast = new Signal("ward-cast", 108,
++            new[]{0,5,11,18,26,36,48,60,72,84,94,101}, new[]{214,215,216,217,218,219,220,221,222,223,224,225}, new[]{226,227,228,229,230,231,232,233,234,235,236,237});
++        internal static readonly Signal GuardSuccess = new Signal("guard-success", 24,
++            new[]{0,4,10,17}, new[]{238,239,240,241}, new[]{242,243,244,245});
++        internal static readonly Signal GuardPerfect = new Signal("guard-perfect", 30,
++            new[]{0,4,9,15,22}, new[]{246,247,248,249,250}, new[]{251,252,253,254,255});
++        internal static readonly Signal JumpNormal = new Signal("jump-normal", 67,
++            new[]{0,4,8,14,21,28,35,42,49,55,61,65}, new[]{256,257,258,259,260,261,262,263,264,265,266,267}, new[]{268,269,270,271,272,273,274,275,276,277,278,279});
++        internal static readonly Signal JumpWind = new Signal("jump-wind", 96,
++            new[]{0,4,9,15,22,29,37,45,53,61,68,75,82,88,93}, new[]{280,281,282,283,284,285,286,287,288,289,290,291,292,293,294}, new[]{295,296,297,298,299,300,301,302,303,304,305,306,307,308,309});
++        internal static readonly Signal BlinkCast = new Signal("blink-cast", 26,
++            new[]{0,2,3,4,5,7,12,13,14,17,20,23}, new[]{310,311,312,313,314,315,316,317,318,319,320,321}, new[]{322,323,324,325,326,327,328,329,330,331,332,333});
++        internal static readonly Signal HurtGround = new Signal("hurt-ground", 44,
++            new[]{0,3,7,11,14,17,23,27,30,34,38,41}, new[]{334,335,336,337,338,339,340,341,342,343,344,345}, new[]{346,347,348,349,350,351,352,353,354,355,356,357});
++        internal static readonly Signal HurtAir = new Signal("hurt-air", 44,
++            new[]{0,4,9,15,21,28,34,39}, new[]{358,359,360,361,362,363,364,365}, new[]{366,367,368,369,370,371,372,373});
++        internal static readonly Signal DownDefeated = new Signal("down-defeated", 1,
++            new[]{0}, new[]{374}, new[]{375});
++        internal static readonly Signal DriveCast = new Signal("drive-cast", 60,
++            new[]{0,4,10,16,22,30,39,51}, new[]{82,84,85,86,41,40,88,89}, new[]{90,92,93,94,49,48,96,97});
++        internal static readonly Signal RecallCast = new Signal("recall-cast", 60,
++            new[]{0,6,12,18,24,35,42,50}, new[]{43,68,69,70,16,15,13,12}, new[]{51,76,77,78,21,20,18,17});
++        internal static readonly Signal FeatherCast = new Signal("feather-cast", 60,
++            new[]{0,6,12,18,28,33,36,42,48,54}, new[]{117,118,98,100,141,143,144,145,146,147}, new[]{122,123,106,108,149,151,152,153,154,155});
++        internal static readonly Signal ShelterCast = new Signal("shelter-cast", 60,
++            new[]{0,6,12,19,25,32,39,47,54}, new[]{156,158,159,184,186,214,216,224,225}, new[]{164,166,167,192,194,226,228,236,237});
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/j52/SummonPose.cs
+@@ -0,0 +1,114 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.Combat
++{
++    public sealed partial class BattleSimulation
++    {
++        // An observer installed once at admission, before tick one, not on first render. This
++        // also records a command issued and interrupted between two renders of a slow frame.
++        internal SummonEvent PoseReceipt { get; private set; }
++        internal int PoseTick { get; private set; }
++
++        void RememberSummonPose(SummonEvent e)
++        {
++            if (e.RunId != Summon.RunId) return;
++            if (e.Kind == "summon.guard.success")
++            {
++                if (e.CommandSequence != Summon.WardSequence || IsJumping || Summon.Blink > 0 ||
++                    (PoseReceipt.RunId == e.RunId && PoseReceipt.CommandSequence > e.CommandSequence &&
++                     Summon.Cast > 0)) return;
++            }
++            else if (e.Kind == "summon.command.wind" ||
++                     !e.Kind.StartsWith("summon.command.", StringComparison.Ordinal)) return;
++            // Jump/blink/ward replace the old order too. Mobility takes its time from the
++            // current simulation fields and ward can resume only while the actual ward lasts.
++            PoseReceipt = e;
++            PoseTick = Summon.Age;
++        }
++    }
++}
++
++namespace DnfPixel.Adventure
++{
++    // SignalTable.cs contains the integer tick boundaries and native right/left cell IDs.
++    internal sealed partial class Signal
++    {
++        internal readonly string Name;
++        internal readonly int Duration;
++        readonly int[] start, right, left;
++
++        Signal(string name, int duration, int[] start, int[] right, int[] left)
++        {
++            Name = name; Duration = duration;
++            this.start = start; this.right = right; this.left = left;
++        }
++
++        internal int Slot(int tick, int facing)
++        {
++            int i = start.Length - 1;
++            while (i > 0 && start[i] > tick) --i;
++            return (facing < 0 ? left : right)[i];
++        }
++
++        static Signal Order(SummonEvent e) => (e.Kind,e.Outcome) switch {
++            ("summon.command.basic", "cast") => BasicCast,
++            ("summon.command.rally", "cast") => RallyCast,
++            ("summon.command.ember", "summon") => EmberSummon,
++            ("summon.command.ember", "renew") => EmberRenew,
++            ("summon.command.ember", "pursuit") => EmberPursuit,
++            ("summon.command.mist", "cast_and_summon") => MistCastAndSummon,
++            ("summon.command.mist", "renew") => MistRenew,
++            ("summon.command.mist", "intercept") => MistIntercept,
++            ("summon.command.stone", "summon") => StoneSummon,
++            ("summon.command.stone", "renew") => StoneRenew,
++            ("summon.command.stone", "bash") => StoneBash,
++            ("summon.guard.success", "success") => GuardSuccess,
++            ("summon.guard.success", "perfect") => GuardPerfect,
++            ("summon.command.drive", "cast") => DriveCast,
++            ("summon.command.recall", "cast") => RecallCast,
++            ("summon.command.feather", "cast") => FeatherCast,
++            ("summon.command.shelter", "cast") => ShelterCast,
++            _ => null
++        };
++
++        internal static Signal Sample(BattleSimulation b, out int tick)
++        {
++            var s = b.Summon;
++            tick = 0;
++            if (b.Hp <= 0) return DownDefeated;
++            if (b.HurtMs > 0)
++            {
++                tick = (int)Math.Round((360 - b.HurtMs) * .12);
++                return b.IsJumping ? HurtAir : HurtGround;
++            }
++            if (s.Blink > 0) { tick = SummonPact.BlinkTime - s.Blink; return BlinkCast; }
++            if (b.IsJumping)
++            {
++                tick = (int)Math.Round(b.HeroFlightMs / 560.0 * (b.Windborne ? 800 : 560) * .12) - 1;
++                return b.Windborne ? JumpWind : JumpNormal;
++            }
++            var e = b.PoseReceipt;
++            if (s.RunId == e.RunId)
++            {
++                var action = Order(e);
++                int age = s.Age - b.PoseTick;
++                bool live = e.Kind == "summon.guard.success" ? s.Ward > 0 && s.WardSequence == e.CommandSequence : s.Cast > 0;
++                if (action != null && live && (uint)age < action.Duration) { tick = age; return action; }
++            }
++            // A simultaneous hold uses the last armed input, ties follow the order of J21.Read.
++            int newest = SummonPact.Confirm;
++            Signal hold = null;
++            for (int i = 0; i < 4; i++)
++            {
++                int held = s.HoldTicks((SummonHold)(1 << i));
++                if (held <= 0 || held > newest || held >= SummonPact.Confirm) continue;
++                newest = held;
++                hold = i == 0 ? RallyHold : i == 1 ? EmberHold : i == 2 ? MistHold : StoneHold;
++            }
++            if (hold != null) { tick = newest - 1; return hold; }
++            if (s.Ward > 0) { tick = SummonPact.WardTime - s.Ward; return WardCast; }
++            return null;
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
+@@ -15,7 +15,7 @@
+ 
+     internal sealed partial class WardrobeMirror
+     {
+-        Atlas lab;
++        Atlas lab, summonActions;
+         readonly WornBook actions = new WornBook();
+         int action = -1, occlusion;
+         bool paused, slow, grip, flip;
+@@ -82,6 +82,13 @@
+         {
+             Atlas atlas = action == -1 ? standing : lab;
+             Frame f = Current;
++            if (Actor == "summoner" && f.summonCell > 0)
++            {
++                if (summonActions == null) summonActions = Atlas.Load("P4/j52/summoner/", Actor);
++                atlas = summonActions;
++                f = atlas.clips[0].frames[f.summonCell - 1];
++                if (f.body[0] == -1) return; // Intentional transit, including weapon-only view.
++            }
+             if (Actor == "swordsman" && !string.IsNullOrEmpty(f.route))
+             {
+                 // Use the actual in-game cells. Give the forward reach of J14 room in the panel.
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
+@@ -16,6 +16,7 @@
+             public int[] rearByWeapon, frontByWeapon, ghosts, glints;
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+             public int[] grip, off;
++            public int summonCell;
+             public int x, y, w, h, dx, dy;
+             public string sheet, key, route;
+             public int slot;

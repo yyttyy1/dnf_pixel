@@ -1,0 +1,245 @@
+{
+  "site": "mirror_hall",
+  "base": "MirrorHall.png",
+  "size": [
+    640,
+    360
+  ],
+  "origin": "top-left",
+  "layers": "MirrorLayers.png",
+  "atlasSize": [
+    768,
+    192
+  ],
+  "cell": [
+    96,
+    96
+  ],
+  "pivot": [
+    48,
+    80
+  ],
+  "ppu": 32,
+  "filter": "Point",
+  "rows": [
+    "left",
+    "right"
+  ],
+  "columns": [
+    "mark",
+    "locked",
+    "dial",
+    "turned",
+    "screen",
+    "cracked",
+    "broken",
+    "echo"
+  ],
+  "feetBoundsInclusive": [
+    56,
+    184,
+    584,
+    312
+  ],
+  "lane": 244,
+  "radius": [
+    24,
+    16
+  ],
+  "marks": [
+    [
+      144,
+      244
+    ],
+    [
+      496,
+      244
+    ]
+  ],
+  "screens": [
+    [
+      216,
+      244
+    ],
+    [
+      424,
+      244
+    ]
+  ],
+  "spawns": [
+    [
+      144,
+      280
+    ],
+    [
+      496,
+      280
+    ]
+  ],
+  "boss": [
+    320,
+    184
+  ],
+  "frames": [
+    {
+      "name": "mark",
+      "side": "left",
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "locked",
+      "side": "left",
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "dial",
+      "side": "left",
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "turned",
+      "side": "left",
+      "rect": [
+        288,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "screen",
+      "side": "left",
+      "rect": [
+        384,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "cracked",
+      "side": "left",
+      "rect": [
+        480,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "broken",
+      "side": "left",
+      "rect": [
+        576,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "echo",
+      "side": "left",
+      "rect": [
+        672,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "mark",
+      "side": "right",
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "locked",
+      "side": "right",
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "dial",
+      "side": "right",
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "turned",
+      "side": "right",
+      "rect": [
+        288,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "screen",
+      "side": "right",
+      "rect": [
+        384,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "cracked",
+      "side": "right",
+      "rect": [
+        480,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "broken",
+      "side": "right",
+      "rect": [
+        576,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "echo",
+      "side": "right",
+      "rect": [
+        672,
+        96,
+        96,
+        96
+      ]
+    }
+  ]
+}

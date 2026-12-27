@@ -1,0 +1,446 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignSounds.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignSounds.cs
+@@ -14,6 +14,7 @@
+         AudioSource music;
+         Score playing;
+         bool ready,reset,logged;
++        internal bool OutputAvailable { get; private set; }
+         static AudioSource Source(GameObject owner)
+         {
+             var p=owner.AddComponent<AudioSource>();
+@@ -50,7 +51,7 @@
+         void Unavailable()
+         {
+             if (!logged) { Debug.LogWarning("当前音频输出不可用，可继续游戏。"); logged=true; }
+-            ready=false;
++            ready=OutputAvailable=false;
+             try { if (music) music.Stop(); foreach (var p in players) if (p) p.Stop(); }
+             catch (Exception) { }
+         }
+@@ -65,7 +66,7 @@
+                     pending.Clear(); playing=Score.None;
+                     if (ready) { music.Stop(); foreach (var p in players) p.Stop(); }
+                 }
+-                bool device=ready && AudioSettings.outputSampleRate>0;
++                bool device=OutputAvailable=ready && AudioSettings.outputSampleRate>0;
+                 mixer.Update(Time.realtimeSinceStartupAsDouble,scene,levels,paused,focused,device);
+                 foreach (var item in pending)
+                 {
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -10,10 +10,15 @@
+     {
+         internal readonly List<ScreenMode> Sizes=new List<ScreenMode>();
+         int width,height;
++        internal void Refresh()
++        {
++            var primary=Screen.currentResolution;
++            if (primary.width>0 && primary.height>0) { width=primary.width; height=primary.height; }
++            else if (width==0) { width=Math.Max(1,Screen.width); height=Math.Max(1,Screen.height); }
++        }
+         internal void Scan(bool full = false)
+         {
+-            var primary=Screen.currentResolution;
+-            width=Math.Max(1,primary.width); height=Math.Max(1,primary.height);
++            Refresh();
+             Sizes.Clear();
+             foreach (int w in new[]{960,1280,1600,1920})
+             {
+@@ -32,7 +37,8 @@
+                 return new ScreenMode(n*16,n*9);
+             }
+         }
+-        public bool Fits(ScreenMode m) => m.W>=16 && m.H>=9 && m.W<=width-(m.Full?0:32) && m.H<=height-(m.Full?0:90);
++        public bool Fits(ScreenMode m) => m.W>=Math.Min(640,Safe.W) && m.H>=Math.Min(360,Safe.H) &&
++            m.W<=width-(m.Full?0:32) && m.H<=height-(m.Full?0:90);
+         public void Apply(ScreenMode m) => Screen.SetResolution(m.W,m.H,m.Full?FullScreenMode.FullScreenWindow:FullScreenMode.Windowed);
+     }
+ 
+@@ -62,7 +68,13 @@
+         void FocusPreferences(bool on)
+         {
+             Fence();
+-            if (!on) { prefs.Check(Now,false); bindings.LostFocus(); }
++            localScreen.Refresh();
++            if (!on)
++            {
++                if (prefs.Testing) ConfirmScreen(false);
++                bindings.LostFocus();
++            }
++            else prefs.CheckWindow();
+             SyncSound();
+         }
+         void EnterPause() { pauseRow=0; danger=false; Fence(); }
+@@ -80,9 +92,20 @@
+         }
+         void FinishSettings(bool save)
+         {
++            localScreen.Refresh();
+             keep=false;
+             if (!save) prefs.Cancel();
+-            else if (!prefs.Save(Now)) { if (!prefs.Testing) game.Sound("UiError"); Fence(); SyncSound(); return; }
++            else if (!prefs.Save(Now))
++            {
++                if (prefs.Testing) { section=1; selected=3; }
++                else { game.Sound("StopPreview"); game.Sound("UiError"); }
++                Fence(); SyncSound(); return;
++            }
++            if (keys.Unsaved)
++            {
++                prefs.Message=(save ? "音画已保存。" : "音画已取消。")+"按键仅本局生效，可到按键页重试。";
++                infoUntil=Now+5;
++            }
+             game.Sound("StopPreview"); game.Sound(save?"Saved":"UiCancel");
+             Fence(); SyncSound();
+         }
+@@ -122,8 +145,9 @@
+             if (!focused) return true;
+             if (prefs.Testing)
+             {
++                localScreen.Refresh();
+                 prefs.Check(Now,true);
+-                if (!prefs.Testing) { Fence(); return true; }
++                if (!prefs.Testing) { keep=false; section=1; selected=3; Fence(); return true; }
+             }
+             if (release) { release=MenuKeys.Held(); return true; }
+             if (bindings.IsOpen) { bindings.Navigate(); return true; }
+@@ -152,15 +176,19 @@
+         }
+         void ConfirmScreen(bool accept)
+         {
++            localScreen.Refresh();
+             prefs.Check(Now,focused);
+-            if (accept) prefs.Keep(); else prefs.Revert();
++            bool kept=accept && prefs.Ready;
++            if (kept) prefs.Keep(); else if (!accept) prefs.Revert();
++            if (prefs.Testing) return;
++            section=1; selected=kept ? Rows-2 : 3;
+             keep=false; Fence();
+         }
+-        int Rows => section==0?11:section==1?7:4;
++        int Rows => section==0?11:section==1?7:keys.Unsaved?5:4;
+         void SettingsHud()
+         {
+             Panel(140,24,1000,672);
+-            Label(180,43,236,"游戏设置",title);
++            Label(180,43,260,lobbySession?.Active==true || openingExpedition || world.Party!=null ? "本机设置 · 不暂停" : "游戏设置",title);
+             if (prefs.Testing)
+             {
+                 Label(270,190,760,"保留此显示模式？  "+prefs.Draft.Screen,title);
+@@ -202,10 +230,12 @@
+             }
+             else
+             {
+-                Label(188,154,862,"按键修改单独即时保存。取消声音和显示不影响改键。");
++                Label(188,154,862,keys.Unsaved ? "按键仅本局生效，未保存。恢复写入后可以重试。" : "按键修改单独即时保存。取消声音和显示不影响改键。");
+                 if (Button(188,254,890,"调整按键与恢复默认",selected==1)) { Pick(1); return; }
+-            }
+-            Label(185,443,907,prefs.Message,small,65);
++                if (keys.Unsaved && Button(188,320,890,"重试保存按键",selected==2)) { Pick(2); return; }
++            }
++            string notice=section!=2 && keys.Unsaved ? "按键未保存，可到按键页重试。" : "";
++            Label(185,443,907,prefs.Message+notice,small,65);
+             if (section!=2 && Button(185,530,285,"恢复本页默认",selected==Rows-3)) Pick(Rows-3);
+             if (Button(492,530,285,"保存并返回",selected==Rows-2)) { Pick(Rows-2); return; }
+             if (Button(800,530,285,"取消",selected==Rows-1)) { Pick(Rows-1); return; }
+@@ -217,6 +247,11 @@
+             if (row==Rows-1) FinishSettings(false);
+             else if (row==Rows-2) FinishSettings(true);
+             else if (row==0) { section=(section+1)%3; selected=0; }
++            else if (section==2 && row==2)
++            {
++                bool ok=keys.RetrySave(); selected=ok?1:2; prefs.Message=keys.StatusMessage;
++                game.Sound(ok?"Saved":"UiError"); Fence();
++            }
+             else if (section==2) { bindings.OpenSettings(); openKeys=true; Fence(); }
+             else if (row==Rows-3)
+             {
+@@ -225,10 +260,11 @@
+             }
+             else if (section==0 && row==7)
+             {
+-                if (prefs.Mix.SfxGain>0) game.Sound("UiPreview");
++                if (!sounds.OutputAvailable) prefs.Message="暂无声音输出，可继续调整并保存。";
++                else if (prefs.Mix.SfxGain>0) { prefs.Message=""; game.Sound("UiPreview"); }
+                 else prefs.Message="试听前请开启总声音和音效，并调高这两项音量。";
+             }
+-            else if (section==1 && row==3) { keep=false; prefs.Test(Now); Fence(); }
++            else if (section==1 && row==3) { localScreen.Refresh(); keep=false; prefs.Test(Now); Fence(); }
+             else Adjust(row,1);
+             SyncSound();
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SettingsSession.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsSession.cs
+@@ -32,18 +32,31 @@
+             Saved=Draft=loaded;
+             Apply(loaded.Screen);
+         }
+-        void Apply(ScreenMode mode)
++        void Apply(ScreenMode mode,bool force=false)
+         {
+-            if (!display.Fits(mode)) { mode=display.Safe; Message="显示模式不可用，已退回安全窗口。"; }
+-            if (!mode.Same(display.Current)) display.Apply(mode);
++            if (!display.Fits(mode))
++            {
++                mode=display.Safe;
++                Message+=" 原尺寸不可用，已退回 "+mode+"。";
++                if (Open) { confirmed=Draft.Screen=mode; tried=true; }
++            }
++            // A request can still be pending at end of frame, even when Current looks unchanged.
++            if (force || !mode.Same(display.Current)) display.Apply(mode);
+         }
+         internal void Begin()
+         {
+             Open=true; Draft=Saved; entry=display.Current; confirmed=Saved.Screen;
+             tried=Testing=Ready=false;
+         }
++        internal void CheckWindow()
++        {
++            if (Testing || display.Fits(display.Current)) return;
++            Message="当前显示范围已变。";
++            Apply(display.Current);
++        }
+         internal void Test(double now)
+         {
++            if (!Open || Testing) return;
+             if (!display.Fits(Draft.Screen)) { Message="请选择能在当前屏幕显示的尺寸。"; return; }
+             last=display.Current; Testing=true; Ready=false; Deadline=now+15;
+             Apply(Draft.Screen);
+@@ -51,29 +64,31 @@
+         internal void Check(double now,bool focused)
+         {
+             if (!Testing) return;
+-            bool match=Draft.Screen.Same(display.Current) && display.Fits(Draft.Screen);
+-            if (!focused || now>=Deadline || (!match && (Ready || now>=Deadline-13))) Revert();
++            bool match=Draft.Screen.Same(display.Current);
++            if (!focused || now>=Deadline || !display.Fits(Draft.Screen) || (!match && (Ready || now>=Deadline-13))) Revert();
+             else if (match) Ready=true;
+         }
+         internal void Keep()
+         {
+-            if (!Testing || !Ready || !Draft.Screen.Same(display.Current)) return;
++            if (!Testing || !Ready || !Draft.Screen.Same(display.Current) || !display.Fits(Draft.Screen)) return;
+             Testing=Ready=false; confirmed=Draft.Screen; tried=true; Message="已保留试用，请保存后再退出。";
+         }
+         internal void Revert()
+         {
+             if (!Testing) return;
+             Testing=Ready=false; Draft.Screen=confirmed; Message="本次显示试用已还原。";
+-            Apply(last);
++            Apply(last,true);
+         }
+         internal void Cancel()
+         {
++            if (!Open) return;
++            bool pending=Testing;
+             Draft=Saved; Open=Testing=Ready=false; Message="已取消音画修改。";
+-            if (tried || !display.Current.Same(entry)) Apply(entry);
++            if (pending || tried || !display.Current.Same(entry) || !display.Fits(entry)) Apply(entry,true);
+         }
+         internal bool Save(double now)
+         {
+-            if (Testing) return false;
++            if (!Open || Testing) return false;
+             if (!Draft.Screen.Same(confirmed) || (tried && (!confirmed.Same(display.Current) || !display.Fits(confirmed))))
+             { Test(now); return false; }
+             if (!store.Save(Draft,out Message))
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -107,7 +107,14 @@
+             if (atlas == AtlasPage.EchoHunt) { DrawEchoHunt(); return; }
+             Panel(46,53,1188,614);
+             Label(80,69,294,"暮铃镇   /   冒险册",title);
+-            Label(390,70,590,$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",small);
++            if (atlas==AtlasPage.Lobby)
++            {
++                Label(390,70,406,$"{RosterName}    Lv.{game.P.level}",small);
++                var shortcut=AtlasShortcut(InputKey.F1);
++                string hint=shortcut==InputKey.None ? "" : "  "+shortcut;
++                if (Button(812,66,198,"本机设置"+hint)) { OpenLobbySettings(); return; }
++            }
++            else Label(390,70,590,$"{RosterName}    Lv.{game.P.level}    {BountyTitle}",small);
+             if (Button(1022,66,178,"返回街上")) { SetAtlas(AtlasPage.Closed); return; }
+             int visible = 0;
+             for (int i = 1; i < AtlasNames.Length; ++i)
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
+@@ -52,6 +52,12 @@
+             Fence();
+         }
+ 
++        void OpenLobbySettings()
++        {
++            clearAtlasFocus=true;
++            OpenPreferences();
++        }
++
+         void TickLobby(bool allowInput)
+         {
+             var room = lobbySession;
+@@ -62,6 +68,11 @@
+             // A remote return or disconnect must not consume the same key on the new page.
+             if (wasActive != room.Active || wasFighting != room.Fighting) { Fence(); return; }
+             allowInput &= focused && UnityEngine.Input.compositionString.Length == 0;
++            if (allowInput && UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F1)))
++            {
++                OpenLobbySettings();
++                allowInput=false; // Still advance the duel and send neutral input this frame.
++            }
+             if (allowInput && UnityKeyboardAdapter.IsDown(InputKey.Escape))
+             {
+                 if (openingExpedition) { StopExpedition(); Fence(); }
+--- a/Assets/Campaign/Runtime/Input/InputRouter.cs
++++ b/Assets/Campaign/Runtime/Input/InputRouter.cs
+@@ -13,6 +13,7 @@
+         public string StatusMessage { get; private set; }
+         public string FilePath => store.FilePath;
+         public bool RecoveredFromInvalid { get; private set; }
++        internal bool Unsaved { get; private set; }
+         public event Action Changed;
+ 
+         public InputRouter(InputSettingsStore settingsStore = null)
+@@ -63,10 +64,18 @@
+ 
+         private bool SaveChanged()
+         {
++            ClearUnconsumed();
++            bool saved = RetrySave();
++            Changed?.Invoke();
++            return saved;
++        }
++
++        internal bool RetrySave()
++        {
+             bool saved = store.Save(Profile);
++            Unsaved = !saved;
+             StatusMessage = saved ? "键位已生效并保存到本机配置" :
+-                "键位已在本局生效，但本机配置写入失败：" + store.LastError;
+-            if (Changed != null) Changed();
++                "键位仅本局生效。请检查设置文件是否可写后重试。";
+             return saved;
+         }
+ 
+--- a/Assets/Campaign/Runtime/Input/InputSettingsStore.cs
++++ b/Assets/Campaign/Runtime/Input/InputSettingsStore.cs
+@@ -69,11 +69,10 @@
+             {
+                 string reason = SafeReason(exception);
+                 LogSafe("invalid_settings reason=" + reason);
+-                try { File.Copy(FilePath, FilePath + ".invalid", true); }
+-                catch { }
+-                bool saved = Save(defaults);
+-                string message = "键位配置损坏，已回退 DNF 默认键位并记录安全日志" +
+-                                 (saved ? "" : "；默认配置暂时无法写入");
++                // Do not overwrite an inaccessible original or a previous recovery copy.
++                bool saved = false;
++                if (exception is ArgumentException) saved = Save(defaults);
++                string message = "键位配置无法读取，已保留原件，" + (saved ? "已恢复默认键位。" : "本次使用默认键位。");
+                 return new InputSettingsLoadResult(defaults, InputSettingsLoadStatus.RecoveredFromInvalid,
+                     message, true);
+             }
+@@ -82,17 +81,37 @@
+         public bool Save(InputProfile profile)
+         {
+             LastError = null;
++            string temporary = FilePath + ".tmp." + Guid.NewGuid().ToString("N");
++            bool owned = false;
+             try
+             {
+                 if (profile == null) throw new ArgumentNullException(nameof(profile));
+                 string text = InputSettingsCodec.Encode(profile);
+                 string directory = Path.GetDirectoryName(FilePath);
+                 if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+-                string temporary = FilePath + ".tmp";
+-                File.WriteAllText(temporary, text, new UTF8Encoding(false));
+-                InputSettingsCodec.Decode(File.ReadAllText(temporary, Encoding.UTF8));
+-                File.Copy(temporary, FilePath, true);
+-                File.Delete(temporary);
++                using (var f = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++                {
++                    owned = true;
++                    var bytes = Encoding.UTF8.GetBytes(text);
++                    f.Write(bytes, 0, bytes.Length);
++                    f.Flush(true);
++                }
++                if (InputSettingsCodec.Encode(InputSettingsCodec.Decode(File.ReadAllText(temporary, Encoding.UTF8))) != text)
++                    throw new InvalidDataException();
++                if (!File.Exists(FilePath)) File.Move(temporary, FilePath);
++                else
++                {
++                    string backup = FilePath + ".bak";
++                    string previous = File.ReadAllText(FilePath, Encoding.UTF8);
++                    try { InputSettingsCodec.Decode(previous); }
++                    catch (ArgumentException)
++                    {
++                        backup = FilePath + ".invalid";
++                        if (File.Exists(backup)) backup += "." + Guid.NewGuid().ToString("N");
++                    }
++                    File.Replace(temporary, FilePath, backup);
++                }
++                owned = false;
+                 return true;
+             }
+             catch (Exception exception)
+@@ -101,6 +120,7 @@
+                 LogSafe("save_failed reason=" + LastError);
+                 return false;
+             }
++            finally { if (owned) try { File.Delete(temporary); } catch (Exception) { } }
+         }
+ 
+         private void LogSafe(string detail)
+--- a/Assets/Campaign/Runtime/Input/KeyBindingOverlay.cs
++++ b/Assets/Campaign/Runtime/Input/KeyBindingOverlay.cs
+@@ -97,8 +97,14 @@
+         private void DrawSettings()
+         {
+             Event current = Event.current;
+-            if (conflictAction!=InputActionId.None) { DrawConflict(); return; }
+             if (releaseKey && current.type==EventType.KeyDown) { current.Use(); return; }
++            if (conflictAction!=InputActionId.None)
++            {
++                bool active=GUI.enabled;
++                GUI.enabled=active && !releaseKey;
++                try { DrawConflict(); } finally { GUI.enabled=active; }
++                return;
++            }
+             if (captureAction != InputActionId.None && current.type == EventType.KeyDown)
+             {
+                 InputKey key = UnityKeyboardAdapter.FromKeyCode(current.keyCode);
+@@ -141,7 +147,12 @@
+                 message = saved ? "已恢复方向键 / X / C / A / S / D / F / G / H / Q / E / Z / Esc 默认键位" :
+                     Router.StatusMessage;
+             }
+-            if (GUI.Button(new Rect(968, 612, 160, 42), Mark(rows.Length+1,"返回设置"), button)) CloseSettings();
++            GUI.enabled=enabled && !releaseKey;
++            if (captureAction!=InputActionId.None)
++            {
++                if (GUI.Button(new Rect(968,612,160,42),"取消录入",button)) CancelCapture("已取消本次录入");
++            }
++            else if (GUI.Button(new Rect(968, 612, 160, 42), Mark(rows.Length+1,"返回设置"), button)) CloseSettings();
+ 
+             GUI.enabled=enabled;
+             GUI.Label(new Rect(345,612,598,42), MenuKeys.Rescue(Router)?"导航键未绑定：方向键、Enter、Esc":"按键单独即时保存。方向键选择，交互录入。",small);
+@@ -158,6 +169,7 @@
+         private void HandleCapturedKey(InputKey key)
+         {
+             if (captureAction == InputActionId.None) return;
++            releaseKey = true;
+             KeyCaptureDecision decision = KeyBindingCapturePolicy.Decide(key);
+             if (decision == KeyCaptureDecision.Cancel)
+             {
+@@ -242,12 +254,14 @@
+         private void ResolveConflict(BindingConflictResolution resolution)
+         {
+             if (pendingConflict == InputActionId.None || conflictAction == InputActionId.None) return;
++            releaseKey = true;
+             var result = Router.Assign(pendingConflict, pendingKey, resolution);
+             FinishAssignment(result, resolution);
+         }
+ 
+         private void CancelCapture(string text)
+         {
++            releaseKey = true;
+             captureAction = InputActionId.None;
+             conflictAction = InputActionId.None;
+             pendingConflict = InputActionId.None;

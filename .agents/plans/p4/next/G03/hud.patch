@@ -1,0 +1,69 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -438,14 +438,21 @@
+ 
+         void GearOverview()
+         {
++            if (page > 0) { OutfitBook(); return; }
+             var p = game.P;
+             var current = CombatBuildFactory.ActivePreset(p);
+             var catalog = game.Service.Catalog;
+             Panel(48,120,1180,480);
+             if (Button(66,133,110,"返回")) { tab = page = 0; return; }
+             int count = config.equipmentSlots.Count(s => !string.IsNullOrEmpty(current.Get(s.slot)));
+-            Label(194,136,205,$"装备  {count}/{config.equipmentSlots.Length}",title);
+-            Label(410,136,225,$"背包  {p.inventory.Count}/{p.inventoryCapacity}");
++            Label(190,136,291,$"装备 {count}/{config.equipmentSlots.Length}    背包 {p.inventory.Count}/{p.inventoryCapacity}");
++            if (Button(490,133,140,"搭配册"))
++            {
++                page = 1;
++                for (int i = 0; i < FixedOutfit.Plans.Count; ++i)
++                    if (FixedOutfit.Plans[i].Id == current.id) page = i+1;
++                return;
++            }
+             int x = 1214 - p.presets.Count * 190;
+             foreach (var preset in p.presets)
+             {
+@@ -557,9 +564,10 @@
+             }
+             if (attack != 0) stats.Insert(0,"攻击 " + GearSigned(attack));
+             Label(x,331,276,stats.Count > 0 ? string.Join("   ",stats) : "无基础属性",body,36);
+-            var effects = def.effectIds ?? Array.Empty<string>();
+-            Label(x,371,276,effects.Length == 0 ? "无附加效果" :
+-                string.Join("\n",effects.Select(id => GearEffect(catalog.Modifier(id)))),small,62);
++            var effects = new List<ModifierDefinition>();
++            bool reverse = CombatBuildFactory.AppendItem(p,catalog,def,effects);
++            Label(x,371,276,effects.Count == 0 ? "无附加效果" :
++                (reverse ? "反面 · " : "") + string.Join("\n",effects.Select(GearEffect)),small,62);
+         }
+ 
+         static string GearEffect(ModifierDefinition m)
+@@ -571,8 +579,8 @@
+                     string condition = string.IsNullOrEmpty(m.condition) ? "" :
+                         "生命 ≥ " + m.condition.Substring("HpAbove:".Length) + "% 时\n";
+                     return condition + "普攻命中回蓝 +" + n;
+-                case "RefundCooldownMs": return "追斩命中减冷却 " + n + "ms";
+-                case "EmpowerNextBreakPercent": return "精挡后下次破势 +" + n + "%";
++                case "RefundCooldownMs": return "追斩命中返 " + n + "ms";
++                case "EmpowerNextBreakPercent": return "精挡后破势 +" + n + "%";
+                 case "DamageTakenPercent": return "受到伤害 +" + n + "%";
+                 case "CooldownReductionPercent": return "技能冷却 -" + n + "%";
+                 default: return m.id;
+@@ -589,7 +597,8 @@
+             var preview = p.Clone();
+             CombatBuildFactory.ActivePreset(preview).Set(gearSlot,candidate.instanceId);
+             var before = game.Service.CreateBuild();
+-            var after = new CombatBuildFactory(game.Service.Catalog).Create(preview);
++            var report = new CombatBuildFactory(game.Service.Catalog).Preview(preview);
++            var after = report.Build;
+             var stats = new List<string>();
+             var effects = new List<string>();
+             void Add(List<string> line, string label, float delta, string unit = "")
+@@ -609,6 +618,7 @@
+             Add(effects,"精挡后破势",after.perfectBlockBreakBonusPercent-before.perfectBlockBreakBonusPercent,"百分点");
+             gearSummary = stats.Count > 0 ? string.Join("   ",stats) : "属性不变";
+             gearSummary += "\n" + (effects.Count > 0 ? string.Join("   ",effects) : "效果不变");
++            if (report.Overflow.Length != 0) gearSummary += "\n溢出：" + report.Overflow;
+             gearProfile = p;
+             gearPreviewId = candidate.instanceId;
+             return gearSummary;

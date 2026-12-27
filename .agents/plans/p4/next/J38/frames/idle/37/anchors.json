@@ -1,0 +1,184 @@
+{
+  "code": "C3",
+  "view": "idle",
+  "canvas": [
+    256,
+    192
+  ],
+  "PPU": 32,
+  "pivot": [
+    128,
+    192
+  ],
+  "ground": [
+    128,
+    179.5
+  ],
+  "bounds": [
+    100,
+    100,
+    157,
+    180
+  ],
+  "order": [
+    [
+      "locks",
+      "Head"
+    ],
+    [
+      "farBoot",
+      "LowerBody"
+    ],
+    [
+      "nearBoot",
+      "LowerBody"
+    ],
+    [
+      "farSleeve",
+      "UpperBody"
+    ],
+    [
+      "hem",
+      "LowerBody"
+    ],
+    [
+      "nearSleeve",
+      "UpperBody"
+    ],
+    [
+      "dress",
+      "UpperBody"
+    ],
+    [
+      "crown",
+      "Head"
+    ],
+    [
+      "face",
+      "Expression"
+    ],
+    [
+      "rest",
+      "UpperBody"
+    ],
+    [
+      "focus",
+      "Weapon"
+    ],
+    [
+      "palm",
+      "UpperBody"
+    ],
+    [
+      "spirit",
+      "Spirit"
+    ],
+    [
+      "fx",
+      "FX"
+    ]
+  ],
+  "frame": 37,
+  "ms": 100,
+  "dx": 0,
+  "contacts": [
+    "near",
+    "far"
+  ],
+  "joints": {
+    "root": [
+      128,
+      179.5
+    ],
+    "head": [
+      136,
+      100
+    ],
+    "neck": [
+      126,
+      140
+    ],
+    "pelvis": [
+      129,
+      154
+    ],
+    "nearHip": [
+      124,
+      155
+    ],
+    "nearKnee": [
+      124,
+      165
+    ],
+    "nearAnkle": [
+      121,
+      174
+    ],
+    "nearSole": [
+      123,
+      180
+    ],
+    "nearShoulder": [
+      123,
+      145
+    ],
+    "nearElbow": [
+      118,
+      152
+    ],
+    "nearHand": [
+      117,
+      158
+    ],
+    "farHip": [
+      132,
+      155
+    ],
+    "farKnee": [
+      132,
+      164
+    ],
+    "farAnkle": [
+      133,
+      173
+    ],
+    "farSole": [
+      135,
+      179
+    ],
+    "farShoulder": [
+      135,
+      144
+    ],
+    "farElbow": [
+      140,
+      151
+    ],
+    "farHand": [
+      142,
+      157
+    ],
+    "spirit": [
+      172,
+      133
+    ]
+  },
+  "grip": [
+    117,
+    158
+  ],
+  "gesture": [
+    142,
+    157
+  ],
+  "weaponTip": [
+    125,
+    149
+  ],
+  "weaponBow": [
+    108,
+    167
+  ],
+  "weaponAngleDeg": 41.634,
+  "weaponTurnDeg": 13
+}

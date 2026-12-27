@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巡灯街 · 百工灯会图鉴</title>
+<style>
+*{box-sizing:border-box}body{background:#121b2a;color:#f7ecd3;font:16px/1.7 'Microsoft YaHei',sans-serif;margin:0 auto;padding:28px 20px;max-width:960px}
+h1,h2,p{margin:0 0 10px}h1{font-size:32px;color:#ffd777}h2{font-size:24px}small{letter-spacing:.18em;color:#8edbbf}header{border-bottom:1px solid #415069;padding-bottom:14px}
+section{display:grid;grid-template-columns:240px auto;gap:24px;align-items:center;border-bottom:1px solid #415069;padding:22px 0}canvas{background:#202e45;image-rendering:pixelated;display:block}
+button{background:#27364b;border:1px solid #54617c;color:inherit;font:inherit;cursor:pointer;padding:4px 10px;margin:0 5px 6px 0}button[aria-pressed=true]{background:#ffd777;color:#302438}button:hover{border-color:#ffd777}
+strong{color:#ffd777}footer{padding:22px 0}a{color:#8edbbf}output{color:#b3bdd2;display:block;min-height:28px;font-size:14px}em{font-style:normal;color:#8edbbf}
+@media(max-width:610px){section{display:block}canvas{margin:0 auto 16px}}
+</style>
+<header><small>暮铃镇　／　百工灯会</small><h1>巡灯街 · 两面灯影</h1>
+<p>先点铜叶，侧光会照亮真身。先点纸鸢，顺着风标就能追上它。两盏都亮之后，留意第二台的灯芯。</p>
+<button id="pause">暂停动作</button><button id="step">下一格</button><button id="flip" aria-pressed="false">转向</button></header>
+<section><canvas width="240" height="240" aria-label="剪影狸动作"></canvas><div><small>壹　／　袋口的秘密</small><h2>剪影狸</h2>
+<p>两道影子只有一道能被打中。它提袋靠近灯台时，迎面拦住真身。若袋口透出火光，沿它逃跑的方向追过去，打中就能夺回灯芯。</p>
+<nav></nav><output></output></div></section>
+<section><canvas width="240" height="240" aria-label="灯罩傀动作"></canvas><div><small>贰　／　背面的火苗</small><h2>灯罩傀</h2>
+<p>靠近诱它举罩，等朝向锁定后绕到流苏的另一侧。它抡完罩子会露出背芯，这时从背后攻击。即使扑空，也可等下一次开罩。</p>
+<nav></nav><output></output></div></section>
+<footer><p><strong>双灯长明</strong>　拦下偷灯　　<strong>追影夺火</strong>　追击狸影　　<strong>掀罩取火</strong>　侧击灯罩傀</p>
+<p>三条路都可举灯返镇。<a href="Art/guide.png">原尺寸动作</a>　<a href="Art/shapes.png">剪影</a>　<a href="Art/masks.csv">动作索引</a>　<a href="replay.csv">实战记录</a></p></footer>
+<script>
+const sheet=new Image(), poses=[[
+ ['趋灯',0,8,9,'侧光或风标指向真身。'],['提袋',8,8,12,'袋口合拢前有 0.8 秒可以拦截。'],['逃逸',16,8,7,'追击窗口为 1.6 秒。'],['扑击',24,4,18,'闪开它面前的扑击区。'],['失衡',28,4,27,'趁它失衡贴近追打。']
+],[['空罩',32,4,14,'灯芯在灯台，空罩也会抡下。'],['封火',36,4,14,'灯罩中央亮黄，灯芯藏在背后。'],['举罩',44,4,27,'预警 0.9 秒，后撤或绕背。'],['抡罩',52,4,7,'前侧受击，短跳也能避开。'],['露芯',60,4,15,'背侧空隙持续 1.55 秒。'],['取回',56,4,15,'火芯熄灭后可正面追击。']]];
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches, mirrored=false;
+const actors=Array.from(document.querySelectorAll('section'),(node,id)=>{
+ const ctx=node.querySelector('canvas').getContext('2d'), nav=node.querySelector('nav'), hint=node.querySelector('output');
+ const a={ctx,x:0,start:performance.now(),pose:poses[id][0]};ctx.imageSmoothingEnabled=false;
+ poses[id].forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];nav.append(b);
+ b.onclick=()=>{a.pose=p;a.x=0;a.start=performance.now();hint.textContent=p[4];for(const v of nav.children)v.setAttribute('aria-pressed',String(v===b));};if(i===(id?4:2))b.click()});return a;
+});
+const pause=document.getElementById('pause'), flip=document.getElementById('flip');
+function play(value){running=value;pause.textContent=running?'暂停动作':'播放动作';for(const a of actors)a.start=performance.now()}
+play(running);pause.onclick=()=>play(!running);flip.onclick=()=>flip.setAttribute('aria-pressed',String(mirrored=!mirrored));
+document.getElementById('step').onclick=()=>{play(false);for(const a of actors)a.x=(a.x+1)%a.pose[2]};
+function draw(now){for(const a of actors){const c=a.ctx, [,start,n,ticks]=a.pose, period=ticks*1000/120;
+ if(running&&now-a.start>=period){const skip=Math.floor((now-a.start)/period);a.x=(a.x+skip)%n;a.start+=skip*period}
+ const f=start+a.x;c.setTransform(mirrored?-1:1,0,0,1,mirrored?240:0,0);c.clearRect(0,0,240,240);c.drawImage(sheet,80*(f%8),80*Math.floor(f/8),80,80,0,0,240,240);
+ }requestAnimationFrame(draw)}sheet.onload=()=>requestAnimationFrame(draw);sheet.src='Art/masks.png';
+</script>
+</html>

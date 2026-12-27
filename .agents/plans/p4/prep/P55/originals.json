@@ -1,0 +1,1051 @@
+{
+  "timelines": {
+    "swordsman_basic_attack": {
+      "allMiss": {
+        "id": "swordsman_basic_attack",
+        "connect": false,
+        "wall": 520,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 249,
+            "local": 49,
+            "duration": 140,
+            "hitstopMs": 70
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_basic_attack",
+        "connect": true,
+        "wall": 590,
+        "paused": 70,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 249,
+            "local": 49,
+            "duration": 140,
+            "hitstopMs": 70
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      }
+    },
+    "swordsman_chase": {
+      "allMiss": {
+        "id": "swordsman_chase",
+        "connect": false,
+        "wall": 380,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 128.5,
+            "local": 38.5,
+            "duration": 110,
+            "hitstopMs": 55
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_chase",
+        "connect": true,
+        "wall": 435,
+        "paused": 55,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 128.5,
+            "local": 38.5,
+            "duration": 110,
+            "hitstopMs": 55
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      }
+    },
+    "swordsman_break": {
+      "allMiss": {
+        "id": "swordsman_break",
+        "connect": false,
+        "wall": 600,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 343,
+            "local": 63,
+            "duration": 140,
+            "hitstopMs": 90
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_break",
+        "connect": true,
+        "wall": 690,
+        "paused": 90,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 343,
+            "local": 63,
+            "duration": 140,
+            "hitstopMs": 90
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      }
+    },
+    "swordsman_guard": {
+      "allMiss": {
+        "id": "swordsman_guard",
+        "connect": false,
+        "wall": 410,
+        "paused": 0,
+        "events": [],
+        "order": []
+      },
+      "allHit": {
+        "id": "swordsman_guard",
+        "connect": true,
+        "wall": 410,
+        "paused": 0,
+        "events": [],
+        "order": []
+      }
+    },
+    "swordsman_whirlwind": {
+      "allMiss": {
+        "id": "swordsman_whirlwind",
+        "connect": false,
+        "wall": 620,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "sweep",
+            "index": 1,
+            "wall": 210,
+            "local": 60,
+            "duration": 300,
+            "hitstopMs": 30
+          },
+          {
+            "segment": "sweep",
+            "index": 2,
+            "wall": 390,
+            "local": 240,
+            "duration": 300,
+            "hitstopMs": 40
+          }
+        ],
+        "order": [
+          "sweep:1",
+          "sweep:2"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_whirlwind",
+        "connect": true,
+        "wall": 690,
+        "paused": 70,
+        "events": [
+          {
+            "segment": "sweep",
+            "index": 1,
+            "wall": 210,
+            "local": 60,
+            "duration": 300,
+            "hitstopMs": 30
+          },
+          {
+            "segment": "sweep",
+            "index": 2,
+            "wall": 420,
+            "local": 240,
+            "duration": 300,
+            "hitstopMs": 40
+          }
+        ],
+        "order": [
+          "sweep:1",
+          "sweep:2"
+        ]
+      }
+    },
+    "swordsman_parry": {
+      "allMiss": {
+        "id": "swordsman_parry",
+        "connect": false,
+        "wall": 300,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "riposte",
+            "index": 1,
+            "wall": 100.125,
+            "local": 30.000002,
+            "duration": 100,
+            "hitstopMs": 45
+          }
+        ],
+        "order": [
+          "riposte:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_parry",
+        "connect": true,
+        "wall": 345,
+        "paused": 45,
+        "events": [
+          {
+            "segment": "riposte",
+            "index": 1,
+            "wall": 100.125,
+            "local": 30.000002,
+            "duration": 100,
+            "hitstopMs": 45
+          }
+        ],
+        "order": [
+          "riposte:1"
+        ]
+      }
+    },
+    "swordsman_skyfall": {
+      "allMiss": {
+        "id": "swordsman_skyfall",
+        "connect": false,
+        "wall": 760,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 440,
+            "local": 80,
+            "duration": 160,
+            "hitstopMs": 85
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_skyfall",
+        "connect": true,
+        "wall": 845,
+        "paused": 85,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 440,
+            "local": 80,
+            "duration": 160,
+            "hitstopMs": 85
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      }
+    },
+    "swordsman_edge_storm": {
+      "allMiss": {
+        "id": "swordsman_edge_storm",
+        "connect": false,
+        "wall": 860,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "wave",
+            "index": 1,
+            "wall": 260,
+            "local": 40,
+            "duration": 400,
+            "hitstopMs": 25
+          },
+          {
+            "segment": "wave",
+            "index": 2,
+            "wall": 420,
+            "local": 200,
+            "duration": 400,
+            "hitstopMs": 25
+          },
+          {
+            "segment": "wave",
+            "index": 3,
+            "wall": 580,
+            "local": 360,
+            "duration": 400,
+            "hitstopMs": 45
+          }
+        ],
+        "order": [
+          "wave:1",
+          "wave:2",
+          "wave:3"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_edge_storm",
+        "connect": true,
+        "wall": 955,
+        "paused": 95,
+        "events": [
+          {
+            "segment": "wave",
+            "index": 1,
+            "wall": 260,
+            "local": 40,
+            "duration": 400,
+            "hitstopMs": 25
+          },
+          {
+            "segment": "wave",
+            "index": 2,
+            "wall": 445,
+            "local": 200,
+            "duration": 400,
+            "hitstopMs": 25
+          },
+          {
+            "segment": "wave",
+            "index": 3,
+            "wall": 630,
+            "local": 360,
+            "duration": 400,
+            "hitstopMs": 45
+          }
+        ],
+        "order": [
+          "wave:1",
+          "wave:2",
+          "wave:3"
+        ]
+      }
+    },
+    "swordsman_star_lift": {
+      "allMiss": {
+        "id": "swordsman_star_lift",
+        "connect": false,
+        "wall": 400,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 100,
+            "local": 0,
+            "duration": 120,
+            "hitstopMs": 25
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_star_lift",
+        "connect": true,
+        "wall": 425,
+        "paused": 25,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 100,
+            "local": 0,
+            "duration": 120,
+            "hitstopMs": 25
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      }
+    },
+    "swordsman_far_arc": {
+      "allMiss": {
+        "id": "swordsman_far_arc",
+        "connect": false,
+        "wall": 485,
+        "paused": 0,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 185,
+            "local": 0,
+            "duration": 120,
+            "hitstopMs": 25
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      },
+      "allHit": {
+        "id": "swordsman_far_arc",
+        "connect": true,
+        "wall": 510,
+        "paused": 25,
+        "events": [
+          {
+            "segment": "strike",
+            "index": 1,
+            "wall": 185,
+            "local": 0,
+            "duration": 120,
+            "hitstopMs": 25
+          }
+        ],
+        "order": [
+          "strike:1"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "summoner_basic": {
+      "id": "summoner_basic",
+      "ticks": 1,
+      "Mp": 400,
+      "enemyHp": 19976,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 1,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 1,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 1,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        }
+      ]
+    },
+    "summoner_ember": {
+      "id": "summoner_ember",
+      "ticks": 2,
+      "Mp": 348,
+      "enemyHp": 19973,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.ember",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 32
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.ember",
+          "Outcome": "pursuit",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 20
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.hit.ember",
+          "Outcome": "pursuit",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 27
+        }
+      ]
+    },
+    "summoner_mist": {
+      "id": "summoner_mist",
+      "ticks": 1,
+      "Mp": 375,
+      "enemyHp": 19977,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.mist",
+          "Outcome": "cast_and_summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 25
+        },
+        {
+          "tick": 1,
+          "Kind": "summon.hit.mist",
+          "Outcome": "cast_and_summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 23
+        }
+      ]
+    },
+    "summoner_stone": {
+      "id": "summoner_stone",
+      "ticks": 2,
+      "Mp": 378,
+      "enemyHp": 19987,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.stone",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 22
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.stone",
+          "Outcome": "bash",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.hit.stone",
+          "Outcome": "bash",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 13
+        }
+      ]
+    },
+    "summoner_ward": {
+      "id": "summoner_ward",
+      "ticks": 1,
+      "Mp": 400,
+      "enemyHp": 20000,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.ward",
+          "Outcome": "cast",
+          "CommandSequence": 1,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        }
+      ]
+    },
+    "summoner_rally": {
+      "id": "summoner_rally",
+      "ticks": 397,
+      "Mp": 400,
+      "enemyHp": 19739,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.ember",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 32
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 2,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 42,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 3,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 42,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 3,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 82,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 4,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 82,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 4,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 122,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 5,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 122,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 5,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 162,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 6,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 162,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 6,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 202,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 7,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 202,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 7,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 242,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 8,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 242,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 8,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 282,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 9,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 282,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 9,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 322,
+          "Kind": "summon.command.basic",
+          "Outcome": "cast",
+          "CommandSequence": 10,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 322,
+          "Kind": "summon.hit.basic",
+          "Outcome": "success",
+          "CommandSequence": 10,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 397,
+          "Kind": "summon.command.rally",
+          "Outcome": "cast",
+          "CommandSequence": 11,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        },
+        {
+          "tick": 397,
+          "Kind": "summon.hit.ember",
+          "Outcome": "rally",
+          "CommandSequence": 11,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 45
+        },
+        {
+          "tick": 397,
+          "Kind": "summon.combo.success",
+          "Outcome": "success",
+          "CommandSequence": 11,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 45
+        }
+      ]
+    },
+    "summoner_wind": {
+      "id": "summoner_wind",
+      "ticks": 1,
+      "Mp": 400,
+      "enemyHp": 20000,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.wind",
+          "Outcome": "cast",
+          "CommandSequence": 1,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        }
+      ]
+    },
+    "summoner_blink": {
+      "id": "summoner_blink",
+      "ticks": 1,
+      "Mp": 400,
+      "enemyHp": 20000,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.blink",
+          "Outcome": "cast",
+          "CommandSequence": 1,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        }
+      ]
+    },
+    "summoner_jump": {
+      "id": "summoner_jump",
+      "ticks": 1,
+      "Mp": 400,
+      "enemyHp": 20000,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.jump",
+          "Outcome": "cast",
+          "CommandSequence": 1,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 0
+        }
+      ]
+    },
+    "summoner_drive": {
+      "id": "summoner_drive",
+      "ticks": 40,
+      "Mp": 336,
+      "enemyHp": 19916,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.ember",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 32
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.drive",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 32
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.hit.ember",
+          "Outcome": "drive",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 84
+        }
+      ]
+    },
+    "summoner_recall": {
+      "id": "summoner_recall",
+      "ticks": 40,
+      "Mp": 356,
+      "enemyHp": 20000,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.ember",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 32
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.recall",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 0,
+          "AttackSequence": 0,
+          "Amount": 12
+        }
+      ]
+    },
+    "summoner_feather": {
+      "id": "summoner_feather",
+      "ticks": 40,
+      "Mp": 329,
+      "enemyHp": 19845,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.mist",
+          "Outcome": "cast_and_summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 25
+        },
+        {
+          "tick": 1,
+          "Kind": "summon.hit.mist",
+          "Outcome": "cast_and_summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 23
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.feather",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 46
+        },
+        {
+          "tick": 38,
+          "Kind": "summon.hit.mist",
+          "Outcome": "feather",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 2,
+          "Amount": 132
+        }
+      ]
+    },
+    "summoner_shelter": {
+      "id": "summoner_shelter",
+      "ticks": 40,
+      "Mp": 338,
+      "enemyHp": 20000,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.stone",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 22
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.shelter",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 40
+        }
+      ]
+    },
+    "summoner_return_arc": {
+      "id": "summoner_return_arc",
+      "ticks": 40,
+      "Mp": 348,
+      "enemyHp": 19936,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.ember",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 32
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.return_arc",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 20
+        },
+        {
+          "tick": 20,
+          "Kind": "summon.hit.ember",
+          "Outcome": "out",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 32
+        },
+        {
+          "tick": 25,
+          "Kind": "summon.hit.ember",
+          "Outcome": "back",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 2,
+          "Amount": 32
+        }
+      ]
+    },
+    "summoner_step_wall": {
+      "id": "summoner_step_wall",
+      "ticks": 40,
+      "Mp": 354,
+      "enemyHp": 19964,
+      "events": [
+        {
+          "tick": 1,
+          "Kind": "summon.command.stone",
+          "Outcome": "summon",
+          "CommandSequence": 1,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 22
+        },
+        {
+          "tick": 2,
+          "Kind": "summon.command.step_wall",
+          "Outcome": "cast",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 0,
+          "Amount": 24
+        },
+        {
+          "tick": 26,
+          "Kind": "summon.hit.stone",
+          "Outcome": "step",
+          "CommandSequence": 2,
+          "PetInstanceId": 1,
+          "AttackSequence": 1,
+          "Amount": 36
+        }
+      ]
+    }
+  },
+  "blade120Hz": {
+    "before": 431,
+    "after": 371,
+    "cdAfterFirstTickMs": 13991.667,
+    "finishTick": 104,
+    "cdAtFinishMs": 13133.333
+  }
+}

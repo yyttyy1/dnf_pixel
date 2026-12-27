@@ -1,0 +1,475 @@
+diff --git a/Assets/Campaign/Runtime/Features/codex/CodexBook.cs b/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
+--- a/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexBook.cs
+@@ -10,29 +10,20 @@
+     {
+         internal sealed class Move
+         {
+-            public readonly string Name, Path, DownPath, Tell, Answer;
+-            readonly string attackId;
++            public readonly string Name, Path, DownPath, Tell;
++            internal readonly Func<JourneyTips, string> Advice;
+             public readonly int WarningMs;
+ 
+-            public Move(string root, EnemyAttackDefinition attack, string tell, string answer,
++            public Move(string root, EnemyAttackDefinition attack, string tell, Func<JourneyTips, string> answer,
+                 string suffix = "", string name = null, int warningMs = 0)
+             {
+-                // Named variants (e.g. the fissure after a missed rush) keep their own hint.
+-                attackId = name == null ? attack.id : null;
+                 Name = name ?? attack.name;
+                 Path = root + suffix;
+                 if (attack.id == "gate_wall_charge") DownPath = root + "_extra";
+                 Tell = tell;
+-                Answer = answer;
++                Advice = answer;
+                 WarningMs = warningMs > 0 ? warningMs : (int)attack.warningMs;
+             }
+-
+-            internal string Advice(string classId) => classId != CharacterClassCatalog.Summoner ? Answer : attackId switch {
+-                "watcher_charge" or "gate_charge" => "上下错开冲锋线，或面向目标发出铃鸮截令，打断蓄力。",
+-                "gate_slam" => "砸击不能打断。移出锤圈，或在落锤前展开护阵。",
+-                "gate_wall_charge" => "撞铃倒地 2.1 秒，最多回 25 蓝。要救点灯人，须引它错开铃线撞墙。",
+-                _ => Answer
+-            };
+         }
+ 
+         internal sealed class Habitat
+@@ -87,7 +78,7 @@
+                 Role = role;
+                 Places = rooms.Where((_, i) => config.chapterRooms[i].spawns.Any(s => s.enemyId == id)).ToArray();
+                 var root = EnemyPose.SheetPath(id);
+-                Move Skill(int index, string tell, string answer, string suffix = "", string name = null, int ms = 0)
++                Move Skill(int index, string tell, Func<JourneyTips, string> answer, string suffix = "", string name = null, int ms = 0)
+                     => new Move(root, config.EnemyAttack(Enemy.attacks[index]), tell, answer, suffix, name, ms);
+                 Move[] Sequence(bool late)
+                 {
+@@ -95,45 +86,45 @@
+                     switch (id)
+                     {
+                         case "watcher_guard": return new[] {
+-                            Skill(0, "低头蓄力时锁定横线，起跑后不再转向。", "上下走出冲锋线。等它停稳再贴近，趁收招连打；破势也能截停。") };
++                            Skill(0, "低头蓄力时锁定横线，起跑后不再转向。", t => $"上下让开冲锋线。对准蓄力的敌人用 {t.Stop}，或等它停稳后用 {t.Strike}。") };
+                         case "stone_thrower": return new[] {
+-                            Skill(0, "举石就记下你的脚位。两只同时在场时，留意地上第二个落点。", "先迈出圆圈，再往它身边压。别沿原路折返吃到第二颗石头。") };
++                            Skill(0, "举石就记下你的脚位。两只同时在场时，留意地上第二个落点。", _ => "先迈出圆圈，再往它身边压。别沿原路折返吃到第二颗石头。") };
+                         case "gatekeeper":
+-                            var rush = Skill(0, "身体前倾，瞄准同一条横线。", "上下错开后从侧面追斩；也可以用破势截住蓄力。", phase);
+-                            var slam = Skill(1, "抬臂砸向自己脚下，起手比分线冲撞更快。", "拉开身位或正面格挡。砸击有霸体，别把破势交在这里。", phase + "_slam");
++                            var rush = Skill(0, "身体前倾，瞄准同一条横线。", t => $"上下让开冲锋线后用 {t.Strike}，也可趁蓄力用 {t.Stop}。", phase);
++                            var slam = Skill(1, "抬臂砸向自己脚下，起手比分线冲撞更快。", t => $"砸击不能打断。走出锤圈，或面向来招用 {t.Block}。" + (t.Summoner ? "可敲钟时优先敲钟。" : ""), phase + "_slam");
+                             return late ? new[] {
+-                                Skill(2, "金铃出现先引它对齐铃线，等冲锋锁定再上下闪。", "撞铃倒地 2.1 秒，追斩刷新，最多回 25 蓝。救点灯人仍需撞墙。", "_p2_wall"),
+-                                Skill(1, "引铃落空后，脚下出现纵向裂缝，守门人还会砸地。", "横移离开裂缝与锤圈，或在落锤时跳起，别只上下跑。", "_p2_slam", "追震", 960),
++                                Skill(2, "金铃出现先引它对齐铃线，等冲锋锁定再上下闪。", t => "撞铃倒地 2.1 秒，最多回 25 蓝。" + (t.Summoner ? $"贴近用 {t.Strike}。" : "追斩刷新。") + "救点灯人要错开金铃引它撞墙。", "_p2_wall"),
++                                Skill(1, "引铃落空后，脚下出现纵向裂缝，守门人还会砸地。", t => $"横移离开裂缝和锤圈，或在落锤时用 {t.Leap}，别只上下跑。", "_p2_slam", "追震", 960),
+                                 rush, slam } : new[] { rush, slam };
+                         case "mine_shield": return new[] {
+-                            Skill(0, "车盾正面挡住普通攻击，冲撞期间也不会收盾。", "上下换轨绕背，或用破势正面打断。等它停车再打，盾就挡不住了。") };
++                            Skill(0, "车盾正面挡住普通攻击，冲撞期间也不会收盾。", t => $"冲撞蓄力时正面用 {t.Stop}，或上下换轨绕背，停车后用 {t.Strike}。") };
+                         case "mine_slinger": return new[] {
+-                            Skill(0, "抬斗时锁定落点。若和督工之间亮起护链，攻击它不会生效。", "走出落点，趁护链消失抢攻。也可引督工把铜栓砸断，一并震晕它。") };
++                            Skill(0, "抬斗时锁定落点。若和督工之间亮起护链，攻击它不会生效。", _ => "走出落点，趁护链消失抢攻。也可引督工把铜栓砸断，一并震晕它。") };
+                         case "mine_overseer": return late ? new[] {
+-                            Skill(0, "半血后每次落锤都紧接泄压，原先的空当消失。", "提前上下换轨，别在锤落后贪刀。破势打断起手可以阻止这一轮泄压。", phase),
+-                            Skill(0, "第一次泄压锁住你所在的轨道，之后内轨、外轨交替喷发。", "换轨保命；留在热轨起跳或迎面精挡，可反震 8% 生命并开炉 2.22 秒。", phase, "铜轨泄压", 960)
++                            Skill(0, "半血后每次落锤都紧接泄压，原先的空当消失。", t => $"提前换轨，落锤后别停留。用 {t.Stop} 打断蓄力可阻止这轮泄压。", phase),
++                            Skill(0, "第一次泄压锁住你所在的轨道，之后内轨、外轨交替喷发。", t => $"换轨避开；留在热轨用 {t.Leap} 或迎面 {t.Counter}，可反震 8% 并开炉 2.22 秒。", phase, "铜轨泄压", 960)
+                         } : new[] {
+-                            Skill(0, "铜栓在高坡上轨或泵房下轨。站到栓旁，让督工的锤圈盖住它。", "锁定后上下闪开，让锤落地。断链震晕运石手，督工自损 6%，开炉 2.5 秒。") };
++                            Skill(0, "铜栓在高坡上轨或泵房下轨。站到栓旁，让督工的锤圈盖住它。", _ => "锁定后上下闪开，让锤落地。断链震晕运石手，督工自损 6%，开炉 2.5 秒。") };
+                         case "rift_siphon": return new[] {
+-                            Skill(0, "水圈以桩为中心，命中最多抽走 36 蓝，正面格挡无效。", "先出圈，再回头追击；也能趁蓄力用破势打断。"),
+-                            Skill(1, "潮眼的远桩覆盖更宽，最多抽走 48 蓝。", "东泄口走上岸，西泄口走下岸。干岸能避水，却挡不住守堤者。", "_flood") };
++                            Skill(0, "水圈以桩为中心，命中最多抽走 36 蓝，避开水圈才能保蓝。", t => $"水圈初亮时对准桩用 {t.Stop}。冷却时先出圈再回头追击。"),
++                            Skill(1, "潮眼的远桩覆盖更宽，最多抽走 48 蓝。", _ => "东泄口走上岸，西泄口走下岸。干岸能避水，却挡不住守堤者。", "_flood") };
+                         case "rift_warden": return new[] {
+-                            Skill(0, "举槌后沿固定横线突进。干岸不能挡槌。", "横线亮起就上下错位；两座汲能桩同时蓄力时，优先破势截槌。") };
++                            Skill(0, "举槌后沿固定横线突进。干岸不能挡槌。", t => $"横线亮起就上下错位。对准举槌的敌人用 {t.Stop}，不要站在水圈中。") };
+                         case "rift_lockmaster":
+-                            var tide = Skill(1, "回流覆盖全场。沿拍浪时的朝向绕背，锁定时站在背后黄框。", "诱导反噬能追击 2.35 秒，最多回 24 蓝。赶不上就上干岸或用破势。", phase + "_reflux");
++                            var tide = Skill(1, "回流覆盖全场。沿拍浪时的朝向绕背，锁定时站在背后黄框。", t => $"反噬后可追击 2.35 秒，最多回 24 蓝。赶不上就上干岸或用 {t.Stop}。", phase + "_reflux");
+                             return late ? new[] {
+-                                Skill(0, "青闪改为飞扑，起跳前就选定落点。", "先离开落点，再顺势贴回司闸。下一招可能是追踪潮印。", phase, "锁点飞扑", 680),
+-                                Skill(1, "潮印跟着脚下走。先让圈盖住司闸，变红锁定后再撤。", "离圈诱发反噬，站在圈里则会挨打。留意随后交替的全场回流。", phase + "_reflux", "追踪潮印"), tide
+-                            } : new[] { Skill(0, "青闪起手极快，只拍身前一片水面，不吃打断。", "错开水花后保留破势，准备绕到背后迎接真正的回流。"), tide };
++                                Skill(0, "青闪改为飞扑，起跳前就选定落点。", _ => "先离开落点，再顺势贴回司闸。下一招可能是追踪潮印。", phase, "锁点飞扑", 680),
++                                Skill(1, "潮印跟着脚下走。先让圈盖住司闸，变红锁定后再撤。", _ => "离圈诱发反噬，站在圈里则会挨打。留意随后交替的全场回流。", phase + "_reflux", "追踪潮印"), tide
++                            } : new[] { Skill(0, "青闪起手极快，只拍身前一片水面，不吃打断。", t => $"上下躲开水花。把 {t.Stop} 留给回流，或趁拍浪绕到背后黄框。"), tide };
+                         case "court_mirror": return new[] {
+-                            Skill(0, "镜面挡住正面伤害，蓄力时另一条线上会多出一道假影。", "看脚下落点，绕到真身背后；来不及时等映月落下，趁收招打正面。") };
++                            Skill(0, "镜面挡住正面伤害，蓄力时另一条线上会多出一道假影。", _ => "看脚下落点，绕到真身背后；来不及时等映月落下，趁收招打正面。") };
+                         case "court_scribe": return new[] {
+-                            Skill(0, "双笔落下立起镜墙，上下缺口交替。追斩也穿不过实体墙。", "破势打断书写，或把脚对准缺口再走。墙已成形时，用攻击打碎挡路的那段。") };
++                            Skill(0, "双笔落下立起镜墙，上下缺口交替。实体墙会挡住去路。", t => $"用 {t.Stop} 打断书写。墙已成形就走亮口，或贴近用 {t.Strike} 破墙。") };
+                         case "court_keeper":
+-                            var arc = Skill(0, "挥刃只扫前方半圆。半血前先挥刃，半血后最后挥刃。", "贴身绕背或完美格挡可破防。三招结束有 1.92 秒开核时间，留好连招。", phase);
+-                            var drain = Skill(1, "漏斗倒转时锁定脚位，受伤还会被抽蓝。", "用破势打断汲能可露核；也可以离开落点，或面对首领格挡。", phase + "_drain");
+-                            var seal = late ? Skill(2, "半血顺序反转。封墙起手留下金圈，落墙后 1.2 秒回刻。", "穿过亮口，站到对面青色表盘上逆转破防。来不及就先离开金圈。", "_p2_seal") :
+-                                Skill(2, "第三招封住两列，缺口以外会挡住移动。", "沿缺口靠近或打碎镜墙，趁三招后的开核时间集中攻击。", "_seal");
++                            var arc = Skill(0, "挥刃只扫前方半圆。半血前先挥刃，半血后最后挥刃。", t => $"贴身绕背或迎面 {t.Counter} 可破防。三招后开核 1.92 秒，趁机追击。", phase);
++                            var drain = Skill(1, "漏斗倒转时锁定脚位，受伤还会被抽蓝。", t => $"面向守晷人用 {t.Stop} 断汲能开核。赶不上就离开落点，或迎面用 {t.Block}。", phase + "_drain");
++                            var seal = late ? Skill(2, "半血顺序反转。封墙起手留下金圈，落墙后 1.2 秒回刻。", _ => "穿亮口，亲自站稳对面青盘逆转破防。赶不上就先离开金圈。", "_p2_seal") :
++                                Skill(2, "第三招封住两列，缺口以外会挡住移动。", t => $"走缺口或贴近用 {t.Strike} 打破镜墙，趁三招后开核猛攻。", "_seal");
+                             return late ? new[] { seal, drain, arc } : new[] { arc, drain, seal };
+                         default: throw new ArgumentException(id);
+                     }
+diff --git a/Assets/Campaign/Runtime/Features/codex/CodexPage.cs b/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
+--- a/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
++++ b/Assets/Campaign/Runtime/Features/codex/CodexPage.cs
+@@ -34,7 +34,7 @@
+             try
+             {
+                 CodexFill(0, 0, area.width, area.height, CodexDark);
+-                for (int i = 0; i < (game.FirstChapterOnly ? 1 : CodexChapters.Length); ++i)
++                for (int i = 0; i < CodexChapters.Length; ++i)
+                 {
+                     int count = 0;
+                     var chapter = codexBook.Chapters[i];
+@@ -89,8 +89,8 @@
+                 CodexText(491, 137, 394, 24, "读招    /    预警 " + (move.WarningMs / 1000f).ToString("0.##") + " 秒", Gold, codexTag);
+                 CodexText(491, 161, 394, 50, move.Tell, Ivory);
+                 CodexFill(491, 219, 392, 1, CodexEdge);
+-                CodexText(491, 228, 394, 22, "应对", Jade, codexTag);
+-                CodexText(491, 251, 394, 63, move.Advice(game.P.classId), Ivory);
++                CodexText(491, 228, 394, 22, Tactics.Summoner ? "召唤师 · 应对" : "剑士 · 应对", Jade, codexTag);
++                CodexText(491, 250, 394, 72, move.Advice(Tactics), Ivory);
+ 
+                 var room = current.Places[codexPlace];
+                 CodexFill(0, 332, 900, 118, CodexPanel);
+diff --git a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -15,6 +15,7 @@
+         GuidePath guidePath;
+         Texture2D guideMap;
+         GUIStyle guideBtn, guideText, guideTip, guideTitle;
++        JourneyTips Tactics => new JourneyTips(game.P.classId, keys.Profile);
+ 
+         void DrawGuide(Rect area)
+         {
+@@ -30,12 +31,12 @@
+             {
+                 guideSite = null;
+                 guideOption = guideMode = guideChapter = 0;
+-                while (!game.FirstChapterOnly && guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
++                while (guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
+             }
+             guideFrame = frame;
+             Label(14, 0, 352, $"远行指南    Lv.{game.P.level}   ·   首胜 {game.P.encounterCounter}/{game.RoomCount}", guideTitle, 48);
+             if (GuideButton(373, 4, 158, "任务与找路", guideMode == 0)) guideMode = 0;
+-            if (GuideButton(543, 4, 158, game.FirstChapterOnly ? "首章测试" : "四章与试炼", guideMode == 1)) guideMode = 1;
++            if (GuideButton(543, 4, 158, "四章与试炼", guideMode == 1)) guideMode = 1;
+             if (GuideButton(713, 4, 174, "操作与备战", guideMode == 2)) guideMode = 2;
+             if (guideMode == 0) GuideRoutes();
+             else if (guideMode == 1) GuideJourney();
+@@ -94,14 +95,15 @@
+         {
+             var option = game.Options[index];
+             if (index == 0 && game.P.claimedRewards.Contains("c4_q05_close"))
+-                return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : "仅使用基础招式。起拍等窗口亮起后，普攻两次或普攻接追斩。";
+-            if (option.name.StartsWith("C1-01 ", StringComparison.Ordinal))
+-                return $"先到山道前场。北坡有盏残灯，西南木牌可回镇。走到白石旁按 {Key(Interact)} 接战。";
++                return game.Ended ? "已记录结局。还可以再战抹平者，或翻看其他路线补做传闻。" : $"仅使用基础招式。起拍等窗口亮起后，对齐目标用 {Tactics.Strike} 两次。";
+             if (option.name.Contains("选路"))
+                 return option.hint + "。两路只选一条，确认后会保存。点「下项」或「上项」对比路线。";
+             if (option.name.Contains("修复")) return "断桥和钟楼共用一套材料，只能修一处。也可沿普通山道前进。";
+-            if (option.name.Contains("出发") && option.name.Length >= 5 && option.name.Substring(2, 3) == "-04")
+-                return GuideBoss(option.name[1] - '1');
++            if (option.name.Contains("出发") && option.name.Length >= 5)
++            {
++                string node = option.name.Substring(0, 5);
++                return node.EndsWith("-04", StringComparison.Ordinal) ? Tactics.Boss(node[1] - '1') : Tactics.Room(node) ?? option.hint;
++            }
+             return option.hint;
+         }
+ 
+@@ -120,7 +122,7 @@
+                 case "shift_board": return "沿轨找回铜牌。补齐班表后能查看轨铜的来源。";
+                 case "ferry_pier": return game.Rumors.RiverOpen ? "循缆绳核对无灯船号，点亮夜航灯后可回看两岸。" : "舟册已归还，交付逆潮闸心后再来。";
+                 case "star_well": return "低头看倒影，找暗点。补星后可以回看亮口。";
+-                case "dojo": return game.FirstChapterOnly ? "查看手击、伙伴指令、护阵和机动招式。" : "装配已学的章节技能。抵达逆潮闸心前，若已学旋风和精挡反击，可查看舟册练习。";
++                case "dojo": return Tactics.Summoner ? "选槽装配已学的章节指令。带上对应伙伴，站在地面再发令。" : "选槽装配已学的章节技能。抵达逆潮闸心前，若已学旋风和招架，可查看舟册练习。";
+                 case "notice_board": return "回报委托、领取经验，也可翻阅冒险手记。若只打开了手记，先到南门查看下一程。";
+                 case "workshop": return "用图纸和材料打造装备，点材料查首通来源。升阶会提升选中的原件。";
+                 case "storage": return "查看背包、比较属性，换上新装备。先选预设，再查看对应部位。";
+@@ -191,18 +193,6 @@
+         static readonly string[] GuideEndings = { "c1_q05_chapter_close", "c2_q05_close", "c3_q05_close", "c4_q05_close" };
+         bool GuideFinished(int chapter) => chapter == 4 ? game.Ended : game.P.claimedRewards.Contains(GuideEndings[chapter]);
+ 
+-        string GuideBoss(int chapter)
+-        {
+-            switch (chapter)
+-            {
+-                case 0: return "半血后站到金铃线上。等冲锋线变红再上下闪开，引它撞铃，趁倒地反打。";
+-                case 1: return $"引锤砸断铜栓。第二阶段看轨道预警，按 {Key(Jump)} 跳过热浪，或正面精挡反震炉心。";
+-                case 2: return "绕到背后引潮反噬。半血后把潮印引到首领身边，锁红后离圈，回流时退上干岸。";
+-                case 3: return $"绕背躲弧刃，按 {Key(Break)} 打断汲能。走缺口踩钟盘逆转回刻，见核心打开再猛攻。";
+-                default: return $"起拍、错拍等开窗打两次。倒流用 {Key(Break)} 打断。折线、返照换位追击，留痕贴近核心连打。";
+-            }
+-        }
+-
+         string GuideBranch(int i)
+         {
+             if (i == 4) return "50 级且交付第四章后，从南门进入。只能用基础招式，击败后记得记录通关并回镇。";
+@@ -211,7 +201,7 @@
+                 switch (game.P.world.landmarkChoice)
+                 {
+                     case "bridge": return "已修断桥。交勘察可补经验，南门补打可领首胜物品。";
+-                    case "clock": return $"已修钟楼。守门人预警或出招时按 {Key(Interact)} 敲钟，每场一次。跳过的关卡可补打。";
++                    case "clock": return $"已修钟楼。守门人预警或出招时用 {Tactics.Use(Interact, "敲钟")}，每场一次。跳过的关卡可补打。";
+                     default: return "山道可逐关直走。出现修复委托时，也可以只修断桥或钟楼，交勘察走捷径。";
+                 }
+             }
+@@ -227,7 +217,7 @@
+         {
+             Panel(6,52,240,394);
+             Panel(256,52,638,394);
+-            for (int i = 0; i < (game.FirstChapterOnly ? 1 : 5); ++i)
++            for (int i = 0; i < GuideChapters.Length; ++i)
+             {
+                 string status = GuideFinished(i) ? "已过" : i == 0 || GuideFinished(i-1) ? "当前" : "未到";
+                 if (GuideButton(17,65+i*74,217,GuideChapters[i]+"    "+status,i == guideChapter,61)) guideChapter=i;
+@@ -251,8 +241,8 @@
+             Label(275,184,600,chapter == 4 ? "入场须知" : "路线选择  ·  每场胜利后回镇交付", guideTip,30);
+             Label(275,215,602,GuideBranch(chapter),guideText,70);
+             TrialLine(275,294,590,1,Gold);
+-            Label(275,299,590,"首领破招",guideTip,33);
+-            Label(275,332,596,GuideBoss(chapter),guideText,88);
++            Label(275,299,590,Tactics.Summoner ? "召唤师  ·  首领破招" : "剑士  ·  首领破招",guideTip,33);
++            Label(275,332,596,Tactics.Boss(chapter),guideText,100);
+         }
+ 
+         void GuideKeys()
+@@ -260,22 +250,28 @@
+             Panel(6,52,436,394); Panel(452,52,442,394);
+             Label(24,65,399,"镇内与菜单",guideTitle);
+             Label(24,112,401,$"上 {Key(MoveUp)}     下 {Key(MoveDown)}     左 {Key(MoveLeft)}     右 {Key(MoveRight)}",guideText,52);
+-            Label(24,172,401,$"{Key(Interact)}  互动、确认和回镇\n{Key(Pause)}  返回或暂停\n{Key(QuickSave)}  街上保存      {Key(Mute)}  音效开关", guideText,104);
+-            Label(24,282,401,"卡关先查装备和技能",guideTip,37);
+-            if (game.FirstChapterOnly)
+-            {
+-                Label(24,323,401,"仓库换装，工坊制作短杖。伙伴只有收到命令才攻击；契约将尽时长按对应键续约。",guideText,97);
+-                Label(470,65,401,"召唤师  ·  首章测试席",guideTitle);
+-                Label(470,110,401,$"{Key(BasicAttack)} 手击回蓝，满共鸣长按合击\n{Key(Chase)} 火狐追令   {Key(Break)} 铃鸮截令   {Key(Guard)} 矿甲犰冲撞\n{Key(Interact)} 护阵，钟楼路线可敲钟时优先敲钟\n{Key(Jump)} 跳跃   {Key(Updraft)} 借风印   {Key(Traverse)} 星隙移",guideText,156);
+-                Label(470,279,401,$"失败按 {Key(Retry)} 重试，重新立契。引守门人冲锋撞到边墙可救出点灯人。",guideText,81);
+-                Label(470,365,401,"首章完成后可补打或回访；后续章节和双人大厅尚未开放。",guideTip,68);
+-                return;
+-            }
+-            Label(24,323,401,$"仓库换装，工坊制作。去道场把已学技能装到 {Key(SkillSlotF)}、{Key(SkillSlotG)}、{Key(SkillSlotH)} 三个槽中。",guideText,97);
+-            Label(470,65,401,"剑士战斗",guideTitle);
+-            Label(470,110,401,$"{Key(BasicAttack)} 普攻命中可回蓝   ·   接 {Key(Chase)} 追斩\n{Key(Break)} 破势，打断可破的蓄力\n{Key(Guard)} 面向来招格挡，抓准时机可精挡\n{Key(Jump)} 跳过低震波，落石要走开", guideText,156);
+-            Label(470,279,401,$"失败后按 {Key(Retry)} 重试本场，恢复生命、蓝量和冷却。也可先回镇调整装备。",guideText,81);
+-            Label(470,365,401,"这里显示当前按键。若提示未绑定，请到游戏设置中改键。",guideTip,68);
++            Label(24,164,401,$"{Key(Interact)}  互动、确认和回镇    {Key(Pause)}  返回\n{Key(QuickSave)}  街上保存    {Key(Mute)}  音效开关", guideText,66);
++            TrialLine(24,238,398,1,Gold);
++            Label(24,244,401,"道场  ·  章节技能选三招，地面施放",guideTip,36);
++            var tips = Tactics;
++            var build = game.Service.CreateBuild();
++            for (int i = 0; i < game.SkillChoices.Length; ++i)
++            {
++                var (skill, level) = game.SkillChoices[i];
++                Label(24,283+i*38,406,tips.Lesson(skill,level,game.P.skillLoadout,build),guideTip,36);
++            }
++            Label(470,65,401,tips.Summoner ? "召唤师  ·  立契与发令" : "剑士  ·  进攻与防守",guideTitle);
++            if (tips.Summoner)
++            {
++                Label(470,110,401,$"{tips.Strike} 回蓝，有伙伴且满共鸣时长按合击。\n{tips.Follow}。\n{tips.Stop}，首召即可打断。\n{tips.Use(Guard, "召矿甲犰")}，再按同键冲撞。\n{tips.Block}，可敲钟时优先敲钟。",guideText,168);
++                Label(470,278,401,$"{tips.Leap}   {tips.Use(Updraft, "借风印")}   {tips.Use(Traverse, "星隙移")}\n契约将尽长按续约，重试后重新立契。",guideText,70);
++            }
++            else
++            {
++                Label(470,110,401,$"{tips.Strike} 命中回蓝，接 {tips.Follow}。\n{tips.Stop} 近身打断可破的蓄力。\n面向来招用 {tips.Block}，抓准时机可精挡。\n{tips.Leap} 越过低震波，落石要走开。",guideText,168);
++                Label(470,278,401,$"{tips.Use(Updraft, "借风印")} 增强跳跃。\n{tips.Use(Traverse, "折霞三渡")} 配合方向换位。",guideText,70);
++            }
++            Label(470,351,401,$"失败后用 {tips.Use(Retry, "重试")}，也可回镇换装。\n未绑定的动作可到游戏设置中改键。",guideTip,80);
+         }
+     }
+ }
+diff --git a/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs
+@@ -0,0 +1,82 @@
++using DnfPixel.Combat;
++using DnfPixel.Input;
++using DnfPixel.Progression;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    // Resolve on display: a cached codex entry can outlive a key change or a new loadout.
++    internal readonly struct JourneyTips
++    {
++        readonly InputProfile keys;
++        internal readonly bool Summoner;
++
++        internal JourneyTips(string classId, InputProfile keys)
++        {
++            Summoner = classId == CharacterClassCatalog.Summoner;
++            this.keys = keys;
++        }
++
++        internal string Use(InputActionId action, string name)
++        {
++            var key = keys.GetKey(action);
++            return key == InputKey.None ? name + "（需绑键）" : InputKeyCatalog.DisplayName(key) + " " + name;
++        }
++
++        internal string Strike => Use(BasicAttack, Summoner ? "手击" : "普攻");
++        internal string Stop => Use(Break, Summoner ? "铃鸮截令" : "破势");
++        internal string Block => Summoner ? Use(Interact, "护阵") : Use(Guard, "回风守");
++        internal string Counter => Summoner ? Use(Interact, "护阵精拦") : Use(Guard, "精挡");
++        internal string Leap => Use(Jump, "跳跃");
++        internal string Follow => Summoner ? Use(Chase, "召火狐，再按同键追令") : Use(Chase, "追斩");
++
++        internal string Room(string node) => node switch {
++            "C1-01" => $"北坡查残灯，西南木牌回镇。白石旁 {Use(Interact, "接战")}，上下让开冲锋后用 {Strike}。",
++            "C1-02" => $"斜走避开两个落点，靠近投手后用 {Strike} 回蓝。",
++            "C1-03" => $"先让开落石圈，面向冲锋线，用 {Stop} 截停蓄力。",
++            "C2-01" => $"车盾横冲蓄力时用 {Stop}，或换轨绕背用 {Strike}。",
++            "C2-02" => $"从上下侧道绕到运石手旁，躲开落点后用 {Strike}。",
++            "C2-03" => $"引双盾冲向同一轨，换轨切后排。面向投手用 {Strike}。",
++            "C3-01" => $"水圈出现就对准桩用 {Stop}。冷却时先出圈。",
++            "C3-02" => $"上下让开槌线，贴桩用 {Strike} 回蓝。留 {Stop} 断汲能。",
++            "C3-03" => $"双桩蓄力时用 {Stop} 截一个，退上绿岸等水退，别站在槌线上。",
++            "C4-01" => $"看脚下找真身。正面持镜时绕背，或等收镜后用 {Strike}。",
++            "C4-02" => $"对准书写者，用 {Stop} 打断。墙成形就走亮口，或用 {Strike} 破墙。",
++            "C4-03" => $"避开假影，先用 {Stop} 截书写。移到真身背后用 {Strike} 回蓝。",
++            _ => null
++        };
++
++        internal string Boss(int chapter) => chapter switch {
++            0 => $"半血后对齐金铃，锁红再上下闪。撞铃倒地后贴近用 {Strike}，接 {Follow}。",
++            1 => $"引锤砸铜栓，锁定后换轨。泄压时离开热轨，或在热轨用 {Leap} 或正面 {Counter} 反震。",
++            2 => $"绕背站黄框引回流反噬。潮印盖住司闸，锁红后离圈。反噬时贴近用 {Strike}。",
++            3 => $"绕背避弧刃，用 {Stop} 断汲能。穿亮口，亲自踩青盘逆转回刻，开核用 {Strike}。",
++            _ => $"起拍、错拍等开窗用 {Strike} 两次。倒流用 {Strike} 或 {Block} 回蓝，接 {Stop}。折线、返照换线追第二镜；留痕贴核连打。"
++        };
++
++        // The build filters rewards by profession, level and learned IDs. Only a resolved
++        // slot is playable; an unlocked fourth choice does not replace a previous one.
++        internal string Lesson(SkillDefinition skill, int level, SkillLoadout slots, CombatBuild build)
++        {
++            if (!build.HasUnlockedSkill(skill.id)) return $"Lv.{level}   {skill.name}  ·  未学会";
++            foreach (var slot in Campaign.Slots)
++            {
++                if (slots.Resolve(slot, build) != skill.id) continue;
++                if (keys.GetKey(slot) == InputKey.None) return skill.name + "  ·  请到设置绑定技能槽";
++                string how = skill.id switch {
++                    "summoner_drive" => "先" + Use(Chase, "召火狐") + "，前后扫",
++                    "summoner_recall" => "召回伙伴，3秒内再发令",
++                    "summoner_feather" => "先" + Use(Break, "召铃鸮") + "，锁前方远敌",
++                    "summoner_shelter" => "先" + Use(Guard, "召矿甲犰") + "，减伤3秒",
++                    "swordsman_whirlwind" => "站到敌群中间，前后双扫",
++                    "swordsman_parry" => Use(Guard, "正面精挡后反击"),
++                    "swordsman_skyfall" => "对准前方，趁收招重击",
++                    "swordsman_edge_storm" => "面朝核心，开核后出招",
++                    _ => "地面施放"
++                };
++                return Use(slot, skill.name) + "：" + how;
++            }
++            return skill.name + "  ·  已学，去道场选槽装配";
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs.meta b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: af70a34d867a42689b982490c0218049
+diff --git a/Assets/Campaign/Runtime/Features/report/BattleReport.cs b/Assets/Campaign/Runtime/Features/report/BattleReport.cs
+--- a/Assets/Campaign/Runtime/Features/report/BattleReport.cs
++++ b/Assets/Campaign/Runtime/Features/report/BattleReport.cs
+@@ -109,11 +109,11 @@
+                     Combo = 0;
+                     break;
+                 case CombatEventType.Blocked:
+-                    if (e.SourceId == "player") { Guards++; Cue("格挡", false); }
++                    if (e.SourceId == "player") { Guards++; Cue(battle.Summon == null ? "格挡" : "护阵", false); }
+                     else Cue(e.Detail == "mine.link" ? "护链未断" : "敌盾挡下", false);
+                     break;
+                 case CombatEventType.PerfectBlocked:
+-                    Perfect++; Cue("精准防御");
++                    Perfect++; Cue(battle.Summon == null ? "精准防御" : "护阵精拦");
+                     break;
+                 case CombatEventType.BreakFailed:
+                     if (e.Detail == "armored") Cue("未破甲", false);
+@@ -129,27 +129,27 @@
+             }
+         }
+ 
+-        internal string Advice(string guard, string smash, string jump)
++        internal string Advice(JourneyTips t)
+         {
+             switch (LastAttack)
+             {
+                 case "watcher_charge": case "gate_charge": case "rift_hammer":
+-                    if (battle?.Summon != null) return $"上下错开冲锋线。蓄力时面向敌人，按 {smash} 发出铃鸮截令。";
+-                    return $"冲锋蓄力时往上或下让出直线，等它冲过再追击。近身可用 {smash} 破势打断。";
++                    return $"上下错开冲锋线。面向正在蓄力的敌人用 {t.Stop}，或等它冲过再追击。";
+                 case "thrower_stone": case "mine_ore":
+                     return "落点在预警时锁定。走出圈后沿斜线接近投手，别站在第二个落点里。";
+                 case "gate_slam":
+-                    return "砸击不能打断。短砸就撤出圆圈；撞空后的追震要左右移出裂缝，或按「" + jump + "」跳过。";
++                    return $"砸击不能打断。短砸就撤出圆圈；撞空后的追震要左右移出裂缝，或用 {t.Leap} 越过。";
+                 case "gate_wall_charge":
+                     return "金铃显形时，先把守门人引到与铃同一行。冲锋锁线后上下闪开，撞铃倒地再反攻。";
+                 case "mine_cart":
+-                    return $"正面车盾会挡下普攻。用 {smash} 破势掀盾，或上下让开冲锋，绕到背后反击。";
++                    return $"车盾横冲蓄力时用 {t.Stop} 截停，或上下让开冲锋，绕到背后用 {t.Strike}。";
+                 case "mine_hammer":
+-                    return "铜栓还在时，先站到栓上引锤，锁定后撤出落点。锤子砸断护链就能追击督工。";
++                    return battle.MinePinPresent ? "站到铜栓上引锤，锁定后撤出落点。让锤子砸断护链再追击督工。" :
++                        $"落锤前向上或下换轨，或用 {t.Stop} 打断蓄力。半血后还要看热轨预警。";
+                 case "mine_vent":
+-                    return $"落锤后先看哪条轨道发热。换轨避开，或在热浪到达时按 {jump} 跳过、面向督工按 {guard} 精挡。";
++                    return $"落锤后先看哪条轨道发热。换轨避开，或在热浪到达时用 {t.Leap}、面向督工用 {t.Counter} 反震。";
+                 case "rift_ebb": case "rift_flood":
+-                    return battle.RiftBranch == null ? $"贴近汲能桩，读条刚亮时按 {smash} 打断。" :
++                    return battle.RiftBranch == null ? $"贴近汲能桩，读条刚亮时用 {t.Stop} 打断。冷却中就先出圈。" :
+                         $"双桩汲能时，退到{(battle.RiftBranch == "C3-A" ? "上" : "下")}方绿岸等水退。";
+                 case "rift_flash":
+                     return battle.Enemies[0].Phase == 2 ? "飞扑能打中干岸。看见落点圈就朝场内纵移出圈。" : "青闪亮圈时上下错开司闸。";
+@@ -157,16 +157,16 @@
+                     return battle.RiftStampHit ? "潮印变红就离开虚线圈，等水花落下再回来。" :
+                         $"回流一开始就往{(battle.RiftBranch == "C3-A" ? "上" : "下")}方绿岸撤，站稳等水退。";
+                 case "court_glint":
+-                    return "月镜影正面持镜会挡剑。映月锁定后移出落点，绕背打本体，或等它收镜再上。";
++                    return $"月镜影持镜时正面挡伤。映月锁定后移出落点，绕背或等收镜后用 {t.Strike}。";
+                 case "court_script": case "court_seal":
+-                    return "先看墙上的亮口，沿缺口穿过去。墙已合拢时，用攻击斩开拦路的上段或下段。";
++                    return $"沿墙上亮口穿过去。墙已合拢时，贴近用 {t.Strike} 打碎挡路的一段。";
+                 case "court_arc":
+-                    return "分昼弧只扫守晷人面前。看到举刃就错开上下身位，或穿到背后，别交破势。";
++                    return $"分昼弧只扫守晷人面前。看到举刃就穿到背后，或在弧刃命中前迎面用 {t.Counter}。";
+                 case "court_drain":
+-                    return $"漏刻汲能同时扣血扣蓝。看到漏斗就用 {smash} 破势，离得远时直接走出锁定圈。";
++                    return $"漏刻汲能同时扣血扣蓝。看到漏斗就用 {t.Stop} 打断开核，离得远时直接走出锁定圈。";
+                 case "court_echo":
+                     return "逆时回刻会击中旧脚印。离开金圈，从亮口穿到另一侧，站稳青色表盘能让守晷人破防。";
+-                default: return "先看地面预警，错开上下身位。等敌人收招时再接普攻，给下一次防御留出时间。";
++                default: return $"先看地面预警，错开上下身位。等敌人收招时再接 {t.Strike}，给下一次防御留出时间。";
+             }
+         }
+     }
+diff --git a/Assets/Campaign/Runtime/Features/report/ReportHud.cs b/Assets/Campaign/Runtime/Features/report/ReportHud.cs
+--- a/Assets/Campaign/Runtime/Features/report/ReportHud.cs
++++ b/Assets/Campaign/Runtime/Features/report/ReportHud.cs
+@@ -1,5 +1,4 @@
+ using DnfPixel.Combat;
+-using DnfPixel.Input;
+ using UnityEngine;
+ 
+ namespace DnfPixel.Adventure
+@@ -64,7 +63,7 @@
+             {
+                 Panel(165,493,950,121);
+                 Label(188,501,906,$"最后受击 · {ReportCause(r.LastAttack)}     受击 {r.HitsTaken} 次     最长 {r.Best} 连击     破招 {r.Breaks} 次     精准防御 {r.Perfect} 次",small,34);
+-                Label(188,534,906,r.Advice(Key(InputActionId.Guard),Key(InputActionId.Break),Key(InputActionId.Jump)),reportTip,68);
++                Label(188,534,906,r.Advice(Tactics),reportTip,68);
+                 return;
+             }
+             if (!game.Running) return;

@@ -1,0 +1,326 @@
+--- a/P13/Runtime/RaidFrame.cs
++++ b/P13/Runtime/RaidFrame.cs
+@@ -27,7 +27,7 @@
+         public int Hold, HoldRequired, RescueRequired; // continuous, resets on interruption
+         public int ExtraTicks;                   // already included in LastTick (rescue grace or core)
+         public bool Flank;                       // both alive, within range and on opposite sides
+-        public RaidSeat[] Seats;                 // never null, 1 or 2; index 0 = host
++        public RaidSeat[] Seats;                 // never null, 1 or 2; roster order, independent of host
+     }
+ 
+     [Serializable]
+--- a/P14/Runtime/ExpeditionLink.cs
++++ b/P14/Runtime/ExpeditionLink.cs
+@@ -21,6 +21,10 @@
+         double now, budget, nextInput, lastSample, handshakeAt, retryUntil, pingAt = -1, nextPing;
+ 
+         public bool Host { get; }
++        // Transport order stays host/guest. Gameplay callbacks always use roster seats 0/1.
++        public int HostSeat { get; }
++        public int LocalSeat => HostSeat ^ (Host ? 0 : 1);
++        public int PeerSeat => LocalSeat ^ 1;
+         public string PlayerId { get; }
+         public string PeerId { get; private set; }
+         public string PeerBuild { get; private set; }
+@@ -49,8 +53,10 @@
+         public Action<string> SnapshotReceived;
+ 
+         public ExpeditionLink(bool host, string version, string rules, string playerId,
+-            string build, int keyMask, int tapMask)
+-        {
++            string build, int keyMask, int tapMask, int hostSeat = 0)
++        {
++            if ((uint)hostSeat > 1) throw new ArgumentOutOfRangeException(nameof(hostSeat));
++            HostSeat = hostSeat;
+             if (!Label(version) || !Label(rules) || !Label(playerId) || !Fits(build, MaxBuildBytes) ||
+                 keyMask <= 0 || (tapMask & ~keyMask) != 0) throw new ArgumentException("远征握手参数无效");
+             Host = host;
+@@ -67,7 +73,7 @@
+             if (!Host || opened || Closed) return false;
+             if (!Label(roomId)) return Finish("房间号无效。");
+             if (ValidateBuild == null || Capture == null || Step == null) return Finish("远征规则尚未就绪。");
+-            string reason = ValidateBuild(0, PlayerId, build);
++            string reason = ValidateBuild(LocalSeat, PlayerId, build);
+             if (!string.IsNullOrEmpty(reason)) return Finish("房主构筑不可用：" + reason);
+             address = bindAddress;
+             if (!peer.Host(port, address)) return Finish(peer.Error);
+@@ -106,7 +112,7 @@
+             if (!Host) return Send(Header("Q") + Number(++sent) + "|" + Pack(request));
+             if (Command == null) return false;
+             HostSequence++;
+-            Command(0, request);
++            Command(LocalSeat, request);
+             return true;
+         }
+ 
+@@ -169,7 +175,8 @@
+                 int local = WaitingRelease ? 0 : (keys & ~tapMask) | hostTaps;
+                 int remote = Joined ? guestHeld | guestTaps : 0;
+                 hostTaps = guestTaps = 0;
+-                Step(local, remote);
++                if (LocalSeat == 0) Step(local, remote);
++                else Step(remote, local);
+             }
+             if (Joined && Tick >= nextSnapshot) Publish();
+         }
+--- a/P14/Runtime/ExpeditionWire.cs
++++ b/P14/Runtime/ExpeditionWire.cs
+@@ -6,7 +6,8 @@
+ {
+     public sealed partial class ExpeditionLink
+     {
+-        const string Protocol = "E1";
++        // Both sides must know the same roster assignment before any input or map transfer.
++        const string Protocol = "E2";
+         static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
+         static string Number(long value) => value.ToString(CultureInfo.InvariantCulture);
+         static bool Read(string value, out long n) =>
+@@ -80,7 +81,7 @@
+                 greeted = true;
+                 handshakeAt = now;
+                 if (!Host && !Send(string.Join("|", Protocol, Pack(version), Pack(rules), Number(keyMask),
+-                    Number(tapMask), Pack(PlayerId), Pack(build), Pack(RoomId), session, Pack(RunId)))) return;
++                    Number(tapMask), Pack(PlayerId), Pack(build), Pack(RoomId), session, Pack(RunId), Number(HostSeat)))) return;
+             }
+             while (!Closed && peer.Connected && peer.TryReceive(out string body)) Receive(body.Split('|'));
+             if (!Closed && !Joined && greeted && now - handshakeAt >= 5) Reject("远征握手超时，请返回大厅。");
+@@ -140,8 +141,9 @@
+ 
+         void Hello(string[] a)
+         {
+-            if (a.Length != 10 || a[0] != Protocol || a[1] != Pack(version))
++            if (a.Length != 11 || a[0] != Protocol || a[1] != Pack(version))
+             { Reject("远征版本不匹配，请使用同一游戏版本。"); return; }
++            if (a[10] != Number(HostSeat)) { Reject("房主角色席位不一致。"); return; }
+             if (a[2] != Pack(rules) || a[3] != Number(keyMask) || a[4] != Number(tapMask))
+             { Reject("规则表或操作版本不匹配。"); return; }
+             if (!Unpack(a[5], 128, out string id) || !Label(id) || id == PlayerId ||
+@@ -158,19 +160,20 @@
+             else
+             {
+                 if (a[7] != "" || a[8] != "" || a[9] != "") { Reject("原房间已关闭，请返回大厅。"); return; }
+-                string reason = ValidateBuild(1, id, loadout);
++                string reason = ValidateBuild(PeerSeat, id, loadout);
+                 if (!string.IsNullOrEmpty(reason)) { Reject("队友构筑不可用：" + reason); return; }
+                 PeerId = id;
+                 PeerBuild = loadout;
+             }
+             welcomed = true;
+             Send(string.Join("|", "W", Protocol, Pack(version), Pack(rules), Pack(PlayerId), Pack(build),
+-                Pack(RoomId), session, Number(++epoch), Pack(RunId)));
++                Pack(RoomId), session, Number(++epoch), Pack(RunId), Number(HostSeat)));
+         }
+ 
+         void Welcome(string[] a)
+         {
+-            if (a.Length != 10 || a[0] != "W" || a[1] != Protocol || a[2] != Pack(version) || a[3] != Pack(rules) ||
++            if (a.Length != 11 || a[0] != "W" || a[1] != Protocol || a[2] != Pack(version) || a[3] != Pack(rules) ||
++                a[10] != Number(HostSeat) ||
+                 !Unpack(a[4], 128, out string id) || !Label(id) || id == PlayerId ||
+                 !Unpack(a[5], MaxBuildBytes, out string loadout) || !Unpack(a[6], 128, out string room) || !Label(room) ||
+                 !Guid.TryParseExact(a[7], "N", out _) || !Read(a[8], out long generation) || generation <= epoch ||
+@@ -198,7 +201,7 @@
+                 if (guestBlocked || Command == null || !Unpack(a[6], MaxCommandBytes, out string request)) return;
+                 acknowledgedRun = RunId;
+                 GuestSequence = sequence;
+-                Command(1, request);
++                Command(PeerSeat, request);
+                 return;
+             }
+             if (!Read(a[6], out long value) || (value & ~((long)keyMask)) != 0) return;
+--- a/P17/Runtime/QuayParty.cs
++++ b/P17/Runtime/QuayParty.cs
+@@ -31,13 +31,13 @@
+         bool First => seats[0].First || seats[1].First;
+         bool pendingHome;
+ 
+-        public QuayParty(string roomId, string hostId, string guestId, Func<int,bool> eligible, Func<string,bool> lockBoth)
++        public QuayParty(string roomId, string seat0Id, string seat1Id, Func<int,bool> eligible, Func<string,bool> lockBoth)
+         {
+             static bool Valid(string id) => !string.IsNullOrWhiteSpace(id) && Encoding.UTF8.GetByteCount(id) <= 128;
+-            if (!Valid(roomId) || !Valid(hostId) || !Valid(guestId) || hostId == guestId)
++            if (!Valid(roomId) || !Valid(seat0Id) || !Valid(seat1Id) || seat0Id == seat1Id)
+                 throw new ArgumentException("需要唯一的房间号和两个不同的玩家标识。");
+             RoomId = roomId;
+-            seats = new[] { new Member(hostId), new Member(guestId) };
++            seats = new[] { new Member(seat0Id), new Member(seat1Id) };
+             this.eligible = eligible ?? throw new ArgumentNullException(nameof(eligible));
+             this.lockBoth = lockBoth ?? throw new ArgumentNullException(nameof(lockBoth));
+         }
+--- a/P18/Adapters/RaidHudAdapter.cs
++++ b/P18/Adapters/RaidHudAdapter.cs
+@@ -9,10 +9,10 @@
+         {
+             var s = snapshot ?? throw new ArgumentNullException(nameof(snapshot));
+             if (s.State == TrialState.Town || s.Seats == null || s.Seats.Length < 1 || s.Seats.Length > 2 ||
+-                seat < 0 || seat >= s.Seats.Length || (link != null && (link.Host ? 0 : 1) != seat))
++                seat < 0 || seat >= s.Seats.Length || (link != null && link.LocalSeat != seat))
+                 throw new ArgumentException("Formal raid sample / local seat mismatch");
+             var f = new RaidHudFrame {
+-                Seat = seat, Keys = keys ?? throw new ArgumentNullException(nameof(keys)),
++                Seat = seat, HostSeat = link?.HostSeat ?? 0, Keys = keys ?? throw new ArgumentNullException(nameof(keys)),
+                 State = s.State == TrialState.Fighting ? RaidHudOutcome.Fighting :
+                     s.State == TrialState.Cleared ? RaidHudOutcome.Cleared : RaidHudOutcome.Failed,
+                 Step = s.Step, Elapsed = s.Elapsed, LocalTick = s.LocalTick, OpenTick = s.OpenTick,
+--- a/P18/Runtime/RaidHud.cs
++++ b/P18/Runtime/RaidHud.cs
+@@ -42,7 +42,7 @@
+             bool Open => f.LocalTick >= f.OpenTick;
+             bool Live => f.State == RaidHudOutcome.Fighting;
+             bool Connected => f.Link == RaidHudLink.Offline || f.Link == RaidHudLink.Online;
+-            bool HostPlaying => f.Seat == 0 && f.Link == RaidHudLink.Reconnecting && Live;
++            bool HostPlaying => f.IsHost && f.Link == RaidHudLink.Reconnecting && Live;
+             // On small portrait windows borrow the letterbox space for controls, not camera zoom.
+             bool Tall => width<640 && top>=scale*235;
+             RaidHudMember Fallen => me.Down ? me : mate != null && mate.Down ? mate : null;
+--- a/P18/Runtime/RaidHudCues.cs
++++ b/P18/Runtime/RaidHudCues.cs
+@@ -92,7 +92,7 @@
+                 if (Fallen != null) Bar(100,barY,Tall ? 383 : 235,6,Fallen.Rescue,f.RescueRequired,Mint);
+                 else if (Fold && mate!=null) Bar(100,barY,Tall ? 383 : 235,6,f.Hold,f.HoldRequired,Mint);
+                 if (Locked) Bar(Tall ? 691 : 860,barY,Tall ? 383 : 223,6,Charge,100,Red);
+-                string status = mate==null ? "单人" : f.Seat==0 ? "远征 · 房主" : "远征 · 客机";
++                string status = mate==null ? "单人" : f.IsHost ? "远征 · 房主" : "远征 · 客机";
+                 if (f.RttMs>=0 && f.Link==RaidHudLink.Online) status += " · "+f.RttMs+" ms";
+                 if (me.Summoner) status += "   共鸣 "+me.Bond+(me.OwlLife>0 ? "   鸮 "+((me.OwlLife+119)/120)+"秒" : "");
+                 if (HostPlaying) status = "队友断线  ·  重连剩余 "+((f.ReconnectMs+999)/1000)+" 秒";
+--- a/P18/Runtime/RaidHudFrame.cs
++++ b/P18/Runtime/RaidHudFrame.cs
+@@ -34,6 +34,8 @@
+         public string Failure;
+         public RaidHudOutcome State;
+         public RaidHudLink Link;
++        public int HostSeat;
++        public bool IsHost => Seat == HostSeat;
+         public int ReconnectMs, RttMs = -1;
+         public RaidHudMember Player => Seats[Seat];
+         public RaidHudMember Mate => Seats.Length == 2 ? Seats[1-Seat] : null;
+--- a/P18/Runtime/RaidHudPanels.cs
++++ b/P18/Runtime/RaidHudPanels.cs
+@@ -83,7 +83,7 @@
+                 string message = f.Link == RaidHudLink.Closed ? "连接已结束  ·  返回大厅或本镇" :
+                     f.Link == RaidHudLink.Release ? "已同步  ·  先松开所有按键，再重新操作" :
+                     f.Link == RaidHudLink.Joining ? "等待房主同步战场" :
+-                    (f.Seat == 0 ? "队友断线" : "与房主失联")+"  ·  重连剩余 "+((f.ReconnectMs+999)/1000)+" 秒";
++                    (f.IsHost ? "队友断线" : "与房主失联")+"  ·  重连剩余 "+((f.ReconnectMs+999)/1000)+" 秒";
+                 Card(211,103,772,59,Gold);
+                 Label(218,110,758,43,message,White,25,true);
+             }
+--- a/P19/Runtime/ExpeditionSession.cs
++++ b/P19/Runtime/ExpeditionSession.cs
+@@ -45,26 +45,28 @@
+             this.seed = seed;
+             this.local = local;
+             this.ledger = ledger;
+-            owners = new[] { hostOwner, guestOwner };
++            owners = new ExpeditionOwner[2];
++            owners[host.LocalSeat] = hostOwner;
++            owners[host.PeerSeat] = guestOwner;
+             catalog = new ProgressionCatalog(config);
+             lobby = new RaidBuildLock(catalog, rules, room);
+             delivery = new ExpeditionDelivery(local, hostOwner, false, owners);
+-            Party = new QuayParty(room, hostOwner.PlayerId, guestOwner.PlayerId, i => admitted[i] != null, Start);
++            Party = new QuayParty(room, owners[0].PlayerId, owners[1].PlayerId, i => admitted[i] != null, Start);
+             host.ValidateBuild = Admit;
+-            host.Capture = () => ExpeditionJson<ExpeditionView>.Write(View(1));
++            host.Capture = () => ExpeditionJson<ExpeditionView>.Write(View(host.PeerSeat));
+             host.Step = Advance;
+             host.Command = Receive;
+             host.GuestOnlineChanged = Online;
+         }
+ 
+-        public ExpeditionView Local => View(0);
++        public ExpeditionView Local => View(host.LocalSeat);
+         ExpeditionView View(int seat) => new ExpeditionView {
+             Quay = Party.Snapshot(seat), Battle = Party.RunId != null ? Frame : null, Slots = admitted[seat]?.Skills,
+             Receipt = pending[seat], WorldId = delivery.WorldId, Deliveries = deliveries
+         };
+ 
+-        public bool Confirms(ExpeditionOwner owner, string ticket) => owner.Key == owners[0].Key &&
+-            ticket == pending[0] && ledger.Confirms(owner, ticket);
++        public bool Confirms(ExpeditionOwner owner, string ticket) => owner.Key == owners[host.LocalSeat].Key &&
++            ticket == pending[host.LocalSeat] && ledger.Confirms(owner, ticket);
+ 
+         string Admit(int seat, string id, string wire)
+         {
+@@ -90,7 +92,7 @@
+                     builds[seat] = entry.Build;
+                     slots[seat] = entry.Skills;
+                 }
+-                if (!candidate.BindLocal(0, local) || !candidate.Seal(2)) return false;
++                if (!candidate.BindLocal(host.LocalSeat, local) || !candidate.Seal(2)) return false;
+                 var next = new EraserRaid(catalog.Config, seed, jobs, builds);
+                 if (!host.SetRun(id)) return false;
+                 frozen = candidate;
+@@ -104,16 +106,17 @@
+ 
+         void Online(bool connected)
+         {
++            int peer = host.PeerSeat;
+             if (!connected)
+             {
+-                Party.Disconnect(1);
+-                raid?.ClearSeat(1);
++                Party.Disconnect(peer);
++                raid?.ClearSeat(peer);
+                 return;
+             }
+-            if (Party.Snapshot(1).Connected) return;
+-            if (frozen != null && !frozen.TryResume(1, host.PeerId, host.RunId, admitted[1].Fingerprint, out _))
++            if (Party.Snapshot(peer).Connected) return;
++            if (frozen != null && !frozen.TryResume(peer, host.PeerId, host.RunId, admitted[peer].Fingerprint, out _))
+             { host.Leave(); return; }
+-            if (Party.Reconnect(1, host.PeerId)) Resumes++;
++            if (Party.Reconnect(peer, host.PeerId)) Resumes++;
+         }
+ 
+         void Advance(int a, int b)
+@@ -122,7 +125,11 @@
+             if (Party.Phase != QuayPhase.Battle) return;
+             if (Frame.State == TrialState.Fighting)
+             {
+-                if (!Party.Snapshot(1).Arrived) b = 0;
++                if (!Party.Snapshot(host.PeerSeat).Arrived)
++                {
++                    if (host.PeerSeat == 0) a = 0;
++                    else b = 0;
++                }
+                 raid.Step(ExpeditionIntent.Decode(a, slots[0]), ExpeditionIntent.Decode(b, slots[1]));
+                 Frame = raid.Snapshot();
+                 if (Frame.State == TrialState.Fighting) return;
+--- a/P19/Runtime/ExpeditionView.cs
++++ b/P19/Runtime/ExpeditionView.cs
+@@ -34,7 +34,7 @@
+         {
+             if (link.Host || !link.Joined || !ExpeditionJson<ExpeditionView>.Read(link.Snapshot, out var v)) return null;
+             var ticket = v.Quay.Ticket;
+-            if (ticket.Seat != 1 || ticket.RoomId != link.RoomId || ticket.PlayerId != link.PlayerId ||
++            if (ticket.Seat != link.LocalSeat || ticket.RoomId != link.RoomId || ticket.PlayerId != link.PlayerId ||
+                 v.Slots == null || v.Slots.Length > 3 || (v.Battle != null &&
+                 (v.Battle.Seats?.Length != 2 || v.Quay.RunId != link.RunId))) return null;
+             return v;
+@@ -46,11 +46,11 @@
+             ProgressionService local, string originalBuild)
+         {
+             if (link.Host || !link.Joined || Quay.Phase != QuayPhase.Battle || Quay.RunId != link.RunId ||
+-                Quay.Ticket.PlayerId != link.PlayerId) return null;
++                Quay.Ticket.Seat != link.LocalSeat || Quay.Ticket.PlayerId != link.PlayerId) return null;
+             var guard = new RaidBuildLock(shared, rules, link.RunId);
+-            if (guard.TryEnterWire(0, link.PeerId, rules, link.PeerBuild, out _, out _) &&
+-                guard.TryEnterWire(1, link.PlayerId, rules, originalBuild, out _, out _) &&
+-                guard.BindLocal(1, local) && guard.Seal(2)) return guard;
++            if (guard.TryEnterWire(link.PeerSeat, link.PeerId, rules, link.PeerBuild, out _, out _) &&
++                guard.TryEnterWire(link.LocalSeat, link.PlayerId, rules, originalBuild, out _, out _) &&
++                guard.BindLocal(link.LocalSeat, local) && guard.Seal(2)) return guard;
+             guard.Dispose();
+             return null;
+         }
+@@ -61,7 +61,7 @@
+             ExpeditionSession authority = null)
+         {
+             if (!link.Joined || link.RunId != Quay.RunId || Quay.Phase != QuayPhase.Settlement ||
+-                !Quay.Arrived || owner.PlayerId != link.PlayerId || Quay.Ticket.PlayerId != owner.PlayerId ||
++                !Quay.Arrived || Quay.Ticket.Seat != link.LocalSeat || owner.PlayerId != link.PlayerId || Quay.Ticket.PlayerId != owner.PlayerId ||
+                 string.IsNullOrEmpty(Receipt)) return ExpeditionClaim.Rejected;
+             var receipt = ExpeditionReceipt.Read(Receipt);
+             if (receipt == null || receipt.RunId != link.RunId) return ExpeditionClaim.Rejected;

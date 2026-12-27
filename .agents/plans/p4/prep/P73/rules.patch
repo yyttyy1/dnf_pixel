@@ -1,0 +1,92 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -51,6 +51,7 @@
+ 
+         internal Campaign(CombatConfig config, string path, string classId = null)
+         {
++            journalPath = path;
+             Service = new ProgressionService(config, new ProfileStorage(path), classId);
+             this.config = config = Service.Catalog.Config;
+             SkillChoices = config.progression.Where(row => row.level > 1)
+@@ -274,15 +275,7 @@
+             else
+             {
+                 bool survey = step.GrantMode == "backfill";
+-                string title = step.Trigger switch {
+-                    "claim:patrol_report" => "交巡山记录",
+-                    "claim:slope_survey" => "回报碎石坡",
+-                    "claim:tower_route" => "提交哨塔勘察",
+-                    "claim:route_survey" => way == "bridge" ? "勘察哨塔侧路" : "勘察钟楼旧门",
+-                    "claim:tower_briefing" => "听取守门人简报",
+-                    "claim:chapter_close" => "交付首章委托",
+-                    _ => throw new InvalidOperationException("未知首章委托：" + step.Trigger)
+-                };
++                string title = FirstReport(step.Trigger, way);
+                 int xp = Routes.Where(r => r.Route == way && r.Trigger == step.Trigger &&
+                         !P.claimedRewards.Contains(r.RewardId))
+                     .Sum(r => Ledger.Single(row => row.RewardId == r.RewardId).XP);
+@@ -549,6 +542,7 @@
+     {
+         internal readonly JournalChapter[] Chapters = { new JournalChapter(), new JournalChapter(),
+             new JournalChapter(), new JournalChapter() };
++        internal readonly List<JournalTask> Tasks = new List<JournalTask>();
+         internal readonly string[] Actions;
+         internal readonly int Selected;
+         internal int Current => Array.FindLastIndex(Chapters, c => c.Known);
+@@ -665,6 +659,7 @@
+                 if (region.Chapter == "C4" && progress.Main.Any(s => s.Action == ChapterAction.EnterTrial))
+                     chapter.Rows.Add(("终局试炼", Ended ? "已通关 · 可再战" : "可挑战", !Ended));
+             }
++            ListJournalTasks(book, progress);
+             return book;
+         }
+     }
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -37,6 +37,7 @@
+         {
+             trailOffer = -1;
+             siteOffers.Clear();
++            leadSource = null;
+             EndSite();
+         }
+ 
+@@ -88,7 +89,7 @@
+         {
+             if (!Walking || id == null || !LandmarkVisible(id)) return false;
+             int chapter = SiteChapter(id);
+-            if (id == TrackedSite) StopTracking();
++            if (id == TrackedSite) ReleaseRumorLead();
+             if (chapter > 1)
+             {
+                 Refresh();
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -48,7 +48,7 @@
+             if (room != away) { Motion.Reset(1); SummonMotion?.Reset(); }
+             if (room && !away) AfterRoom();
+             room = away;
+-            if (room) { shortcut = 0; game.StopTracking(); }
++            if (room) { shortcut = 0; game.ReleaseRumorLead(); }
+             else Visual = game.TownVisualState;
+             Nav.Move(0, 0, Visual.BridgeOpen, !input.CanWalk || shortcut != 0);
+         }
+--- a/Assets/Campaign/Runtime/Features/j09/TownRumors.cs
++++ b/Assets/Campaign/Runtime/Features/j09/TownRumors.cs
+@@ -80,13 +80,15 @@
+ 
+         internal int TrackedChapter { get; private set; }
+         internal string TrackedSite => TrackedChapter == 0 ? null : Rumors.Chapter(TrackedChapter).Site;
+-        internal void StopTracking() => TrackedChapter = 0;
++        internal void ReleaseRumorLead() => TrackedChapter = 0;
++        internal void StopTracking() { ReleaseRumorLead(); pinnedId = null; leadSource = null; }
+ 
+         internal bool TrackRumor(int chapter)
+         {
+             if (!Walking || chapter < 1 || chapter > 4) return false;
+             var rumor = Rumors.Chapter(chapter);
+             if (!rumor.Available && !(chapter > 1 && rumor.Done)) return false;
++            StopTracking();
+             TrackedChapter = chapter;
+             Message = rumor.Directions;
+             Sound("UiConfirm");

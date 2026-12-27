@@ -1,0 +1,58 @@
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -23,6 +23,7 @@
+         private readonly BattleEnemyArt monsters = new BattleEnemyArt();
+         private readonly BattleScenery scenery = new BattleScenery();
+         private readonly MonsterSkillFx monsterFx;
++        private readonly ChapterSkillFx chapterFx;
+         private readonly SpriteRenderer background, heroShadow, sweep, guardAura;
+         private readonly Transform heroRoot;
+         private readonly SpriteRenderer hero;
+@@ -46,6 +47,7 @@
+             rift = new RiftCues(root);
+             court = new CourtCues(root);
+             monsterFx = new MonsterSkillFx(root);
++            chapterFx = new ChapterSkillFx(root);
+             enemyFallback = enemySprite;
+             background = Layer("Mountain backdrop", backdrop, -100);
+             if (backdrop)
+@@ -79,6 +81,7 @@
+             (BattleSimulation.Height / 2 - Mathf.Round(y)) / PixelsPerUnit, 0);
+ 
+         internal void OnMonsterSignal(CombatEvent e) => monsterFx.Signal(e);
++        internal void OnChapterSignal(BattleSimulation battle, CombatEvent e) => chapterFx.Signal(battle, e);
+ 
+         public void Draw(BattleSimulation battle, bool stopped)
+         {
+@@ -93,11 +96,13 @@
+                 DrawEnemy(enemyViews[i], active ? battle.Enemies[i] : null, battle.ElapsedMs);
+             }
+             monsterFx.Draw(battle, stopped);
++            chapterFx.Draw(battle);
+         }
+ 
+         public void SetVisible(bool visible)
+         {
+             if (!visible) { mine.Clear(); rift.Clear(); court.Clear(); monsterFx.Clear(); }
++            if (!visible) chapterFx.Clear();
+             if (root != null && root.gameObject.activeSelf != visible) root.gameObject.SetActive(visible);
+         }
+ 
+@@ -335,6 +340,7 @@
+                 ReleaseWarning(view.Edge.sprite);
+             }
+             monsterFx.Dispose(); motion.Dispose(); monsters.Dispose(); scenery.Dispose();
++            chapterFx.Dispose();
+             if (root) Object.Destroy(root.gameObject);
+         }
+     }
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -60,6 +60,7 @@
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+                 game.Signal += view.OnMonsterSignal;
++                game.Signal += e => view.OnChapterSignal(game.Battle, e);
+                 game.ShowEchoBoard = () => OpenEchoHunt();
+                 game.Signal += ObserveBounty;
+                 game.Signal += ObserveReport;

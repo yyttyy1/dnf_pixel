@@ -1,0 +1,801 @@
+{
+  "authorized": false,
+  "Id": {
+    "RunId": "room-1",
+    "Seat": 0,
+    "Owner": "hero-a",
+    "Cast": 7
+  },
+  "rows": {
+    "allMiss": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 2580,
+        "WaveEndQ": 1860,
+        "firstInputTick": 105,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1260,
+          1740
+        ],
+        "stopsQ": [
+          0,
+          0,
+          0
+        ],
+        "hits": [],
+        "damage": 0,
+        "Mp": 371,
+        "CooldownMs": 13000
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 1860,
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1260,
+          1740
+        ],
+        "stopsQ": [
+          0,
+          0,
+          0
+        ],
+        "hits": [],
+        "damage": 0,
+        "Mp": 371,
+        "CooldownMs": 13000
+      }
+    },
+    "allHit": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 2865,
+        "WaveEndQ": 2145,
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "turn": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 2730,
+        "WaveEndQ": 2010,
+        "firstInputTick": 111,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": -1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          0
+        ],
+        "hits": [
+          0,
+          1
+        ],
+        "damage": 288,
+        "Mp": 371,
+        "CooldownMs": 13050
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "firstInputTick": 57,
+        "FirstWalkTick": 57,
+        "BasicTick": null,
+        "Actor": {
+          "X": 231.6667,
+          "Y": 500,
+          "Facing": -1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "walk": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 2865,
+        "WaveEndQ": 2145,
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "firstInputTick": 57,
+        "FirstWalkTick": 56,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 529.7502,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "basic": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 2865,
+        "WaveEndQ": 2145,
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": 57,
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "hurtQ659": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 1739,
+        "WaveEndQ": null,
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [],
+        "stopsQ": [],
+        "hits": [],
+        "damage": 0,
+        "Mp": 371,
+        "CooldownMs": 13000
+      },
+      "simulation": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 1739,
+        "WaveEndQ": null,
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [],
+        "stopsQ": [],
+        "hits": [],
+        "damage": 0,
+        "Mp": 371,
+        "CooldownMs": 13000
+      }
+    },
+    "hurtQ660": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 1740,
+        "WaveEndQ": null,
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [],
+        "stopsQ": [],
+        "hits": [],
+        "damage": 0,
+        "Mp": 371,
+        "CooldownMs": 13000
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1740,
+        "WaveEndQ": 2145,
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "hurtQ661": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 1741,
+        "WaveEndQ": null,
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [],
+        "stopsQ": [],
+        "hits": [],
+        "damage": 0,
+        "Mp": 371,
+        "CooldownMs": 13000
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1741,
+        "WaveEndQ": 2145,
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "hurtQ810": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 1890,
+        "WaveEndQ": null,
+        "firstInputTick": 77,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780
+        ],
+        "stopsQ": [
+          75
+        ],
+        "hits": [
+          0
+        ],
+        "damage": 132,
+        "Mp": 371,
+        "CooldownMs": 13010
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1890,
+        "WaveEndQ": 2145,
+        "firstInputTick": 77,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    },
+    "hurtQ1350": {
+      "original": {
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 2430,
+        "WaveEndQ": null,
+        "firstInputTick": 99,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335
+        ],
+        "stopsQ": [
+          75,
+          75
+        ],
+        "hits": [
+          0,
+          1
+        ],
+        "damage": 288,
+        "Mp": 371,
+        "CooldownMs": 13030
+      },
+      "simulation": {
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 2430,
+        "WaveEndQ": 2145,
+        "firstInputTick": 99,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "callbacksQ": [
+          780,
+          1335,
+          1890
+        ],
+        "stopsQ": [
+          75,
+          75,
+          135
+        ],
+        "hits": [
+          0,
+          1,
+          2
+        ],
+        "damage": 480,
+        "Mp": 371,
+        "CooldownMs": 13095
+      }
+    }
+  },
+  "crowd": [
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 0,
+        "Target": "a"
+      },
+      "AtQ": 780,
+      "Damage": 132,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 0,
+        "Target": "b"
+      },
+      "AtQ": 780,
+      "Damage": 132,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 0,
+        "Target": "watcher-1"
+      },
+      "AtQ": 780,
+      "Damage": 132,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 1,
+        "Target": "a"
+      },
+      "AtQ": 1335,
+      "Damage": 18,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 1,
+        "Target": "b"
+      },
+      "AtQ": 1335,
+      "Damage": 156,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 1,
+        "Target": "watcher-1"
+      },
+      "AtQ": 1335,
+      "Damage": 156,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 2,
+        "Target": "b"
+      },
+      "AtQ": 1890,
+      "Damage": 192,
+      "SourceSkill": "swordsman_edge_storm"
+    },
+    {
+      "Id": {
+        "Source": {
+          "RunId": "room-1",
+          "Seat": 0,
+          "Owner": "hero-a",
+          "Cast": 7
+        },
+        "Segment": "wave",
+        "Event": 2,
+        "Target": "watcher-1"
+      },
+      "AtQ": 1890,
+      "Damage": 192,
+      "SourceSkill": "swordsman_edge_storm"
+    }
+  ],
+  "gear": [
+    {
+      "initialMs": 9380,
+      "CooldownMs": 8475,
+      "Mp": 371
+    },
+    {
+      "initialMs": 9800,
+      "CooldownMs": 8895,
+      "Mp": 371
+    },
+    {
+      "initialMs": 10500,
+      "CooldownMs": 9595,
+      "Mp": 371
+    },
+    {
+      "initialMs": 12880,
+      "CooldownMs": 11975,
+      "Mp": 371
+    },
+    {
+      "initialMs": 13300,
+      "CooldownMs": 12395,
+      "Mp": 371
+    },
+    {
+      "initialMs": 14000,
+      "CooldownMs": 13095,
+      "Mp": 371
+    }
+  ],
+  "ticksChecked": 600,
+  "replayCount": 80,
+  "duplicateCount": 86,
+  "Rejected": [
+    "wrong job",
+    "level 43",
+    "unlearned",
+    "unequipped",
+    "duplicate skill",
+    "wrong skill",
+    "four slots",
+    "stale",
+    "run",
+    "seat",
+    "owner",
+    "cast",
+    "switch shape",
+    "reverse",
+    "duplicate event",
+    "no stop",
+    "reset mp",
+    "reset cd",
+    "missing hit",
+    "double hit",
+    "heal target",
+    "extra damage",
+    "defeat/False",
+    "defeat/True",
+    "leave/False",
+    "leave/True",
+    "retry/False",
+    "retry/True"
+  ],
+  "inputsSha256": "59e4dde3b8c563a9d78145f04324f7e7b1e20f5fb0fa8c65c86fe45c58e46873"
+}

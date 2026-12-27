@@ -1,0 +1,19 @@
+--- a/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
++++ b/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
+@@ -64,5 +64,8 @@
+                     float edge = dir < 0 ? Left + e.Radius : Right - e.Radius;
+                     float distance = Math.Abs(edge - e.X);
+-                    BellX = distance <= charge.speed * charge.activeMs / 1000f ? edge : e.X + dir * 196;
++                    // StepBoss1 runs before the sweep. Reserve more than one tick (5.17 px)
++                    // ahead of the wall, so an aligned bell always intercepts first.
++                    BellX = distance <= charge.speed * charge.activeMs / 1000f
++                        ? e.X + dir * Math.Max(0, distance - 16) : e.X + dir * 196;
+                     if (e.State == EnemyState.Staggered) return;
+                     e.NextDecisionMs = ms + 1;
+@@ -78,5 +81,5 @@
+                     // A real wall hit still goes through EnemyBrain's original
+                     // WallStunned receipt. Never mint one for a free-standing bell.
+-                    if ((e.IsAttacking || e.ChargeHitWall) && BellAligned &&
++                    if (e.IsAttacking && BellAligned &&
+                         (e.X - BellX) * e.ChargeDirection >= 0)
+                     {

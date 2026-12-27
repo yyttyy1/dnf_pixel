@@ -1,0 +1,246 @@
+{
+  "authorized": 0,
+  "pool": [],
+  "candidates": {
+    "P80": "db4641b2562f607413f7087ec723f81aa2d5ea8fb36f5a9462fdc80d6fcd24f0",
+    "P95": "88be8acd1e8f4afacb517fc70a9c021d14e025d7cceb8e6bdb6e2579dfe1c50c",
+    "P88": "c42dcda164f8c229d4d510bc5ba81b89eab49f353f25c13c19be7a6e42cef0b4",
+    "P88Close": "c5a7d38abc05712589a75c44f6685234f0d04b4949c2eae0f4f78d023f726446"
+  },
+  "stages": {
+    "P80": {
+      "rows": 45,
+      "skills": 10,
+      "segments": 30,
+      "events": 12,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 30,
+        "segments[].durationScale": 30,
+        "segments[].events[].active": 12
+      },
+      "originalCommandsReplayedTwice": 15,
+      "legalLayouts": [
+        229,
+        229
+      ],
+      "levelAndSlotChecks": 5400,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 27,
+      "trace": {
+        "cases": 16,
+        "events": 145,
+        "hits": 39,
+        "refused": [
+          "wrong attack source",
+          "wrong action or command",
+          "wrong pet",
+          "wrong action or command",
+          "unknown segment or command label",
+          "duplicate hit"
+        ]
+      },
+      "probe": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "P95": {
+      "rows": 45,
+      "skills": 10,
+      "segments": 30,
+      "events": 12,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 30,
+        "segments[].durationScale": 30,
+        "segments[].events[].active": 12
+      },
+      "originalCommandsReplayedTwice": 15,
+      "legalLayouts": [
+        229,
+        229
+      ],
+      "levelAndSlotChecks": 5400,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 27,
+      "trace": {
+        "cases": 16,
+        "events": 145,
+        "hits": 39,
+        "refused": [
+          "wrong attack source",
+          "wrong action or command",
+          "wrong pet",
+          "wrong action or command",
+          "unknown segment or command label",
+          "duplicate hit"
+        ]
+      },
+      "probe": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "P88": {
+      "rows": 45,
+      "skills": 10,
+      "segments": 30,
+      "events": 12,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 30,
+        "segments[].durationScale": 30,
+        "segments[].events[].active": 12
+      },
+      "originalCommandsReplayedTwice": 15,
+      "legalLayouts": [
+        229,
+        229
+      ],
+      "levelAndSlotChecks": 5400,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 27,
+      "trace": {
+        "cases": 16,
+        "events": 145,
+        "hits": 39,
+        "refused": [
+          "wrong attack source",
+          "wrong action or command",
+          "wrong pet",
+          "wrong action or command",
+          "unknown segment or command label",
+          "duplicate hit"
+        ]
+      },
+      "probe": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    },
+    "P88Close": {
+      "rows": 45,
+      "skills": 10,
+      "segments": 30,
+      "events": 12,
+      "multiHitSegments": 2,
+      "equipment": 20,
+      "modifiers": 12,
+      "declaredTargets": {
+        "segments[].carrier": 30,
+        "segments[].durationScale": 30,
+        "segments[].events[].active": 12
+      },
+      "originalCommandsReplayedTwice": 15,
+      "legalLayouts": [
+        229,
+        229
+      ],
+      "levelAndSlotChecks": 5400,
+      "gearRows": 68,
+      "p29Refusals": 26,
+      "segmentRefusals": 27,
+      "trace": {
+        "cases": 16,
+        "events": 145,
+        "hits": 39,
+        "refused": [
+          "wrong attack source",
+          "wrong action or command",
+          "wrong pet",
+          "wrong action or command",
+          "unknown segment or command label",
+          "duplicate hit"
+        ]
+      },
+      "probe": "13e672a1173d5cc1337efca3cc4bbd2b7d50d30e8c91c5b0eb21c1b88ce217be",
+      "review": "53b650e303bbc44097c06ac8efc70043ff455f32d01a0f6a39dc93d10d127f4b"
+    }
+  },
+  "extensions": [
+    {
+      "id": "summoner_ember_rail",
+      "source": "summoner_drive",
+      "name": "离轨",
+      "Authorized": false,
+      "delay": 36,
+      "power": 50,
+      "echo": 0,
+      "echoPower": 0,
+      "level": 14,
+      "mp": 32,
+      "cd": 720
+    },
+    {
+      "id": "summoner_mist_latch",
+      "source": "summoner_feather",
+      "name": "移灯",
+      "Authorized": false,
+      "delay": 48,
+      "power": 70,
+      "echo": 0,
+      "echoPower": 0,
+      "level": 32,
+      "mp": 46,
+      "cd": 1200
+    },
+    {
+      "id": "summoner_stone_gap",
+      "source": "summoner_step_wall",
+      "name": "留隙",
+      "Authorized": false,
+      "delay": 48,
+      "power": 30,
+      "echo": 0,
+      "echoPower": 0,
+      "level": 30,
+      "mp": 24,
+      "cd": 960
+    },
+    {
+      "id": "summoner_tidehart",
+      "source": "summoner_tidehart",
+      "name": "引潮鹿",
+      "Authorized": false,
+      "delay": 36,
+      "power": 46,
+      "echo": 18,
+      "echoPower": 18,
+      "level": 50,
+      "mp": 36,
+      "cd": 2880
+    }
+  ],
+  "observer": {
+    "cases": 6,
+    "pairedTicks": 820,
+    "rawEvents": 60,
+    "observedEvents": 74,
+    "hits": 14,
+    "refusals": {
+      "actor": "wrong attack source",
+      "command": "wrong action or command",
+      "pet": "wrong pet",
+      "pact": "wrong pact",
+      "seat": "wrong action or command",
+      "segment": "unknown segment or command label",
+      "amount": "missing or altered pulse",
+      "attack": "duplicate hit",
+      "duplicate": "duplicate hit",
+      "missing": "missing or altered pulse"
+    },
+    "rawFindings": [
+      "feather false miss",
+      "wall variant drops contacts",
+      "temporary pet absent at accept"
+    ]
+  },
+  "sideSettlements": 8,
+  "poolClosed": 4,
+  "excluded": 18,
+  "shares": 0
+}

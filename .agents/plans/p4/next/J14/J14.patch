@@ -1,0 +1,337 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -70,7 +70,7 @@
+             }
+             finally
+             {
+-                if (prefs!=null && !settingsOpen && !controls.Paused && infoUntil>Now)
++                if (prefs!=null && !settingsOpen && !controls.Paused && infoUntil>Now && !game.Running)
+                 { Panel(365,88,550,52); Label(384,92,520,prefs.Message,small); }
+                 GUI.matrix=matrix;
+             }
+@@ -302,8 +302,7 @@
+                 ShowMobility(b);
+                 if (game.ClockFight)
+                     Label(780,82,440, game.First.BellAvailable ? Key(Interact) + " 敲钟 · 预警或出招时限一次" : "铜钟已响 · 本场已用",small);
+-                Label(45,82,game.ClockFight ? 720 : 1160,string.Join("     ", b.Enemies.Where(e=>e.IsAlive).Select(e => $"{e.Definition.name}  {e.Health:0}" +
+-                    (e.IsWarning ? "  ! " + e.CurrentAttack?.name : ""))),small);
++                ThreatStrip(b,game.ClockFight ? 710 : 1160);
+             }
+             ShowBoss1(game.Battle);
+             ShowBoss2(game.Battle);
+@@ -311,7 +310,7 @@
+             ShowBoss4(game.Battle);
+             DrawReport();
+             {
+-                Panel(22,598,1236,47);
++                Panel(22,634,1236,36);
+                 for (int i = 0; i < Campaign.Slots.Length; ++i)
+                 {
+                     var slot = Campaign.Slots[i];
+@@ -325,11 +324,11 @@
+                             status == SkillAvailability.NeedsPerfectBlock ? "   待完美格挡" :
+                             status == SkillAvailability.LowMp ? "   蓝量不足" : "");
+                     }
+-                    Label(46 + i*396,600,390,Key(slot) + "    " + text,small);
+-                }
+-            }
+-            Panel(22,645,1236,60);
+-            Label(46,654,1175,$"{Key(BasicAttack)} 普攻      {Key(Chase)} 追斩      {Key(Break)} 破势      {Key(Guard)} 回风守      {Key(Jump)} 跳跃      {Key(Pause)} 暂停");
++                    Label(46 + i*396,635,390,Key(slot) + "    " + text,small,34);
++                }
++            }
++            Panel(22,670,1236,43);
++            Label(46,671,1175,$"{Key(BasicAttack)} 普攻      {Key(Chase)} 追斩      {Key(Break)} 破势      {Key(Guard)} 回风守      {Key(Jump)} 跳跃      {Key(Pause)} 暂停");
+         }
+     }
+ }
+@@ -542,7 +541,8 @@
+             var def = catalog.Item(item.itemId);
+             int level = game.Service.EnhancementLevel(item);
+             string enhanced = level > 0 ? $"   炉阶 +{level}" : "";
+-            Label(x,255,276,$"{kind}  #{p.inventory.IndexOf(item)+1}  {def.name}",small,34);
++            ForgeTile(item.itemId,x,256,32);
++            Label(x+37,255,239,$"{kind}  #{p.inventory.IndexOf(item)+1}  {def.name}",small,34);
+             Label(x,293,276,$"需求 Lv.{def.requiredLevel}   {item.rank} 阶" + enhanced,small,32);
+             float attack = catalog.AscensionAttack(p,item);
+             if (def.slot == "weapon")
+--- a/Assets/Campaign/Runtime/Adventure/CampaignSignals.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignSignals.cs
+@@ -66,9 +66,15 @@
+                 case CombatEventType.EnemyWarning:
+                     if (stepSounds.Add("Warning:"+e.SourceId+":"+e.Detail))
+                     {
+-                        float ms=0;
+-                        foreach (var attack in config.enemyAttacks) if (attack.id==e.Detail) { ms=attack.warningMs; break; }
+-                        Sound(SoundBank.Resolve("Warning",e.Detail),(int)ms);
++                        // Phase attacks may change the cast length or have no CSV row at all.
++                        float ms = e.Detail=="court_echo" ? Battle?.CourtEchoMs ?? 0 : 0;
++                        if (ms<=0 && Battle!=null)
++                            foreach (var enemy in Battle.Enemies)
++                                if (enemy.InstanceId==e.SourceId && enemy.IsWarning && enemy.CurrentAttack?.id==e.Detail)
++                                { ms=enemy.StateDurationMs-enemy.StateMs; break; }
++                        if (ms<=0)
++                            foreach (var attack in config.enemyAttacks) if (attack.id==e.Detail) { ms=attack.warningMs; break; }
++                        Sound(SoundBank.Resolve("Warning",e.Detail),Math.Max(1,(int)Math.Ceiling(ms)));
+                     }
+                     return;
+                 case CombatEventType.Blocked:
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -33,7 +33,7 @@
+ 
+         private sealed class EnemyView
+         {
+-            public SpriteRenderer Body, Shadow, Warning;
++            public SpriteRenderer Body, Shadow, Warning, Edge;
+             public Rect WarningBounds;
+             public int Direction;
+             public bool Ellipse;
+@@ -205,7 +205,8 @@
+                 var view = new EnemyView {
+                     Body = Layer("Enemy", enemyFallback, 1),
+                     Shadow = Layer("Enemy shadow", art.Shadow, 0),
+-                    Warning = Layer("Enemy warning", null, 2)
++                    Warning = Layer("Enemy warning", null, 2),
++                    Edge = Layer("Locked attack outline", null, 1900)
+                 };
+                 enemyViews.Add(view);
+             }
+@@ -218,6 +219,7 @@
+             view.Shadow.enabled = alive;
+             view.Warning.enabled = alive && enemy.IsWarning && enemy.CurrentAttack != null
+                 && !mine.ReplacesWarning(enemy) && !rift.ReplacesWarning(enemy) && !court.ReplacesWarning(enemy);
++            view.Edge.enabled = view.Warning.enabled;
+             if (!alive) return;
+ 
+             Vector3 feet = Position(enemy.X, enemy.Y);
+@@ -234,6 +236,7 @@
+ 
+             if (!view.Warning.enabled) return;
+             DrawWarning(view, enemy);
++            view.Edge.color = enemy.StateDurationMs-enemy.StateMs <= 300 ? Color.white : new Color(1,.75f,.30f);
+             float pulse = .82f + .18f * Mathf.Sin(enemy.WarningProgress * Mathf.PI);
+             view.Warning.color = Color.Lerp(new Color(1, .62f, .18f, pulse), new Color(1, .20f, .16f, pulse),
+                 enemy.WarningProgress);
+@@ -279,6 +282,11 @@
+             {
+                 name = "Enemy warning mask", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+             };
++            var edge = new Texture2D(width, height, TextureFormat.RGBA32, false)
++            {
++                name = "Locked attack outline", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
++            };
++            var outline = edge.GetRawTextureData<Color32>();
+             var pixels = texture.GetRawTextureData<Color32>();
+             Vector2 center = bounds.center;
+             float rxPx = bounds.width * .5f, ryPx = bounds.height * .5f;
+@@ -292,18 +300,22 @@
+                 float guide = direction == 0 ? float.MaxValue : dy;
+                 if (direction != 0 && dy < 13)
+                     guide = Mathf.Min(guide, Mathf.Abs((rxPx - direction * dx) % 32 - 5 - dy));
+-                // 描边也收在判定内；浅色石路上保留箭头的暗边，不额外叠第二层。
+-                pixels[(height - y - 1) * width + x] = distance > 1 ? default
+-                    : inset < 1.5f ? new Color32(55, 42, 96, 255)
+-                    : inset < 3.5f || guide < 1.5f ? new Color32(255, 255, 255, 255)
+-                    : guide < 3f ? new Color32(55, 42, 96, 255)
+-                    : new Color32(255, 132, 155, 84);
++                // 判定内的明暗双线在角色和刀光之上，填充和方向箭头留在地面。
++                int index = (height - y - 1) * width + x;
++                outline[index] = distance > 1 || inset >= 5 ? default : inset < 1.5f || inset >= 3.5f
++                    ? new Color32(42, 32, 61, 238) : new Color32(255, 255, 255, 255);
++                pixels[index] = distance > 1 ? default : guide < 1.5f ? new Color32(255, 255, 255, 255)
++                    : guide < 3f ? new Color32(55, 42, 96, 255) : new Color32(255, 132, 155, 84);
+             }
+             texture.Apply(false, true);
+             ReleaseWarning(view.Warning.sprite);
+             view.Warning.sprite = Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0, 1),
+                 PixelsPerUnit, 0, SpriteMeshType.FullRect);
+-            view.Warning.transform.position = Position(left, top);
++            edge.Apply(false, true);
++            ReleaseWarning(view.Edge.sprite);
++            view.Edge.sprite = Sprite.Create(edge, new Rect(0, 0, width, height), new Vector2(0, 1),
++                PixelsPerUnit, 0, SpriteMeshType.FullRect);
++            view.Edge.transform.position = view.Warning.transform.position = Position(left, top);
+         }
+ 
+         private static void ReleaseWarning(Sprite marker)
+@@ -317,7 +329,11 @@
+         {
+             mine.Dispose(); rift.Dispose(); court.Dispose();
+             art.Dispose();
+-            foreach (var view in enemyViews) ReleaseWarning(view.Warning.sprite);
++            foreach (var view in enemyViews)
++            {
++                ReleaseWarning(view.Warning.sprite);
++                ReleaseWarning(view.Edge.sprite);
++            }
+             monsterFx.Dispose(); motion.Dispose(); monsters.Dispose(); scenery.Dispose();
+             if (root) Object.Destroy(root.gameObject);
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -10,17 +10,18 @@
+     {
+         internal readonly List<ScreenMode> Sizes=new List<ScreenMode>();
+         int width,height;
+-        internal void Scan()
++        internal void Scan(bool full = false)
+         {
+             var primary=Screen.currentResolution;
+             width=Math.Max(1,primary.width); height=Math.Max(1,primary.height);
+             Sizes.Clear();
+             foreach (int w in new[]{960,1280,1600,1920})
+             {
+-                var mode=new ScreenMode(w,w*9/16);
++                var mode=new ScreenMode(w,w*9/16,full);
+                 if (Fits(mode)) Sizes.Add(mode);
+             }
+-            if (Sizes.Count==0) Sizes.Add(Safe);
++            var fallback = Safe;
++            if (Sizes.Count==0) Sizes.Add(new ScreenMode(fallback.W,fallback.H,full));
+         }
+         public ScreenMode Current => new ScreenMode(Screen.width,Screen.height,Screen.fullScreen);
+         public ScreenMode Safe
+@@ -75,7 +76,7 @@
+         void OpenPreferences()
+         {
+             if (game.Pending || settingsOpen) return;
+-            localScreen.Scan(); prefs.Begin(); selected=section=0; Fence(); game.Sound("UiConfirm");
++            localScreen.Scan(prefs.Saved.Screen.Full); prefs.Begin(); selected=section=0; Fence(); game.Sound("UiConfirm");
+         }
+         void FinishSettings(bool save)
+         {
+@@ -188,8 +189,8 @@
+                 if (Button(185,309,285,"总声音  ·  "+State(a.Muted),selected==4)) Pick(4);
+                 if (Button(492,309,285,"音乐  ·  "+State(a.MusicMuted),selected==5)) Pick(5);
+                 if (Button(800,309,285,"音效  ·  "+State(a.SfxMuted),selected==6)) Pick(6);
+-                if (Button(185,379,285,"试听音效",selected==7)) Pick(7);
+-                Label(496,381,589,a.Muted ? "当前总静音，保留两轨音量。":Key(Mute)+"  仅切换音效，音乐可单独关闭。",small);
++                if (Button(185,379,285,a.SfxGain>0 ? "试听音效" : "音效无声",selected==7)) Pick(7);
++                Label(496,381,589,a.SfxGain==0 ? "静音或音量为零。战斗锁线和倒计时始终显示。":Key(Mute)+"  仅切换音效，音乐可单独关闭。",small);
+             }
+             else if (section==1)
+             {
+@@ -222,7 +223,11 @@
+                 if (section==0) prefs.Draft.Sound=AudioPrefs.Default;
+                 else prefs.Draft.Screen=localScreen.Safe;
+             }
+-            else if (section==0 && row==7) game.Sound("UiPreview");
++            else if (section==0 && row==7)
++            {
++                if (prefs.Mix.SfxGain>0) game.Sound("UiPreview");
++                else prefs.Message="试听前请开启总声音和音效，并调高这两项音量。";
++            }
+             else if (section==1 && row==3) { keep=false; prefs.Test(Now); Fence(); }
+             else Adjust(row,1);
+             SyncSound();
+@@ -235,12 +240,18 @@
+                 var screen=prefs.Draft.Screen;
+                 if (row==1)
+                 {
++                    localScreen.Scan(screen.Full);
+                     var modes=localScreen.Sizes;
+                     int i=modes.FindIndex(x=>x.W==screen.W && x.H==screen.H);
+-                    var size=modes[(i+d+modes.Count)%modes.Count];
++                    var size=modes[i<0 ? d<0 ? modes.Count-1 : 0 : (i+d+modes.Count)%modes.Count];
+                     prefs.Draft.Screen=new ScreenMode(size.W,size.H,screen.Full);
+                 }
+-                else if (row==2) prefs.Draft.Screen=new ScreenMode(screen.W,screen.H,!screen.Full);
++                else if (row==2)
++                {
++                    localScreen.Scan(!screen.Full);
++                    var target=new ScreenMode(screen.W,screen.H,!screen.Full);
++                    prefs.Draft.Screen=localScreen.Fits(target) ? target : localScreen.Sizes[localScreen.Sizes.Count-1];
++                }
+                 return;
+             }
+             if (section!=0) return;
+--- a/Assets/Campaign/Runtime/Adventure/SoundBank.cs
++++ b/Assets/Campaign/Runtime/Adventure/SoundBank.cs
+@@ -57,6 +57,7 @@
+             ("Warning", "gate_wall_charge") => "Warning",
+             ("Warning", "mine_cart") => "Warning",
+             ("Warning", "mine_ore") => "WarningShot",
++            ("Warning", "mine_vent") => "WarningWall",
+             ("Warning", "mine_hammer") => "WarningHeavy",
+             ("Warning", "rift_ebb") => "WarningRing",
+             ("Warning", "rift_flood") => "WarningRing",
+@@ -67,6 +68,7 @@
+             ("Warning", "court_script") => "WarningWall",
+             ("Warning", "court_arc") => "WarningArc",
+             ("Warning", "court_drain") => "WarningRing",
++            ("Warning", "court_echo") => "WarningRing",
+             ("Warning", "court_seal") => "WarningWall",
+             ("RepairSuccess", "bridge") => "RepairBridge",
+             ("RepairSuccess", "clock") => "RepairClock",
+--- a/Assets/Campaign/Runtime/Features/boss1/GateBellHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss1/GateBellHud.cs
+@@ -75,7 +75,7 @@
+             if (aiming)
+             {
+                 int top = BellScreenY(b.BellY - BattleSimulation.BellLaneHalf);
+-                int bottom = Mathf.Min(596, BellScreenY(b.BellY + BattleSimulation.BellLaneHalf));
++                int bottom = BellScreenY(Mathf.Min(BattleSimulation.Front, b.BellY + BattleSimulation.BellLaneHalf));
+                 int left = BellScreenX(BattleSimulation.Left), right = BellScreenX(BattleSimulation.Right);
+                 TrialLine(left, top, right-left, bottom-top, new Color(color.r,color.g,color.b,.12f));
+                 for (int i=left; i<right-14; i+=28)
+@@ -106,7 +106,7 @@
+             int left = BellScreenX(b.BellFissureX - BattleSimulation.BellFissureHalf);
+             int right = BellScreenX(b.BellFissureX + BattleSimulation.BellFissureHalf);
+             int top = BellScreenY(BattleSimulation.Back);
+-            const int bottom = 597;
++            int bottom = BellScreenY(BattleSimulation.Front);
+             Color edge = e.IsAttacking ? Ivory : GateHeat;
+             TrialLine(left,top,right-left,bottom-top,new Color(1,.26f,.12f,e.IsAttacking ? .5f : .17f));
+             int charge = Mathf.RoundToInt((bottom-top) * (e.IsAttacking ? 1 : e.WarningProgress));
+--- a/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
+@@ -39,7 +39,8 @@
+ 
+         void ForgeFinish(ProgressionResult result, string sound, ItemInstance selected = null)
+         {
+-            game.ResultSound(result.Ok,sound,forgeTicket);
++            if (!result.Ok || result.Code != ProgressionCode.DuplicateRequest)
++                game.ResultSound(result.Ok && result.Code == ProgressionCode.Ok,sound,forgeTicket);
+             if (result.Ok) ForgeReload(result.Item ?? selected);
+             else if (result.Code != ProgressionCode.SaveFailed) forgeTicket = null;
+             forgeFailed = !result.Ok;
+@@ -74,8 +75,9 @@
+ 
+         void ForgeTile(string id, int x, int y, int size)
+         {
+-            if (!forgeTiles) return;
+-            int i = Array.FindIndex(config.items,v => v.id == id);
++            if (!forgeTiles) forgeTiles = Resources.Load<Texture2D>("P4/forge/items");
++            if (!forgeTiles || forgeTiles.width != 192 || forgeTiles.height != 96) return;
++            int i = ItemIcons.Tile(id);
+             if (i < 0) return;
+             GUI.DrawTextureWithTexCoords(new Rect(x,y,size,size),forgeTiles,new Rect(i%8/8f,1-(i/8+1)/4f,1f/8f,1f/4f));
+         }
+@@ -91,7 +93,6 @@
+                 forgeText = Style(16,Ivory);
+                 forgeText.wordWrap = false;
+                 forgeText.clipping = TextClipping.Clip;
+-                forgeTiles = Resources.Load<Texture2D>("P4/forge/items");
+             }
+             if (forgeBook == null || game.P != forgeBook.Profile) ForgeReload();
+             ForgeFill(area,new Color32(24,28,44,255));
+--- a/Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
++++ b/Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
+@@ -90,7 +90,7 @@
+             heroRoot.localScale = Vector3.one;
+             hero.sortingOrder = Mathf.RoundToInt(battle.Y) * 3 + 2;
+             hero.flipX = battle.Facing < 0;
+-            hero.sprite = MobilityFrame(battle, guardAura, hero.sortingOrder) ?? Sample(battle);
++            hero.sprite = MobilityFrame(battle, guardAura, hero.sortingOrder) ?? UnlockedFrame(battle) ?? Sample(battle);
+             hero.color = battle.HurtMs > 0 && (int)(battle.HurtMs / 80) % 2 == 0
+                 ? new Color(1, .48f, .40f) : Color.white;
+         }
+@@ -98,6 +98,7 @@
+         private void ReleaseSprites()
+         {
+             ReleaseCrossings();
++            ReleaseUnlocked();
+             foreach (var clip in clips.Values)
+                 foreach (var frame in clip)
+                 {

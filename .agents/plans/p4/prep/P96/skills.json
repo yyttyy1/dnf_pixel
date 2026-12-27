@@ -1,0 +1,21 @@
+{
+  "summoner_basic": {"Name":"手击", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":40, "Power":12, "Reach":128, "Depth":32, "MpOnHit":8, "BondOnHit":12},
+  "summoner_ember": {"Name":"火狐·追令", "Level":1, "Cost":20, "LightCost":8, "CooldownTicks":480, "Power":27, "Reach":320, "Depth":48, "FirstCost":32, "LightFirstCost":8, "FirstCasts":false, "RenewCost":32, "LightRenewCost":0, "LifeTicks":1560, "RenewTicks":360, "HoldTicks":36, "BondOnHit":20},
+  "summoner_mist": {"Name":"铃鸮·截令", "Level":1, "Cost":25, "LightCost":10, "CooldownTicks":960, "Power":23, "Reach":700, "Depth":88, "FirstCost":25, "LightFirstCost":10, "FirstCasts":true, "RenewCost":28, "LightRenewCost":0, "LifeTicks":1560, "RenewTicks":360, "HoldTicks":36, "BondOnHit":20},
+  "summoner_stone": {"Name":"矿甲犰·冲撞", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":240, "Power":13, "Reach":150, "Depth":48, "FirstCost":22, "LightFirstCost":6, "FirstCasts":false, "RenewCost":22, "LightRenewCost":0, "LifeTicks":1560, "RenewTicks":360, "HoldTicks":36, "BondOnHit":20, "OwnerFlatReduction":8},
+  "summoner_ward": {"Name":"护阵", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":600, "Power":0, "WindowTicks":108, "PerfectTicks":18, "MpOnBlock":16},
+  "summoner_rally": {"Name":"共鸣合击", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":0, "Power":45, "PerPet":true, "Reach":620, "Depth":88, "BondRequired":100, "HoldTicks":36},
+  "summoner_wind": {"Name":"风跃", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":1680, "Power":0, "WindowTicks":960, "JumpMs":800, "Peak":104},
+  "summoner_blink": {"Name":"瞬移", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":384, "Power":0, "WindowTicks":26, "ShiftX":176, "ShiftY":92, "PhaseTicks":7},
+  "summoner_jump": {"Name":"跳跃", "Level":1, "Cost":0, "LightCost":0, "CooldownTicks":0, "Power":0, "JumpMs":560, "Peak":48},
+  "summoner_drive": {"Name":"齐驱", "Level":14, "Cost":32, "LightCost":12, "CooldownTicks":720, "Power":42, "Pet":0, "Width":230, "Depth":64},
+  "summoner_recall": {"Name":"回哨", "Level":22, "Cost":12, "LightCost":0, "CooldownTicks":600, "Power":0, "Pet":-1, "WindowTicks":360, "NextPetPercent":150, "BoostCost":0, "LightBoostCost":4},
+  "summoner_feather": {"Name":"落羽", "Level":32, "Cost":46, "LightCost":16, "CooldownTicks":1200, "Power":66, "Pet":1, "DelayTicks":36, "Reach":700, "AimDepth":88, "Width":110, "Depth":56},
+  "summoner_shelter": {"Name":"镇场", "Level":44, "Cost":40, "LightCost":12, "CooldownTicks":1680, "Power":0, "Pet":2, "WindowTicks":360, "DamageTakenPercent":50},
+  "summoner_return_arc": {"Name":"折返令", "Level":15, "Cost":20, "LightCost":8, "CooldownTicks":600, "Power":16, "Pet":0, "DelayTicks":18, "WindowTicks":120, "Reach":200, "Depth":32, "ReturnPower":16, "ReturnCost":0},
+  "summoner_step_wall": {"Name":"踏垒令", "Level":30, "Cost":24, "LightCost":10, "CooldownTicks":960, "Power":18, "Pet":2, "DelayTicks":24, "WindowTicks":144, "Reach":80, "Depth":32, "GuardBehind":96, "GuardCount":1},
+  "summoner_tidehart": {"Name":"引潮鹿", "Level":50, "Cost":36, "LightCost":16, "CooldownTicks":2880, "WindowTicks":360, "DelayTicks":36, "MainPower":46, "EchoPower":18, "MinSpan":48, "MaxSpan":480, "MainRadius":42, "EchoRadius":16, "EchoTicks":18, "ReturnCost":0},
+  "summoner_ember_rail": {"Name":"离轨", "Level":14, "Cost":32, "LightCost":12, "CooldownTicks":720, "Power":50, "Mask":1, "Replaces":"summoner_drive", "DelayTicks":36, "Reach":360, "Depth":24, "LeaveBeyond":24},
+  "summoner_mist_latch": {"Name":"移灯", "Level":32, "Cost":46, "LightCost":16, "CooldownTicks":1200, "Power":70, "Mask":2, "Replaces":"summoner_feather", "DelayTicks":48, "WindowTicks":24, "Width":80, "Depth":40, "ReturnCost":0},
+  "summoner_stone_gap": {"Name":"留隙", "Level":30, "Cost":24, "LightCost":10, "CooldownTicks":960, "Power":30, "Mask":4, "Replaces":"summoner_step_wall", "DelayTicks":48, "GapTicks":36, "Width":160, "Depth":64, "GapWidth":48, "GapDepth":24, "GuardCount":0}
+}

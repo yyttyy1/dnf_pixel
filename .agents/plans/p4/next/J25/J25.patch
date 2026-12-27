@@ -1,0 +1,620 @@
+diff --git a/Assets/Campaign/Runtime/Adventure/Campaign.cs b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -38,12 +38,12 @@
+             First.Completed || First.GateReached : Battle != null && route.Phase != ChapterPhase.Fighting && !Defeated && !Pending;
+         internal bool Running => InRoom && !Defeated && !Cleared && !Pending;
+         internal GameProfile P => Service.Profile;
+-        internal bool FirstChapterOnly => CharacterClassCatalog.FirstChapterOnly(P.classId);
+-        internal int RoomCount => FirstChapterOnly ? 4 : 16;
++        internal bool Summoner => P.classId == CharacterClassCatalog.Summoner;
++        internal int RoomCount => 16;
+         internal bool Ended => P.world.worldFlags.Contains(TrialGate.CompletionFlag);
+         internal Action<CombatEvent> Signal;
+         internal string LastSignal = "";
+-        internal string Objective => Options.Count > 0 ? Options[Selected].name : FirstChapterOnly ? "首章已完成  ·  召唤师测试席" : "暂无可用路线";
++        internal string Objective => Options.Count > 0 ? Options[Selected].name : "暂无可用路线";
+         internal readonly (SkillDefinition skill, int level)[] SkillChoices;
+         internal static readonly InputActionId[] Slots = {
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+@@ -81,15 +81,23 @@
+         BattleSimulation StartRegional(string id, string branch)
+         {
+             Battle = ChapterBattle.Start(Service, id, branch);
++            if (Battle == null) return null;
+             NewRound();
+             regionalBuild = Battle.Build;
+             regionalSkills = P.skillLoadout.Snapshot(regionalBuild);
+             return Battle;
+         }
+ 
+-        internal CombatCommand Command(int x, int y, Func<InputActionId, bool> pressed)
++        internal CombatCommand Command(int x, int y, Func<InputActionId, bool> pressed,
++            Func<InputActionId, bool> held = null, bool consumed = false, int? dx = null, int? dy = null)
+         {
+             if (Practice != null) return Practice.Command(pressed);
++            var input = LoadoutCommand(x, y, pressed);
++            return Summoner ? SummonControls.Read(x, y, pressed, held ?? (_ => false), consumed, dx, dy, input) : input;
++        }
++
++        CombatCommand LoadoutCommand(int x, int y, Func<InputActionId, bool> pressed)
++        {
+             if (InTrial) return new CombatCommand(x, y, pressed(InputActionId.BasicAttack),
+                 pressed(InputActionId.Chase), pressed(InputActionId.Break), pressed(InputActionId.Guard),
+                 pressed(InputActionId.Jump));
+@@ -143,7 +151,6 @@
+ 
+         internal bool StartSoloTrial()
+         {
+-            if (FirstChapterOnly) { Message = "召唤师测试席仅开放首章。"; return false; }
+             if (!Walking || !Trial.Enter((ulong)P.seed)) { Message = "山门未开放，请核对主线交付。"; return false; }
+             NewRound();
+             DrainTrial();
+@@ -368,7 +375,7 @@
+     {
+         internal TideDrill Practice { get; private set; }
+ 
+-        bool PracticeOpen(ChapterOptions options) => !InRoom && !Pending && !First.Active &&
++        bool PracticeOpen(ChapterOptions options) => !Summoner && !InRoom && !Pending && !First.Active &&
+             route.Phase == ChapterPhase.Town && P.level >= 28 && P.level <= 32 &&
+             options.Main.Any(s => s.NodeId == "C3-04" && s.Action == ChapterAction.Fight) &&
+             P.claimedRewards.Contains("c3_c03_clear") && P.claimedRewards.Contains("c3_q04_record") &&
+diff --git a/Assets/Campaign/Runtime/Adventure/CampaignControls.cs b/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
+--- a/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignControls.cs
+@@ -24,6 +24,7 @@
+             traverseX = traverseY = null;
+             keys.ClearUnconsumed();
+             game.Battle?.ClearPendingInput();
++            game.Trial.ClearPendingInput();
+         }
+ 
+         internal void SetPaused(bool value) { Paused = value; Flush(); }
+@@ -56,18 +57,19 @@
+             // Keep the direction of the first short tap separate from current walking axes.
+             if (ticks == 0)
+             {
+-                if (keys.IsPressed(Traverse) && !traverseX.HasValue && game.Battle != null && game.Practice == null)
++                if (keys.IsPressed(Traverse) && !traverseX.HasValue && game.Practice == null &&
++                    (game.Battle != null || game.InTrial && game.Summoner))
+                 {
+-                    traverseX = x == 0 && y == 0 && game.Battle.Summon == null ? game.Battle.Facing : x;
++                    traverseX = x == 0 && y == 0 && !game.Summoner ? game.Battle.Facing : x;
+                     traverseY = y;
+                 }
+                 return;
+             }
+             bool interact = keys.IsPressed(Interact);
+             bool rang = game.ClockFight && interact && game.First.UseBell();
+-            if (game.Battle?.Summon != null && game.Practice == null)
++            if (game.Summoner && game.Practice == null)
+             {
+-                var first = SummonControls.Read(x, y, keys.IsPressed, keys.IsHeld, rang, traverseX, traverseY);
++                var first = game.Command(x, y, keys.IsPressed, keys.IsHeld, rang, traverseX, traverseY);
+                 var repeat = new CombatCommand(x, y, held: first.Held);
+                 traverseX = traverseY = null;
+                 keys.ClearUnconsumed();
+diff --git a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -115,7 +115,7 @@
+             {
+                 string near = world.Near;
+                 Panel(18,16,650,68);
+-                Label(38,28,312,game.FirstChapterOnly ? "暮铃镇  /  召唤师测试席" : game.Ended ? "旅程已完成" : "暮铃镇   /   铃庭环街",title);
++                Label(38,28,312,game.Ended ? "旅程已完成" : game.Summoner ? "暮铃镇  /  召唤师" : "暮铃镇   /   铃庭环街",title);
+                 Label(366,29,292,$"Lv.{game.P.level}   金币 {game.P.gold}   {game.P.encounterCounter}/{game.RoomCount}",small);
+                 Panel(694,16,568,68);
+                 if(Button(704,25,87,world.Running ? "步行" : "跑步")) world.Running = !world.Running;
+@@ -152,12 +152,12 @@
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+             Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
+-            if (!game.FirstChapterOnly && tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
++            if (!game.Summoner && tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+             {
+                 bool routes = game.SiteRoutes;
+-                if (!game.FirstChapterOnly && routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
++                if (routes && Button(900,41,304,"山门  ·  查看条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
+                 Panel(48,126,751,474);
+                 Label(76,138,306,SiteName(game.ActiveSite),title);
+                 if (routes && game.TownPages > 1)
+@@ -176,8 +176,6 @@
+                         game.PickSiteRow(i); controls.Flush(); SyncPanel(); DrawStage(); return;
+                     }
+                 }
+-                if (routes && game.FirstChapterOnly && game.SiteCount == 0)
+-                    Label(76,241,694,"首章测试已完成。回到街上，打开冒险册中的角色名册可切换角色。",body,100);
+                 if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+                 Panel(841,126,386,474);
+                 if (game.RumorPanel > 1) DrawRumorPanel();
+diff --git a/Assets/Campaign/Runtime/Adventure/M4Game.cs b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -57,7 +57,7 @@
+                 InitPreferences();
+                 world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+                 canvas = new TownCanvas();
+-                if (!game.FirstChapterOnly) InitWardrobe();
++                if (!game.Summoner) InitWardrobe();
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+                 game.Signal += view.OnMonsterSignal;
+diff --git a/Assets/Campaign/Runtime/Adventure/SummonControls.cs b/Assets/Campaign/Runtime/Adventure/SummonControls.cs
+--- a/Assets/Campaign/Runtime/Adventure/SummonControls.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonControls.cs
+@@ -9,7 +9,8 @@
+     {
+         // Use rebound actions. A successful context interaction owns its entire key-down edge.
+         internal static CombatCommand Read(int x, int y, Func<InputActionId, bool> down,
+-            Func<InputActionId, bool> held, bool consumed, int? dx = null, int? dy = null)
++            Func<InputActionId, bool> held, bool consumed, int? dx = null, int? dy = null,
++            CombatCommand slots = default)
+         {
+             var mask = SummonHold.None;
+             if (held(BasicAttack)) mask |= SummonHold.Attack;
+@@ -17,7 +18,8 @@
+             if (held(Break)) mask |= SummonHold.Owl;
+             if (held(Guard)) mask |= SummonHold.Stone;
+             return new CombatCommand(x, y, down(BasicAttack), down(Chase), down(Break), down(Guard),
+-                down(Jump), updraft: down(Updraft), traverse: down(Traverse), traverseX: dx, traverseY: dy,
++                down(Jump), slots.EquippedSkillId, slots.SecondSkillId, slots.ThirdSkillId,
++                updraft: down(Updraft), traverse: down(Traverse), traverseX: dx, traverseY: dy,
+                 ward: !consumed && down(Interact), held: mask);
+         }
+     }
+diff --git a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -18,8 +18,8 @@
+             SceneManager.LoadScene(gameObject.scene.name);
+         }
+ 
+-        bool TestSeatLocked(AtlasPage page) => game.FirstChapterOnly &&
+-            (page == AtlasPage.Lobby || page == AtlasPage.EchoHunt || page == AtlasPage.Wardrobe || page == AtlasPage.Sword);
++        bool TestSeatLocked(AtlasPage page) => game.Summoner &&
++            (page == AtlasPage.Lobby || page == AtlasPage.Wardrobe || page == AtlasPage.Sword);
+ 
+         void SetAtlas(AtlasPage next)
+         {
+diff --git a/Assets/Campaign/Runtime/Combat/CourtEncounter.cs b/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
+--- a/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
++++ b/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
+@@ -198,9 +198,10 @@
+             if (!w.Upper && !w.Lower) CourtWall = null;
+         }
+ 
+-        private void CourtPlayerHit(CombatEnemy e, float raw, ref bool landed, ref bool interrupted, ref bool blocked)
+-        {
+-            bool smash = action == CombatAction.Break;
++        private void CourtPlayerHit(CombatEnemy e, float raw, ref bool landed, ref bool interrupted, ref bool blocked,
++            bool intercept = false, string detail = null)
++        {
++            bool smash = action == CombatAction.Break || intercept;
+             bool mirrorBlocks = CourtMirrorGuarded(e) && (X - e.X) * e.Facing >= 0;
+             if (mirrorBlocks || (smash && e == keeper && !e.IsInterruptible && !CourtCoreOpen))
+             {
+@@ -211,7 +212,7 @@
+             string attack = e.CurrentAttack?.id;
+             int phase = e.Phase;
+             float damage = Math.Min(e.Health, raw * (e == keeper && !CourtCoreOpen ? CasingMultiplier : 1));
+-            DamageEnemy(e, damage, smash ? "break" : null);
++            DamageEnemy(e, damage, detail ?? (smash ? "break" : null));
+             landed = true;
+             interrupted |= smash; // M1's break branch tests whether any target accepted a hit.
+             if (!e.IsAlive)
+@@ -352,7 +353,7 @@
+                 float dy = (Y - e.TargetY) * 2 / a.rangeDepth;
+                 if (dx >= 0 && dx * dx + dy * dy <= 1)
+                 {
+-                    bool countered = PerfectGuardActive && (e.X - X) * Facing >= -8 && hurtMs <= 0;
++                    bool countered = (PerfectGuardActive || PerfectWard) && (e.X - X) * Facing >= -8 && hurtMs <= 0;
+                     ReceiveEnemyHit(e, a);
+                     if (countered) courtCounter = "弹反断针";
+                 }
+diff --git a/Assets/Campaign/Runtime/Combat/MineEncounter.cs b/Assets/Campaign/Runtime/Combat/MineEncounter.cs
+--- a/Assets/Campaign/Runtime/Combat/MineEncounter.cs
++++ b/Assets/Campaign/Runtime/Combat/MineEncounter.cs
+@@ -103,12 +103,13 @@
+             (mineBoss.State == EnemyState.Approaching || (mineBoss.IsWarning && mineBoss.WarningProgress < 2f / 3f)) &&
+             Math.Abs(mineBoss.X - mineRear.X) <= 260 && Math.Abs(mineBoss.Y - mineRear.Y) <= 34;
+ 
+-        private bool MineBlocked(CombatEnemy e)
++        private bool MineBlocked(CombatEnemy e, bool intercept = false, bool preview = false)
+         {
+             if (!InMine) return false;
+             bool covered = e == mineRear && MineLinkActive;
+-            bool guarded = MineShieldFacingPlayer(e) && action != CombatAction.Break;
++            bool guarded = MineShieldFacingPlayer(e) && action != CombatAction.Break && !intercept;
+             if (!covered && !guarded) return false;
++            if (preview) return true;
+             Emit(CombatEventType.Blocked, covered ? mineBoss.InstanceId : e.InstanceId, e.InstanceId,
+                 0, e.X, e.Y, covered ? "mine.link" : "mine.guard");
+             return true;
+@@ -181,7 +182,9 @@
+                 else
+                 {
+                     bool facing = (e.X - X) * Facing >= -8;
+-                    MineVentResponse = !GuardActive ? MineResponse.Scalded : !facing ? MineResponse.BackTurned :
++                    MineVentResponse = Summon?.Phased == true ? MineResponse.Escaped :
++                        Summon?.Ward > 0 ? (facing && PerfectWard ? MineResponse.Parried : MineResponse.Blocked) :
++                        !GuardActive ? MineResponse.Scalded : !facing ? MineResponse.BackTurned :
+                         PerfectGuardActive ? MineResponse.Parried : MineResponse.Blocked;
+                     ReceiveEnemyHit(e, mineVent, facing);
+                 }
+diff --git a/Assets/Campaign/Runtime/Combat/SummonBattle.cs b/Assets/Campaign/Runtime/Combat/SummonBattle.cs
+--- a/Assets/Campaign/Runtime/Combat/SummonBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/SummonBattle.cs
+@@ -10,7 +10,7 @@
+         static readonly string[] familiarKeys = { "ember", "mist", "stone" };
+         static readonly int[] pactCosts = { 32, 28, 22 };
+ 
+-        // J23 opts in once after entering a test seat. A retry gets a new run and a fresh gear ledger.
++        // Attach once on admission. A retry gets a new run and a fresh gear ledger.
+         public void EnableSummoner(Func<long, Func<SummonEvent, bool, SummonBonus>> gearFactory = null)
+         {
+             if (Summon != null) return;
+@@ -119,13 +119,16 @@
+             return true;
+         }
+ 
++        bool PerfectWard => Summon != null && !Summon.Phased &&
++            Summon.Ward > SummonPact.WardTime - SummonPact.PerfectTime;
++
+         // Ward covers all directions. Only an early frontal catch is a precision block.
+         bool DefendSummon(CombatEnemy enemy, EnemyAttackDefinition attack, bool front)
+         {
+             var s = Summon;
+             if (s.Phased) return true;
+             if (s.Ward <= 0) { s.Blink = 0; s.CancelHolds(); return false; }
+-            bool perfect = front && s.Ward > SummonPact.WardTime - SummonPact.PerfectTime;
++            bool perfect = front && PerfectWard;
+             if (!s.WardConsumed)
+             {
+                 s.WardConsumed = true;
+@@ -171,15 +174,15 @@
+             s.Hand = s.Cast = 40;
+             Order("basic", "cast");
+             Emit(CombatEventType.Swing, "player");
++            // Only the player's own hand can dispel a reflection or strike the gate panels.
++            if (inCourt) StrikeCourtProps(X + 64 * Facing, 64);
+             float damage = 0;
+             foreach (var enemy in enemies)
+             {
+                 float dx = (enemy.X - X) * Facing;
+                 if (!enemy.IsAlive || dx < -enemy.Radius || dx > 128 + enemy.Radius ||
+-                    Math.Abs(enemy.Y - Y) > 32 || MineBlocked(enemy)) continue;
+-                float dealt = Math.Min(enemy.Health, 12 * Math.Max(0, AttackScale));
+-                DamageEnemy(enemy, dealt, "summon.hit.basic");
+-                damage += dealt;
++                    Math.Abs(enemy.Y - Y) > 32) continue;
++                damage += ApplySummonHit(enemy, 12 * AttackScale, "summon.hit.basic");
+             }
+             if (damage <= 0) return;
+             Mp = Math.Min(MaxMp, Mp + 8);
+@@ -188,13 +191,37 @@
+             Emit(CombatEventType.Hit, "player", null, damage, X, Y, "summon.hit.basic");
+         }
+ 
++        // Shared by direct hits, commanded pets and delayed skills. The battle owns the
++        // death receipt, while the caller emits the one actually landed attack signal.
++        float ApplySummonHit(CombatEnemy target, float power, string kind, bool intercept = false)
++        {
++            if (!target.IsAlive || power <= 0 || MineBlocked(target, intercept)) return 0;
++            if (inCourt)
++            {
++                bool landed = false, cut = false, blocked = false;
++                CourtPlayerHit(target, power, ref landed, ref cut, ref blocked, intercept, kind);
++                return landed ? target.Damage : 0;
++            }
++            string attack = intercept && target.IsInterruptible ? target.CurrentAttack.id : null;
++            float open = InMine ? target.Attacks[0].recoveryMs : RiftOpenMs(target, 900);
++            float damage = Math.Min(target.Health, power);
++            DamageEnemy(target, damage, kind);
++            if (target.IsAlive && (attack != null || intercept && MineShieldRaised(target)))
++            {
++                EnemyBrain.Interrupt(target, open);
++                Emit(CombatEventType.Interrupted, "player", target.InstanceId, 0, target.X, target.Y, attack);
++            }
++            return damage;
++        }
++
+         CombatEnemy SelectTarget(int i, bool rally)
+         {
+             float best = float.MaxValue;
+             CombatEnemy target = null;
+             foreach (var e in enemies)
+             {
+-                if (!e.IsAlive || MineBlocked(e)) continue;
++                if (!e.IsAlive || MineBlocked(e, i == 1 && !rally, preview: true)) continue;
++                if (inCourt && CourtMirrorGuarded(e) && (X - e.X) * e.Facing >= 0) continue;
+                 float x = (e.X - X) * Facing, y = Math.Abs(e.Y - Y);
+                 int reach = rally ? 620 : i == 0 ? 320 : i == 1 ? 700 : 150;
+                 if (x < -e.Radius || x > reach + e.Radius || y > (rally || i == 1 ? 88 : 48)) continue;
+@@ -212,18 +239,11 @@
+             bool rally = outcome == "rally";
+             var target = SelectTarget(i, rally);
+             if (target == null) { s.Notice("面向敌人，靠近后再发令"); return 0; }
+-            float damage = Math.Min(target.Health, power * Math.Max(0, AttackScale));
+-            if (damage <= 0) return 0;
+-            string attack = interrupt && target.IsInterruptible ? target.CurrentAttack.id : null;
+             string source = "pet." + familiarKeys[i] + "." + s.Instance[i];
+             string kind = "summon.hit." + familiarKeys[i];
+             // The owner gets the single EnemyDied receipt for bounty/settlement; Hit retains the pet identity.
+-            DamageEnemy(target, damage, kind);
+-            if (attack != null && target.IsAlive)
+-            {
+-                EnemyBrain.Interrupt(target, 900);
+-                Emit(CombatEventType.Interrupted, "player", target.InstanceId, 0, target.X, target.Y, attack);
+-            }
++            float damage = ApplySummonHit(target, power * AttackScale, kind, interrupt);
++            if (damage <= 0) return 0;
+             if (!rally)
+             {
+                 s.Attack[i] = 62;
+diff --git a/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs b/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
+--- a/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
+@@ -6,6 +6,9 @@
+ {
+     public sealed partial class M4Game
+     {
++        static bool ReadyToInterrupt(BattleSimulation b) => b.Mp >= 25 &&
++            (b.Summon == null ? b.BreakCooldownMs <= 0 : b.Summon.OwlCooldown == 0);
++
+         void ShowMineCart(BattleSimulation battle)
+         {
+             CombatEnemy rush = null;
+@@ -25,8 +28,8 @@
+             else if (battle.MineSlinger != null)
+                 move = guards == 0 ? "只剩运石手 · 贴近截断抛石" : "绕到盾后 · 先打 1 号运石手";
+             else if (focus != null) move = battle.MineShieldRaised(focus) ? "转火 1 号 · 趁它背对你出手" : "转火 1 号 · 收盾时可正面追击";
+-            else if (battle.BreakCooldownMs <= 0 && battle.Mp >= 25)
+-                move = $"正面举盾 · 贴近用 {Key(InputActionId.Break)} 破势，或绕背";
++            else if (ReadyToInterrupt(battle))
++                move = $"正面举盾 · 面向它用 {Tactics.Stop}，或绕背";
+             else move = "正面举盾 · 引它冲过头再回身追击";
+             // Leave both ends clear for the combo and guard notices in ReportHud.
+             Panel(198,149,884,64);
+@@ -118,14 +121,15 @@
+                     Arrows(Jade,0);
+                 }
+                 string move = exit == 0 ? "已在安全轨" : exit < 0 ? "上移避险" : "下移避险";
+-                string counter = battle.GuardCooldownMs > 0 ? "" : $" / {Key(InputActionId.Guard)} 迎面精挡";
++                bool ready = battle.Summon == null ? battle.GuardCooldownMs <= 0 : battle.Summon.WardCooldown == 0;
++                string counter = ready ? $" / 迎面 {Tactics.Counter}" : "";
+                 hint = $"{track}泄压 {(boss.IsWarning ? seconds : 0):0.0} 秒 · {move}   叉纹上 {Key(InputActionId.Jump)} 跳起{counter}可反震";
+                 progress = boss.IsWarning ? advance : 1;
+             }
+             else if (battle.MineExposed)
+             {
+                 string reward = battle.MineCounterExposure
+-                    ? (battle.MineVentResponse == MineResponse.Jumped ? "起跳反震" : "精挡反震") + " · 炉心熄火"
++                    ? (battle.MineVentResponse == MineResponse.Jumped ? "起跳反震" : game.Summoner ? "精拦反震" : "精挡反震") + " · 炉心熄火"
+                     : "铜栓崩断 · 护链已毁";
+                 hint = $"{reward}   趁机追击！余 {seconds:0.0} 秒";
+                 bar = Jade;
+@@ -133,20 +137,20 @@
+             }
+             else if (battle.MineHammerStopped)
+             {
+-                hint = boss.Phase == 2 ? "破势截锤 · 本轮不再泄压，贴身追击" :
+-                    battle.MinePinPresent ? "破势截锤 · 铜栓还在，下次引锤后侧移" : "破势截锤 · 贴身追击";
++                hint = "截锤成功 · " + (boss.Phase == 2 ? "本轮不再泄压，趁机追击" :
++                    battle.MinePinPresent ? "铜栓还在，下次引锤后侧移" : "趁机追击");
+                 bar = Jade;
+                 progress = 1-advance;
+             }
+             else if (battle.MineVentResponse != MineResponse.None && (battle.MineVenting || boss.State == EnemyState.Recovering))
+             {
+                 hint = track + "泄压 · " + (battle.MineVentResponse switch {
+-                    MineResponse.Escaped => "换轨避开 · 炉心仍在运转",
+-                    MineResponse.Blocked => "普通格挡 · 临近喷发再按回风守可反震",
++                    MineResponse.Escaped => "避开泄压 · 炉心仍在运转",
++                    MineResponse.Blocked => $"已挡住 · 临近喷发迎面 {Tactics.Counter} 可反震",
+                     MineResponse.BackTurned => "背对督工受击 · 转身迎锤再挡",
+                     MineResponse.Scalded => "被蒸汽灼伤 · 下次沿绿箭头换轨",
+                     MineResponse.Jumped => "跳过冲击 · 蒸汽倒灌",
+-                    _ => "迎面精挡 · 蒸汽倒灌"
++                    _ => game.Summoner ? "迎面精拦 · 蒸汽倒灌" : "迎面精挡 · 蒸汽倒灌"
+                 });
+                 bar = battle.MineVentResponse == MineResponse.BackTurned || battle.MineVentResponse == MineResponse.Scalded ? hot : Jade;
+             }
+@@ -166,8 +170,8 @@
+             }
+             else if (boss.Phase == 2)
+             {
+-                hint = boss.IsWarning && battle.BreakCooldownMs <= 0 && battle.Mp >= 25 && seconds > .35f
+-                    ? $"炉心过载 · 贴身 {Key(InputActionId.Break)} 破势截锤可阻止泄压"
++                hint = boss.IsWarning && ReadyToInterrupt(battle) && seconds > .35f
++                    ? $"炉心过载 · 用 {Tactics.Stop} 截锤可阻止泄压"
+                     : "炉心过载 · 让开锤圈，落锤后内外轨交替泄压";
+                 progress = boss.WarningProgress;
+             }
+diff --git a/Assets/Campaign/Runtime/Features/boss3/TideHud.cs b/Assets/Campaign/Runtime/Features/boss3/TideHud.cs
+--- a/Assets/Campaign/Runtime/Features/boss3/TideHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss3/TideHud.cs
+@@ -43,8 +43,8 @@
+                 {
+                     hint = battle.RiftStamp ? (good ? "已罩住司闸　·　等印变红再出圈" : "引潮印贴近司闸　·　锁定后出圈可反噬") :
+                         (good ? "闸线接通　·　站稳至锁定" : "绕到司闸背后金框内　·　锁定时引潮反噬");
+-                    if (!good && battle.BreakCooldownMs <= 0 && battle.Mp >= 25)
+-                        hint += "　/　近身 " + Key(InputActionId.Break) + " 破势";
++                    if (!good && ReadyToInterrupt(battle))
++                        hint += "　/　" + Tactics.Stop;
+                 }
+                 else if (battle.RiftStamp)
+                 {
+@@ -84,8 +84,8 @@
+             else if (battle.RiftBranch != null)
+                 hint = dry ? "已到" + shore + "干岸　·　汲能无效" + (warden ? "，留意突槌" : "") : "潮眼　·　退至" + shore + "绿带可避汲能";
+             else if (next != null || battle.ElapsedMs < 900)
+-                hint = battle.BreakCooldownMs > 0 || battle.Mp < 25 ? "破势未就绪　·　离开紫色水域避开汲能" :
+-                    "汲能不能格挡　·　靠近水桩，读条时按 " + Key(InputActionId.Break) + " 破势";
++                hint = !ReadyToInterrupt(battle) ? "打断未就绪　·　离开紫色水域避开汲能" :
++                    "汲能不能格挡　·　面向水桩，读条时用 " + Tactics.Stop;
+             else return;
+             TideBanner(hint, dry && next?.CurrentAttack.id != "rift_hammer", next == null ? 0 : 1 - next.WarningProgress);
+         }
+diff --git a/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs b/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
+--- a/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
+@@ -32,17 +32,17 @@
+             {
+                 string result = battle.CourtResult == CourtEchoResult.Struck ? "旧圈命中" :
+                     battle.CourtResult == CourtEchoResult.Guarded ? "挡住回刻" : "已避回刻";
+-                hint = result + "，核心仍锁　·　汲能离圈或 " + Key(InputActionId.Break) + " 破势截断";
++                hint = result + "，核心仍锁　·　汲能离圈或用 " + Tactics.Stop;
+                 if (!boss.IsWarning) { ShowCourtHint(hint); return; }
+             }
+             else if (boss.State == EnemyState.Staggered)
+                 hint = "晷轮倒转　·　下一招封墙，穿过缺口找青色表盘";
+             else if (!boss.IsWarning) return;
+             else if (boss.CurrentAttack.id == "court_arc")
+-                hint = "分昼弧　·　贴身绕背或 " + Key(InputActionId.Guard) + " 完美格挡可破防";
++                hint = "分昼弧　·　贴身绕背或迎面 " + Tactics.Counter + " 可破防";
+             else if (boss.CurrentAttack.id == "court_drain")
+-                hint = "漏刻汲能　·　离开落点，或用 " + Key(InputActionId.Break) + " 破势打断开核";
+-            else hint = "封时镜　·　亮口可穿，落墙后打碎屏障追击";
++                hint = "漏刻汲能　·　离开落点，或用 " + Tactics.Stop + " 开核";
++            else hint = "封时镜　·　穿亮口，落墙后用 " + Tactics.Strike + " 破墙";
+ 
+             ShowCourtHint(hint, good, remaining, fraction);
+         }
+@@ -67,11 +67,11 @@
+             {
+                 string gap = gate.GapTop - BattleSimulation.Back < 32 ? "上" : "下";
+                 if (!gate.Active)
+-                    ShowCourtHint("复写吏封路　·　" + Key(InputActionId.Break) + " 破势截笔，或等落墙再穿" + gap + "方亮口",
++                    ShowCourtHint("复写吏封路　·　" + Tactics.Stop + " 或等落墙穿" + gap + "方亮口",
+                         false, scribe.StateDurationMs - scribe.StateMs, 1 - scribe.StateProgress);
+                 else if (count > 0)
+                     ShowCourtHint("穿过" + gap + "方亮口　·　" + (count > 1 ? "双镜" : "月镜影") + "正面会短暂失守");
+-                else ShowCourtHint("复写吏　·　穿" + gap + "方亮口，或斩开镜墙");
++                else ShowCourtHint("复写吏　·　穿" + gap + "方亮口，或用 " + Tactics.Strike + " 破墙");
+             }
+             else if (scribe != null && scribe.State == EnemyState.Staggered)
+                 ShowCourtHint("落笔中断　·　趁现在先清复写吏", true, scribe.StateDurationMs - scribe.StateMs, 1 - scribe.StateProgress);
+diff --git a/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs b/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
+--- a/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RecoveryHud.cs
+@@ -50,7 +50,7 @@
+                             new GUIStyle(GUI.skin.textField) { font = font, fontSize = 22 });
+                         if (Button(365, 357, 310, "剑士", rosterClass == CharacterClassCatalog.Swordsman))
+                             rosterClass = CharacterClassCatalog.Swordsman;
+-                        if (Button(705, 357, 310, "召唤师 · 首章测试", rosterClass == CharacterClassCatalog.Summoner))
++                        if (Button(705, 357, 310, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
+                             rosterClass = CharacterClassCatalog.Summoner;
+                         if (Button(743, 445, 340, "确认留档并新建角色")) RecoveryRun(() => {
+                             string name = roster.CheckName(rosterDraft);
+diff --git a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -192,7 +192,7 @@
+                 Label(540, 153, 324, $"已完成战斗   {profile.encounterCounter}", rosterText);
+             }
+             Label(412, 212, 465, rosterArchive ? "恢复后会回到原有进度，角色名和物品保留。" : active ?
+-                game.FirstChapterOnly ? "召唤师首章测试席正在出战。可改名或切换角色。" :
++                game.Summoner ? "召唤师单人测试席正在出战。可改名或切换角色。" :
+                 "正在出战。可改名，装束请到衣橱更换。" : "切换角色会重新进入暮铃镇。", rosterHint, 60);
+             if (rosterArchive)
+             {
+@@ -233,7 +233,7 @@
+                 Label(412, 24, 455, "新旅程   /   " + CharacterClassCatalog.Name(rosterClass) + " Lv.1", rosterHeading);
+                 Label(412, 87, 455, rosterDraft, rosterText);
+                 Label(412, 142, 455, rosterClass == CharacterClassCatalog.Summoner ?
+-                    "首章测试席：指挥三位伙伴作战，用护阵和瞬移脱险。只开放暮铃山道的三条路线和救援，确认后切换角色。" :
++                    "单人测试席：四章中指挥三位伙伴作战，用护阵和瞬移脱险。机关要亲自操作。确认后切换角色。" :
+                     "从暮铃镇南门开始，使用普攻、追斩、破势和回风守。确认后自动切换到新角色。", rosterText, 120);
+                 if (RosterButton(412, 324, 216, "确认创建"))
+                 {
+@@ -257,7 +257,7 @@
+             {
+                 if (RosterButton(412, 257, 216, "剑士 · 近战", rosterClass == CharacterClassCatalog.Swordsman))
+                     rosterClass = CharacterClassCatalog.Swordsman;
+-                if (RosterButton(646, 257, 216, "召唤师 · 首章测试", rosterClass == CharacterClassCatalog.Summoner))
++                if (RosterButton(646, 257, 216, "召唤师 · 单人测试", rosterClass == CharacterClassCatalog.Summoner))
+                     rosterClass = CharacterClassCatalog.Summoner;
+             }
+             if (RosterButton(412, 324, 216, create ? "下一步" : "保存名字"))
+diff --git a/Assets/Campaign/Runtime/Progression/AdventureSession.cs b/Assets/Campaign/Runtime/Progression/AdventureSession.cs
+--- a/Assets/Campaign/Runtime/Progression/AdventureSession.cs
++++ b/Assets/Campaign/Runtime/Progression/AdventureSession.cs
+@@ -236,6 +236,7 @@
+                 if (RewardBlocked) { message = "请先重试结算"; return false; }
+                 message = "已返回暮铃镇，已提交的进度保留";
+                 Battle?.ClearPendingInput();
++                Battle?.DismissSummons();
+                 Battle = null;
+                 combatEvents.Clear();
+                 BellAvailable = false;
+diff --git a/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs b/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
+--- a/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
++++ b/Assets/Campaign/Runtime/Progression/CharacterClassCatalog.cs
+@@ -5,16 +5,14 @@
+     public static class CharacterClassCatalog
+     {
+         public const string Swordsman = "swordsman", Summoner = "summoner";
+-        // Shared by admission and the regional quest graph, including cached town actions.
+-        internal static bool FirstChapterOnly(string classId) => classId == Summoner;
+-        internal const string ChapterLimit = "召唤师测试席已完成首章。可在南门补打、回访旧塔，或在名册切换角色。";
++        internal static bool JourneyClass(string classId) => classId == Swordsman || classId == Summoner;
+ 
+         static readonly (string sword, string staff)[] Pairs = {
+             ("worn_sword", "worn_staff"), ("watchman_blade", "watchman_staff"),
+             ("tempered_blade", "tempered_staff"), ("gatebreaker_edge", "gatebreaker_staff")
+         };
+ 
+-        public static string Require(string classId) => classId == Swordsman || classId == Summoner
++        public static string Require(string classId) => JourneyClass(classId)
+             ? classId : throw new ArgumentException("未知职业：" + classId);
+         public static string Name(string classId) => Require(classId) == Summoner ? "召唤师" : "剑士";
+         public static string WeaponItemId(string classId) => ForClass(classId, "worn_sword");
+diff --git a/Assets/Campaign/Runtime/World/ChapterBattle.cs b/Assets/Campaign/Runtime/World/ChapterBattle.cs
+--- a/Assets/Campaign/Runtime/World/ChapterBattle.cs
++++ b/Assets/Campaign/Runtime/World/ChapterBattle.cs
+@@ -8,11 +8,16 @@
+     {
+         public static BattleSimulation Start(ProgressionService service, string nodeId, string branchId)
+         {
+-            if (CharacterClassCatalog.FirstChapterOnly(service.Profile.classId)) return null;
++            string profession = service.Profile.classId;
++            if (!CharacterClassCatalog.JourneyClass(profession)) return null;
+             var build = service.CreateBuild();
++            bool summoner = profession == CharacterClassCatalog.Summoner;
++            if (summoner && !build.HasUnlockedSkill("summoner_basic")) return null;
+             var slots = service.Profile.skillLoadout.Snapshot(build);
+             var room = new BattleSimulation(service.Catalog.Config, true, build, slots);
+             room.StartEncounter(nodeId, branchId);
++            if (!room.RoomActive || room.EncounterId != nodeId || room.EncounterBranch != (branchId ?? "")) return null;
++            if (summoner) SummonGear.Attach(room);
+             return room;
+         }
+     }
+diff --git a/Assets/Campaign/Runtime/World/ChapterGraph.cs b/Assets/Campaign/Runtime/World/ChapterGraph.cs
+--- a/Assets/Campaign/Runtime/World/ChapterGraph.cs
++++ b/Assets/Campaign/Runtime/World/ChapterGraph.cs
+@@ -136,8 +136,7 @@
+             bool Flag(string id) => p.world.worldFlags.Contains(id);
+             if (!Flag("clear:C1-04") || !Has(bossReward) || !Has(closeReward))
+                 return options.Lock("请先打败守门人并交付首章任务");
+-            if (CharacterClassCatalog.FirstChapterOnly(p.classId))
+-                return options.Lock(CharacterClassCatalog.ChapterLimit);
++            if (!CharacterClassCatalog.JourneyClass(p.classId)) return options.Lock("当前角色无法出战");
+ 
+             string cursor = entry, branch = "";
+             var seen = new HashSet<string>();
+diff --git a/Assets/Campaign/Runtime/World/ChapterRoute.cs b/Assets/Campaign/Runtime/World/ChapterRoute.cs
+--- a/Assets/Campaign/Runtime/World/ChapterRoute.cs
++++ b/Assets/Campaign/Runtime/World/ChapterRoute.cs
+@@ -88,6 +88,8 @@
+ 
+         public void ReturnToTown()
+         {
++            battle?.ClearPendingInput();
++            battle?.DismissSummons();
+             battle = null;
+             Current = null;
+             Phase = returnTo = ChapterPhase.Town;

@@ -1,0 +1,438 @@
+diff --git a/Assets/Campaign/Runtime/Adventure/M4Game.cs b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -135,6 +135,7 @@
+             FocusPreferences(focused);
+             if (focused) return;
+             game?.Battle?.SuspendSummons();
++            game?.Trial.SuspendSummons();
+             world.Freeze();
+             if (game.Running && !controls.Paused) { controls.SetPaused(true); EnterPause(); }
+         }
+diff --git a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCueHud.cs
+@@ -45,6 +45,7 @@
+             TrialLine(cx-24,cy+3,48,4,accent);
+             if (cue.PulseSoon) TrialLine(415,69,358,5,accent);
+ 
++            if (t.Caster != null) { TrialSummonBar(t.Caster); return; }
+             Panel(22,630,1236,72);
+             Label(45,646,188,Key(BasicAttack)+" 普攻");
+             Label(243,646,188,Key(Chase)+" 追斩");
+@@ -52,6 +53,31 @@
+             Label(639,646,202,Key(Guard)+" 回风守");
+             Label(851,646,188,Key(Jump)+" 跳跃");
+             Label(1049,646,188,Key(Pause)+" 暂停");
++        }
++
++        // The summit owns its simulation. Regional battle slots are deliberately unavailable here.
++        void TrialSummonBar(BattleSimulation caster)
++        {
++            var s = caster.Summon;
++            string Cool(int ticks) => ticks > 0 ? $" {ticks/120f:0.0}秒" : "";
++            string Pet(int i, int cd, string summon, string command, int renew)
++            {
++                if (!s.IsActive(i)) return i == 1 && cd > 0 ? "截令冷却" + Cool(cd) : summon;
++                string status = cd > 0 ? "冷却" + Cool(cd) : command;
++                if (s.Life(i) <= SummonPact.Renewal) status += $" · 续{renew}蓝";
++                return Cool(s.Life(i)) + " · " + status;
++            }
++            Panel(22,620,1236,94);
++            Label(42,622,390,Key(Chase)+" 火狐  "+Pet(0,s.FoxCooldown,"召唤32蓝","追令20蓝",32),small,29);
++            Label(439,622,395,Key(Break)+" 铃鸮  "+Pet(1,s.OwlCooldown,"召唤并截令25蓝","截令25蓝",28),small,29);
++            Label(840,622,390,Key(Guard)+" 矿甲犰  "+Pet(2,s.StoneCooldown,"召唤22蓝","冲撞",22),small,29);
++            bool rally = s.Bond == 100 && s.Active > 0;
++            string attack = rally ? "点按手击 · 长按0.3秒合击" : "手击回蓝";
++            Label(42,651,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,29);
++            Label(535,651,303,Key(Interact)+(s.Ward > 0 ? " 护阵中" : " 护阵"+Cool(s.WardCooldown)),small,29);
++            Label(840,651,390,s.Hint ?? "剩余3秒内长按契约键续约",small,29);
++            Label(42,680,795,$"{Key(Jump)} 跳跃    {Key(Updraft)} 借风{Cool(caster.WindCooldown)}    {Key(Traverse)} 瞬移{Cool(s.BlinkCooldown)}",small,29);
++            Label(840,680,390,Key(Pause)+" 暂停",small,29);
+         }
+ 
+         void TrialFailureMenu()
+diff --git a/Assets/Campaign/Runtime/Adventure/TrialCues.cs b/Assets/Campaign/Runtime/Adventure/TrialCues.cs
+--- a/Assets/Campaign/Runtime/Adventure/TrialCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/TrialCues.cs
+@@ -28,6 +28,7 @@
+             TargetX = t.TargetX;
+             TargetY = t.TargetY;
+             string key(InputActionId action) => keys.KeyLabel(action);
++            var pact = t.Caster?.Summon;
+             string side = TargetX > t.X ? "右侧" : TargetX < t.X ? "左侧" : "身边";
+             // TrialRoom.Hit and TrialPlayer.Pulse use the same inclusive 32-unit depth band.
+             float dy = TargetY - t.Y;
+@@ -44,24 +45,45 @@
+                     bool incoming = t.State == TrialState.Fighting && pulse > 0 && pulse <= t.TicksLeft;
+                     PulseSoon = incoming && pulse * CombatFrameClock.TickMs <= 500f;
+                     Objective = t.Failure != null ? "未能打断倒流" : incoming ? "脉冲倒计时  " + Seconds(pulse) : "脉冲已结束";
+-                    float mp = config.Skill("swordsman_break").mp;
+-                    Hint = t.Mp < mp ? $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面格挡，攒到 {mp:0} 蓝" :
+-                        $"{key(Break)} 破势命中打断倒流";
++                    if (pact != null)
++                    {
++                        float cost = t.Caster.TrialInterceptCost;
++                        Hint = pact.OwlCooldown > 0 ? $"截令冷却 {Seconds(pact.OwlCooldown)}，先躲脉冲" :
++                            t.Mp < cost ? $"{key(BasicAttack)} 手击或 {key(Interact)} 护阵，攒到 {cost:0} 蓝" :
++                            $"回中线，面向目标按 {key(Break)} 截令打断倒流";
++                        Advice = $"倒流前留好截令。{key(BasicAttack)} 手击或 {key(Interact)} 护阵回蓝，够 {cost:0} 蓝按 {key(Break)}。";
++                    }
++                    else
++                    {
++                        float mp = config.Skill("swordsman_break").mp;
++                        Hint = t.Mp < mp ? $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面格挡，攒到 {mp:0} 蓝" :
++                            $"{key(Break)} 破势命中打断倒流";
++                        Advice = $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面挡回蓝，再按 {key(Break)} 破势。";
++                    }
+                     if (PulseSoon && Math.Abs(dy) > 32)
+                     {
+                         Direction = "已在脉冲线外";
+                         Hint = "等脉冲过后再回中线";
+                     }
+-                    Advice = $"{key(BasicAttack)} 普攻或 {key(Guard)} 正面挡回蓝，再按 {key(Break)} 破势。";
+                     break;
+                 case Mechanic.Core:
+                     Objective = $"核心剩余  {t.BossHp:0.#}";
+-                    Hint = "贴近核心，持续攻击";
+-                    Advice = "回到中线，贴近核心，开窗后持续攻击。";
++                    Hint = pact == null ? "贴近核心，持续攻击" : pact.Bond == 100 && pact.Active > 0 ?
++                        $"面向核心，长按 {key(BasicAttack)} 0.3 秒合击" : $"对准中线，{key(BasicAttack)} 手击或发令攻核";
++                    Advice = pact == null ? "回到中线，贴近核心，开窗后持续攻击。" :
++                        $"对准中线手击或发令。伙伴在场且共鸣满时，长按 {key(BasicAttack)} 合击。";
+                     break;
+                 default:
+                     bool fold = cue.Kind == Mechanic.Fold;
+                     Objective = "印记  " + t.Marks + " / 2" + (fold ? t.Marks == 0 ? "  ·  第一镜" : "  ·  第二镜" : "");
++                    if (pact != null)
++                    {
++                        Hint = fold && t.Marks == 1 ? $"追向第二镜，点按 {key(BasicAttack)} 手击" :
++                            $"本人对线，点按 {key(BasicAttack)} 手击留印";
++                        Advice = fold ? "本人换到镜面所在的线，第一镜命中后，跟到第二镜再手击。" :
++                            $"开窗后靠近目标，点按 {key(BasicAttack)} 手击两次。伙伴攻击不留印。";
++                        break;
++                    }
+                     if (t.Marks == 0)
+                         Hint = fold ? $"{key(BasicAttack)} 普攻第一镜，命中后目标换位" :
+                             $"{key(BasicAttack)} 普攻两次，或普攻命中接 {key(Chase)} 追斩";
+diff --git a/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs b/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
+--- a/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
++++ b/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
+@@ -12,6 +12,7 @@
+         readonly Sprite[] finalPoses = new Sprite[64];
+         Texture2D finalAtlas;
+         BattleHeroArt finalSwordsman;
++        SummonArt finalCaster;
+         float finaleTime = -1;
+         bool finaleReady;
+ 
+@@ -48,8 +49,9 @@
+             finalHeroShade.transform.localScale = new Vector3(.53f,.62f,1);
+             finalMark = Layer(trial, finalRing, 2);
+             finalBand = Layer(trial, finalWhite, -5);
+-            finalSwordsman = new BattleHeroArt();
+-            if (finalSwordsman.Available)
++            if (game.Trial.Caster != null) finalCaster = new SummonArt(trial.transform);
++            else finalSwordsman = new BattleHeroArt();
++            if (finalCaster != null || finalSwordsman.Available)
+             {
+                 var idle = hero.GetComponent<HeroIdle>();
+                 if (idle) idle.enabled = false;
+@@ -98,7 +100,9 @@
+                 finalBand.transform.localScale = new Vector3(BattleSimulation.Width/finalWhite.rect.width,64/finalWhite.rect.height,1);
+                 finalBand.color = phase.Impact ? new Color(1,.61f,.25f,.5f) : new Color(1,.23f,.18f,.16f+phase.Charge*.17f);
+             }
+-            if (finalHero && finalSwordsman.Available)
++            if (finalHero && finalCaster != null)
++                finalCaster.Draw(t.Caster, hero, finalHero, finalHeroShade);
++            else if (finalHero && finalSwordsman != null && finalSwordsman.Available)
+             {
+                 float jump = Mathf.Sin(Mathf.PI*t.VisualJump/BattleSimulation.JumpDurationMs)*BattleSimulation.JumpPeakPixels;
+                 hero.localPosition = CombatSliceView.Position(t.X,t.Y-jump);
+@@ -111,6 +115,7 @@
+         void DisposeFinale()
+         {
+             finalSwordsman?.Dispose();
++            finalCaster?.Dispose();
+             foreach (var pose in finalPoses) if (pose) Destroy(pose);
+             if (finalDusk) Destroy(finalDusk);
+             if (finalDawn) Destroy(finalDawn);
+diff --git a/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs b/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
+--- a/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
++++ b/Assets/Campaign/Runtime/Features/finale/HomecomingHud.cs
+@@ -58,6 +58,13 @@
+                 Label(204,y+32,581,row.direction,small,31);
+             }
+             TrialLine(110,424,650,1,Gold);
++            if (game.P.classId == CharacterClassCatalog.Summoner)
++            {
++                Label(110,437,680,"手击留印，截令破倒流。双镜本人换线，合击攻核。",body);
++                Label(110,480,680,"手击、三契、护阵、跳跃、借风与瞬移可用。伙伴不能代站。",small);
++                Label(110,516,680,"额外技能槽停用。倒流前留好铃鸮截令，打断需 25 蓝。",small);
++                return;
++            }
+             Label(110,437,680,"起拍、错拍先留印。破势截倒流，折线与返照要换位。",body);
+             Label(110,480,680,"留痕时攻核心。只可用普攻、追斩、破势、回风守与跳跃。",small);
+             Label(110,516,680,"额外技能槽在试炼中停用，回镇后保留原装配。",small);
+diff --git a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/SoloTrial.cs
+@@ -32,6 +32,8 @@
+         readonly CombatConfig config;
+         CombatBuild build;
+         TrialPlayer player;
++        bool summoner;
++        internal BattleSimulation Caster { get; private set; }
+         int laneSign;
+         readonly Queue<string> events = new Queue<string>();
+         readonly HashSet<string> skills = new HashSet<string>();
+@@ -44,16 +46,16 @@
+         public int LocalTick { get; private set; }
+         public int Marks { get; private set; }
+         public float BossHp { get; private set; }
+-        public float Hp => player?.Hp ?? 0;
+-        public float Mp => player?.Mp ?? 0;
+-        public float X => player?.X ?? 0;
+-        public float Y => player?.Y ?? 0;
+-        internal int Facing => player?.Facing ?? 1;
++        public float Hp => player?.Hp ?? Caster?.Hp ?? 0;
++        public float Mp => player?.Mp ?? Caster?.Mp ?? 0;
++        public float X => player?.X ?? Caster?.X ?? 0;
++        public float Y => player?.Y ?? Caster?.Y ?? 0;
++        internal int Facing => player?.Facing ?? Caster?.Facing ?? 1;
+         internal float VisualJump => player?.VisualJump ?? 0;
+         internal float VisualHurt => player?.VisualHurt ?? 0;
+         internal string VisualSegment => player?.VisualSegment;
+         internal float VisualProgress => player?.VisualProgress ?? 0;
+-        public CombatAction Action => player?.Action ?? CombatAction.None;
++        public CombatAction Action => player?.Action ?? Caster?.TrialAction ?? CombatAction.None;
+         public CombatBuild Build => build?.Clone();
+         public bool HasSkill(string id) => skills.Contains(id);
+         public bool HasSet(string id) => sets.Contains(id);
+@@ -94,10 +96,14 @@
+         public bool Enter(string node, GameProfile profile, ISet<string> actualClears,
+             CombatBuild equipped, IEnumerable<string> qualifiedSets, ulong seed)
+         {
+-            if (State != TrialState.Town || node != rules.Node || profile.classId != "swordsman" ||
++            bool mage = profile.classId == CharacterClassCatalog.Summoner;
++            if (State != TrialState.Town || node != rules.Node || (!mage && profile.classId != CharacterClassCatalog.Swordsman) ||
+                 profile.level != rules.RequiredLevel || !actualClears.Contains(rules.Clear) ||
+                 !profile.claimedRewards.Contains(rules.ClearReward) || !profile.claimedRewards.Contains(rules.CloseReward))
+                 return false;
++            if (mage && (!equipped.HasUnlockedSkill("summoner_basic") || !equipped.HasUnlockedSkill("summoner_mist") ||
++                rules.MaxMp < config.Skill("summoner_mist").mp)) return false;
++            summoner = mage;
+             build = equipped.Clone();
+             build.maxHp = rules.MaxHp;
+             build.maxMp = rules.MaxMp;
+@@ -112,7 +118,13 @@
+ 
+         void Start()
+         {
+-            player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY);
++            if (summoner)
++            {
++                Caster = new BattleSimulation(config, false, build);
++                SummonGear.Attach(Caster);
++                Caster.StartTrialCaster(rules);
++            }
++            else player = new TrialPlayer(config, build, skills, rules.SpawnX, rules.CenterY);
+             State = TrialState.Fighting;
+             Failure = null;
+             Step = LocalTick = Elapsed = Marks = 0;
+@@ -131,6 +143,9 @@
+         public void Leave()
+         {
+             State = TrialState.Town;
++            Caster?.EndTrialCaster();
++            Caster = null;
++            summoner = false;
+             player = null;
+             build = null;
+             skills.Clear();
+@@ -146,6 +161,7 @@
+         void Fail(string reason)
+         {
+             State = TrialState.Failed;
++            Caster?.EndTrialCaster();
+             Failure = reason;
+             Emit("Failed:" + reason);
+         }
+@@ -157,18 +173,28 @@
+             LocalTick++;
+             if (LocalTick == Current.OpenTick) Emit("Open:" + Name);
+             int before = Step;
+-            player.Tick(input, Hit);
++            if (Caster == null) player.Tick(input, Hit);
++            else
++            {
++                float damage = Caster.TickTrialCaster(input, Phase, TargetX, TargetY, OpensIn == 0, BossHp);
++                if (damage > 0) Resolve(damage);
++            }
+             // Resolve the last legal hit before pulses and expiry; never advance a new phase twice.
+             if (State != TrialState.Fighting) return;
+             if (Step != before)
+             {
+-                if (Phase == Mechanic.Drain) player.Drain();
++                if (Phase == Mechanic.Drain)
++                {
++                    if (Caster == null) player.Drain();
++                    else Caster.DrainTrialCaster();
++                }
+                 Emit("Cue:" + Name);
+                 return;
+             }
+             if (Current.PulseEvery > 0 && LocalTick % Current.PulseEvery == 0)
+             {
+-                Emit(player.Pulse(TargetX, TargetY, rules.PulseDamage));
++                Emit(Caster == null ? player.Pulse(TargetX, TargetY, rules.PulseDamage) :
++                    Caster.TrialPulse(TargetX, TargetY));
+                 if (Hp <= 0) { Fail("Defeated"); return; }
+             }
+             if (TicksLeft == 0) Fail("Expired:" + Phase);
+@@ -179,10 +205,15 @@
+             if (LocalTick < Current.OpenTick || Math.Abs(Y - TargetY) > 32 ||
+                 Math.Abs(X + player.Facing * hit.offset[0] - TargetX) > hit.size[0] * .5f + rules.TargetRadius)
+                 return false;
++            return Resolve(damage);
++        }
++
++        bool Resolve(float damage)
++        {
+             if (Phase == Mechanic.Core)
+             {
+                 BossHp = Math.Max(0, BossHp - damage);
+-                if (BossHp == 0) { State = TrialState.Cleared; Emit("Victory:" + rules.Node); }
++                if (BossHp == 0) { State = TrialState.Cleared; Caster?.EndTrialCaster(); Emit("Victory:" + rules.Node); }
+                 return true;
+             }
+             if (Phase == Mechanic.Drain)
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+@@ -0,0 +1,87 @@
++using System;
++using M4.SoloTrial;
++
++namespace DnfPixel.Combat
++{
++    // This simulation belongs only to TrialRoom. The usual pact, equipment ledger, movement and
++    // target selection run once per tick. No chapter settlement or AI is attached to this target.
++    public sealed partial class BattleSimulation
++    {
++        internal CombatAction TrialAction { get; private set; }
++        internal float TrialInterceptCost => config.Skill("summoner_mist").mp;
++
++        internal void StartTrialCaster(TrialRules rules)
++        {
++            X = rules.SpawnX;
++            Y = rules.CenterY;
++            var target = new EnemyDefinition { id = rules.Node, kind = "trial", radius = rules.TargetRadius,
++                maxHp = rules.BossHp };
++            var pulse = new EnemyAttackDefinition { id = "trial_pulse", damage = rules.PulseDamage, interruptible = true };
++            enemies = new[] { new CombatEnemy(target, new[] { pulse }, rules.Node, X, Y) };
++        }
++
++        internal void DrainTrialCaster() => Mp = 0;
++
++        internal void EndTrialCaster()
++        {
++            DismissSummons();
++            enemies = Array.Empty<CombatEnemy>();
++            events.Clear();
++            TrialAction = CombatAction.None;
++        }
++
++        internal float TickTrialCaster(CombatCommand input, Mechanic phase, int x, int y, bool open, float hp)
++        {
++            var target = enemies[0];
++            // Keep movement, summons and misses live while the conductor is closed. The owner's
++            // depth at command time gates every hit, even the owl's otherwise wider reach.
++            bool aligned = open && Math.Abs(Y - y) <= 32;
++            target.X = x;
++            target.Y = aligned ? y : -Height;
++            target.State = phase == Mechanic.Drain ? EnemyState.Warning : EnemyState.Approaching;
++            target.CurrentAttack = target.IsWarning ? target.Attacks[0] : null;
++            // Outside the core this is a nonlethal conductor; only an actual interrupt carries
++            // damage forward. It must survive a same-tick rally plus the owner's intercept.
++            target.Health = phase == Mechanic.Core ? hp : float.MaxValue;
++            TrialAction = CombatAction.None;
++            Tick(new CombatCommand(input.Horizontal, input.Depth, input.BasicAttack, input.Chase,
++                input.Break, input.Guard, input.Jump, updraft: input.Updraft, traverse: input.Traverse,
++                traverseX: input.TraverseX, traverseY: input.TraverseY, ward: input.Ward, held: input.Held));
++
++            float hit = 0;
++            while (TryDrainEvent(out var e))
++            {
++                if (e.Type == CombatEventType.Interrupted && e.SourceId == "player" &&
++                    e.TargetId == target.InstanceId && e.Detail == target.Attacks[0].id)
++                    TrialAction = CombatAction.Break;
++                if (e.Type != CombatEventType.Hit) continue;
++                if (e.SourceId == "player" && e.Detail == "summon.hit.basic")
++                {
++                    TrialAction = CombatAction.BasicAttack;
++                    hit = e.Damage;
++                }
++                else if (TrialAction == CombatAction.Break && e.Detail == "summon.hit.mist") hit = e.Damage;
++            }
++            // Count health loss once. A combo receipt describes its pet hits, not another strike.
++            return phase == Mechanic.Core ? hp - target.Health : hit;
++        }
++
++        internal string TrialPulse(int x, int y)
++        {
++            if (Math.Abs(Y - y) > 32 || Summon.Phased) return "Evade";
++            var target = enemies[0];
++            target.X = x;
++            target.Y = y;
++            float anchor = X;
++            ReceiveEnemyHit(target, target.Attacks[0]);
++            X = anchor; // Trial pulses have no knockback for either profession.
++            string result = "Hurt";
++            while (TryDrainEvent(out var e))
++            {
++                if (e.Type == CombatEventType.PerfectBlocked) result = "PerfectBlock";
++                if (e.Type == CombatEventType.Blocked) result = "Block";
++            }
++            return result;
++        }
++    }
++}
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs.meta b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs.meta
+new file mode 100644
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 95f757ed4bfb49debc28282f7d00885f
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialGate.cs
+@@ -35,6 +35,12 @@
+         public float Mp => Active ? room.Mp : 0;
+         public float BossHp => Active ? room.BossHp : 0;
+         public CombatAction Action => Active ? room.Action : CombatAction.None;
++        internal BattleSimulation Caster => Active ? room.Caster : null;
++        internal void ClearPendingInput() => Caster?.Summon.CancelHolds();
++        internal void SuspendSummons()
++        {
++            if (State == TrialState.Fighting) Caster?.SuspendSummons();
++        }
+         public CombatBuild Build => Active ? room.Build : null;
+         public string PresetId => Active ? entry.activePresetId : null;
+         public string[] EquippedSkills => Active ? (string[])skills.Clone() : Array.Empty<string>();
+@@ -103,10 +109,9 @@
+         public void Tick(CombatCommand input)
+         {
+             if (!Active) return;
+-            // TrialPlayer defines only the original four actions and jump. Suppress all extra IDs,
+-            // including forged ones, even if a later player adapter starts consuming them.
+-            room.Tick(new CombatCommand(input.Horizontal, input.Depth, input.BasicAttack,
+-                input.Chase, input.Break, input.Guard, input.Jump));
++            // Both adapters discard extra slots. Keep the summoner's press/hold and traversal edges.
++            room.Tick(Caster != null ? input : new CombatCommand(input.Horizontal, input.Depth,
++                input.BasicAttack, input.Chase, input.Break, input.Guard, input.Jump));
+         }
+ 
+         public bool Retry() => Active && room.Retry();

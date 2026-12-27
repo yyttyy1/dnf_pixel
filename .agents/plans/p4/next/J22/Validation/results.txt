@@ -1,0 +1,10 @@
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+PASS J22 lobby recovery: validation, duplicate names, full room refusal, ready cancel, host close and retry
+PASS real loopback: validation, duplicate names, readiness, authority, five rounds, bidirectional frames, both returns, disconnect and rejoin
+PASS socket boss defeat: 2 paired shields, 422 + 438 dmg, 1865 ticks
+PASS rematch, full HP reset, guest back to lobby
+PASS atlas shortcuts/rebind, editor cancellation, IME, Tab/Shift+Tab, invalid port
+PASS host keyboard/mouse, identical names, ready/cancel, focus, two starts and layered exit
+PASS guest keyboard/mouse, authority, return, disconnect/rejoin, host close, tab cleanup

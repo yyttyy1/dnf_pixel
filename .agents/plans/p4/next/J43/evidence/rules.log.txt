@@ -1,0 +1,14 @@
+PASS eligibility, real J15 signpost, collision, hold, cancellation, arrival, rollback, rescue, reload
+PASS four echo doors, defeat, retry, write lock, receipt, repeat, exits, pin
+PASS trial withdrawal, 6 phases, locked first ending, reread, repeat, exits, no duplicate award
+PASS 12 sites + south_ring, full guide walks, forge/rail_copper, broken/bridge/clock, lock and exclusive repair, west return to workshop
+PASS street F2/F3, Esc draft, rebind fallback F6/F7, held and focus fences, prompt/quay blocked, return restored
+PASS 6 NPCs x 24 frames: UV, feet, draw order, names, portrait fallback (missing and wrong size), hit rectangles
+PASS actual PrepareQuay/PrepareTown with late missing texture, title retry, atomic swaps, optional decor/light/sign, P01/P02 draw counts
+PASS eligible v5 level 90 -> v6 level 50 + archived bytes, both slot projections, locked selection, staff page filtering
+PASS all 5 doors x 2: walk, explicit prompt, retreat, same door x/y/heading and no reward
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS: 24 branch combinations; actual repair, material count, reload and read-only projection
+PASS: repaired clock precedes C1 knot; 4 unclaimed closes, ambiguous branch suppressed
+PASS: locked write + successful retry; 4 delayed addenda; J09 old-site visibility; 3 endings, slot isolation
+J43 PASS assertions=800

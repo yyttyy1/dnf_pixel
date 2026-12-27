@@ -1,0 +1,25 @@
+snapshot files=2562 manifest=462df2329b77c37a0399d36f0b3e63b968500477cf527cc44206b5f08af4e2c8
+project files=1747 sha256=bff300d47ef016f69b0e80252dc9bad7b537302be0ef4fca7e613e54fa9f08cb
+PASS legacy export byte-for-byte
+PASS copy-only fields: 12
+PASS stale json rejected before regeneration
+PASS stale tables rejected before regeneration
+copy delta only (not J07):
+6200ef554956ffb60a01d0b8887975b4431785f8ea8d4ed6c73472aad1a17275 Assets/Campaign/Runtime/Adventure/CampaignTables.cs
+19a95438a1aadb611dfe1d8faa734dc80e9f89a02abc75533044260ec01f099e Assets/Data/Campaign.json
+ef6fb8a2899d9b4fc0141f4bd4d61068620623df907dccd3a0d1b946bc2cd26e Config/Campaign/Hints.csv
+cea46b87a495eb862d6800fc3172410e8a2a308a00c2b837c70a24795f307eb1 Config/Campaign/WorldInteractables.csv
+10d44d3aff00ba272a93678e5e14b311bd7083793cdd8c6f71405c106af2d6e8 Config/Campaign/WorldRoutes.csv
+node v24.16.0
+PASS --verify Assets/Data/Campaign.json 19a95438a1aadb611dfe1d8faa734dc80e9f89a02abc75533044260ec01f099e
+PASS --tables --verify Assets/Campaign/Runtime/Adventure/CampaignTables.cs 6200ef554956ffb60a01d0b8887975b4431785f8ea8d4ed6c73472aad1a17275
+PASS old --check; CombatConfig.json e453f18477b2e7c7006ca453bc302c92b3039ce818cd28503dd7292dc252cc7c
+PASS rooms=16 slots=12 skills=8 required=36 XP=76433
+  standard: 16 fights; survey XP rows=0
+  bridge: 14 fights; survey XP rows=4
+  clock: 14 fights; survey XP rows=4
+  C1-04 旧门守门人 双阶段守门人 hidden via wall hint: 半血后对齐金铃，锁红再上下闪开。撞铃可追击，撞侧墙才救人。
+  C2-04 铜轨中枢 铜轨督工 hidden via C2-03 hint: 引锤砸铜栓断链。热轨泄压时换轨避险，或留在热轨起跳、迎面精挡反震。
+  C3-04 逆潮闸心 逆潮司闸 hidden via C3-04 hint: 先躲飞扑，再让潮印盖住司闸，锁红后离圈。干岸挡不住飞扑。
+  C4-04 晷心深庭 守晷人 hidden via C4-03 hint: 回刻前离开旧脚印，穿过亮口站稳青盘，等核心打开再追击。
+PASS trial gate + cues

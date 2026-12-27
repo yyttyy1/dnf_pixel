@@ -1,0 +1,186 @@
+--- a/Assets/Campaign/Runtime/Progression/ProgressionService.cs
++++ b/Assets/Campaign/Runtime/Progression/ProgressionService.cs
+@@ -50,5 +50,5 @@
+     }
+ 
+-    public sealed class ProgressionService
++    public sealed partial class ProgressionService
+     {
+         public const int InventoryCapacity = GameProfile.DefaultCapacity;
+@@ -158,5 +158,6 @@
+             if (string.IsNullOrWhiteSpace(requestId)) return Result(ProgressionCode.InvalidSlot, "制作请求缺少请求号");
+             return Commit(candidate => {
+-                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复制作请求已忽略");
++                var blocked = WorkshopGate(candidate, requestId);
++                if (blocked != null) return blocked;
+                 var recipe = catalog.Recipe(recipeId);
+                 if (!recipe.repeatable && RecipeCrafted(candidate, recipeId))
+@@ -164,5 +165,9 @@
+                 if (!catalog.HasBlueprint(candidate, recipe.unlockFlag))
+                     return Result(ProgressionCode.Locked, "尚未解锁该配方");
+-                if (!HasMaterials(candidate, recipe.materialCosts) || candidate.gold < recipe.goldCost)
++                var payable = recipe.materialCosts;
++                bool covered = ChapterActive
++                    ? LegacyForge.TryQuote(candidate, catalog, recipe.id, out payable)
++                    : HasMaterials(candidate, payable);
++                if (!covered || candidate.gold < recipe.goldCost)
+                     return Result(ProgressionCode.MaterialsInsufficient, "材料不足，未扣除任何资源");
+                 if (candidate.inventory.Count >= candidate.inventoryCapacity)
+@@ -171,11 +176,8 @@
+                 if (candidate.level < definition.requiredLevel)
+                     return Result(ProgressionCode.LevelTooLow, $"需要 Lv.{definition.requiredLevel}");
+-                if ((recipe.repeatable || candidate.inventory.Exists(i => i.itemId == recipe.outputItem)) &&
+-                    !CanSpendSurplus(candidate, recipe.materialCosts))
+-                    return Result(ProgressionCode.MaterialsInsufficient, "剩余材料已为其他工坊配方预留");
+-                Consume(candidate, recipe.materialCosts, recipe.goldCost);
++                Consume(candidate, payable, recipe.goldCost);
+                 var item = CreateInstance(candidate, recipe.outputItem);
+                 candidate.recipes.Add(new RecipeMark { recipeId = recipe.id, outputInstanceId = item.instanceId });
+-                MarkRequest(candidate, requestId);
++                MarkWorkshop(candidate, requestId);
+                 return new ProgressionResult {
+                     Ok = true, Code = ProgressionCode.Ok, Item = item,
+@@ -189,5 +191,6 @@
+             if (string.IsNullOrWhiteSpace(requestId)) return Result(ProgressionCode.InvalidSlot, "升阶请求缺少请求号");
+             return Commit(candidate => {
+-                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复升阶请求已忽略");
++                var blocked = WorkshopGate(candidate, requestId);
++                if (blocked != null) return blocked;
+                 var item = CombatBuildFactory.Find(candidate, instanceId);
+                 if (item == null) return Result(ProgressionCode.NotFound, "背包里没有这件装备");
+@@ -204,5 +207,5 @@
+                 Consume(candidate, step.materialCosts, 0);
+                 item.rank = step.toRank;
+-                MarkRequest(candidate, requestId);
++                MarkWorkshop(candidate, requestId);
+                 return new ProgressionResult {
+                     Ok = true, Code = ProgressionCode.Ok, Item = item, Message = $"升阶完成：{step.name}"
+@@ -247,10 +250,12 @@
+             if (string.IsNullOrWhiteSpace(requestId)) return Result(ProgressionCode.InvalidSlot, "强化请求缺少请求号");
+             return Commit(candidate => {
+-                if (Processed(candidate, requestId)) return Result(ProgressionCode.DuplicateRequest, "重复强化请求已忽略");
++                var blocked = WorkshopGate(candidate, requestId);
++                if (blocked != null) return blocked;
+                 var item = CombatBuildFactory.Find(candidate, instanceId);
+                 if (item == null) return Result(ProgressionCode.NotFound, "装备不存在");
+                 var definition = catalog.Item(item.itemId);
+                 if (definition.kind != "equipment" || definition.slot != "weapon")
+-                    return Result(ProgressionCode.InvalidSlot, "M2 只强化武器");
++                    return Result(ProgressionCode.InvalidSlot, "只能强化武器");
++                if (ChapterActive) return EnhanceWeapon(candidate, item, requestId);
+                 if (item.enhancement >= 3) return Result(ProgressionCode.MaxEnhancement, "武器已强化至 +3");
+                 EnhancementDefinition rule = catalog.Enhancement(item.enhancement);
+--- a/Assets/Campaign/Runtime/Progression/CombatBuildFactory.cs
++++ b/Assets/Campaign/Runtime/Progression/CombatBuildFactory.cs
+@@ -13,4 +13,7 @@
+             this.catalog = catalog;
+         }
++
++        internal static int WeaponLevel(GameProfile p, ItemInstance weapon) =>
++            p.world.worldFlags.Contains(ProgressionService.ChapterFlag) ? p.weaponForge.level : weapon.enhancement;
+ 
+         public CombatBuild Create(GameProfile profile)
+@@ -37,5 +40,6 @@
+                 if (slot == "weapon")
+                 {
+-                    for (int enhancement = 0; enhancement < instance.enhancement; enhancement++)
++                    int weaponLevel = WeaponLevel(profile, instance);
++                    for (int enhancement = 0; enhancement < weaponLevel; enhancement++)
+                         attack += catalog.Enhancement(enhancement).attackBonus;
+                 }
+--- a/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgePage.cs
+@@ -96,7 +96,9 @@
+             if (forgeBook == null || game.P != forgeBook.Profile) ForgeReload();
+             ForgeFill(area,new Color32(24,28,44,255));
++            if (DrawWeaponForge()) return;
+             var preset = forgeBook.Preset;
+-            ForgeLabel(new Rect(9,4,216,34),$"{preset.name}   ·   Lv.{game.P.level}",17,Gold);
+-            var other = game.P.presets.Find(p => p != preset);
++            ForgeLabel(new Rect(9,4,126,34),$"{preset.name.Split('·')[0].Trim()} · Lv.{game.P.level}",15,Gold);
++            var presets = game.P.presets;
++            var other = presets.Count > 1 ? presets[(presets.IndexOf(preset)+1) % presets.Count] : null;
+             if (other != null && ForgeButton(new Rect(224,4,117,34),"切换预设",false,forgeTicket == null))
+             {
+@@ -136,9 +138,9 @@
+             ForgeLabel(new Rect(434,4,344,31),$"{def.name}  ·  {row.Slot.name}  Lv.{def.requiredLevel}",20,Gold);
+             ForgeLabel(new Rect(434,37,444,30),chosen == null ? "未持有  ·  以下为基础款预览" :
+-                $"背包 {CraftNumber(chosen)}    {chosen.rank} 阶  +{chosen.enhancement}    {(same ? "穿戴中" : row.Advice)}",16,Jade);
++                $"背包 {CraftNumber(chosen)}    {chosen.rank} 阶  +{game.Service.EnhancementLevel(chosen)}    {(same ? "穿戴中" : row.Advice)}",16,Jade);
+             if (bag.Length > 1 && ForgeButton(new Rect(771,5,120,31),$"换件 {forgeCopy+1}/{bag.Length}"))
+             { ForgeSelect(row,(forgeCopy+1)%bag.Length); return; }
+             string current = worn == null ? GearEmpty(game.P,row.Slot) : game.Service.Catalog.Item(worn.itemId).name +
+-                $"  {CraftNumber(worn)}  {worn.rank} 阶  +{worn.enhancement}";
++                $"  {CraftNumber(worn)}  {worn.rank} 阶  +{game.Service.EnhancementLevel(worn)}";
+             ForgeLabel(new Rect(355,76,365,30),"当前  ·  " + current,16,Ivory);
+             if (ForgeButton(new Rect(719,71,172,37),same ? "卸下" : chosen == null ? "尚未持有" :
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -532,10 +532,11 @@
+             var catalog = game.Service.Catalog;
+             var def = catalog.Item(item.itemId);
+-            string enhanced = item.enhancement > 0 ? $"   强化 +{item.enhancement}" : "";
++            int level = game.Service.EnhancementLevel(item);
++            string enhanced = level > 0 ? $"   炉阶 +{level}" : "";
+             Label(x,255,276,$"{kind}  #{p.inventory.IndexOf(item)+1}  {def.name}",small,34);
+             Label(x,293,276,$"需求 Lv.{def.requiredLevel}   {item.rank} 阶" + enhanced,small,32);
+             float attack = catalog.AscensionAttack(p,item);
+             if (def.slot == "weapon")
+-                for (int i = 0; i < item.enhancement; i++) attack += catalog.Enhancement(i).attackBonus;
++                for (int i = 0; i < level; i++) attack += catalog.Enhancement(i).attackBonus;
+             var stats = new List<string>();
+             foreach (var stat in def.baseStats ?? Array.Empty<StatModifierData>())
+@@ -620,5 +621,5 @@
+         }
+ 
+-        CraftCost CraftMaterial(MaterialCostData cost, bool surplusOnly)
++        CraftCost CraftMaterial(MaterialCostData cost, bool surplusOnly, MaterialCostData[] payable = null)
+         {
+             var service = game.Service;
+@@ -627,9 +628,11 @@
+             if (surplusOnly) service.MaterialBudget(cost.itemId, out reserved, out available);
+             string name = service.Catalog.Item(cost.itemId).name;
+-            int missing = Math.Max(0, cost.quantity - available);
++            int due = payable == null ? cost.quantity : Array.Find(payable, v => v.itemId == cost.itemId)?.quantity ?? 0;
++            int missing = Math.Max(0, due - available);
+             var line = new CraftCost {
+                 Missing = missing,
+-                Payment = $"{name} ×{cost.quantity}",
+-                Caption = $"{name}   {(reserved > 0 ? "可用" : "")}{available}/{cost.quantity}   " +
++                Payment = $"{name} ×{due}" + (due < cost.quantity ? $"（旧炉抵 {cost.quantity-due}）" : ""),
++                Caption = due < cost.quantity ? $"{name}  实扣 {due} · 旧炉抵 {cost.quantity-due}" :
++                    $"{name}   {(reserved > 0 ? "可用" : "")}{available}/{cost.quantity}   " +
+                     (missing > 0 ? $"还差 {missing}" : "已齐")
+             };
+@@ -710,6 +713,8 @@
+             int level = step == null ? gear.requiredLevel : step.requiredLevel;
+             bool surplus = recipe != null && (recipe.repeatable || p.inventory.Exists(i => i.itemId == gear.id));
+-            var costs = (step == null ? recipe.materialCosts : step.materialCosts)
+-                .Select(c => CraftMaterial(c, surplus)).ToArray();
++            MaterialCostData[] payable = null;
++            bool covered = recipe == null || LegacyForge.TryQuote(p, catalog, recipe.id, out payable);
++            var required = step == null ? recipe.materialCosts : step.materialCosts;
++            var costs = required.Select(c => CraftMaterial(c, surplus, covered ? payable : null)).ToArray();
+             craft = new CraftOrder {
+                 Profile = p, Index = index, Step = step, Recipe = recipe, Costs = costs,
+@@ -731,4 +736,6 @@
+             }
+             else if (!catalog.HasBlueprint(p, flag) || p.level < level) craft.Blocked = "尚未满足等级或图纸要求";
++            else if (required.Any(c => c.itemId == "bell_cord")) craft.Blocked = "铜丝绳只能用于修桥或修钟";
++            else if (!covered && costs.All(c => c.Missing == 0)) craft.Blocked = "材料已为其他配方或炉阶预留";
+             else if (costs.Any(c => c.Missing > 0)) craft.Blocked = "材料不足 · 点选材料查看来源";
+             else if (recipe != null && p.gold < recipe.goldCost) craft.Blocked = $"还差 {recipe.goldCost - p.gold} 金币";
+@@ -815,5 +822,5 @@
+                 var item = craft.Targets[i];
+                 int y = 258 + 65*(i-first);
+-                Label(76,y,346,$"{CraftNumber(item)}    {item.rank} 阶    强化 +{item.enhancement}");
++                Label(76,y,346,$"{CraftNumber(item)}    {item.rank} 阶    强化 +{game.Service.EnhancementLevel(item)}");
+                 Label(426,y,566,CraftOccupancy(item),small,52);
+                 if (Button(1000,y,196,"选择 " + CraftNumber(item)))
+@@ -839,5 +846,5 @@
+             if (target != null)
+             {
+-                Label(94,348,1090,$"强化 +{target.enhancement}    {CombatBuildFactory.ActivePreset(game.P).name}    " + CraftOccupancy(target));
++                Label(94,348,1090,$"强化 +{game.Service.EnhancementLevel(target)}    {CombatBuildFactory.ActivePreset(game.P).name}    " + CraftOccupancy(target));
+                 Label(94,406,1090,"只提升这件装备的阶数，所有使用它的预设一起生效。",small);
+             }

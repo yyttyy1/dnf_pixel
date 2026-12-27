@@ -1,0 +1,309 @@
+--- a/Adventure/CampaignControls.cs
++++ b/Adventure/CampaignControls.cs
+@@ -70,7 +70,7 @@
+             if (game.Summoner && game.Practice == null)
+             {
+                 var first = game.Command(x, y, keys.IsPressed, keys.IsHeld, rang, traverseX, traverseY);
+-                if (!rang && keys.IsPressed(InputActionId.Tidehart) && game.Chorus.Chapter)
++                if (!rang && keys.IsPressed(InputActionId.Tidehart) && game.Chorus.Supported)
+                     game.Battle.PressTidehart();
+                 var repeat = new CombatCommand(x, y, held: first.Held);
+                 traverseX = traverseY = null;
+--- a/Adventure/ChorusHud.cs
++++ b/Adventure/ChorusHud.cs
+@@ -16,7 +16,7 @@
+             if (game.Summoner)
+                 for (int pet = 0; pet < 3; ++pet)
+                     if (PetVariantBook.Skill(pet) == id && game.Chorus.Selected(pet))
+-                        return $"章节 · {PetVariantBook.Name(pet)}   {PetVariantBook.Hint(pet)}";
++                        return $"变招 · {PetVariantBook.Name(pet)}   {PetVariantBook.Hint(pet)}";
+             return SkillNote(id);
+         }
+ 
+@@ -28,7 +28,7 @@
+             var cfg = game.Service.Catalog.Config;
+             if (Button(74,133,164,"返回技能页")) { page.Close(); return; }
+             Label(266,133,200,"契灵合奏",title,50);
+-            Label(470,133,733,"仅单人章节生效。回响、试炼、远征和练习不开放合奏与变招。",small,50);
++            Label(470,133,733,"仅单人章节和部分支线可用。回响、试炼、练习和组队停用。",small,50);
+             TrialLine(74,190,1126,1,Gold);
+             Portrait(-1,85,207);
+             Label(162,198,320,$"引潮鹿   /   Lv.{Hart.Level}",body,37);
+@@ -60,13 +60,12 @@
+ 
+         static string Seconds(int ticks) => $"{Math.Ceiling(ticks/12d)/10:0.0}秒";
+ 
+-        string HartPrompt(SummonPact pact)
++        string HartPrompt(BattleSimulation battle, bool mist)
+         {
+-            var battle = game.Battle;
+             var tide = battle.Tide;
+-            if (!game.Chorus.Chapter) return "仅单人章节可用 · 变招也已停用";
++            if (!mist && !game.Chorus.Supported) return "本场合奏与变招停用 · 保留原装配";
+             if (!tide.Enabled) return $"Lv.{Hart.Level} 解锁";
+-            if (keys.Profile.GetKey(InputActionId.Tidehart) == InputKey.None) return "暂停 → 游戏设置 → 按键设置 · 绑定引潮鹿";
++            if (keys.Profile.GetKey(InputActionId.Tidehart) == InputKey.None) return mist ? "回镇后在技能页绑定引潮鹿" : "暂停 → 游戏设置 → 按键设置 · 绑定引潮鹿";
+             if (tide.Waiting)
+             {
+                 string next = tide.Age < Hart.DelayTicks ? "换位，稍候再按" :
+@@ -75,21 +74,20 @@
+             }
+             if (tide.EchoPending) return "踏浪 · 等待窄线回响";
+             if (tide.Cooldown > 0) return $"冷却 {Seconds(tide.Cooldown)}";
+-            if (pact.Active == 0) return "先召一位伙伴";
++            if (battle.Summon.Active == 0) return "先召一位伙伴";
+             return battle.Mp < Hart.EffectiveCost ? $"蓝量不足 · 需 {Hart.EffectiveCost}" : $"按一次留岸 · {Hart.EffectiveCost} 蓝";
+         }
+ 
+-        void ChorusBar(SummonPact pact)
++        void ChorusBar(BattleSimulation battle, bool mist, int top)
+         {
+-            var tide = game.Battle.Tide;
+-            Label(42,598,702,$"引潮鹿   {Key(InputActionId.Tidehart)}    {HartPrompt(pact)}",small,28);
++            var tide = battle.Tide;
++            Label(42,top+3,702,$"引潮鹿   {Key(InputActionId.Tidehart)}    {HartPrompt(battle, mist)}",small,28);
+             if (tide.Enabled && tide.Hint.Length != 0)
+-                Label(752,598,481,tide.Hint,small,28);
++                Label(752,top+3,481,tide.Hint,small,28);
+         }
+ 
+-        string VariantLabel(string id, string original, string status)
++        string VariantLabel(BattleSimulation battle, string id, string original, string status)
+         {
+-            var battle = game.Battle;
+             for (int i=0; i<3; ++i)
+             {
+                 if ((battle.PetVariants & (1 << i)) == 0 || PetVariantBook.Skill(i) != id) continue;
+--- a/Adventure/ChorusPage.cs
++++ b/Adventure/ChorusPage.cs
+@@ -72,17 +72,12 @@
+             game.Echo == null && game.Practice == null && Array.Exists(game.Service.Catalog.Config.chapterRooms,
+                 row => row.nodeId == game.Battle.EncounterId);
+ 
++        internal bool Supported => game.Range == null && (Chapter ||
++            game.Summoner && game.Hunt != null && game.Hunt.Battle == game.Battle);
++
+         internal void Begin()
+         {
+-            if (!Chapter) return;
+-            var battle = game.Battle;
+-            int mask = 0;
+-            for (int pet = 0; pet < 3; ++pet)
+-                if (Selected(pet))
+-                    for (int i = 0; i < Campaign.Slots.Length; ++i)
+-                        if (battle.SummonSlot(i) == PetVariantBook.Skill(pet)) mask |= 1 << pet;
+-            battle.EnablePetVariants(mask);
+-            battle.EnableTidehart(game.P.level);
++            if (Supported) new ChorusEntry(game).Admit(game.Battle);
+         }
+     }
+ }
+--- a/Adventure/FerryHud.cs
++++ b/Adventure/FerryHud.cs
+@@ -58,6 +58,7 @@
+                 if (Button(210, 212 + 71*i, 286, rows[i].Label, selected == i))
+                 { world.PickFerry(i); return; }
+             Label(538, 195, 518, route.Hint, body, 110);
++            if (game.Summoner) Label(538, 441, 518, ChorusEntry.FerryGuide(route.Id), small, 32);
+             for (int i = 0; i < route.Options.Length; i++)
+                 if (Button(538 + 267*(i%2), 321 + 66*(i/2), 248, route.Options[i], world.FerryOption == i))
+                 { world.PickFerryOption(i); return; }
+--- a/Adventure/M4Game.cs
++++ b/Adventure/M4Game.cs
+@@ -149,6 +149,11 @@
+             if (world==null) return;
+             FocusPreferences(focused);
+             if (focused) return;
++            if (world.Ferries.Visit is DnfPixel.MistCrossing.MistVisit mist)
++            {
++                mist.Click = mist.Back = false;
++                mist.Rooms.LoseFocus();
++            }
+             game?.Battle?.SuspendSummons();
+             game?.Trial.SuspendSummons();
+             world.Freeze();
+--- a/Adventure/MirrorDojo.cs
++++ b/Adventure/MirrorDojo.cs
+@@ -12,7 +12,7 @@
+         void OfferMirrorLesson()
+         {
+             if (TryLesson != null)
+-                dialog.Add(("双影馆  ·  分段练习", "练留位、折返或破屏。不消耗道具，不结算纪念。", MirrorLesson, 0));
++                dialog.Add(("双影馆  ·  分段练习", "练留位、折返或破屏。合奏与变招停用，不耗道具、不结算。", MirrorLesson, 0));
+         }
+ 
+         bool PickMirrorLesson(int option)
+--- a/Adventure/MistHud.cs
++++ b/Adventure/MistHud.cs
+@@ -52,6 +52,7 @@
+             {
+                 if (room.Crew != null) DrawCrew(room.Crew);
+                 else DrawPilotHud(room.Pilot);
++                if (room.Room.Summon != null) SummonBar(room.Room.Summon, room.Room);
+                 if (room.Paused) Dialog("暂歇一刻", "离开后引航信号会熄灭。下一趟可重新选择航路。", "结束并返埠", "继续战斗");
+                 return;
+             }
+--- a/Adventure/MistRooms.cs
++++ b/Adventure/MistRooms.cs
+@@ -17,6 +17,7 @@
+         readonly CombatConfig config;
+         readonly string[] slots;
+         readonly bool summoner;
++        readonly ChorusEntry entry;
+         internal CrewBattle Crew { get; private set; }
+         internal PilotBattle Pilot { get; private set; }
+         internal BattleSimulation Room => Crew?.Battle ?? Pilot?.Room;
+@@ -30,6 +31,7 @@
+         {
+             build = game.Service.CreateBuild(); config = game.Service.Catalog.Config;
+             summoner = game.Summoner;
++            entry = new ChorusEntry(game);
+             Sounds = new MistAcoustics(game.Sound, game.Sides.State.FerryLamp);
+             slots = game.P.skillLoadout.Snapshot(build);
+         }
+@@ -44,13 +46,24 @@
+             else if (v.Phase == MistPhase.Pilot)
+                 Pilot = new PilotBattle(v.Route,v.Signal,summoner,config,build,slots,SummonGear.Attach);
+             else throw new InvalidOperationException();
++            entry.Admit(Room);
+         }
+ 
+         internal void Clear()
+         {
+             ResetKeys();
+             Crew?.Retreat();
++            Pilot?.Room.DismissSummons();
+             Crew = null; Pilot = null; Paused = false;
++        }
++
++        internal void LoseFocus()
++        {
++            if (Room == null) return;
++            Paused = true;
++            Room.SuspendSummons();
++            Sounds.Silence();
++            ResetKeys();
+         }
+ 
+         void ResetKeys()
+@@ -86,6 +99,8 @@
+             if (summoner) first = SummonControls.Read(x,y,Down,held,true,tx,ty,first);
+             var repeat = new CombatCommand(x,y,held:first.Held);
+             bool interact = Down(Interact);
++            // Signals and lamps own the interaction edge, even on the second bank.
++            if (summoner && !interact && Down(InputActionId.Tidehart)) Room.PressTidehart();
+             taps.Clear(); tx = ty = null;
+             for (int i=0; i<ticks && v.Fighting; ++i)
+             {
+--- a/Adventure/SoloAbilityHud.cs
++++ b/Adventure/SoloAbilityHud.cs
+@@ -8,8 +8,8 @@
+             Panel(276,70,728,444);
+             Label(315,87,658,name,title);
+             Label(315,137,658,note,body,78);
+-            string guide = !summit ? "沿用已装招式 · 进入后锁定，重试保留原槽" : game.Summoner ?
+-                "三契与护阵可用 · 额外手令停用，回镇保留装配" : "基础招式可用 · 留痕开核后可用挑星与远岫";
++            string guide = !summit ? (game.Summoner ? "进入后锁定原槽 · 回响停用合奏与变招" : "沿用已装招式 · 进入后锁定，重试保留原槽") : game.Summoner ?
++                "三契与护阵可用 · 手令、合奏与变招停用，保留装配" : "基础招式可用 · 留痕开核后可用挑星与远岫";
+             Label(315,221,658,guide,small,35);
+             for (int i = 0; i < rows.Length; i++)
+                 Label(315,264+41*i,658,rows[i].Caption(Key(Campaign.Slots[i])),
+--- a/Adventure/SummonBar.cs
++++ b/Adventure/SummonBar.cs
+@@ -5,10 +5,13 @@
+ {
+     public sealed partial class M4Game
+     {
+-        void SummonBar(SummonPact s)
++        void SummonBar(SummonPact s, BattleSimulation crossing = null)
+         {
+-            Panel(22,595,1236,118);
+-            ChorusBar(s);
++            var battle = crossing ?? game.Battle;
++            // Keep the full pilot wave and the crab's floor warning visible under the HUD.
++            int top = crossing == null ? 595 : 148;
++            Panel(22,top,1236,118);
++            ChorusBar(battle, crossing != null, top);
+             string Status(int slot, int cd, string order, string cost)
+             {
+                 int life = s.Life(slot);
+@@ -16,20 +19,20 @@
+                 if (life <= SummonPact.Renewal) return $"剩 {life/120f:0.0}秒 · 长按续约";
+                 return $"{life/120f:0.0}秒 · " + (cd > 0 ? $"冷却 {cd/120f:0.0}" : order);
+             }
+-            Label(42,626,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,$"追令 {ManaRules.PetCost(0,false,false,20)}蓝",$"{ManaRules.PetCost(0,true,false,32)}蓝"),small,28);
+-            Label(436,626,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,$"截令 {ManaRules.PetCost(1,false,false,25)}蓝",$"并截令 {ManaRules.PetCost(1,true,false,25)}蓝"),small,28);
+-            Label(838,626,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞",$"{ManaRules.PetCost(2,true,false,22)}蓝"),small,28);
++            Label(42,top+31,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,$"追令 {ManaRules.PetCost(0,false,false,20)}蓝",$"{ManaRules.PetCost(0,true,false,32)}蓝"),small,28);
++            Label(436,top+31,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,$"截令 {ManaRules.PetCost(1,false,false,25)}蓝",$"并截令 {ManaRules.PetCost(1,true,false,25)}蓝"),small,28);
++            Label(838,top+31,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞",$"{ManaRules.PetCost(2,true,false,22)}蓝"),small,28);
+             for (int i = 0; i < Campaign.Slots.Length; ++i)
+             {
+-                if (game.Echo != null) { Label(42+i*398,654,394,EchoSlot(i),small,28); continue; }
+-                var id = game.Battle.SummonSlot(i);
++                if (crossing == null && game.Echo != null) { Label(42+i*398,top+59,394,EchoSlot(i),small,28); continue; }
++                var id = battle.SummonSlot(i);
+                 int k = SummonPact.ChoiceSlot(id);
+                 string text = "空槽";
+                 if (k >= 0)
+                 {
+-                    float cd = game.Battle.GetSkillCooldownMs(id) / 1000;
++                    float cd = battle.GetSkillCooldownMs(id) / 1000;
+                     int active = k == 1 ? s.Recall : k == 2 ? s.Feather : k == 3 ? s.Shelter : 0;
+-                    string hint = game.Battle.GetSkillAvailability(id) switch {
++                    string hint = battle.GetSkillAvailability(id) switch {
+                         SkillAvailability.NeedsPartner => SummonPact.ChoicePet(k) switch { 0 => "需火狐", 1 => "需铃鸮", 2 => "需矿甲犰", _ => "需伙伴" },
+                         SkillAvailability.NeedsTarget => "面向目标",
+                         SkillAvailability.LowMp => "蓝量不足",
+@@ -37,21 +40,22 @@
+                         _ => ""
+                     };
+                     string prompt = DnfPixel.Progression.SkillBook.Prompt(id,s.Orders);
+-                    text = VariantLabel(id,SummonPact.ChoiceName(k),prompt ?? (cd > 0 ?
++                    text = VariantLabel(battle,id,SummonPact.ChoiceName(k),prompt ?? (cd > 0 ?
+                         (active > 0 ? $"生效 {active/120f:0.0}  " : "") + $"冷却 {cd:0.0}秒" :
+                         $"{SummonPact.ChoiceCost(k)}蓝  {hint}"));
+                 }
+-                Label(42 + 398*i,654,394,Key(Campaign.Slots[i])+" "+text,small,28);
++                Label(42 + 398*i,top+59,394,Key(Campaign.Slots[i])+" "+text,small,28);
+             }
+             string ward = s.Ward > 0 ? "护阵中" : s.WardCooldown > 0 ? $"护阵 {s.WardCooldown/120f:0.0}秒" : "护阵";
+-            if (game.ClockFight && game.First.BellAvailable)
+-                foreach (var e in game.Battle.Enemies)
++            if (crossing != null) ward = crossing.Crew == null ? "发信号" : crossing.Crew.Crab ? "护阵停用" : "点灯";
++            else if (game.ClockFight && game.First.BellAvailable)
++                foreach (var e in battle.Enemies)
+                     if (e.IsAlive && e.Definition.kind == "boss" && e.CurrentAttack != null && (e.IsAttacking || e.IsWarning))
+                         ward = "敲钟优先";
+             string attack = s.Bond == 100 && s.Active > 0 ? "点按手击 · 长按 0.3秒合击" : "手击回蓝";
+-            Label(42,682,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,28);
+-            Label(540,682,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,28);
+-            Label(850,682,392,s.Hint ?? (Key(Pause)+" 暂停"),small,28);
++            Label(42,top+87,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,28);
++            Label(540,top+87,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,28);
++            Label(850,top+87,392,s.Hint ?? (Key(Pause)+" 暂停"),small,28);
+         }
+     }
+ }
+--- a/Combat/PetVariantBattle.cs
++++ b/Combat/PetVariantBattle.cs
+@@ -98,7 +98,7 @@
+             string kind = "summon.hit." + familiarKeys[pet];
+             foreach (var enemy in enemies)
+             {
+-                if (!enemy.IsAlive || !c.Contains(enemy.X, enemy.Y) || !seen.Add(enemy.InstanceId)) continue;
++                if (enemy == Crew?.Knot || !enemy.IsAlive || !c.Contains(enemy.X, enemy.Y) || !seen.Add(enemy.InstanceId)) continue;
+                 total += ApplySummonHit(enemy, power, kind, intercept: false);
+             }
+             if (total <= 0) { Summon.Notice(Name(pet) + " · 未命中"); return; }
+--- a/Combat/TideBattle.cs
++++ b/Combat/TideBattle.cs
+@@ -64,7 +64,7 @@
+             float total = 0;
+             foreach (var target in enemies)
+             {
+-                if (!target.IsAlive || !Tide.Contains(target.X, target.Y, radius) || !seen.Add(target.InstanceId)) continue;
++                if (target == Crew?.Knot || !target.IsAlive || !Tide.Contains(target.X, target.Y, radius) || !seen.Add(target.InstanceId)) continue;
+                 float damage = ApplySummonHit(target, power, kind);
+                 if (damage <= 0) continue;
+                 total += damage;

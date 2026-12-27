@@ -1,0 +1,1885 @@
+{
+  "authorized": false,
+  "defaultOn": false,
+  "Skill": "swordsman_edge_storm",
+  "Segment": "wave",
+  "frames": 2344,
+  "restored": 32,
+  "lateHits": 41,
+  "rejected": 67,
+  "rows": {
+    "allHit": {
+      "id": {
+        "RunId": "allHit/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "allMiss": {
+      "id": {
+        "RunId": "allMiss/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 105,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          51,
+          70
+        ],
+        "stopMs": [
+          0,
+          0,
+          0
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13000,
+        "damage": 0,
+        "hits": []
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 1860,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          51,
+          70
+        ],
+        "stopMs": [
+          0,
+          0,
+          0
+        ],
+        "Mp": 371,
+        "CooldownMs": 13000,
+        "damage": 0,
+        "hits": []
+      }
+    },
+    "turn": {
+      "id": {
+        "RunId": "turn/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 111,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          0
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": -1
+        },
+        "Mp": 371,
+        "CooldownMs": 13050,
+        "damage": 288,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": 57,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 231.6667,
+          "Y": 500,
+          "Facing": -1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "walk": {
+      "id": {
+        "RunId": "walk/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": 56,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 529.7502,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "basic": {
+      "id": {
+        "RunId": "basic/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": 57,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "buffer": {
+      "id": {
+        "RunId": "buffer/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": 57,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "gear": {
+      "id": {
+        "RunId": "gear/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        },
+        {
+          "Tick": 145,
+          "from": 371,
+          "to": 383
+        },
+        {
+          "Tick": 147,
+          "from": 383,
+          "to": 363
+        }
+      ],
+      "Closed": null,
+      "Hp": 980,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 3571.6667,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": 116,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 370,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 363,
+        "CooldownMs": 12595,
+        "damage": 492,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 135.29999
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 159.90002
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 196.79999
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": 116,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 12595,
+        "damage": 492,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 135.3
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 159.90001
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 196.8
+          }
+        ]
+      }
+    },
+    "crowd": {
+      "id": {
+        "RunId": "crowd/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 630,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          },
+          {
+            "Event": 0,
+            "Target": "thrower-2",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "thrower-1",
+            "Damage": 156
+          },
+          {
+            "Event": 1,
+            "Target": "thrower-2",
+            "Damage": 18
+          },
+          {
+            "Event": 2,
+            "Target": "thrower-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 630,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          },
+          {
+            "Event": 0,
+            "Target": "thrower-2",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "thrower-1",
+            "Damage": 156
+          },
+          {
+            "Event": 1,
+            "Target": "thrower-2",
+            "Damage": 18
+          },
+          {
+            "Event": 2,
+            "Target": "thrower-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "slotG": {
+      "id": {
+        "RunId": "slotG/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotG",
+      "key": "G",
+      "Level": 44,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 388,
+          "to": 328
+        }
+      ],
+      "Closed": null,
+      "Hp": 852,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 328,
+        "CooldownMs": 13095,
+        "damage": 436,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 119.900024
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 141.70001
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 174.39996
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 328,
+        "CooldownMs": 13095,
+        "damage": 436,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 119.899994
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 141.7
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 174.4
+          }
+        ]
+      }
+    },
+    "remap": {
+      "id": {
+        "RunId": "remap/1",
+        "Seat": 1,
+        "Owner": "hero-B",
+        "Cast": 7
+      },
+      "slot": "SkillSlotH",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 5,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 5,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13128.333,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13128.333,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "spam": {
+      "id": {
+        "RunId": "spam/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 116,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 57,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13095,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "watcher-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "watcher-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "emptySlot": {
+      "Slot": 20,
+      "Level": 50,
+      "starts": 0,
+      "CooldownMs": 0,
+      "Mp": 431
+    },
+    "priority": {
+      "Slot": 20,
+      "Level": 50,
+      "starts": 0,
+      "CooldownMs": 0,
+      "Mp": 431
+    },
+    "locked": {
+      "Slot": 20,
+      "Level": 43,
+      "starts": 0,
+      "CooldownMs": 0,
+      "Mp": 384
+    },
+    "pre": {
+      "id": {
+        "RunId": "pre/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": null,
+      "Interrupted": 26,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 938,
+      "damageTaken": 22,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [],
+        "stopMs": [],
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13166.667,
+        "damage": 0,
+        "hits": []
+      },
+      "simulation": {
+        "firstInputTick": 71,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 0,
+        "ReleaseQ": null,
+        "FreeQ": 1730,
+        "WaveEndQ": null,
+        "Origin": null,
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [],
+        "stopMs": [],
+        "Mp": 371,
+        "CooldownMs": 13166.667,
+        "damage": 0,
+        "hits": []
+      }
+    },
+    "release": {
+      "id": {
+        "RunId": "release/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": 27,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 938,
+      "damageTaken": 22,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 72,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [],
+        "stopMs": [],
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13166.667,
+        "damage": 0,
+        "hits": []
+      },
+      "simulation": {
+        "firstInputTick": 72,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1755,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13261.667,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "thrower-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "thrower-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "firstHit": {
+      "id": {
+        "RunId": "firstHit/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": 32,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": null,
+      "Hp": 938,
+      "damageTaken": 22,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": 77,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13173.333,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": 77,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1880,
+        "WaveEndQ": 2145,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          76
+        ],
+        "stopMs": [
+          25,
+          25,
+          45
+        ],
+        "Mp": 371,
+        "CooldownMs": 13261.667,
+        "damage": 480,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          },
+          {
+            "Event": 1,
+            "Target": "thrower-1",
+            "Damage": 156
+          },
+          {
+            "Event": 2,
+            "Target": "thrower-1",
+            "Damage": 192
+          }
+        ]
+      }
+    },
+    "defeat": {
+      "id": {
+        "RunId": "defeat/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": 32,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": "defeat",
+      "Hp": 0,
+      "damageTaken": 10,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13740,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": null,
+        "WaveEndQ": null,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 246,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Mp": 371,
+        "CooldownMs": 13740,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "thrower-1",
+            "Damage": 132
+          }
+        ]
+      }
+    },
+    "clear": {
+      "id": {
+        "RunId": "clear/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": "clear",
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32,
+          54,
+          73
+        ],
+        "stopMs": [
+          25,
+          0,
+          0
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13133.333,
+        "damage": 75,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 75
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": 1380,
+        "WaveEndQ": 1935,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32,
+          54,
+          73
+        ],
+        "stopMs": [
+          25,
+          0,
+          0
+        ],
+        "Mp": 371,
+        "CooldownMs": 13133.333,
+        "damage": 75,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 75
+          }
+        ]
+      }
+    },
+    "leave": {
+      "id": {
+        "RunId": "leave/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": "leave",
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13740,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": null,
+        "WaveEndQ": null,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Mp": 371,
+        "CooldownMs": 13740,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          }
+        ]
+      }
+    },
+    "retry": {
+      "id": {
+        "RunId": "retry/1",
+        "Seat": 0,
+        "Owner": "hero-A",
+        "Cast": 1
+      },
+      "slot": "SkillSlotF",
+      "key": "F",
+      "Level": 50,
+      "Accepted": 1,
+      "WaveTick": 27,
+      "Interrupted": null,
+      "mpChanges": [
+        {
+          "Tick": 1,
+          "from": 431,
+          "to": 371
+        }
+      ],
+      "Closed": "retry",
+      "Hp": 960,
+      "damageTaken": 0,
+      "ChaseCooldownMs": 0,
+      "original": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Mp": 371,
+        "CooldownMs": 13740,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          }
+        ]
+      },
+      "simulation": {
+        "firstInputTick": null,
+        "FirstWalkTick": null,
+        "BasicTick": null,
+        "Transfers": 1,
+        "ReleaseQ": 660,
+        "FreeQ": null,
+        "WaveEndQ": null,
+        "Origin": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "Actor": {
+          "X": 280,
+          "Y": 500,
+          "Facing": 1
+        },
+        "pulseTicks": [
+          32
+        ],
+        "stopMs": [
+          25
+        ],
+        "Mp": 371,
+        "CooldownMs": 13740,
+        "damage": 132,
+        "hits": [
+          {
+            "Event": 0,
+            "Target": "watcher-1",
+            "Damage": 132
+          }
+        ]
+      }
+    }
+  },
+  "inputDigest": "758f6d66dc2071fef1b3e86363128d1f9a915911105b5edb54b07d6381cd9869"
+}

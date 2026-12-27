@@ -1,0 +1,27 @@
+--- a/P16/Runtime/RaidBuildLock.cs
++++ b/P16/Runtime/RaidBuildLock.cs
+@@ -36,7 +36,7 @@
+ 
+     // One instance per RunId, driven by the host's admission callback. The lock contains
+     // immutable initial builds. Reconnect uses the live encounter, never a new combat object.
+-    public sealed class RaidBuildLock : IDisposable
++    public sealed partial class RaidBuildLock : IDisposable
+     {
+         readonly ProgressionCatalog shared, summoner;
+         readonly string version, run;
+@@ -125,6 +125,7 @@
+                 try { entry = Project(playerId, digest, RaidBuildWire.Read(wire)); }
+                 catch (Exception e) when (Invalid(e))
+                 { reason = e is ArgumentException ? e.Message : "构筑无法读取"; return false; }
++                wires[seat] = wire;
+                 seats[seat] = entry;
+                 reason = "";
+                 return true;
+@@ -177,6 +178,7 @@
+                 closed = true;
+                 foreach (var service in services) service?.SetBattleActive(false);
+                 Array.Clear(services, 0, services.Length);
++                Array.Clear(wires, 0, wires.Length);
+                 Array.Clear(seats, 0, seats.Length);
+             }
+         }

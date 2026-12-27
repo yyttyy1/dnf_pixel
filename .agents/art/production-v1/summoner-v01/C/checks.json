@@ -1,0 +1,86 @@
+{
+  "views": [
+    {
+      "code": "C",
+      "view": "front",
+      "bbox": [
+        76,
+        98,
+        171,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "C",
+      "view": "idle",
+      "bbox": [
+        74,
+        98,
+        170,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "C",
+      "view": "side",
+      "bbox": [
+        82,
+        98,
+        178,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "C",
+      "view": "back",
+      "bbox": [
+        86,
+        98,
+        181,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    }
+  ],
+  "scale": "7/16",
+  "actors": [
+    "sword",
+    "C"
+  ],
+  "townFeet": [
+    [
+      675,
+      463
+    ],
+    [
+      733,
+      463
+    ]
+  ],
+  "walkable": true,
+  "townHeightToGround": [
+    48,
+    36
+  ],
+  "idleSourceHeight": [
+    108,
+    82
+  ],
+  "oraReadback": true,
+  "elbowPoseGripCheck": true
+}

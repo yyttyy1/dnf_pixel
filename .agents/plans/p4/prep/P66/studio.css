@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+#guide:not([open]){display:none}
+:root{color-scheme:dark;--gold:#ffda94;--mint:#95e2c9;--ink:#102526;--teal:#1d3938;--edge:#40605a;--soft:#bed0c6}
+body{margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif;color:#fff2dc;background:radial-gradient(ellipse at top,#23413f,transparent 65%),#0c1b1e}
+main{width:min(1144px,100%);padding:12px 16px;margin:auto}
+.row,.tools,.brand,label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.row{justify-content:space-between}header{border-bottom:1px solid var(--edge);padding:0 0 13px;margin-bottom:12px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:"STZhongsong","SimSun",serif;letter-spacing:.1em;line-height:1.25}h1{font-size:29px}h2,h3{font-size:19px;color:var(--gold)}h3{font-size:17px}
+small{color:var(--mint);font-size:12px;letter-spacing:.22em}.brand{gap:13px}#seal{width:56px;border-radius:50%;border:1px solid var(--edge);background:#0e2929}
+button,input,select,summary{cursor:pointer;font:inherit;color:inherit}
+button,select,input[type=text]{padding:6px 12px;border:1px solid var(--edge);border-radius:6px;background:var(--teal)}
+button:hover,button[aria-pressed=true],select:hover{border-color:var(--mint);background:#2c5048;color:var(--mint)}
+button.primary{padding:8px 19px;font-weight:bold;background:var(--gold);color:#3c251c;border-color:var(--gold)}button.primary:hover{background:#ffebac}
+button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px;margin:0}label{font-size:14px;color:var(--soft);gap:6px}
+.workspace{display:grid;gap:20px;grid-template-columns:minmax(0,768px) minmax(280px,1fr)}aside,.output,details{background:var(--ink);border:1px solid var(--edge);border-radius:10px;padding:13px 16px;min-width:0}
+aside button{font-size:14px;padding:5px 9px}aside .row{min-height:34px}canvas{image-rendering:pixelated;display:block;max-width:100%;height:auto}
+#map,figure{margin:10px 0;overflow:hidden;border-radius:6px;outline:1px solid var(--edge)}#map{width:100%;cursor:crosshair}figure{position:relative}figure canvas{width:100%}
+figcaption{position:absolute;bottom:0;left:0;color:#fff5d4;background:#101e21da;font-size:12px;padding:2px 9px;border-radius:0 5px 0 0}
+.legend,.note,footer,#count{color:var(--soft);font-size:13px}#focus{color:var(--mint)}.conditions{margin:12px 0;gap:10px 20px}.conditions select{padding:4px 6px}
+#views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}#views button{padding:6px;display:grid;gap:4px;place-items:center;line-height:1.4}#views canvas{width:128px;border-radius:3px;background:repeating-conic-gradient(#28423f 0 25%,#324e4a 0 50%) 0/16px 16px}#views span{font-size:13px}
+#colors{margin:9px 0 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#colors input{padding:0;border:0;background:none;width:100%;height:28px}#colors input::-webkit-color-swatch-wrapper{padding:0}#colors input::-webkit-color-swatch{border:1px solid #fff4;border-radius:4px}
+.edit{margin:10px 0}.edit button{flex:1}.output{margin:14px 0 0;gap:10px 24px}.output label{flex:1}.output input{min-width:0;width:110px;flex:1;color:#fff1dc;cursor:text}
+#message{color:var(--gold);font-size:14px;padding:7px 2px;overflow-wrap:anywhere}footer{border-top:1px solid var(--edge);padding-top:10px}summary,a{color:var(--gold)}details{margin-bottom:14px}code{overflow-wrap:anywhere}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr);gap:12px}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}aside>*:not(figure){grid-column:1/-1}figure,.edit,#colors{margin:0}#colors{grid-template-columns:repeat(8,minmax(0,1fr))}.output label{flex-basis:36%}}
+@media(max-width:540px){main{padding:10px}header{gap:6px}h1{font-size:23px}#seal{display:none}small{letter-spacing:.1em}button,button.primary{font-size:13px;padding:6px 9px}#views{gap:4px}#views button{padding:4px}#views span{font-size:12px}.conditions{gap:6px 12px}.output label{flex-basis:100%}aside,.output{padding:10px}h2{font-size:17px}label{font-size:13px}}

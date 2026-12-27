@@ -1,0 +1,228 @@
+        const string Root = "Project/Assets/";
+        const string Town = Root + "Resources/TownV02/";
+        const string Pier = Town + "Quay/bell_quay_";
+        static readonly JsonSerializerOptions json = new JsonSerializerOptions { IncludeFields=true };
+        GameProfile P => game.P;
+        int assertions, titles, firsts, rematches;
+        bool failTown, failQuay;
+        FileStream Lock() => new FileStream(path + ".writer", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+        void Must(bool pass,string label)
+        {
+            if (!pass) throw new Exception(label + " | " + game?.Message + " | " + world?.MapId + " / " + world?.Near);
+            assertions++;
+        }
+        static QuayMap Specification() => JsonSerializer.Deserialize<QuayMap>(File.ReadAllText(Pier+"objects.bytes"),json);
+        static byte[] Floor() => File.ReadAllBytes(Pier+"walkmask.bytes");
+        static TownWalkV02 TownNav(bool spawn)
+        {
+            var walk=new TownWalkV02(File.ReadAllBytes(Town+"broken.bytes"),File.ReadAllBytes(Town+"repaired.bytes"));
+            if (!spawn) walk.LandWest();
+            return walk;
+        }
+        void Load()
+        {
+            game=new Campaign(config,path);
+            keys=new InputRouter(new InputSettingsStore(path+".input"));
+            controls=new CampaignControls(game,keys);
+            world=controls.OpenWorld(File.ReadAllBytes(Town+"broken.bytes"),File.ReadAllBytes(Town+"repaired.bytes"));
+            world.LoadQuay=() => failQuay ? throw new IOException("missing picture") : new QuayWalk(Specification(),Floor());
+            world.LoadTown=spawn => failTown ? throw new IOException("missing town") : TownNav(spawn);
+            world.TravelFence=Fence;
+            world.TitleRetry=() => titles++;
+            world.SouthGate=first => { if (first) firsts++; else rematches++; OpenHomecoming(first); };
+            game.ShowHomecoming=world.OnHomecoming;
+            game.ShowSummit=OpenSummit;
+            visitPage=VisitPage.Closed;
+        }
+        void Qualify(bool gear=true, bool direct=false)
+        {
+            // QUALIFIED
+        }
+        // INPUT
+        void Key(InputKey down=InputKey.None,InputKey held=InputKey.None,int ms=17)
+        {
+            UnityKeyboardAdapter.Down=down; UnityKeyboardAdapter.Held=held;
+            world.Frame(ms,false);
+            UnityKeyboardAdapter.Down=UnityKeyboardAdapter.Held=InputKey.None;
+        }
+        void Street()
+        {
+            if (world.Nav.Y==728) world.Nav.Move(0,-126,false,false);
+            world.Nav.Move(846-world.Nav.X,0,false,false);
+            Must(world.Near=="south_ring" && world.Nav.X==846 && world.Nav.Y==602,"south street");
+        }
+        void Enter(int gate)
+        {
+            var q=world.Quay;
+            q.PointTo(gate);
+            foreach (var point in q.Route().ToArray()) q.Move(point%640-q.X,point/640-q.Y);
+            Must(world.Near==QuayMap.Ids[gate],"reach "+gate);
+            Key(InputKey.Z); Must(world.Prompt==gate && game.Walking,"prompt only");
+            Key(InputKey.Z);
+        }
+        void Crossing()
+        {
+            Street(); Key(InputKey.Z); Key(InputKey.Z);
+            Must(world.AtQuay && game.Walking && world.Quay.X==320 && world.Quay.Y==224 && world.Near==null,"spawn");
+        }
+        void Landing(int gate)
+        {
+            world.Sync();
+            var q=world.Quay;
+            var p=q.Map.sites[gate].solo;
+            Must(game.Walking && q.X==p[0] && q.Y==p[1] && world.Near==null,"door landing "+gate);
+        }
+        void Challenge(bool echo)
+        {
+            var runner=new TrialInputs("plain");
+            int seen=0;
+            for (int n=0; n<30000 && game.Running; n++)
+            {
+                if (!echo) seen|=1<<game.Trial.Step;
+                game.Tick(echo ? Input(game.Battle) : runner.Next(game.Trial));
+            }
+            Must(game.Cleared || game.Pending,$"battle should finish: step {game.Trial.Step}, {game.Trial.Failure}, hp {game.Trial.BossHp}");
+            if (!echo) Must(seen==63 && game.Trial.BossHp==0,"six phases");
+        }
+        void Geometry()
+        {
+            void Broken(Action make)
+            {
+                bool thrown=false;
+                try { make(); } catch (ArgumentException) { thrown=true; }
+                Must(thrown,"reject broken geometry");
+            }
+            var s=Specification();
+            var mask=Floor();
+            var q=new QuayWalk(s,mask);
+            Must(q.Nearby()<0 && q.Heading=="north","arrival outside");
+            foreach (int i in Enumerable.Range(0,6))
+            {
+                q.Land(i); Must(q.Nearby()<0,"exit outside "+i);
+                q.PointTo(i);
+                int last=q.Route().Last();
+                Must(last%640==s.sites[i].center[0] && last/640==s.sites[i].center[1],"route "+i);
+            }
+            q.Move(0,24); Must(q.Nearby()==-1,"exclusive 32");
+            q.Move(0,.001); Must(q.Nearby()==5,"just inside");
+            mask[266*640+320]=0;
+            var walled=new QuayWalk(s,mask); walled.Move(0,28);
+            Must(walled.Nearby()<0,"wall forbids click even with route around");
+            Array.Clear(mask,262*640,640);
+            Broken(()=>new QuayWalk(s,mask));
+            Broken(()=>new QuayWalk(s,new byte[24]));
+            s.sites[0].destination="C4-04";
+            Broken(()=>new QuayWalk(s,Floor()));
+            var b=File.ReadAllBytes(Town+"broken.bytes"); var r=File.ReadAllBytes(Town+"repaired.bytes");
+            r[602*1536+782]=0;
+            Broken(()=>new TownWalkV02(b,r).LandWest());
+        }
+        void GateTests()
+        {
+            Load(); Geometry();
+            Must(!world.SouthRingOpen && !world.MarkDoor(1),"new slot");
+            Qualify(); Load();
+            Must(world.SouthRingOpen && game.ReadSummit().Ready && game.CanEcho,"old eligible file");
+            P.level--; Must(!world.SouthRingOpen,"missing level"); P.level++;
+            P.world.worldFlags.Remove("clear:C4-04"); Must(!world.SouthRingOpen,"missing clear"); P.world.worldFlags.Add("clear:C4-04");
+            foreach(var id in new[]{"c4_c04_boss","c4_q05_close"})
+            { P.claimedRewards.Remove(id); Must(!world.SouthRingOpen,"missing "+id); P.claimedRewards.Add(id); }
+            Load();
+            var saved=File.ReadAllBytes(path);
+            Key(InputKey.Z); Must(game.SiteRoutes,"gate board");
+            game.PickSiteRow(game.Options.FindIndex(r=>r.name.Contains("抹平者")));
+            Must(visitPage==VisitPage.Summit,"south menu");
+            StartFromSummit();
+            Must(visitPage==VisitPage.Closed && game.Walking && world.Destination==4,"mark only");
+            world.Nav.Move(0,-126,false,false); world.Nav.Move(86,0,false,false);
+            Must(world.Near==null,"exclusive 40"); Street();
+            world.Touch("gate"); Must(!world.TravelOpen && game.Walking,"remote click");
+            Key(InputKey.Z,InputKey.Z);
+            for(int n=0;n<4;n++) Key(InputKey.Z,InputKey.Z);
+            Must(world.Prompt==6 && !world.AtQuay,"held");
+            Key(); world.Decide(false); Must(!world.TravelOpen && !world.AtQuay,"cancel");
+            failQuay=true; Key(InputKey.Z); Key(InputKey.Z);
+            Must(!world.AtQuay && world.Near=="south_ring" && world.Destination==4,"outbound rollback");
+            failQuay=false;
+            world.HasLight=true; Key(InputKey.Z); Key(InputKey.Z); Key(ms:599);
+            Must(world.Departing && world.DepartureFrame==51,"departure");
+            Key(ms:1);
+            Must(world.AtQuay && world.Quay.Guide==4 && world.ArrivalFrame==52,"transfer guide");
+            Key(ms:600); Must(world.ArrivalFrame<0,"arrival stops"); world.HasLight=false;
+            world.Shortcut(2); world.Touch("workshop"); OpenSummit();
+            Must(world.Panel==0 && !game.SiteMenu && visitPage==VisitPage.Closed,"no remote town");
+            failTown=true; Enter(5); Must(world.AtQuay && world.Near=="home_ring","return rollback");
+            controls.SetPaused(true); world.Rescue(); Must(titles==1 && world.AtQuay,"retry screen");
+            failTown=false; Enter(5);
+            Must(!world.AtQuay && world.Nav.X==782 && world.Nav.Y==602 && world.Motion.Frame.Face<0 && world.Near==null,"return west");
+            Crossing(); controls.SetPaused(true); world.Rescue();
+            Must(!world.AtQuay && world.Nav.X==720 && world.Nav.Y==728 && world.Destination<0,"rescue");
+            Crossing(); Load(); Must(!world.AtQuay && world.Near=="gate" && File.ReadAllBytes(path).SequenceEqual(saved),"session only");
+            Console.WriteLine("PASS eligibility, real J15 signpost, collision, hold, cancellation, arrival, rollback, rescue, reload");
+        }
+        void Battles()
+        {
+            Must(game.PinEcho(EchoPattern.All[0].Item),"pin");
+            Must(world.MarkDoor(0),"echo mark"); Crossing();
+            for(int i=0;i<4;i++)
+            {
+                Enter(i); Must(game.Running && game.Echo.Index==i && game.Battle.EncounterId==EchoLedger.Rooms[i],"encounter");
+                if (i==0)
+                {
+                    controls.SetPaused(true); world.Rescue(); Must(game.Running && world.AtQuay && controls.Paused,"no escape in battle"); controls.SetPaused(false);
+                    for(int n=0;n<50000 && game.Running;n++) game.Tick(default);
+                    Must(game.Defeated,"lost"); game.Retry(); Must(game.Running,"retry");
+                    game.Leave(); Landing(i); Enter(i);
+                    using(Lock())
+                    {
+                        Challenge(true); Must(game.Pending && !world.DoorResult && P.echo.Wins==0,"echo write lock");
+                        world.ChooseExit(0); game.Leave(); Must(game.Pending && world.AtQuay,"cannot bypass");
+                    }
+                    game.Confirm();
+                }
+                else Challenge(true);
+                Must(world.DoorResult && P.echo.Wins==i+1,"echo paid once");
+                if(i==3) { world.ChooseExit(2); Must(!world.AtQuay && world.Nav.X==782,"echo quick return"); }
+                else
+                {
+                    world.ChooseExit(0); Must(game.Running && game.Echo.Index==i && P.echo.Wins==i+1,"rematch");
+                    game.Leave(); Landing(i);
+                }
+            }
+            Must(P.echo.Target==EchoPattern.All[0].Item,"pin preserved");
+            var main=path;
+            var exact=ProfileCodec.Encode(P);
+            path=Path.GetFullPath("interrupted.json");
+            File.Copy(main+".bak",path); Load();
+            Must(game.Pending && !world.AtQuay && !world.MarkDoor(2),"resume before travel");
+            controls.SetPaused(true); world.Rescue(); Must(controls.Paused && game.Pending,"rescue blocked"); controls.SetPaused(false);
+            using(Lock()) { Key(InputKey.Z); Must(game.Pending && P.echo.Wins==3,"second write lock"); }
+            Key(InputKey.Z); Must(!game.Pending && world.Near=="gate" && ProfileCodec.Encode(P)==exact,"recover identical receipt");
+            path=main; Load();
+            Console.WriteLine("PASS four echo doors, defeat, retry, write lock, receipt, repeat, exits, pin");
+            Crossing(); Enter(4); Must(game.InTrial,"trial");
+            for(int n=0;n<30000 && game.Running;n++) game.Tick(default);
+            Must(game.Defeated,"trial failure"); game.Retry(); Must(game.InTrial && game.Running && game.Trial.Elapsed==0,"trial retry");
+            game.Leave(); Landing(4); Enter(4);
+            Challenge(false); Must(!world.DoorResult,"first ending");
+            using(Lock()) { game.Confirm(); Must(game.Pending && world.AtQuay && !game.Ended,"ending locked"); }
+            game.Confirm();
+            Must(game.Ended && visitPage==VisitPage.SouthGate && !world.AtQuay && firsts==1 && world.Nav.Y==728,"first handoff");
+            var receipt=File.ReadAllBytes(path);
+            visitChoices[0].choose(); Must(world.Destination==4 && !game.InRoom,"epilogue marks");
+            Crossing(); Enter(4); Challenge(false); Must(world.DoorResult,"repeat result");
+            world.ChooseExit(0); Must(game.Running && game.InTrial,"trial rematch");
+            Challenge(false); Key(InputKey.Z); Landing(4);
+            Enter(4); Challenge(false); world.ChooseExit(2);
+            Must(!world.AtQuay && visitPage==VisitPage.SouthGate && rematches==1 && firsts==1 && File.ReadAllBytes(path).SequenceEqual(receipt),"read without repayment");
+            Console.WriteLine("PASS trial withdrawal, 6 phases, locked first ending, reread, repeat, exits, no duplicate award");
+        }
+        public static void Verify()
+        {
+            var run=new M4Game { path=Path.GetFullPath("synth.json"),config=JsonSerializer.Deserialize<CombatConfig>(File.ReadAllText(Root+"Data/Campaign.json"),json) };
+            if (File.Exists(run.path)) throw new IOException("fresh isolated case required");
+            run.GateTests(); run.Battles();
+            Console.WriteLine("J42 PASS assertions="+run.assertions);
+        }
+    }
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "P11 presentation handoff; no command emission or simulation writes",
+  "clock": "SummonPact.Age",
+  "hz": 120,
+  "interval": "[tick,tick+durationTicks)",
+  "direction": "select same tick from independently rendered side; never flip",
+  "replayOnSample": false,
+  "loopInCombat": false,
+  "frameCanBeInterrupted": "all",
+  "snapshot": {
+    "source": "SummonSignal",
+    "orderKey": ["RunId", "CommandSequence", "Kind"],
+    "petReceiptExtraKey": ["PetInstanceId", "AttackSequence"],
+    "orderOrigin": "effect.byWeapon[visualId] at accepted tick; none uses gesture, no staff glow",
+    "afterSpawn": "use independent world transform; never rewind on pose change",
+    "hitAuthority": "J21 only"
+  },
+  "holds": {
+    "clips": ["rally-hold", "ember-hold", "mist-hold", "stone-hold"],
+    "ageInclusive": [1, 35],
+    "confirmedAtAge": 36,
+    "sampleTick": "holdAge - 1",
+    "requiresArmedInput": true,
+    "release": "discard anticipation; use only accepted J21 order if any",
+    "discard": ["Jump", "Hurt", "Blink", "CancelHolds", "contract expired for that slot", "pause", "focus lost"]
+  },
+  "presentationPriority": [
+    "terminal / new run / dismiss: clear all P11 caches",
+    "P12 down, hurt, blink or jumping: hide P11; do not queue stale orders",
+    "guard success accent if Ward remains and no newer accepted ground order",
+    "latest accepted ground order by CommandSequence",
+    "armed anticipation if supplied",
+    "ward-cast at 108 - Ward while Ward > 0",
+    "ordinary ground motion"
+  ],
+  "ward": {
+    "ageInclusive": [0, 107],
+    "perfectAgeInclusive": [0, 17],
+    "requireFrontForPerfect": true,
+    "confirmOnlyOn": "summon.guard.success",
+    "sequence": "WardSequence, not necessarily the last order sequence",
+    "accentMaxTicks": {"success": 24, "perfect": 30},
+    "stopAccentAtWardEnd": true,
+    "resumeByWardAge": true,
+    "restartOnBlock": false
+  },
+  "pause": "freeze simulation age and accepted order phase; drop cancelled holds",
+  "clear": ["RunId changed", "SuspendSummons", "DismissSummons", "death", "room clear", "retry", "room exit", "actor change"]
+}

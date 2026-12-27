@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "check.py": "09151d86600d32c725e057cf9870ab0634000bb610e129de123b669d6d60132b",
+    "Events.cs": "271588d59d0fc7a116fff4219688359bbafd61ee82e8de8caaf70c1f8cf82256",
+    "Offline.cs": "416d4bb4b3f3a13b0e61974e0c3b9b247192f829306d2cd2ceb61bd3eedbe52b",
+    "P22.patch": "13d4a049d3a39baae7a88ee6eeb0777c0f81c9dfc0bbce9c71eb5fa199c467c9"
+  },
+  "runs": {
+    "j23+j22": {
+      "directory": "events-kmvgy_zj",
+      "compiled_sources": 164,
+      "rollback_verified": true,
+      "log": [
+        "Assets\\Campaign\\Runtime\\Adventure\\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”",
+        "Assets\\Campaign\\Runtime\\Adventure\\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”",
+        "Assets\\Campaign\\Runtime\\Adventure\\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”",
+        "PASS display, delayed requests, timeout, monitor change, settings IO, device events",
+        "PASS keyboard, buttons, conflicts, rescue, pause, write lock, retry, reload",
+        "PASS loopback lobby and 120 Hz duel: host+guest settings, focus, fallback shortcut, neutral input",
+        "PASS P22 104 checks"
+      ],
+      "source_hashes": [
+        [
+          "Assets/Campaign/Runtime/Adventure/CampaignSounds.cs",
+          "550007e5f766c1b5f0f5033c1a35936d1c64e76ab07490f516b90753e9bcb3a0",
+          "56025bd1003b72eeeeb53f197863487e6851c623c0402ac247f98243017a071e"
+        ],
+        [
+          "Assets/Campaign/Runtime/Adventure/SettingsHud.cs",
+          "48e7f77cf92355e31b5efd8471e0c2e603bd35d3b606ba5abe5d371301d837dc",
+          "8dac13c8c0aa7fd57bb75fab81cd6f5ac6dc0184a09f64b4a30b6186b6a8eda2"
+        ],
+        [
+          "Assets/Campaign/Runtime/Adventure/SettingsSession.cs",
+          "9f68f4feb97d828380b13b0a385985e388ffe435073012ddaa8e87e02d8d87d0",
+          "e58d024376e5c98edb3474a3f15a12e28f203816434fbf120e62b7addfd9c271"
+        ],
+        [
+          "Assets/Campaign/Runtime/Adventure/TownAtlas.cs",
+          "e80f7b9d4f089237574da40b03a46f9bfc4fb7f7de41faa15975165bca7d06fe",
+          "3dd6836bf875aee82ce603954ceb9d05c598d18f7b3e9c877e42b8bea6dfaf50"
+        ],
+        [
+          "Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs",
+          "d0180e5797886d8389a56b57841f7d1139376844b4044a1a3baa609fd39cc104",
+          "b6e3a62616973b84b3fd6c0be3292333b5a44fb4819b4ca4d8cd431f0cfa6a2d"
+        ],
+        [
+          "Assets/Campaign/Runtime/Input/InputRouter.cs",
+          "fdc948de206b2caeb0628f9dc3a5dad441f87cdf58604777d1ba620eb65c09e7",
+          "f30ced1ba577af89839fbe56f6afd1a56f003bbb175d17b714e4a8aae7d8173c"
+        ],
+        [
+          "Assets/Campaign/Runtime/Input/InputSettingsStore.cs",
+          "dc0424f8770fbf8f3d3360d8229225fd08deb60eb69ef4c8bacd0e879eab19b7",
+          "26239baf76616b168a0c5452128671f085ae881f92149c76df28bbcbf0caa409"
+        ],
+        [
+          "Assets/Campaign/Runtime/Input/KeyBindingOverlay.cs",
+          "aa44162ed4830ac0790ce05948cf1334d86cf5ae2862aee0c6813b5e799df1bc",
+          "d23c33ecf10e89b10c49fdae3ff58460fc1f82b61354b225706ff55f6bbd9f7c"
+        ]
+      ]
+    },
+    "j43": {
+      "directory": "events-3i0kxyss",
+      "compiled_sources": 169,
+      "rollback_verified": true,
+      "log": [
+        "Assets\\Campaign\\Runtime\\Adventure\\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”",
+        "Assets\\Campaign\\Runtime\\Adventure\\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”",
+        "Assets\\Campaign\\Runtime\\Adventure\\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”",
+        "PASS display, delayed requests, timeout, monitor change, settings IO, device events",
+        "PASS keyboard, buttons, conflicts, rescue, pause, write lock, retry, reload",
+        "PASS loopback lobby and 120 Hz duel: host+guest settings, focus, fallback shortcut, neutral input",
+        "PASS P22 104 checks"
+      ],
+      "source_hashes": [
+        [
+          "Assets/Campaign/Runtime/Adventure/CampaignSounds.cs",
+          "550007e5f766c1b5f0f5033c1a35936d1c64e76ab07490f516b90753e9bcb3a0",
+          "56025bd1003b72eeeeb53f197863487e6851c623c0402ac247f98243017a071e"
+        ],
+        [
+          "Assets/Campaign/Runtime/Adventure/SettingsHud.cs",
+          "0b2d4c546118a3a7255f7bda06f8a193e2d6a41e4a04bc77f6686b18a5a4600c",
+          "823660bdbd6c7db20e5beeb7dbb5533bc0f1955efb56fd8b3f3050e06bfb0ad2"
+        ],
+        [
+          "Assets/Campaign/Runtime/Adventure/SettingsSession.cs",
+          "9f68f4feb97d828380b13b0a385985e388ffe435073012ddaa8e87e02d8d87d0",
+          "e58d024376e5c98edb3474a3f15a12e28f203816434fbf120e62b7addfd9c271"
+        ],
+        [
+          "Assets/Campaign/Runtime/Adventure/TownAtlas.cs",
+          "35c9f576a09d9ecf090984802c09a168dc93251b0d0c23494968c81fe9e4df39",
+          "4fea673ab45cd7a9ed5c37f9f7bbb094d6d7eb5c223e6f31b8a150472a81248d"
+        ],
+        [
+          "Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs",
+          "d0180e5797886d8389a56b57841f7d1139376844b4044a1a3baa609fd39cc104",
+          "b6e3a62616973b84b3fd6c0be3292333b5a44fb4819b4ca4d8cd431f0cfa6a2d"
+        ],
+        [
+          "Assets/Campaign/Runtime/Input/InputRouter.cs",
+          "fdc948de206b2caeb0628f9dc3a5dad441f87cdf58604777d1ba620eb65c09e7",
+          "f30ced1ba577af89839fbe56f6afd1a56f003bbb175d17b714e4a8aae7d8173c"
+        ],
+        [
+          "Assets/Campaign/Runtime/Input/InputSettingsStore.cs",
+          "dc0424f8770fbf8f3d3360d8229225fd08deb60eb69ef4c8bacd0e879eab19b7",
+          "26239baf76616b168a0c5452128671f085ae881f92149c76df28bbcbf0caa409"
+        ],
+        [
+          "Assets/Campaign/Runtime/Input/KeyBindingOverlay.cs",
+          "aa44162ed4830ac0790ce05948cf1334d86cf5ae2862aee0c6813b5e799df1bc",
+          "d23c33ecf10e89b10c49fdae3ff58460fc1f82b61354b225706ff55f6bbd9f7c"
+        ]
+      ]
+    }
+  }
+}

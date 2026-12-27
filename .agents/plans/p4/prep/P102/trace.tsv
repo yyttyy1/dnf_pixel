@@ -1,0 +1,18 @@
+case	result	process_assertions
+swordsman	P71 row parity, malformed edits, alias/receipt protection	74
+summoner	P71 row parity, malformed edits, alias/receipt protection	148
+storage	3 exclusive locks, replace denial, retry once, lease exclusion, two contenders	185
+recovery	10 forward/identity fences, one-copy recovery, two-copy refusal	247
+V11	two zero imports; no historical credit	267
+V12	two zero imports; no historical credit	287
+V13	two zero imports; no historical credit	307
+V14	two zero imports; no historical credit	327
+V15	two zero imports; no historical credit	347
+Jump15	two zero imports; no historical credit	367
+V11	cold reopen both characters reversed	4
+V12	cold reopen both characters reversed	8
+V13	cold reopen both characters reversed	12
+V14	cold reopen both characters reversed	16
+V15	cold reopen both characters reversed	20
+Jump15	cold reopen both characters reversed	24
+storage	process restart retained receipt, progress and references	25

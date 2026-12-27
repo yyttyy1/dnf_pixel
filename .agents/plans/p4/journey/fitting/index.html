@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暮铃镇 · 试衣镜</title>
+<link rel="stylesheet" href="player.css">
+<main>
+  <header>
+    <h1><span>暮铃镇</span>试衣镜</h1>
+    <div id="actors" role="group" aria-label="职业"></div>
+  </header>
+  <div class="desk">
+    <section aria-label="站街预览">
+      <div id="stage">
+        <canvas id="hero" width="256" height="192" aria-label="角色预览"></canvas>
+        <div id="notice" role="status">正在准备衣装…</div>
+      </div>
+      <div class="turn">
+        <button id="left" aria-label="向左转身"></button>
+        <output id="view"></output>
+        <button id="right" aria-label="向右转身"></button>
+      </div>
+    </section>
+    <aside>
+      <h2>手持武器</h2><div role="group" aria-label="手持武器" id="weapons"></div>
+      <div id="dress"><h2>上衣</h2><div role="group" aria-label="上衣" id="sleeves"></div></div>
+      <h2>皮肤颜色</h2><div role="group" aria-label="皮肤颜色" id="tones"></div>
+    </aside>
+  </div>
+</main>
+<script src="../../next/J48/index.js"></script>
+<script src="../../next/J53/index.js"></script>
+<script src="../../next/J54/index.js"></script>
+<script src="../../next/J58/index.js"></script>
+<script src="../../next/J55/palette.js"></script>
+<script src="standing.js"></script>
+<script src="mirror.js"></script>
+<script src="player.js"></script>
+</html>

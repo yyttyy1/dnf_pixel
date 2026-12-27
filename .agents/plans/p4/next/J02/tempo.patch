@@ -1,0 +1,11 @@
+--- a/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
++++ b/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
+@@ -54,5 +54,7 @@
+                         (e.State != EnemyState.Approaching && !(bellNextTurn == 0 && e.State == EnemyState.Staggered))) return;
+                     BellY = Y >= (Back + Front) * .5f ? Back + 36 : Front - 36;
+-                    bellAimMs = BellTrackMs;
++                    // The first lure is already signalled during the 900 ms phase stagger.
++                    // Preserve the full red tell and the normal cycle after this first lure.
++                    bellAimMs = bellNextTurn == 0 ? 480 : BellTrackMs;
+                     BellStep = GateBellStep.Lure;
+                     goto case GateBellStep.Lure;

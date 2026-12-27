@@ -1,0 +1,282 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -144,7 +144,11 @@
+                 {
+                     if (Button(746,y+17,498,Key(Interact)+"   "+game.SitePrompt(near),true)) TouchSite();
+                 }
+-                else Label(749,y+19,498,Key(MoveLeft)+Key(MoveUp)+Key(MoveDown)+Key(MoveRight)+" 移动    "+Key(Pause)+" 菜单    "+Key(QuickSave)+" 保存",small);
++                else
++                {
++                    Label(749,y+4,498,Key(MoveLeft)+Key(MoveUp)+Key(MoveDown)+Key(MoveRight)+" 移动    "+Key(Pause)+" 菜单    "+Key(QuickSave)+" 保存",small,36);
++                    Label(749,y+40,498,AtlasShortcutHint(),small,36);
++                }
+                 if (ResidentClick()) SetAtlas(AtlasPage.Residents);
+                 return;
+             }
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -10,6 +10,54 @@
+         static readonly string[] AtlasNames = { "", "远行指南", "角色名册", "衣橱", "居民", "怪物图鉴", "委托册",
+             "装备工坊", "暮铃镇志", "旧档继承", "剑技道场", "召唤试炼", "双人大厅" };
+         AtlasPage atlas;
++        bool clearAtlasFocus;
++
++        // Never steal a player binding. Reserve F4 for the system and F5 for quick save.
++        InputKey AtlasShortcut(InputKey preferred)
++        {
++            if (keys.Profile.FindOwner(preferred) == InputActionId.None) return preferred;
++            for (var key = preferred == InputKey.F2 ? InputKey.F6 : InputKey.F7;
++                 key <= InputKey.F12; key = (InputKey)((int)key + 2))
++                if (keys.Profile.FindOwner(key) == InputActionId.None) return key;
++            return InputKey.None;
++        }
++
++        string AtlasShortcutHint()
++        {
++            var rosterKey = AtlasShortcut(InputKey.F2);
++            var hallKey = AtlasShortcut(InputKey.F3);
++            return (rosterKey == InputKey.None ? "" : rosterKey + " 名册    ") +
++                   (hallKey == InputKey.None ? "" : hallKey + " 双人大厅");
++        }
++
++        // J42 suppresses street shortcuts while transferring or at the quay.
++        partial void BlockAtlasShortcut(ref bool blocked);
++
++        bool OpenAtlasShortcut()
++        {
++            if (!game.Walking || tab != 0 || game.SiteMenu || game.Practice != null || !focused || release ||
++                controls.Paused || settingsOpen || bindings.IsOpen || openKeys || UnityEngine.Input.compositionString.Length != 0)
++                return false;
++            bool blocked = false;
++            BlockAtlasShortcut(ref blocked);
++            if (blocked) return false;
++            if (UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F2))) SetAtlas(AtlasPage.Roster);
++            else if (UnityKeyboardAdapter.IsDown(AtlasShortcut(InputKey.F3))) SetAtlas(AtlasPage.Lobby);
++            else return false;
++            return true;
++        }
++
++        bool CancelRosterForm()
++        {
++            if (atlas != AtlasPage.Roster || rosterForm == RosterForm.Browse) return false;
++            rosterForm = RosterForm.Browse;
++            rosterFocusField = rosterConfirm = false;
++            rosterCursor = 0;
++            rosterDraft = "";
++            rosterNote = null;
++            clearAtlasFocus = true;
++            return true;
++        }
+ 
+         void ReloadRoster()
+         {
+@@ -22,6 +70,8 @@
+         {
+             if (next == atlas || (next != AtlasPage.Closed && !game.Walking)) return;
+             if (atlas == AtlasPage.Lobby) CloseLobby();
++            CancelRosterForm();
++            clearAtlasFocus = true;
+             atlas = next;
+             Fence();
+             game.Sound(next == AtlasPage.Closed ? "UiCancel" : "UiConfirm");
+@@ -29,17 +79,20 @@
+ 
+         bool TickAtlas()
+         {
+-            if (atlas == AtlasPage.Closed) return false;
++            if (atlas == AtlasPage.Closed) return OpenAtlasShortcut();
+             if (!game.Walking) { SetAtlas(AtlasPage.Closed); return false; }
+             // Lobby heartbeats must continue even when focus is on another window.
+-            if (atlas == AtlasPage.Lobby) TickLobby();
++            if (atlas == AtlasPage.Lobby) { TickLobby(!PreferencesFrame()); return true; }
+             if (PreferencesFrame()) return true;
+             if (atlas == AtlasPage.EchoHunt) { EchoBoardKeys(); return true; }
+             var back = keys.Profile.GetKey(InputActionId.Pause);
+-            bool editing = atlas == AtlasPage.Roster || atlas == AtlasPage.Saves || atlas == AtlasPage.Lobby;
++            bool editing = atlas == AtlasPage.Roster || atlas == AtlasPage.Saves;
+             if (editing || back == InputKey.None) back = InputKey.Escape;
+             if (UnityKeyboardAdapter.IsDown(back) && UnityEngine.Input.compositionString.Length == 0)
+-                SetAtlas(AtlasPage.Closed);
++            {
++                if (CancelRosterForm()) { Fence(); game.Sound("UiCancel"); }
++                else SetAtlas(AtlasPage.Closed);
++            }
+             else if (atlas == AtlasPage.Sword) TickSword(Time.unscaledDeltaTime);
+             else if (atlas == AtlasPage.Summon) TickSummon(Time.unscaledDeltaTime);
+             return true;
+@@ -47,6 +100,7 @@
+ 
+         void DrawAtlas()
+         {
++            if (clearAtlasFocus) { GUI.FocusControl(null); clearAtlasFocus = false; }
+             if (atlas == AtlasPage.EchoHunt) { DrawEchoHunt(); return; }
+             Panel(46,53,1188,614);
+             Label(80,69,294,"暮铃镇   /   冒险册",title);
+@@ -62,7 +116,7 @@
+                     return;
+                 }
+             }
+-            Label(76,595,1126,atlas == AtlasPage.Lobby ? "离开双人大厅会断开连接。练习不影响战役进度。" : StoryLine,small,54);
++            Label(76,595,1126,atlas == AtlasPage.Lobby ? "Esc 逐级返回：练习 → 房间 → 连接 → 街上。切换页签会断开连接，练习不结算奖励。" : StoryLine,small,54);
+             var area = new Rect(0,0,900,450);
+             GUI.BeginGroup(new Rect(314,132,area.width,area.height));
+             try
+--- a/Assets/Campaign/Runtime/Features/duel/CoopDuel.cs
++++ b/Assets/Campaign/Runtime/Features/duel/CoopDuel.cs
+@@ -33,10 +33,10 @@
+         bool Held(InputActionId id) => keys.IsHeld(id) || UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(id));
+         string K(InputActionId id) => keys.KeyLabel(id);
+ 
+-        internal void Tick(float delta)
++        internal void Tick(float delta, bool allowInput)
+         {
+             int mask = 0;
+-            if (Application.isFocused)
++            if (allowInput && Application.isFocused)
+             {
+                 if (Held(MoveLeft)) mask |= BellRaid.Left;
+                 if (Held(MoveRight)) mask |= BellRaid.Right;
+--- a/Assets/Campaign/Runtime/Features/lan/LanPeer.cs
++++ b/Assets/Campaign/Runtime/Features/lan/LanPeer.cs
+@@ -12,6 +12,7 @@
+     public sealed class LanPeer : IDisposable
+     {
+         public const int DefaultPort = 27961;
++        const string JoinFailed = "无法连接房主，房间可能已满或已关闭。请核对地址与端口后重试。";
+         public const int MaxBytes = 16384;
+         const int MaxPending = 256, QueueBytes = 256 * 1024;
+         const int HeartbeatMs = 2000, TimeoutMs = 12000, ConnectMs = 6000;
+@@ -106,7 +107,7 @@
+                 connecting = socket.BeginConnect(ip, port, null, null);
+                 return true;
+             }
+-            catch (SocketException) { return Fail("无法连接房主，请检查地址与端口"); }
++            catch (SocketException) { return Fail(JoinFailed); }
+         }
+ 
+         void Open()
+@@ -153,7 +154,7 @@
+                 if (outgoing.Count == 0 && now - lastSent >= HeartbeatMs) Enqueue(new byte[2]);
+                 Flush();
+             }
+-            catch (SocketException) { Fail(Connecting ? "无法连接房主，请检查地址与端口" : "队友连接已中断"); }
++            catch (SocketException) { Fail(Connecting ? JoinFailed : "队友连接已中断，请重新组队。"); }
+             catch (DecoderFallbackException) { Fail("收到无效的联机消息"); }
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
+@@ -12,6 +12,7 @@
+         string lobbyNick, lobbyRoom = "暮铃远征队", lobbyAddress = "", lobbyHostIPs;
+         string lobbyPort = LanPeer.DefaultPort.ToString();
+         GUIStyle lobbyField, lobbyHead, lobbyText, lobbyHint, lobbyAction;
++        static readonly string[] LobbyFields = { "LobbyNick", "LobbyPort", "LobbyRoom", "LobbyAddress" };
+ 
+         void CloseLobby()
+         {
+@@ -44,30 +45,48 @@
+             lobbyDuel = playing ? new CoopDuel(lobbySession.Host, lobbySession.SendDuel, keys, font) : null;
+         }
+ 
+-        void TickLobby()
++        void LeaveLobbyRoom()
++        {
++            lobbySession.Disconnect("已离开房间，可重新连接。");
++            LobbyBackground(false);
++            Fence();
++        }
++
++        void TickLobby(bool allowInput)
+         {
+             var room = lobbySession;
+             if (room == null) return;
+-            bool wasActive = room.Active;
++            bool wasActive = room.Active, wasFighting = room.Fighting;
+             room.Tick(Time.unscaledDeltaTime);
+             LobbyBackground(room.Active);
++            // A remote return or disconnect must not consume the same key on the new page.
++            if (wasActive != room.Active || wasFighting != room.Fighting) { Fence(); return; }
++            allowInput &= focused && UnityEngine.Input.compositionString.Length == 0;
++            if (allowInput && UnityKeyboardAdapter.IsDown(InputKey.Escape))
++            {
++                if (room.Fighting) { room.Return(); Fence(); }
++                else if (room.Active) LeaveLobbyRoom();
++                else SetAtlas(AtlasPage.Closed);
++                return;
++            }
+             if (lobbyDuel != null)
+             {
+-                lobbyDuel.Tick(Time.unscaledDeltaTime);
+-                if (lobbyDuel != null && lobbyDuel.ExitRequested) room.Return();
++                lobbyDuel.Tick(Time.unscaledDeltaTime, allowInput);
++                if (lobbyDuel != null && lobbyDuel.ExitRequested) { room.Return(); Fence(); }
+                 return;
+             }
+-            if (!focused || wasActive != room.Active || !UnityKeyboardAdapter.IsDown(InputKey.Enter)) return;
++            if (!allowInput || !UnityKeyboardAdapter.IsDown(InputKey.Enter)) return;
+             bool shift = UnityKeyboardAdapter.IsHeld(InputKey.LeftShift) || UnityKeyboardAdapter.IsHeld(InputKey.RightShift);
+             if (!room.Active) LobbyConnect(!shift);
+-            else if (shift) room.Start();
+-            else room.Toggle();
++            else if (shift && room.CanStart) { room.Start(); Fence(); }
++            else if (!shift && room.CanToggle) room.Toggle();
+         }
+ 
+         void LobbyConnect(bool host)
+         {
+             lobbySession.Open(host, lobbyNick, lobbyRoom, lobbyAddress, lobbyPort);
+             if (!lobbySession.Active) return;
++            Fence();
+             LobbyBackground(true);
+             if (host)
+             {
+@@ -92,9 +111,21 @@
+ 
+         void LobbySetup()
+         {
++            var e = Event.current;
++            string focus = null;
++            if (e.type == EventType.KeyDown && UnityKeyboardAdapter.FromKeyCode(e.keyCode) == InputKey.Tab &&
++                UnityEngine.Input.compositionString.Length == 0 && !release)
++            {
++                int index = Array.IndexOf(LobbyFields, GUI.GetNameOfFocusedControl());
++                if (index < 0 && e.shift) index = 0;
++                focus = LobbyFields[(index + (e.shift ? -1 : 1) + LobbyFields.Length) % LobbyFields.Length];
++                e.Use();
++            }
+             Label(24, 66, 100, "昵称", lobbyText);
++            GUI.SetNextControlName(LobbyFields[0]);
+             lobbyNick = GUI.TextField(new Rect(88, 66, 282, 42), lobbyNick, 12, lobbyField);
+             Label(391, 66, 76, "端口", lobbyText);
++            GUI.SetNextControlName(LobbyFields[1]);
+             lobbyPort = GUI.TextField(new Rect(455, 66, 110, 42), lobbyPort, 5, lobbyField);
+             Label(585, 66, 300, "双方端口一致，Tab 切换输入框", lobbyHint);
+ 
+@@ -102,8 +133,11 @@
+             Panel(460, 130, 420, 222);
+             Label(40, 140, 370, "我是房主   /   房间名", lobbyText);
+             Label(480, 140, 370, "我是队友   /   房主 IPv4 地址", lobbyText);
++            GUI.SetNextControlName(LobbyFields[2]);
+             lobbyRoom = GUI.TextField(new Rect(40, 185, 380, 42), lobbyRoom, 16, lobbyField);
++            GUI.SetNextControlName(LobbyFields[3]);
+             lobbyAddress = GUI.TextField(new Rect(480, 185, 380, 42), lobbyAddress, 15, lobbyField);
++            if (focus != null) GUI.FocusControl(focus);
+             Label(40, 232, 380, "建好后把地址和端口告诉队友。", lobbyHint);
+             Label(480, 232, 380, "填房主提供的地址，例如 192.168.1.6。", lobbyHint);
+             if (LobbyButton(new Rect(40, 283, 380, 50), "创建双人房    Enter", true)) LobbyConnect(true);
+@@ -138,12 +172,12 @@
+                     room.Ready ? "已准备，等待队友或房主开始。" : "请双方准备，随后由房主开始。", lobbyText);
+                 Label(24, 318, 852, "跨过红线，分站两座钟台破盾，一起夹击核心。离开此页会断开连接。", lobbyHint);
+                 if (LobbyButton(new Rect(22, 377, 251, 52), (room.Ready ? "取消准备" : "准备") + "    Enter", !room.Ready, room.CanToggle)) room.Toggle();
+-                if (room.Host && LobbyButton(new Rect(290, 377, 333, 52), "开始合作战    Shift + Enter", true, room.CanStart)) room.Start();
++                if (room.Host && LobbyButton(new Rect(290, 377, 333, 52), "开始合作战    Shift + Enter", true, room.CanStart))
++                { room.Start(); Fence(); }
+             }
+             if (LobbyButton(new Rect(658, 377, 220, 52), room.Host ? "关闭房间" : "离开房间"))
+             {
+-                room.Disconnect("已离开房间，可重新连接。");
+-                LobbyBackground(false);
++                LeaveLobbyRoom();
+             }
+         }
+ 

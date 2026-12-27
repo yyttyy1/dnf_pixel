@@ -1,0 +1,5 @@
+PASS R1 host=a: expiry, cancel, stale tickets, pre/post commit reconnect, gate race, lock, retry, receipt barrier, first handoff, split exit
+PASS east A/B: lobby, same-map barrier, both missing assets, 4 side doors per seat, north and west landings, unchanged saves
+PASS R2 host=b: expiry, cancel, stale tickets, pre/post commit reconnect, gate race, lock, retry, receipt barrier, first handoff, split exit
+PASS west B/A: lobby, same-map barrier, both missing assets, 4 side doors per seat, north and west landings, unchanged saves
+PASS 395 checks, 50 seat observations

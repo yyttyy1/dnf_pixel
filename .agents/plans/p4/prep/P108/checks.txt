@@ -1,0 +1,35 @@
+C# 9: 323 production scripts; 1387 unique asset GUIDs; collision and duplicate rejected
+P39 replay 2fa8f6c830770df9637a3aa459d6a5f009666ea2ca1229843031ab322f955b4e
+Admission: real command catalog, gates 15/30, unlearned, duplicate, empty pet, MP-1, unequipped, jump, miss, CD-1 and exact CD OK
+Arc: MP 52 -> 20 -> 0; 18 ticks; duplicate collider, group receipts 32/21, two owner deaths, same command across ward OK
+Geometry: both facings, clipped endpoints, vertical/diagonal return to moved owner, 1.5x attack, no pursuit refund or interrupt OK
+Wall: 24 + 144 ticks, 18 damage, front projectile once, depth and distance edge, high/charge/boss/rear pass, no precision or MP OK
+Cleanup: 9 reasons x windup/live, 35/36 renewal, same pet, return at age 137 only, no autonomous damage OK
+Host/replay: 165 ticks x 4; same IDs after buffer clear and repeated read-only HUD queries; no second press expires at tick 140
+PASS 159
+P95 replay fc983a0d8722ce7f8329aa10f7a8a8fc0e221301e0a0f159e1476d320df8c6ca
+original: P96 constants, level/role/MP/partner gates; one charge 36, CD 2304 at 0.8, 35/36 and 17/18 OK
+Geometry: 48/480, caps, duplicate collider, 42/43 and 16/17, moving targets, reverse and diagonal, two deaths OK
+Lifecycle: 9 cancellations x 2 phases (recall on exact echo tick), pause/restore, 359/360, CD 2879/2880 OK
+Priority: jump/blink/renewal/F-G-H, perfect defense, 1.5x attack + rally, no gear proc or interruption, P99 mask 7 OK
+C1-01 Lv49 MP 390->390 phase idle, scale 12, HP 5000
+C1-01 Lv50 MP 399->363 phase echo, scale 12.2, HP 4219.1997
+P98 real C1-01 Lv49/50 + P99 mask 7, chapter damage and effective cost OK
+120-tick replay twice, clear + P97 live sampling; PASS 299
+P108 replay e676cfda3fb53239a272bbb4da4b99188f7214398b657d0c15ef3a2df0305f1f
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+v1 old → chorus → old: remaps preserved; 6 collisions, cancel, swap, digit guard, restore, malformed and duplicate rejected
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Lantern ×2 base orders only; mirror full + 3 practice input paths, no accidental attacks/dials; range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+19 captures panels.jsonl f53beaa3209de0bc90fee6874936f9c58d58ce8df9f0af1410f1af59851af7bd
+11 captures mist-panels.jsonl 48ec1895db38dc60ab9b5c05128ba6678b3c6d3753381d55d4cfc9416acf526f
+Rollback P88 close: 20 replaced, 35 additions excluded, 2637 original files verified

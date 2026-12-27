@@ -1,0 +1,43 @@
+runtime.log
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+
+build.log
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+
+play.log
+PASS E2 roster mismatch rejected both directions
+PASS SS-0-normal battles=2 returns=1 drops=0
+PASS SS-1-normal battles=2 returns=1 drops=0
+PASS SS-0-rtt120 battles=2 returns=1 drops=0
+PASS SS-1-rtt120 battles=2 returns=1 drops=0
+PASS SS-1-jitter battles=2 returns=1 drops=0
+PASS SS-0-jitter battles=2 returns=1 drops=0
+PASS SS-1-drop battles=2 returns=1 drops=4
+PASS SS-0-drop battles=2 returns=1 drops=4
+PASS SS-0-returns battles=4 returns=3 drops=0
+PASS SS-1-returns battles=4 returns=3 drops=0
+PASS SM-0-normal battles=2 returns=1 drops=0
+PASS SM-1-normal battles=2 returns=1 drops=0
+PASS SM-0-rtt120 battles=2 returns=1 drops=0
+PASS SM-1-rtt120 battles=2 returns=1 drops=0
+PASS SM-1-jitter battles=2 returns=1 drops=0
+PASS SM-0-jitter battles=2 returns=1 drops=0
+PASS SM-1-drop battles=2 returns=1 drops=4
+PASS SM-0-drop battles=2 returns=1 drops=4
+PASS SM-0-returns battles=4 returns=3 drops=0
+PASS SM-1-returns battles=4 returns=3 drops=0
+PASS MM-0-normal battles=2 returns=1 drops=0
+PASS MM-1-normal battles=2 returns=1 drops=0
+PASS MM-0-rtt120 battles=2 returns=1 drops=0
+PASS MM-1-rtt120 battles=2 returns=1 drops=0
+PASS MM-1-jitter battles=2 returns=1 drops=0
+PASS MM-0-jitter battles=2 returns=1 drops=0
+PASS MM-1-drop battles=2 returns=1 drops=4
+PASS MM-0-drop battles=2 returns=1 drops=4
+PASS MM-0-returns battles=4 returns=3 drops=0
+PASS MM-1-returns battles=4 returns=3 drops=0
+P19 passed=30/30

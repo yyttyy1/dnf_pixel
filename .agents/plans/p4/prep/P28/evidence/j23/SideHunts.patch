@@ -1,0 +1,1993 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -27,13 +27,14 @@
+         internal int Selected;
+         internal bool InTrial => Trial.State != TrialState.Town;
+         internal bool InRoom => InTrial || Battle != null;
+-        internal bool Pending => EndingRetry || EchoPending || First.RewardBlocked || route.PendingNode != null;
++        internal bool Pending => HuntPending || EndingRetry || EchoPending || First.RewardBlocked || route.PendingNode != null;
+         internal bool EndingRetry { get; private set; }
+         internal Action ShowSummit;
+         internal Action<bool> ShowHomecoming;
+         internal int PatrolOffer { get; private set; } = -1;
+         internal bool Defeated => Practice != null ? Practice.Done && !Practice.Passed : Battle?.Phase == BattlePhase.Defeated || Trial.State == TrialState.Failed;
+-        internal bool Cleared => Echo != null ? Echo.Victory != null && !EchoPending :
++        internal bool Cleared => Hunt != null ? Hunt.State == SideHunts.HuntState.Won && !HuntPending :
++            Echo != null ? Echo.Victory != null && !EchoPending :
+             Practice != null ? Practice.Passed : InTrial ? Trial.State == TrialState.Cleared : First.Active ?
+             First.Completed || First.GateReached : Battle != null && route.Phase != ChapterPhase.Fighting && !Defeated && !Pending;
+         internal bool Running => InRoom && !Defeated && !Cleared && !Pending;
+@@ -169,6 +170,7 @@
+ 
+         internal void Confirm()
+         {
++            if (Hunt != null) { if (HuntPending) RecordSeal(); else if (!Running) LeaveHunt(); return; }
+             if (Trail.Active) return;
+             if (InTrial && Cleared) { ConfirmEnding(); return; }
+             if (EchoPending) { PayEcho(); return; }
+@@ -186,6 +188,7 @@
+ 
+         internal void Leave()
+         {
++            if (Hunt != null) { if (!HuntPending) LeaveHunt(); return; }
+             if (Echo != null) { if (!EchoPending) LeaveEcho(); return; }
+             if (Practice != null) { EndPractice(); return; }
+             if (Pending) return;
+@@ -209,6 +212,7 @@
+ 
+         internal void Retry()
+         {
++            if (Hunt != null) { RetryHunt(); return; }
+             if (Practice != null) { if (Practice.Done) StartDrill(Practice.CounterMode); return; }
+             if (!Defeated || Pending) return;
+             if (Echo != null) { Echo.Retry(); NewRound(); Message = "重新挑战回响"; return; }
+@@ -229,6 +233,7 @@
+                 return;
+             }
+             if (!Running) return;
++            if (Hunt != null) { TickHunt(command); return; }
+             if (Echo != null) { TickEcho(command); return; }
+             if (InTrial) { Trial.Tick(command); DrainTrial(); return; }
+             if (First.Active)
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -180,7 +180,8 @@
+                     Label(76,241,694,"首章测试已完成。回到街上，打开冒险册中的角色名册可切换角色。",body,100);
+                 if (game.SiteCount>0) Label(76,524,698,game.SiteRow(game.SiteIndex).hint,small,66);
+                 Panel(841,126,386,474);
+-                if (game.RumorPanel > 1) DrawRumorPanel();
++                if (game.HuntOffer != null && (game.SiteIndex == 1 || game.RumorPanel == 1)) DrawHuntGuide();
++                else if (game.RumorPanel > 1) DrawRumorPanel();
+                 else
+                 {
+                     Label(879,151,309,"随身菜单",title);
+@@ -294,6 +295,7 @@
+         }
+         void ResultMenu()
+         {
++            if (game.Hunt != null) { HuntResult(); return; }
+             DrawReport();
+             if (game.InTrial && game.Cleared) { DrawFinaleHud(); DrawEndingReceipt(); return; }
+             if (game.InTrial && game.Defeated && !game.Pending) { TrialFailureMenu(); return; }
+@@ -311,6 +313,9 @@
+         void FightHud()
+         {
+             if (game.InTrial) { TrialFightHud(); DrawFinaleHud(); return; }
++            if (game.Hunt != null) HuntHud();
++            else
++            {
+             Panel(22,18,1236,124);
+             {
+                 var b = game.Battle;
+@@ -325,6 +330,7 @@
+             ShowBoss3(game.Battle);
+             ShowBoss4(game.Battle);
+             DrawReport();
++            }
+             if (game.Battle.Summon != null) { SummonBar(game.Battle.Summon); return; }
+             {
+                 Panel(22,634,1236,36);
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -56,6 +56,7 @@
+ 
+         void EndSite()
+         {
++            HuntOffer = null;
+             ActiveSite = null;
+             SiteTab = dialogIndex = 0;
+             dialog.Clear();
+@@ -89,7 +90,7 @@
+             if (!Walking || id == null || !LandmarkVisible(id)) return false;
+             int chapter = SiteChapter(id);
+             if (id == TrackedSite) StopTracking();
+-            if (chapter > 1)
++            if (chapter > 1 || chapter == 1 && Rumors.Chapter(1).Done)
+             {
+                 Refresh();
+                 ActiveSite = id;
+@@ -173,6 +174,7 @@
+                 Confirm(); // entering repair review replaces the menu and sets ActiveSite again
+                 return;
+             }
++            if (index == 1 && HuntOffer != null) { EnterHunt(); return; }
+             if (RumorPanel > 1) { RespondAtLandmark(RumorPanel, index); return; }
+             var item = dialog[index];
+             if (item.tab != 0) { SiteTab = item.tab; return; }
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -9,7 +9,7 @@
+ namespace DnfPixel.Adventure
+ {
+     // 只读战斗快照。人物、敌人与招式共用规则坐标和时钟，不参与命中。
+-    internal sealed class CombatSliceView : IDisposable
++    internal sealed partial class CombatSliceView : IDisposable
+     {
+         private const int PixelsPerUnit = 32;
+         private readonly Transform root = new GameObject("Trial Mountain").transform;
+@@ -114,7 +114,8 @@
+         // Campaign-only entry; legacy stages still call SetBackdrop with their own sprites.
+         internal void SetCampaignBackdrop(Campaign campaign, Sprite mountain, Sprite tower)
+         {
+-            string path = BattleScenery.PathFor(campaign.Battle.EncounterId, campaign.ClockFight, campaign.First.BellAvailable);
++            hunt = campaign.Hunt;
++            string path = BattleScenery.PathFor(hunt == null ? campaign.Battle.EncounterId : "C" + hunt.Elite.Chapter + "-01", campaign.ClockFight, campaign.First.BellAvailable);
+             var active = scenery.Resolve(path);
+             SetBackdrop(active ? active : campaign.ClockFight ? tower : mountain);
+         }
+@@ -228,14 +229,14 @@
+             bool alive = enemy != null && enemy.IsAlive;
+             view.Body.enabled = alive;
+             view.Shadow.enabled = alive;
+-            view.Warning.enabled = alive && enemy.IsWarning && enemy.CurrentAttack != null
++            view.Warning.enabled = hunt == null && alive && enemy.IsWarning && enemy.CurrentAttack != null
+                 && !mine.ReplacesWarning(enemy) && !rift.ReplacesWarning(enemy) && !court.ReplacesWarning(enemy);
+             view.Edge.enabled = view.Warning.enabled;
+             if (!alive) return;
+ 
+             Vector3 feet = Position(enemy.X, enemy.Y);
+-            view.Pose.Read(enemy, elapsedMs);
+-            var sprite = monsters.Frame(view.Pose);
++            if (hunt == null) view.Pose.Read(enemy, elapsedMs);
++            var sprite = hunt == null ? monsters.Frame(view.Pose) : HuntPose();
+             view.Body.sprite = sprite ? sprite : enemyFallback;
+             view.Body.transform.position = feet;
+             view.Shadow.transform.position = feet;
+@@ -338,6 +339,7 @@
+ 
+         public void Dispose()
+         {
++            ReleaseHuntArt();
+             mine.Dispose(); rift.Dispose(); court.Dispose();
+             art.Dispose();
+             foreach (var view in enemyViews)
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -21,13 +21,13 @@
+         {
+             get
+             {
+-                var site = Nav.Nearby(Visual.ClueHidden);
++                var site = Nav.Nearby(Visual.ClueHidden && !game.Rumors.Chapter(1).Done);
+                 return site != null && game.LandmarkVisible(site) ? site : null;
+             }
+         }
+         internal TownRumors Rumors => game.Rumors;
+         int shortcut;
+-        bool room;
++        bool room, huntReturn;
+         internal int Panel => shortcut != 0 ? shortcut : game.SiteTab;
+ 
+         internal WorldDriver(Campaign game, CampaignControls controls, InputRouter keys, byte[] broken, byte[] repaired)
+@@ -42,7 +42,8 @@
+         internal void Sync()
+         {
+             bool away = game.InRoom || game.Trail.Active;
+-            if (room && !away) Nav.Reset();
++            if (room && !away && !huntReturn) Nav.Reset();
++            huntReturn = game.Hunt != null;
+             if (room != away) { Motion.Reset(1); SummonMotion?.Reset(); }
+             room = away;
+             if (room) { shortcut = 0; game.StopTracking(); }
+--- a/Assets/Campaign/Runtime/Features/j09/LandmarkHud.cs
++++ b/Assets/Campaign/Runtime/Features/j09/LandmarkHud.cs
+@@ -55,8 +55,8 @@
+                 if (Button(266, 386, 604, "严砧 · 查看轨铜来源")) ShowRailCopper();
+                 return true;
+             }
+-            if (!rumor.Available && (!rumor.Done || chapter == 1)) return false;
+-            string action = rumor.Done ? (chapter == 3 ? "灯下重看两岸" : "井边重看亮口") : "带路 · " + rumor.Name;
++            if (!rumor.Available && !rumor.Done) return false;
++            string action = rumor.Done ? (chapter == 1 ? "带路 · 回访点灯人旧址" : chapter == 3 ? "灯下重看两岸" : "井边重看亮口") : "带路 · " + rumor.Name;
+             if (Button(266, 386, 604, action) && game.TrackRumor(chapter)) SetAtlas(AtlasPage.Closed);
+             return true;
+         }
+--- a/Assets/Campaign/Runtime/Features/j09/TownRumors.cs
++++ b/Assets/Campaign/Runtime/Features/j09/TownRumors.cs
+@@ -42,7 +42,7 @@
+             MountainGate = Changed("C4-04");
+             bool lamp = Paid("c1_h01_lamplighter") || profile.world.discoveredEvents.Contains(WorldService.HiddenEventId);
+             chapters = new[] {
+-                new TownRumor("点灯人", "cracked_wall", "东街尽头 · 裂墙，回旧塔引冲锋撞墙",
++                new TownRumor("点灯人", "cracked_wall", lamp ? "东街尽头 · 回访点灯人旧址" : "东街尽头 · 裂墙，回旧塔引冲锋撞墙",
+                     Paid("c1_q01_patrol_report"), towerOffer, lamp),
+                 new TownRumor("第七班", "shift_board", "北街 · 工坊西侧，循轨找铜牌",
+                     Changed("C2-03"), Open("C2-H1"), Changed("C2-H1")),
+@@ -86,7 +86,7 @@
+         {
+             if (!Walking || chapter < 1 || chapter > 4) return false;
+             var rumor = Rumors.Chapter(chapter);
+-            if (!rumor.Available && !(chapter > 1 && rumor.Done)) return false;
++            if (!rumor.Available && !rumor.Done) return false;
+             TrackedChapter = chapter;
+             Message = rumor.Directions;
+             Sound("UiConfirm");
+@@ -113,13 +113,13 @@
+             int chapter = SiteChapter(id);
+             if (chapter == 0) return true;
+             var rumor = Rumors.Chapter(chapter);
+-            return chapter == 1 ? !rumor.Done : rumor.Known;
++            return chapter == 1 || rumor.Known;
+         }
+ 
+         string LandmarkPrompt(int chapter)
+         {
+             var item = Rumors.Chapter(chapter);
+-            if (item.Done) return "回看 · " + item.Name;
++            if (item.Done) return "回访与挑战 · " + item.Name;
+             if (chapter == 3 && !item.Available) return "读舟册 · 水路未开";
+             return chapter == 1 && !item.Available ? "查看裂墙" : "调查 · " + item.Name;
+         }
+@@ -138,16 +138,19 @@
+             if (item.Done)
+             {
+                 Message = chapter switch {
++                    1 => "裂墙旁亮着一盏新灯。点灯人回来后，每晚都来这里换灯芯。",
+                     2 => "七面铜牌靠在一起，严砧把七个人的名字都刻在了背面。",
+                     3 => "船头轻碰堤岸。栖笛笑了：原来这一拍，要等船回来才能唱。",
+                     _ => "星图合拢。璃灯在图边添了一把小椅子，留给最晚回家的人。"
+                 };
+                 string lesson = chapter switch {
++                    1 => "点灯人已平安回来，东街的灯一直亮着。",
+                     2 => "引锤砸断铜栓，等炉门打开再进攻。过载时避开发亮的热轨。",
+                     3 => "潮印锁红前靠近司闸，锁红后撤开。回流时退上干岸。",
+                     _ => "先离开旧脚位，穿亮口上青盘。等倒影回刻，再打露出的核心。"
+                 };
+                 dialog.Add(("返回街上", lesson, -1, 0));
++                OfferHunt(chapter);
+                 return;
+             }
+             if (!item.Available)
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntBattle.cs
+@@ -0,0 +1,152 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.SideHunts
++{
++    public enum HuntState { Fighting, Won, Lost, Retreated }
++
++    public sealed partial class HuntBattle
++    {
++        public IElite Elite { get; }
++        readonly Func<BattleSimulation> start;
++        public BattleSimulation Battle { get; private set; }
++        public HuntState State { get; private set; }
++        public HuntFrame Frame { get; private set; }
++
++        public HuntBattle(IElite elite, bool summoner, CombatConfig config, CombatBuild build = null,
++            string[] slots = null, Action<BattleSimulation> attach = null)
++        {
++            Elite = elite ?? throw new ArgumentNullException(nameof(elite));
++            var locked = build?.Clone();
++            var skills = (string[])slots?.Clone();
++            start = () => {
++                var battle = new BattleSimulation(config, false, locked, skills);
++                if (summoner)
++                {
++                    if (attach == null) battle.EnableSummoner();
++                    else attach(battle);
++                }
++                return battle;
++            };
++            Begin();
++        }
++
++        void Begin()
++        {
++            Battle = start();
++            Frame = new HuntFrame(Battle, Battle.HuntSpawn(Elite.Chapter, Elite.Name, Elite.MaxHp));
++            Elite.Reset(Frame);
++            State = HuntState.Fighting;
++        }
++
++        internal static HuntHit Classify(CombatEvent e)
++        {
++            if (e.Type != CombatEventType.Hit || !(e.Damage > 0)) return HuntHit.None;
++            if (e.SourceId == "player") return e.Detail switch {
++                "Break" => HuntHit.Break, "swordsman_star_lift" => HuntHit.StarLift,
++                "swordsman_far_arc" => HuntHit.FarArc, _ => HuntHit.Other
++            };
++            return e.TargetId != null && e.Detail == "summon.hit.mist" && e.SourceId?.StartsWith("pet.mist.", StringComparison.Ordinal) == true
++                ? HuntHit.Owl : HuntHit.Other;
++        }
++
++        public void Step(CombatCommand command, Action<CombatEvent> observe = null)
++        {
++            if (State != HuntState.Fighting) return;
++            var f = Frame;
++            f.Tick++;
++            f.Marks.Clear();
++            float before = f.EnemyHp;
++            Battle.HuntTick(command, f.DamageScale);
++            f.HitDamage = before - f.EnemyHp;
++            f.Staggered = false;
++            f.HitSource = HuntHit.None;
++            while (Battle.TryDrainEvent(out var e))
++            {
++                f.HitSource |= Classify(e);
++                if (e.Type == CombatEventType.Interrupted && e.SourceId == "player" &&
++                    e.TargetId == Battle.Enemies[0].InstanceId) f.Staggered = true;
++                observe?.Invoke(e);
++            }
++            if (f.EnemyHp <= 0) { Finish(HuntState.Won); return; }
++            Elite.Step(f);
++            while (Battle.TryDrainEvent(out var effect)) observe?.Invoke(effect);
++            if (f.Hp <= 0) Finish(HuntState.Lost);
++        }
++
++        void Finish(HuntState state)
++        {
++            State = state;
++            Battle.ClearPendingInput();
++            Battle.DismissSummons();
++            Frame.Marks.Clear();
++            Frame.Cue = "";
++        }
++
++        public bool Retry()
++        {
++            if (State != HuntState.Lost) return false;
++            Begin();
++            return true;
++        }
++
++        public bool Retreat()
++        {
++            if (State != HuntState.Fighting && State != HuntState.Lost) return false;
++            Finish(HuntState.Retreated);
++            return true;
++        }
++    }
++}
++
++// In the same assembly, so the optional room can use both professions' real hit resolution,
++// including armor, stagger, facing, guard and blink, without exposing campaign setters.
++namespace DnfPixel.Combat
++{
++    public sealed partial class BattleSimulation
++    {
++        internal CombatEnemy HuntSpawn(int chapter, string name, float health)
++        {
++            if (enemyAi || chapter < 1 || chapter > 4 || !(health > 0) || float.IsInfinity(health))
++                throw new ArgumentException("Invalid side hunt");
++            var id = "side_hunt_" + chapter;
++            var attack = new EnemyAttackDefinition { id = id, enemyId = id, interruptible = true };
++            var definition = new EnemyDefinition { id = id, name = name, maxHp = health, kind = "elite",
++                radius = 24, depthRadius = 16, attacks = new[] { id } };
++            enemies = new[] { new CombatEnemy(definition, new[] { attack }, id, 600, 500) };
++            return enemies[0];
++        }
++
++        internal void HuntTick(CombatCommand command, float scale)
++        {
++            // Signal successful Break / owner-ordered owl intercept. The elite owns the
++            // active window; an out-of-window command still costs its normal MP and cooldown.
++            var foe = enemies[0];
++            foe.State = EnemyState.Warning;
++            foe.CurrentAttack = foe.Attacks[0];
++            float prior = build.attackScale;
++            build.attackScale *= Math.Clamp(scale, 0, 5);
++            try { Tick(command); }
++            finally { build.attackScale = prior; }
++        }
++
++        internal bool HuntStrike(CombatEnemy foe, float damage)
++        {
++            if (!(damage > 0) || float.IsInfinity(damage) || !foe.IsAlive || !RoomActive) return false;
++            float before = Hp;
++            foe.Attacks[0].damage = damage;
++            ReceiveEnemyHit(foe, foe.Attacks[0]);
++            CheckRoom();
++            return Hp < before;
++        }
++
++        internal float HuntMana(CombatEnemy foe, float amount, bool refund)
++        {
++            if (!(amount > 0) || float.IsInfinity(amount) || !foe.IsAlive || !RoomActive) return 0;
++            float before = Mp;
++            Mp = refund ? Math.Min(MaxMp, Mp + amount) : Math.Max(0, Mp - amount);
++            if (Mp < before) Emit(CombatEventType.MpDrained, foe.InstanceId, "player", before - Mp, X, Y);
++            return Math.Abs(Mp - before);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntBattle.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: fb0aabcd7ad66d1c2f70b76d7ff39f15
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntCampaign.cs
+@@ -0,0 +1,109 @@
++using System;
++using DnfPixel.Combat;
++using DnfPixel.Progression;
++using DnfPixel.SideHunts;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class Campaign
++    {
++        // These are cosmetic journal borders. They never count as a claim, a cleared room or a kill.
++        static readonly string[] seals = { "", "归灯", "止轨", "平潮", "留刻" };
++        static string SealKey(int chapter) => "cosmetic.side_hunt." + chapter;
++        internal bool HasSeal(int chapter) => P.unlockedFeatures.Contains(SealKey(chapter));
++        internal string SealLabel(int chapter) => "纪念框 · " + seals[chapter];
++        internal HuntBattle Hunt { get; private set; }
++        internal bool HuntPending { get; private set; }
++        GameProfile huntOwner;
++        internal IElite HuntOffer { get; private set; }
++
++        void OfferHunt(int chapter)
++        {
++            var rumor = Rumors.Chapter(chapter);
++            if (!rumor.Done || ActiveSite != rumor.Site) return;
++            HuntOffer = chapter switch {
++                1 => new Elite1(), 2 => new Elite2(), 3 => new Elite3(), 4 => new Elite4(),
++                _ => throw new ArgumentOutOfRangeException(nameof(chapter))
++            };
++            dialog.Add(((HasSeal(chapter) ? "再战 · " : "可选挑战 · ") + HuntOffer.Name,
++                HasSeal(chapter) ? "已收录，不重复发放。可随时撤回原地。" :
++                "基础数值同步。首次胜利点亮图鉴的" + SealLabel(chapter) + "。跳过不影响主线。", -1, 0));
++        }
++
++        void EnterHunt()
++        {
++            if (!SiteMenu || HuntOffer == null || HuntOffer.Chapter != RumorPanel) return;
++            var rumor = Rumors.Chapter(RumorPanel);
++            if (ActiveSite != rumor.Site || !rumor.Done) return;
++            var build = Service.CreateBuild();
++            // A Lv.50 revisit must still show the opening. As in SoloTrial, project only
++            // the four base values; learned slots, cooldown and equipment effects survive.
++            build.maxHp = BattleSimulation.PlayerMaxHp;
++            build.maxMp = BattleSimulation.PlayerMaxMp;
++            build.attackScale = 1;
++            build.damageReductionPercent = 0;
++            var skills = P.skillLoadout.Snapshot(build);
++            bool summoner = P.classId == CharacterClassCatalog.Summoner;
++            var encounter = new HuntBattle(HuntOffer, summoner, config, build, skills, SummonGear.Attach);
++            EndSite();
++            Hunt = encounter;
++            huntOwner = P;
++            Battle = Hunt.Battle;
++            regionalBuild = build;
++            regionalSkills = skills;
++            NewRound();
++            Message = Hunt.Elite.Guide;
++        }
++
++        void TickHunt(CombatCommand command)
++        {
++            // Keep campaign bounty, boss and first-clear observers outside this room.
++            Hunt.Step(command, e => {
++                if (e.Type == CombatEventType.Hit) Sound("Hit");
++                if (e.Type == CombatEventType.PlayerHurt) Sound("Hurt");
++                if (e.Type == CombatEventType.PerfectBlocked) Sound("Perfect");
++            });
++            if (Hunt.State == HuntState.Won) RecordSeal();
++            else if (Hunt.State == HuntState.Lost) { Message = Hunt.Elite.Guide; Sound("Defeat"); }
++        }
++
++        void RecordSeal()
++        {
++            if (Hunt?.State != HuntState.Won) return;
++            int n = Hunt.Elite.Chapter;
++            HuntPending = true;
++            if (P != huntOwner || !Rumors.Chapter(n).Done) { Message = "角色记录已变化，未写入纪念框。"; return; }
++            bool first = !HasSeal(n);
++            if (first && !Service.TryCommitAtomic(candidate => {
++                if (P != huntOwner || candidate.unlockedFeatures.Contains(SealKey(n))) return "纪念记录已变化。";
++                candidate.unlockedFeatures.Add(SealKey(n));
++                return null;
++            }, out Message)) { Sound("UiError"); return; }
++            HuntPending = false;
++            Message = first ? "已点亮图鉴的" + SealLabel(n) : "再次获胜，纪念框已收录。";
++            Win("RoomClear");
++        }
++
++        void RetryHunt()
++        {
++            if (!Hunt.Retry()) return;
++            Battle = Hunt.Battle;
++            NewRound();
++            Message = Hunt.Elite.Guide;
++        }
++
++        internal void LeaveHunt()
++        {
++            if (Hunt == null) return;
++            Hunt.Retreat();
++            HuntPending = false;
++            Hunt = null;
++            huntOwner = null;
++            Battle = null;
++            regionalBuild = null;
++            regionalSkills = null;
++            Refresh();
++            Message = "已回到传闻原址。";
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntCampaign.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: 74c43d79e7f535a2d863210a070d6819
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntFrame.cs
+@@ -0,0 +1,66 @@
++using System;
++using System.Collections.Generic;
++using DnfPixel.Combat;
++
++namespace DnfPixel.SideHunts
++{
++    [Flags]
++    public enum HuntHit { None = 0, Other = 1, Break = 2, Owl = 4, StarLift = 8, FarArc = 16 }
++
++    public interface IElite
++    {
++        int Chapter { get; }
++        string Name { get; }
++        string Guide { get; }
++        float MaxHp { get; }
++        void Reset(HuntFrame f);
++        void Step(HuntFrame f);
++    }
++
++    public readonly struct HuntMark
++    {
++        public readonly string Kind;
++        public readonly float X, Y, HalfWidth, HalfDepth;
++        public HuntMark(string kind, float x, float y, float halfWidth, float halfDepth)
++        {
++            Kind = kind; X = x; Y = y; HalfWidth = halfWidth; HalfDepth = halfDepth;
++        }
++    }
++
++    // One room, one fresh frame. Player actions resolve first; the elite reacts to actual hits.
++    public sealed class HuntFrame
++    {
++        readonly BattleSimulation battle;
++        readonly CombatEnemy enemy;
++        internal HuntFrame(BattleSimulation battle, CombatEnemy enemy)
++        { this.battle = battle; this.enemy = enemy; }
++
++        public int Tick { get; internal set; }
++        public float X => battle.X;
++        public float Y => battle.Y;
++        public float Hp => battle.Hp;
++        public float Mp => battle.Mp;
++        public float MaxHp => battle.MaxHp;
++        public float MaxMp => battle.MaxMp;
++        public float JumpHeight => battle.JumpHeight;
++        public bool Summoner => battle.Summon != null;
++        public bool Guard => battle.GuardActive || battle.Summon?.Ward > 0;
++        public bool Phased => battle.Summon?.Phased == true;
++        public float EnemyX { get => enemy.X; set => enemy.X = value; }
++        public float EnemyY { get => enemy.Y; set => enemy.Y = value; }
++        public int Facing { get => enemy.Facing; set => enemy.Facing = value < 0 ? -1 : 1; }
++        public float EnemyHp => enemy.Health;
++        public float HitDamage { get; internal set; }
++        public HuntHit HitSource { get; internal set; }
++        public bool Staggered { get; internal set; }
++        public bool Interrupted => Staggered && HitDamage > 0 && (HitSource & (HuntHit.Break | HuntHit.Owl)) != 0;
++        public float DamageScale { get; set; } = 1;
++        public string Cue = "";
++        public int Pose;
++        public readonly List<HuntMark> Marks = new List<HuntMark>();
++
++        public bool Strike(float damage) => battle.HuntStrike(enemy, damage);
++        public float Drain(float amount) => battle.HuntMana(enemy, amount, false);
++        public float Refund(float amount) => battle.HuntMana(enemy, amount, true);
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntFrame.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: 91f8fe16b7389d31294cad93fff62532
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntView.cs
+@@ -0,0 +1,126 @@
++using System.Collections.Generic;
++using DnfPixel.Combat;
++using DnfPixel.SideHunts;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class CombatSliceView
++    {
++        HuntBattle hunt;
++        readonly Dictionary<int, Sprite> huntFrames = new Dictionary<int, Sprite>();
++
++        internal static Texture2D HuntSheet(int chapter) => Resources.Load<Texture2D>("P4/SideHunts/elite" + chapter);
++
++        Sprite HuntPose()
++        {
++            int pose = hunt.Frame.Pose, chapter = hunt.Elite.Chapter;
++            int key = chapter * 1024 + pose;
++            if (huntFrames.TryGetValue(key, out var sprite)) return sprite;
++            var sheet = HuntSheet(chapter);
++            if (sheet && sheet.width == 1024 && pose >= 0 && pose / 8 < sheet.height / 128)
++            {
++                var rect = new Rect(128 * (pose % 8), sheet.height - 128 * (1 + pose / 8), 128, 128);
++                sprite = Sprite.Create(sheet, rect, new Vector2(.5f, 12f / 128), 32, 0, SpriteMeshType.FullRect);
++            }
++            huntFrames.Add(key, sprite);
++            return sprite;
++        }
++
++        void ReleaseHuntArt()
++        {
++            foreach (var sprite in huntFrames.Values) if (sprite) Object.Destroy(sprite);
++            huntFrames.Clear();
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        Texture2D railShield;
++
++        void DrawHuntGuide()
++        {
++            var elite = game.HuntOffer;
++            int n = elite.Chapter;
++            bool framed = game.HasSeal(n);
++            Label(876,145,335,"图鉴 · " + elite.Name,title);
++            TrialLine(962,196,140,140,framed ? Gold : Jade);
++            TrialLine(966,200,132,132,Ink);
++            var sheet = CombatSliceView.HuntSheet(n);
++            if (sheet)
++            {
++                float h = 128f / sheet.height;
++                GUI.DrawTextureWithTexCoords(new Rect(968,202,128,128),sheet,new Rect(0,1-h,.125f,h));
++            }
++            Label(876,337,328,framed ? game.SealLabel(n) : "首次战胜可点亮纪念框",small,34);
++            Label(876,371,328,elite.Guide,small,132);
++        }
++
++        // Project the same rectangular hit regions through the stage camera. Clip to the
++        // walkable floor; the gold dashed line is a preview, solid red is the actual lock.
++        void HuntMarkHud(HuntMark mark, int chapter)
++        {
++            float fit = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
++            float scale = Screen.height / (stage.orthographicSize * 64f * fit);
++            int X(float x) => Mathf.RoundToInt(640 + (x - BattleSimulation.Width / 2) * scale);
++            int Y(float y) => Mathf.RoundToInt(360 + (y - BattleSimulation.Height / 2) * scale);
++            bool shield = chapter == 2 && (mark.Kind == "prop" || mark.Kind == "target");
++            int l = X(Mathf.Max(BattleSimulation.Left, mark.X - mark.HalfWidth));
++            int r = X(Mathf.Min(BattleSimulation.Right, mark.X + mark.HalfWidth));
++            int t = Y(Mathf.Max(BattleSimulation.Back, mark.Y - mark.HalfDepth));
++            int b = Y(Mathf.Min(BattleSimulation.Front, mark.Y + mark.HalfDepth));
++            if (l >= r || t >= b) return;
++            bool preview = mark.Kind == "target" || mark.Kind == "track";
++            Color color = mark.Kind == "ram" ? Ivory : mark.Kind == "safe" || shield && preview ? Jade :
++                preview || shield ? Gold : new Color32(255,106,84,255);
++            TrialLine(l,t,r-l,b-t,new Color(color.r,color.g,color.b,.15f));
++            int span = preview && !shield ? 9 : 2048;
++            for (int x = l; x < r; x += span + 6)
++            {
++                int w = Mathf.Min(span, r-x);
++                TrialLine(x,t,w,3,color); TrialLine(x,b-3,w,3,color);
++            }
++            for (int y = t; y < b; y += span + 6)
++            {
++                int h = Mathf.Min(span, b-y);
++                TrialLine(l,y,3,h,color); TrialLine(r-3,y,3,h,color);
++            }
++            if (mark.Kind == "safe" && r-l > 40)
++                for (int i=0; i<8; i++)
++                {
++                    int y = (t+b)/2;
++                    TrialLine(l+6+i,y-7+i,3,3,Ivory); TrialLine(l+6+i,y+7-i,3,3,Ivory);
++                    TrialLine(r-9-i,y-7+i,3,3,Ivory); TrialLine(r-9-i,y+7-i,3,3,Ivory);
++                }
++            if (!shield) return;
++            if (!railShield) railShield = Resources.Load<Texture2D>("P4/SideHunts/railshield");
++            if (railShield) GUI.DrawTextureWithTexCoords(new Rect(l,t,r-l,b-t),railShield,
++                mark.X < BattleSimulation.Width / 2 ? new Rect(0,0,1,1) : new Rect(1,0,-1,1));
++        }
++
++        void HuntHud()
++        {
++            var hunt = game.Hunt;
++            var f = hunt.Frame;
++            foreach (var mark in f.Marks) HuntMarkHud(mark,hunt.Elite.Chapter);
++            Panel(22,18,1236,124);
++            Label(45,25,700,$"{hunt.Elite.Name}  {f.EnemyHp:0}/{hunt.Elite.MaxHp:0}     生命 {f.Hp:0}/{f.MaxHp:0}    蓝量 {f.Mp:0}/{f.MaxMp:0}");
++            Label(45,79,1090,f.Cue,small);
++            ShowMobility(hunt.Battle);
++        }
++
++        void HuntResult()
++        {
++            Panel(230,160,820,365);
++            Label(266,185,740,game.Hunt.Elite.Name + (game.Defeated ? " · 挑战失败" :
++                game.HuntPending ? " · 纪念框未保存" : " · 挑战成功"),title);
++            Label(266,240,740,game.Message,body,134);
++            if (game.Defeated && Button(266,408,324,Key(Retry) + "   原地重试",true))
++            { game.Retry(); controls.Flush(); DrawStage(); return; }
++            if (game.HuntPending && Button(266,408,324,"放弃此次纪念并离开"))
++            { game.LeaveHunt(); controls.Flush(); DrawStage(); return; }
++            if (Button(662,408,346,Key(Interact) + (game.HuntPending ? "   重试保存" : "   回到原址"),!game.Defeated)) Confirm();
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/HuntView.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: f7c02971c1e73eb4614746c41de5492d
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P24/Elite1.cs
+@@ -0,0 +1,79 @@
++using System;
++
++namespace DnfPixel.SideHunts
++{
++    // The lantern takes exactly two snapshots. Neither target follows the player.
++    public sealed class Elite1 : IElite
++    {
++        public int Chapter => 1;
++        public string Name => "引灯匠";
++        public string Guide => "虚框还会换一次。提灯举过斗笠、实框落锁后上下闪身；灯砸空时回身追击。";
++        public float MaxHp => 380;
++
++        // Zero-based age in an individual cast, at 120 Hz. Atlas rows progress
++        // from rest through lift, lock, impact, exposed and relight.
++        public const int Lift = 48, Lock = 120, Drop = 192, ImpactEnd = 216;
++        public const int Relight = 360, Cycle = 408;
++        public const float HalfWidth = 62, HalfDepth = 25;
++        public const float CounterScale = 1.5f;
++        int age;
++        float targetX, targetY;
++        bool opened;
++
++        public void Reset(HuntFrame f)
++        {
++            age = 0;
++            targetX = targetY = 0;
++            opened = false;
++            f.EnemyX = 480;
++            f.EnemyY = 500;
++            f.Facing = -1;
++            f.DamageScale = 1;
++            f.Cue = Guide;
++            f.Pose = 0;
++        }
++
++        // Shared with the illustrated bestiary. The miss gives a long blackout;
++        // a landed hit goes straight from impact to relighting the lamp.
++        public static int PoseAt(int t)
++        {
++            if (t < Lift) return t * 8 / Lift;
++            if (t < Lock) return 8 + (t - Lift) * 8 / (Lock - Lift);
++            if (t < Drop) return 16 + (t - Lock) * 8 / (Drop - Lock);
++            if (t < ImpactEnd) return 24 + (t - Drop) * 8 / (ImpactEnd - Drop);
++            if (t < Relight) return 32 + (t - ImpactEnd) * 8 / (Relight - ImpactEnd);
++            return 40 + (t - Relight) * 8 / (Cycle - Relight);
++        }
++
++        public void Step(HuntFrame f)
++        {
++            f.Pose = PoseAt(age);
++            if (age <= Lock && f.X != f.EnemyX) f.Facing = f.X < f.EnemyX ? -1 : 1;
++            if (age == Lift || age == Lock)
++            {
++                targetX = f.X;
++                targetY = f.Y;
++            }
++            if (age >= Lift && age <= Drop)
++                f.Marks.Add(new HuntMark(age < Lock ? "target" : "danger", targetX, targetY, HalfWidth, HalfDepth));
++
++            if (age == Drop)
++            {
++                bool inside = Math.Abs(f.X - targetX) <= HalfWidth && Math.Abs(f.Y - targetY) <= HalfDepth;
++                opened = !inside || !f.Strike(32);
++            }
++            // HuntBattle already applied this tick's player attack. These values
++            // therefore boost hits at Drop + 1 through Relight, exactly 168 ticks.
++            f.DamageScale = opened && age >= Drop && age < Relight ? CounterScale : 1;
++            if (age < Lift) f.Cue = "灯芯亮起 · 看斗笠上方";
++            else if (age < Lock) f.Cue = "虚框 · 还会换一次落点";
++            else if (age < Drop) f.Cue = "实框已锁 · 上下闪开";
++            else if (age < Relight) f.Cue = opened ? "灯灭 · 反击伤害增加一半" : "等实框锁住再上下走";
++            else f.Cue = "重新点灯";
++
++            ++age;
++            if (age == ImpactEnd && !opened) age = Relight;
++            if (age == Cycle) { age = 0; opened = false; }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P24/Elite1.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: 5c40ab1edcce561a16cb480b603511ca
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P24.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 748fc20eb5204ee3c1118e52609af019
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P25/Elite2.cs
+@@ -0,0 +1,132 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.SideHunts
++{
++    // The far bumper alternates with the cart's direction. A sidestep after lock can
++    // avoid the ram, but only aligning the chassis with the bumper opens the casing.
++    public sealed class Elite2 : IElite
++    {
++        public int Chapter => 2;
++        public string Name => "脱钩车";
++        public string Guide => "车头指左引上轨，指右引下轨。虚线时与轨盾并排，实线后上下躲开。铁壳减伤一半；撞盾露芯 2 秒，按原伤害的两倍反击。";
++        public float MaxHp => 420;
++
++        public const int Windup = 24, Reading = 120, Locked = 64, Opening = 240;
++        public const float HalfLength = 46, HalfDepth = 28, ShieldDepth = 20, ShieldWidth = 12;
++        public const float Clearance = 36, Speed = 10, RamDamage = 36;
++        const int Brake = 48;
++        const float Armour = .5f;
++        public enum Motion { Raise, Read, Lock, Run, Open, BrakeOnly }
++        public Motion Phase { get; private set; }
++        public int Age { get; private set; }
++        public float ShieldX => left ? 108 : BattleSimulation.Width - 108;
++        public float ShieldY => left ? 450 : 556;
++        public bool Aligned { get; private set; }
++
++        bool left, contact, impact;
++        int Direction => left ? -1 : 1;
++        float EndX => Aligned ? ShieldX - Direction * (ShieldWidth + HalfLength) :
++            left ? BattleSimulation.Left + HalfLength : BattleSimulation.Right - HalfLength;
++
++        public void Reset(HuntFrame f)
++        {
++            f.EnemyX = 860;
++            f.EnemyY = 500;
++            left = true;
++            Begin(f);
++        }
++
++        void Begin(HuntFrame f)
++        {
++            contact = impact = Aligned = false;
++            f.Facing = Direction;
++            f.DamageScale = Armour;
++            f.Cue = left ? "车头向左 · 引到上轨盾" : "车头向右 · 引到下轨盾";
++            f.Pose = 0;
++            Enter(Motion.Raise);
++        }
++
++        void Enter(Motion phase) { Phase = phase; Age = 0; }
++
++        public void Step(HuntFrame f)
++        {
++            // The pose shown on the last tick of a phase belongs to that phase.
++            if (Phase == Motion.Raise && Age == Windup) Enter(Motion.Read);
++            if (Phase == Motion.Read && Age == Reading) Enter(Motion.Lock);
++            if (Phase == Motion.Lock && Age == Locked) Enter(Motion.Run);
++            if ((Phase == Motion.Open && Age == Opening) || (Phase == Motion.BrakeOnly && Age == Brake))
++            {
++                left = !left;
++                Begin(f);
++            }
++            if (Phase == Motion.Read)
++            {
++                // Follow the feet only during the dashed tell. Do not snap a late
++                // teleport across the screen or retarget during the solid tell.
++                float aim = Math.Max(450, Math.Min(556, f.Y));
++                f.EnemyY += Math.Max(-3, Math.Min(3, aim - f.EnemyY));
++                Aligned = Math.Abs(f.EnemyY - ShieldY) <= ShieldDepth;
++            }
++            if (Phase == Motion.Run && impact) Enter(Aligned ? Motion.Open : Motion.BrakeOnly);
++            f.Facing = Direction;
++            f.Marks.Add(new HuntMark(Aligned ? "target" : "prop", ShieldX, ShieldY, ShieldWidth, ShieldDepth));
++            switch (Phase)
++            {
++                case Motion.Raise:
++                    f.Pose = Age / 6;
++                    break;
++                case Motion.Read:
++                    f.Pose = 4 + Age / 10 % 4;
++                    f.Cue = Aligned ? "已对盾 · 等实线再躲" : left ? "虚线向左 · 走上轨" : "虚线向右 · 走下轨";
++                    Lane(f, "track");
++                    break;
++                case Motion.Lock:
++                    f.Pose = 8 + Age / 16;
++                    f.Cue = f.EnemyY <= 503 ? "实线锁轨 · 向下躲" : "实线锁轨 · 向上躲";
++                    Lane(f, "danger");
++                    break;
++                case Motion.Run:
++                    if (Age > 0) f.EnemyX += Direction * Math.Min(Speed, Math.Abs(EndX - f.EnemyX));
++                    impact = f.EnemyX == EndX;
++                    f.Pose = 12 + Age / 4 % 4;
++                    f.Cue = left ? "向左冲撞 · 让开车身" : "向右冲撞 · 让开车身";
++                    if (!contact)
++                    {
++                        Lane(f, "danger");
++                        f.Marks.Add(new HuntMark("ram", f.EnemyX, f.EnemyY, HalfLength, HalfDepth));
++                        Touch(f);
++                    }
++                    break;
++                case Motion.Open:
++                    f.Pose = Age < 24 ? 16 + Age / 6 : 20 + (Age - 24) / 12 % 4;
++                    f.Cue = Age < 180 ? "撞盾露芯 · 现在反击" : "闸门将合 · 准备换轨";
++                    f.Marks.Add(new HuntMark("safe", f.EnemyX, f.EnemyY, HalfLength, HalfDepth));
++                    break;
++                case Motion.BrakeOnly:
++                    f.Pose = 3 - Age / 12;
++                    f.Cue = "错过轨盾 · 下次先对盾";
++                    break;
++            }
++            Age++;
++            // HuntBattle resolves the player's hit before Step. Set the NEXT tick's scale.
++            f.DamageScale = Phase == Motion.Open ? 2 : Armour;
++        }
++
++        void Lane(HuntFrame f, string kind)
++        {
++            f.Marks.Add(new HuntMark(kind, (f.EnemyX + EndX) / 2, f.EnemyY,
++                Math.Abs(f.EnemyX - EndX) / 2 + HalfLength, HalfDepth));
++        }
++
++        void Touch(HuntFrame f)
++        {
++            // At most one contact per pass, including a guard, jump or phase through the nose.
++            if (Math.Abs(f.X - f.EnemyX) <= HalfLength && Math.Abs(f.Y - f.EnemyY) <= HalfDepth)
++            {
++                contact = true;
++                if (f.JumpHeight < Clearance) f.Strike(RamDamage);
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P25/Elite2.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: b0c84f43aa91cdb4d4507d9978c92d70
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P25.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 0cd533f1ed3557bda0acae8058e7b13e
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P26/Elite3.cs
+@@ -0,0 +1,118 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.SideHunts
++{
++    // Anchored in the ferry shallows. All timings are in 120 Hz room ticks.
++    public sealed class Elite3 : IElite
++    {
++        public int Chapter => 3;
++        public string Name => "引潮贝";
++        public float MaxHp => 520;
++        public string Guide => "迟归渡口的铜扣贝，张壳连吸三次。上下离开水带可避开吸蓝。珠亮时用破势或铃鸮截令命中，取回本轮被吸的蓝并追击。合壳就走出锁定浪区。";
++
++        const int DrawAt = 90, Pulse = 48, LockAt = 252, ReleaseAt = 336, RecoverAt = 360;
++        const int Cycle = 432, Opening = 180;
++        int age, broken;
++        float pool;
++        HuntMark wave;
++
++        public void Reset(HuntFrame f)
++        {
++            age = broken = 0;
++            pool = 0;
++            wave = default;
++            f.EnemyX = 472;
++            f.EnemyY = 500;
++            f.Facing = -1;
++            f.DamageScale = 1;
++            f.Pose = 0;
++            f.Cue = "引潮贝 · 张壳吸蓝，珠亮可断";
++        }
++
++        static bool Inside(HuntFrame f, HuntMark rect) =>
++            Math.Abs(f.X - rect.X) <= rect.HalfWidth && Math.Abs(f.Y - rect.Y) <= rect.HalfDepth;
++
++        // Clip the displayed lock and the actual damaging region together at every bank.
++        static HuntMark Lock(HuntFrame f)
++        {
++            float x0 = Math.Max(BattleSimulation.Left, f.X - 126), x1 = Math.Min(BattleSimulation.Right, f.X + 126);
++            float y0 = Math.Max(BattleSimulation.Back, f.Y - 32), y1 = Math.Min(BattleSimulation.Front, f.Y + 32);
++            return new HuntMark("danger", (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2);
++        }
++
++        public void Step(HuntFrame f)
++        {
++            // The actor's hit was resolved first. A break on a pulse cancels even that
++            // pulse. A break on the first sealed tick is late, regardless of key-down time.
++            if (age >= DrawAt && age < LockAt && f.Interrupted &&
++                (f.HitSource & (f.Summoner ? HuntHit.Owl : HuntHit.Break)) != 0)
++            {
++                float credit = pool;
++                pool = 0;
++                float returned = credit > 0 ? f.Refund(credit) : 0;
++                f.Cue = $"截断 · 返还 {returned:0.##} 蓝 · 趁机追击";
++                age = 0;
++                broken = Opening;
++            }
++            if (broken > 0)
++            {
++                f.Pose = 40 + (Opening - broken) * 8 / Opening;
++                // DamageScale is sampled before the NEXT call to Step.
++                f.DamageScale = 1.5f;
++                broken--;
++                return;
++            }
++            f.DamageScale = 1;
++
++            if (age < LockAt)
++            {
++                var water = new HuntMark("target", f.EnemyX, f.EnemyY, 228, 42);
++                f.Marks.Add(water);
++                if (age < DrawAt)
++                {
++                    f.Pose = age < 36 ? age * 8 / 36 : 8 + (age - 36) * 8 / (DrawAt - 36);
++                    f.Cue = "即将吸蓝 · 上下离开水带，或等珠亮截断";
++                }
++                else
++                {
++                    int t = age - DrawAt;
++                    if (t < 3 * Pulse && t % Pulse == 0 && Inside(f, water) && !f.Phased)
++                        pool += f.Drain(12);
++                    f.Pose = 16 + Math.Min(t, 3 * Pulse - 1) % Pulse * 8 / Pulse;
++                    if (t == 0 || t == Pulse || t == 2 * Pulse)
++                    {
++                        string beats = t == 0 ? "◆◇◇" : t == Pulse ? "◆◆◇" : "◆◆◆";
++                        f.Cue = $"{beats} 池 {pool:0.##} · {(f.Summoner ? "截令" : "破势")}可断";
++                    }
++                }
++            }
++            else if (age < ReleaseAt)
++            {
++                if (age == LockAt)
++                {
++                    wave = Lock(f);
++                    f.Cue = "合壳 · 已锁定，走出浪区";
++                }
++                f.Pose = 24 + (age - LockAt) * 8 / (ReleaseAt - LockAt);
++                f.Marks.Add(wave);
++            }
++            else if (age < RecoverAt)
++            {
++                if (age == ReleaseAt)
++                {
++                    bool hit = Inside(f, wave) && f.Strike(30 + pool / 3);
++                    pool = 0;
++                    f.Cue = hit ? "浪击 · 潮池已空" : "避过浪击 · 反击";
++                }
++                f.Pose = 32 + (age - ReleaseAt) * 8 / (RecoverAt - ReleaseAt);
++            }
++            else
++            {
++                f.Pose = (age - RecoverAt) * 8 / (Cycle - RecoverAt);
++                f.Cue = f.Summoner ? "退潮 · 贴近手击回蓝" : "退潮 · 贴近普攻回蓝";
++            }
++            age = (age + 1) % Cycle;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P26/Elite3.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: 933ff44ed3510b3f743497d7a120bd22
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P26.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 6fb7c3ffa6bc6df39a91e162f536bf0f
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P27/Elite4.cs
+@@ -0,0 +1,108 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.SideHunts
++{
++    // The two hands on the dial are separate registers: sampling this round must
++    // never drag the previous round's attack towards the player's new position.
++    public sealed class Elite4 : IElite
++    {
++        public int Chapter => 4;
++        public string Name => "校时官";
++        public string Guide => "深庭·星井｜双针记下脚印，首轮击本印，往后只复写上轮旧印。落针前一拍亮出缺口。走出红带可避伤，站进缺口等落针可令它停摆，趁机追击。";
++        public float MaxHp => 450;
++
++        public const int Beat = 72, Period = Beat * 6, Impact = Beat * 3 + 1;
++        const int LastBonus = Impact + 180;
++        const float Reach = 232, Depth = 60, Offset = 92, HalfGap = 46;
++
++        struct Footprint
++        {
++            public float X, Y;
++            public Footprint(HuntFrame f) { X = f.X; Y = f.Y; }
++        }
++
++        Footprint previous, next;
++        bool hasPrevious, stopped;
++        string result;
++
++        public void Reset(HuntFrame f)
++        {
++            previous = next = default;
++            hasPrevious = stopped = false;
++            result = null;
++            f.EnemyX = 520;
++            f.EnemyY = 500;
++            f.Facing = -1;
++            f.DamageScale = 1;
++            f.Pose = 0;
++            f.Cue = "双针记足迹 · 看准旧印";
++        }
++
++        public void Step(HuntFrame f)
++        {
++            int t = (f.Tick - 1) % Period + 1;
++            if (t <= Beat)
++            {
++                f.Facing = f.X < f.EnemyX ? -1 : 1;
++                next = new Footprint(f);
++                f.Pose = (t - 1) / 9;
++                f.Marks.Add(new HuntMark("target", next.X, next.Y, 28, 14));
++                f.Cue = hasPrevious ? "记录新印 · 这一轮击上次旧印" : "首次记印 · 留意脚下";
++                if (t == Beat && !hasPrevious) previous = next;
++                return;
++            }
++
++            // Point into the arena, including when the recorded foot is on the wall.
++            bool right = previous.X < BattleSimulation.Width / 2;
++            if (t <= Beat * 2)
++            {
++                f.Pose = 8 + (t - Beat - 1) / 9;
++                f.Marks.Add(new HuntMark("target", previous.X, previous.Y, 28, 14));
++                f.Cue = right ? "旧印锁定 · 缺口将开在右侧" : "旧印锁定 · 缺口将开在左侧";
++                return;
++            }
++
++            if (t <= Impact)
++            {
++                float gap = previous.X + (right ? Offset : -Offset);
++                float left = Math.Max(BattleSimulation.Left, previous.X - Reach);
++                float end = Math.Min(BattleSimulation.Right, previous.X + Reach);
++                float top = Math.Max(BattleSimulation.Back, previous.Y - Depth);
++                float bottom = Math.Min(BattleSimulation.Front, previous.Y + Depth);
++                // Same closed edges for cue and contact. A shared edge belongs to the gap.
++                Band(f, "danger", left, gap - HalfGap, top, bottom);
++                Band(f, "danger", gap + HalfGap, end, top, bottom);
++                Band(f, "safe", gap - HalfGap, gap + HalfGap, top, bottom);
++                if (t < Impact)
++                {
++                    f.Pose = 16 + (t - 2 * Beat - 1) / 9;
++                    f.Cue = right ? "还剩一拍 · 进旧印右侧缺口或离开红带" : "还剩一拍 · 进旧印左侧缺口或离开红带";
++                    return;
++                }
++
++                bool inBand = f.Y >= top && f.Y <= bottom && f.X >= left && f.X <= end;
++                stopped = inBand && f.X >= gap - HalfGap && f.X <= gap + HalfGap;
++                if (stopped) result = "踏准缺口 · 停摆！追击增伤";
++                else if (!inBand) result = "离开红带 · 复写落空";
++                else result = f.Strike(36) ? "旧印复写 · 下次往缺口走" : "挡下复写 · 缺口可令双针停摆";
++                previous = next;
++                hasPrevious = true;
++            }
++
++            // HuntBattle applies this multiplier to the NEXT tick, not the strike tick.
++            f.DamageScale = stopped && t < LastBonus ? 2 : 1;
++            if (t < Impact + 36) f.Pose = 24 + (t - Impact) * 8 / 36;
++            else if (!stopped) f.Pose = 32 + (t - Impact - 36) * 8 / 180;
++            else if (t < LastBonus) f.Pose = 40 + (t - Impact - 36) / 18;
++            else f.Pose = 32 + (t - LastBonus) * 8 / 36;
++            f.Cue = t < LastBonus ? result : "双针归位 · 即将记印";
++        }
++
++        static void Band(HuntFrame f, string kind, float left, float right, float top, float bottom)
++        {
++            f.Marks.Add(new HuntMark(kind, (left + right) / 2, (top + bottom) / 2,
++                (right - left) / 2, (bottom - top) / 2));
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P27/Elite4.cs.meta
+@@ -0,0 +1,4 @@
++fileFormatVersion: 2
++guid: 5c3dd40807314d74a64e0b2c4a02f205
++MonoImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts/P27.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 867e1f3ec001a5dfa00b9907be6fdbee
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/SideHunts.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 5ba8618fe11af93e8bbf092abc7ef7eb
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
+--- /dev/null
++++ b/Assets/Resources/P4/SideHunts/elite1.png.meta
+@@ -0,0 +1,140 @@
++fileFormatVersion: 2
++guid: 007d15d03f13ec04c517678d871243e5
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 0
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 0
++    aniso: 1
++    mipBias: 0
++    wrapU: 1
++    wrapV: 1
++    wrapW: 1
++  nPOTScale: 0
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 32
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 2
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 1
++  swizzle: 50462976
++  cookieLightType: 2
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 4096
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Standalone
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: WebGL
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Android
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID:
++    internalID: 0
++    vertices: []
++    indices:
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName:
++  pSDRemoveMatte: 0
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Resources/P4/SideHunts/elite2.png.meta
+@@ -0,0 +1,140 @@
++fileFormatVersion: 2
++guid: dba50de0094657c74a6bcf23bf78860e
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 0
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 0
++    aniso: 1
++    mipBias: 0
++    wrapU: 1
++    wrapV: 1
++    wrapW: 1
++  nPOTScale: 0
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 32
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 2
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 1
++  swizzle: 50462976
++  cookieLightType: 2
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 4096
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Standalone
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: WebGL
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Android
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID:
++    internalID: 0
++    vertices: []
++    indices:
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName:
++  pSDRemoveMatte: 0
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Resources/P4/SideHunts/elite3.png.meta
+@@ -0,0 +1,140 @@
++fileFormatVersion: 2
++guid: 8e4f971da06e9a4a382ad319e3d9ebb0
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 0
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 0
++    aniso: 1
++    mipBias: 0
++    wrapU: 1
++    wrapV: 1
++    wrapW: 1
++  nPOTScale: 0
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 32
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 2
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 1
++  swizzle: 50462976
++  cookieLightType: 2
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 4096
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Standalone
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: WebGL
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Android
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID:
++    internalID: 0
++    vertices: []
++    indices:
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName:
++  pSDRemoveMatte: 0
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Resources/P4/SideHunts/elite4.png.meta
+@@ -0,0 +1,140 @@
++fileFormatVersion: 2
++guid: 98ac4f2cf3c4718c6f828c12cd09d96a
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 0
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 0
++    aniso: 1
++    mipBias: 0
++    wrapU: 1
++    wrapV: 1
++    wrapW: 1
++  nPOTScale: 0
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 32
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 2
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 1
++  swizzle: 50462976
++  cookieLightType: 2
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 4096
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Standalone
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: WebGL
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Android
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID:
++    internalID: 0
++    vertices: []
++    indices:
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName:
++  pSDRemoveMatte: 0
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Resources/P4/SideHunts/railshield.png.meta
+@@ -0,0 +1,140 @@
++fileFormatVersion: 2
++guid: 8b89ee2622a706bff072467f888c60ca
++TextureImporter:
++  internalIDToNameTable: []
++  externalObjects: {}
++  serializedVersion: 13
++  mipmaps:
++    mipMapMode: 0
++    enableMipMap: 0
++    sRGBTexture: 1
++    linearTexture: 0
++    fadeOut: 0
++    borderMipMap: 0
++    mipMapsPreserveCoverage: 0
++    alphaTestReferenceValue: 0.5
++    mipMapFadeDistanceStart: 1
++    mipMapFadeDistanceEnd: 3
++  bumpmap:
++    convertToNormalMap: 0
++    externalNormalMap: 0
++    heightScale: 0.25
++    normalMapFilter: 0
++    flipGreenChannel: 0
++  isReadable: 0
++  streamingMipmaps: 0
++  streamingMipmapsPriority: 0
++  vTOnly: 0
++  ignoreMipmapLimit: 0
++  grayScaleToAlpha: 0
++  generateCubemap: 6
++  cubemapConvolution: 0
++  seamlessCubemap: 0
++  textureFormat: 1
++  maxTextureSize: 2048
++  textureSettings:
++    serializedVersion: 2
++    filterMode: 0
++    aniso: 1
++    mipBias: 0
++    wrapU: 1
++    wrapV: 1
++    wrapW: 1
++  nPOTScale: 0
++  lightmap: 0
++  compressionQuality: 50
++  spriteMode: 0
++  spriteExtrude: 1
++  spriteMeshType: 1
++  alignment: 0
++  spritePivot: {x: 0.5, y: 0.5}
++  spritePixelsToUnits: 32
++  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
++  spriteGenerateFallbackPhysicsShape: 1
++  alphaUsage: 1
++  alphaIsTransparency: 0
++  spriteTessellationDetail: -1
++  textureType: 0
++  textureShape: 2
++  singleChannelComponent: 0
++  flipbookRows: 1
++  flipbookColumns: 1
++  maxTextureSizeSet: 0
++  compressionQualitySet: 0
++  textureFormatSet: 0
++  ignorePngGamma: 0
++  applyGammaDecoding: 1
++  swizzle: 50462976
++  cookieLightType: 2
++  platformSettings:
++  - serializedVersion: 3
++    buildTarget: DefaultTexturePlatform
++    maxTextureSize: 4096
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Standalone
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: WebGL
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  - serializedVersion: 3
++    buildTarget: Android
++    maxTextureSize: 2048
++    resizeAlgorithm: 0
++    textureFormat: -1
++    textureCompression: 0
++    compressionQuality: 50
++    crunchedCompression: 0
++    allowsAlphaSplitting: 0
++    overridden: 0
++    ignorePlatformSupport: 0
++    androidETC2FallbackOverride: 0
++    forceMaximumCompressionQuality_BC6H_BC7: 0
++  spriteSheet:
++    serializedVersion: 2
++    sprites: []
++    outline: []
++    physicsShape: []
++    bones: []
++    spriteID:
++    internalID: 0
++    vertices: []
++    indices:
++    edges: []
++    weights: []
++    secondaryTextures: []
++    nameFileIdTable: {}
++  mipmapLimitGroupName:
++  pSDRemoveMatte: 0
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Resources/P4/SideHunts.meta
+@@ -0,0 +1,5 @@
++fileFormatVersion: 2
++guid: 920d4ce0a6597ce0559e40a205f23caf
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}

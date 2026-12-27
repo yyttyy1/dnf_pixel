@@ -1,0 +1,184 @@
+{
+  "mapId": "mist_crossing",
+  "atlas": "mist-atlas.png",
+  "origin": "top-left",
+  "size": [
+    1920,
+    1080
+  ],
+  "mapSize": [
+    640,
+    360
+  ],
+  "ppu": 32,
+  "grid": [
+    3,
+    3
+  ],
+  "alpha": "straight",
+  "filter": "point",
+  "cells": [
+    {
+      "id": 0,
+      "name": "Moonwater",
+      "label": "半轮雾水",
+      "rect": [
+        0,
+        0,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Landing",
+      "label": "双岸栈道",
+      "rect": [
+        640,
+        0,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Rigging",
+      "label": "渡船缆网与草木",
+      "rect": [
+        1280,
+        0,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Fork",
+      "label": "双向招手",
+      "rect": [
+        0,
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cable",
+      "label": "西缆桥",
+      "rect": [
+        640,
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Reed",
+      "label": "东苇滩",
+      "rect": [
+        1280,
+        360,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Dark",
+      "label": "暗灯",
+      "rect": [
+        0,
+        720,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ShortFlash",
+      "label": "短闪",
+      "rect": [
+        640,
+        720,
+        640,
+        360
+      ]
+    },
+    {
+      "id": 8,
+      "name": "LongLight",
+      "label": "长照",
+      "rect": [
+        1280,
+        720,
+        640,
+        360
+      ]
+    }
+  ],
+  "states": {
+    "arrival": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "cable": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "reed": [
+      0,
+      1,
+      2,
+      5,
+      6
+    ],
+    "short": [
+      0,
+      1,
+      2,
+      4,
+      7
+    ],
+    "long": [
+      0,
+      1,
+      2,
+      5,
+      8
+    ]
+  },
+  "anchors": {
+    "arrival": [
+      320,
+      248
+    ],
+    "cable": [
+      144,
+      192
+    ],
+    "reed": [
+      496,
+      192
+    ],
+    "lamp": [
+      320,
+      144
+    ],
+    "board": [
+      320,
+      80
+    ],
+    "quay": [
+      320,
+      296
+    ]
+  }
+}

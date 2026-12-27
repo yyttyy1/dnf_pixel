@@ -1,0 +1,117 @@
+diff --git a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -721,7 +721,9 @@
+             {
+                 enemy.PhaseChanged = true;
+                 enemy.Phase = 2;
+-                EnemyBrain.Interrupt(enemy, 900);
++                // At the suspended bell, spend the phase opening on the lure itself.
++                // An actual Break still applies its own full stagger after DamageEnemy.
++                EnemyBrain.Interrupt(enemy, enemy == bellKeeper ? 240 : 900);
+                 Emit(CombatEventType.EnteredPhase, enemy.InstanceId, "player", 0, enemy.X, enemy.Y, "2");
+             }
+         }
+diff --git a/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs b/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
+--- a/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
++++ b/Assets/Campaign/Runtime/Features/boss1/GateBellFight.cs
+@@ -16,6 +16,7 @@
+         public GateBellStep BellStep { get; private set; }
+         public float BellX { get; private set; }
+         public float BellY { get; private set; }
++        public bool BellPreview => bellKeeper != null && bellKeeper.Phase == 1 && BellY > 0;
+         public bool BellAligned => bellKeeper != null && Math.Abs(bellKeeper.Y - BellY) <= BellLaneHalf;
+         public float BellFissureX { get; private set; }
+         public float BellTimerMs
+@@ -42,9 +43,19 @@
+         partial void StepBoss1(float ms)
+         {
+             var e = bellKeeper;
+-            if (e == null || e.Phase < 2) return;
++            if (e == null) return;
+             if (!e.IsAlive || Hp <= 0) { BellStep = GateBellStep.None; return; }
+             if (ms <= 0) return; // Same clock as enemy movement, including hitstop.
++            // Show a stable gold lane before half HP. No turn, collision or
++            // interruption until phase two. A burst past both thresholds works too.
++            if (e.Phase < 2 && e.Health > e.MaxHealth * .75f) return;
++            if (BellY == 0)
++                BellY = Y >= (Back + Front) * .5f ? Y - 46 : Y + 46;
++            if (e.Phase < 2)
++            {
++                PlaceBell(e, X < e.X ? -1 : 1, config.EnemyAttack("gate_wall_charge"));
++                return;
++            }
+             switch (BellStep)
+             {
+                 case GateBellStep.None:
+@@ -52,9 +63,9 @@
+                     // still visible. Leave at least two ordinary moves between bells.
+                     if (e.AttackSequence < bellNextTurn ||
+                         (e.State != EnemyState.Approaching && !(bellNextTurn == 0 && e.State == EnemyState.Staggered))) return;
+-                    BellY = Y >= (Back + Front) * .5f ? Back + 36 : Front - 36;
+-                    // The first lure is already signalled during the 900 ms phase stagger.
+-                    // Preserve the full red tell and the normal cycle after this first lure.
++                    if (bellNextTurn != 0)
++                        BellY = Y >= (Back + Front) * .5f ? Back + 36 : Front - 36;
++                    // First lure: 240 ms brace + 480 ms tracking, then the full red tell.
+                     bellAimMs = bellNextTurn == 0 ? 480 : BellTrackMs;
+                     BellStep = GateBellStep.Lure;
+                     goto case GateBellStep.Lure;
+@@ -63,12 +74,7 @@
+                     // pace. There is no moving damage zone after the warning locks.
+                     int dir = X < e.X ? -1 : 1;
+                     var charge = config.EnemyAttack("gate_wall_charge");
+-                    float edge = dir < 0 ? Left + e.Radius : Right - e.Radius;
+-                    float distance = Math.Abs(edge - e.X);
+-                    // StepBoss1 runs before the sweep. Reserve more than one tick (5.17 px)
+-                    // ahead of the wall, so an aligned bell always intercepts first.
+-                    BellX = distance <= charge.speed * charge.activeMs / 1000f
+-                        ? e.X + dir * Math.Max(0, distance - 16) : e.X + dir * 196;
++                    PlaceBell(e, dir, charge);
+                     if (e.State == EnemyState.Staggered) return;
+                     e.NextDecisionMs = ms + 1;
+                     e.Y += Clamp(Y - e.Y, -ms * .25f, ms * .25f);
+@@ -125,6 +131,16 @@
+             }
+         }
+ 
++        private void PlaceBell(CombatEnemy e, int dir, EnemyAttackDefinition charge)
++        {
++            float edge = dir < 0 ? Left + e.Radius : Right - e.Radius;
++            float distance = Math.Abs(edge - e.X);
++            // StepBoss1 runs before the sweep. Reserve more than one tick (5.17 px)
++            // ahead of the wall, so an aligned bell always intercepts first.
++            BellX = distance <= charge.speed * charge.activeMs / 1000f
++                ? e.X + dir * Math.Max(0, distance - 16) : e.X + dir * 196;
++        }
++
+         private void BellWarn(CombatEnemy e, EnemyAttackDefinition attack, float durationMs)
+         {
+             e.CurrentAttack = attack;
+diff --git a/Assets/Campaign/Runtime/Features/boss1/GateBellHud.cs b/Assets/Campaign/Runtime/Features/boss1/GateBellHud.cs
+--- a/Assets/Campaign/Runtime/Features/boss1/GateBellHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss1/GateBellHud.cs
+@@ -49,6 +49,14 @@
+                     instruction = "回蓝 25，追斩就绪！靠近后普攻接 " + Key(Chase) + " 追斩";
+                     break;
+                 default:
++                    if (battle.BellPreview && !e.IsWarning && !e.IsAttacking)
++                    {
++                        accent = Gold;
++                        titleText = "悬铃";
++                        instruction = "半血时走到金线，引守门人撞铃";
++                        BellTarget(battle, accent, true);
++                        break;
++                    }
+                     if (!e.IsWarning) return;
+                     accent = Gold;
+                     titleText = "守门人";
+@@ -62,7 +70,7 @@
+             TrialLine(214,154,7,54,accent);
+             Label(239,159,140,titleText,body);
+             Label(371,159,606,instruction,body);
+-            if ((!e.IsAttacking && e.StateDurationMs > 0) || battle.BellStep == GateBellStep.Lure)
++            if (battle.BellStep == GateBellStep.Lure || e.IsWarning || battle.BellStep == GateBellStep.Exposed)
+             {
+                 float ms = battle.BellStep == GateBellStep.None ? e.StateDurationMs - e.StateMs : battle.BellTimerMs;
+                 Label(984,159,78,$"{Mathf.CeilToInt(ms / 100f) / 10f:0.0}秒",small);

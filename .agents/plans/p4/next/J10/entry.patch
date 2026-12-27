@@ -1,0 +1,21 @@
+--- a/Assets/Campaign/Runtime/Features/forge/ForgeTrailHud.cs
++++ b/Assets/Campaign/Runtime/Features/forge/ForgeTrailHud.cs
+@@ -33,4 +33,5 @@
+         void TrailOpen(bool fromCraft)
+         {
++            forgeRoute = null;
+             if (trail?.Service != game.Service) trailPins.Clear();
+             if (trail?.Book.Profile != game.P || trail.Service != game.Service)
+@@ -72,4 +73,4 @@
+             if (fromCraft) GUI.BeginGroup(new Rect(190,135,900,450));
+-            try { TrailBody(fromCraft); }
++            try { if (forgeRoute == null) TrailBody(fromCraft); else DrawForgeRoute(fromCraft); }
+             finally { if (fromCraft) GUI.EndGroup(); }
+             return true;
+@@ -116,4 +117,5 @@
+             else ForgeLabel(new Rect(237,41,644,48),"没有制作配方 · 可从左侧选一件装备试算留料。",16,ForgeMuted);
+             TrailSources();
+-            ForgeLabel(new Rect(237,412,653,30),trail.CordNote(),16,Gold);
++            ForgeLabel(new Rect(237,412,511,30),trail.CordNote(),15,Gold);
++            if (ForgeButton(new Rect(747,410,144,34),"追料与交付地图",true)) ShowForgeRoute(selected);
+         }

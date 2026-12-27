@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; connect-src 'none'">
+<title>锦鲤绘铺 · 暮铃镇布景</title>
+<link rel="stylesheet" href="studio.css">
+<main>
+  <header class="row">
+    <div class="brand"><canvas id="seal" width="32" height="32" aria-hidden="true"></canvas><div><small>暮铃镇　/　布景手册</small><h1>锦鲤绘铺</h1></div></div>
+    <div class="tools"><button id="help">使用说明</button><button id="save" class="primary" disabled>导出布景 ZIP</button></div>
+  </header>
+  <details id="guide">
+    <summary>安装、自制与还原</summary>
+    <ol>
+      <li>选一个位置，点色块改色或导入自己画的透明 PNG。用「只看原景」对照，点「保护层」检查范围。图上可点四个装饰位置。</li>
+      <li>勾选要打包的位置，填写新编号。灯会挂饰仅在游戏已绘制铜叶或纸鸢时出现。地图开关只供预览，无法解锁剧情或灯会。</li>
+      <li>在支持镇景包的版本中，解压 ZIP，把 <code>Mods</code> 放在 <code>%LOCALAPPDATA%\DnfPixel\</code>。确认清单位于 <code>Mods\Towns\编号\town.json</code>，重读布景后选用。停用可还原，卸载时退出游戏并移走该编号目录。</li>
+    </ol>
+  </details>
+  <div class="workspace">
+    <section class="studio">
+      <div class="row"><h2>铃庭街景</h2><div class="tools"><button id="toggle" aria-pressed="false">只看原景</button><button id="guard" aria-pressed="false">保护层</button></div></div>
+      <canvas id="map" width="1536" height="864" aria-label="全镇布景预览，亦可从下方四幅小图定位"></canvas>
+      <div class="row legend"><span id="layer">正在装载镇景…</span><span id="focus"></span></div>
+      <div class="tools conditions">
+        <label>章饰 <select id="chapter"><option>第一章</option><option>第二章</option><option>第三章</option><option selected>第四章</option></select></label>
+        <label>修缮 <select id="route"><option>未修</option><option selected>修桥</option><option>修钟</option></select></label>
+        <label>灯会 <select id="festival"><option value="">平日</option><option value="copper_leaf">铜叶</option><option value="paper_kite">纸鸢</option></select></label>
+        <label><input type="checkbox" id="hidden">隐藏救援</label>
+      </div>
+      <nav id="views" aria-label="选择布景位置"></nav>
+      <p id="state" class="note"></p>
+    </section>
+    <aside>
+      <div class="row"><h2 id="title">青瓦屋顶</h2><label><input type="checkbox" id="include" checked>加入布景包</label></div>
+      <figure><canvas id="before" width="96" height="48" aria-label="原景局部"></canvas><figcaption>原景</figcaption></figure>
+      <figure><canvas id="after" width="96" height="48" aria-label="预览局部"></canvas><figcaption id="caption">试挂</figcaption></figure>
+      <div class="row"><h3>局部改色</h3><button id="reset">还原本图</button></div>
+      <div id="colors"></div>
+      <div class="tools edit"><button id="open">导入 PNG</button><button id="single">保存单图</button></div>
+      <input type="file" id="file" accept="image/png,.png" hidden>
+      <p class="note" id="hint">透明 PNG · 64 × 32 像素 · RGBA8</p>
+    </aside>
+  </div>
+  <section class="row output">
+    <label>编号 <input type="text" id="packId" maxlength="48" spellcheck="false"></label>
+    <label>名称 <input type="text" id="packName" maxlength="32"></label>
+    <span id="count"></span><button id="export" class="primary" disabled>导出整包 ZIP</button>
+  </section>
+  <p id="message" role="status">在本机编辑；刷新后恢复示例，请先保存作品。</p>
+  <footer class="row"><span>暮铃镇　/　锦鲤游街　·　离线作者工具</span><a href="README.md">作者说明</a></footer>
+</main>
+<script src="sheets.js"></script>
+<script src="studio.js"></script>
+</html>

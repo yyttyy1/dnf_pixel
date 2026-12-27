@@ -1,0 +1,8 @@
+run1: defeat/practice, role isolation, atomic client failure, ACK loss, disconnect, duplicate click, preset retained
+run2: host swapped, both already completed, 0 extra grants
+run3: guest B -> C, independent first win, B unchanged
+bridge: 2 simultaneous requests, 1 debit on host, peer 0, retry after cache eviction 0
+clock: 2 simultaneous requests, 1 debit on guest, peer 0, retry after cache eviction 0
+faults: host unpublished/retry, solo before reconnect, max UTF8 ticket, damaged record preserved
+recovery: two host writer locks, stale build, unreadable primary, damaged ACK, 4 incomplete gates
+P15 PASS 60 checks

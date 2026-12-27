@@ -1,0 +1,66 @@
+using System;
+using DnfPixel.Combat;
+using DnfPixel.Input;
+using static DnfPixel.Input.InputActionId;
+
+namespace DnfPixel.Adventure
+{
+    internal sealed class CampaignControls
+    {
+        readonly Campaign game;
+        readonly InputRouter keys;
+        readonly CombatFrameClock clock = new CombatFrameClock();
+        internal Action ToggleSound;
+        internal bool Paused { get; private set; }
+        internal CampaignControls(Campaign game, InputRouter keys) { this.game = game; this.keys = keys; }
+
+        internal WorldDriver OpenWorld(byte[] broken, byte[] repaired) =>
+            new WorldDriver(game, this, keys, broken, repaired);
+
+        internal void Flush()
+        {
+            clock.Clear();
+            keys.ClearUnconsumed();
+            game.Battle?.ClearPendingInput();
+        }
+
+        internal void SetPaused(bool value) { Paused = value; Flush(); }
+
+        internal void Frame(float elapsedMs)
+        {
+            keys.Poll();
+            if (keys.IsPressed(Mute)) { keys.Consume(Mute); ToggleSound?.Invoke(); }
+            if (keys.IsPressed(Pause)) { SetPaused(!Paused); return; }
+            if (Paused) { keys.ClearUnconsumed(); return; }
+            if (game.Practice != null && keys.IsPressed(Interact)) { game.Confirm(); Flush(); return; }
+            if ((game.Defeated || game.Practice?.Done == true) && keys.IsPressed(Retry)) { game.Retry(); Flush(); return; }
+            if (!game.Running)
+            {
+                if (!game.InRoom && !game.Pending && game.Options.Count > 0)
+                {
+                    int count = game.Options.Count;
+                    if (keys.IsPressed(MoveUp)) game.Selected = (game.Selected + count - 1) % count;
+                    if (keys.IsPressed(MoveDown)) game.Selected = (game.Selected + 1) % count;
+                    if (keys.IsPressed(MoveLeft)) game.Selected = Math.Max(0, game.Selected - 1);
+                    if (keys.IsPressed(MoveRight)) game.Selected = Math.Min(count - 1, game.Selected + 1);
+                    if (keys.IsPressed(QuickSave)) game.ResultSound(game.Service.SaveNow(out game.Message),"Saved");
+                }
+                if (keys.IsPressed(Interact)) { game.Confirm(); Flush(); }
+                else keys.ClearUnconsumed();
+                return;
+            }
+            int ticks = clock.AccumulateMs(elapsedMs);
+            if (ticks == 0) return; // preserve edges until the first actual simulation tick
+            int x = keys.Axis(MoveLeft, MoveRight), y = keys.Axis(MoveUp, MoveDown);
+            if (game.ClockFight && keys.IsPressed(Interact)) game.First.UseBell();
+            var command = game.Command(x, y, keys.IsPressed);
+            if (game.Battle != null && game.Practice == null && (keys.IsPressed(Updraft) || keys.IsPressed(Traverse)))
+                command = new CombatCommand(x, y, command.BasicAttack, command.Chase, command.Break, command.Guard,
+                    command.Jump, command.EquippedSkillId, command.SecondSkillId, command.ThirdSkillId,
+                    keys.IsPressed(Updraft), keys.IsPressed(Traverse));
+            keys.ClearUnconsumed();
+            for (int i = 0; i < ticks && game.Running; ++i)
+                game.Tick(i == 0 ? command : new CombatCommand(x, y));
+        }
+    }
+}

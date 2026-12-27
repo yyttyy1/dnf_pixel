@@ -1,0 +1,24 @@
+sources.sha256 462df2329b77c37a0399d36f0b3e63b968500477cf527cc44206b5f08af4e2c8
+original runtime + campaign baa6ad9f9cb41ea9d6d29e2fef831d560fb321bdc173f1da2f2e636b3929c331
+Subtick 4 ms left + E then release: X=420, expected 140
+REPRO wrong direction before patch
+off runtime + campaign 519e504fa454173747d030bd1d8b1eb4db5387c5ef17461f745a80718c36adf8
+PASS standard: 4 rooms 3283 ticks, Boss1 Lure 228 ticks, Lv10 XP1880 9 grants
+PASS bridge: 2 rooms 1213 ticks, Boss1 Lure 228 ticks, Lv10 XP1880 9 grants
+PASS clock: 2 rooms 1213 ticks, Boss1 Lure 228 ticks, Lv10 XP1880 9 grants
+PASS normal jump: peak 47.99, airborne samples 67, pose 558.33 ms
+PASS focus fence: sub-tick Q+C, clock, airborne and pending edges cleared; committed costs preserved
+on runtime + campaign 432a34300987bfb1ce25a3d2d3b3a79f311f9fb39780f36132c4f362fc28b936
+PASS standard: 4 rooms 3283 ticks, Boss1 Lure 228 ticks, Lv10 XP1880 9 grants
+PASS bridge: 2 rooms 1213 ticks, Boss1 Lure 228 ticks, Lv10 XP1880 9 grants
+PASS clock: 2 rooms 1213 ticks, Boss1 Lure 228 ticks, Lv10 XP1880 9 grants
+PASS normal jump: peak 47.99, airborne samples 67, pose 558.33 ms
+PASS high jump: peak 104.00, airborne samples 96, pose 560.00 ms
+PASS normal jump: peak 47.99, airborne samples 67, pose 558.33 ms
+PASS focus fence: sub-tick Q+C, clock, airborne and pending edges cleared; committed costs preserved
+PASS 3 crossings 27+27+36 ticks: (280,500)>(420,500)>(280,500)>(280,424), 12 MP, CD 480; early, fourth and low-MP taps rejected
+Subtick 4 ms left + E then release: X=140, expected 140
+PASS v1 23 original fields; Q jump/E interact/W guard/V retry preserved, B/T added, natural defeat + V, swap/reload
+PASS summon: blink 168>344 at t+7, dodge, wall clamp+fallback, ward 108/109 boundary; wave normal 40/-36, high 86/dodge, ward/block
+PASS trial migration: B+Q wind jump, E ward, T blink; simulated parent focus gate, V retry and no campaign grants
+PASS identical 3-route replay 6a97eaf3490b0fdea1727a8b729048427abaf77bef27976ac83efa63956fbbc6

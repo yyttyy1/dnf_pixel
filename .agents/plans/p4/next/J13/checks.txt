@@ -1,0 +1,42 @@
+J07 61bed70424fa5c41f4cad8b98b8278412626a40a5e6e47546f1747309421783f => D:\dnf\.agents\tmp\p4-j13\run-ee3bb565
+.agents\tmp\p4-j13\run-ee3bb565\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+.agents\tmp\p4-j13\run-ee3bb565\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+.agents\tmp\p4-j13\run-ee3bb565\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+PASS Roslyn Campaign + Characters + J13
+C4-A,A,Struck,tick=2440,hp_delta=103.20,open=False,pulse=1,旧圈命中，核心仍锁　·　汲能离圈或 V 破势截断
+C4-A,A,Escaped,tick=2440,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-A,A,Reversed,tick=2440,hp_delta=0.00,open=True,pulse=1,逆转归位　·　核心外露，趁现在追击！
+C4-A,A,Guarded,tick=2440,hp_delta=0.00,open=False,pulse=1,挡住回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-A,A,StepOff,tick=2440,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+PASS C4-A/A: idle, dodge, active counter, interrupt, half health, retry
+C4-A,low,Struck,tick=2490,hp_delta=86.00,open=False,pulse=1,旧圈命中，核心仍锁　·　汲能离圈或 V 破势截断
+C4-A,low,Escaped,tick=2490,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-A,low,Reversed,tick=2490,hp_delta=0.00,open=True,pulse=1,逆转归位　·　核心外露，趁现在追击！
+C4-A,low,Guarded,tick=2490,hp_delta=0.00,open=False,pulse=1,挡住回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-A,low,StepOff,tick=2490,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+PASS C4-A/low: idle, dodge, active counter, interrupt, half health, retry
+C4-A,A,C4-03,complete,ticks=2082,hp=335.80,phases=0,echoes=0
+C4-A,A,C4-04,complete,ticks=3928,hp=121.00,phases=1,echoes=2
+C4-A,B,C4-03,complete,ticks=1923,hp=392.84,phases=0,echoes=0
+C4-A,B,C4-04,complete,ticks=3373,hp=381.44,phases=1,echoes=1
+C4-A,C,C4-03,complete,ticks=2178,hp=240.00,phases=0,echoes=0
+C4-A,C,C4-04,complete,ticks=3981,hp=204.00,phases=1,echoes=2
+C4-B,A,Struck,tick=2440,hp_delta=103.20,open=False,pulse=1,旧圈命中，核心仍锁　·　汲能离圈或 V 破势截断
+C4-B,A,Escaped,tick=2440,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-B,A,Reversed,tick=2440,hp_delta=0.00,open=True,pulse=1,逆转归位　·　核心外露，趁现在追击！
+C4-B,A,Guarded,tick=2440,hp_delta=0.00,open=False,pulse=1,挡住回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-B,A,StepOff,tick=2440,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+PASS C4-B/A: idle, dodge, active counter, interrupt, half health, retry
+C4-B,low,Struck,tick=2490,hp_delta=86.00,open=False,pulse=1,旧圈命中，核心仍锁　·　汲能离圈或 V 破势截断
+C4-B,low,Escaped,tick=2490,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-B,low,Reversed,tick=2490,hp_delta=0.00,open=True,pulse=1,逆转归位　·　核心外露，趁现在追击！
+C4-B,low,Guarded,tick=2490,hp_delta=0.00,open=False,pulse=1,挡住回刻，核心仍锁　·　汲能离圈或 V 破势截断
+C4-B,low,StepOff,tick=2490,hp_delta=0.00,open=False,pulse=1,已避回刻，核心仍锁　·　汲能离圈或 V 破势截断
+PASS C4-B/low: idle, dodge, active counter, interrupt, half health, retry
+C4-B,A,C4-03,complete,ticks=2082,hp=335.80,phases=0,echoes=0
+C4-B,A,C4-04,complete,ticks=3928,hp=121.00,phases=1,echoes=2
+C4-B,B,C4-03,complete,ticks=1923,hp=392.84,phases=0,echoes=0
+C4-B,B,C4-04,complete,ticks=3373,hp=381.44,phases=1,echoes=1
+C4-B,C,C4-03,complete,ticks=2178,hp=240.00,phases=0,echoes=0
+C4-B,C,C4-04,complete,ticks=3981,hp=204.00,phases=1,echoes=2
+PASS release

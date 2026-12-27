@@ -1,0 +1,241 @@
+{
+  "size": 64,
+  "pivot": [
+    32,
+    60
+  ],
+  "parts": [
+    "Head",
+    "Expression",
+    "LowerBody",
+    "UpperBody",
+    "Weapon"
+  ],
+  "zOrder": [
+    "Head.tail",
+    "UpperBody.cape",
+    "LowerBody",
+    "UpperBody.torso",
+    "Head",
+    "Expression",
+    "UpperBody.arm",
+    "Weapon",
+    "UpperBody.glove"
+  ],
+  "actions": {
+    "hero": {
+      "fps": 5,
+      "loop": true,
+      "frames": [
+        {
+          "grip": [
+            40,
+            42
+          ],
+          "bell": [
+            48,
+            27
+          ]
+        },
+        {
+          "grip": [
+            40,
+            41
+          ],
+          "bell": [
+            49,
+            26
+          ]
+        },
+        {
+          "grip": [
+            40,
+            41
+          ],
+          "bell": [
+            50,
+            26
+          ]
+        },
+        {
+          "grip": [
+            40,
+            42
+          ],
+          "bell": [
+            49,
+            27
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "fps": 10,
+      "loop": true,
+      "frames": [
+        {
+          "grip": [
+            38,
+            42
+          ],
+          "bell": [
+            48,
+            27
+          ]
+        },
+        {
+          "grip": [
+            40,
+            42
+          ],
+          "bell": [
+            50,
+            28
+          ]
+        },
+        {
+          "grip": [
+            43,
+            41
+          ],
+          "bell": [
+            54,
+            28
+          ]
+        },
+        {
+          "grip": [
+            44,
+            40
+          ],
+          "bell": [
+            55,
+            27
+          ]
+        },
+        {
+          "grip": [
+            42,
+            42
+          ],
+          "bell": [
+            53,
+            29
+          ]
+        },
+        {
+          "grip": [
+            39,
+            41
+          ],
+          "bell": [
+            50,
+            27
+          ]
+        }
+      ]
+    },
+    "cast": {
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "grip": [
+            38,
+            43
+          ],
+          "bell": [
+            49,
+            31
+          ]
+        },
+        {
+          "grip": [
+            37,
+            40
+          ],
+          "bell": [
+            42,
+            23
+          ]
+        },
+        {
+          "grip": [
+            43,
+            30
+          ],
+          "bell": [
+            48,
+            13
+          ]
+        },
+        {
+          "grip": [
+            44,
+            38
+          ],
+          "bell": [
+            57,
+            27
+          ]
+        },
+        {
+          "grip": [
+            45,
+            39
+          ],
+          "bell": [
+            57,
+            28
+          ]
+        },
+        {
+          "grip": [
+            42,
+            41
+          ],
+          "bell": [
+            53,
+            28
+          ]
+        }
+      ]
+    },
+    "hurt": {
+      "fps": 12,
+      "loop": false,
+      "frames": [
+        {
+          "grip": [
+            34,
+            43
+          ],
+          "bell": [
+            47,
+            32
+          ]
+        },
+        {
+          "grip": [
+            36,
+            45
+          ],
+          "bell": [
+            50,
+            36
+          ]
+        },
+        {
+          "grip": [
+            38,
+            44
+          ],
+          "bell": [
+            50,
+            31
+          ]
+        }
+      ]
+    }
+  }
+}

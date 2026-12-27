@@ -1,0 +1,53 @@
+{
+  "G09": {
+    "echoBattles": 270,
+    "echoTicks": 402690,
+    "endgameAccounts": 18,
+    "expectedRoutes": 18,
+    "expectedRows": 1650,
+    "faceTests": 378,
+    "gatedRows": 0,
+    "matchedRows": 1650,
+    "pairs": 9,
+    "partnerChecks": 52,
+    "sha256": "4bc4904a07df0f29fe99d92048d0040ada0b80965ccbf9e54763e15301bf1048",
+    "signals": 67,
+    "stage": "full"
+  },
+  "P21": {
+    "cases": 33,
+    "comparisons": 441,
+    "lockFreeReplay": 92
+  },
+  "P37": {
+    "cases": 102,
+    "dualLoss": 6,
+    "futureVersion": 6,
+    "kinds": {
+      "backfill": 8,
+      "delivery": 24,
+      "echo": 6,
+      "gap": 24,
+      "survey": 4,
+      "upgrade": 12,
+      "victory": 24
+    },
+    "lockedVictoryTicks": 39911,
+    "routes": 6,
+    "switchedPairs": 12
+  },
+  "P75": {
+    "ack": 32,
+    "endings": 24,
+    "pendingEcho": 8,
+    "preAck": 4,
+    "rejectedImports": 3,
+    "rematches": 24,
+    "soloTicks": 65592,
+    "transfers": 16
+  },
+  "baseline": "export",
+  "candidateSources": 220,
+  "sourceFiles": 1488,
+  "status": "offline synthetic source check; no player, network, or release acceptance"
+}

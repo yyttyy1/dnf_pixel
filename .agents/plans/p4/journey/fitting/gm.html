@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暮铃镇 · 试衣镜 · 开发 / GM</title>
+<link rel="stylesheet" href="mirror.css">
+<main>
+  <header><h1>试衣镜 <span>／ 开发 · GM</span></h1><div id="actors" class="row" aria-label="职业"></div></header>
+  <div class="desk">
+    <section>
+      <div id="stage">
+        <canvas id="hero" width="256" height="192" aria-label="角色动作预览"></canvas>
+        <div id="notice" role="status">正在准备衣装…</div>
+      </div>
+      <div class="timeline">
+        <div class="row"><button id="play">播放</button><button id="prev" aria-label="上一帧">◀</button><button id="next" aria-label="下一帧">▶</button>
+          <input type="range" min="0" max="0" value="0" id="seek" aria-label="动作帧"><output id="stamp"></output>
+        </div>
+        <div class="row"><div class="row" id="moves" aria-label="动作"></div><button id="contact">命中帧</button><button id="slow" aria-pressed="false">¼ 速</button><button id="face">转身</button></div>
+      </div>
+    </section>
+    <aside>
+      <h2>手持武器</h2><div class="options" id="weapons"></div>
+      <div id="dress"><h2>上衣</h2><div class="options" id="sleeves"></div></div>
+      <h2>皮肤颜色</h2><div class="options" id="tones"></div>
+      <h2>分层查看</h2><div class="row" id="layers"></div>
+      <figure><canvas id="detail" width="50" height="30" aria-label="握点放大图"></canvas><figcaption>手部细节 · 4×</figcaption></figure>
+    </aside>
+  </div>
+  <footer><span id="caption"></span><span>外观预览 · 不写入角色存档</span></footer>
+</main>
+<script src="../../next/J47/index.js"></script>
+<script src="../../next/J48/index.js"></script>
+<script src="../../next/J53/index.js"></script>
+<script src="../../next/J54/index.js"></script>
+<script src="../../next/J58/index.js"></script>
+<script src="../../next/J55/palette.js"></script>
+<script src="standing.js"></script>
+<script src="actions.js"></script>
+<script src="mirror.js"></script>
+<script src="gm.js"></script>
+</html>

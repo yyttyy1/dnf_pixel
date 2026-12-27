@@ -1,0 +1,42 @@
+V13 1769 files c937cfffee83ac3d694a6104d7f28cc4eeb0de6ad4839e4f3f6bad08a22517c4
+V12 1651 files a49965a75a2540892a3239ca768f4965cf2431c32fe67566bf1b17065574f236
+903 unique GUIDs, P83 matrix and P108 chorus CSV identical
+Rollback: 25 replacements, 118 additions excluded; 1651 V12 files verified
+production: 285 sources, 3 CS0169
+matrix: 289 sources, 3 CS0169
+swordsman,bridge,reed,old,False,True,2543,9097,100,100,0,0,0,8,1,140
+swordsman,bridge,cable,old,False,False,2903,9097,100,100,0,0,0,8,0,108
+swordsman,clock,cable,old,True,True,1421,9097,100,100,0,0,16,8,1,131
+swordsman,clock,reed,old,True,False,2107,9097,100,100,0,0,8,8,0,108
+swordsman,unselected,reed,new,False,True,2467,11105,100,100,2,13,0,11,1,158
+swordsman,unselected,cable,new,False,False,2827,11105,100,100,2,13,0,11,0,126
+swordsman,bridge,cable,new,True,True,1341,11105,100,100,2,13,19,11,1,149
+swordsman,bridge,reed,new,True,False,1823,11105,100,100,2,13,11,11,0,122
+summoner,clock,reed,old,False,True,2514,5807,100,100,0,0,0,5,1,110
+summoner,clock,cable,old,False,False,2874,5807,100,100,0,0,0,5,0,78
+summoner,unselected,cable,old,True,True,1392,5807,100,100,0,0,10,5,1,101
+summoner,unselected,reed,old,True,False,1794,5807,100,100,0,0,5,5,0,74
+summoner,bridge,reed,new,False,True,2154,7756,100,100,2,5,0,8,1,125
+summoner,bridge,cable,new,False,False,2154,7756,100,100,2,5,0,8,0,90
+summoner,clock,cable,new,True,True,1032,10446,100,100,2,5,17,12,1,140
+summoner,clock,reed,new,True,False,1434,5601,100,100,2,6,5,5,0,70
+PASS 8 profiles; 93339 assertions
+chorus: 300 sources, 3 CS0169
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+v1 old → chorus → old: remaps preserved; 6 collisions, cancel, swap, digit guard, restore, malformed and duplicate rejected
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+old-reader: 260 sources, 3 CS0169
+PASS V12-only assembly reopened 8 independent migration backups, exact profiles and saved slots
+v12-seed: 260 sources, 3 CS0169
+import: 287 sources, 3 CS0169
+PASS V12 → J34 user folder → V13: two level 50 characters, trios, J remap, writer lock, reopen, future version rejection and new character

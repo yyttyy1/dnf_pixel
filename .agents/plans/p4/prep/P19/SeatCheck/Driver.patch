@@ -1,0 +1,379 @@
+--- a/P19/Checks/Driver.cs
++++ b/P19/Checks/Driver.cs
+@@ -17,7 +17,15 @@
+     static CombatConfig config;
+     static StreamWriter matrix, trace;
+     const string Rules = "raid-v1", Version = "0.9-p19";
+-    readonly string id, condition;
++    readonly string id, condition, pair;
++    readonly int hostSeat;
++    readonly bool second;
++    readonly string[] firstKey = new string[2];
++    // Driver arrays use connection order. The independent oracle is the fixed player number.
++    int Role(int i) => i ^ hostSeat;
++    RaidSeat Fighter(int i) => room.Frame.Seats[Role(i)];
++    string Saved(int i) => Reload(i).Profile.world.claimedWorldRewards.SingleOrDefault(x =>
++        x.StartsWith("expedition.v1.", StringComparison.Ordinal));
+     readonly string[] jobs = new string[2], loadouts = new string[2];
+     readonly ExpeditionOwner[] owners = new ExpeditionOwner[2];
+     readonly ProgressionService[] services = new ProgressionService[2];
+@@ -35,31 +43,33 @@
+     ExpeditionLink G => links[1];
+     ExpeditionView V(int seat) => seat == 0 ? room.Local : guest;
+     int losses, wins, returns, hud, drops, replays, ticks;
+-    string Root(int seat) => Path.Combine(id, owners[seat].PlayerId);
++    string Root(int seat) => Path.Combine(pair, owners[seat].PlayerId);
+ 
+     static int Main(string[] args)
+     {
+         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
++        MismatchedRoster();
+         config = JsonSerializer.Deserialize<CombatConfig>(File.ReadAllText("Assets/Data/Campaign.json"),
+             new JsonSerializerOptions { IncludeFields = true });
+         using var summary = matrix = new StreamWriter("matrix.csv") { AutoFlush = true };
+         using var details = trace = new StreamWriter("trace.csv") { AutoFlush = true };
+-        matrix.WriteLine("case,host,guest,hostClass,guestClass,rtt,jitter,minTicks,maxTicks,meanTicks,bursts,starts,losses,wins,returns,reconnects,hostFirst,guestFirst,ackRetry,shared,hud,hostSeq,guestSeq,guestSeenHost,guestSeenSelf,result");
+-        trace.WriteLine("case,event,seat,owner,run,phase,map,x,y,transfer,epoch,tick,hostSeq,guestSeq,state,step,elapsed,boss,hp,mp,swaps,saves,damage,claim,receiptKey");
++        matrix.WriteLine("case,host,guest,hostClass,guestClass,rtt,jitter,minTicks,maxTicks,meanTicks,bursts,starts,losses,wins,returns,reconnects,hostFirst,guestFirst,ackRetry,shared,hud,hostSeq,guestSeq,guestSeenHost,guestSeenSelf,pair,pass,result");
++        trace.WriteLine("case,event,seat,owner,run,phase,map,x,y,transfer,epoch,tick,hostSeq,guestSeq,state,step,elapsed,boss,hp,mp,swaps,saves,damage,claim,receiptKey,connection,character,job,preset,px,py,padX,padY,beats,interrupts,blocks,flanks,saved,partnerX");
+         int covered = 0, failed = 0;
+         foreach (string team in new[] { "SS", "SM", "MM" })
+-        foreach (int host in new[] { 0, 1 })
+         foreach (string mode in new[] { "normal", "rtt120", "jitter", "drop", "returns" })
+-        {
+-            if (args[1] != "all" && args[1] != mode || args[0] == "smoke" && (team != "SM" || host != 0)) continue;
++        foreach (bool second in new[] { false, true })
++        {
++            if (args[1] != "all" && args[1] != mode || args[0] == "smoke" && team != "SM") continue;
++            int host = second ^ (mode == "drop" || mode == "jitter") ? 1 : 0;
+             ++covered;
+             string name = $"{team}-{host}-{mode}";
+-            try { new Driver(team, host, mode, name).Run(); }
++            try { new Driver(team, host, mode, name, second).Run(); }
+             catch (Exception e)
+             {
+                 Console.WriteLine($"FAIL {name}: {e.Message}");
+                 File.WriteAllText(name+".error.txt", e.ToString());
+-                matrix.WriteLine(name+new string(',',25)+"FAIL");
++                matrix.WriteLine(name+new string(',',27)+"FAIL");
+                 ++failed;
+             }
+         }
+@@ -67,26 +77,53 @@
+         return covered > 0 && failed == 0 ? 0 : 1;
+     }
+ 
+-    Driver(string team, int host, string mode, string name)
+-    {
++    static void MismatchedRoster()
++    {
++        foreach (int host in new[] { 0, 1 })
++        {
++            using var a = new ExpeditionLink(true,Version,Rules,"a","build-a",3,0,host);
++            using var b = new ExpeditionLink(false,Version,Rules,"b","build-b",3,0,1-host);
++            a.ValidateBuild = (seat,_,_) => seat==host ? "" : throw new Exception("guest admitted before seat match");
++            a.Capture = () => throw new Exception("published before seat match");
++            a.Step = (_,_) => throw new Exception("stepped before seat match");
++            using var net = new ExpeditionLoop(a,b);
++            if (net.Open("seat-mismatch") || !a.Closed || !b.Closed || !a.Error.Contains("席位") || b.Error != a.Error)
++                throw new Exception("unequal roster assignment accepted");
++        }
++        Console.WriteLine("PASS E2 roster mismatch rejected both directions");
++    }
++
++    Driver(string team, int host, string mode, string name, bool second)
++    {
++        pair = team+"-"+mode;
++        hostSeat = host;
++        this.second = second;
+         id = name;
+         condition = mode;
+         rtt = mode == "rtt120" || mode == "jitter" ? 120 : 0;
+         jitter = mode == "jitter" ? 35 : 0;
+-        ledger = new ExpeditionLedger(Path.Combine(id,"journal"));
++        ledger = new ExpeditionLedger(Journal);
+         for (int i = 0; i < 2; i++)
+         {
+             int person = i ^ host;
+             jobs[i] = team[person] == 'S' ? "swordsman" : "summoner";
+             owners[i] = new ExpeditionOwner("player"+person, new string((char)('1'+person),32));
+-            var p = RaidProfiles.Create(new ProgressionCatalog(config), jobs[i], person == 0 ? "A" : "B");
+-            p.materials.Add(new MaterialStack { itemId = WorldService.KeyMaterial, quantity = 1 });
+-            services[i] = ExpeditionFixture.Open(config, Root(i), owners[i], jobs[i], p);
++            if (second) services[i] = Reload(i);
++            else
++            {
++                var p = RaidProfiles.Create(new ProgressionCatalog(config), jobs[i], person == 0 ? "A" : "B");
++                p.materials.Add(new MaterialStack { itemId = WorldService.KeyMaterial, quantity = 1 });
++                services[i] = ExpeditionFixture.Open(config, Root(i), owners[i], jobs[i], p);
++            }
++            firstKey[i] = Saved(i);
++            if ((firstKey[i] != null) != second) throw new InvalidDataException("missing original first win");
+             loadouts[i] = RaidBuildLock.Pack(services[i].Profile);
+             links[i] = new ExpeditionLink(i == 0, Version, Rules, owners[i].PlayerId,
+-                loadouts[i], ExpeditionIntent.Mask, ExpeditionIntent.Taps);
+-        }
+-    }
++                loadouts[i], ExpeditionIntent.Mask, ExpeditionIntent.Taps, hostSeat);
++        }
++    }
++
++    string Journal => Path.Combine(pair, "player"+hostSeat, "journal");
+ 
+     void Check(bool ok, string what)
+     {
+@@ -96,11 +133,15 @@
+ 
+     void Log(string action, int i, string claim = "")
+     {
+-        var v = V(i); var q = v.Quay; var f = v.Battle; var s = f?.Seats[i]; var l = links[i];
+-        trace.WriteLine(string.Join(",", id, action, i, owners[i].PlayerId, q.RunId, q.Phase, q.MapId,
++        var v = V(i); var q = v.Quay; var f = v.Battle; var s = f?.Seats[Role(i)]; var l = links[i];
++        Check(l.LocalSeat == Role(i) && q.Ticket.Seat == Role(i) && q.Ticket.PlayerId == owners[i].PlayerId &&
++            (s == null || s.Job == jobs[i]), "wrong seat, ticket or class");
++        trace.WriteLine(string.Join(",", id, action, q.Ticket.Seat, q.Ticket.PlayerId, q.RunId, q.Phase, q.MapId,
+             q.X, q.Y, q.Ticket.Transfer, q.Ticket.Epoch, l.Tick, l.HostSequence, l.GuestSequence,
+             f?.State, f?.Step, f?.Elapsed, f?.BossHp, s?.Hp, s?.Mp, s?.Swaps, s?.Saves, s?.CoreDamage, claim,
+-            ExpeditionReceipt.Read(v.Receipt)?.ClaimKey));
++            ExpeditionReceipt.Read(v.Receipt)?.ClaimKey, i, owners[i].CharacterId, jobs[i], services[i].Profile.activePresetId,
++            s?.X,s?.Y,s?.PadX,s?.PadY,s?.Beats,s?.Interrupts,s?.Blocks,s?.Flanks,
++            action == "entry" || action == "reload" ? Saved(i) : null, f?.Seats[Role(1-i)].X));
+     }
+ 
+     void Observe(int i)
+@@ -119,7 +160,16 @@
+     void Draw(int i)
+     {
+         V(i).Draw(links[i], labels, i == 0 ? 1280 : 960, i == 0 ? 720 : 540, canvas);
+-        Check(canvas.Commands.Count > 0, "HUD");
++        bool Has(string text) => canvas.Commands.Any(c => c.Kind == RaidHudKind.Text && c.Value.StartsWith(text));
++        Check(Has("你  "+(jobs[i] == "summoner" ? "召唤师" : "剑士")), "HUD local job");
++        if (links[i].Reconnecting)
++            Check(Has(i==0 ? "队友断线" : "与房主失联") && Has(labels.Attack) == (i==0), "HUD reconnect");
++        else if (V(i).Battle.State == TrialState.Fighting && !links[i].WaitingRelease)
++            Check(Has(i==0 ? "远征 · 房主" : "远征 · 客机"), "HUD host role");
++        var model = RaidHudAdapter.Project(V(i).Battle, Role(i), labels, links[i]);
++        var p = V(i).Battle.Seats[Role(i)];
++        Check(model.IsHost == (i==0) && model.Player.Beats == p.Beats && model.Player.PadX == p.PadX &&
++            model.Player.CoreDamage == p.CoreDamage && model.Player.Swaps == p.Swaps, "HUD contribution");
+         ++hud;
+     }
+ 
+@@ -143,7 +193,7 @@
+         int denied = room.Rejected;
+         Wait(() => room.Accepted == count || room.Rejected > denied, why+" request");
+         Check(room.Accepted == count, why+" rejected");
+-        long min = room.Party.Snapshot(1).Revision;
++        long min = room.Party.Snapshot(Role(1)).Revision;
+         Wait(() => guest?.Quay.Revision >= min && !G.WaitingRelease && !H.WaitingRelease, why+" snapshot");
+         Check(guest.Quay.MapId == room.Party.MapId && guest.Quay.Phase == room.Party.Phase, why+" map");
+         for (int i=0;i<2;i++) Log(why, i);
+@@ -161,9 +211,17 @@
+         Both(Ready); Both(NearRing); Both(ConfirmRing);
+         Check(room.Party.TargetMap == QuayParty.Pier, "missing destination");
+         Both(Loaded); Both(Arrived);
+-        Check(guest.Quay.MapId == QuayParty.Pier && guest.Quay.X == 344 && room.Local.Quay.X == 296,
+-            "pier landing");
++        Landing(224);
+         Both(NearGate); Both(Open);
++    }
++
++    void Landing(int y)
++    {
++        for (int i=0;i<2;i++)
++        {
++            var q = V(i).Quay;
++            Check(q.MapId == QuayParty.Pier && q.X == 296 + Role(i)*48 && q.Y == y, "landing "+y);
++        }
+     }
+ 
+     void Drop(string when)
+@@ -172,13 +230,26 @@
+         int before = room.Frame.Elapsed, starts = room.Starts;
+         loop.Drop();
+         ++drops;
+-        for (int i=0;i<24;i++) Tick();
++        bool held = when == "held-reconnect";
++        float x = Fighter(1).X, hx = Fighter(0).X;
++        Check(!room.Party.Snapshot(Role(1)).Connected && room.Local.Quay.Connected, "disconnect seat");
++        if (held) { Draw(0); Draw(1); }
++        for (int i=0;i<24;i++) Tick(held && i<4 ? 2 : 0, held ? 2 : 0);
+         Check(G.Reconnect(), "reconnect");
++        if (held)
++        {
++            for (int k=0; k<120 && !G.Joined; ++k) Tick(0,2);
++            for (int k=0;k<8;++k) Tick(0,2);
++            Check(G.Joined && G.WaitingRelease && !guest.Quay.Arrived && Fighter(1).X == x && Fighter(0).X > hx,
++                "guest moved during reservation or old hold survived");
++            Log("release-block",0); Log("release-block",1);
++        }
+         Wait(() => G.Joined && H.Joined && !G.WaitingRelease && !H.WaitingRelease &&
+-            guest.Quay.Ticket.Epoch == room.Party.Ticket(1).Epoch, "new ticket");
++            guest.Quay.Ticket.Epoch == room.Party.Ticket(Role(1)).Epoch, "new ticket");
+         int next = room.Accepted + 1;
+         Check(guest.Send(G,Arrived), "rejoin");
+         Sync(next, when);
++        if (held) Check(Fighter(1).X == x && guest.Battle.Seats[Role(1)].X == x, "stale hold on arrival");
+         Check(G.RunId == run && H.RunId == run && room.Frame.Elapsed >= before && room.Starts == starts &&
+             room.Resumes == drops && guest.Quay.Arrived, "rejoin reset");
+     }
+@@ -187,7 +258,7 @@
+     {
+         var v = V(i);
+         if (v.Quay.Phase != QuayPhase.Battle) return 0;
+-        int bits = ExpeditionIntent.Encode(RaidPilot.Next(v.Battle, i), v.Slots);
++        int bits = ExpeditionIntent.Encode(RaidPilot.Next(v.Battle, Role(i)), v.Slots);
+         int edges = bits & ~(previous[i] & ExpeditionIntent.Taps);
+         previous[i] = bits;
+         return edges;
+@@ -196,6 +267,38 @@
+     void ResetTape()
+     {
+         phases[0] = phases[1] = previous[0] = previous[1] = 0;
++    }
++
++    // Exercise both physical input paths before letting the first attempt expire. Use only the
++    // guest's attack so either character, with the same job and preset, can own the lone beat.
++    void SoloInput()
++    {
++        for (int i=0; i<2; ++i)
++        {
++            float x = Fighter(i).X, other = Fighter(1-i).X;
++            // Exceed the 3–12 tick jitter spread so press/release cannot coalesce on the host.
++            int hold = condition == "jitter" ? 16 : 6;
++            for (int k=0;k<hold;k++) Tick(i==0 ? 2 : 0, i==1 ? 2 : 0);
++            if (condition == "drop" && i==1)
++            {
++                Check(Fighter(i).X>x && Fighter(0).X==other, "guest not moving before drop");
++                Log("held",0); Log("held",1);
++                Drop("held-reconnect");
++            }
++            else
++            {
++                for (int k=0;k<36;k++) Tick();
++                Check(Fighter(i).X>x && Fighter(1-i).X==other, "one seat movement");
++            }
++            Check(guest.Battle.Seats[Role(i)].X==Fighter(i).X, "unobserved movement");
++            Log("move-"+Role(i),0); Log("move-"+Role(i),1);
++        }
++        Check(room.Frame.LocalTick < room.Frame.OpenTick, "input probe overran");
++        Wait(() => room.Frame.LocalTick >= room.Frame.OpenTick, "attack window");
++        Tick(0, ExpeditionIntent.Encode(new RaidPress(new CombatCommand(basicAttack:true)),guest.Slots));
++        Wait(() => guest.Battle.Seats[Role(1)].Beats==1,"guest sole hit",130);
++        Check(Fighter(1).Beats==1 && Fighter(0).Beats==0 && room.Frame.Marks==1, "one seat contribution");
++        Log("sole-hit",0); Log("sole-hit",1);
+     }
+ 
+     void Battle(bool win)
+@@ -205,12 +308,13 @@
+         Check(services.All(s => s.ActiveAdventures == 1), "both local rosters must be locked");
+         // A file at the journal directory prevents any durable win. The authority must expose
+         // neither receipt until this lock is released, and must not create another encounter.
+-        using var blocker = condition == "drop" && win ? new FileStream(Path.Combine(id,"journal"),
++        if (!win) SoloInput();
++        using var blocker = condition == "drop" && win ? new FileStream(Journal,
+             FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose) : null;
+         bool blocked = false;
+         for (int i = 0; i < 6000 && room.Party.Phase == QuayPhase.Battle; ++i)
+         {
+-            if (condition == "drop" && win && drops == 0 && room.Frame.Step == 1)
++            if (condition == "drop" && win && drops == 1 && room.Frame.Step == 1)
+             {
+                 Drop("fight-reconnect");
+                 previous[1] = 0;
+@@ -236,8 +340,10 @@
+         if (!win)
+         {
+             losses++;
++            Landing(140);
+             Check(room.Party.Phase == QuayPhase.Results && owners.All(o => !ledger.Undelivered(o).Any()) &&
+-                services.All(s => !s.Profile.world.worldFlags.Contains(TrialGate.CompletionFlag)), "failed run paid");
++                services.All(s => s.Profile.world.worldFlags.Contains(TrialGate.CompletionFlag) == second) &&
++                Saved(0)==firstKey[0] && Saved(1)==firstKey[1], "failed run paid");
+             return;
+         }
+         wins++;
+@@ -251,6 +357,7 @@
+ 
+     void Settle()
+     {
++        bool initial = !second && wins == 1;
+         if (condition == "drop") Drop("unwritten-reconnect");
+         string run = H.RunId;
+         int next = room.Accepted + 2;
+@@ -259,8 +366,8 @@
+             string ticket = V(i).Receipt;
+             Check(ticket == ledger.Pending(run,owners[i]) && ledger.Confirms(owners[i],ticket), "ticket");
+             var result = V(i).Claim(links[i],services[i],owners[i], i == 0 ? room : null);
+-            Check(result == (wins == 1 ? ExpeditionClaim.FirstWin : ExpeditionClaim.AlreadyCompleted), "claim: "+result);
+-            if (result == ExpeditionClaim.FirstWin) ++first[i];
++            Check(result == (initial ? ExpeditionClaim.FirstWin : ExpeditionClaim.AlreadyCompleted), "claim: "+result);
++            if (initial) { ++first[i]; firstKey[i] = ExpeditionReceipt.Read(ticket).ClaimKey; }
+             Log("claim",i, result.ToString());
+             if (i == 1 && condition == "drop")
+             {
+@@ -275,7 +382,8 @@
+         }
+         Sync(next, "ACK");
+         Check(owners.All(o => ledger.Pending(run,o)==null && !ledger.Undelivered(o).Any()), "ACK outstanding");
+-        if (wins > 1) Both(Home);
++        Landing(140);
++        if (!initial) Both(Home);
+         Check(room.Party.TargetMap == QuayParty.Town, "no return");
+         Both(Loaded); Both(Arrived);
+         Check(room.Party.Phase == QuayPhase.Lobby && guest.Quay.MapId == QuayParty.Town &&
+@@ -284,12 +392,14 @@
+         for (int i=0;i<2;i++)
+         {
+             var s = Reload(i);
+-            Check(V(i).Quay.FirstWin == (wins == 1) && V(i).Quay.X == (wins == 1 ? 720 : 782) &&
+-                V(i).Quay.Y == (wins == 1 ? 728 : 602), "landing");
++            Check(V(i).Quay.FirstWin == initial && V(i).Quay.X == (initial ? 720 : 782) &&
++                V(i).Quay.Y == (initial ? 728 : 602), "landing");
++            int cords = second ? 0 : i;
+             Check(s.Profile.classId == jobs[i] && s.Profile.level == 50 && s.Profile.world.worldFlags.Count(x =>
+                 x == TrialGate.CompletionFlag) == 1 && s.Profile.world.claimedWorldRewards.Count(x =>
+-                x.StartsWith("expedition.v1.",StringComparison.Ordinal)) == 1 && s.MaterialCount(WorldService.KeyMaterial) == i &&
+-                s.Profile.world.landmarkChoice == (i == 0 ? "bridge" : "unselected") && services[i].ActiveAdventures == 0 &&
++                x.StartsWith("expedition.v1.",StringComparison.Ordinal)) == 1 && Saved(i)==firstKey[i] &&
++                s.MaterialCount(WorldService.KeyMaterial) == cords &&
++                s.Profile.world.landmarkChoice == (cords == 0 ? "bridge" : "unselected") && services[i].ActiveAdventures == 0 &&
+                 RaidBuildLock.Pack(s.Profile) == loadouts[i], "disk ledger/gear");
+             Log("reload",i,"once");
+         }
+@@ -312,11 +422,16 @@
+         };
+         Check(loop.Open(id), "handshake");
+         Check(H.PeerId == owners[1].PlayerId && G.PeerId == owners[0].PlayerId, "roster");
++        Log("entry",0); Log("entry",1);
++        // Each end uses the other's genuine ticket. Sender must still be checked at the boundary.
++        Check(guest.Send(H,Ready) && room.Local.Send(G,Ready), "cross-seat request");
++        Wait(() => room.Rejected==2, "cross-seat reject");
++        Check(room.Accepted==0 && !room.Local.Quay.Ready && !room.Local.Quay.PartnerReady,"cross-seat ready");
+         Check(room.Local.RepairBridge(H) && guest.RepairBridge(G), "shared request");
+         Sync(2,"bridge");
+         Wait(() => guest.Deliveries == 1, "shared update");
+         Check(room.SharedRequests == 2 && services[0].MaterialCount(WorldService.KeyMaterial) == 0 &&
+-            services[1].MaterialCount(WorldService.KeyMaterial) == 1, "shared cost");
++            services[1].MaterialCount(WorldService.KeyMaterial) == (second ? 0 : 1), "shared cost");
+         Gather();
+         Battle(false);
+         string failed = H.RunId;
+@@ -331,7 +446,7 @@
+             Settle();
+         }
+         Check(wins == rounds && losses == 1 && room.Starts == rounds+1 && returns == rounds &&
+-            first.All(v => v == 1) && drops == (condition == "drop" ? 3 : 0) && room.Rejected == 0 &&
++            first.All(v => v == (second ? 0 : 1)) && drops == (condition == "drop" ? 4 : 0) && room.Rejected == 2 &&
+             (!room.JournalBlocked && G.GuestSequence > 0 && G.HostSequence > 0), "round count");
+         double mean = loop.Bursts == 0 ? 0 : (double)loop.DelaySum / loop.Bursts;
+         Check(rtt == 0 ? loop.Bursts == 0 : loop.Bursts > 0 && (jitter > 0 ? loop.MaxDelayTicks > 8 &&
+@@ -339,7 +454,7 @@
+         matrix.WriteLine(string.Join(",",id,H.PlayerId,G.PlayerId,jobs[0],jobs[1],rtt,jitter,
+             loop.Bursts==0?0:loop.MinDelayTicks,loop.MaxDelayTicks,mean.ToString("F3"),loop.Bursts,room.Starts,
+             losses,wins,returns,drops,first[0],first[1],replays,guest.Deliveries,hud,H.HostSequence,H.GuestSequence,
+-            G.HostSequence,G.GuestSequence,"PASS"));
++            G.HostSequence,G.GuestSequence,pair,second ? 2 : 1,"PASS"));
+         Console.WriteLine($"PASS {id} battles={room.Starts} returns={returns} drops={drops}");
+     }
+ }

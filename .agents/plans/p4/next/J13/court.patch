@@ -1,0 +1,367 @@
+--- a/Assets/Campaign/Runtime/Adventure/CourtCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/CourtCues.cs
+@@ -17,7 +17,10 @@
+         readonly List<SpriteRenderer> marks = new List<SpriteRenderer>();
+         readonly List<Sprite> glyphs = new List<Sprite>();
+         int used;
+-        Sprite shield, exposed, reflection, casing, heart, pointer, footprint, dial, charged;
++        Sprite shield, exposed, reflection, casing, heart, pointer, footprint, dial, charged, quill, notch, danger, waiting, dialRim;
++        readonly Sprite[] verdict = new Sprite[32];
++        Texture2D verdictSheet;
++        const int Foreground = 1950;
+         SpriteRenderer wall, arc;
+         CombatEnemy wallCaster, arcCaster;
+         (float left, float right, float top, float bottom, bool upper, bool lower, bool solid) wallKey;
+@@ -58,24 +61,56 @@
+                 Mark(footprint, battle.CourtEchoX, battle.CourtEchoY, 7);
+                 Mark(battle.CourtOnDial ? charged : dial, battle.CourtDialX, battle.CourtDialY, 7);
+                 // The marker stays visible above the player's anchored feet.
+-                if (battle.CourtOnDial) Mark(heart, battle.CourtDialX, battle.CourtDialY - 104, 1850);
++                if (battle.CourtOnDial) Mark(waiting, battle.CourtDialX, battle.CourtDialY - 152, Foreground);
++                Mark(dialRim, battle.CourtDialX, battle.CourtDialY, Foreground);
++                MarkRim(danger, battle.CourtEchoX, battle.CourtEchoY, CourtEchoRx, CourtEchoRy);
++            }
++            else if (battle.CourtResult != CourtEchoResult.None)
++            {
++                int row = battle.CourtResult == CourtEchoResult.Reversed ? 2 :
++                    battle.CourtResult == CourtEchoResult.Struck ? 0 : 1;
++                Verdict(row, CourtResultDuration - battle.CourtResultMs, battle.CourtEchoX, battle.CourtEchoY);
+             }
+             foreach (var enemy in battle.Enemies)
+             {
+                 if (!enemy.IsAlive) continue;
+                 if (enemy.Definition.id == "court_mirror")
+                 {
+-                    bool guarded = enemy.State != EnemyState.Recovering && enemy.State != EnemyState.Staggered;
+-                    Mark(guarded ? shield : exposed, enemy.X + enemy.Facing * 45, enemy.Y - 40, 1850);
++                    bool guarded = battle.CourtMirrorGuarded(enemy);
++                    float side = enemy.X + enemy.Facing * 45;
++                    Mark(guarded ? shield : exposed, side, enemy.Y - 40, Foreground);
++                    if (battle.CourtShatterMs > 0)
++                        Verdict(3, CourtShatterDuration - battle.CourtShatterMs, side, enemy.Y - 15);
+                     if (battle.CourtReflection(enemy, out float x, out float y))
+                         Mark(reflection, x, y, 5); // No shadow, label, enemy body or extra target area.
+                 }
++                if (enemy.Definition.id == "court_scribe" && enemy.IsInterruptible)
++                    Mark(quill, enemy.X, enemy.Y - 122, Foreground);
+                 if (enemy.Definition.id != "court_keeper") continue;
+-                Mark(battle.CourtCoreOpen ? heart : casing, enemy.X, enemy.Y - 210, 1850);
++                Mark(battle.CourtCoreOpen ? heart : casing, enemy.X, enemy.Y - 210, Foreground);
+                 if (enemy.IsWarning && enemy.CurrentAttack?.id == "court_arc") DrawArc(enemy);
+             }
+             arc.enabled = arcCaster != null;
+             for (int i = used; i < marks.Count; i++) marks[i].enabled = false;
++        }
++
++        // Keep four edge accents above feet and VFX, leaving the actual mask under actors.
++        void MarkRim(Sprite symbol, float x, float y, int rx, int ry)
++        {
++            Mark(symbol, x - rx, y, Foreground);
++            Mark(symbol, x + rx, y, Foreground);
++            Mark(symbol, x, y - ry, Foreground);
++            Mark(symbol, x, y + ry, Foreground);
++        }
++
++        void Verdict(int row, float elapsed, float x, float y)
++        {
++            if (!verdictSheet || elapsed >= 400 || elapsed < 0) return;
++            int col = (int)(elapsed / 50), index = row * 8 + col;
++            if (!verdict[index])
++                verdict[index] = Sprite.Create(verdictSheet, new Rect(col*192, (3-row)*144, 192, 144),
++                    new Vector2(.5f, 1f/3), Ppu, 0, SpriteMeshType.FullRect);
++            Mark(verdict[index], x, y, Foreground - 1);
+         }
+ 
+         public void Clear()
+@@ -125,10 +160,12 @@
+ 
+             // Only point to a passage through the surviving sections. No coloured
+             // fill in the opening: other moves can still hit the player there.
+-            float top = gate.Upper ? gate.GapTop : Back, bottom = gate.Lower ? gate.GapBottom : Front;
+-            float middle = (top + bottom) * .5f;
+-            Mark(pointer, gate.LeftX - 11, middle, 6);
+-            Mark(pointer, gate.RightX + 11, middle, 6, true);
++            // A broken panel expands movement, but the original passage still matters.
++            float middle = (gate.GapTop + gate.GapBottom) * .5f;
++            Mark(pointer, gate.LeftX - 12, middle, Foreground + 1);
++            Mark(pointer, gate.RightX + 12, middle, Foreground + 1, true);
++            Mark(notch, (gate.LeftX + gate.RightX) * .5f, gate.GapTop, Foreground);
++            Mark(notch, (gate.LeftX + gate.RightX) * .5f, gate.GapBottom, Foreground);
+             var key = (gate.LeftX, gate.RightX, gate.GapTop, gate.GapBottom, gate.Upper, gate.Lower, gate.Active);
+             if (wall.sprite && wallKey == key) return;
+             wallKey = key;
+@@ -194,7 +231,7 @@
+             arc.transform.position = Position(left, top);
+         }
+ 
+-        Sprite ClockFace(string label, int rx, int ry, Color32 accent, bool danger, bool lit = false)
++        Sprite ClockFace(string label, int rx, int ry, Color32 accent, bool danger, bool lit = false, bool rimOnly = false)
+         {
+             int width = rx * 2, height = ry * 2;
+             var pixels = new Color32[width * height];
+@@ -204,6 +241,14 @@
+                 float x = i + .5f - rx, y = j + .5f - ry;
+                 if (!CourtContains(x, y, rx, ry)) continue;
+                 float inner = (x*x)/(rx*rx) + (y*y)/(ry*ry);
++                if (rimOnly)
++                {
++                    // The keeper can overlap the entire dial. Draw a hollow rim on top,
++                    // but keep its centre transparent so it never masks a character.
++                    if (inner >= .72f)
++                        pixels[(height-j-1)*width+i] = inner > .92f || inner < .79f ? Ink : accent;
++                    continue;
++                }
+                 bool spoke = Mathf.Abs(x) < 2 || Mathf.Abs(y) < 1.5f || Mathf.Abs(Mathf.Abs(x) - 2*Mathf.Abs(y)) < 2;
+                 bool glyph = danger ? Mathf.Abs(Mathf.Abs(x) - Mathf.Abs(y)) < 2 :
+                     Mathf.Abs(y + Mathf.Abs(x) * .6f - 5) < 1.7f;
+@@ -218,11 +263,27 @@
+ 
+         void CreateLayers()
+         {
++            verdictSheet = Resources.Load<Texture2D>("P4/beast4/court-verdict");
++            if (!verdictSheet || verdictSheet.width != 1536 || verdictSheet.height != 576)
++            {
++                Debug.LogWarning("Invalid court-verdict atlas");
++                verdictSheet = null;
++            }
++            quill = Glyph("Break the pen", Gold, .5f,
++                "...###.....", "..#***#....", ".#*+++#....", "#*+++#..##.", ".#++#..#*#.",
++                "..##..#*#..", ".....#*#...", "....#*#..#.", "...#*#..#*#", "..###....#.");
++            notch = Glyph("Lit edge", Mint, .5f, "..#..", ".#+#.", "#+*+#", ".#+#.", "..#..");
++            danger = Glyph("Recorded edge", Gold, .5f, "##.##", "#+*+#", ".#*#.", "#+*+#", "##.##");
++            waiting = Glyph("Hold the dial", Mint, .5f,
++                "###########", "#*********#", "##+++++++##", ".#*+++++*#.", "..#*+++*#..",
++                "...#*+*#...", "....#+#....", "...#*+*#...", "..#*.+.*#..", ".#*.+++.*#.",
++                "##+++++++##", "#*********#", "###########");
+             arc = Renderer("Court arc", 3);
+             wall = Renderer("Court gate", 4);
+             footprint = ClockFace("Recorded footprint", CourtEchoRx, CourtEchoRy, Gold, true);
+             dial = ClockFace("Counter dial", CourtDialRx, CourtDialRy, Mint, false);
+             charged = ClockFace("Charged dial", CourtDialRx, CourtDialRy, Light, false, true);
++            dialRim = ClockFace("Counter rim", CourtDialRx, CourtDialRy, Mint, false, rimOnly:true);
+             shield = Glyph("Guarded front", Gold, .5f,
+                 "...###...", ".##***##.", "#**+++**#", "#*++*++*#", "#*++*++*#",
+                 "#*++*++*#", ".#*+++*#.", "..#*+*#..", "...#*#...", "....#....");
+@@ -245,7 +306,8 @@
+                 ".##**+++++**##.", "...#**+++**#...", "....#**+**#....", "..#..#***#..#..",
+                 ".#+#..#*#..#+#.", "..#...#+#...#..", ".......#.......");
+             pointer = Glyph("Passage", Mint, .5f,
+-                ".##....", ".#+#...", ".#*+#..", "..#*+#.", "...#*+#", "..#*+#.", ".#*+#..", ".#+#...", ".##....");
++                "###.......", "#**#......", "#*++#.....", ".#*++#....", "..#*++#...", "...#*++#..", "....#*++#.",
++                "...#*++#..", "..#*++#...", ".#*++#....", "#*++#.....", "#**#......", "###.......");
+         }
+ 
+         Sprite Glyph(string name, Color32 accent, float pivotY, params string[] rows)
+@@ -291,6 +353,8 @@
+             if (arc) Release(arc.sprite);
+             if (wall) Release(wall.sprite);
+             foreach (var sprite in glyphs) Release(sprite);
++            // Only our slices are owned here. The atlas remains owned by Resources.
++            foreach (var frame in verdict) if (frame) Object.Destroy(frame);
+             if (layer) Object.Destroy(layer.gameObject);
+         }
+     }
+--- a/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
++++ b/Assets/Campaign/Runtime/Combat/CourtEncounter.cs
+@@ -2,6 +2,8 @@
+ 
+ namespace DnfPixel.Combat
+ {
++    public enum CourtEchoResult { None, Struck, Guarded, Escaped, Reversed }
++
+     // Preview and live collision use the same world-space edges. Only the feet anchor matters.
+     public sealed class CourtGate
+     {
+@@ -15,6 +17,20 @@
+         public float LifeMs { get; internal set; }
+         public bool Active => LifeMs > 0;
+         public bool SealedAt(float y) => (Upper && y < GapTop) || (Lower && y > GapBottom);
++        public bool Crossed { get; private set; }
++        private int entry;
++
++        // Entry and exit must both pass through the original slit. Starting in the
++        // middle on materialisation or walking through a chopped panel is not a pass.
++        internal bool Pass(float fromX, float fromY, float x, float y)
++        {
++            if (Crossed || fromX == x && fromY == y) return false;
++            if (fromX <= LeftX) entry = 1;
++            else if (fromX >= RightX) entry = -1;
++            if (fromY < GapTop || fromY > GapBottom || y < GapTop || y > GapBottom) entry = 0;
++            if (entry == 1 && x >= RightX || entry == -1 && x <= LeftX) Crossed = true;
++            return Crossed;
++        }
+     }
+ 
+     public sealed partial class BattleSimulation
+@@ -27,6 +43,14 @@
+         private CombatEnemy keeper;
+         public CourtGate CourtWall { get; private set; }
+         public CombatEnemy CourtKeeper => keeper;
++        public const float CourtShatterDuration = 1250, CourtResultDuration = 900;
++        public float CourtShatterMs { get; private set; }
++        private float courtResultUntil;
++        private CourtEchoResult courtResult;
++        public CourtEchoResult CourtResult => CourtResultMs > 0 ? courtResult : CourtEchoResult.None;
++        public float CourtResultMs => Math.Max(0, courtResultUntil - ElapsedMs);
++        public bool CourtMirrorGuarded(CombatEnemy e) => e.IsAlive && e.Definition.id == Mirror &&
++            CourtShatterMs <= 0 && e.State != EnemyState.Recovering && e.State != EnemyState.Staggered;
+         public bool CourtCoreOpen => keeper != null && keeper.IsAlive &&
+             ((keeper.State == EnemyState.Recovering && (keeper.AttackSequence % 3 == 0 || courtCounter != null)) ||
+              (keeper.State == EnemyState.Staggered && courtCounter != null));
+@@ -53,6 +77,8 @@
+         private void ResetCourtCounter()
+         {
+             CourtEchoPending = false;
++            courtResult = CourtEchoResult.None;
++            courtResultUntil = CourtShatterMs = 0;
+             CourtEchoX = CourtEchoY = CourtDialX = CourtDialY = 0;
+             courtCounter = null;
+         }
+@@ -74,7 +100,9 @@
+             CourtWall = null;
+             ResetCourtCounter();
+             // Stagger the two glints; each has exactly one decoy while warning.
+-            if (inCourt && EncounterId == "C4-03") enemies[2].NextDecisionMs = 1100;
++            if (inCourt && EncounterId == "C4-03")
++                foreach (var enemy in enemies)
++                    if (enemy.InstanceId == "mirror-2") enemy.NextDecisionMs = 1100;
+         }
+ 
+         // The illusory copy has no health, collision, MP yield, death event or room-clear vote.
+@@ -112,11 +140,21 @@
+ 
+         private void ResolveCourtEcho()
+         {
++            // Resolve from a single pre-knockback snapshot. A normal block still
++            // defends the old circle but never grants the dial's counterattack.
++            if (!CourtEchoPending) return;
+             bool reverse = CourtOnDial;
+             CourtEchoPending = false;
++            courtResultUntil = ElapsedMs + CourtResultDuration;
+             Emit(CombatEventType.EnemyAttack, keeper.InstanceId, null, Echo.damage, CourtEchoX, CourtEchoY, Echo.id);
+             if (CourtContains(X - CourtEchoX, Y - CourtEchoY, CourtEchoRx, CourtEchoRy))
++            {
++                float before = Hp;
+                 ReceiveEnemyHit(keeper, Echo);
++                courtResult = Hp < before ? CourtEchoResult.Struck : CourtEchoResult.Guarded;
++                return;
++            }
++            courtResult = reverse ? CourtEchoResult.Reversed : CourtEchoResult.Escaped;
+             if (!reverse) return;
+             // The keeper is pulled back to the recorded footprint. Bring the follow-up
+             // to the player rather than spending the entire opening running across the room.
+@@ -141,6 +179,9 @@
+                 else if (X > wall.LeftX && X < wall.RightX)
+                     y = Clamp(y, wall.Upper ? wall.GapTop : Back, wall.Lower ? wall.GapBottom : Front);
+             }
++            if (wall != null && wall.Active && wall.Owner.Definition.id == Scribe && hurtMs <= 0 &&
++                wall.Pass(X, Y, x, y) && Array.Exists(enemies, e => e.IsAlive && e.Definition.id == Mirror))
++                CourtShatterMs = CourtShatterDuration;
+             X = x;
+             Y = y;
+         }
+@@ -160,8 +201,7 @@
+         private void CourtPlayerHit(CombatEnemy e, float raw, ref bool landed, ref bool interrupted, ref bool blocked)
+         {
+             bool smash = action == CombatAction.Break;
+-            bool mirrorBlocks = e.Definition.id == Mirror && e.State != EnemyState.Recovering &&
+-                e.State != EnemyState.Staggered && (X - e.X) * e.Facing >= 0;
++            bool mirrorBlocks = CourtMirrorGuarded(e) && (X - e.X) * e.Facing >= 0;
+             if (mirrorBlocks || (smash && e == keeper && !e.IsInterruptible && !CourtCoreOpen))
+             {
+                 if (smash) blocked = true;
+@@ -201,6 +241,7 @@
+         private void AdvanceCourt(float ms)
+         {
+             if (!enemyAi || ms <= 0) return;
++            CourtShatterMs = Math.Max(0, CourtShatterMs - ms);
+             if (CourtWall != null && CourtWall.Active)
+             {
+                 CourtWall.LifeMs -= ms;
+--- a/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss4/KeeperHud.cs
+@@ -8,8 +8,9 @@
+     {
+         void ShowBoss4(BattleSimulation battle)
+         {
+-            var boss = battle?.CourtKeeper;
+-            if (boss == null || !boss.IsAlive || !battle.RoomActive) return;
++            if (battle == null || !battle.RoomActive || !battle.EncounterId.StartsWith("C4-", System.StringComparison.Ordinal)) return;
++            var boss = battle.CourtKeeper;
++            if (boss == null || !boss.IsAlive) { ShowCourtPatrol(battle); return; }
+             bool good = battle.CourtCoreOpen;
+             float remaining = boss.StateDurationMs - boss.StateMs;
+             float fraction = 1f - boss.StateProgress;
+@@ -21,9 +22,18 @@
+                 good = battle.CourtOnDial;
+                 remaining = battle.CourtEchoMs;
+                 fraction = remaining / (boss.Attacks[2].warningMs + 1200f);
+-                string dir = battle.CourtDialX < battle.CourtEchoX ? "左" : "右";
+-                hint = good ? "表盘点亮　·　站稳到回刻，把守晷人拉回原处！" :
+-                    "逆时回刻　·　离开金圈，穿亮口去" + dir + "侧青盘站定破防";
++                string dir = battle.CourtDialX < battle.X ? "左" : "右";
++                if (System.Math.Abs(battle.CourtDialX - battle.X) <= 10) dir = "";
++                if (System.Math.Abs(battle.CourtDialY - battle.Y) > 10) dir += battle.CourtDialY < battle.Y ? "上" : "下";
++                hint = good ? "青盘已亮　·　站稳等回刻，别离开表盘" :
++                    "逆时回刻　·　先离金圈，往" + dir + "走到青盘站稳";
++            }
++            else if (battle.CourtResult != CourtEchoResult.None)
++            {
++                string result = battle.CourtResult == CourtEchoResult.Struck ? "旧圈命中" :
++                    battle.CourtResult == CourtEchoResult.Guarded ? "挡住回刻" : "已避回刻";
++                hint = result + "，核心仍锁　·　汲能离圈或 " + Key(InputActionId.Break) + " 破势截断";
++                if (!boss.IsWarning) { ShowCourtHint(hint); return; }
+             }
+             else if (boss.State == EnemyState.Staggered)
+                 hint = "晷轮倒转　·　下一招封墙，穿过缺口找青色表盘";
+@@ -34,8 +44,50 @@
+                 hint = "漏刻汲能　·　离开落点，或用 " + Key(InputActionId.Break) + " 破势打断开核";
+             else hint = "封时镜　·　亮口可穿，落墙后打碎屏障追击";
+ 
++            ShowCourtHint(hint, good, remaining, fraction);
++        }
++
++        void ShowCourtPatrol(BattleSimulation battle)
++        {
++            CombatEnemy scribe = null, mirror = null;
++            int count = 0;
++            foreach (var enemy in battle.Enemies)
++            {
++                if (!enemy.IsAlive) continue;
++                if (enemy.Definition.id == "court_scribe") scribe = enemy;
++                if (enemy.Definition.id != "court_mirror") continue;
++                count++;
++                if (mirror == null || enemy.IsWarning && (!mirror.IsWarning || enemy.StateMs > mirror.StateMs)) mirror = enemy;
++            }
++            var gate = battle.CourtWall;
++            if (battle.CourtShatterMs > 0 && count > 0)
++                ShowCourtHint("穿口碎镜　·　正面可攻，仍要避开映月落点", true,
++                    battle.CourtShatterMs, battle.CourtShatterMs / BattleSimulation.CourtShatterDuration);
++            else if (gate != null && gate.Owner == scribe && !gate.Crossed)
++            {
++                string gap = gate.GapTop - BattleSimulation.Back < 32 ? "上" : "下";
++                if (!gate.Active)
++                    ShowCourtHint("复写吏封路　·　" + Key(InputActionId.Break) + " 破势截笔，或等落墙再穿" + gap + "方亮口",
++                        false, scribe.StateDurationMs - scribe.StateMs, 1 - scribe.StateProgress);
++                else if (count > 0)
++                    ShowCourtHint("穿过" + gap + "方亮口　·　" + (count > 1 ? "双镜" : "月镜影") + "正面会短暂失守");
++                else ShowCourtHint("复写吏　·　穿" + gap + "方亮口，或斩开镜墙");
++            }
++            else if (scribe != null && scribe.State == EnemyState.Staggered)
++                ShowCourtHint("落笔中断　·　趁现在先清复写吏", true, scribe.StateDurationMs - scribe.StateMs, 1 - scribe.StateProgress);
++            else if (mirror != null && mirror.IsWarning)
++                ShowCourtHint("映月　·　离开脚下落点，绕到持镜真身背后", false,
++                    mirror.StateDurationMs - mirror.StateMs, 1 - mirror.StateProgress);
++            else if (mirror != null && count == 1 && !battle.CourtMirrorGuarded(mirror))
++                ShowCourtHint("月镜影收招　·　正面可攻", true, mirror.StateDurationMs - mirror.StateMs, 1 - mirror.StateProgress);
++            else if (count != 0) ShowCourtHint(scribe != null ? "先清复写吏，镜墙就会消失" : "月镜影　·　绕背或等收镜后再打正面");
++        }
++
++        void ShowCourtHint(string hint, bool good = false, float remaining = 0, float fraction = 0)
++        {
+             Panel(198, 150, 884, 48);
+             Label(216, 151, 718, hint, good ? small : body);
++            if (remaining <= 0) return;
+             Label(966, 151, 110, $"{remaining / 1000:0.00} 秒", small);
+             var before = GUI.color;
+             GUI.color = good ? Jade : Gold;

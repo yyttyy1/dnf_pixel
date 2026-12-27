@@ -1,0 +1,1203 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -70,6 +70,7 @@
+                 if (game.Trail.Active) { DrawTrailHud(); return; }
+                 if (visitPage != VisitPage.Closed) { DrawHomecoming(); return; }
+                 if (atlas != AtlasPage.Closed) { DrawAtlas(); return; }
++                if (world.Party != null) { ExpeditionPanel(); return; }
+                 if (game.Running && keys.Profile.GetKey(Pause)==InputKey.None && Button(1120,110,130,"暂停"))
+                 { controls.SetPaused(true); EnterPause(); return; }
+                 if (game.Practice != null) { PracticeHud(game.Practice); return; }
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -92,7 +92,8 @@
+         void Update()
+         {
+             if (error != null) return;
+-            if (TickHomecoming() || TickAtlas()) { SyncSound(); return; }
++            PumpExpedition(Time.unscaledDeltaTime);
++            if (TickHomecoming() || TickAtlas() || ExpeditionKeys()) { SyncSound(); return; }
+             bool paused=controls.Paused;
+             if (!PreferencesFrame()) world.Frame(Time.unscaledDeltaTime * 1000f,false);
+             TickReport(Time.unscaledDeltaTime);
+@@ -145,6 +146,7 @@
+         }
+         void OnDestroy()
+         {
++            StopExpedition();
+             CloseLobby();
+             DisposeFinale();
+             sounds?.Dispose(); view?.Dispose(); canvas?.Dispose();
+--- a/Assets/Campaign/Runtime/Adventure/QuayCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayCanvas.cs
+@@ -40,6 +40,7 @@
+                 for (int i=0; i<images.Length; i++) images[i] = Load("Quay/bell_quay_" + names[i],640,360);
+             }
+             catch { Discard(images); throw; }
++            if (staging != null) { staging.Images = images; return walk; }
+             Discard(pier); pier = images;
+             return walk;
+         }
+@@ -53,6 +54,7 @@
+                 for (int i=0; i<images.Length; i++) images[i] = Load("town_" + Layers[i],1536,864);
+             }
+             catch { Discard(images); throw; }
++            if (staging != null) { staging.Images = images; return walk; }
+             Discard(maps); Array.Copy(images,maps,maps.Length);
+             Discard(pier); pier = null;
+             return walk;
+@@ -112,4 +114,4 @@
+             GUI.DrawTexture(area,pier[3]);
+         }
+     }
+-}
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayCommand.cs
+@@ -0,0 +1,35 @@
++namespace DnfPixel.Expedition
++{
++    public enum QuayCommand
++    {
++        Ready, Cancel, NearRing, LeftRing, ConfirmRing, Loaded, LoadFailed, Arrived,
++        NearGate, LeftGate, Open, Retry, Home, Leave
++    }
++
++    public static class QuayCommands
++    {
++        // The transport supplies sender. Never reconstruct a fresh ticket on receipt.
++        public static bool Dispatch(this QuayParty host, int sender, QuayTicket t, QuayCommand command)
++        {
++            if (sender != t.Seat) return false;
++            switch (command)
++            {
++                case QuayCommand.Ready: return host.Ready(t);
++                case QuayCommand.Cancel: return host.Cancel(t);
++                case QuayCommand.NearRing: return host.AtRing(t,true);
++                case QuayCommand.LeftRing: return host.AtRing(t,false);
++                case QuayCommand.ConfirmRing: return host.ConfirmRing(t);
++                case QuayCommand.Loaded: return host.Loaded(t,true);
++                case QuayCommand.LoadFailed: return host.Loaded(t,false);
++                case QuayCommand.Arrived: return host.Arrived(t);
++                case QuayCommand.NearGate: return host.AtGate(t,true);
++                case QuayCommand.LeftGate: return host.AtGate(t,false);
++                case QuayCommand.Open: return host.Open(t);
++                case QuayCommand.Retry: return host.Vote(t,QuayExit.Retry);
++                case QuayCommand.Home: return host.Vote(t,QuayExit.Home);
++                case QuayCommand.Leave: return host.Leave(t);
++                default: return false;
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayCommand.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: d60ba4d3c28a755614a9b4a2fe5bb52f
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayEndpoint.cs
+@@ -0,0 +1,127 @@
++using System;
++using DnfPixel.Adventure;
++
++namespace DnfPixel.Expedition
++{
++    // Per-client map owner. Snapshot delivery and queued sends are supplied by the session adapter.
++    internal sealed class QuayEndpoint : IDisposable
++    {
++        readonly WorldDriver world;
++        readonly TownCanvas canvas;
++        readonly Action<QuayTicket,QuayCommand> send;
++        readonly QuayTicket identity;
++        internal QuaySnapshot View { get; private set; }
++        TownCanvas.Preview preview;
++        long staged, placed;
++        bool closed, inside, requestedOpen;
++        internal bool MayWalk => !closed && View.Connected && View.Arrived &&
++            (View.Phase == QuayPhase.Quay || View.Phase == QuayPhase.Lobby);
++
++        internal QuayEndpoint(WorldDriver world, TownCanvas canvas, QuayTicket identity, Action<QuayTicket,QuayCommand> send)
++        {
++            this.world = world;
++            this.canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
++            this.identity = identity;
++            this.send = send ?? throw new ArgumentNullException(nameof(send));
++        }
++
++        void ClearPreview()
++        {
++            preview?.Dispose(); preview = null;
++        }
++        public void Dispose()
++        {
++            if (closed) return;
++            closed = true; ClearPreview(); world.UnbindParty();
++        }
++
++        internal bool Apply(QuaySnapshot next)
++        {
++            var t = next.Ticket;
++            if (closed || t.RoomId != identity.RoomId || t.PlayerId != identity.PlayerId || t.Seat != identity.Seat ||
++                t.Epoch < identity.Epoch || t.Transfer < identity.Transfer || next.Revision < View.Revision ||
++                t.Epoch < View.Ticket.Epoch || t.Transfer < View.Ticket.Transfer || next.Landing < View.Landing) return false;
++            if (next.Phase == QuayPhase.Closed) { Dispose(); return true; }
++            if (t.Epoch != View.Ticket.Epoch)
++            {
++                inside = next.InCircle; requestedOpen = false;
++                world.FlushParty();
++            }
++            View = next;
++            if (!next.Connected) { ClearPreview(); return false; }
++            if (staged != t.Transfer || next.Phase != QuayPhase.Loading && next.MapId == world.MapId) ClearPreview();
++            if (next.Landing > placed)
++            {
++                if (next.MapId != world.MapId)
++                {
++                    // A reconnect can receive a committed snapshot without its earlier preload request.
++                    try { preview ??= canvas.PreloadParty(next.MapId,t.Seat,next.FirstWin); }
++                    catch (Exception) { ClearPreview(); return false; } // no acknowledgement; retry the same snapshot
++                    canvas.PublishParty(preview);
++                }
++                world.PlaceParty(preview,next);
++                placed = next.Landing;
++                ClearPreview();
++            }
++            if (world.MapId != next.MapId) return false;
++            if (next.Phase == QuayPhase.Loading)
++            {
++                if (preview == null)
++                {
++                    try
++                    {
++                        if (!world.AtQuay) world.Nav.ValidateRing();
++                        preview = canvas.PreloadParty(next.TargetMap,t.Seat,next.FirstWin);
++                        staged = t.Transfer;
++                    }
++                    catch (Exception)
++                    {
++                        ClearPreview(); send(t,QuayCommand.LoadFailed); return false;
++                    }
++                }
++                if (!next.Loaded) send(t,QuayCommand.Loaded);
++            }
++            else if (!next.Arrived) send(t,QuayCommand.Arrived);
++            else if (requestedOpen && next.Phase == QuayPhase.Quay && next.InCircle)
++            {
++                requestedOpen = false;
++                if (inside && world.Near == "summit" && world.PartyEligible && !next.Confirmed &&
++                    next.PartnerArrived && next.PartnerConnected) send(t,QuayCommand.Open);
++            }
++            return true;
++        }
++
++        internal void Track()
++        {
++            if (!MayWalk || !View.PartnerConnected || !View.PartnerArrived || !world.AtQuay && !View.Ready) return;
++            bool at = world.Near == (world.AtQuay ? "summit" : "south_ring");
++            if (at == inside) return;
++            inside = at;
++            if (!at) requestedOpen = false;
++            send(View.Ticket,world.AtQuay ? (at ? QuayCommand.NearGate : QuayCommand.LeftGate) :
++                (at ? QuayCommand.NearRing : QuayCommand.LeftRing));
++        }
++        internal void Decide(int gate, bool yes)
++        {
++            if (!MayWalk) return;
++            if (!yes) { Choose(QuayCommand.Cancel); return; }
++            if (gate == QuayMap.Home) { Choose(QuayCommand.Home); return; }
++            if (!world.PartyEligible || gate != QuayMap.South && gate != QuayMap.Summit) return;
++            Track();
++            if (!inside || !View.PartnerConnected || !View.PartnerArrived || View.Confirmed) return;
++            // A fast double tap can precede the NearGate acknowledgement. G10 requires
++            // the current, authoritative InCircle. Never upgrade this intent to a newer ticket.
++            if (gate == QuayMap.Summit && !View.InCircle) { requestedOpen = true; return; }
++            send(View.Ticket,gate == QuayMap.Summit ? QuayCommand.Open : QuayCommand.ConfirmRing);
++        }
++        internal void Choose(QuayCommand action)
++        {
++            if (closed || !View.Connected) return;
++            if (action == QuayCommand.Cancel || action == QuayCommand.Leave || action == QuayCommand.Home) requestedOpen = false;
++            if (action == QuayCommand.Retry && (View.MustReturn || View.Phase != QuayPhase.Results || View.Vote != QuayExit.None)) return;
++            if (action == QuayCommand.Ready && !world.PartyEligible) return;
++            if (action == QuayCommand.Ready || action == QuayCommand.Cancel || action == QuayCommand.Home ||
++                action == QuayCommand.Retry || action == QuayCommand.Leave) send(View.Ticket,action);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayEndpoint.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: a8295e24695a6afe6d51050f4afd80e9
+--- a/Assets/Campaign/Runtime/Adventure/QuayHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayHud.cs
+@@ -5,7 +5,7 @@
+ {
+     public sealed partial class M4Game
+     {
+-        partial void BlockAtlasShortcut(ref bool blocked) => blocked |= world.AtQuay || world.TravelOpen;
++        partial void BlockAtlasShortcut(ref bool blocked) => blocked |= world.AtQuay || world.TravelOpen || world.Party != null;
+         void AttachTravel()
+         {
+             world.LoadQuay = canvas.PrepareQuay;
+@@ -51,6 +51,11 @@
+             string note = south ? "抵达云栈街。北院挑战终局，四角寻找回响。" : home ? "免费返回南街阵西，可随时再来。" :
+                 summit ? (game.Ended ? "单人终局 · 首胜纪念已收录，再战不重复领取。" : "单人终局 · 六段试炼，首胜纪念写入镇志。") :
+                 "单人回响 · 胜利获得回响片，收齐图样后余片留念。\n" + DnfPixel.Progression.SummonGrowth.Caption(game.P, EchoEncounter.Choices[gate].challenge);
++            if (world.Party != null)
++                note = south ? "双人远征 · 两席确认后前往候钟埠。" : home ? "两人同意后一起回镇，或退组独自返回。" :
++                    "双人远征 · 两席到齐并确认后开战，首胜纪念各自领取。";
++            if (south && CanOfferExpedition && world.PartyEligible && Button(442,524,396,"双人远征 · 打开组队大厅"))
++            { RingLobby(); return; }
+             Panel(276,194,728,320);
+             Label(315,221,658,name,title);
+             Label(315,275,658,note,body,90);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayPanel.cs
+@@ -0,0 +1,92 @@
++using DnfPixel.Expedition;
++using DnfPixel.Input;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++#if UNITY_5_3_OR_NEWER
++        readonly RaidHudUnity expeditionHud = new RaidHudUnity();
++#endif
++        void ExpeditionLobby()
++        {
++            if (openingExpedition)
++            {
++                Label(40,277,600,expedition.Status ?? "正在集结，等待对方确认。",small,74);
++                if (Button(650,289,210,"取消集结")) StopExpedition();
++                return;
++            }
++            if (world.PartyEligible)
++            {
++                if (Button(40,270,380,"创建远征 · 双钟院",true)) BeginExpedition(true);
++                if (Button(480,270,380,"加入远征 · 双钟院",true)) BeginExpedition(false);
++            }
++            else Label(40,266,820,game.ReadSummit().Hint,small,59);
++            if (!game.Summoner)
++            {
++                if (Button(40,328,380,"创建练习 · 双剑士")) LobbyConnect(true);
++                if (Button(480,328,380,"加入练习 · 双剑士")) LobbyConnect(false);
++            }
++            Label(40,386,826,expedition.Status ?? "远征：双方准备后，各自前往南街阵确认。练习不发奖励。",small,56);
++        }
++
++        void ExpeditionPanel()
++        {
++            var client = world.Party;
++            var s = client.View;
++            if (s.Phase == QuayPhase.Battle)
++            {
++#if UNITY_5_3_OR_NEWER
++                var seat = expedition.Seat;
++                if (seat?.HudView?.Battle != null) expeditionHud.Draw(seat.HudView.Battle,keys,font,seat.Link);
++#endif
++                return;
++            }
++            if (s.Phase == QuayPhase.Settlement)
++            {
++                Panel(348,243,584,216);
++                Label(376,255,534,s.Settled ? "已确认，等队友完成结算。" : "远征胜利 · 请确认本席战果。",body,60);
++                if (!s.Settled && Button(376,320,520,Key(InputActionId.Interact)+"  确认并保存",true)) ConfirmExpedition();
++                Label(376,380,534,game.Message,small,66);
++                return;
++            }
++            bool result = s.Phase == QuayPhase.Results;
++            string note;
++            if (!s.PartnerConnected || !s.Connected) note = "等待重新连接";
++            else if (s.Phase == QuayPhase.Loading) note = s.Loaded ? "已载入，等队友" : "检查两端地图…";
++            else if (s.Phase == QuayPhase.Committed || !s.Arrived || !s.PartnerArrived) note = "等两人落地";
++            else if (s.Vote != QuayExit.None) note = "等队友选择";
++            else if (result) note = s.MustReturn ? "首胜 · 回镇交班" : "北院 · 选择去向";
++            else if (s.Confirmed) note = "已确认，等队友";
++            else if (world.AtQuay) note = "北院集合 · 双人远征";
++            else if (s.Ready && s.PartnerReady) note = "前往南街阵";
++            else note = s.Ready ? "等队友准备" : "请准备 · Enter";
++            Panel(18,14,1244,65);
++            Label(35,24,420,$"{s.Ticket.Seat+1:00} 席    {note}",body);
++            if (s.Phase==QuayPhase.Lobby && !s.Ready)
++            {
++                if (Button(480,21,224,"准备",true)) client.Choose(QuayCommand.Ready);
++            }
++            else if (s.Phase!=QuayPhase.Committed && (s.Ready || s.Confirmed || s.Phase==QuayPhase.Loading || s.Vote!=QuayExit.None))
++            {
++                if (Button(480,21,224,"取消确认")) client.Choose(QuayCommand.Cancel);
++            }
++            if (result && s.Vote==QuayExit.None)
++            {
++                if (!s.MustReturn && Button(480,21,224,Key(InputActionId.Retry)+"  同门再战")) client.Choose(QuayCommand.Retry);
++                if (Button(728,21,224,"一起回镇")) client.Choose(QuayCommand.Home);
++            }
++            if (Button(978,21,264,"离开队伍")) client.Choose(QuayCommand.Leave);
++            if (!client.MayWalk) return;
++            Panel(18,632,520,74); Panel(765,632,497,74);
++            Label(39,636,475,game.Message,small,64);
++            var near = world.Near;
++            var target = near=="summit" ? "双钟院 · 确认开战" : near=="south_ring" ? "出发去候钟埠" : near=="home_ring" ? "一起回镇" : null;
++            if (target != null)
++            {
++                if (Button(785,644,457,Key(InputActionId.Interact)+"  "+target,true)) TouchSite();
++            }
++            else Label(785,646,458,near?.StartsWith("echo_")==true ? "单人回响，退组后可进。" : world.AtQuay ? "北院挑战，南栈桥回镇。" : "沿金点到南街传送阵。",small);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayPanel.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 3e249e01e119fa0046f60a279a0edfd3
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayParty.cs
+@@ -0,0 +1,287 @@
++using System;
++using System.Text;
++
++namespace DnfPixel.Expedition
++{
++    // Only the host's ordered command pump writes this object. P14 owns transport, clock and peer identity.
++    public sealed class QuayParty
++    {
++        public const string Town = "dusk_town", Pier = "bell_quay";
++        public const int LoadDeadlineMs = 15000;
++        sealed class Member
++        {
++            public readonly string Id;
++            public bool Online = true, Arrived = true, Ready, Near, Confirmed, Loaded, Settled, First, Handoff;
++            public QuayExit Vote;
++            public Member(string id) { Id = id; }
++        }
++
++        readonly Member[] seats;
++        readonly Func<int,bool> eligible;
++        readonly Func<string,bool> lockBoth;
++        long epoch = 1, revision = 1, transfer, landing;
++        int remaining, landingY, waiting;
++        QuayPhase from;
++        public string RoomId { get; }
++        public string MapId { get; private set; } = Town;
++        public string TargetMap { get; private set; }
++        public string RunId { get; private set; }
++        public QuayPhase Phase { get; private set; } = QuayPhase.Lobby;
++        bool Together => seats[0].Online && seats[1].Online && seats[0].Arrived && seats[1].Arrived;
++        bool First => seats[0].First || seats[1].First;
++        bool pendingHome;
++
++        public QuayParty(string roomId, string seat0Id, string seat1Id, Func<int,bool> eligible, Func<string,bool> lockBoth)
++        {
++            static bool Valid(string id) => !string.IsNullOrWhiteSpace(id) && Encoding.UTF8.GetByteCount(id) <= 128;
++            if (!Valid(roomId) || !Valid(seat0Id) || !Valid(seat1Id) || seat0Id == seat1Id)
++                throw new ArgumentException("需要唯一的房间号和两个不同的玩家标识。");
++            RoomId = roomId;
++            seats = new[] { new Member(seat0Id), new Member(seat1Id) };
++            this.eligible = eligible ?? throw new ArgumentNullException(nameof(eligible));
++            this.lockBoth = lockBoth ?? throw new ArgumentNullException(nameof(lockBoth));
++        }
++
++        public QuayTicket Ticket(int seat) => new QuayTicket(RoomId,seats[seat].Id,seat,transfer,epoch);
++        public bool Current(QuayTicket t) => (uint)t.Seat < 2 && Phase != QuayPhase.Closed && seats[t.Seat].Online &&
++            t.RoomId == RoomId && t.PlayerId == seats[t.Seat].Id && t.Transfer == transfer && t.Epoch == epoch;
++
++        public QuaySnapshot Snapshot(int seat)
++        {
++            Member mine = seats[seat], other = seats[1-seat];
++            return new QuaySnapshot {
++                Ticket = Ticket(seat), Phase = Phase, MapId = MapId, TargetMap = TargetMap, RunId = RunId,
++                Revision = revision, Landing = landing, Y = mine.Handoff ? 728 : landingY,
++                X = landing == 0 ? 0 : MapId == Pier ? 296 + 48*seat : mine.Handoff ? 720 : 782,
++                Facing = landing == 0 ? null : MapId == Pier ? "north" : mine.Handoff ? "east" : "west",
++                Connected = mine.Online, PartnerConnected = other.Online, Ready = mine.Ready, PartnerReady = other.Ready,
++                Loaded = mine.Loaded, Arrived = mine.Arrived, PartnerArrived = other.Arrived,
++                InCircle = mine.Near, Confirmed = mine.Confirmed, PartnerConfirmed = other.Confirmed,
++                MustReturn = First, Vote = mine.Vote, Settled = mine.Settled, FirstWin = mine.First || mine.Handoff
++            };
++        }
++
++        void Fence()
++        {
++            waiting = 0;
++            ++epoch;
++            ++revision;
++            foreach (var s in seats) { s.Near = s.Confirmed = false; s.Vote = QuayExit.None; }
++        }
++
++        public bool Ready(QuayTicket t)
++        {
++            if (!Current(t) || Phase != QuayPhase.Lobby || !Together || !eligible(t.Seat)) return false;
++            seats[t.Seat].Ready = true;
++            ++revision;
++            return true;
++        }
++
++        // Only send transitions from WorldDriver.Near; a held key or walking onto the ring never confirms.
++        public bool AtRing(QuayTicket t, bool inside) => Circle(t, inside, QuayPhase.Lobby);
++        public bool AtGate(QuayTicket t, bool inside) => Circle(t, inside, QuayPhase.Quay);
++        bool Circle(QuayTicket t, bool inside, QuayPhase expected)
++        {
++            if (!Current(t) || !Together || Phase != expected || (expected == QuayPhase.Lobby && !seats[t.Seat].Ready)) return false;
++            var member = seats[t.Seat];
++            if (member.Near == inside) return true;
++            member.Near = inside;
++            if (!inside)
++            {
++                ++epoch;
++                waiting = 0;
++                foreach (var s in seats) { s.Confirmed = false; s.Vote = QuayExit.None; }
++            }
++            ++revision;
++            return true;
++        }
++
++        public bool ConfirmRing(QuayTicket t) => Confirm(t, QuayPhase.Lobby);
++        public bool Open(QuayTicket t) => Confirm(t, QuayPhase.Quay);
++        bool Confirm(QuayTicket t, QuayPhase expected)
++        {
++            if (!Current(t) || Phase != expected || !Together || !seats[t.Seat].Near ||
++                seats[0].Vote != QuayExit.None || seats[1].Vote != QuayExit.None ||
++                (expected == QuayPhase.Lobby && !(seats[0].Ready && seats[1].Ready))) return false;
++            if (!eligible(t.Seat)) { Cancel(t); return false; }
++            seats[t.Seat].Confirmed = true;
++            ++revision;
++            if (!seats[1-t.Seat].Confirmed)
++            {
++                // The guest reserves its build on Open, before the partner has voted.
++                if (expected == QuayPhase.Quay && waiting == 0) waiting = LoadDeadlineMs;
++                return true;
++            }
++            if (expected == QuayPhase.Quay) return Start();
++            if (!eligible(1-t.Seat)) { Cancel(t); return false; }
++            Begin(Pier);
++            return true;
++        }
++
++        void Begin(string target)
++        {
++            pendingHome = false;
++            from = Phase;
++            Phase = QuayPhase.Loading;
++            TargetMap = target;
++            ++transfer;
++            remaining = LoadDeadlineMs;
++            foreach (var s in seats) s.Ready = s.Loaded = false;
++            Fence();
++        }
++
++        // Time supplied by the host, unscaled; the deadline does not extend on duplicate acks.
++        public void Advance(int milliseconds)
++        {
++            if (milliseconds < 0) throw new ArgumentOutOfRangeException(nameof(milliseconds));
++            if (Phase == QuayPhase.Loading && (remaining -= milliseconds) <= 0) Abort();
++            else if (waiting > 0 && (waiting -= milliseconds) <= 0) Abort();
++        }
++
++        void Abort()
++        {
++            if (Phase == QuayPhase.Loading) Phase = from;
++            TargetMap = null;
++            foreach (var s in seats) s.Loaded = s.Ready = false;
++            Fence();
++        }
++
++        public bool Cancel(QuayTicket t)
++        {
++            if (!Current(t) || (Phase != QuayPhase.Lobby && Phase != QuayPhase.Loading &&
++                Phase != QuayPhase.Quay && Phase != QuayPhase.Results)) return false;
++            Abort();
++            return true;
++        }
++
++        public bool Loaded(QuayTicket t, bool ok)
++        {
++            if (!Current(t) || Phase != QuayPhase.Loading || seats[t.Seat].Loaded) return false;
++            if (!ok) { Abort(); return true; }
++            seats[t.Seat].Loaded = true;
++            ++revision;
++            if (!seats[1-t.Seat].Loaded) return true;
++            if (TargetMap == Pier && (!eligible(0) || !eligible(1))) { Abort(); return false; }
++            MapId = TargetMap;
++            TargetMap = null;
++            Phase = QuayPhase.Committed;
++            ++landing;
++            landingY = MapId == Pier ? 224 : 602;
++            foreach (var s in seats) { s.Handoff = MapId == Town && s.First; s.Arrived = s.Loaded = false; }
++            return true;
++        }
++
++        public bool Arrived(QuayTicket t)
++        {
++            if (!Current(t) || seats[t.Seat].Arrived || Phase == QuayPhase.Loading) return false;
++            seats[t.Seat].Arrived = true;
++            ++revision;
++            if (Together && Phase == QuayPhase.Committed)
++            {
++                Phase = MapId == Pier ? QuayPhase.Quay : QuayPhase.Lobby;
++                if (Phase == QuayPhase.Lobby)
++                {
++                    RunId = null;
++                    foreach (var s in seats) s.Settled = s.First = false;
++                }
++            }
++            else if (Together && pendingHome && Phase == QuayPhase.Results) Begin(Town);
++            return true;
++        }
++
++        // Both confirmations are consumed before the atomic build lock. A rejected lock requires new input.
++        bool Start()
++        {
++            Fence();
++            string candidate = Guid.NewGuid().ToString("N");
++            if (!eligible(0) || !eligible(1) || !lockBoth(candidate)) return false;
++            RunId = candidate;
++            Phase = QuayPhase.Battle;
++            foreach (var s in seats) s.First = s.Settled = false;
++            return true;
++        }
++
++        // Host-only callbacks. No player command grants victory, writes a receipt or changes a campaign.
++        public bool Finish(string runId, bool won)
++        {
++            if (Phase != QuayPhase.Battle || RunId != runId) return false;
++            Phase = won ? QuayPhase.Settlement : QuayPhase.Results;
++            if (!won) OutsideGate();
++            Fence();
++            return true;
++        }
++
++        void OutsideGate() { ++landing; landingY = 140; }
++
++        public bool Settled(QuayTicket t, bool firstWin)
++        {
++            if (!Current(t) || Phase != QuayPhase.Settlement || !seats[t.Seat].Arrived || seats[t.Seat].Settled) return false;
++            var s = seats[t.Seat];
++            s.Settled = true;
++            s.First = firstWin;
++            ++revision;
++            if (!seats[1-t.Seat].Settled) return true;
++            Phase = QuayPhase.Results;
++            OutsideGate();
++            Fence();
++            pendingHome = First;
++            if (First && Together) Begin(Town);
++            return true;
++        }
++
++        public bool Vote(QuayTicket t, QuayExit choice)
++        {
++            if (!Current(t) || !Together || (Phase != QuayPhase.Results && Phase != QuayPhase.Quay)) return false;
++            if (choice == QuayExit.Leave) return Leave(t);
++            if (choice != QuayExit.Home && (choice != QuayExit.Retry || Phase != QuayPhase.Results || First)) return false;
++            var member = seats[t.Seat];
++            if (member.Vote != QuayExit.None) return false;
++            if (Phase == QuayPhase.Quay && (seats[0].Confirmed || seats[1].Confirmed))
++            { Cancel(t); return false; }
++            member.Vote = choice;
++            member.Confirmed = false;
++            ++revision;
++            var other = seats[1-t.Seat].Vote;
++            if (other == QuayExit.None)
++            {
++                if (choice == QuayExit.Retry) waiting = LoadDeadlineMs;
++                return true;
++            }
++            if (other != choice) return Leave(t);
++            if (choice == QuayExit.Retry) return Start();
++            Begin(Town);
++            return true;
++        }
++
++        public bool Disconnect(int seat)
++        {
++            if ((uint)seat >= 2 || Phase == QuayPhase.Closed || !seats[seat].Online) return false;
++            seats[seat].Online = seats[seat].Arrived = false;
++            Abort(); // A committed map is never rolled back. No battle state or settlement is reset.
++            return true;
++        }
++
++        public bool Reconnect(int seat, string playerId)
++        {
++            if ((uint)seat >= 2 || Phase == QuayPhase.Closed || seats[seat].Online || seats[seat].Id != playerId) return false;
++            seats[seat].Online = true;
++            Fence();
++            return true;
++        }
++
++        // Normal exit is a safe-node operation. Host shutdown / P14 timeout instead preserves outstanding receipts.
++        public bool Leave(QuayTicket t)
++        {
++            if (!Current(t) || Phase == QuayPhase.Battle || Phase == QuayPhase.Settlement) return false;
++            return Close();
++        }
++
++        public bool Close()
++        {
++            if (Phase == QuayPhase.Closed) return false;
++            Abort();
++            Phase = QuayPhase.Closed;
++            return true;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayParty.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 566771459a25338ba40399762866cc57
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayRoom.cs
+@@ -0,0 +1,120 @@
++using System;
++using DnfPixel.Expedition;
++using DnfPixel.Input;
++using UnityEngine;
++
++namespace DnfPixel.Expedition
++{
++    // J30 supplies the transport-facing object. All seats here are character seats, never connection indices.
++    internal interface IQuayRoom
++    {
++        ExpeditionSeat Seat { get; }
++        string Status { get; }
++        bool Active { get; }
++        void Open(bool host,string address,string port);
++        void Poll(float seconds, bool focused, bool menu);
++        bool Read(out QuaySnapshot snapshot);
++        void Send(QuayTicket ticket, QuayCommand command);
++        void Close();
++    }
++}
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        IQuayRoom expedition;
++        ExpeditionOwner expeditionOwner;
++        bool openingExpedition;
++        internal void BindExpedition(IQuayRoom room, ExpeditionOwner owner)
++        {
++            StopExpedition();
++            expeditionOwner = owner;
++            expedition = room;
++        }
++        bool ConfirmExpedition()
++        {
++            var seat = expedition?.Seat;
++            var view = seat?.View;
++            if (view == null || view.Quay.Phase != QuayPhase.Settlement || view.Quay.Settled ||
++                !view.Quay.Arrived || seat.Link.WaitingRelease || !seat.Link.Joined) return false;
++            var result = view.Claim(seat.Link,game.Service,expeditionOwner,seat.Authority);
++            bool sent = view.Confirm(seat.Link,game.Service,result);
++            game.Message = sent ? "战果已保存，等待双方确认。" : "暂未确认，请检查本地存档后再试。";
++            Fence(); return sent;
++        }
++        bool HasExpedition => expedition != null && !PracticeActive;
++        bool CanOfferExpedition => HasExpedition && world.Party == null && !world.AtQuay;
++        bool BeginExpedition(bool host)
++        {
++            if (!CanOfferExpedition || openingExpedition || !world.PartyEligible || world.TravelOpen ||
++                atlas != AtlasPage.Lobby || settingsOpen || !focused || release || UnityEngine.Input.compositionString.Length != 0) return false;
++            expedition.Open(host,lobbyAddress,lobbyPort);
++            openingExpedition = expedition.Active;
++            if (openingExpedition) { LobbyBackground(true); Fence(); }
++            return openingExpedition;
++        }
++        void StopExpedition()
++        {
++            if (expedition == null) return;
++            openingExpedition = false;
++            world?.Party?.Dispose();
++            expedition.Close();
++            if (!PracticeActive) LobbyBackground(false);
++        }
++        // Must run before menus and pause, including on frames without local input.
++        void PumpExpedition(float seconds)
++        {
++            if (expedition == null || !openingExpedition && world.Party == null) return;
++            expedition.Poll(seconds,focused,settingsOpen || controls.Paused || bindings.IsOpen || openKeys);
++            if (!expedition.Active) { StopExpedition(); return; }
++            if (!expedition.Read(out var snap)) return;
++            if (snap.Phase == QuayPhase.Closed) { StopExpedition(); return; }
++            if (openingExpedition)
++            {
++                if (atlas != AtlasPage.Lobby || !world.PartyEligible) { StopExpedition(); return; }
++                openingExpedition = false;
++                if (JoinExpedition(snap.Ticket,expedition.Send) == null) { StopExpedition(); return; }
++                world.MarkDoor(QuayMap.Summit);
++                LobbyBackground(true);
++            }
++            if (!world.Party.Apply(snap) && snap.Connected)
++                game.Message = "地图未就绪，等待重试。也可退出队伍。";
++        }
++
++        void RingLobby()
++        {
++            if (world.Prompt != QuayMap.South || !CanOfferExpedition || !world.PartyEligible) return;
++            world.Decide(false);
++            if (!world.TravelOpen) SetAtlas(AtlasPage.Lobby);
++        }
++
++        bool ExpeditionKeys()
++        {
++            if (world.Party == null || !focused || world.TravelOpen || controls.Paused || settingsOpen ||
++                release || UnityEngine.Input.compositionString.Length != 0) return false;
++            var s = world.Party.View;
++            if (s.Phase == QuayPhase.Battle) return false;
++            if (s.Phase == QuayPhase.Settlement)
++                return UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Interact)) && ConfirmExpedition();
++            if (UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Pause)))
++            {
++                if (s.Phase == QuayPhase.Loading || s.Confirmed || s.Ready || s.Vote != QuayExit.None)
++                    world.Party.Choose(QuayCommand.Cancel);
++                else if (s.Phase==QuayPhase.Quay && !s.Confirmed || s.Phase==QuayPhase.Lobby && !s.Ready)
++                    return false;
++                else world.Party.Choose(QuayCommand.Leave);
++            }
++            else if (UnityKeyboardAdapter.IsDown(InputKey.Enter) && keys.Profile.FindOwner(InputKey.Enter)==InputActionId.None)
++            {
++                if (s.Phase == QuayPhase.Lobby && !s.Ready) world.Party.Choose(QuayCommand.Ready);
++                else if (s.Phase == QuayPhase.Results) world.Party.Choose(QuayCommand.Home);
++                else return false;
++            }
++            else if (s.Phase==QuayPhase.Results && !s.MustReturn && UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(InputActionId.Retry)))
++                world.Party.Choose(QuayCommand.Retry);
++            else return false;
++            Fence(); return true;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayRoom.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 3cd1d0cbd1410af433231d75a6477d52
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuaySeat.cs
+@@ -0,0 +1,94 @@
++using System;
++
++namespace DnfPixel.Expedition
++{
++    // J30 supplies the approved roster and ledger through the factory, once per room.
++    // Only J28 reads combat keys. The map always consumes the original, local seat ticket.
++    internal sealed class QuaySeat : IQuayRoom
++    {
++        readonly Func<bool,ExpeditionSeat> create;
++        readonly string bind;
++        public ExpeditionSeat Seat { get; private set; }
++        public string Status { get; private set; }
++        public bool Active => Seat != null && !Seat.Link.Closed;
++        long seen = -1, seenEpoch = -1;
++        bool interrupted;
++        float nextConnect;
++
++        internal QuaySeat(Func<bool,ExpeditionSeat> create, string bindAddress="127.0.0.1")
++        {
++            this.create = create ?? throw new ArgumentNullException(nameof(create));
++            bind = bindAddress;
++        }
++
++        public void Open(bool host,string address,string port)
++        {
++            Close();
++            if (!int.TryParse(port,out int number) || number < 0 || number > 65535 || (!host && number == 0))
++            { Status = "端口无效，请核对房主端口。"; return; }
++            try { Seat = create(host); }
++            catch (ArgumentException e) { Status = e.Message; return; }
++            if (Seat == null || Seat.Link.Host != host) { Status = "双方名册尚未确认。"; Close(); return; }
++            if (!(host ? Seat.Listen(number,bind) : Seat.Join(address,number)))
++            { Status = Seat.Message; Close(); return; }
++            Status = host ? $"等待队友加入 · 端口 {Seat.Link.Port}" : "正在加入远征…";
++        }
++
++        public void Poll(float seconds,bool focused,bool menu)
++        {
++            if (!Active) return;
++            Seat.Poll(seconds,focused,menu);
++            var link = Seat.Link;
++            if (link.Closed) { Status = Seat.Message; Close(); return; }
++            if (link.Reconnecting)
++            {
++                Status = "连接中断，等待恢复。";
++                if (!link.Host)
++                {
++                    // Give the authority a frame to detect EOF and re-open its listener.
++                    // An immediate connect can land on a closed port and stall in the OS.
++                    if (!interrupted) nextConnect = .2f;
++                    interrupted = true;
++                    if ((nextConnect -= seconds) <= 0) { nextConnect = .5f; link.Reconnect(); }
++                }
++            }
++            else if (link.Joined) Status = null;
++        }
++
++        public bool Read(out QuaySnapshot snapshot)
++        {
++            snapshot = default;
++            if (!Active) return false;
++            var link = Seat.Link;
++            // No world gets a ticket before handshake. Never reapply the cached pre-drop view.
++            if (!link.Joined && !link.Reconnecting) return false;
++            var view = Seat.HudView;
++            if (view == null) return false;
++            snapshot = view.Quay;
++            if (interrupted && (!link.Joined || snapshot.Ticket.Epoch <= seenEpoch))
++            {
++                snapshot.Connected = false;
++                return true;
++            }
++            interrupted = false;
++            seenEpoch = snapshot.Ticket.Epoch;
++            // Guest retries unanswered loads/arrivals on a fresh server snapshot, not every UI pass.
++            if (!link.Host && seen == link.Revision && !link.WaitingRelease) return false;
++            seen = link.WaitingRelease ? -1 : link.Revision;
++            return true;
++        }
++
++        public void Send(QuayTicket ticket,QuayCommand command)
++        {
++            if (!Active || interrupted) return;
++            if (!Seat.Send(ticket,command) && (command == QuayCommand.Open || command == QuayCommand.Retry))
++                Status = "请核对当前构筑，或重新确认。";
++        }
++
++        public void Close()
++        {
++            Seat?.Dispose(); Seat = null;
++            interrupted = false; seen = seenEpoch = -1; nextConnect = 0;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuaySeat.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: a2c3215986b6d69fa8c2d2e8b8810e81
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayTicket.cs
+@@ -0,0 +1,36 @@
++using System;
++
++namespace DnfPixel.Expedition
++{
++    public enum QuayPhase { Lobby, Loading, Committed, Quay, Battle, Settlement, Results, Closed }
++    public enum QuayExit { None, Retry, Home, Leave }
++
++    // Transfer identifies a map request; Epoch invalidates outstanding inputs without moving a character.
++    [Serializable]
++    public struct QuayTicket
++    {
++        public string RoomId, PlayerId;
++        public int Seat;
++        public long Transfer, Epoch;
++
++        public QuayTicket(string roomId, string playerId, int seat, long transfer, long epoch)
++        {
++            RoomId = roomId; PlayerId = playerId; Seat = seat; Transfer = transfer; Epoch = epoch;
++        }
++    }
++
++    // One recipient, no counterpart town, character details or rejection reasons.
++    // Landing changes only on an actual placement. X/Y are that landing, never a walking correction.
++    [Serializable]
++    public struct QuaySnapshot
++    {
++        public QuayTicket Ticket;
++        public QuayPhase Phase;
++        public string MapId, TargetMap, RunId, Facing;
++        public int X, Y;
++        public long Revision, Landing;
++        public bool Ready, PartnerReady, Connected, PartnerConnected, Loaded, Arrived, PartnerArrived;
++        public bool InCircle, Confirmed, PartnerConfirmed, FirstWin, Settled, MustReturn;
++        public QuayExit Vote;
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayTicket.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 423e341330ef26b2f3a59b5749005c4b
+--- a/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
+@@ -59,6 +59,11 @@
+         {
+             if (!Free || TravelOpen || waitRelease || id == null || id != Near) return;
+             int gate = NearDoor();
++            if (Party != null && (!Party.MayWalk || gate < QuayMap.Summit))
++            {
++                game.Message = AtQuay ? "单人回响，退组后可进。" : "集结中。请先前往南街阵，或离开队伍。";
++                return;
++            }
+             if (gate < 0) { if (!AtQuay) game.OpenSite(id); return; }
+             Prompt = gate; Option = 0; Motion.Reset(); BlockTravelInput();
+         }
+@@ -67,6 +72,7 @@
+             if (Prompt < 0 || waitRelease) return;
+             int gate = Prompt; Prompt = -1;
+             BlockTravelInput();
++            if (Party != null) { Party.Decide(gate,yes && gate == NearDoor()); return; }
+             if (!yes || gate != NearDoor()) return;
+             if (gate >= QuayMap.Home && Animate && HasLight)
+             {
+@@ -141,7 +147,7 @@
+         }
+         internal void Rescue()
+         {
+-            if (!CanRescue) return;
++            if (!CanRescue || Party != null) return;
+             controls.SetPaused(false);
+             ReturnTown(true,true);
+         }
+--- a/Assets/Campaign/Runtime/Adventure/QuayWalk.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayWalk.cs
+@@ -43,7 +43,7 @@
+         }
+     }
+ 
+-    internal sealed class QuayWalk
++    internal sealed partial class QuayWalk
+     {
+         internal readonly QuayMap Map;
+         readonly byte[] mask;
+@@ -140,4 +140,4 @@
+             return -1;
+         }
+     }
+-}
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayWorld.cs
+@@ -0,0 +1,114 @@
++using System;
++using DnfPixel.Expedition;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class QuayWalk
++    {
++        internal void LandPair(int seat, int y)
++        {
++            // QuayWalk.Flood has already indexed the connected component of the six doors.
++            foreach (int row in new[] { 224, 140 })
++                for (int x = 296; x <= 344; x += 48)
++                    if (parent[row*640 + x] == 0) throw new ArgumentException("双人落点未连通");
++            if ((uint)seat > 1 || (y != 140 && y != 224)) throw new ArgumentException("席位或落点不符");
++            X = 296 + 48*seat; Y = y; Heading = "north";
++            PointTo(y == 224 ? QuayMap.Summit : -1);
++        }
++    }
++
++    internal sealed partial class TownCanvas
++    {
++        internal sealed class Preview : IDisposable
++        {
++            internal Texture2D[] Images;
++            internal TownWalkV02 Town;
++            internal QuayWalk Quay;
++            public void Dispose() { Discard(Images); Images = null; }
++        }
++        Preview staging;
++
++        internal Preview PreloadParty(string map, int seat, bool first)
++        {
++            if (staging != null) throw new InvalidOperationException();
++            staging = new Preview();
++            try
++            {
++                if (map == QuayParty.Pier)
++                {
++                    staging.Quay = PrepareQuay();
++                    staging.Quay.LandPair(seat,224);
++                }
++                else if (map == QuayParty.Town)
++                {
++                    staging.Town = PrepareTown(first);
++                    staging.Town.ValidateRing();
++                }
++                else throw new ArgumentException("未知集结地点");
++                return staging;
++            }
++            catch { staging.Dispose(); throw; }
++            finally { staging = null; }
++        }
++
++        internal void PublishParty(Preview next)
++        {
++            Discard(pier);
++            pier = null;
++            if (next.Quay != null) pier = next.Images;
++            else { Discard(maps); Array.Copy(next.Images,maps,maps.Length); }
++            next.Images = null;
++        }
++    }
++
++    internal sealed partial class WorldDriver
++    {
++        internal QuayEndpoint Party { get; private set; }
++        internal bool PartyEligible => Free && !game.Pending && game.ReadSummit().Ready;
++
++        internal QuayEndpoint BindParty(TownCanvas canvas, QuayTicket t, Action<QuayTicket,QuayCommand> send)
++        {
++            if (Party != null || !Free || TravelOpen || AtQuay || game.Pending) return null;
++            return Party = new QuayEndpoint(this,canvas,t,send);
++        }
++        internal void FlushParty()
++        {
++            Prompt = departure = -1;
++            Freeze(); BlockTravelInput();
++        }
++        internal void PlaceParty(TownCanvas.Preview next, QuaySnapshot snap)
++        {
++            if (next != null)
++            {
++                Quay = next.Quay;
++                if (next.Town != null) Nav = next.Town;
++            }
++            if (AtQuay) Quay.LandPair(snap.Ticket.Seat,snap.Y);
++            Destination = AtQuay && snap.Y == 224 ? QuayMap.Summit : -1;
++            entered = -1; elapsed = 0; arrived = snap.Y == 224 || snap.Y == 602;
++            game.StopTracking(); FlushParty(); FaceLanding(snap.Facing == "west" ? -1 : 1);
++            game.Message = AtQuay ? "走到北院，两人分别确认开战。" : "已回暮铃镇。";
++            if (!AtQuay && snap.FirstWin && game.Ended) SouthGate?.Invoke(true);
++        }
++        internal void UnbindParty()
++        {
++            Party = null;
++            FlushParty(); UnmarkDoor();
++            game.Message = AtQuay ? "队伍已解散。可从南栈桥回镇，或暂停后脱困。" : "已离开队伍。";
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        // Called by the formal session after its own handshake; never reuse a live J22 practice connection.
++        internal QuayEndpoint JoinExpedition(QuayTicket t, Action<QuayTicket,QuayCommand> send)
++        {
++            if (atlas != AtlasPage.Closed && atlas != AtlasPage.Lobby || visitPage != VisitPage.Closed ||
++                settingsOpen || PracticeActive || world.Party != null) return null;
++            var endpoint = world.BindParty(canvas,t,send);
++            if (endpoint != null && atlas == AtlasPage.Lobby) SetAtlas(AtlasPage.Closed);
++            return endpoint;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/QuayWorld.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 448bb352f2c2c6731c63a141d88fa2da
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -67,12 +67,12 @@
+         }
+ 
+         bool TestSeatLocked(AtlasPage page) => game.Summoner &&
+-            (page == AtlasPage.Lobby || page == AtlasPage.Sword);
++            (page == AtlasPage.Lobby && !HasExpedition || page == AtlasPage.Sword);
+ 
+         void SetAtlas(AtlasPage next)
+         {
+-            if (TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+-            if (atlas == AtlasPage.Lobby) CloseLobby();
++            if (world.Party != null && next != AtlasPage.Closed || TestSeatLocked(next) || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
++            if (atlas == AtlasPage.Lobby) { if (openingExpedition) StopExpedition(); CloseLobby(); }
+             CancelRosterForm();
+             clearAtlasFocus = true;
+             if (atlas == AtlasPage.Wardrobe) CloseWardrobe();
+@@ -122,7 +122,7 @@
+                     return;
+                 }
+             }
+-            Label(76,595,1126,atlas == AtlasPage.Lobby ? "Esc 逐级返回：练习 → 房间 → 连接 → 街上。切换页签会断开连接，练习不结算奖励。" : StoryLine,small,54);
++            Label(76,595,1126,atlas == AtlasPage.Lobby && HasExpedition ? "Enter 创建远征，Shift + Enter 加入，Esc 返回。练习不结算奖励。" : atlas == AtlasPage.Lobby ? "Esc 逐级返回：练习 → 房间 → 连接 → 街上。切换页签会断开连接，练习不结算奖励。" : StoryLine,small,54);
+             var area = new Rect(0,0,900,450);
+             GUI.BeginGroup(new Rect(314,132,area.width,area.height));
+             try
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -55,7 +55,7 @@
+ 
+         internal void Shortcut(int id)
+         {
+-            if (AtQuay || TravelOpen || game.Trail.Active || Panel != 0 || game.InRoom || game.Pending || controls.Paused) return;
++            if (Party != null || AtQuay || TravelOpen || game.Trail.Active || Panel != 0 || game.InRoom || game.Pending || controls.Paused) return;
+             shortcut = id;
+             Freeze();
+         }
+@@ -86,7 +86,7 @@
+ 
+         internal void Frame(float ms, bool blocked)
+         {
+-            if (blocked) { Freeze(); return; }
++            if (blocked || Party != null && !Party.MayWalk) { Freeze(); return; }
+             if (shortcut != 0)
+             {
+                 keys.Poll();
+@@ -103,6 +103,7 @@
+             if (walking) MoveWalker(ms,x,y,Step);
+             else if (SummonMotion != null) SummonMotion.Reset(SummonMotion.Face);
+             else if (Motion.Frame.State != "idle") Motion.Reset();
++            Party?.Track();
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbyPage.cs
+@@ -7,6 +7,7 @@
+     public sealed partial class M4Game
+     {
+         LobbySession lobbySession;
++        bool PracticeActive => lobbySession?.Active == true || lobbyDuel != null;
+         CoopDuel lobbyDuel;
+         bool? lobbyPriorBackground;
+         string lobbyNick, lobbyRoom = "暮铃远征队", lobbyAddress = "", lobbyHostIPs;
+@@ -58,13 +59,14 @@
+             if (room == null) return;
+             bool wasActive = room.Active, wasFighting = room.Fighting;
+             room.Tick(Time.unscaledDeltaTime);
+-            LobbyBackground(room.Active);
++            LobbyBackground(room.Active || openingExpedition);
+             // A remote return or disconnect must not consume the same key on the new page.
+             if (wasActive != room.Active || wasFighting != room.Fighting) { Fence(); return; }
+             allowInput &= focused && UnityEngine.Input.compositionString.Length == 0;
+             if (allowInput && UnityKeyboardAdapter.IsDown(InputKey.Escape))
+             {
+-                if (room.Fighting) { room.Return(); Fence(); }
++                if (openingExpedition) { StopExpedition(); Fence(); }
++                else if (room.Fighting) { room.Return(); Fence(); }
+                 else if (room.Active) LeaveLobbyRoom();
+                 else SetAtlas(AtlasPage.Closed);
+                 return;
+@@ -77,7 +79,8 @@
+             }
+             if (!allowInput || !UnityKeyboardAdapter.IsDown(InputKey.Enter)) return;
+             bool shift = UnityKeyboardAdapter.IsHeld(InputKey.LeftShift) || UnityKeyboardAdapter.IsHeld(InputKey.RightShift);
+-            if (!room.Active) LobbyConnect(!shift);
++            if (!room.Active && CanOfferExpedition) BeginExpedition(!shift);
++            else if (!room.Active) LobbyConnect(!shift);
+             else if (shift && room.CanStart) { room.Start(); Fence(); }
+             else if (!shift && room.CanToggle) room.Toggle();
+         }
+@@ -140,6 +143,7 @@
+             if (focus != null) GUI.FocusControl(focus);
+             Label(40, 232, 380, "建好后把地址和端口告诉队友。", lobbyHint);
+             Label(480, 232, 380, "填房主提供的地址，例如 192.168.1.6。", lobbyHint);
++            if (CanOfferExpedition) { ExpeditionLobby(); return; }
+             if (LobbyButton(new Rect(40, 283, 380, 50), "创建双人房    Enter", true)) LobbyConnect(true);
+             if (LobbyButton(new Rect(480, 283, 380, 50), "加入房间    Shift + Enter")) LobbyConnect(false);
+             Label(24, 362, 852, lobbySession.Message ?? "同一局域网直接连接。房主先建房，再由队友加入。", lobbyText);
+@@ -198,7 +202,7 @@
+                 lobbyField = new GUIStyle(GUI.skin.textField) { font = font, fontSize = 21,
+                     alignment = TextAnchor.MiddleLeft, richText = false, padding = new RectOffset(10, 8, 3, 3) };
+             }
+-            Label(24, 6, 852, "局域网合作    /    抹平者 · 双钟回响", lobbyHead, 50);
++            Label(24, 6, 852, CanOfferExpedition ? "双钟远征   /   正式挑战" : "双钟练习   /   不发放奖励", lobbyHead, 50);
+             if (!lobbySession.Active) LobbySetup();
+             else LobbyHall();
+         }

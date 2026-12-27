@@ -1,0 +1,413 @@
+diff --git a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -226,10 +226,12 @@
+             for (int i = 0; i < game.SkillChoices.Length; i++)
+             {
+                 var (skill, level) = game.SkillChoices[i];
+-                int y = 290 + i*72;
++                int y = game.SkillChoices.Length > 4 ? 273 + i*54 : 290 + i*72;
+                 int slot = Array.IndexOf(equipped,skill.id);
+                 Label(80,y,230,$"Lv.{level}    {skill.name}");
+                 string rule = skill.id switch {
++                    SwordForms.Lift => "    近身截击，挑起小怪",
++                    SwordForms.Arc => "    锁定朝向，长弧推离",
+                     "swordsman_parry" => "    完美格挡后使用",
+                     "summoner_drive" => "    火狐扫近身群敌",
+                     "summoner_recall" => "    召回伙伴，强化下一令",
+@@ -238,9 +240,10 @@
+                     _ => ""
+                 };
+                 Label(332,y,600,$"蓝量 {skill.mp:0}    基础冷却 {skill.cooldown:0.#} 秒{rule}",small);
+-                if (!build.HasUnlockedSkill(skill.id)) Label(1020,y,166,"未学会",small);
++                bool study = SwordForms.CanStudy(game.P, game.Service.Catalog.Config, skill.id);
++                if (!study && !build.HasUnlockedSkill(skill.id)) Label(1020,y,166,"未学会",small);
+                 else if (slot >= 0) Label(1000,y,200,"已装配 · " + Key(Campaign.Slots[slot]),small);
+-                else if (Button(998,y,200,"装到  "+Key(selected)))
++                else if (Button(998,y,200,(study ? "补学并装到 " : "装到  ")+Key(selected)))
+                 { game.SetSkill(selected,equipped[page],skill.id); return; }
+             }
+         }
+diff --git a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -237,7 +237,7 @@
+             view.Pose.Read(enemy, elapsedMs);
+             var sprite = monsters.Frame(view.Pose);
+             view.Body.sprite = sprite ? sprite : enemyFallback;
+-            view.Body.transform.position = feet;
++            view.Body.transform.position = Position(enemy.X, enemy.Y - enemy.LiftHeight);
+             view.Shadow.transform.position = feet;
+             view.Shadow.transform.localScale = enemy.Definition.kind == "boss" ? new Vector3(1.6f, 1.35f, 1) : Vector3.one;
+             view.Body.sortingOrder = Mathf.RoundToInt(enemy.Y) * 3 + 1;
+diff --git a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+--- a/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SettingsHud.cs
+@@ -55,6 +55,7 @@
+         }
+         void Fence()
+         {
++            drill?.Clear();
+             release=true; clearPointer=true; world?.Freeze(); controls.Flush();
+         }
+         // The GUI control is released on the next IMGUI pass, never inside Update.
+diff --git a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -156,6 +156,8 @@
+             {
+                 case ParryId: return 90;
+                 case "swordsman_skyfall": return 180;
++                case SwordForms.Lift:
++                case SwordForms.Arc:
+                 case "swordsman_whirlwind":
+                 case "swordsman_edge_storm": return 140;
+                 default: return 0;
+@@ -297,7 +299,7 @@
+             if (hasTargets)
+             {
+                 // 当前版本只有左右朝向；方向一接触就转向，攻击与防守始终读取这个值。
+-                if (!Traversing && command.Horizontal != 0) Facing = command.Horizontal;
++                if (!Traversing && command.Horizontal != 0 && !SwordForms.Includes(EquippedSkillId)) Facing = command.Horizontal;
+                 QueueMobility(command);
+                 Buffer(command);
+                 if (!Traversing)
+@@ -655,11 +657,16 @@
+             if (inCourt) StrikeCourtProps(centerX, reach);
+             foreach (var enemy in enemies)
+             {
+-                if (!enemy.IsAlive || Math.Abs(Y - enemy.Y) > 32) continue;
+-                if (Math.Abs(centerX - enemy.X) > reach + enemy.Radius || MineBlocked(enemy)) continue;
++                if (!enemy.IsAlive) continue;
++                bool form = SwordForms.Includes(EquippedSkillId);
++                if (form ? !SwordForms.Reaches(hit, enemy.X - X, enemy.Y - Y, Facing) :
++                    Math.Abs(Y - enemy.Y) > 32 || Math.Abs(centerX - enemy.X) > reach + enemy.Radius) continue;
++                if (MineBlocked(enemy)) continue;
+                 if (inCourt)
+                 {
++                    float before = enemy.Health;
+                     CourtPlayerHit(enemy, damage, ref landed, ref interrupted, ref blockedBreak);
++                    if (form && enemy.Health < before) SwordContact(enemy);
+                     continue;
+                 }
+                 if (action == CombatAction.Break)
+@@ -685,6 +692,7 @@
+                 else
+                 {
+                     DamageEnemy(enemy, Math.Min(damage, enemy.Health), null);
++                    if (form && damage > 0) SwordContact(enemy);
+                     landed = true;
+                 }
+             }
+@@ -743,6 +751,8 @@
+ 
+         private void UpdateEnemies(float deltaMs)
+         {
++            foreach (var enemy in enemies)
++                if (enemy.LiftMs > 0) enemy.LiftMs = Math.Max(0, enemy.LiftMs - deltaMs);
+             if (enemyAi) StepBoss1(deltaMs);
+             if (inCourt) { AdvanceCourt(deltaMs); return; }
+             foreach (var enemy in enemies)
+diff --git a/Assets/Campaign/Runtime/Combat/CombatActor.cs b/Assets/Campaign/Runtime/Combat/CombatActor.cs
+--- a/Assets/Campaign/Runtime/Combat/CombatActor.cs
++++ b/Assets/Campaign/Runtime/Combat/CombatActor.cs
+@@ -24,6 +24,8 @@
+         public EnemyState State { get; internal set; } = EnemyState.Approaching;
+         public float StateMs { get; internal set; }
+         public float StateDurationMs { get; internal set; }
++        internal float LiftMs;
++        public float LiftHeight => SwordForms.LiftHeight(LiftMs);
+         public float FlashMs { get; internal set; }
+         public float Damage { get; internal set; }
+         public EnemyAttackDefinition CurrentAttack { get; internal set; }
+diff --git a/Assets/Campaign/Runtime/Combat/SkillTimeline.cs b/Assets/Campaign/Runtime/Combat/SkillTimeline.cs
+--- a/Assets/Campaign/Runtime/Combat/SkillTimeline.cs
++++ b/Assets/Campaign/Runtime/Combat/SkillTimeline.cs
+@@ -43,6 +43,15 @@
+             ? Current.Animation.FrameAt((float)(elapsedMs / Current.Data.durationScale)) : null;
+         public float CooldownMs => (float)cooldownMs;
+         internal float MpCost => skill.mp;
++        internal float CastAgeMs
++        {
++            get
++            {
++                double age = elapsedMs;
++                for (int i = 0; i < phaseIndex; i++) age += phases[i].DurationMs;
++                return (float)age;
++            }
++        }
+         public float ElapsedMs => IsCasting ? (float)elapsedMs : 0;
+         public float DurationMs => IsCasting ? Current.DurationMs : 0;
+ 
+@@ -114,7 +123,9 @@
+                 double step = Math.Min(remaining, boundary - elapsedMs);
+                 elapsedMs += step;
+                 remaining -= step;
+-                if (elapsedMs < boundary) break;
++                // 12 * (1000f/120) is just short of 100 ms. Snap only the new forms,
++                // leaving every pre-1.1 replay (including exact-boundary events) untouched.
++                if (elapsedMs < boundary && (!SwordForms.Includes(skill.id) || boundary - elapsedMs > .0001)) break;
+ 
+                 if (!hasHit)
+                 {
+@@ -132,6 +143,7 @@
+             }
+ 
+             cooldownMs = Math.Max(0, cooldownMs - active);
++            if (cooldownMs < .001 && SwordForms.Includes(skill.id)) cooldownMs = 0;
+             return (float)active;
+         }
+     }
+diff --git a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -2,6 +2,8 @@
+ using DnfPixel.Input;
+ using UnityEngine;
+ using static DnfPixel.Input.InputActionId;
++
++using DnfPixel.Combat;
+ 
+ namespace DnfPixel.Adventure
+ {
+@@ -258,7 +260,11 @@
+             for (int i = 0; i < game.SkillChoices.Length; ++i)
+             {
+                 var (skill, level) = game.SkillChoices[i];
+-                Label(24,283+i*38,406,tips.Lesson(skill,level,game.P.skillLoadout,build),guideTip,36);
++                bool six = game.SkillChoices.Length > 4;
++                Label(24,six ? 277+i*27 : 283+i*38,406,
++                    SwordForms.CanStudy(game.P, game.Service.Catalog.Config, skill.id) ?
++                        skill.name + "  ·  可在道场补学并装配" : tips.Lesson(skill,level,game.P.skillLoadout,build),
++                    guideTip,six ? 27 : 36);
+             }
+             Label(470,65,401,tips.Summoner ? "召唤师  ·  立契与发令" : "剑士  ·  进攻与防守",guideTitle);
+             if (tips.Summoner)
+diff --git a/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs
+--- a/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs
++++ b/Assets/Campaign/Runtime/Features/guide/JourneyTips.cs
+@@ -68,6 +68,8 @@
+                     "summoner_recall" => "召回伙伴，3秒内再发令",
+                     "summoner_feather" => "先" + Use(Break, "召铃鸮") + "，锁前方远敌",
+                     "summoner_shelter" => "先" + Use(Guard, "召矿甲犰") + "，减伤3秒",
++                    SwordForms.Lift => "近身截击，霸体不浮空",
++                    SwordForms.Arc => "对准前方，推离小怪",
+                     "swordsman_whirlwind" => "站到敌群中间，前后双扫",
+                     "swordsman_parry" => Use(Guard, "正面精挡后反击"),
+                     "swordsman_skyfall" => "对准前方，趁收招重击",
+diff --git a/Assets/Campaign/Runtime/Features/hero/BattleHeroPose.cs b/Assets/Campaign/Runtime/Features/hero/BattleHeroPose.cs
+--- a/Assets/Campaign/Runtime/Features/hero/BattleHeroPose.cs
++++ b/Assets/Campaign/Runtime/Features/hero/BattleHeroPose.cs
+@@ -57,6 +57,12 @@
+                 case CombatAction.EquippedSkill:
+                     switch (battle.EquippedSkillId)
+                     {
++                        case SwordForms.Lift:
++                            Slash("A", segment, t, 0, 128.5f, 128.5f, 200, 380);
++                            return;
++                        case SwordForms.Arc:
++                            Slash("X", segment, t, 0, 249, 249, 340, 520);
++                            return;
+                         case "swordsman_parry":
+                             Slash("A", segment, t, .3f, 90, 128.5f, 200, 380);
+                             return;
+diff --git a/Assets/Campaign/Runtime/Features/sword/SwordPage.cs b/Assets/Campaign/Runtime/Features/sword/SwordPage.cs
+--- a/Assets/Campaign/Runtime/Features/sword/SwordPage.cs
++++ b/Assets/Campaign/Runtime/Features/sword/SwordPage.cs
+@@ -1,6 +1,8 @@
+ using System;
+ using DnfPixel.Input;
+ using UnityEngine;
++
++using DnfPixel.Combat;
+ 
+ namespace DnfPixel.Adventure
+ {
+@@ -11,6 +13,7 @@
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+         };
+         SwordYard swordRoom = new SwordYard();
++        SwordDrillView drill;
+         int swordChoice = -1;
+         GUIStyle swordButton, swordCaption, swordHeading, swordNote;
+         Texture2D swordKnight, swordDummy, swordMountain, swordSlash;
+@@ -36,6 +39,12 @@
+         void TickSword(float dt)
+         {
+             bool Down(InputActionId id) => UnityKeyboardAdapter.IsDown(keys.Profile.GetKey(id));
++            if (drill != null)
++            {
++                if (Down(InputActionId.Retry)) { drill = new SwordDrillView(config); return; }
++                if (drill.Advance(dt, keys.Axis(InputActionId.MoveLeft, InputActionId.MoveRight), Down)) game.Sound("Hit");
++                return;
++            }
+             if (Down(InputActionId.Retry)) { SwordReset(); return; }
+             for (int slot = 0; slot < SwordKeys.Length; ++slot)
+                 if (Down(SwordKeys[slot])) { SwordPress(slot); break; }
+@@ -72,6 +81,39 @@
+                 return hit;
+             }
+ 
++            if (drill != null)
++            {
++                var b = drill.Room;
++                Label(10,0,250,"剑士 · 战役试招",swordHeading,36);
++                Label(273,0,335,$"蓝量 {b.Mp:0} / {b.MaxMp:0}    累计伤害 {drill.View.Damage}",swordCaption,36);
++                GUI.BeginGroup(new Rect(10,38,597,267));
++                DrawSwordArena(drill.View,true);
++                GUI.EndGroup();
++                Label(10,310,603,$"与木偶相距 {Math.Abs(b.X-b.Enemies[0].X):0}　面朝{(b.Facing > 0 ? "右" : "左")}　普攻命中回 8 蓝",swordCaption,34);
++                void Test(int i, string id, string name, InputActionId key)
++                {
++                    float cool = b.GetSkillCooldownMs(id);
++                    string status = cool > 0 ? $"{cool/1000:0.0} 秒" : b.GetSkillAvailability(id) == SkillAvailability.LowMp ? "蓝量不足" : Key(key);
++                    if (Press(10+201*i,348,195,60,name+"   "+status,b.EquippedSkillId==id)) drill.Press(key);
++                }
++                if (Press(10,348,195,60,"普攻   "+Key(InputActionId.BasicAttack))) drill.Press(InputActionId.BasicAttack);
++                Test(1,SwordForms.Lift,"挑星",InputActionId.SkillSlotF);
++                Test(2,SwordForms.Arc,"远岫",InputActionId.SkillSlotG);
++                Label(10,413,597,Key(InputActionId.MoveLeft)+" / "+Key(InputActionId.MoveRight)+" 移动及转向  ·  出剑后锁定朝向",swordNote,31);
++                if (Press(626,0,264,42,"返回十招练习")) { drill = null; return; }
++                Label(627,53,265,"试招使用基础面板与临时键槽，不改变角色装配。",swordCaption,64);
++                for (int i = 0; i < 2; ++i)
++                {
++                    var skill = config.Skill(i == 0 ? SwordForms.Lift : SwordForms.Arc);
++                    var hit = skill.segments[1].events[0];
++                    int y = 122 + 105*i;
++                    Label(627,y,265,$"{skill.name}　{skill.mp} 蓝　冷却 {skill.cooldown:0.#} 秒",swordNote,32);
++                    Label(627,y+31,265,$"前方 {hit.size[0]}　伤害 {hit.damage}\n"+(i == 0 ? "近截 · 短浮空" : "定向长弧 · 推离"),swordCaption,64);
++                }
++                Label(627,330,265,"霸体目标仅受伤害。",swordNote,43);
++                if (Press(626,395,264,44,"重练   "+Key(InputActionId.Retry))) drill = new SwordDrillView(config);
++                return;
++            }
+             Label(10, 0, 157, "山道 · 剑技场", swordHeading, 36);
+             Label(173, 0, 255, "最高 " + room.Best + " 连    累计伤害 " + room.Damage, swordCaption, 36);
+             Label(443, 0, 170, room.Medal ? "十二连击  已达成" : "目标  十二连击", swordNote, 36);
+@@ -94,7 +136,8 @@
+             Label(10, 413, 597, Key(InputActionId.MoveLeft) + " / " + Key(InputActionId.MoveRight) +
+                 " 移动   ·   施招自动转向   ·   浮空追击 +25%   ·   命中后按下一招", swordNote, 31);
+ 
+-            Label(627, 0, 265, "剑谱   选六招搭配", swordHeading, 36);
++            Label(627, 0, 140, "剑谱 · 选六招", swordHeading, 36);
++            if (Press(770,0,120,37,"战役试招")) { swordChoice = -1; drill = new SwordDrillView(config); return; }
+             Label(627, 39, 266, "先选招，再点技能槽。再选一次取消。", swordCaption, 49);
+             for (int i = 0; i < SwordYard.Book.Length; i++)
+             {
+@@ -114,7 +157,7 @@
+             if (Press(626, 395, 264, 44, "重练 · 保留搭配   " + Key(InputActionId.Retry))) SwordReset();
+         }
+ 
+-        void DrawSwordArena(SwordYard room)
++        void DrawSwordArena(SwordYard room, bool practice = false)
+         {
+             if (Event.current.type != EventType.Repaint) return;
+             var color = GUI.color;
+@@ -172,6 +215,7 @@
+                 Fill(x, y, 56, 27, Ink);
+                 Label(x+5, y, 50, "−" + room.Last, swordHeading, 27);
+             }
++            if (practice) return;
+             Fill(10, 10, 152, 35, Ink);
+             Label(19, 10, 141, room.Combo + " 连  " + (room.CanLink ? "可接招" : room.Launch > 0 ? "浮空" : ""), swordHeading, 35);
+             Fill(10, 45, 152f * room.Chain / SwordYard.ChainMax, 4, Gold);
+diff --git a/Assets/Campaign/Runtime/Progression/ProgressionService.cs b/Assets/Campaign/Runtime/Progression/ProgressionService.cs
+--- a/Assets/Campaign/Runtime/Progression/ProgressionService.cs
++++ b/Assets/Campaign/Runtime/Progression/ProgressionService.cs
+@@ -100,6 +100,7 @@
+         {
+             return TryCommitAtomic(candidate => {
+                 if (ActiveAdventures != 0) return "请先离开战斗再整备技能";
++                if (SwordForms.CanStudy(candidate, catalog.Config, next)) candidate.unlockedSkills.Add(next);
+                 string error = candidate.skillLoadout.Change(action, expected, next, buildFactory.Create(candidate),
+                     out var changed);
+                 if (error == null) candidate.skillLoadout = changed;
+diff --git a/Assets/Campaign/Runtime/Progression/SkillLoadout.cs b/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
+--- a/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
++++ b/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
+@@ -13,7 +13,8 @@
+         };
+         // SkillPlan.csv: first three prefer the matching slot; the fourth never displaces one.
+         private static readonly string[] SwordChoices = {
+-            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm"
++            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm",
++            SwordForms.Lift, SwordForms.Arc
+         };
+         static int ChoiceIndex(string id) => Math.Max(Array.IndexOf(SwordChoices, id), SummonPact.ChoiceSlot(id));
+         internal static bool IsChoice(string id) => ChoiceIndex(id) >= 0;
+diff --git a/Assets/Campaign/Runtime/Progression/SummonGrowth.cs b/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
+--- a/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
++++ b/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
+@@ -77,6 +77,7 @@
+             var actions = Actions();
+             // Sword timelines remain available to the shared simulation constructor, never to the loadout.
+             var skills = new List<SkillDefinition>(source.skills);
++            skills.RemoveAll(s => SwordForms.Includes(s.id)); // Preserve the pre-1.1 command indices.
+             skills.AddRange(actions);
+             for (int i = 0; i < SummonPact.ChoiceCount; ++i)
+                 skills.Add(Action(SummonPact.ChoiceId(i).Substring("summoner_".Length),
+diff --git a/Config/Campaign/Animations.csv b/Config/Campaign/Animations.csv
+--- a/Config/Campaign/Animations.csv
++++ b/Config/Campaign/Animations.csv
+@@ -25,3 +25,9 @@
+ edge_storm_windup,swordsman_edge_storm_windup,220,false
+ edge_storm_wave,swordsman_edge_storm_wave,400,false
+ edge_storm_recovery,swordsman_edge_storm_recovery,240,false
++star_lift_windup,swordsman_star_lift_windup,100,false
++star_lift_strike,swordsman_star_lift_strike,120,false
++star_lift_recovery,swordsman_star_lift_recovery,180,false
++far_arc_windup,swordsman_far_arc_windup,185,false
++far_arc_strike,swordsman_far_arc_strike,120,false
++far_arc_recovery,swordsman_far_arc_recovery,180,false
+diff --git a/Config/Campaign/Progression.csv b/Config/Campaign/Progression.csv
+--- a/Config/Campaign/Progression.csv
++++ b/Config/Campaign/Progression.csv
+@@ -13,7 +13,7 @@
+ swordsman_lv_12,12,1091,275,185,36,
+ swordsman_lv_13,13,1701,290,189,38,
+ swordsman_lv_14,14,1783,312,196,41,skill.swordsman_whirlwind|equipment.belt
+-swordsman_lv_15,15,1867,335,203,45,
++swordsman_lv_15,15,1867,335,203,45,skill.swordsman_star_lift
+ swordsman_lv_16,16,1294,358,210,48,
+ swordsman_lv_17,17,1334,374,215,50,
+ swordsman_lv_18,18,2076,390,221,52,equipment.bracelet|recipe.forge_steel
+@@ -28,7 +28,7 @@
+ swordsman_lv_27,27,908,560,279,75,equipment.ring
+ swordsman_lv_28,28,2801,569,282,76,
+ swordsman_lv_29,29,1931,596,292,80,
+-swordsman_lv_30,30,1983,614,298,82,
++swordsman_lv_30,30,1983,614,298,82,skill.swordsman_far_arc
+ swordsman_lv_31,31,2037,633,305,84,
+ swordsman_lv_32,32,1038,652,312,86,skill.swordsman_skyfall
+ swordsman_lv_33,33,2118,662,316,87,
+diff --git a/Config/Campaign/SkillEvents.csv b/Config/Campaign/SkillEvents.csv
+--- a/Config/Campaign/SkillEvents.csv
++++ b/Config/Campaign/SkillEvents.csv
+@@ -9,3 +9,5 @@
+ swordsman_edge_storm,wave,0.1,hitbox,true,rect,128|52,64|-30,11,25
+ swordsman_edge_storm,wave,0.5,hitbox,true,rect,128|52,112|-30,13,25
+ swordsman_edge_storm,wave,0.9,hitbox,true,rect,128|52,160|-30,16,45
++swordsman_star_lift,strike,0,hitbox,true,rect,113|64,56.5|-30,12,25
++swordsman_far_arc,strike,0,hitbox,true,rect,185|64,92.5|-30,20,25
+diff --git a/Config/Campaign/SkillSegments.csv b/Config/Campaign/SkillSegments.csv
+--- a/Config/Campaign/SkillSegments.csv
++++ b/Config/Campaign/SkillSegments.csv
+@@ -23,3 +23,9 @@
+ swordsman_edge_storm,windup,edge_storm_windup,1,actor,next,0
+ swordsman_edge_storm,wave,edge_storm_wave,1,actor,next,0
+ swordsman_edge_storm,recovery,edge_storm_recovery,1,actor,end,0
++swordsman_star_lift,windup,star_lift_windup,1,actor,next,0
++swordsman_star_lift,strike,star_lift_strike,1,actor,next,0
++swordsman_star_lift,recovery,star_lift_recovery,1,actor,end,0
++swordsman_far_arc,windup,far_arc_windup,1,actor,next,0
++swordsman_far_arc,strike,far_arc_strike,1,actor,next,0
++swordsman_far_arc,recovery,far_arc_recovery,1,actor,end,0
+diff --git a/Config/Campaign/Skills.csv b/Config/Campaign/Skills.csv
+--- a/Config/Campaign/Skills.csv
++++ b/Config/Campaign/Skills.csv
+@@ -7,3 +7,5 @@
+ swordsman_parry,招架,swordsman,active,12,5,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+ swordsman_skyfall,天落,swordsman,active,46,10,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+ swordsman_edge_storm,刃风,swordsman,active,60,14,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
++swordsman_star_lift,挑星,swordsman,active,18,3,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
++swordsman_far_arc,远岫,swordsman,active,30,5.5,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active

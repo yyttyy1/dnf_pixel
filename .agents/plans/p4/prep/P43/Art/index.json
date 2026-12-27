@@ -1,0 +1,991 @@
+{
+  "frame": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "ppu": 32,
+  "columns": 8,
+  "rows": [
+    "idle",
+    "raise",
+    "lock",
+    "strike",
+    "exposed",
+    "recover"
+  ],
+  "props": [
+    "off",
+    "on",
+    "knot"
+  ],
+  "frames": {
+    "cable-crab": [
+      {
+        "pose": 0,
+        "bounds": [
+          11,
+          48,
+          118,
+          116
+        ],
+        "rgba": "43e99ee747113127132b34473fb04508214e6fa669b8b1b6b1ac2e647c11d1b9"
+      },
+      {
+        "pose": 1,
+        "bounds": [
+          12,
+          50,
+          119,
+          116
+        ],
+        "rgba": "3cc7ebfe28f3e37a2c6b7f954b725e50d7bf37a3a25c64e8688a5085381c1687"
+      },
+      {
+        "pose": 2,
+        "bounds": [
+          12,
+          50,
+          119,
+          116
+        ],
+        "rgba": "09c1ada0f751be195493142889287d38dcdf9881421de35aff6f3f3e07566600"
+      },
+      {
+        "pose": 3,
+        "bounds": [
+          12,
+          50,
+          119,
+          116
+        ],
+        "rgba": "482e0f4d900beadbf6224e5537f091a872f28a16ad72098436d3a54651ff5e9c"
+      },
+      {
+        "pose": 4,
+        "bounds": [
+          11,
+          48,
+          118,
+          116
+        ],
+        "rgba": "b94d40e0ecec431d639ccfc342ac7770070f261670e96407ff9e7a698283afac"
+      },
+      {
+        "pose": 5,
+        "bounds": [
+          10,
+          47,
+          118,
+          116
+        ],
+        "rgba": "a0fa9da6b1086f457ce014ce8a205fe9929eb2def42738008f67553e2ae1c841"
+      },
+      {
+        "pose": 6,
+        "bounds": [
+          10,
+          47,
+          117,
+          116
+        ],
+        "rgba": "6dba5a350388ea551be93e9a6c27de1c0cc72a29588ea358f198242c3bd1d62c"
+      },
+      {
+        "pose": 7,
+        "bounds": [
+          10,
+          47,
+          118,
+          116
+        ],
+        "rgba": "dfc9b57937c3df85b8ef0f01f31273947c7a16e5cef6d80753ecc983d3066c63"
+      },
+      {
+        "pose": 8,
+        "bounds": [
+          11,
+          48,
+          118,
+          116
+        ],
+        "rgba": "e00ed18f55a6cff8143a8635d0af63258132b8e688bd8ebd061a4a3254c613a1"
+      },
+      {
+        "pose": 9,
+        "bounds": [
+          12,
+          49,
+          119,
+          116
+        ],
+        "rgba": "87bd5767108b62900d5a53c92aaeff02abcf76b48f62c1dcc9a305b82a26ce11"
+      },
+      {
+        "pose": 10,
+        "bounds": [
+          13,
+          49,
+          119,
+          116
+        ],
+        "rgba": "c291173f63466610a816b73bd4e00908518ae5fe337957164cbd50c22a4460c7"
+      },
+      {
+        "pose": 11,
+        "bounds": [
+          13,
+          48,
+          119,
+          116
+        ],
+        "rgba": "a135b6f8f7c2bb3605292a3362576bee136e6ffe567888af140c8f89ffabe8c9"
+      },
+      {
+        "pose": 12,
+        "bounds": [
+          12,
+          44,
+          117,
+          116
+        ],
+        "rgba": "29ccb226ce9035e95188e1c6820a14aa66750fd939759ffcff0dcdcd4d22fe01"
+      },
+      {
+        "pose": 13,
+        "bounds": [
+          11,
+          39,
+          116,
+          116
+        ],
+        "rgba": "a07debf24c393add015ee3e3d5be8681b99caa088c23153b61a74d51c39940d3"
+      },
+      {
+        "pose": 14,
+        "bounds": [
+          10,
+          34,
+          116,
+          116
+        ],
+        "rgba": "443b99cebafdc307b841d46568c10f1566021e6aaf705f153abf49919198714b"
+      },
+      {
+        "pose": 15,
+        "bounds": [
+          10,
+          31,
+          117,
+          116
+        ],
+        "rgba": "9ec731afa4e7eeca5621228d435aa9b0452188159493ee2e52d3337dd31a34c5"
+      },
+      {
+        "pose": 16,
+        "bounds": [
+          11,
+          31,
+          118,
+          116
+        ],
+        "rgba": "d380e3a5bc0a49a5bdc7cb7282ebd88e76d327b7ae6865361b7cde13d14f52b1"
+      },
+      {
+        "pose": 17,
+        "bounds": [
+          11,
+          34,
+          120,
+          116
+        ],
+        "rgba": "b066db599a5567d9e78f77437a69d614779e55d1b9e0a8cdf5b328853c5000a9"
+      },
+      {
+        "pose": 18,
+        "bounds": [
+          11,
+          35,
+          121,
+          116
+        ],
+        "rgba": "7c3ab440d6a2d0ff5c01a893945ffdc5898683a62ff04d6b489f2c97bbf5d149"
+      },
+      {
+        "pose": 19,
+        "bounds": [
+          11,
+          35,
+          120,
+          116
+        ],
+        "rgba": "4e51b9ccad3decbd619b112291386847fafa22c2ac756e2d7f4729d3bef33e3d"
+      },
+      {
+        "pose": 20,
+        "bounds": [
+          11,
+          31,
+          118,
+          116
+        ],
+        "rgba": "e9a9c53ab7c316f226dd47517c84c5d4cf2755f8adbc7fa73da0d439c5114625"
+      },
+      {
+        "pose": 21,
+        "bounds": [
+          12,
+          28,
+          115,
+          116
+        ],
+        "rgba": "56e03d89afc40491c06cca12a17d00e6dc50c243746d8c99f7d5451fa08e329b"
+      },
+      {
+        "pose": 22,
+        "bounds": [
+          12,
+          29,
+          114,
+          116
+        ],
+        "rgba": "ed3410f5054d4c5082e15302a16825a43d21d3fbf14c90be2e951cc19e25fb08"
+      },
+      {
+        "pose": 23,
+        "bounds": [
+          12,
+          29,
+          115,
+          116
+        ],
+        "rgba": "da24c05a9f353261a4919ffcc02132bfad6e88711c7ecef79351fa56f2658161"
+      },
+      {
+        "pose": 24,
+        "bounds": [
+          11,
+          32,
+          118,
+          116
+        ],
+        "rgba": "db3220363223624cdfc9b0aad5ebc61079f7c142d17068d9c0146dda0ea7d24b"
+      },
+      {
+        "pose": 25,
+        "bounds": [
+          12,
+          35,
+          119,
+          116
+        ],
+        "rgba": "b3e667a5127a44e341dd336e6b54cb62bd92087e052ab31f0836dbc985357c11"
+      },
+      {
+        "pose": 26,
+        "bounds": [
+          12,
+          40,
+          118,
+          116
+        ],
+        "rgba": "c38fc2519df029798c1db32318ad69a84d6510abb790c99cdabe6649f359528b"
+      },
+      {
+        "pose": 27,
+        "bounds": [
+          11,
+          44,
+          118,
+          116
+        ],
+        "rgba": "2abfbd4dfa70f4e3623020f24ee0240378360b8a7b292a7d45584decfc6ffdf6"
+      },
+      {
+        "pose": 28,
+        "bounds": [
+          9,
+          48,
+          116,
+          116
+        ],
+        "rgba": "6859af0eae268262277090483a4c8bd8e19d3249b9d6e6a9dc96e8748da372c7"
+      },
+      {
+        "pose": 29,
+        "bounds": [
+          6,
+          49,
+          116,
+          116
+        ],
+        "rgba": "8ab85d74325a804e4d898f4d8b775f785b5edfc4918eb8173eea90e6da1dcf48"
+      },
+      {
+        "pose": 30,
+        "bounds": [
+          4,
+          50,
+          117,
+          116
+        ],
+        "rgba": "c6d3fd8d636a034166a908801aa3a4f57d09f60f8cb68f087cf1b8a4482c7135"
+      },
+      {
+        "pose": 31,
+        "bounds": [
+          4,
+          53,
+          119,
+          116
+        ],
+        "rgba": "c6e779bc7833da7b3784950be2b773dae723e630803d4c126a1695bea3a0318f"
+      },
+      {
+        "pose": 32,
+        "bounds": [
+          7,
+          62,
+          122,
+          118
+        ],
+        "rgba": "85e3727d6ebd293425cb398edc4a104f5df9ad70d59c2d8e4b17945f382ae693"
+      },
+      {
+        "pose": 33,
+        "bounds": [
+          10,
+          63,
+          125,
+          118
+        ],
+        "rgba": "f958697551c71eb26f80cf99d0c753d571694fcb066625e59edff1f65a635688"
+      },
+      {
+        "pose": 34,
+        "bounds": [
+          12,
+          62,
+          125,
+          116
+        ],
+        "rgba": "f321c7ef8a7a473942f7d10970098b37b885c9fc2ab0c35cfccfd1a725e68958"
+      },
+      {
+        "pose": 35,
+        "bounds": [
+          10,
+          59,
+          124,
+          116
+        ],
+        "rgba": "8897c0121825cd8962873b26cbf8256fb68ef5010b4d5ef44c696da3451fa8a3"
+      },
+      {
+        "pose": 36,
+        "bounds": [
+          8,
+          57,
+          121,
+          116
+        ],
+        "rgba": "515a5fd4b5f3d2adb52ffc1003a391b6781878d6fd1bd79ea3e237e538fccdcf"
+      },
+      {
+        "pose": 37,
+        "bounds": [
+          6,
+          56,
+          118,
+          116
+        ],
+        "rgba": "48d714b9392f543f4ec11345877321e142910e52eb321562c815c51d3bcf6d77"
+      },
+      {
+        "pose": 38,
+        "bounds": [
+          5,
+          58,
+          116,
+          116
+        ],
+        "rgba": "3b3d6adafa1f3a9fab5e005dce1e5b8afe97013d3e1cb64ff40e57e47edaf44b"
+      },
+      {
+        "pose": 39,
+        "bounds": [
+          7,
+          60,
+          117,
+          116
+        ],
+        "rgba": "6b6e7a1b43cb79fec62317fc7c6f347374c13e5941aa6706af6c9ae7e019f927"
+      },
+      {
+        "pose": 40,
+        "bounds": [
+          5,
+          54,
+          124,
+          116
+        ],
+        "rgba": "968e8096fc4f44e5a2c45f551de5843fec0f7f2450e0fe1ed935d1283e5d5da0"
+      },
+      {
+        "pose": 41,
+        "bounds": [
+          6,
+          55,
+          124,
+          116
+        ],
+        "rgba": "7f05fd9e55966d01cc9035a47ba0cc39deac0975531811b16f416c6e3bb39023"
+      },
+      {
+        "pose": 42,
+        "bounds": [
+          8,
+          54,
+          123,
+          116
+        ],
+        "rgba": "aeb270fa999cb3eca850e45def3a62b2683ee0a572045c77bbb4098710cae9f0"
+      },
+      {
+        "pose": 43,
+        "bounds": [
+          8,
+          53,
+          122,
+          116
+        ],
+        "rgba": "1509f51f4c3c6a7715e7419c90fdd1c93a07bd66c7f1361b8e0e9c1303812cab"
+      },
+      {
+        "pose": 44,
+        "bounds": [
+          8,
+          51,
+          121,
+          116
+        ],
+        "rgba": "421def05f9f66b514c3dcc61f9ae6ab40839878c0d75804f23937eafa46bab7b"
+      },
+      {
+        "pose": 45,
+        "bounds": [
+          8,
+          49,
+          119,
+          116
+        ],
+        "rgba": "5c0fdd948447587ce558649ff050bd7e74265c39916b6231769932e969aceb5a"
+      },
+      {
+        "pose": 46,
+        "bounds": [
+          9,
+          47,
+          118,
+          116
+        ],
+        "rgba": "aa5ce780c56c1a876a2724322aa1e5683dcb662b71f326c2dbc4b8eb7e3c8fd5"
+      },
+      {
+        "pose": 47,
+        "bounds": [
+          10,
+          47,
+          118,
+          116
+        ],
+        "rgba": "4b04866b0486138ae8f5c54bc580ff580bef04ac1fde41e1a6470b2f5bc08ca3"
+      }
+    ],
+    "lantern-moth": [
+      {
+        "pose": 0,
+        "bounds": [
+          12,
+          33,
+          117,
+          99
+        ],
+        "rgba": "f4edbc6e00ae939cc3f830694671cdfb92b0cedf2d08a3c7b6e6c80e84fdeb30"
+      },
+      {
+        "pose": 1,
+        "bounds": [
+          9,
+          39,
+          120,
+          105
+        ],
+        "rgba": "db03044a8431984b3f15d70f286b7b78b9ab21ef1f860fcb91311f8d30985cc3"
+      },
+      {
+        "pose": 2,
+        "bounds": [
+          11,
+          38,
+          118,
+          108
+        ],
+        "rgba": "6973b88473e0ad3a8710b83bb29da845e1a4d18804d2b90277ec892f166d7c36"
+      },
+      {
+        "pose": 3,
+        "bounds": [
+          16,
+          35,
+          113,
+          105
+        ],
+        "rgba": "c526c9a5223ecbfa17ec39431ddfae5df7e74fe4914b9b7e90416f1b44c9bae8"
+      },
+      {
+        "pose": 4,
+        "bounds": [
+          22,
+          32,
+          107,
+          99
+        ],
+        "rgba": "81d5146ffc34ab9b6ad68cc57889ca8c0a498f47dfb845d01b084cadf790ee93"
+      },
+      {
+        "pose": 5,
+        "bounds": [
+          26,
+          24,
+          103,
+          94
+        ],
+        "rgba": "f4b272173b9c64ac61dcb7a38dbf356777263dd2d6b667293e158ab3f8e036cb"
+      },
+      {
+        "pose": 6,
+        "bounds": [
+          24,
+          20,
+          105,
+          93
+        ],
+        "rgba": "411b719e6d19e7550c9de771ffc458dd42b3e2184953e8f0fbfab3a5cd12b576"
+      },
+      {
+        "pose": 7,
+        "bounds": [
+          20,
+          23,
+          109,
+          94
+        ],
+        "rgba": "5a3d6e87d954de8ce4443c627d04170f13d9cc47051d9c77ba9ea6a179e60b2a"
+      },
+      {
+        "pose": 8,
+        "bounds": [
+          12,
+          32,
+          117,
+          98
+        ],
+        "rgba": "45647e4b70b537876e8f57bc320ecc1622f555efdb6144adc2ed2d90ad313b73"
+      },
+      {
+        "pose": 9,
+        "bounds": [
+          16,
+          29,
+          113,
+          96
+        ],
+        "rgba": "d1fecbb951be12093044c1c4336e5a20a151bf02b6f0f9b6f5e9c4cfb2a287c4"
+      },
+      {
+        "pose": 10,
+        "bounds": [
+          22,
+          25,
+          107,
+          94
+        ],
+        "rgba": "1a3a6f52d275e1a40f920e3685d6a469a7ff714a1cb1543b13879104198ec7c5"
+      },
+      {
+        "pose": 11,
+        "bounds": [
+          27,
+          23,
+          102,
+          94
+        ],
+        "rgba": "c1acbe3223d133a467cfba365aa089597d7cfa61a163c640ed4fe35ccb19f4b7"
+      },
+      {
+        "pose": 12,
+        "bounds": [
+          28,
+          20,
+          101,
+          93
+        ],
+        "rgba": "aa8b650b215bb8558529b5e9be8440c9720ac4947a925fcc426b62a9a54c273d"
+      },
+      {
+        "pose": 13,
+        "bounds": [
+          26,
+          17,
+          103,
+          93
+        ],
+        "rgba": "751e9a49874341f613300e10abe448d32524c80cc3f541d51b4467e5931fdc64"
+      },
+      {
+        "pose": 14,
+        "bounds": [
+          23,
+          13,
+          106,
+          92
+        ],
+        "rgba": "7ab084f77c18cf20eeeb97290b6f643c8caa298e8ab9e6888ff66acacad3c611"
+      },
+      {
+        "pose": 15,
+        "bounds": [
+          20,
+          10,
+          109,
+          92
+        ],
+        "rgba": "28135102b39120a0ce86817485affe84808f5c158ad02ece3905652130d79106"
+      },
+      {
+        "pose": 16,
+        "bounds": [
+          20,
+          13,
+          109,
+          92
+        ],
+        "rgba": "05f1a4d57d6fe0b2e854cf72f244ef1caccc7e911511d33f79b8dc0b599c089b"
+      },
+      {
+        "pose": 17,
+        "bounds": [
+          22,
+          17,
+          107,
+          93
+        ],
+        "rgba": "a2067b2d95d0ee72edb9a76eda78f0b1a15dbfdc5f508ab75d7af7e3eece11f2"
+      },
+      {
+        "pose": 18,
+        "bounds": [
+          24,
+          20,
+          105,
+          94
+        ],
+        "rgba": "615f596ed4dd523f582346adfaec54d21133958ac5811720360b4a456f7816f1"
+      },
+      {
+        "pose": 19,
+        "bounds": [
+          26,
+          19,
+          103,
+          93
+        ],
+        "rgba": "f40d856c2d18e2bb3cf5375b98c7f49cafc3230449228d9a50e77ce7533f4b91"
+      },
+      {
+        "pose": 20,
+        "bounds": [
+          27,
+          16,
+          102,
+          92
+        ],
+        "rgba": "9d61c12f657685aecd8e80fc84f7a988f6d2109d82c78c42711e6a89078a3534"
+      },
+      {
+        "pose": 21,
+        "bounds": [
+          24,
+          12,
+          105,
+          91
+        ],
+        "rgba": "9b951b4121984ac7a1e66fcae6af24c1b5847db7b0cf2da4a0fbd0c12c198f09"
+      },
+      {
+        "pose": 22,
+        "bounds": [
+          22,
+          9,
+          107,
+          90
+        ],
+        "rgba": "1934afbaebdfcc0032a6e64c3040d25177ff66c24a2c3ba1ba143c1fee82c604"
+      },
+      {
+        "pose": 23,
+        "bounds": [
+          21,
+          9,
+          108,
+          91
+        ],
+        "rgba": "aef9320dac4f41272a5abd199f7401c70c9c8e1ccef4b69820c2924ca46cca6c"
+      },
+      {
+        "pose": 24,
+        "bounds": [
+          19,
+          9,
+          110,
+          92
+        ],
+        "rgba": "3b67e7afeeb9d18af26e58986e38ae548e2432b610a9da831afe08525cf3565f"
+      },
+      {
+        "pose": 25,
+        "bounds": [
+          21,
+          14,
+          108,
+          92
+        ],
+        "rgba": "0bbef3a823b3699ddec09d15396ea75efca5874f1ccad785fb7b8dd416fa2e2a"
+      },
+      {
+        "pose": 26,
+        "bounds": [
+          24,
+          21,
+          105,
+          93
+        ],
+        "rgba": "8277c7ec2c1b39ee6165250ee710bd206e08bc45e47bf80595be28abd38290f7"
+      },
+      {
+        "pose": 27,
+        "bounds": [
+          22,
+          29,
+          107,
+          97
+        ],
+        "rgba": "96df925fa6c30d64300c2b36bdd77cd4d749eaa232f041afc7a4b784c984f9ef"
+      },
+      {
+        "pose": 28,
+        "bounds": [
+          20,
+          33,
+          109,
+          101
+        ],
+        "rgba": "70ef55d1df57dfd5a16a8492a0546aa235f9ee699ad999cbb05a3f45bd088ae7"
+      },
+      {
+        "pose": 29,
+        "bounds": [
+          15,
+          36,
+          114,
+          107
+        ],
+        "rgba": "9ad739003f946f2c4be1c2523978230de631b1eb052a70317673012fb0c5ee7b"
+      },
+      {
+        "pose": 30,
+        "bounds": [
+          10,
+          41,
+          119,
+          113
+        ],
+        "rgba": "5e75ae94e2883b448fa7afcdc1dde11188ed6ad8e13642ae95443c074b649575"
+      },
+      {
+        "pose": 31,
+        "bounds": [
+          6,
+          47,
+          123,
+          120
+        ],
+        "rgba": "293928f39152e8204ab74c089e9cc3a29f7f63bae206b463ff6f0b29a8fe75a6"
+      },
+      {
+        "pose": 32,
+        "bounds": [
+          5,
+          51,
+          124,
+          122
+        ],
+        "rgba": "fb6ccce352ffcdd32ab2ad9c6849f30af054b318ef183f41133246adf981bf0f"
+      },
+      {
+        "pose": 33,
+        "bounds": [
+          7,
+          49,
+          122,
+          120
+        ],
+        "rgba": "baf26835f59cc39fc0354f0affa631e5bb0bcefa749118a96e5db6f33c559287"
+      },
+      {
+        "pose": 34,
+        "bounds": [
+          10,
+          46,
+          119,
+          118
+        ],
+        "rgba": "c9542b7276cb816cc18b423f48ad7326195f31c9450ad1b529f61e4cc069d958"
+      },
+      {
+        "pose": 35,
+        "bounds": [
+          13,
+          43,
+          116,
+          115
+        ],
+        "rgba": "192be86e1cb967c9baa96b69ee4110eeb901ef04d8702e6908a5d7c2cd9c758f"
+      },
+      {
+        "pose": 36,
+        "bounds": [
+          15,
+          41,
+          114,
+          114
+        ],
+        "rgba": "d32eb200c3c7ed2995462c2cc310e4409fd30001bcc2ce09fd10efbd273c7920"
+      },
+      {
+        "pose": 37,
+        "bounds": [
+          13,
+          43,
+          116,
+          115
+        ],
+        "rgba": "9532b6bf4b45096591f490e8beb69695c5c8c756403abb03b3141c88f378c763"
+      },
+      {
+        "pose": 38,
+        "bounds": [
+          10,
+          46,
+          119,
+          118
+        ],
+        "rgba": "ddcc17d0cb7e4c259e3861292168c8e0273444bc12263e58771ba38379a0e7a3"
+      },
+      {
+        "pose": 39,
+        "bounds": [
+          7,
+          49,
+          122,
+          120
+        ],
+        "rgba": "d62eaf332e5d19a10b12f39201600d492483d44b54d1b30afcb53881e592df67"
+      },
+      {
+        "pose": 40,
+        "bounds": [
+          5,
+          48,
+          124,
+          119
+        ],
+        "rgba": "4d3c8b26a64b9041c201e0c8460aca78fee6c1ca246f8b72ea0754ab1d89d2c4"
+      },
+      {
+        "pose": 41,
+        "bounds": [
+          7,
+          46,
+          122,
+          116
+        ],
+        "rgba": "5570ad7bf1b3e612ceb4fab6d10487b262c203294bc7c057775a688cd573d4d7"
+      },
+      {
+        "pose": 42,
+        "bounds": [
+          11,
+          42,
+          118,
+          112
+        ],
+        "rgba": "d0137232800d02df3c85695939a49e8ba6e22bb2d3b96c6ebdb88788e3a92954"
+      },
+      {
+        "pose": 43,
+        "bounds": [
+          16,
+          39,
+          113,
+          108
+        ],
+        "rgba": "6783ed8d5349bd5726cc0efba836e421197fffc5a579a227294ddb6dc3b5d4e8"
+      },
+      {
+        "pose": 44,
+        "bounds": [
+          19,
+          36,
+          110,
+          105
+        ],
+        "rgba": "1529d16483716cb5bc847102179498fc0a03a6e749af601d25d1c34e0bb3c082"
+      },
+      {
+        "pose": 45,
+        "bounds": [
+          20,
+          36,
+          109,
+          102
+        ],
+        "rgba": "03f229c8abed2e4f054aeb895e429af146d292d20a7d155b43aaa69b6a1613bd"
+      },
+      {
+        "pose": 46,
+        "bounds": [
+          19,
+          32,
+          110,
+          99
+        ],
+        "rgba": "8b10da59edace33c0b49870fd0ce07a9f17dad2dcf05c35f435460c583d17db2"
+      },
+      {
+        "pose": 47,
+        "bounds": [
+          18,
+          27,
+          111,
+          96
+        ],
+        "rgba": "2e638f001bb301e96e73865d72b33833a2d2ad4475a7a5d97486627746c9965d"
+      }
+    ]
+  }
+}

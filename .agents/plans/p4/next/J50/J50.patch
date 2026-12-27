@@ -1,0 +1,883 @@
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -57,7 +57,8 @@
+                 InitPreferences();
+                 world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+                 canvas = new TownCanvas();
+-                if (!game.FirstChapterOnly) InitWardrobe();
++                InitWardrobe();
++                canvas.Appearance = () => Appearance;
+                 bindings.Opened += world.Freeze;
+                 view = new CombatSliceView(heroPrefab, battleMountain, enemySprite);
+                 game.Signal += view.OnMonsterSignal;
+@@ -110,6 +111,7 @@
+         void DrawStage()
+         {
+             world.Sync();
++            var worn = Appearance;
+             trial.SetActive(game.InTrial);
+             view.SetVisible(game.Battle != null);
+             stage.orthographicSize = game.InRoom ? Mathf.Max(BattleSimulation.Height, BattleSimulation.Width / stage.aspect) / 64f :
+@@ -117,14 +119,14 @@
+             if (game.Battle != null)
+             {
+                 view.SetCampaignBackdrop(game, battleMountain, battleTower);
+-                view.Draw(game.Battle, controls.Paused || !game.Running);
++                view.Draw(game.Battle, controls.Paused || !game.Running, worn);
+             }
+             if (game.InTrial)
+             {
+                 var gate = game.Trial;
+                 hero.localPosition = CombatSliceView.Position(gate.X, gate.Y);
+                 target.localPosition = CombatSliceView.Position(gate.TargetX, gate.TargetY);
+-                DrawFinaleStage();
++                DrawFinaleStage(worn);
+             }
+         }
+ 
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -19,7 +19,7 @@
+         }
+ 
+         bool TestSeatLocked(AtlasPage page) => game.FirstChapterOnly &&
+-            (page == AtlasPage.Lobby || page == AtlasPage.EchoHunt || page == AtlasPage.Wardrobe || page == AtlasPage.Sword);
++            (page == AtlasPage.Lobby || page == AtlasPage.EchoHunt || page == AtlasPage.Sword);
+ 
+         void SetAtlas(AtlasPage next)
+         {
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -56,6 +56,11 @@
+                 if (error != null) { DrawStartupError(); return; }
+                 if (game.Trail.Active) DrawTrailWorld();
+                 else if (!game.InRoom) canvas.Draw(world);
++                if (game.InRoom)
++                {
++                    var issue = game.InTrial ? finalLayers?.Issue : view.AppearanceIssue;
++                    if (issue != null) Label(533,140,216,issue,small);
++                }
+                 if (!focused) return;
+                 if (release && Event.current.isMouse) return;
+                 if (settingsOpen) { SettingsHud(); return; }
+@@ -77,7 +82,16 @@
+             }
+         }
+ 
+-        void ChangeOutfit() => SwitchWardrobeSleeve();
++        void ChangeOutfit()
++        {
++            if (!IsSwordLook)
++            {
++                world.Close();
++                game.CloseSite();
++                SyncPanel();
++            }
++            SwitchWardrobeSleeve();
++        }
+         void StreetMap()
+         {
+             Panel(136,12,1008,696);
+@@ -152,7 +166,7 @@
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+             Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
+-            if (!game.FirstChapterOnly && tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
++            if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+             {
+@@ -199,6 +213,7 @@
+                 else Workshop();
+                 if (tab == 0) { world.Close(); SyncPanel(); return; }
+             }
++            if (tab == 1 && page == 0 && gearSlot == "weapon") return;
+             Panel(28,615,1224,80);
+             Label(52,619,1176,game.Message,body,72);
+         }
+@@ -516,6 +531,7 @@
+                 if (Button(1086,194,118,"下一件")) { gearIndex = (gearIndex+1)%candidates.Length; return; }
+             }
+             var candidate = candidates.Length == 0 ? null : candidates[gearIndex];
++            WeaponPreview(candidate);
+             GearCard(640,"当前",equipped,GearEmpty(p,slot));
+             GearCard(928,"候选",candidate,"暂无同槽装备");
+             if (equipped != null && Button(640,533,270,"卸下当前"))
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -12,7 +12,6 @@
+         enum RosterForm { Browse, Create, Rename, ConfirmCreate, ConfirmArchive }
+         CharacterRoster roster;
+         RosterForm rosterForm;
+-        Texture2D rosterPortrait, summonPortrait;
+         GUIStyle rosterAction, rosterText, rosterHeading, rosterHint, rosterField, rosterAlert;
+         string rosterTarget, rosterDraft = "", rosterNote;
+         string rosterClass = CharacterClassCatalog.Swordsman;
+@@ -114,10 +113,6 @@
+                 rosterHint = Style(16, Jade);
+                 rosterAlert = Style(17, Gold);
+                 rosterField = new GUIStyle(GUI.skin.textField) { font = font, fontSize = 21, alignment = TextAnchor.MiddleLeft };
+-                rosterPortrait = Resources.Load<Texture2D>("P4/roster/swordsman");
+-                summonPortrait = Resources.Load<Texture2D>("P4/J38/idle");
+-                if (rosterPortrait) rosterPortrait.filterMode = FilterMode.Point;
+-                if (summonPortrait) summonPortrait.filterMode = FilterMode.Point;
+             }
+             RosterNavigate();
+             Panel(6, 4, 370, 394);
+@@ -178,12 +173,7 @@
+             var profile = active ? game.P : rosterPreview;
+             Label(412, 14, 458, roster.Get(rosterTarget).Name, rosterHeading);
+             string classId = roster.Get(rosterTarget).ClassId;
+-            if (classId == CharacterClassCatalog.Swordsman && rosterPortrait)
+-                GUI.DrawTexture(new Rect(425, 72, 88, 128), rosterPortrait);
+-            else if (classId == CharacterClassCatalog.Summoner && summonPortrait)
+-                GUI.DrawTextureWithTexCoords(new Rect(406, 72, 128, 128), summonPortrait,
+-                    new Rect(98f/2048, 1382f/1536, 64f/2048, 64f/1536));
+-            else Label(425, 90, 105, CharacterClassCatalog.Name(classId), rosterHeading, 80);
++            RosterAppearance(active,profile,classId);
+             Label(540, 62, 324, CharacterClassCatalog.Name(classId) +
+                 (profile == null ? "   /   档案异常" : $"   /   Lv.{profile.level}"), rosterHeading);
+             if (profile != null)
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
+@@ -12,6 +12,7 @@
+             public float ms;
+             public int[] body, back, weapon, front, hands;
+             public bool behind;
++            public int rearFx, frontFx;
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+             public int[] grip, off;
+             public int x, y, w, h, dx, dy;
+--- a/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
+@@ -25,12 +25,12 @@
+             {
+                 int sleeve = IsSwordLook ? saved.Sleeve : 0;
+                 canvas.Outfit(sleeve);
+-                world.Look = BattleHeroArt.Outfit = sleeve;
++                world.Look = sleeve;
+                 wardrobeWorn = saved;
+             }
+             catch (Exception)
+             {
+-                world.Look = BattleHeroArt.Outfit = 0;
++                world.Look = 0;
+                 wardrobeWorn = default;
+                 wardrobeNotice = "服装资源不可用，暂用原装原色。";
+             }
+@@ -58,9 +58,13 @@
+             try
+             {
+                 int sleeve = IsSwordLook ? candidate.Sleeve : 0;
++                var check = new WornBook();
++                var worn = appearances.Preview(RosterId,game.P,game.Service.Catalog,candidate);
++                if (!check.Prepare(worn,"idle",0,1) || check.Status != WornBook.Result.Exact)
++                    throw new InvalidOperationException();
+                 canvas.Outfit(sleeve, () => wardrobeStore.Save(candidate));
+                 wardrobeWorn = wardrobeDraft = candidate;
+-                world.Look = BattleHeroArt.Outfit = sleeve;
++                world.Look = sleeve;
+                 game.Message = wardrobeNotice = "已为此角色保存外观，装备属性不变。";
+             }
+             catch (Exception)
+@@ -77,12 +81,7 @@
+             previewReady = false;
+         }
+ 
+-        string MirrorWeapon()
+-        {
+-            string instance = CombatBuildFactory.ActivePreset(game.P).weapon;
+-            if (string.IsNullOrEmpty(instance)) return "none";
+-            return CombatBuildFactory.Find(game.P, instance)?.itemId ?? "none";
+-        }
++        string MirrorWeapon() => Appearance.Hand.Visual;
+ 
+         static readonly Color32[] SkinSwatches = {
+             new Color32(255,203,168,255), new Color32(255,234,217,255), new Color32(255,187,161,255),
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -7,7 +7,9 @@
+     {
+         static readonly string[] Layers = {"base", "bridge_open", "clock_stopped", "clock_ringing", "lamp_gate_on", "lamps_all_on", "inn_open", "lamplighter_rescued"};
+         readonly Texture2D[] maps = new Texture2D[8];
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+         readonly Texture2D[,] atlas = new Texture2D[4,5];
++#endif
+         internal static byte[] Bytes(string path)
+         {
+             var asset = Resources.Load<TextAsset>("TownV02/" + path);
+@@ -33,8 +35,8 @@
+         internal TownCanvas()
+         {
+             for (int i=0;i<maps.Length;i++) maps[i]=Load("town_"+Layers[i],1536,864);
+-            Outfit(0);
+         }
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+         static readonly string[] WardrobeLooks = { "base", "sleeve", "sword", "both" };
+         int equipped;
+         Texture2D HeroPage(int look, int page)
+@@ -58,34 +60,15 @@
+                 }
+             }
+         }
+-        // Publish only after all five pages are usable and the sidecar was saved.
++#endif
+         internal void Outfit(int look, Action save = null)
+         {
+-            if ((uint)look >= 4) throw new ArgumentOutOfRangeException(nameof(look));
+-            try
+-            {
+-                for (int p = 0; p < 5; p++) HeroPage(look,p);
+-                save?.Invoke();
+-                equipped = look;
+-            }
+-            finally { ReleaseUnused(); }
+-        }
+-        // All three loops share page 0; no need to load a second transition set for fitting.
+-        internal void WardrobePreview(Rect area, int look, string frameId, int face)
+-        {
+-            if (Event.current.type != EventType.Repaint) return;
+-            var c = TownMotion.Look(frameId,look);
+-            ReleaseUnused(look);
+-            var image = HeroPage(look,c.Page);
+-            GUI.DrawTextureWithTexCoords(area,maps[0],new Rect(632/1536f,111/864f,176/1536f,124/864f));
+-            var color = GUI.color;
+-            GUI.color = new Color32(24,23,46,86);
+-            GUI.DrawTexture(area,Texture2D.whiteTexture);
+-            GUI.DrawTexture(new Rect(area.center.x-34,area.y+195,68,8),Texture2D.whiteTexture);
+-            GUI.color = color;
+-            float u = (c.X+(face<0 ? c.Width : 0))/(float)c.PageWidth;
+-            var source = new Rect(u,c.BottomY/(float)c.PageHeight,face*c.Width/(float)c.PageWidth,c.Height/(float)c.PageHeight);
+-            GUI.DrawTextureWithTexCoords(new Rect(area.center.x-128,area.y+20,256,192),image,source,true);
++            if ((uint)look >= 2) throw new ArgumentOutOfRangeException(nameof(look));
++            save?.Invoke();
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
++            equipped = look;
++            ReleaseUnused();
++#endif
+         }
+         internal void Draw(WorldDriver world)
+         {
+@@ -114,12 +97,7 @@
+             GUI.DrawTexture(new Rect(px-26,py-2,52,4),Texture2D.whiteTexture);
+             GUI.color=Color.white;
+             var rect=new Rect(px-2*TownMotion.FootX,py-2*TownMotion.FootY,2*TownMotion.DrawWidth,2*TownMotion.DrawHeight);
+-            if (world.SummonMotion != null) { DrawSummoner(world.SummonMotion, rect); return; }
+-            var frame=world.Motion.Frame;
+-            var c=TownMotion.Look(frame.FrameId,world.Look);
+-            float u=(c.X+(frame.Face<0 ? c.Width : 0))/(float)c.PageWidth;
+-            var source=new Rect(u,c.BottomY/(float)c.PageHeight,frame.Face*c.Width/(float)c.PageWidth,c.Height/(float)c.PageHeight);
+-            GUI.DrawTextureWithTexCoords(rect,atlas[world.Look,c.Page],source,true);
++            PaintWalker(world,rect);
+         }
+         internal void Overview(WorldDriver world)
+         {
+@@ -143,7 +121,9 @@
+         {
+             foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in maps) if(image) UnityEngine.Object.Destroy(image);
++#if UNITY_EDITOR || DEVELOPMENT_BUILD
+             foreach(var image in atlas) if(image) UnityEngine.Object.Destroy(image);
++#endif
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/SummonTownMotion.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonTownMotion.cs
+@@ -1,6 +1,4 @@
+ using System;
+-using System.Collections.Generic;
+-using UnityEngine;
+ 
+ namespace DnfPixel.Adventure
+ {
+@@ -126,41 +124,4 @@
+             left -= ms;
+         }
+     }
+-
+-    internal sealed partial class TownCanvas
+-    {
+-        readonly Dictionary<string,Texture2D> summonPages = new Dictionary<string,Texture2D>();
+-
+-        Texture2D SummonPage(string name, int height)
+-        {
+-            if (!summonPages.TryGetValue(name, out var image))
+-            {
+-                image = Resources.Load<Texture2D>("P4/J38/" + name);
+-                if (!image || image.width != 2048 || image.height != height) image = null;
+-                else image.filterMode = FilterMode.Point;
+-                summonPages.Add(name, image);
+-            }
+-            return image;
+-        }
+-
+-        void DrawSummoner(SummonTownMotion motion, Rect rect)
+-        {
+-            string page = motion.Page;
+-            int slot = motion.Slot;
+-            int height = page == "motion" ? 768 : 1536;
+-            var hero = SummonPage(page, height);
+-            if (!hero)
+-            {
+-                page = "idle"; height = 1536; slot = 0;
+-                hero = SummonPage(page, height);
+-                if (!hero) { GUI.Label(rect, "召唤师"); return; }
+-            }
+-            string prefix = page == "motion" ? "" : page + "-";
+-            var uv = new Rect(slot % 8 / 8f, 1 - (slot / 8 + 1) * 192f / height, 1f / 8, 192f / height);
+-            void Layer(Texture2D image) { if (image) GUI.DrawTextureWithTexCoords(rect, image, uv, true); }
+-            Layer(SummonPage(prefix + "spirit", height));
+-            Layer(hero);
+-            Layer(SummonPage(prefix + "fx", height));
+-        }
+-    }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -17,7 +17,7 @@
+         private readonly RiftCues rift;
+         private readonly CourtCues court;
+         private readonly TrainingSprites art = new TrainingSprites();
+-        private readonly Sprite actor;
++        private readonly LayeredHeroSprites layers;
+         private readonly Sprite enemyFallback;
+         private SummonArt summoner;
+         private readonly BattleHeroArt motion = new BattleHeroArt();
+@@ -30,7 +30,7 @@
+         private readonly HeroIdle idle;
+         private readonly Animator animator;
+         private readonly List<EnemyView> enemyViews = new List<EnemyView>();
+-        public Sprite Portrait { get; }
++        internal string AppearanceIssue => layers.Issue;
+ 
+         private sealed class EnemyView
+         {
+@@ -58,8 +58,9 @@
+             idle = instance.GetComponent<HeroIdle>();
+             animator = instance.GetComponent<Animator>();
+             hero = instance.transform.Find("CompositePreview_NotSeparated").GetComponent<SpriteRenderer>();
+-            actor = hero.sprite;
+-            Portrait = actor;
++            if (idle) idle.enabled = false;
++            if (animator) animator.enabled = false;
++            layers = new LayeredHeroSprites(heroRoot,hero);
+             heroShadow = Layer("Hero shadow", art.Shadow, 0);
+             sweep = Layer("Placeholder slash", art.Sweep, 1400);
+             guardAura = Layer("Guard arc", art.Warning, 1450);
+@@ -81,12 +82,12 @@
+ 
+         internal void OnMonsterSignal(CombatEvent e) => monsterFx.Signal(e);
+ 
+-        public void Draw(BattleSimulation battle, bool stopped)
++        public void Draw(BattleSimulation battle, bool stopped, WornAppearance worn)
+         {
+             mine.Draw(battle, stopped);
+             rift.Draw(battle, stopped);
+             court.Draw(battle, stopped);
+-            DrawHero(battle, stopped);
++            DrawHero(battle, worn);
+             EnsureEnemies(battle.Enemies.Length);
+             for (int i = 0; i < enemyViews.Count; i++)
+             {
+@@ -119,94 +120,17 @@
+             SetBackdrop(active ? active : campaign.ClockFight ? tower : mountain);
+         }
+ 
+-        private void DrawHero(BattleSimulation battle, bool stopped)
+-        {
++        private void DrawHero(BattleSimulation battle, WornAppearance worn)
++        {
++            sweep.enabled = guardAura.enabled = false;
+             if (battle.Summon != null)
+             {
+-                if (idle) idle.enabled = false;
+-                if (animator) animator.enabled = false;
+                 if (summoner == null) summoner = new SummonArt(root);
+-                sweep.enabled = guardAura.enabled = false;
+-                summoner.Draw(battle, heroRoot, hero, heroShadow);
++                summoner.Draw(battle, heroRoot, hero, heroShadow, layers, worn);
+                 return;
+             }
+             summoner?.Hide();
+-            if (motion.Available)
+-            {
+-                if (idle) idle.enabled = false;
+-                if (animator) animator.enabled = false;
+-                motion.Draw(battle, heroRoot, hero, heroShadow, sweep, guardAura);
+-                return;
+-            }
+-            bool idlePose = battle.Action == CombatAction.None && !battle.Walking;
+-            if (idle) idle.enabled = !stopped && idlePose;
+-            if (animator) animator.enabled = !stopped && idlePose;
+-            float reach = 0, lift = 0, angle = 0, scaleX = 1, scaleY = 1;
+-            if (battle.Walking) lift = Mathf.Abs(Mathf.Sin(battle.ElapsedMs * .014f)) * 3;
+-            if (battle.IsJumping) lift += battle.JumpHeight;
+-            switch (battle.Action)
+-            {
+-                case CombatAction.BasicAttack:
+-                    if (battle.SegmentId == "windup") { reach = -7 * battle.ActionProgress; angle = 7 * battle.ActionProgress; }
+-                    else if (battle.SegmentId == "strike") { reach = 12; angle = -10; }
+-                    else { reach = 10 * (1 - battle.ActionProgress); angle = -8 * (1 - battle.ActionProgress); }
+-                    break;
+-                case CombatAction.Chase:
+-                    if (battle.SegmentId == "dash") { reach = 18; angle = -14; scaleX = 1.08f; }
+-                    else if (battle.SegmentId == "strike") { reach = 27; angle = -18; }
+-                    else { reach = 18 * (1 - battle.ActionProgress); angle = -8 * (1 - battle.ActionProgress); }
+-                    break;
+-                case CombatAction.Break:
+-                    if (battle.SegmentId == "windup") { reach = -12 * battle.ActionProgress; angle = 13 * battle.ActionProgress; }
+-                    else if (battle.SegmentId == "strike") { reach = 22; angle = -16; scaleX = 1.08f; }
+-                    else { reach = 15 * (1 - battle.ActionProgress); angle = -10 * (1 - battle.ActionProgress); }
+-                    break;
+-                case CombatAction.Guard:
+-                    angle = battle.SegmentId == "recovery" ? 4 * battle.ActionProgress : 0;
+-                    reach = 3;
+-                    break;
+-            }
+-
+-            if (idlePose && battle.Action == CombatAction.None) hero.sprite = actor;
+-            else if (idle) hero.sprite = actor;
+-            heroShadow.transform.position = Position(battle.X, battle.Y);
+-            heroShadow.enabled = true;
+-            hero.sortingOrder = Mathf.RoundToInt(battle.Y) * 3 + 2;
+-            hero.flipX = battle.Facing < 0;
+-            bool fallback = hero.sprite == actor;
+-            heroRoot.position = Position(battle.X + reach * battle.Facing,
+-                battle.Y + (fallback ? 13 : 0) - lift);
+-            heroRoot.localRotation = Quaternion.Euler(0, 0, angle * battle.Facing);
+-            heroRoot.localScale = new Vector3(scaleX, scaleY, 1);
+-            hero.color = battle.HurtMs > 0 && (int)(battle.HurtMs / 80) % 2 == 0
+-                ? new Color(1, .36f, .30f) : Color.white;
+-
+-            string segment = battle.SegmentId;
+-            bool sweeping = (battle.Action == CombatAction.BasicAttack && segment == "strike") ||
+-                            (battle.Action == CombatAction.Chase && segment == "strike") ||
+-                            (battle.Action == CombatAction.Break && segment == "strike");
+-            sweep.enabled = sweeping;
+-            if (sweeping)
+-            {
+-                sweep.flipX = hero.flipX;
+-                sweep.transform.position = Position(battle.X + battle.Facing * (22 + 24 * battle.ActionProgress),
+-                    battle.Y - 52 + 18 * battle.ActionProgress);
+-                Color color = battle.Action == CombatAction.Break
+-                    ? new Color(1f, .72f, .26f, 1) : battle.Action == CombatAction.Chase
+-                        ? new Color(.55f, .90f, 1, 1) : Color.white;
+-                color.a = Mathf.Clamp01((1 - battle.ActionProgress) * 2.4f);
+-                sweep.color = color;
+-            }
+-
+-            guardAura.enabled = battle.GuardActive;
+-            if (guardAura.enabled)
+-            {
+-                guardAura.transform.position = Position(battle.X + battle.Facing * 22, battle.Y - 34);
+-                guardAura.transform.localScale = new Vector3(.28f, .72f, 1);
+-                guardAura.flipX = hero.flipX;
+-                guardAura.color = battle.PerfectGuardActive
+-                    ? new Color32(255, 229, 126, 235) : new Color32(111, 208, 255, 160);
+-            }
++            motion.Draw(battle, heroRoot, hero, heroShadow, guardAura, layers, worn);
+         }
+ 
+         private void EnsureEnemies(int count)
+@@ -345,6 +269,7 @@
+                 ReleaseWarning(view.Warning.sprite);
+                 ReleaseWarning(view.Edge.sprite);
+             }
++            layers.Dispose();
+             summoner?.Dispose(); monsterFx.Dispose(); motion.Dispose(); monsters.Dispose(); scenery.Dispose();
+             if (root) Object.Destroy(root.gameObject);
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SummonArt.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonArt.cs
+@@ -72,7 +72,7 @@
+             return ("motion", (left ? 24 : 16) + ((left ? 4 : 0) + phase - 4) % 8);
+         }
+ 
+-        Sprite Ground(BattleSimulation b, SpriteRenderer body, int z)
++        void Ground(BattleSimulation b, LayeredHeroSprites view, WornAppearance worn)
+         {
+             var s = b.Summon;
+             bool left = b.Facing < 0;
+@@ -86,18 +86,11 @@
+             }
+             var (sheet, frame) = GroundFrame(age - turnStart, turnBase, turnLength, left, walking);
+ 
+-            Sprite Read(string key) => Frame("J38/" + key, frame, 256, 192, 179.5f, 32);
+-            var sprite = Read(sheet);
+-            if (!sprite) return walking ? Frame("mageart/walk", age / 12 % 6) : Frame("mageart/hero", age / 24 % 4);
+-            // J38's left stop returns to the same three-quarter idle; do not mirror the key hand.
+-            body.flipX = false;
+-            string prefix = sheet == "motion" ? "" : sheet + "-";
+-            Place(3, Read(prefix + "spirit"), b.X, b.Y, z - 1, body.flipX);
+-            Place(4, Read(prefix + "fx"), b.X, b.Y, z + 1, body.flipX);
+-            return sprite;
++            view.Draw(worn,sheet,frame,b.Facing);
+         }
+ 
+-        internal void Draw(BattleSimulation b, Transform root, SpriteRenderer body, SpriteRenderer shadow)
++        internal void Draw(BattleSimulation b, Transform root, SpriteRenderer body, SpriteRenderer shadow,
++            LayeredHeroSprites view, WornAppearance worn)
+         {
+             var s = b.Summon;
+             Hide();
+@@ -116,11 +109,11 @@
+             body.flipX = left; body.sortingOrder = z;
+             body.color = s.Phased ? new Color(.6f,.88f,1,.45f) : Color.white;
+             int phase = (SummonPact.BlinkTime - s.Blink) * 8 / SummonPact.BlinkTime;
+-            if (b.HurtMs > 0 || b.Hp <= 0) body.sprite = Frame("mageart/hurt", Mathf.Clamp((int)((360-b.HurtMs)/120),0,2));
+-            else if (s.Blink > 0) body.sprite = Frame("mobility/mage", 8 + phase);
+-            else if (b.IsJumping) body.sprite = Frame("mobility/mage", Mathf.Clamp((int)(b.HeroFlightMs / 70),0,7));
+-            else if (s.Cast > 0) body.sprite = Frame("mageart/cast", (60 - s.Cast) / 10);
+-            else body.sprite = Ground(b, body, z);
++            if (b.HurtMs > 0 || b.Hp <= 0) view.Draw(worn,"hurt",Mathf.Clamp((int)((360-b.HurtMs)/120),0,2),b.Facing);
++            else if (s.Blink > 0) view.Draw(worn,"blink",phase,b.Facing);
++            else if (b.IsJumping) view.Draw(worn,"jump",Mathf.Clamp((int)(b.HeroFlightMs / 70),0,7),b.Facing);
++            else if (s.Cast > 0) view.Draw(worn,"cast",(60 - s.Cast) / 10,b.Facing);
++            else Ground(b,view,worn);
+ 
+             Sprite Wind(int index) => Frame("mobility/wind", index, 80, 80, 68);
+             if (s.Blink > 0)
+--- a/Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
++++ b/Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
+@@ -9,16 +9,11 @@
+     internal sealed partial class BattleHeroArt : IDisposable
+     {
+         private const string Folder = "P4/hero/";
+-        private static readonly string[] Looks = { "base", "sleeve", "sword", "both" };
+-        public static int Outfit { get; set; }
+-
+         [Serializable]
+         private sealed class Frame
+         {
+             public string clip = "";
+             public float ms = 0;
+-            public int x = 0, y = 0, w = 0, h = 0, px = 0, py = 0;
+-            [NonSerialized] public Sprite sprite;
+         }
+ 
+         [Serializable]
+@@ -26,8 +21,6 @@
+ 
+         private readonly Dictionary<string, List<Frame>> clips = new Dictionary<string, List<Frame>>();
+         private readonly BattleHeroPose pose = new BattleHeroPose();
+-        private Texture2D atlas;
+-        private int loaded = -1;
+ 
+         public BattleHeroArt()
+         {
+@@ -40,49 +33,21 @@
+             }
+         }
+ 
+-        public bool Available
++        void DrawSelected(LayeredHeroSprites view, WornAppearance worn, int face)
+         {
+-            get
++            if (!clips.TryGetValue(pose.Clip,out var frames) || frames.Count == 0)
+             {
+-                if (clips.Count == 0) return false;
+-                int look = Mathf.Clamp(Outfit, 0, Looks.Length - 1);
+-                if (look != loaded)
+-                {
+-                    ReleaseSprites();
+-                    loaded = look;
+-                    atlas = Resources.Load<Texture2D>(Folder + Looks[look]);
+-                    if (!atlas || atlas.width != 2048 || atlas.height != 2048)
+-                    {
+-                        Debug.LogWarning("剑士战斗图集缺失或尺寸异常：" + Looks[look]);
+-                        atlas = null;
+-                        return false;
+-                    }
+-                    atlas.filterMode = FilterMode.Point;
+-                    atlas.wrapMode = TextureWrapMode.Clamp;
+-                }
+-                return atlas != null;
++                view.Draw(worn,"idle",0,face);
++                return;
+             }
+-        }
+-
+-        private Sprite Sample(BattleSimulation battle)
+-        {
+-            pose.Sample(battle);
+-            var frames = clips[pose.Clip];
+-            int index = frames.Count - 1;
+-            // Unity 调度和命中事件使用 float；容纳归一化、反归一化的微小舍入误差。
++            int index = frames.Count-1;
+             while (index > 0 && frames[index].ms > pose.Ms + .0001f) --index;
+-            Frame frame = frames[index];
+-            if (!frame.sprite)
+-                frame.sprite = Sprite.Create(atlas, new Rect(frame.x, frame.y, frame.w, frame.h),
+-                    new Vector2((float)frame.px / frame.w, (float)frame.py / frame.h), 32, 0, SpriteMeshType.FullRect);
+-            return frame.sprite;
++            view.Draw(worn,pose.Clip,index,face);
+         }
+ 
+         public void Draw(BattleSimulation battle, Transform heroRoot, SpriteRenderer hero,
+-            SpriteRenderer shadow, SpriteRenderer sweep, SpriteRenderer guardAura)
++            SpriteRenderer shadow, SpriteRenderer guardAura, LayeredHeroSprites view, WornAppearance worn)
+         {
+-            // 只用战斗脚底和一次跳高；刀光与盾光已经按完全相同的持帧烘焙。
+-            sweep.enabled = guardAura.enabled = false;
+             shadow.enabled = true;
+             shadow.transform.position = CombatSliceView.Position(battle.X, battle.Y);
+             heroRoot.position = CombatSliceView.Position(battle.X, battle.Y - battle.JumpHeight);
+@@ -90,29 +55,20 @@
+             heroRoot.localScale = Vector3.one;
+             hero.sortingOrder = Mathf.RoundToInt(battle.Y) * 3 + 2;
+             hero.flipX = battle.Facing < 0;
+-            hero.sprite = MobilityFrame(battle, guardAura, hero.sortingOrder) ?? UnlockedFrame(battle) ?? Sample(battle);
+             hero.color = battle.HurtMs > 0 && (int)(battle.HurtMs / 80) % 2 == 0
+                 ? new Color(1, .48f, .40f) : Color.white;
+-        }
+-
+-        private void ReleaseSprites()
+-        {
+-            ReleaseCrossings();
+-            ReleaseUnlocked();
+-            foreach (var clip in clips.Values)
+-                foreach (var frame in clip)
+-                {
+-                    if (frame.sprite) Object.Destroy(frame.sprite);
+-                    frame.sprite = null;
+-                }
++            int cut = MobilityFrame(battle, guardAura, hero.sortingOrder);
++            if (cut >= 0) { view.Draw(worn,"cut",cut,battle.Facing); return; }
++            int unlocked = UnlockedFrame(battle);
++            if (unlocked >= 0) { view.Draw(worn,"j14",unlocked,battle.Facing); return; }
++            pose.Sample(battle);
++            DrawSelected(view,worn,battle.Facing);
+         }
+ 
+         public void Dispose()
+         {
+-            ReleaseSprites();
+             foreach (var frame in windSprites) if (frame) Object.Destroy(frame);
+             clips.Clear();
+-            atlas = null;
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/hero/HeroMobilityArt.cs
++++ b/Assets/Campaign/Runtime/Features/hero/HeroMobilityArt.cs
+@@ -1,16 +1,14 @@
+ using DnfPixel.Combat;
+ using UnityEngine;
+-using Object = UnityEngine.Object;
+ 
+ namespace DnfPixel.Adventure
+ {
+     internal sealed partial class BattleHeroArt
+     {
+-        readonly Sprite[] cutSprites = new Sprite[24];
+         readonly Sprite[] windSprites = new Sprite[16];
+-        Texture2D cuts, windSheet;
++        Texture2D windSheet;
+ 
+-        private Sprite MobilityFrame(BattleSimulation battle, SpriteRenderer aura, int order)
++        private int MobilityFrame(BattleSimulation battle, SpriteRenderer aura, int order)
+         {
+             if (battle.WindTicks > 0 || battle.Windborne)
+             {
+@@ -31,27 +29,11 @@
+                     aura.color = Color.white;
+                 }
+             }
+-            if (!battle.Traversing) return null;
+-            if (!cuts) cuts = Resources.Load<Texture2D>("P4/mobility/cut-" + Looks[loaded]);
+-            if (!cuts || cuts.width != 2048 || cuts.height != 576) return null;
++            if (!battle.Traversing) return -1;
+             int tick = battle.CrossingTick;
+             int frameIndex = tick <= 5 ? (tick-1)*2/5 : tick <= 19 ? 2 + (tick-6)*4/14 :
+                 6 + (tick-20)*2/(battle.CrossingLength-19);
+-            int sprite = 8*(battle.Crossing-1) + frameIndex;
+-            if (!cutSprites[sprite]) cutSprites[sprite] = Sprite.Create(cuts,
+-                new Rect(256*frameIndex, 192*(3-battle.Crossing),256,192),
+-                new Vector2(.5f,12f/192),32,0,SpriteMeshType.FullRect);
+-            return cutSprites[sprite];
+-        }
+-
+-        private void ReleaseCrossings()
+-        {
+-            for (int i = 0; i < cutSprites.Length; i++)
+-            {
+-                if (cutSprites[i]) Object.Destroy(cutSprites[i]);
+-                cutSprites[i] = null;
+-            }
+-            cuts = null;
++            return 8*(battle.Crossing-1) + frameIndex;
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/j14/UnlockedActions.cs
++++ b/Assets/Campaign/Runtime/Features/j14/UnlockedActions.cs
+@@ -1,7 +1,6 @@
+ using System;
+ using DnfPixel.Combat;
+ using UnityEngine;
+-using Object = UnityEngine.Object;
+ 
+ namespace DnfPixel.Adventure
+ {
+@@ -26,52 +25,23 @@
+         [Serializable]
+         sealed class MotionMap { public Motion[] clips = null; }
+         const string SkillFolder = "P4/j14/";
+-        const int Columns = 6, Rows = 11, W = 336, H = 186;
+-        readonly Sprite[] actionSprites = new Sprite[Columns*Rows];
+         Motion[] motions;
+-        Texture2D actions;
+         bool attempted;
+ 
+-        Sprite UnlockedFrame(BattleSimulation battle)
++        int UnlockedFrame(BattleSimulation battle)
+         {
+-            if (battle.Action != CombatAction.EquippedSkill || battle.Hp <= 0) return null;
++            if (battle.Action != CombatAction.EquippedSkill || battle.Hp <= 0) return -1;
+             if (!attempted)
+             {
+                 attempted = true;
+-                if (motions == null)
+-                {
+-                    var json = Resources.Load<TextAsset>(SkillFolder+"motions");
+-                    if (json) motions = JsonUtility.FromJson<MotionMap>(json.text)?.clips;
+-                }
+-                actions = Resources.Load<Texture2D>(SkillFolder+Looks[loaded]);
+-                if (!actions || actions.width != Columns*W || actions.height != Rows*H || motions == null)
+-                {
+-                    Debug.LogWarning("解锁技能图集缺失或尺寸异常："+Looks[loaded]);
+-                    actions = null;
+-                }
++                var json = Resources.Load<TextAsset>(SkillFolder+"motions");
++                if (json) motions = JsonUtility.FromJson<MotionMap>(json.text)?.clips;
+             }
+-            if (!actions) return null;
+-            foreach (Motion m in motions)
+-            {
+-                if (m.skill != battle.EquippedSkillId || m.segment != battle.SegmentId) continue;
+-                int i = m.FrameAt(battle.ActionProgress);
+-                if (!actionSprites[i]) actionSprites[i] = Sprite.Create(actions,
+-                    new Rect(i%Columns*W,(Rows-1-i/Columns)*H,W,H),new Vector2(100f/W,8f/H),
+-                    32,0,SpriteMeshType.FullRect);
+-                return actionSprites[i];
+-            }
+-            return null;
+-        }
+-
+-        void ReleaseUnlocked()
+-        {
+-            for (int i = 0; i < actionSprites.Length; i++)
+-            {
+-                if (actionSprites[i]) Object.Destroy(actionSprites[i]);
+-                actionSprites[i] = null;
+-            }
+-            actions = null;
+-            attempted = false;
++            if (motions != null)
++                foreach (Motion m in motions)
++                    if (m.skill == battle.EquippedSkillId && m.segment == battle.SegmentId)
++                        return m.FrameAt(battle.ActionProgress);
++            return -1;
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/finale/FinalePose.cs
++++ b/Assets/Campaign/Runtime/Features/finale/FinalePose.cs
+@@ -48,17 +48,10 @@
+ 
+     internal sealed partial class BattleHeroArt
+     {
+-        internal Sprite TrialSprite(TrialGate t)
++        internal void DrawTrial(TrialGate t, LayeredHeroSprites view, WornAppearance worn)
+         {
+             pose.SampleTrial(t);
+-            var frames = clips[pose.Clip];
+-            int index = frames.Count - 1;
+-            while (index > 0 && frames[index].ms > pose.Ms + .0001f) --index;
+-            Frame f = frames[index];
+-            if (!f.sprite)
+-                f.sprite = Sprite.Create(atlas, new Rect(f.x, f.y, f.w, f.h),
+-                    new Vector2((float)f.px / f.w, (float)f.py / f.h), 32, 0, SpriteMeshType.FullRect);
+-            return f.sprite;
++            DrawSelected(view,worn,t.Facing);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
++++ b/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
+@@ -12,6 +12,7 @@
+         readonly Sprite[] finalPoses = new Sprite[64];
+         Texture2D finalAtlas;
+         BattleHeroArt finalSwordsman;
++        LayeredHeroSprites finalLayers;
+         float finaleTime = -1;
+         bool finaleReady;
+ 
+@@ -28,6 +29,15 @@
+         void InitFinale()
+         {
+             finaleReady = true;
++            finalSwordsman = new BattleHeroArt();
++            var idle = hero.GetComponent<HeroIdle>();
++            if (idle) idle.enabled = false;
++            var animator = hero.GetComponent<Animator>();
++            if (animator) animator.enabled = false;
++            finalHero = hero.Find("CompositePreview_NotSeparated").GetComponent<SpriteRenderer>();
++            finalHero.sortingOrder = 10;
++            hero.localScale = Vector3.one;
++            finalLayers = new LayeredHeroSprites(hero, finalHero);
+             finalAtlas = FinaleTexture("silencer");
+             finalDusk = FinaleImage(FinaleTexture("twilight"));
+             finalDawn = FinaleImage(FinaleTexture("dawn"));
+@@ -48,24 +58,17 @@
+             finalHeroShade.transform.localScale = new Vector3(.53f,.62f,1);
+             finalMark = Layer(trial, finalRing, 2);
+             finalBand = Layer(trial, finalWhite, -5);
+-            finalSwordsman = new BattleHeroArt();
+-            if (finalSwordsman.Available)
+-            {
+-                var idle = hero.GetComponent<HeroIdle>();
+-                if (idle) idle.enabled = false;
+-                var animator = hero.GetComponent<Animator>();
+-                if (animator) animator.enabled = false;
+-                finalHero = hero.Find("CompositePreview_NotSeparated").GetComponent<SpriteRenderer>();
+-                finalHero.sortingOrder = 10;
+-                hero.localScale = Vector3.one;
+-            }
+         }
+ 
+-        void DrawFinaleStage()
++        void DrawFinaleStage(WornAppearance worn)
+         {
+             if (!finaleReady) InitFinale();
++            var t = game.Trial;
++            float jump = Mathf.Sin(Mathf.PI*t.VisualJump/BattleSimulation.JumpDurationMs)*BattleSimulation.JumpPeakPixels;
++            hero.localPosition = CombatSliceView.Position(t.X,t.Y-jump);
++            finalHero.color = t.VisualHurt > 0 && (int)(t.VisualHurt/80)%2 == 0 ? new Color(1,.5f,.46f) : Color.white;
++            finalSwordsman.DrawTrial(t,finalLayers,worn);
+             if (!finalBody) return;
+-            var t = game.Trial;
+             var cue = CampaignTables.Cues[t.Step];
+             bool won = t.State == TrialState.Cleared;
+             if (!won) finaleTime = -1;
+@@ -98,18 +101,11 @@
+                 finalBand.transform.localScale = new Vector3(BattleSimulation.Width/finalWhite.rect.width,64/finalWhite.rect.height,1);
+                 finalBand.color = phase.Impact ? new Color(1,.61f,.25f,.5f) : new Color(1,.23f,.18f,.16f+phase.Charge*.17f);
+             }
+-            if (finalHero && finalSwordsman.Available)
+-            {
+-                float jump = Mathf.Sin(Mathf.PI*t.VisualJump/BattleSimulation.JumpDurationMs)*BattleSimulation.JumpPeakPixels;
+-                hero.localPosition = CombatSliceView.Position(t.X,t.Y-jump);
+-                finalHero.sprite = finalSwordsman.TrialSprite(t);
+-                finalHero.flipX = t.Facing < 0;
+-                finalHero.color = t.VisualHurt > 0 && (int)(t.VisualHurt/80)%2 == 0 ? new Color(1,.5f,.46f) : Color.white;
+-            }
+         }
+ 
+         void DisposeFinale()
+         {
++            finalLayers?.Dispose();
+             finalSwordsman?.Dispose();
+             foreach (var pose in finalPoses) if (pose) Destroy(pose);
+             if (finalDusk) Destroy(finalDusk);

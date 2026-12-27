@@ -1,0 +1,131 @@
+diff --git a/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs b/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
+--- a/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
++++ b/Assets/Campaign/Runtime/Features/finale/FinaleStage.cs
+@@ -1,3 +1,4 @@
++using System.Collections.Generic;
+ using DnfPixel.Characters;
+ using DnfPixel.Combat;
+ using M4.SoloTrial;
+@@ -8,7 +9,8 @@
+     public sealed partial class M4Game
+     {
+         SpriteRenderer finalBody, finalFloor, finalHero, finalHeroShade, finalShade, finalMark, finalBand;
+-        Sprite finalDusk, finalDawn, finalShadow, finalRing, finalWhite;
++        Sprite finalDusk, finalDawn, finalShadow, finalRing, finalWhite, finalStandIn;
++        readonly List<Texture2D> finalGenerated = new List<Texture2D>();
+         readonly Sprite[] finalPoses = new Sprite[64];
+         Texture2D finalAtlas;
+         BattleHeroArt finalSwordsman;
+@@ -27,9 +29,46 @@
+         static Sprite FinaleImage(Texture2D tex) => tex ? Sprite.Create(tex,
+             new Rect(0,0,tex.width,tex.height), new Vector2(.5f,.5f),32,0,SpriteMeshType.FullRect) : null;
+ 
++        // Own only generated textures. Resources and Unity's shared white texture are borrowed.
++        Texture2D FinaleFallback(int w, int h, System.Func<int,int,Color> pixel)
++        {
++            var tex = new Texture2D(w,h,TextureFormat.RGBA32,false) { filterMode = FilterMode.Point };
++            finalGenerated.Add(tex);
++            for (int y = 0; y < h; ++y)
++                for (int x = 0; x < w; ++x) tex.SetPixel(x,y,pixel(x,y));
++            tex.Apply(false,true);
++            return tex;
++        }
++
++        Sprite FinaleStandIn()
++        {
++            // The same boss has a separate closed-shell idle in the duel sheet.
++            var duel = Resources.Load<Texture2D>("P4/duel/eraser");
++            if (duel && duel.width == 1280 && duel.height == 576)
++                return Sprite.Create(duel,new Rect(0,480,160,96),new Vector2(.5f,.05f),16,0,SpriteMeshType.FullRect);
++
++            // Keep the horned mask and bright core distinct even without either atlas.
++            string[] rows = {
++                "  G   GGGGG", "  G  GVVVVV", "  GGGVWWWVW", "  VGGVWWWWW", "   VVGWWWWW",
++                "   VVVCCVVV", "    VVVVCCC", "    VGWWVVV", " G  VVVGWWW", "GGG VVVVGWG",
++                "VGVVGGVVVGV", "VCVVVGGVGCG", "VVV VVG GCC", " G  VVG GCC", "    VVGVGCG",
++                "   VVVVGVGV", "    VVVVGVV", "   VV VVVGV", "      VVVVG", "         VV", "          V"
++            };
++            var mask = FinaleFallback(21,21,(x,y) => {
++                switch (rows[20-y][Mathf.Min(x,20-x)])
++                {
++                    case 'G': return Gold;
++                    case 'W': return Color.white;
++                    case 'C': return Color.cyan;
++                    case 'V': return new Color(.21f,.15f,.35f);
++                    default: return Color.clear;
++                }
++            });
++            return Sprite.Create(mask,new Rect(0,0,21,21),new Vector2(.5f,0),3,0,SpriteMeshType.FullRect);
++        }
++
+         void InitFinale()
+         {
+-            finaleReady = true;
+             finalSwordsman = new BattleHeroArt();
+             var idle = hero.GetComponent<HeroIdle>();
+             if (idle) idle.enabled = false;
+@@ -44,14 +83,21 @@
+             finalDawn = FinaleImage(FinaleTexture("dawn"));
+             finalShadow = FinaleImage(FinaleTexture("shade"));
+             finalRing = FinaleImage(FinaleTexture("ring"));
+-            if (!finalAtlas || finalAtlas.width != 2048 || finalAtlas.height != 1920 ||
+-                !finalDusk || !finalDawn || !finalShadow || !finalRing)
++            if (!finalAtlas || finalAtlas.width != 2048 || finalAtlas.height != 1920)
+             {
+-                Debug.LogWarning("终局图集不完整，保留试炼原始坐标指示。");
+-                return;
++                finalStandIn = FinaleStandIn();
+             }
++            if (finalStandIn || !finalDusk || !finalDawn || !finalShadow || !finalRing)
++                Debug.LogWarning($"终局启用备用绘制：首领={finalStandIn != null} 暮色={!finalDusk} 破晓={!finalDawn} 影={!finalShadow} 环={!finalRing}");
++            if (!finalShadow) finalShadow = FinaleImage(FinaleFallback(144,32,(x,y) =>
++                new Vector2((x-71.5f)/72,(y-15.5f)/16).sqrMagnitude <= 1 ? new Color(0,0,0,.4f) : Color.clear));
++            if (!finalRing) finalRing = FinaleImage(FinaleFallback(72,72,(x,y) => {
++                float d = new Vector2(x-35.5f,y-35.5f).sqrMagnitude;
++                return d >= 31*31 && d <= 36*36 ? Color.white : Color.clear;
++            }));
+             finalWhite = FinaleImage(Texture2D.whiteTexture);
+-            finalFloor = Layer(trial,finalDusk,-95);
++            // The trial already has a tower backdrop underneath the optional sky.
++            if (finalDusk || finalDawn) finalFloor = Layer(trial,finalDusk ? finalDusk : finalDawn,-95);
+             finalBody = target.GetComponent<SpriteRenderer>();
+             finalBody.sortingOrder = 5;
+             finalShade = Layer(trial, finalShadow, 0);
+@@ -59,6 +105,7 @@
+             finalHeroShade.transform.localScale = new Vector3(.53f,.62f,1);
+             finalMark = Layer(trial, finalRing, 2);
+             finalBand = Layer(trial, finalWhite, -5);
++            finaleReady = true;
+         }
+ 
+         void DrawFinaleStage(WornAppearance worn)
+@@ -89,11 +136,12 @@
+             if (won) target.localPosition = CombatSliceView.Position(1010 + ending * 3, 514 - ending * 3);
+             var phase = new FinalePhase(cue, t.LocalTick, t.Marks, t.NextPulseIn, t.TicksLeft, ending);
+             int index = phase.Row * 8 + phase.Frame;
+-            if (!finalPoses[index])
++            if (!finalStandIn && !finalPoses[index])
+                 finalPoses[index] = Sprite.Create(finalAtlas, new Rect(256*phase.Frame,240*(7-phase.Row),256,240),
+                     new Vector2(.5f,.05f),32,0,SpriteMeshType.FullRect);
+-            finalFloor.sprite = ending >= 5 ? finalDawn : finalDusk;
+-            finalBody.sprite = finalPoses[index];
++            if (finalFloor && finalDusk && finalDawn) finalFloor.sprite = ending >= 5 ? finalDawn : finalDusk;
++            finalBody.sprite = finalStandIn ? finalStandIn : finalPoses[index];
++            finalBody.enabled = !finalStandIn || ending < 6;
+             finalBody.color = !won && t.OpensIn > 0 ? new Color(.82f,.81f,.95f) : Color.white;
+             finalShade.transform.localPosition = target.localPosition;
+             finalShade.enabled = ending < 6;
+@@ -119,11 +167,13 @@
+             finalCaster?.Dispose();
+             finalSwordsman?.Dispose();
+             foreach (var pose in finalPoses) if (pose) Destroy(pose);
++            if (finalStandIn) Destroy(finalStandIn);
+             if (finalDusk) Destroy(finalDusk);
+             if (finalDawn) Destroy(finalDawn);
+             if (finalRing) Destroy(finalRing);
+             if (finalShadow) Destroy(finalShadow);
+             if (finalWhite) Destroy(finalWhite);
++            foreach (var tex in finalGenerated) if (tex) Destroy(tex);
+         }
+     }
+ }

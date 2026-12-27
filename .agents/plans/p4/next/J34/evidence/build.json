@@ -1,0 +1,84 @@
+{
+  "source": "bcde3ec986c0b4a9b8ffd03b484d8fadea51bf7278d1763dc1d0caa2afc5390e",
+  "inputs": 2230,
+  "prepared": "a75543b2ca96680fcb31cfddafee7d9d270bd90a6c668a200768d3dbfc1acc78",
+  "outputs": 1488,
+  "rules": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+  "removed": [
+    "com.coplaydev.unity-mcp",
+    "com.unity.collab-proxy",
+    "com.unity.ide.rider",
+    "com.unity.ide.visualstudio",
+    "com.unity.nuget.newtonsoft-json"
+  ],
+  "removedGUIDs": 401,
+  "builtinDirect": [
+    "com.unity.modules.imageconversion",
+    "com.unity.modules.physics",
+    "com.unity.modules.physics2d",
+    "com.unity.modules.screencapture",
+    "com.unity.modules.unitywebrequest"
+  ],
+  "offline": {
+    "DnfPixel.Characters": {
+      "files": 1,
+      "J16_rsp": "93251ae43d4f3ba143545291c400b467a956c91e29f4f21235c36e573867176a"
+    },
+    "DnfPixel.Campaign": {
+      "files": 219,
+      "J16_rsp": "b1c0b7461413bf33f321d2838973f4606ae5a6e1d451032b9ed9081b16ae39c6"
+    },
+    "Assembly-CSharp": {
+      "files": 49,
+      "J16_rsp": "4d8869e058c6a8512bb7fc437328e534165b45dbefdef23d9ca54acb485718a5"
+    },
+    "Assembly-CSharp-Editor": {
+      "files": 10,
+      "J16_rsp": "bf232b68d0a64435095a213a4806a2832ae136c578eb1a7ba9c7ae22d4e45294"
+    }
+  },
+  "unity": "NOT_RUN",
+  "development": "69fc6c32fd3571b65af2757da863d50ec5c81a394a1071e14ac10d1339116389",
+  "journal": "3b7a84791806b1c456b9ca5fb724f1f187d99fcb6e9fe3ae26e6242eb653a49c",
+  "audit": {
+    "ok": true,
+    "input_files": 1488,
+    "source_sha256": "a75543b2ca96680fcb31cfddafee7d9d270bd90a6c668a200768d3dbfc1acc78",
+    "rules_sha256": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "errors": [],
+    "notes": [],
+    "indexes": {
+      "Assets/Resources/P4/j50/swordsman/index.json": {
+        "frames": 35,
+        "debug_frames": 0,
+        "debug_fields": []
+      },
+      "Assets/Resources/P4/j50/summoner/index.json": {
+        "frames": 96,
+        "debug_frames": 0,
+        "debug_fields": []
+      },
+      "Assets/Resources/P4/j56/swordsman/index.json": {
+        "frames": 30,
+        "debug_frames": 0,
+        "debug_fields": []
+      },
+      "Assets/Resources/P4/j56/summoner/index.json": {
+        "frames": 300,
+        "debug_frames": 0,
+        "debug_fields": []
+      }
+    },
+    "scope": "source inventory only",
+    "guids": 755,
+    "sceneReferences": 14,
+    "compiledRuntimeGroups": 3,
+    "rejected": [
+      "SOURCE_HASH",
+      "DEV_TRACE",
+      "duplicate P22"
+    ]
+  },
+  "player": "NOT_RUN",
+  "published": false
+}

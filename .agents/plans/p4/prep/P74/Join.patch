@@ -1,0 +1,14 @@
+--- a/Assets/Campaign/Runtime/Adventure/QuayWorld.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayWorld.cs
+@@ -104,8 +104,10 @@
+         // Called by the formal session after its own handshake; never reuse a live J22 practice connection.
+         internal QuayEndpoint JoinExpedition(QuayTicket t, Action<QuayTicket,QuayCommand> send)
+         {
++            // F1 may cover a connection already in progress. Keep the local menu open and inputs fenced.
++            bool connectedLobby = atlas == AtlasPage.Lobby && expedition?.Active == true && expedition.Seat != null;
+             if (atlas != AtlasPage.Closed && atlas != AtlasPage.Lobby || visitPage != VisitPage.Closed ||
+-                settingsOpen || PracticeActive || world.Party != null) return null;
++                (settingsOpen && !connectedLobby) || PracticeActive || world.Party != null) return null;
+             var endpoint = world.BindParty(canvas,t,send);
+             if (endpoint != null && atlas == AtlasPage.Lobby) SetAtlas(AtlasPage.Closed);
+             return endpoint;

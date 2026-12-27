@@ -1,0 +1,76 @@
+using System;
+using System.IO;
+using DnfPixel.Adventure;
+using DnfPixel.LanternWalk;
+using DnfPixel.MirrorHall;
+using DnfPixel.MistCrossing;
+
+// Entry/exit boundary only. Real route state machines, no Unity or fight/reward emulation.
+sealed class Link : IFerryVisit
+{
+    readonly MistVoyage voyage;
+    readonly LanternRoute lantern;
+    readonly MirrorRun mirror;
+    public string MapId { get; }
+    internal Link(FerryTrip trip)
+    {
+        if (trip.MapId == FerryBoard.Mist)
+        {
+            voyage = new MistVoyage(File.ReadAllBytes("mist-west.bytes"),File.ReadAllBytes("mist-east.bytes"),true);
+            MapId = FerryBoard.Mist;
+        }
+        if (trip.MapId == FerryBoard.Lantern)
+        {
+            lantern = new LanternRoute(trip.KiteFirst ? LanternOrder.KiteFirst : LanternOrder.CopperFirst);
+            MapId = LanternRoute.Map;
+        }
+        if (trip.MapId == FerryBoard.Mirror)
+        {
+            var mode=trip.Mode==FerryMode.Full ? MirrorMode.Full : (MirrorMode)(1+trip.PracticePart);
+            mirror = new MirrorRun(1,mode);
+            MapId = MirrorHallMap.Site;
+        }
+    }
+
+    static void Must(bool ok) { if (!ok) throw new Exception("route mismatch"); }
+    public FerryExit Step(float ms)
+    {
+        if (voyage != null)
+        {
+            Must(voyage.Phase==MistPhase.Walk && voyage.Move(0,48) && voyage.Nearby()==MistSite.Quay);
+            voyage.Input(false,false); voyage.Input(true,false); voyage.Input(true,false);
+            Must(voyage.Exit==Exit.Quay && voyage.Signal==Signal.None);
+        }
+        if (lantern != null)
+        {
+            for(int i=0;i<176;i++) lantern.Step(lantern.FirstCopper ? -1:1,0,false,false);
+            Must(lantern.CanLight);
+            lantern.Step(0,0,true,true);
+            Must(lantern.Aid==(lantern.FirstCopper?LanternAid.SideLight:LanternAid.WindVane));
+            lantern.Abort(); Must(lantern.Left && lantern.Ending==LanternEnding.None);
+        }
+        if (mirror != null)
+        {
+            var f=mirror.Step(default);
+            Must(f.Seats==1 && !f.Eligible && f.Tick==1);
+        }
+        return FerryExit.Quay;
+    }
+    public void Dispose() { voyage?.Dispose(); }
+    public void Draw() {}
+    public static void Main()
+    {
+        var list=new FerryRoutes();
+        foreach (var id in new[]{FerryBoard.Mirror,FerryBoard.Lantern,FerryBoard.Mist})
+            Must(list.Register(id,trip=>new Link(trip)));
+        for(int row=0;row<3;row++) for(int opt=0;opt<(1<<row);opt++)
+        {
+            Must(list.TryOpen(row,opt));
+            var v=(Link)list.Visit;
+            Must(row==0 ? v.voyage!=null : row==1 ? v.lantern.FirstCopper==(opt==0) : v.mirror.Frame.Mode==(MirrorMode)opt);
+            Must(v.Step(17)==FerryExit.Quay);
+            list.Close();
+        }
+        Console.WriteLine("PASS P42 masks and return, P46 both first lights and abort, P48 full and three practice starts");
+    }
+}

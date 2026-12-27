@@ -1,0 +1,195 @@
+{
+  "C1-N": {
+    "cases": 24,
+    "observations": 306
+  },
+  "C1-S": {
+    "cases": 102,
+    "dualLoss": 6,
+    "futureVersion": 6,
+    "kinds": {
+      "backfill": 8,
+      "delivery": 24,
+      "echo": 6,
+      "gap": 24,
+      "survey": 4,
+      "upgrade": 12,
+      "victory": 24
+    },
+    "lockedVictoryTicks": 39911,
+    "routes": 6,
+    "switchedPairs": 12
+  },
+  "C1-U": {
+    "cases": 12,
+    "tapes": 110,
+    "ticks": 18504
+  },
+  "after": {
+    "build": "0.9-J30",
+    "lobby": "DuskHall1",
+    "rules": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "save": 6,
+    "source": "4bc4904a07df0f29fe99d92048d0040ada0b80965ccbf9e54763e15301bf1048",
+    "wire": "E2"
+  },
+  "before": {
+    "build": "0.9-J30",
+    "lobby": "DuskHall1",
+    "rules": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "save": 6,
+    "source": "4bc4904a07df0f29fe99d92048d0040ada0b80965ccbf9e54763e15301bf1048",
+    "wire": "E2"
+  },
+  "compile": {
+    "P58": "c5a1e14b2b451d45949f85f65c7a7b2c721bc83e8997c43acfb72da3d164b69d",
+    "P59": "b6744f36ab81827299bb62d2ec97ba981daeed631d712ca3edd27a248397ba4a",
+    "p4-prep-p37/j26-controls": "db2071da0350ebd03a86efaad9cce529db403d5c633742fe505286c61d237993"
+  },
+  "coverage": {
+    "C1-N": 24,
+    "C1-S": 102,
+    "C1-U": 110
+  },
+  "delta": [],
+  "examples": {
+    "empty": {
+      "C1-N": 24,
+      "C1-S": 102,
+      "C1-U": 110
+    },
+    "migration": {
+      "C1-N": 16,
+      "C1-S": 102,
+      "C1-U": 9
+    },
+    "migration+prompts": {
+      "C1-N": 22,
+      "C1-S": 102,
+      "C1-U": 110
+    },
+    "migration+protocol": {
+      "C1-N": 24,
+      "C1-S": 102,
+      "C1-U": 38
+    },
+    "migration+protocol+prompts": {
+      "C1-N": 24,
+      "C1-S": 102,
+      "C1-U": 110
+    },
+    "prompts": {
+      "C1-N": 10,
+      "C1-S": 48,
+      "C1-U": 110
+    },
+    "protocol": {
+      "C1-N": 24,
+      "C1-S": 30,
+      "C1-U": 29
+    },
+    "protocol+prompts": {
+      "C1-N": 24,
+      "C1-S": 54,
+      "C1-U": 110
+    }
+  },
+  "launchDefects": [],
+  "official": false,
+  "pending": [
+    "C1:actual-user-path",
+    "G12",
+    "J31",
+    "J35",
+    "J45",
+    "user:controls-telegraph",
+    "user:host-swap-rejoin",
+    "user:upgrade-resume"
+  ],
+  "refused": [
+    "source",
+    "rules",
+    "save",
+    "wire",
+    "build",
+    "lobby",
+    "missing:C1-S",
+    "missing:C1-N",
+    "missing:C1-U",
+    "missing:pending",
+    "missing:required"
+  ],
+  "rollback": {
+    "current": "4737226de35e460bd2db3eda34f7b23b38661cf0abed19ec9a25266b96ac10f6",
+    "denied": [
+      "FILE_HASH",
+      "LOCK_HASH",
+      "SAME_BUILD",
+      "WRONG_SAVE",
+      "UNSAFE_DEST",
+      "WRONG_BACKUP"
+    ],
+    "isolated": 12,
+    "preview": {
+      "applied": false,
+      "changed": {
+        "save": [
+          "6",
+          "5"
+        ],
+        "source": [
+          "01dc6054f16adcd6557fd9261016d679b2b3ad2b4b1da6d19449e8ebe02697bf",
+          "c1db13ab836db24060490c83b83c089adb1ce9e6e1899d81e02d398cec22e6b1"
+        ]
+      },
+      "from_build": "fixture-6",
+      "network_compatibility": "UNVERIFIED",
+      "new_only": [
+        "fixture-6.txt"
+      ],
+      "replace": [
+        "版本.txt"
+      ],
+      "restore": [
+        "fixture-5.txt"
+      ],
+      "restore_build": "fixture-5",
+      "savedata_compatibility": "UNVERIFIED"
+    },
+    "previous": "bf24430f0fff9c7820346827bff2e6dd07da1f1e7b88b50212467276600dbcac",
+    "synthetic": true
+  },
+  "scope": "offline-no-op",
+  "selection": "2cacf0ea8ec44253d318fac5fd7fde3ab54d38ceb25148fbe8b304f799a5cae0",
+  "source": {
+    "errors": [],
+    "indexes": {
+      "Assets/Resources/P4/j50/summoner/index.json": {
+        "debug_fields": [],
+        "debug_frames": 0,
+        "frames": 96
+      },
+      "Assets/Resources/P4/j50/swordsman/index.json": {
+        "debug_fields": [],
+        "debug_frames": 0,
+        "frames": 35
+      },
+      "Assets/Resources/P4/j56/summoner/index.json": {
+        "debug_fields": [],
+        "debug_frames": 0,
+        "frames": 300
+      },
+      "Assets/Resources/P4/j56/swordsman/index.json": {
+        "debug_fields": [],
+        "debug_frames": 0,
+        "frames": 30
+      }
+    },
+    "input_files": 1488,
+    "notes": [],
+    "ok": true,
+    "rules_sha256": "0fea326d7b4bb6f22ee4fe811f0652d3bb97a90c109b460a36f911b607f9f096",
+    "scope": "source inventory only",
+    "source_sha256": "4bc4904a07df0f29fe99d92048d0040ada0b80965ccbf9e54763e15301bf1048"
+  }
+}

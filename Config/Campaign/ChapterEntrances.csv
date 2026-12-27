@@ -1,0 +1,7 @@
+nodeId,route,worldRouteId,priorClaims,priorClears
+C1-01,standard,mountain_trial,,
+C1-02,standard,mountain_trial,c1_c01_clear|c1_q01_patrol_report,clear:C1-01
+C1-03,standard,mountain_trial,c1_c01_clear|c1_q01_patrol_report|c1_c02_clear|c1_q02_slope_survey,clear:C1-01|clear:C1-02
+C1-04,standard,mountain_trial,c1_c01_clear|c1_q01_patrol_report|c1_c02_clear|c1_q02_slope_survey|c1_c03_clear|c1_q03_tower_route|c1_q04_tower_briefing,clear:C1-01|clear:C1-02|clear:C1-03
+C1-04,bridge,sentry_route,c1_c01_clear|c1_q01_patrol_report|c1_c02_clear|c1_q02_slope_survey|c1_c03_clear|c1_q03_tower_route|c1_q04_tower_briefing,clear:C1-01
+C1-04,clock,bell_gate,c1_c01_clear|c1_q01_patrol_report|c1_c02_clear|c1_q02_slope_survey|c1_c03_clear|c1_q03_tower_route|c1_q04_tower_briefing,clear:C1-01

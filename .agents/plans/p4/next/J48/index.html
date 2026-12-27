@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮铃镇 · 星钥试装</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101925;color:#fff0cb;font:15px/1.5 'Microsoft YaHei',sans-serif}
+main{margin:clamp(12px,4vh,64px) auto;padding:0 12px;max-width:990px}header,.row,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}h1{font-size:26px;letter-spacing:.1em;margin:0}h1:before{content:'✦';color:#ffcb6a;margin-right:10px}
+.stage{display:grid;grid-template-columns:auto minmax(215px,1fr);gap:14px}.panel{padding:12px;background:#19283b;border:2px solid #38516a;box-shadow:0 4px #091220}
+.screen{display:grid;place-items:center;background:#253951;border:2px solid #0d1a2d;overflow:hidden}
+canvas{display:block;image-rendering:pixelated}#hero{max-width:100%;width:640px}#items{display:grid;gap:8px;align-content:start}
+button{cursor:pointer;background:#21364b;border:2px solid #415672;color:#d9e5e9;font:inherit;padding:6px 14px;box-shadow:0 2px #0a1828}
+button:hover{background:#304e65}button[aria-pressed=true]{border-color:#ffce75;color:#ffe9ac;background:#513741}button:focus-visible{outline:2px solid #76ebdc;outline-offset:2px}
+#items button{display:flex;align-items:center;gap:14px;min-height:76px;text-align:left;padding:1px 10px;font-weight:bold}#items canvas{width:68px;height:68px}
+#items strong{padding:0 0 4px 5px;font-weight:normal;color:#a2d4d4;letter-spacing:.18em}.controls{align-items:center;justify-content:space-between;margin-top:12px}
+output,small{color:#9fbcd0;font:14px/1.6 Consolas,'Microsoft YaHei',sans-serif}.row{margin-top:12px}input{flex:1;min-width:40px;accent-color:#ecc16a}#frame{min-width:65px;text-align:right}
+@media(min-width:921px){#items{grid-template-rows:auto repeat(5,1fr)}#items canvas{width:84px;height:84px}}
+@media(max-width:920px){.stage{grid-template-columns:1fr}#hero{width:480px}#items{grid-template-columns:repeat(5,1fr)}#items strong{display:none}#items button{flex-direction:column;gap:0;justify-content:center;padding:4px;font-size:13px}#items canvas{width:42px;height:42px}}
+@media(max-width:550px){#hero{width:320px}button{padding:4px 8px}.panel{padding:6px}#items{gap:2px}#items button{font-size:12px;padding:0}h1{font-size:20px}}
+</style>
+<main>
+  <header><h1>星钥试装</h1><small>暮铃镇　/　召唤师</small></header>
+  <div class="stage">
+    <section class="panel">
+      <div class="screen"><canvas id="hero" width="160" height="112" aria-label="召唤师换杖动画"></canvas></div>
+      <div class="controls"><div id="action"></div><div id="side"></div><button id="play">暂停</button></div>
+      <div class="row"><input type="range" id="seek" min="0" max="59" value="0" aria-label="逐帧查看"><output id="frame">载入中</output></div>
+    </section>
+    <section class="panel" id="items"><strong>短杖</strong></section>
+  </div>
+  <div class="row"><small id="status" role="status">正在准备装备…</small></div>
+</main>
+<script src="index.js"></script>
+<script>
+const $=id=>document.getElementById(id), data=window.J48, ctx=$('hero').getContext('2d');
+const images=new Map(), state={items:data.weapons[0].id,action:'idle',side:1};
+let frames=[],playing=true,phase=0,prev=0,last='';
+const files=new Set(data.frames.flatMap(f=>[f.body,f.hands,...Object.values(f.weapons).map(w=>w.image)]));
+function load(src){return new Promise((resolve,reject)=>{
+  const im=new Image();im.onload=()=>{images.set(src,im);resolve()};im.onerror=()=>reject(Error(src));im.src=src;
+})}
+function select(group,value){
+  state[group]=value;
+  for(const btn of $(group).querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.value===String(value));
+  frames=data.frames.filter(f=>f.action===state.action&&f.side===state.side);
+  $('seek').max=frames.length-1;
+  if(group==='action')phase=0;
+  const label=data.weapons.find(w=>w.id===state.items).name;
+  $('status').textContent=(state.items==='none'?'空手':'已装备 · '+label)+(state.action==='idle'?'　/　待机时左右共用斜站姿势':'');
+  draw();
+}
+function buttons(group,choices){
+  for(const {id,name} of choices){
+    const b=document.createElement('button');b.value=id;b.textContent=name;b.onclick=()=>select(group,id);
+    b.setAttribute('aria-pressed',state[group]===id);
+    if(group==='items'){
+      const c=document.createElement('canvas');c.width=c.height=42;const g=c.getContext('2d');
+      if(id!=='none')g.drawImage(images.get(data.frames[0].weapons[id].image),-93,-137);
+      else {g.fillStyle='#a3bbca';g.fillRect(14,20,14,2)}
+      b.prepend(c);
+    }
+    $(group).append(b);
+  }
+}
+function draw(){
+  const n=Math.floor(phase/frames[0].durationMs)%frames.length,f=frames[n],key=f.id+state.items;
+  if(key===last)return;last=key;
+  for(const [top,col] of [[0,'#263955'],[38,'#293e59'],[65,'#2c435d'],[89,'#395269'],[90,'#22324b'],[92,'#314860']]){
+    ctx.fillStyle=col;ctx.fillRect(0,top,160,112-top);
+  }
+  ctx.fillStyle='#24354b';ctx.fillRect(58,98,44,3);ctx.fillRect(65,97,30,5);
+  for(const src of [f.body,f.weapons[state.items].image,f.hands])ctx.drawImage(images.get(src),-48,-81);
+  $('seek').value=n;$('frame').textContent=`${String(n+1).padStart(2,'0')} / ${frames.length}`;
+}
+function play(value){playing=value;$('play').textContent=playing?'暂停':'播放'}
+function tick(now){
+  if(playing&&prev){phase=(phase+now-prev)%(frames.length*frames[0].durationMs);draw()}
+  prev=now;requestAnimationFrame(tick);
+}
+Promise.all([...files].map(load)).then(()=>{
+  buttons('action',[{id:'idle',name:'站立'},{id:'walk',name:'行走'},{id:'run',name:'奔跑'}]);
+  buttons('side',[{id:-1,name:'向左'},{id:1,name:'向右'}]);buttons('items',data.weapons);
+  $('play').onclick=()=>play(!playing);
+  $('seek').oninput=event=>{play(false);phase=Number(event.target.value)*frames[0].durationMs;draw()};
+  select('items',state.items);requestAnimationFrame(tick);
+}).catch(error=>{$('status').textContent='无法载入：'+error.message;console.error(error)});
+</script>
+</html>

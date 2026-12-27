@@ -1,0 +1,180 @@
+{
+  "open": 66504,
+  "isolated": 0,
+  "centers": {
+    "echo_road": {
+      "openInRadius": 3036,
+      "widePoint": [
+        116,
+        112
+      ],
+      "returnToRingPx": 372
+    },
+    "echo_mine": {
+      "openInRadius": 2943,
+      "widePoint": [
+        116,
+        220
+      ],
+      "returnToRingPx": 308
+    },
+    "echo_rift": {
+      "openInRadius": 2943,
+      "widePoint": [
+        524,
+        220
+      ],
+      "returnToRingPx": 308
+    },
+    "echo_court": {
+      "openInRadius": 3036,
+      "widePoint": [
+        524,
+        112
+      ],
+      "returnToRingPx": 372
+    },
+    "summit": {
+      "openInRadius": 2075,
+      "widePoint": [
+        320,
+        109
+      ],
+      "returnToRingPx": 188
+    },
+    "home_ring": {
+      "openInRadius": 2814,
+      "widePoint": [
+        320,
+        276
+      ],
+      "returnToRingPx": 0
+    }
+  },
+  "visits": [
+    {
+      "from": [
+        320,
+        224
+      ],
+      "steps": [
+        316,
+        252,
+        252,
+        316,
+        132,
+        56
+      ]
+    },
+    {
+      "from": [
+        296,
+        224
+      ],
+      "steps": [
+        292,
+        228,
+        276,
+        340,
+        156,
+        80
+      ]
+    },
+    {
+      "from": [
+        344,
+        224
+      ],
+      "steps": [
+        340,
+        276,
+        228,
+        292,
+        156,
+        80
+      ]
+    }
+  ],
+  "egress": [
+    [
+      "echo_road",
+      [
+        160,
+        112
+      ],
+      328
+    ],
+    [
+      "echo_mine",
+      [
+        160,
+        220
+      ],
+      264
+    ],
+    [
+      "echo_rift",
+      [
+        480,
+        220
+      ],
+      264
+    ],
+    [
+      "echo_court",
+      [
+        480,
+        112
+      ],
+      328
+    ],
+    [
+      "summit",
+      [
+        320,
+        140
+      ],
+      140
+    ],
+    [
+      "summit",
+      [
+        296,
+        140
+      ],
+      164
+    ],
+    [
+      "summit",
+      [
+        344,
+        140
+      ],
+      164
+    ],
+    [
+      "home_ring",
+      [
+        320,
+        224
+      ],
+      56
+    ],
+    [
+      "home_ring",
+      [
+        296,
+        224
+      ],
+      80
+    ],
+    [
+      "home_ring",
+      [
+        344,
+        224
+      ],
+      80
+    ]
+  ]
+}

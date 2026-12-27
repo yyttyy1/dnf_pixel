@@ -1,0 +1,67 @@
+phase,action,job,level,xp,claims,victories,route,cord,ending,map,state,weapon,slots,next,message
+create,open,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+create,exit,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,进度已保存
+trail,open,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+trail,exit,swordsman,1,0,0,0,unselected,0,False,dusk_town,trail,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+interrupted,open,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+interrupted,exit,swordsman,1,0,0,0,unselected,0,False,dusk_town,Fighting,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,进入 C1-01
+withdraw,open,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+withdraw,exit,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已返回暮铃镇，已提交的进度保留
+won,open,swordsman,1,0,0,0,unselected,0,False,dusk_town,town,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+won,exit,swordsman,2,60,1,1,unselected,1,False,dusk_town,RoomCleared,worn_sword,//,C1-01   出发 · 山道入口 · 山道前场,经验 +60，暮铁矿石 ×6，灰纹木料 ×5，暮铃铜丝绳，轻履，升级 Lv.1 → Lv.2
+repair,open,swordsman,2,60,1,1,unselected,1,False,dusk_town,town,worn_sword,//,公告栏 · 交巡山记录,已读取存档
+repair,claim,swordsman,3,150,2,1,unselected,1,False,dusk_town,town,worn_sword,//,C1-02   出发 · 碎石坡,交巡山记录  +90 经验
+repair,exit,swordsman,3,150,2,1,clock,0,False,dusk_town,town,worn_sword,//,公告栏 · 勘察钟楼旧门,铜钟重新摆动，旧门路线与传送点开放。
+chapter1,open,swordsman,3,150,2,1,clock,0,False,dusk_town,town,worn_sword,//,公告栏 · 勘察钟楼旧门,已读取存档
+chapter1,claim,swordsman,7,840,6,1,clock,0,False,dusk_town,town,worn_sword,//,公告栏 · 听取守门人简报,勘察钟楼旧门  +690 经验
+chapter1,claim,swordsman,8,1180,7,1,clock,0,False,dusk_town,town,worn_sword,//,C1-04   出发 · 旧门守门人 · 钟楼旧门,听取守门人简报  +340 经验
+chapter1,claim,swordsman,9,1460,8,2,clock,0,False,dusk_town,town,worn_sword,//,公告栏 · 交付首章委托,经验 +280，守门残片，旧塔蜡印 ×2，轻履，巡林人短刃，灰铸胸甲，图纸：回响佩饰，图纸：守势徽记，守门炉印 ×1，升级 Lv.8 → Lv.9
+chapter1,claim,swordsman,10,1880,9,2,clock,0,False,dusk_town,town,worn_sword,//,C2-01   出发 · 空车轨道,交付首章委托  +420 经验
+chapter1,exit,swordsman,10,1880,9,2,clock,0,False,dusk_town,town,worn_sword,//,C2-01   出发 · 空车轨道,交付首章委托  +420 经验
+other,open,summoner,1,0,0,0,unselected,0,False,dusk_town,town,worn_staff,//,C1-01   出发 · 山道入口 · 山道前场,已读取存档
+other,exit,summoner,1,0,0,0,unselected,0,False,dusk_town,town,worn_staff,//,C1-01   出发 · 山道入口 · 山道前场,进度已保存
+chapter2,open,swordsman,10,1880,9,2,clock,0,False,dusk_town,town,worn_sword,//,C2-01   出发 · 空车轨道,已读取存档
+chapter2,claim,swordsman,11,3404,10,3,clock,0,False,dusk_town,town,worn_sword,//,C2-01   交付 · 空车轨道,经验 +1524，轨铜 ×2，护灯肩片，图纸：导轨护腿，升级 Lv.10 → Lv.11
+chapter2,claim,swordsman,12,4460,11,3,clock,0,False,dusk_town,town,worn_sword,//,C2-02   出发 · 提斗台,经验 +1056，升级 Lv.11 → Lv.12
+chapter2,claim,swordsman,13,6090,12,4,clock,0,False,dusk_town,town,worn_sword,//,C2-02   交付 · 提斗台,经验 +1630，轨铜 ×2，图纸：调车腰带，升级 Lv.12 → Lv.13
+chapter2,claim,swordsman,14,7252,13,4,clock,0,False,dusk_town,town,worn_sword,//,C2-A   选路 · 高坡风井,经验 +1162，升级 Lv.13 → Lv.14
+chapter2,claim,swordsman,15,9035,14,4,clock,0,False,dusk_town,town,worn_sword,//,C2-03   出发 · 提升井,经验 +1783，升级 Lv.14 → Lv.15
+chapter2,claim,swordsman,16,11275,15,5,clock,0,False,dusk_town,town,worn_sword,//,C2-03   交付 · 提升井,经验 +2240，轨铜 ×5，图纸：滑轮腕机，升级 Lv.15 → Lv.16
+chapter2,claim,swordsman,18,13530,16,5,clock,0,False,dusk_town,town,worn_sword,//,C2-04   出发 · 铜轨中枢,经验 +2255，升级 Lv.16 → Lv.18
+chapter2,claim,swordsman,19,16630,17,6,clock,0,False,dusk_town,town,worn_sword,//,C2-04   交付 · 铜轨中枢,经验 +3100，督工机芯，暮铁矿石 ×5，灰纹木料 ×2，守门残片，图纸：潮痕指环，督工炉印 ×1，升级 Lv.18 → Lv.19
+chapter2,claim,swordsman,20,17043,18,6,clock,0,False,dusk_town,town,worn_sword,//,C3-01   出发 · 潮尺滩,经验 +413，升级 Lv.19 → Lv.20
+chapter2,exit,swordsman,20,17043,18,6,clock,0,False,dusk_town,town,worn_sword,//,C3-01   出发 · 潮尺滩,经验 +413，升级 Lv.19 → Lv.20
+chapter3,open,swordsman,20,17043,18,6,clock,0,False,dusk_town,town,worn_sword,//,C3-01   出发 · 潮尺滩,已读取存档
+chapter3,claim,swordsman,21,19623,19,7,clock,0,False,dusk_town,town,worn_sword,//,C3-01   交付 · 潮尺滩,经验 +2580，裂谷潮盐，升级 Lv.20 → Lv.21
+chapter3,claim,swordsman,22,20823,20,7,clock,0,False,dusk_town,town,worn_sword,//,C3-02   出发 · 回流堤,经验 +1200，升级 Lv.21 → Lv.22
+chapter3,claim,swordsman,24,23833,21,8,clock,0,False,dusk_town,town,worn_sword,//,C3-02   交付 · 回流堤,经验 +3010，裂谷潮盐，升级 Lv.22 → Lv.24
+chapter3,claim,swordsman,25,25734,22,8,clock,0,False,dusk_town,town,worn_sword,//,C3-A   选路 · 东泄口,经验 +1901，升级 Lv.24 → Lv.25
+chapter3,claim,swordsman,27,29246,23,8,clock,0,False,dusk_town,town,worn_sword,//,C3-03   出发 · 潮眼,经验 +3512，升级 Lv.25 → Lv.27
+chapter3,claim,swordsman,29,33346,24,9,clock,0,False,dusk_town,town,worn_sword,//,C3-03   交付 · 潮眼,经验 +4100，裂谷潮盐 ×4，图纸：截潮，升级 Lv.27 → Lv.29
+chapter3,claim,swordsman,31,36869,25,9,clock,0,False,dusk_town,town,worn_sword,//,C3-04   出发 · 逆潮闸心,经验 +3523，升级 Lv.29 → Lv.31
+chapter3,claim,swordsman,34,42769,26,10,clock,0,False,dusk_town,town,worn_sword,//,C3-04   交付 · 逆潮闸心,经验 +5900，司闸水眼，图纸：影长罗盘，司闸炉印 ×1，升级 Lv.31 → Lv.34
+chapter3,claim,swordsman,35,44236,27,10,clock,0,False,dusk_town,town,worn_sword,//,C4-01   出发 · 月晷外廊,经验 +1467，升级 Lv.34 → Lv.35
+chapter3,exit,swordsman,35,44236,27,10,clock,0,False,dusk_town,town,worn_sword,//,C4-01   出发 · 月晷外廊,经验 +1467，升级 Lv.34 → Lv.35
+chapter4,open,swordsman,35,44236,27,10,clock,0,False,dusk_town,town,worn_sword,//,C4-01   出发 · 月晷外廊,已读取存档
+chapter4,claim,swordsman,36,47336,28,11,clock,0,False,dusk_town,town,worn_sword,//,C4-01   交付 · 月晷外廊,经验 +3100，月庭镜晶，升级 Lv.35 → Lv.36
+chapter4,claim,swordsman,38,49917,29,11,clock,0,False,dusk_town,town,worn_sword,//,C4-02   出发 · 复写天井,经验 +2581，升级 Lv.36 → Lv.38
+chapter4,claim,swordsman,39,53417,30,12,clock,0,False,dusk_town,town,worn_sword,//,C4-02   交付 · 复写天井,经验 +3500，月庭镜晶 ×3，图纸：回流镜石，升级 Lv.38 → Lv.39
+chapter4,claim,swordsman,41,57217,31,12,clock,0,False,dusk_town,town,worn_sword,//,C4-A   选路 · 晨星台,经验 +3800，升级 Lv.39 → Lv.41
+chapter4,claim,swordsman,44,62388,32,12,clock,0,False,dusk_town,town,worn_sword,//,C4-03   出发 · 连镜回廊,经验 +5171，升级 Lv.41 → Lv.44
+chapter4,claim,swordsman,45,66888,33,13,clock,0,False,dusk_town,town,worn_sword,//,C4-03   交付 · 连镜回廊,经验 +4500，月庭镜晶 ×5，图纸：分光，图纸：守晷耳坠，升级 Lv.44 → Lv.45
+chapter4,claim,swordsman,46,67812,34,13,clock,0,False,dusk_town,town,worn_sword,//,C4-04   出发 · 晷心深庭,经验 +924，升级 Lv.45 → Lv.46
+chapter4,claim,swordsman,49,74892,35,14,clock,0,False,dusk_town,town,worn_sword,//,C4-04   交付 · 晷心深庭,经验 +7080，守晷星针，守晷炉印 ×1，升级 Lv.46 → Lv.49
+chapter4,claim,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,worn_sword,//,终局试炼 · 抹平者,经验 +1541，升级 Lv.49 → Lv.50
+chapter4,exit,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,worn_sword,//,终局试炼 · 抹平者,经验 +1541，升级 Lv.49 → Lv.50
+build,open,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,worn_sword,//,终局试炼 · 抹平者,已读取存档
+build,crafted,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,worn_sword,//,终局试炼 · 抹平者,已读取存档
+build,equipped,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,tempered_blade,//,终局试炼 · 抹平者,已读取存档
+build,exit,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,终局试炼 · 抹平者,进度已保存
+boss,open,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,终局试炼 · 抹平者,已读取存档
+boss,defeated,swordsman,50,76433,36,14,clock,0,False,bell_quay,Failed,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,终局试炼 · 抹平者,南边的铜圈可随时回镇。
+boss,exit,swordsman,50,76433,36,14,clock,0,False,bell_quay,Cleared,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,终局试炼 · 抹平者,重新挑战
+ending,open,swordsman,50,76433,36,14,clock,0,False,dusk_town,town,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,终局试炼 · 抹平者,已读取存档
+ending,defeated,swordsman,50,76433,36,14,clock,0,False,bell_quay,Failed,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,终局试炼 · 抹平者,南边的铜圈可随时回镇。
+ending,exit,swordsman,50,76433,36,14,clock,0,True,dusk_town,town,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,已通关 · 再战 · 抹平者,已回到暮铃镇南门。
+reload,open,swordsman,50,76433,36,14,clock,0,True,dusk_town,town,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,已通关 · 再战 · 抹平者,已读取存档
+reload,exit,swordsman,50,76433,36,14,clock,0,True,dusk_town,town,tempered_blade,swordsman_edge_storm/swordsman_parry/swordsman_skyfall,已通关 · 再战 · 抹平者,已读取存档

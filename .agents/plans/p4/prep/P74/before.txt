@@ -1,0 +1,8 @@
+PASS solo swordsman C seed=103 failed→retry→63→write lock→ending→reload
+PASS solo summoner C seed=103 failed→retry→63→write lock→ending→reload
+PASS J22 lobby → both ready → practice → return; no ID or save change
+Unhandled exception. System.Exception: connection dropped under F1
+   at DnfPixel.Adventure.M4Game.Loopback.Check(Boolean ok, String what)
+   at DnfPixel.Adventure.M4Game.Loopback.Connect()
+   at DnfPixel.Adventure.M4Game.Loopback.Run()
+   at DnfPixel.Adventure.J30Probe.Main()

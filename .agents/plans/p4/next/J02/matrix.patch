@@ -1,0 +1,12 @@
+--- a/.agents/plans/p4/routeqa/Matrix.cs
++++ b/.agents/plans/p4/routeqa/Matrix.cs
+@@ -146,7 +146,7 @@
+         int count = 0;
+         foreach (var way in new[]{"standard","bridge","clock"})
+-        foreach (var a in "AB") foreach (var b in "AB") foreach (var c in "AB")
++        foreach (var a in "AB") foreach (var b in "AB") foreach (var lastFork in "AB")
+         {
+-            string forks = $"{a}{b}{c}";
++            string forks = $"{a}{b}{lastFork}";
+             var run = new RescueProbe(config,folder,way,template+"-"+way+"-"+forks,operations);
+             var result = run.Journey(forks,levels,template,preset);

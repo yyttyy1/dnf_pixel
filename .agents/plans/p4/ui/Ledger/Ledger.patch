@@ -1,0 +1,110 @@
+--- a/Assets/Campaign/Runtime/Progression/ProfileModels.cs
++++ b/Assets/Campaign/Runtime/Progression/ProfileModels.cs
+@@ -155,6 +155,7 @@
+         public string classId = "swordsman";
+         public int level = 1;
+         internal EchoLedger echo = new EchoLedger();
++        internal MarketBook market = new MarketBook();
+         public int experience;
+         public const int DefaultCapacity = 24;
+         public int inventoryCapacity = DefaultCapacity;
+@@ -183,6 +184,7 @@
+                 classId = classId, level = level, experience = experience, gold = gold,
+                 seed = seed, encounterCounter = encounterCounter, itemSequence = itemSequence,
+                 echo = echo.Clone(),
++                market = market.Clone(),
+                 activePresetId = activePresetId,
+                 skillLoadout = skillLoadout,
+                 refining = refining,
+--- a/Assets/Campaign/Runtime/Progression/ProfileCodec.cs
++++ b/Assets/Campaign/Runtime/Progression/ProfileCodec.cs
+@@ -18,6 +18,7 @@
+                 + ",\"level\":" + SaveJson.Number(profile.level)
+                 + ",\"experience\":" + SaveJson.Number(profile.experience)
+                 + ",\"echo\":" + EncodeEcho(profile.echo)
++                + ",\"market\":" + EncodeMarket(profile.market)
+                 + ",\"inventoryCapacity\":" + SaveJson.Number(profile.inventoryCapacity)
+                 + ",\"gold\":" + SaveJson.Number(profile.gold)
+                 + ",\"seed\":" + SaveJson.Number(profile.seed)
+@@ -112,6 +113,7 @@
+             if (version >= 2) profile.world = RequiredWorld(root, "world");
+             if (version >= 5) DecodeSeals(profile, root);
+             if (version < 6) MigrateLevels(profile);
++            profile.market = version >= 7 ? RequiredMarket(root) : MarketBook.Start(profile);
+             Validate(profile);
+             return profile;
+         }
+@@ -223,6 +225,8 @@
+             if (!presetIds.Contains(profile.activePresetId)) throw new ArgumentException("Active preset is missing");
+             if (profile.echo == null) throw new ArgumentException("Missing echo ledger");
+             profile.echo.Validate(profile);
++            if (profile.market == null) throw new ArgumentException("Missing market ledger");
++            profile.market.Validate(profile);
+             ValidateWorld(profile.world);
+             Refining.Validate(profile);
+             if (profile.weaponForge == null) throw new ArgumentException("Missing weapon forge");
+@@ -497,7 +501,7 @@
+ 
+     public static class SaveEnvelope
+     {
+-        public const int CurrentVersion = 6;
++        public const int CurrentVersion = 7;
+         public const string Format = "dnf_pixel_save";
+ 
+         public static string Create(string payload, int version)
+--- a/Assets/Campaign/Runtime/Progression/ChapterClaims.cs
++++ b/Assets/Campaign/Runtime/Progression/ChapterClaims.cs
+@@ -222,6 +222,9 @@
+                 summary.experience = progression.AddExperience(p, pending.Sum(r => r.XP));
+                 summary.levelAfter = p.level;
+                 p.claimedRewards.AddRange(pending.Select(r => r.RewardId));
++                // A survey may have granted the XP already. Only a new room clear pays coins.
++                if (p.encounterCounter != progression.Profile.encounterCounter)
++                    summary.items.Add("金币 +" + MarketLedger.PayChapter(progression.Profile, p));
+                 foreach (var plan in Refining.Plans)
+                     if (pending.Any(r => r.RewardId == plan.Reward) && plan.Earned(p))
+                         summary.items.Add(plan.Name + "炉印 ×1");
+--- a/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/EchoCampaign.cs
+@@ -47,10 +47,15 @@
+             if (!EchoPending) return;
+             var r = P.echo.Pending ?? Echo.Victory;
+             bool full = P.echo.Full;
++            long coins = 0;
+             // If either write is blocked, the retry keeps the same receipt. After a restart
+             // only a persisted victory is payable; starting or abandoning a visit never pays.
+             if ((P.echo.Pending == null && !Service.TryCommitAtomic(p => p.echo.Record(r), out Message)) ||
+-                !Service.TryCommitAtomic(p => p.echo.Grant(r.Number), out Message))
++                !Service.TryCommitAtomic(p => {
++                    string error = p.echo.Grant(r.Number);
++                    if (error == null) coins = MarketLedger.PayWin(p, "echo");
++                    return error;
++                }, out Message))
+             {
+                 Sound("UiError");
+                 Message = "回响尚未到账，请解除写入占用后重试。本场目标与结果已锁定。";
+@@ -60,7 +65,7 @@
+             string loot = full ? "图样已齐，余片留念" : "回响片 +1" +
+                 (r.Direct ? "，直获「" + EchoPattern.Find(r.Target).Name + "」图样" : "");
+             string next = book.Full ? "已收齐" : book.Pieces >= 2 ? "可兑换" : "再胜一场可兑换";
+-            Message = loot + (r.Counter ? " · 反制达成" : "") + $"\n现存 {book.Pieces} 片 · {next} · 图样 {book.Count}/7";
++            Message = loot + " · 金币 +" + coins + (r.Counter ? " · 反制达成" : "") + $"\n现存 {book.Pieces} 片 · {next} · 图样 {book.Count}/7";
+             Win("RoomClear");
+             if (Echo == null) Refresh();
+         }
+--- a/Assets/Campaign/Runtime/Progression/ProgressionService.cs
++++ b/Assets/Campaign/Runtime/Progression/ProgressionService.cs
+@@ -407,9 +407,13 @@
+                 }
+                 try
+                 {
++                    bool mirror = store is ProfileStorage && candidate.market.Revision != Profile.market.Revision;
+                     SaveCandidate(candidate);
+                     Profile = candidate;
+                     message = "";
++                    // The primary is committed. Rotate this exact profile into the backup without
++                    // replaying rewards. A competing writer cannot turn a paid receipt into a retry.
++                    if (mirror && !SaveCurrent(out _)) message = "主档已保存，备份暂未同步";
+                     return true;
+                 }
+                 catch (Exception exception)

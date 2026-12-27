@@ -1,0 +1,12 @@
+PASS run-ypje3bkp J23 + J22 LanPeer checksum and reverse check
+PASS version, rules, stable player, build validation, UTF-8 byte limits
+PASS duplicates, out-of-order, malformed, practice, prior attempt, prior connection, sub-frame taps
+PASS host/guest leave, missing host, missing guest, bounded reservation and recovery exits
+PASS silent input expiry, player/build/run reservation, in-flight retry/tap discarded, lost start refresh
+PASS host=A rtt=0 jitter=0 steps=529 taps=1/2 requests=2 snapshots=82 bursts=0 delayTicks=0..0 mean=0.00
+PASS host=A rtt=120 jitter=0 steps=542 taps=1/2 requests=2 snapshots=80 bursts=197 delayTicks=7..8 mean=7.19
+PASS host=A rtt=120 jitter=35 steps=546 taps=1/2 requests=2 snapshots=80 bursts=198 delayTicks=3..12 mean=7.58
+PASS host=B rtt=0 jitter=0 steps=529 taps=1/2 requests=2 snapshots=82 bursts=0 delayTicks=0..0 mean=0.00
+PASS host=B rtt=120 jitter=0 steps=542 taps=1/2 requests=2 snapshots=80 bursts=196 delayTicks=7..8 mean=7.19
+PASS host=B rtt=120 jitter=35 steps=546 taps=1/2 requests=2 snapshots=80 bursts=198 delayTicks=3..12 mean=7.58
+PASS 145 checks

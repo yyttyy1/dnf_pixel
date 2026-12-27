@@ -1,6 +1,6 @@
 # 暮铃镇 · 选稿索引
 
-在 Codex 的 `dnf` 项目直接回复各条「待选稿」聊天。只记用户明确的决定，可部分同意、指定修改或暂缓。当前总览见[试玩与送审](../review-next.html)。
+历史选稿按下表的回执查阅，归档聊天不影响制作。只记用户明确的决定，可部分同意、指定修改或暂缓。当前总览见[试玩与送审](../review-next.html)。
 
 [版本计划书](../../../docs/版本详细计划书-v1.md) · [M4 真人验收表（20 项待测）](../m4/m4-human-acceptance/acceptance-matrix.csv) · [记录说明](../m4/m4-human-acceptance/README.md) · 独立离线演示：[创角与选角](../../tmp/m5-character-create-ui/index.html) / [双人创房](../../tmp/m5-m5-room-create-ui/index.html)
 
@@ -12,8 +12,8 @@
 
 | 独立聊天 | 本次范围 | 记录位置 |
 |---|---|---|
-| [村庄六位 NPC](codex://threads/01a2adb4-78bc-7250-a8bf-d665808bff33) | 铁匠、吟游诗人、杂货铺老奶奶、女魔法师、村长、村庄剑士。每人 A/B 两稿，正在制作。出稿后请在该聊天逐人选择或提出修改。 | 待选择 |
-| [女召唤师建模与站街初稿](codex://threads/01a2adbb-1b93-7ab0-bd01-3c8014dd7b1a) | 女召唤师为可玩角色方向，与村庄女魔法师 NPC 分开选稿。建模与站街初稿 A/B 正在制作。 | 待选择 |
+| [村庄六位 NPC (2)](codex://threads/01a2adb4-78bc-7250-a8bf-d665808bff33) | 六人静态外观已通过：01A、02B、03B、04A、05B、06B，剑士 06A 另作换肤。六人待机动画按 [J39](../../../docs/版本详细计划书-v1.md#j39) 制作、逐人送审。 | [回执](npc/progress.md) |
+| [女召唤师建模与站街初稿](codex://threads/01a2adbb-1b93-7ab0-bd01-3c8014dd7b1a) | 可玩女召唤师 C3 站街动作已通过。走路、跑步按 [J38](../../../docs/版本详细计划书-v1.md#j38) 制作、分别送审。 | [回执](summoner/progress.md) |
 | [物品图标 I1](codex://threads/01a2ad01-3abd-7763-b585-be9b5074562d) | [v02 六件当前阶段通过，可再改](../review-next.html#items)。[试换装备](../../tmp/m4-i1-runtime-preview/index.html)：四把武器只展示待机单姿，两件上衣只切换图标，未接入游戏。[同姿手持对照](../../art/production-v1/I1/rework-v02/blades/checks/overview.png) · [武器](../../art/production-v1/I1/rework-v02/blades/checks/compare.png) · [上衣](../../art/production-v1/I1/rework-v02/tops/checks/compare.png)。鞋靴、饰品、材料、空槽和品质框仍待定。首批回看：[名称总览](../../art/production-v1/I1/checks/index.png) · [槽位四倍图](../../art/production-v1/I1/checks/slots-4x.png) | [回执](items/progress.md) |
 | [剑士 B1 与换装](codex://threads/01a2acae-0a5c-78e0-a185-ddde8edb0862) | 剑士 B 方向与横斩 v05 已通过。本轮通过 [B1 鬓角](../review-next.html#b1)与[动作 v06 展示稿：单手持剑慢走、跑步、拔刀斩和大拔刀](../../art/swordsman/2026-12-25/motion-v06/index.html)。[H11 换装效果](../review-next.html#outfit)已通过。[小拔刀 A/B](../review-next.html#hero) 正式版尚未指定，游戏时钟不变。 | [回执](hero/progress.md) |
 | [铃庭环街实景与南门](codex://threads/01a2acae-a950-7893-b8a4-d2a3917f60e6) | [铃庭环街 · A 案多屏布局 v02](../review-next.html#town) 已通过，确认 1536×864 城镇大小、街区间距和装饰方案。[旧版南门提示](../review-next.html#gate)单独待定。 | [回执](town/progress.md) |

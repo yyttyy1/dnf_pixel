@@ -1,0 +1,7 @@
+Admission: real command catalog, gates 15/30, unlearned, duplicate, empty pet, MP-1, unequipped, jump, miss, CD-1 and exact CD OK
+Arc: MP 52 -> 20 -> 0; 18 ticks; duplicate collider, group receipts 32/21, two owner deaths, same command across ward OK
+Geometry: both facings, clipped endpoints, vertical/diagonal return to moved owner, 1.5x attack, no pursuit refund or interrupt OK
+Wall: 24 + 144 ticks, 18 damage, front projectile once, depth and distance edge, high/charge/boss/rear pass, no precision or MP OK
+Cleanup: 9 reasons x windup/live, 35/36 renewal, same pet, return at age 137 only, no autonomous damage OK
+Host/replay: 165 ticks x 4; same IDs after buffer clear and repeated read-only HUD queries; no second press expires at tick 140
+PASS 159

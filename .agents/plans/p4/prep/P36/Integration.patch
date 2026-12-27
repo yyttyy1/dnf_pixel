@@ -1,0 +1,30 @@
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -46,5 +46,4 @@
+                 string savePath = RosterSavePath();
+                 game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
+-                if (folderNotice != null) game.Message += "  " + folderNotice;
+                 game.ShowSummit = OpenSummit;
+                 game.ShowHomecoming = first => world.OnHomecoming(first);
+@@ -77,4 +76,5 @@
+                 target = Layer(trial, enemySprite, 5).transform;
+                 DrawStage();
++                if (folderNotice != null) game.Message += "  " + folderNotice;
+                 Debug.Log("Town v02 ready: 8 layers, 2 masks, H11, " + world.Near);
+                 Debug.Log("M4 campaign ready: " + game.Objective + " · Lv." + game.P.level);
+--- a/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
+@@ -224,4 +224,13 @@
+                 Copy(original, working, names);
+                 Ready(working);
++                // Check inactive and archived seats before publishing a migrated roster.
++                // Existing user trees and damaged-but-present saves still go through J20.
++                var roster = new CharacterRoster(working);
++                foreach (var slot in roster.Slots)
++                {
++                    string path = roster.SavePath(slot.Id);
++                    if (!File.Exists(path) && !File.Exists(path + ".bak"))
++                        throw new InvalidOperationException("名册中的角色缺少存档和备份。请恢复完整的旧档后重新读取。");
++                }
+                 foreach (string folder in new[] { old, original, working })
+                     if (!Inspect(folder).SequenceEqual(names)) throw new IOException();

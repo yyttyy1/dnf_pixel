@@ -1,0 +1,114 @@
+{
+  "sheets": {
+    "court_mirror": {
+      "cell": [
+        128,
+        128
+      ],
+      "edge_padding_min": 3,
+      "sha256": "a141d340b28be2505fbfc791b3c69c87e43cf3071b905929d7cbf4ed0c72074d"
+    },
+    "court_scribe": {
+      "cell": [
+        128,
+        128
+      ],
+      "edge_padding_min": 2,
+      "sha256": "ea17a93724e9b2755f7a73313ed2030fccc53b62639935a7860bbb8128f2d6ff"
+    },
+    "court_keeper": {
+      "cell": [
+        256,
+        224
+      ],
+      "edge_padding_min": 10,
+      "sha256": "78a58f40ce2b6b946109723c628d4e2511eba428ecc22e6df2d5d9f1522baf42"
+    },
+    "court_keeper_drain": {
+      "cell": [
+        256,
+        224
+      ],
+      "edge_padding_min": 12,
+      "sha256": "ab757c5ead1c046aae2303680d1108fa152c27d4a7de38b5804ecd77dd1beefc"
+    },
+    "court_keeper_seal": {
+      "cell": [
+        256,
+        224
+      ],
+      "edge_padding_min": 12,
+      "sha256": "213819416acb64706db446ab2759e0f865bd8a2343784364d6e9bab602c26b27"
+    },
+    "court_keeper_p2": {
+      "cell": [
+        256,
+        224
+      ],
+      "edge_padding_min": 10,
+      "sha256": "2bc763a7aa9189c91a66d2da498e7407b8c5ad5a4118c4eafa767fd4ddda9378"
+    },
+    "court_keeper_p2_drain": {
+      "cell": [
+        256,
+        224
+      ],
+      "edge_padding_min": 12,
+      "sha256": "18c541b2784749fcfa019b59ab71dcbf727c9dd2054fda1c8320cdca31ce36b3"
+    },
+    "court_keeper_p2_seal": {
+      "cell": [
+        256,
+        224
+      ],
+      "edge_padding_min": 12,
+      "sha256": "a6b09f0d2b110b7902f6735ca93ec09d5a2f3bd47488d71a46e3fe93af6adf0b"
+    }
+  },
+  "timing_ms": {
+    "court_glint": [
+      830,
+      75,
+      960
+    ],
+    "court_script": [
+      1200,
+      75,
+      1150
+    ],
+    "court_arc": [
+      1050,
+      75,
+      720
+    ],
+    "court_drain": [
+      1350,
+      75,
+      960
+    ],
+    "court_seal": [
+      1050,
+      75,
+      1920
+    ]
+  },
+  "cells": 384,
+  "distinct_cells": 286,
+  "warning_silhouette_ious": {
+    "court_keeper_drain/court_keeper": 0.754,
+    "court_keeper_seal/court_keeper": 0.658,
+    "court_keeper_seal/court_keeper_drain": 0.643,
+    "court_keeper_p2/court_keeper": 0.831,
+    "court_keeper_p2/court_keeper_drain": 0.708,
+    "court_keeper_p2/court_keeper_seal": 0.636,
+    "court_keeper_p2_drain/court_keeper": 0.693,
+    "court_keeper_p2_drain/court_keeper_drain": 0.828,
+    "court_keeper_p2_drain/court_keeper_seal": 0.619,
+    "court_keeper_p2_drain/court_keeper_p2": 0.715,
+    "court_keeper_p2_seal/court_keeper": 0.67,
+    "court_keeper_p2_seal/court_keeper_drain": 0.664,
+    "court_keeper_p2_seal/court_keeper_seal": 0.827,
+    "court_keeper_p2_seal/court_keeper_p2": 0.638,
+    "court_keeper_p2_seal/court_keeper_p2_drain": 0.62
+  }
+}

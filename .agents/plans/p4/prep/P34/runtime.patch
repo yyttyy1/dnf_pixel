@@ -1,0 +1,276 @@
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -148,6 +148,7 @@
+             CloseLobby();
+             DisposeFinale();
+             sounds?.Dispose(); view?.Dispose(); canvas?.Dispose();
++            ReleaseSkinMods();
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
++++ b/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
+@@ -13,6 +13,7 @@
+         readonly WornBook book = new WornBook();
+         readonly Dictionary<WardrobeMirror.Cell,Sprite> sprites = new Dictionary<WardrobeMirror.Cell,Sprite>();
+         readonly SpriteRenderer[] layers = new SpriteRenderer[WornBook.Count];
++        readonly SpriteRenderer[] cloth = new SpriteRenderer[WornBook.Count];
+         readonly SpriteRenderer fallback;
+         readonly SortingGroup group;
+         bool disposed;
+@@ -48,6 +49,7 @@
+             {
+                 var layer = layers[i];
+                 if (!layer) return Hide();
++                if (cloth[i]) { cloth[i].enabled = false; cloth[i].sprite = null; }
+                 int id = book.Id[i];
+                 if (id < 1) { layer.enabled = false; layer.sprite = null; continue; }
+                 var cell = book.Source.cells[id - 1];
+@@ -59,12 +61,29 @@
+                     sprites[cell] = sprite;
+                 }
+                 layer.gameObject.layer = fallback.gameObject.layer;
+-                layer.sortingOrder = book.Order(i);
++                layer.sortingOrder = 2 * book.Order(i);
+                 layer.color = WornBook.IsLight(i) ? Color.white : fallback.color;
+                 layer.flipX = book.Flip;
+                 layer.sprite = sprite;
+                 layer.enabled = true;
+                 layer.transform.localPosition = new Vector3((book.Flip ? -cell.dx : cell.dx) / 32f, cell.dy / 32f, 0);
++                var tile = worn.Mod?.Get(book.Source,i,id);
++                if (tile != null)
++                {
++                    if (!cloth[i])
++                    {
++                        var part = new GameObject(Names[i]+" cloth");
++                        part.transform.SetParent(layer.transform,false);
++                        cloth[i] = part.AddComponent<SpriteRenderer>();
++                    }
++                    var overlay = cloth[i];
++                    overlay.gameObject.layer = layer.gameObject.layer;
++                    overlay.sortingOrder = layer.sortingOrder + 1;
++                    overlay.color = layer.color;
++                    overlay.flipX = layer.flipX;
++                    overlay.sprite = tile.Sprite;
++                    overlay.enabled = true;
++                }
+             }
+             if (!group.gameObject.activeSelf) group.gameObject.SetActive(true);
+             return true;
+@@ -76,6 +95,7 @@
+             if (disposed) return;
+             if (fallback) { fallback.enabled = false; fallback.sprite = null; }
+             foreach (var layer in layers) if (layer) { layer.enabled = false; layer.sprite = null; }
++            foreach (var layer in cloth) if (layer) { layer.enabled = false; layer.sprite = null; }
+             Hide();
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/j50/WornAppearance.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornAppearance.cs
+@@ -9,10 +9,11 @@
+         internal readonly HandProjection.Look Hand;
+         internal readonly WardrobeLook Look;
+         internal readonly string SkinId;
+-        internal WornAppearance(HandProjection.Look hand, WardrobeLook look, string skinId)
++        internal readonly SkinModView Mod;
++        internal WornAppearance(HandProjection.Look hand, WardrobeLook look, string skinId, SkinModView mod = null)
+         {
+             if (look.SkinId != skinId) throw new ArgumentException(nameof(skinId));
+-            Hand = hand; Look = look; SkinId = skinId;
++            Hand = hand; Look = look; SkinId = skinId; Mod = mod;
+         }
+     }
+ 
+@@ -34,19 +35,20 @@
+             hand.Register("summoner","gatebreaker_staff","gatebreaker_staff","key_c3");
+         }
+ 
+-        internal WornAppearance Read(string seat, ProgressionService service, WardrobeLook worn, string skinId, bool inRoom)
++        internal WornAppearance Read(string seat, ProgressionService service, WardrobeLook worn, string skinId, bool inRoom,
++            SkinModView mod = null)
+         {
+             if (locked && inRoom && current.Hand.Seat == seat && current.Hand.Class == service.Profile.classId)
+                 return current;
+             hand.Refresh(seat, service, worn.Bits);
+-            current = new WornAppearance(hand.Current, worn, skinId);
++            current = new WornAppearance(hand.Current, worn, skinId, mod);
+             locked = inRoom;
+             return current;
+         }
+ 
+         // Never publish the candidate to hand.Current. A non-active seat has its own class catalog.
+         internal WornAppearance Preview(string seat, GameProfile profile, ProgressionCatalog catalog,
+-            WardrobeLook look, ItemInstance candidate = null)
++            WardrobeLook look, ItemInstance candidate = null, SkinModView mod = null)
+         {
+             if (candidate != null)
+             {
+@@ -54,7 +56,7 @@
+                 CombatBuildFactory.ActivePreset(profile).Set("weapon",candidate.instanceId);
+             }
+             var projection = hand.Resolve(seat,profile,catalog,look.Bits);
+-            return new WornAppearance(projection,look,look.SkinId);
++            return new WornAppearance(projection,look,look.SkinId,mod);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/j50/WornBook.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornBook.cs
+@@ -72,7 +72,7 @@
+         internal bool Paint(Rect rect, WornAppearance worn, string clip, int slot, int face)
+         {
+             if (!Prepare(worn,clip,slot,face)) return false;
+-            PaintPose(rect,Flip);
++            PaintPose(rect,Flip,worn.Mod);
+             return true;
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/j50/WornHud.cs
++++ b/Assets/Campaign/Runtime/Features/j50/WornHud.cs
+@@ -14,7 +14,7 @@
+         // A scene reload changes RosterId before the new campaign is bound. Do not project
+         // the old service onto the new ID during that frame, even for a same-class switch.
+         WornAppearance Appearance => wardrobeSeat != RosterId ? default :
+-            appearances.Read(RosterId, game.Service, WornLook, WornSkinId, game.InRoom || game.Pending);
++            appearances.Read(RosterId, game.Service, WornLook, WornSkinId, game.InRoom || game.Pending, wornMod);
+ 
+         void RosterAppearance(bool active, GameProfile profile, string classId)
+         {
+@@ -51,7 +51,7 @@
+             Show(642,"当前",Appearance);
+             if (candidate != null && game.Service.Catalog.CheckEquipment(game.P,game.Service.Catalog.Item(candidate.itemId),
+                 "weapon",out _) == ProgressionCode.Ok)
+-                Show(929,"候选 · 试穿",appearances.Preview(RosterId,game.P,game.Service.Catalog,WornLook,candidate));
++                Show(929,"候选 · 试穿",appearances.Preview(RosterId,game.P,game.Service.Catalog,WornLook,candidate,wornMod));
+         }
+     }
+ 
+--- a/Assets/Campaign/Runtime/Features/j51/WornActions.cs
++++ b/Assets/Campaign/Runtime/Features/j51/WornActions.cs
+@@ -78,9 +78,9 @@
+             return true;
+         }
+ 
+-        internal void PaintPose(Rect rect, bool flip)
++        internal void PaintPose(Rect rect, bool flip, SkinModView mod = null)
+         {
+-            foreach (int i in Behind ? Reverse : Normal) Source.Paint(rect,Id[i],flip);
++            foreach (int i in Behind ? Reverse : Normal) Source.Paint(rect,Id[i],flip,mod?.Get(Source,i,Id[i]));
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
+@@ -35,11 +35,14 @@
+                 wardrobeNotice = "服装资源不可用，暂用原装原色。";
+             }
+             wardrobeDraft = wardrobeWorn;
++            LoadSkinMods();
+         }
+ 
+         // Called even when leaving and returning in the same frame. Never derive session state from time.
+         void CloseWardrobe()
+         {
++            CancelMod();
++            modPage = false;
+             if (mirror != null) wardrobeNotice = null;
+             wardrobeDraft = wardrobeWorn;
+             mirror = null;
+@@ -108,8 +111,10 @@
+                 if (Event.current.type == EventType.Repaint)
+                 {
+                     mirror.Advance(Time.frameCount, Time.unscaledDeltaTime * 1000.0);
++                    mirror.Mod = draftMod;
+                     mirror.Draw(new Rect(80,61,256,192), wardrobeDraft, MirrorWeapon());
+-                    previewReady = true;
++                    previewReady = draftMod?.Failed != true || !modPage;
++                    if (draftMod?.Failed == true) wardrobeNotice = "皮肤 Mod 图像不可用，已显示原装。";
+                 }
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+                 if (Button(260,9,136,mirror.Lab ? "返回试穿" : "动作检查")) mirror.ToggleLab();
+@@ -135,7 +140,9 @@
+         void DrawWardrobeOptions()
+         {
+             Panel(422,5,472,436);
+-            Label(438,11,440,"衣橱   /   " + RosterName,RosterName.Length > 9 ? body : title);
++            if (Button(438,11,214,"服装与肤色",!modPage) && modPage) SwitchModPage(false);
++            if (Button(664,11,214,"皮肤 Mod",modPage) && !modPage) SwitchModPage(true);
++            if (modPage) { DrawSkinMods(); return; }
+             if (IsSwordLook)
+             {
+                 if (Button(438,68,214,"行旅束袖", wardrobeDraft.Sleeve == 0)) TryWardrobe(wardrobeDraft.WithSleeve(0));
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeLab.cs
+@@ -117,7 +117,7 @@
+                 GUI.DrawTextureWithTexCoords(dst, raw, uv, true);
+             }
+             else if (occlusion == 2) atlas.Paint(rect, f.weapon[Array.IndexOf(atlas.weapons, visual)], flip);
+-            else atlas.Draw(rect, f, look, occlusion == 1 ? "none" : visual, flip);
++            else atlas.Draw(rect, f, look, occlusion == 1 ? "none" : visual, flip,Mod);
+ 
+             if (!grip) return;
+             void Cross(int[] point, Color color)
+--- a/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/WardrobeMirror.cs
+@@ -38,6 +38,7 @@
+             public Page[] pages;
+             public Cell[] cells;
+             public Clip[] clips;
++            [NonSerialized] internal string Cloth;
+ 
+             internal static Atlas Load(string path, string actor)
+             {
+@@ -46,6 +47,9 @@
+                 var a = JsonUtility.FromJson<Atlas>(raw.text);
+                 if (a == null || a.actor != actor || a.clips.Length == 0 ||
+                     a.tones.Length != WardrobeLook.Ids.Length) throw new InvalidOperationException();
++                a.Cloth = path == "P4/j56/"+actor+"/" ? "idle" : path == "P4/j50/"+actor+"/" ? "move" :
++                    path == "P4/j51/town/" ? "town" : path == "P4/j51/battle/" ? "battle" :
++                    path == "P4/j52/summoner/" ? "action" : path == "P4/j56/lab/summoner/" ? "move" : null;
+                 for (int i = 0; i < a.tones.Length; ++i)
+                     if (a.tones[i] != WardrobeLook.Ids[i]) throw new InvalidOperationException();
+                 for (int i = 0; i < a.pages.Length; ++i)
+@@ -59,7 +63,7 @@
+             }
+ 
+             // All cell offsets refer to the original untrimmed frame with a planted foot at (128,180).
+-            internal void Paint(Rect rect, int id, bool flip)
++            internal void Paint(Rect rect, int id, bool flip, SkinModView.Tile tile = null)
+             {
+                 if (id == -1) return;
+                 var c = cells[id - 1];
+@@ -70,20 +74,23 @@
+                 var uv = new Rect((c.x + (flip ? c.w : 0)) / (float)p.w, c.y / (float)p.h,
+                     (flip ? -c.w : c.w) / (float)p.w, c.h / (float)p.h);
+                 GUI.DrawTextureWithTexCoords(dst, p.texture, uv, true);
++                if (tile != null) GUI.DrawTextureWithTexCoords(dst,tile.Texture,
++                    flip ? new Rect(1,0,-1,1) : new Rect(0,0,1,1),true);
+             }
+ 
+             [NonSerialized] WornBook preview;
+-            internal void Draw(Rect rect, Frame frame, WardrobeLook look, string visual, bool flip)
++            internal void Draw(Rect rect, Frame frame, WardrobeLook look, string visual, bool flip, SkinModView mod = null)
+             {
+                 if (preview == null) preview = new WornBook();
+                 int sleeve = actor == "swordsman" ? look.Sleeve : 0;
+                 if (!preview.Compose(this,frame,look.Tone,sleeve,visual,visual == "none") ||
+                     preview.Status != WornBook.Result.Exact) throw new InvalidOperationException();
+-                preview.PaintPose(rect,flip);
++                preview.PaintPose(rect,flip,mod);
+             }
+         }
+ 
+         readonly Atlas standing;
++        internal SkinModView Mod;
+         internal int View { get; private set; }
+         internal int FrameIndex { get; private set; }
+         internal string Actor => standing.actor;
+@@ -103,7 +110,7 @@
+         // Optional consumer for town/portrait integrations. Caller owns the idle pose clock and snapshot.
+         internal void DrawStandingFrame(Rect rect, int view, int frame, WardrobeLook worn, string visual, bool flip = false)
+         {
+-            standing.Draw(rect, standing.clips[view].frames[frame], worn, visual, flip && view == 0 && Actor == "swordsman");
++            standing.Draw(rect, standing.clips[view].frames[frame], worn, visual, flip && view == 0 && Actor == "swordsman",Mod);
+         }
+         internal void Advance(int tick, double ms)
+         {

@@ -1,0 +1,59 @@
+original
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+summoner: 229 loadouts × two doors, original IDs and key labels retained
+summoner: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+summoner: 18 echo retries and 18 trial retries / all six stages
+PASS swordsman: 229 locked layouts x 8 tap combinations
+PASS summoner: 229 locked layouts x 8 tap combinations
+PASS all six summoner commands in each slot: 18 authoritative casts
+PASS closed & shifted slots, no pet, 18/120 and 24/144 ticks, 16+16+18 damage, pulse, solo isolation
+PASS denied underlevel: 远征需要 50 级
+PASS denied unlearned: 装配了尚未学会的技能
+PASS denied wrong class: 技能不存在或与职业不符
+PASS denied duplicate: 技能重复或槽位不符
+PASS denied changed slots: 席位或构筑已锁定
+PASS paired casts with equal local pet numbers, no-input defeat, fresh retry, original slots
+PASS both denied version: 远征版本不匹配，请使用同一游戏版本。
+PASS both denied table: 规则表或操作版本不匹配。
+PASS both denied seat: 房主角色席位不一致。
+PASS both denied identity: 规则表或操作版本不匹配。
+PASS both denied gate: 队友构筑不可用：请先完成第四章收尾
+PASS reconnect host=0 owner=1 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=arc expired=True: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=True: same pact, paid once, elapsed ticks deducted
+PASS pre-V12 swordsman/summoner host=0 cleared, builds released
+PASS pre-V12 summoner/summoner host=0 cleared, builds released
+PASS pre-V12 swordsman/summoner host=1 cleared, builds released
+PASS pre-V12 summoner/summoner host=1 cleared, builds released
+PASS actual hotbar cues + thresholds: 56 rows, remapped H
+PASS range gross + recovered, paid recall receipt and remaining MP
+PASS TCP host=0 guest=swordsman MP 75->75 across 120, rejoin, release, clear
+PASS TCP host=0 guest=summoner MP 68->68 across 120, rejoin, release, clear
+PASS TCP host=1 guest=swordsman MP 75->75 across 120, rejoin, release, clear
+PASS TCP host=1 guest=summoner MP 68->68 across 120, rejoin, release, clear
+light
+swordsman: 229 loadouts × two doors, original IDs and key labels retained
+swordsman: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+swordsman: 18 echo retries and 18 trial retries / all six stages
+summoner: 229 loadouts × two doors, original IDs and key labels retained
+summoner: original and mixed trios, eight input masks each, swapped IDs rejected and base clear
+summoner: 18 echo retries and 18 trial retries / all six stages
+PASS actual hotbar cues + thresholds: 53 rows, remapped H, free recall
+PASS range gross + recovered, paid recall receipt and remaining MP
+PASS TCP host=0 guest=swordsman MP 90->92 across 120, rejoin, release, clear
+PASS TCP host=0 guest=summoner MP 92->94 across 120, rejoin, release, clear
+PASS TCP host=1 guest=swordsman MP 90->92 across 120, rejoin, release, clear
+PASS TCP host=1 guest=summoner MP 92->94 across 120, rejoin, release, clear
+PASS TCP original-old-host both=joined
+PASS TCP original-old-guest both=joined
+PASS TCP light-old-host both=远征版本不匹配，请使用同一游戏版本。
+PASS TCP light-old-guest both=远征版本不匹配，请使用同一游戏版本。
+PASS TCP light-original-host both=规则表或操作版本不匹配。
+PASS TCP light-original-guest both=规则表或操作版本不匹配。
+PASS TCP light-changed-host both=规则表或操作版本不匹配。
+PASS TCP light-changed-guest both=规则表或操作版本不匹配。

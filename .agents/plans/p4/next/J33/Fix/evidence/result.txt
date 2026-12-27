@@ -1,0 +1,32 @@
+reject swordsman level49: 远征需要 50 级
+reject swordsman clear: 请先击败第四章首领
+reject swordsman boss: 第四章首胜尚未结算
+reject swordsman close: 请先完成第四章收尾
+reject swordsman other-job: Unknown skill: summoner_basic
+reject summoner level49: 远征需要 50 级
+reject summoner clear: 请先击败第四章首领
+reject summoner boss: 第四章首胜尚未结算
+reject summoner close: 请先完成第四章收尾
+reject summoner other-job: 技能与角色职业不符：swordsman_basic_attack
+1 seat(s) accepted: swordsman
+2 seat(s) accepted: swordsman+summoner
+3 seat(s) rejected: owner, admission, resume, link, map, battle
+4 seat(s) rejected: owner, admission, resume, link, map, battle
+PASS no nonpair/practice payouts; no replacement or 2->1 in room; lobby leave closes room
+J30 SM host=0 F1=0 settings=0 result=paired-ready saves=unchanged locks=0
+J30 SM host=1 F1=1 settings=0 result=paired-ready saves=unchanged locks=0
+J30 SM host=0 F1=2 settings=0 result=paired-ready saves=unchanged locks=0
+J30 SM host=1 F1=3 settings=0 result=paired-ready saves=unchanged locks=0
+PASS SS-host0 client=0 swordsman host=True ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SS-host0 client=1 swordsman host=False ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SS-host1 client=0 swordsman host=False ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SS-host1 client=1 swordsman host=True ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SM-host0 client=0 swordsman host=True ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SM-host0 client=1 summoner host=False ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SM-host1 client=0 swordsman host=False ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS SM-host1 client=1 summoner host=True ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS MM-host0 client=0 summoner host=True ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS MM-host0 client=1 summoner host=False ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS MM-host1 client=0 summoner host=False ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS MM-host1 client=1 summoner host=True ACK+damage RecoveredBackup ending=1 claims=1 carry=0 damaged=Retry wrongSeat=Rejected resend=AlreadyCompleted main=backup=intact
+PASS J33/Fix 548 checks; 6 fresh pairs, 12 recovered first wins on 127.0.0.1

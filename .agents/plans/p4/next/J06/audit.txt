@@ -1,0 +1,102 @@
+snapshot files=2562 manifest=462df2329b77c37a0399d36f0b3e63b968500477cf527cc44206b5f08af4e2c8
+project files=1747 sha256=bff300d47ef016f69b0e80252dc9bad7b537302be0ef4fca7e613e54fa9f08cb
+node v24.16.0
+PASS --verify Assets/Data/Campaign.json b027e395cc811be267f351eddae40db947d71137a0186cd516289ebf4d84116f
+PASS --tables --verify Assets/Campaign/Runtime/Adventure/CampaignTables.cs 08eecebf25d509da519f65a062a65ee95d82ed200b3561cfd6a488dca2b2e789
+PASS old --check; CombatConfig.json e453f18477b2e7c7006ca453bc302c92b3039ce818cd28503dd7292dc252cc7c
+P4 comparison: changed Assets/Campaign/Runtime/Features/hero/BattleHeroArt.cs
+P4 comparison: changed Assets/Campaign/Runtime/Features/hero/BattleHeroPose.cs
+P4 comparison: absent Assets/Campaign/Runtime/Features/hero/HeroMobilityArt.cs
+P4 comparison: absent Assets/Campaign/Runtime/Features/mobility/MobilityHud.cs
+P4 comparison: changed Assets/Campaign/Runtime/Features/summon/FamiliarTrial.cs
+P4 comparison: changed Assets/Campaign/Runtime/Features/summon/SummonHud.cs
+P4 Runtime/*.cs exact matches=41
+PASS Campaign -> Assets/Campaign/Runtime/Adventure/M4Game.cs + Assets/Data/Campaign.json; external=14
+  script m_Script Assets/Campaign/Runtime/Adventure/M4Game.cs
+  used combatConfig Assets/Data/Campaign.json
+  used heroPrefab Assets/Art/Characters/Swordsman/Hero.prefab
+  used enemySprite Assets/Art/Training/TrainingDummy.png
+  declared-only townBase Assets/Art/World/DuskTown/town_base.png
+  legacy bridgeOpen Assets/Art/World/DuskTown/town_bridge_open.png
+  legacy clockStopped Assets/Art/World/DuskTown/town_clock_stopped.png
+  legacy clockRinging Assets/Art/World/DuskTown/town_clock_ringing.png
+  declared-only lampGateOn Assets/Art/World/DuskTown/town_lamp_gate_on.png
+  declared-only lampsAllOn Assets/Art/World/DuskTown/town_lamps_all_on.png
+  legacy innOpen Assets/Art/World/DuskTown/town_inn_open.png
+  legacy lamplighterRescued Assets/Art/World/DuskTown/town_lamplighter_rescued.png
+  used battleMountain Assets/Art/World/DuskTown/battle_mountain.png
+  used battleTower Assets/Art/World/DuskTown/battle_tower.png
+PASS DuskTown -> Assets/Scripts/Adventure/M3TownGame.cs + Assets/Data/CombatConfig.json; external=14
+PASS ProgressionLoop -> Assets/Scripts/Adventure/M2AdventureGame.cs + Assets/Data/CombatConfig.json; external=5
+PASS CombatSlice -> Assets/Scripts/Adventure/CombatSliceGame.cs + Assets/Data/CombatConfig.json; external=5
+PASS Main -> Assets/Scripts/Training/TrainingGame.cs + Assets/Data/CombatConfig.json; external=5
+PASS Campaign autoReferenced=false; DnfPixel.Characters shared
+PASS town masks=2, hero=20, landmarks=9, layers=8 base,bridge_open,clock_stopped,clock_ringing,lamp_gate_on,lamps_all_on,inn_open,lamplighter_rescued
+PASS rooms=16 slots=12 skills=8 required=36 XP=76433
+  standard: 16 fights; survey XP rows=0
+  bridge: 14 fights; survey XP rows=4
+  clock: 14 fights; survey XP rows=4
+  C1-04 旧门守门人 双阶段守门人 hidden via wall hint: 两阶段资源循环与撞墙/破势选择
+  C2-04 铜轨中枢 铜轨督工 hidden via C2-03 hint: 判读护卫位置再定击杀顺序
+  C3-04 逆潮闸心 逆潮司闸 hidden via C3-04 hint: 保留一次关键破势并在退潮期回能
+  C4-04 晷心深庭 守晷人 hidden via C4-03 hint: 综合检验爆发节奏和资源与技能形态
+PASS trial gate + cues
+  REVIEW WorldInteractables.csv:2:description 赭红大屋顶下保存着已完成的训练、战斗与三层试炼入口。
+  REVIEW WorldInteractables.csv:4:description 复用 M2 的配方、材料、强化和装备实例规则；炉火营业状态直接画在地图上。
+  REVIEW WorldInteractables.csv:5:prompt 查看四槽、背包和预设
+  REVIEW WorldInteractables.csv:5:description 复用 M2 四槽、装备实例、双预设与背包，不扩展十二槽。
+  REVIEW WorldInteractables.csv:8:description 修通后会从哨塔侧路直接抵达守门人，入口绕过前两场普通遭遇。
+  REVIEW WorldRoutes.csv:2:description 当前山道普通试炼仍按 M2 等级与装备门槛进入。
+  REVIEW WorldRoutes.csv:3:description 断桥接通后可绕过前两场普通遭遇，直接进入同一场守门人首领战。
+[shell] symbol | definition | incoming (caller:line:kind) | shortest static path
+TownHud | Adventure/CampaignHud.cs:123 | OnGUI:66:call | OnGUI > TownHud
+StreetMap | Adventure/CampaignHud.cs:83 | TownHud:148:call | OnGUI > TownHud > StreetMap
+GearOverview | Adventure/CampaignHud.cs:430 | Workshop:229:call | OnGUI > TownHud > Workshop > GearOverview
+CraftGuide | Adventure/CampaignHud.cs:738 | TownHud:188:call | OnGUI > TownHud > CraftGuide
+Skills | Adventure/CampaignHud.cs:196 | TownHud:187:call | OnGUI > TownHud > Skills
+ShowJournal | Adventure/CampaignHud.cs:382 | TownHud:186:call | OnGUI > TownHud > ShowJournal
+SettingsHud | Adventure/SettingsHud.cs:158 | OnGUI:60:call | OnGUI > SettingsHud
+PauseHud | Adventure/SettingsHud.cs:109 | OnGUI:61:call | OnGUI > PauseHud
+PracticeHud | Adventure/CampaignHud.cs:332 | OnGUI:64:call | OnGUI > PracticeHud
+FightHud | Adventure/CampaignHud.cs:291 | OnGUI:66:call | OnGUI > FightHud
+ResultMenu | Adventure/CampaignHud.cs:279 | OnGUI:65:call | OnGUI > ResultMenu
+TrialFightHud | Adventure/TrialCueHud.cs:17 | FightHud:293:call | OnGUI > FightHud > TrialFightHud
+TrialFailureMenu | Adventure/TrialCueHud.cs:57 | ResultMenu:281:call | OnGUI > ResultMenu > TrialFailureMenu
+[features] symbol | definition | incoming (caller:line:kind) | shortest static path
+DrawGuide | Features/guide/GuideHud.cs:19 | - | NO PATH
+DrawStory | Features/story/StoryHud.cs:44 | - | NO PATH
+DrawResidents | Features/residents/ResidentStreet.cs:105 | - | NO PATH
+DrawCodex | Features/codex/CodexPage.cs:20 | - | NO PATH
+DrawBounty | Features/bounty/BountyHud.cs:35 | - | NO PATH
+DrawForge | Features/forge/ForgePage.cs:83 | - | NO PATH
+DrawRoster | Features/roster/RosterHud.cs:107 | - | NO PATH
+DrawSaves | Features/saves/SavesHud.cs:14 | - | NO PATH
+DrawWardrobe | Features/wardrobe/Wardrobe.cs:61 | - | NO PATH
+DrawSword | Features/sword/SwordPage.cs:49 | - | NO PATH
+DrawSummon | Features/summon/SummonHud.cs:23 | - | NO PATH
+DrawLobby | Features/lobby/LobbyPage.cs:150 | - | NO PATH
+[hooks] symbol | definition | incoming (caller:line:kind) | shortest static path
+TickAtlas | - | Update:88:call | MISSING
+RosterSavePath | Features/roster/RosterHud.cs:24 | Awake:45:call,DrawRoster:109:call,DrawSaves:16:call,InitWardrobe:17:call | Awake > RosterSavePath
+ReloadRoster | - | RosterDetails:200:call,RosterFormPanel:231:call,DrawSaves:70:call | MISSING
+InitWardrobe | Features/wardrobe/Wardrobe.cs:15 | Awake:57:call | Awake > InitWardrobe
+ChangeOutfit | Adventure/CampaignHud.cs:76 | TownHud:152:call | OnGUI > TownHud > ChangeOutfit
+ResidentClick | Features/residents/ResidentStreet.cs:63 | - | NO PATH
+ObserveBounty | Features/bounty/BountyHud.cs:18 | Awake:61:callback | Awake > ObserveBounty
+ObserveReport | Features/report/ReportHud.cs:13 | Awake:62:callback | Awake > ObserveReport
+TickReport | Features/report/ReportHud.cs:19 | Update:91:call | Update > TickReport
+TickSword | Features/sword/SwordPage.cs:36 | - | NO PATH
+TickSummon | Features/summon/SummonHud.cs:14 | - | NO PATH
+TickLobby | Features/lobby/LobbyPage.cs:47 | - | NO PATH
+LobbyFight | Features/lobby/LobbyPage.cs:42 | DrawLobby:154:argument | NO PATH
+CloseLobby | Features/lobby/LobbyPage.cs:16 | OnDestroy:138:call | OnDestroy > CloseLobby
+[overlays] symbol | definition | incoming (caller:line:kind) | shortest static path
+ShowBoss1 | Features/boss1/GateBellHud.cs:13 | - | NO PATH
+ShowBoss2 | Features/boss2/ForemanHud.cs:11 | - | NO PATH
+ShowBoss3 | Features/boss3/TideHud.cs:9 | - | NO PATH
+ShowBoss4 | Features/boss4/KeeperHud.cs:9 | - | NO PATH
+DrawReport | Features/report/ReportHud.cs:48 | - | NO PATH
+DrawFinaleStage | Features/finale/FinaleStage.cs:64 | DrawStage:123:call | Awake > DrawStage > DrawFinaleStage
+DrawFinaleHud | Features/finale/FinaleHud.cs:9 | - | NO PATH
+review findings=33 WorldInteractables:2:description; WorldInteractables:4:description; WorldInteractables:5:prompt; WorldInteractables:5:description; WorldInteractables:8:description; WorldRoutes:2:description; WorldRoutes:3:description; ShowBoss1:partial; DrawGuide:NO PATH; DrawStory:NO PATH; DrawResidents:NO PATH; DrawCodex:NO PATH; DrawBounty:NO PATH; DrawForge:NO PATH; DrawRoster:NO PATH; DrawSaves:NO PATH; DrawWardrobe:NO PATH; DrawSword:NO PATH; DrawSummon:NO PATH; DrawLobby:NO PATH; TickAtlas:MISSING; ReloadRoster:MISSING; ResidentClick:NO PATH; TickSword:NO PATH; TickSummon:NO PATH; TickLobby:NO PATH; LobbyFight:NO PATH; ShowBoss1:NO PATH; ShowBoss2:NO PATH; ShowBoss3:NO PATH; ShowBoss4:NO PATH; DrawReport:NO PATH; DrawFinaleHud:NO PATH
+Static audit only; no Unity compiler, executable or player data used.

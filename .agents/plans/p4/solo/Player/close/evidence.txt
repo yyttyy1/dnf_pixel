@@ -1,0 +1,112 @@
+J30 verified: 2235 entries; build copy matches Assets, Config and Tools.
+patch SHA256 8adb7c32d10d91da3f82a68af3cd17fd2aa01106b463c852d3bc5346859cea52
+original 3cae5de6d70dcf03ab311e5dd12a9b82a87559cd83a78f078bce631a5ba40424; patched a2c3e2f45c7644ee939dbc171666d5603c26924caafd055a9802e6f68da890f3
+
+trial-vt9f4c4k DLL SHA256 737ffbb2d4824d1727b40489ae094d87b27c9b36630b4a77d09ff040e19a861c
+fresh.log SHA256 542f2e85a9e1a551ca507360ab2cf0a93b64e346bbfe03086576391ae53d6571
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=default name=初行剑士 class=swordsman lv=1 exp=0 gold=0 rooms=0 objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=新档
+50: SOLO 46 SWITCH disk=current match id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=1 exp=0 gold=0 rooms=0 objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=已读取存档
+54: SOLO 52 ROUTE row=C1-01   出发 · 山道入口 · 山道前场
+298: SOLO 1318 TOWN wins=1 id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 objective=公告栏 · 交巡山记录 near=gate msg=经验 +60，暮铁矿石 ×6，灰纹木料 ×5，暮铃铜丝绳，轻履，升级 Lv.1 → Lv.2
+302: SOLO 1324 CHECK disk=current match id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 objective=公告栏 · 交巡山记录 near=gate msg=进度已保存
+312: SOLO 1342 EXIT_YES PASS saved id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 objective=公告栏 · 交巡山记录 near= msg=进度已保存
+reopen.log SHA256 f17c6a7f930ad0b585ac0a405ee48b80c6dc03d83ad7dde15e84650afefb23c6
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=bafe035269314e5e96069a8e471fdefc name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+
+trial-6xruzbwb DLL SHA256 03dc057e1ab062489d4c2195d096a3663d439b44db6050eff02150f330bfcdf8
+dispose.log SHA256 ad16db222469d0fee6ab6b9a3837938cf128ae02b5fd32af7e2836dcd7d5b543
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=default name=初行剑士 class=swordsman lv=1 exp=0 gold=0 rooms=0 objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=新档
+50: SOLO 46 SWITCH disk=current match id=6775f6596e874af393844b23c86a9381 name=独行实测 class=swordsman lv=1 exp=0 gold=0 rooms=0 objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=已读取存档
+54: SOLO 52 ROUTE row=C1-01   出发 · 山道入口 · 山道前场
+66: SOLO 834 FIGHT destroyed renderers=2 live dynamic pairs=1
+67: SOLO 835 FIGHT PASS dispose calls=3 sprites and textures released
+
+trial-abakcoyb DLL SHA256 1d6508dcc418dd1127758635d8752755b02248de6df40aa499fcbd3df0130c82
+readc3.log SHA256 74e0bad0e241b739ee93045583d97fe71c61d123ffca0856dcf2dc2fb632c167
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+chapter3.log SHA256 a0e04b194a2dde287bb42f5287298f00355f6a3356288d16eb85c86986235f56
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=C3-01   出发 · 潮尺滩
+209: SOLO 363 TOWN wins=1 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=21 exp=345 gold=0 rooms=9 objective=C3-01   交付 · 潮尺滩 near=gate msg=经验 +2580，裂谷潮盐，升级 Lv.20 → Lv.21
+213: SOLO 369 ROUTE row=C3-01   交付 · 潮尺滩
+219: SOLO 378 ROUTE row=C3-02   出发 · 回流堤
+463: SOLO 865 TOWN wins=2 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=24 exp=607 gold=0 rooms=10 objective=C3-02   交付 · 回流堤 near=gate msg=经验 +3010，裂谷潮盐，升级 Lv.22 → Lv.24
+467: SOLO 871 ROUTE row=C3-02   交付 · 回流堤
+473: SOLO 880 ROUTE row=C3-A   选路 · 东泄口
+479: SOLO 889 ROUTE row=C3-03   出发 · 潮眼
+876: SOLO 1575 TOWN wins=3 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=29 exp=391 gold=0 rooms=11 objective=C3-03   交付 · 潮眼 near=gate msg=经验 +4100，裂谷潮盐 ×4，图纸：截潮，升级 Lv.27 → Lv.29
+880: SOLO 1581 ROUTE row=C3-03   交付 · 潮眼
+886: SOLO 1590 ROUTE row=C3-04   出发 · 逆潮闸心
+1432: SOLO 2624 TOWN wins=4 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=34 exp=707 gold=0 rooms=12 objective=C3-04   交付 · 逆潮闸心 near=gate msg=经验 +5900，司闸水眼，图纸：影长罗盘，司闸炉印 ×1，升级 Lv.31 → Lv.34
+1436: SOLO 2630 ROUTE row=C3-04   交付 · 逆潮闸心
+1442: SOLO 2639 CHECK disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near=gate msg=进度已保存
+1452: SOLO 2657 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near= msg=进度已保存
+readc4.log SHA256 bc3dba3b62fb7b3a94bc6ad143677649d79efe5c8de01c44b06aa464076f15bf
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near=gate msg=已读取存档
+
+trial-fag6sw_d DLL SHA256 6e872514531fb517be2f24ea58a0ea8aab385325088a88ff715157d4589ad671
+chapter4.log SHA256 1ee3e0addc98f8e68b14bf4cb7671d13712eebbbcccf9fbb49418089e3e94655
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=35 exp=0 gold=0 rooms=12 objective=C4-01   出发 · 月晷外廊 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=C4-01   出发 · 月晷外廊
+216: SOLO 542 TOWN wins=1 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=36 exp=870 gold=0 rooms=13 objective=C4-01   交付 · 月晷外廊 near=gate msg=经验 +3100，月庭镜晶，升级 Lv.35 → Lv.36
+220: SOLO 548 ROUTE row=C4-01   交付 · 月晷外廊
+226: SOLO 557 ROUTE row=C4-02   出发 · 复写天井
+657: SOLO 1385 TOWN wins=2 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=39 exp=1126 gold=0 rooms=14 objective=C4-02   交付 · 复写天井 near=gate msg=经验 +3500，月庭镜晶 ×3，图纸：回流镜石，升级 Lv.38 → Lv.39
+661: SOLO 1391 ROUTE row=C4-02   交付 · 复写天井
+667: SOLO 1400 ROUTE row=C4-A   选路 · 晨星台
+673: SOLO 1409 ROUTE row=C4-03   出发 · 连镜回廊
+936: SOLO 2108 TOWN wins=3 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=45 exp=1820 gold=0 rooms=15 objective=C4-03   交付 · 连镜回廊 near=gate msg=经验 +4500，月庭镜晶 ×5，图纸：分光，图纸：守晷耳坠，升级 Lv.44 → Lv.45
+940: SOLO 2114 ROUTE row=C4-03   交付 · 连镜回廊
+946: SOLO 2123 ROUTE row=C4-04   出发 · 晷心深庭
+1799: SOLO 3989 TOWN wins=4 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=49 exp=1399 gold=0 rooms=16 objective=C4-04   交付 · 晷心深庭 near=gate msg=经验 +7080，守晷星针，守晷炉印 ×1，升级 Lv.46 → Lv.49
+1803: SOLO 3995 ROUTE row=C4-04   交付 · 晷心深庭
+1809: SOLO 4004 CHECK disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near=gate msg=进度已保存
+1819: SOLO 4022 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near= msg=进度已保存
+readfinal.log SHA256 1a936585e6d8a0ffcd49335ea18dcd5403ea5322f075fb29354c2a044d01fb1a
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near=gate msg=已读取存档
+
+trial-7wexe6zk DLL SHA256 7082f53d4dba996193d43ba6465eb3078c3bb61fe54bb1855a18ffccf97a64a9
+finale.log SHA256 957bb1c4737b3750d0a5a3e9288943e09dc29dc03bf5c93043eb4bb3668e0d44
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=终局试炼 · 抹平者 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=终局试炼 · 抹平者
+43: SOLO 972 PIER map=bell_quay arrival=320,224
+51: SOLO 1477 TRIAL cue=0:起拍 tick=0 marks=0 atk=None hp=100 mp=100 boss=100 x=530,500 dest=620,500 pulse=0 feedback=
+59: SOLO 1598 TRIAL cue=1:错拍 tick=1 marks=0 atk=BasicAttack hp=100 mp=100 boss=100 x=586,500 dest=620,500 pulse=0 feedback=本人留印
+66: SOLO 1688 TRIAL cue=2:倒流 tick=1 marks=0 atk=BasicAttack hp=100 mp=0 boss=100 x=586,500 dest=620,500 pulse=179 feedback=本人留印
+74: SOLO 1800 TRIAL cue=2:倒流 tick=227 marks=0 atk=Break hp=100 mp=8 boss=100 x=586,500 dest=620,500 pulse=133 feedback=精挡
+75: SOLO 1816 TRIAL cue=3:折线 tick=1 marks=0 atk=Break hp=100 mp=8 boss=80 x=586,500 dest=620,444 pulse=359 feedback=打断
+88: SOLO 1926 TRIAL cue=4:返照 tick=0 marks=0 atk=BasicAttack hp=100 mp=24 boss=80 x=710,448 dest=755,556 pulse=360 feedback=本人留印
+101: SOLO 2042 TRIAL cue=5:留痕 tick=0 marks=0 atk=BasicAttack hp=100 mp=40 boss=80 x=661,552 dest=620,500 pulse=360 feedback=本人留印
+133: SOLO 2298 TRIAL victory bossHp=0 elapsed=1682
+136: SOLO 2301 HOME disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=已通关 · 再战 · 抹平者 near=gate msg=已回到暮铃镇南门。
+137: SOLO 2301 HOME homecoming=SouthGate 首胜纪念已保存。以后可从暮铃镇志卷末回到这里。
+143: SOLO 2310 CHECK disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=已通关 · 再战 · 抹平者 near=gate msg=进度已保存
+153: SOLO 2328 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=已通关 · 再战 · 抹平者 near= msg=进度已保存
+ended.log SHA256 3ffc8eec4cd25f719d1aca3dd8377af1c4e3d0dc367f10b2da2487cf31b662cd
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=已通关 · 再战 · 抹平者 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=已通关 · 再战 · 抹平者 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=50 exp=0 gold=0 rooms=16 objective=已通关 · 再战 · 抹平者 near=gate msg=已读取存档
+
+Restart checks:
+trial-vt9f4c4k/fresh -> trial-vt9f4c4k/reopen 5 files byte-identical, Lv2, rooms=1, SHA256 Characters/bafe035269314e5e96069a8e471fdefc/save.json d4451a848f082ac687d9e388986310f43dd16abeccaa86314b2043f8fd18516b
+driver-z13pnfa8/readc3 -> trial-abakcoyb/readc3 5 files byte-identical, Lv20, rooms=8, SHA256 Characters/ad6585cde86c42068a6fbd720021a99c/save.json 4defce67845eaba9b463104a154fc494b7674a85c2ec4c70552cf3db4ec16b68
+trial-abakcoyb/chapter3 -> trial-abakcoyb/readc4 5 files byte-identical, Lv35, rooms=12, SHA256 Characters/ad6585cde86c42068a6fbd720021a99c/save.json 3f09cc921d5426064a9db61146f7285fa1644fed79122e683ff8d075484d1c39
+trial-fag6sw_d/chapter4 -> trial-fag6sw_d/readfinal 5 files byte-identical, Lv50, rooms=16, SHA256 Characters/ad6585cde86c42068a6fbd720021a99c/save.json ad9ccc73fd62b5302b585c171d78f1efe302aa166d56e7977c544c0fc1d45067
+trial-7wexe6zk/finale -> trial-7wexe6zk/ended 5 files byte-identical, Lv50, rooms=16, SHA256 Characters/ad6585cde86c42068a6fbd720021a99c/save.json 0c6c750c403537b4242438f7a0f21894b80423353ca689618bd397ba78808909
+Loaded Lv50 before/after payload differs only by adding ending:ENDGAME_TRIAL.
+
+Earlier attempts excluded from success results:
+trial-abakcoyb/chapter4.log:5199 SOLO FAIL FIGHT System.InvalidOperationException: timeout FIGHT id=ad6585cde86c42068a6fbd720021a99c name=独行实测 
+trial-fabi8eq2/finale.log:39 SOLO FAIL SOUTH System.InvalidOperationException: south route 727,603.644999999994
+trial-hhxm6qti/finale.log:143 SOLO FAIL TRIAL System.InvalidOperationException: trial failed Defeated id=ad6585cde86c42068a6fbd720021a99c na

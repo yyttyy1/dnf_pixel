@@ -1,0 +1,496 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -231,7 +231,14 @@
+                 int y = 290 + i*72;
+                 int slot = Array.IndexOf(equipped,skill.id);
+                 Label(80,y,230,$"Lv.{level}    {skill.name}");
+-                string rule = skill.id == "swordsman_parry" ? "    完美格挡后使用" : "";
++                string rule = skill.id switch {
++                    "swordsman_parry" => "    完美格挡后使用",
++                    "summoner_drive" => "    火狐扫近身群敌",
++                    "summoner_recall" => "    召回伙伴，强化下一令",
++                    "summoner_feather" => "    铃鸮锁前方最远敌脚下",
++                    "summoner_shelter" => "    矿甲犰减伤一半，持续3秒",
++                    _ => ""
++                };
+                 Label(332,y,600,$"蓝量 {skill.mp:0}    基础冷却 {skill.cooldown:0.#} 秒{rule}",small);
+                 if (!build.HasUnlockedSkill(skill.id)) Label(1020,y,166,"未学会",small);
+                 else if (slot >= 0) Label(1000,y,200,"已装配 · " + Key(Campaign.Slots[slot]),small);
+--- a/Assets/Campaign/Runtime/Adventure/SummonArt.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonArt.cs
+@@ -147,9 +147,18 @@
+                 else if (attack > 0) frame = Frame(extra, 16 + (32-attack)/4, ppu: 64f/3);
+                 else frame = Frame("familiar/" + name, s.Age/15%8, ppu: 64f/3);
+                 float x = b.X + b.Facing * (offset[i] + (attack > 32 ? attack - 32 : 0));
++                float petY = b.Y + lane[i];
++                if (s.Recall > 0) x = b.X + b.Facing * (i == 0 ? 47 : -43);
++                if (i == 2 && s.Shelter > 0) x = b.X + b.Facing * 78;
++                if (i == 1 && s.Feather > 0)
++                {
++                    float t = 1f - s.Feather / (float)SummonPact.FeatherDelay;
++                    x = Mathf.Lerp(x, s.FeatherX, t);
++                    petY = Mathf.Lerp(petY, s.FeatherY - 27, t) - 48 * Mathf.Sin(Mathf.PI * t);
++                }
+                 // Reflect the formation instead of stacking followers on the owner at the room edge.
+                 if (x < 32 || x > BattleSimulation.Width - 32) x = 2 * b.X - x;
+-                Place(i, frame, x, b.Y + lane[i], z + (i == 2 ? 2 : -2), left);
++                Place(i, frame, x, petY, z + (i == 2 ? 2 : -2), left);
+             }
+             lastAge = s.Age; previousX = b.X; previousY = b.Y;
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SummonBar.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonBar.cs
+@@ -7,7 +7,7 @@
+     {
+         void SummonBar(SummonPact s)
+         {
+-            Panel(22,634,1236,79);
++            Panel(22,624,1236,89);
+             string Status(int slot, int cd, string order, string cost)
+             {
+                 int life = s.Life(slot);
+@@ -15,18 +15,40 @@
+                 if (life <= SummonPact.Renewal) return $"剩 {life/120f:0.0}秒 · 长按续约";
+                 return $"{life/120f:0.0}秒 · " + (cd > 0 ? $"冷却 {cd/120f:0.0}" : order);
+             }
+-            Label(42,637,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,"追令 20蓝","32蓝"),small,33);
+-            Label(436,637,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,"截令 25蓝","并截令 25蓝"),small,33);
+-            Label(838,637,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞","22蓝"),small,33);
++            Label(42,626,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,"追令 20蓝","32蓝"),small,28);
++            Label(436,626,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,"截令 25蓝","并截令 25蓝"),small,28);
++            Label(838,626,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞","22蓝"),small,28);
++            for (int i = 0; i < Campaign.Slots.Length; ++i)
++            {
++                var id = game.Battle.SummonSlot(i);
++                int k = SummonPact.ChoiceSlot(id);
++                string text = "空槽";
++                if (k >= 0)
++                {
++                    float cd = game.Battle.GetSkillCooldownMs(id) / 1000;
++                    int active = k == 1 ? s.Recall : k == 2 ? s.Feather : k == 3 ? s.Shelter : 0;
++                    string hint = game.Battle.GetSkillAvailability(id) switch {
++                        SkillAvailability.NeedsPartner => k == 0 ? "需火狐" : k == 2 ? "需铃鸮" : k == 3 ? "需矿甲犰" : "需伙伴",
++                        SkillAvailability.NeedsTarget => "面向目标",
++                        SkillAvailability.LowMp => "蓝量不足",
++                        SkillAvailability.Busy => "稍候",
++                        _ => ""
++                    };
++                    text = SummonPact.ChoiceName(k) + "  " + (cd > 0 ?
++                        (active > 0 ? $"生效 {active/120f:0.0}  " : "") + $"冷却 {cd:0.0}秒" :
++                        $"{SummonPact.ChoiceCost(k)}蓝  {hint}");
++                }
++                Label(42 + 398*i,654,394,Key(Campaign.Slots[i])+" "+text,small,28);
++            }
+             string ward = s.Ward > 0 ? "护阵中" : s.WardCooldown > 0 ? $"护阵 {s.WardCooldown/120f:0.0}秒" : "护阵";
+             if (game.ClockFight && game.First.BellAvailable)
+                 foreach (var e in game.Battle.Enemies)
+                     if (e.IsAlive && e.Definition.kind == "boss" && e.CurrentAttack != null && (e.IsAttacking || e.IsWarning))
+                         ward = "敲钟优先";
+             string attack = s.Bond == 100 && s.Active > 0 ? "点按手击 · 长按 0.3秒合击" : "手击回蓝";
+-            Label(42,672,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,36);
+-            Label(540,672,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,36);
+-            Label(850,672,392,s.Hint ?? (Key(Pause)+" 暂停"),small,36);
++            Label(42,682,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,28);
++            Label(540,682,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,28);
++            Label(850,682,392,s.Hint ?? (Key(Pause)+" 暂停"),small,28);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -137,12 +137,14 @@
+             // 只接受整备时锁定的有序快照；跳过空槽，不留外部数组引用。
+             if (equippedSkillIds != null && equippedSkillIds.Length > 3)
+                 throw new ArgumentException("At most three extra slots", nameof(equippedSkillIds));
+-            foreach (var id in equippedSkillIds ?? Array.Empty<string>())
+-            {
++            for (int i = 0; i < (equippedSkillIds?.Length ?? 0); i++)
++            {
++                string id = equippedSkillIds[i];
+                 if (string.IsNullOrEmpty(id)) continue;
+                 if (GetSkillAvailability(id) != SkillAvailability.NotEquipped)
+                     throw new ArgumentException($"Unknown, locked or duplicate skill: {id}", nameof(equippedSkillIds));
+-                equipped.Add(new EquippedSkill(config, id));
++                if (SummonPact.ChoiceSlot(id) >= 0) summonSlots[i] = id;
++                else equipped.Add(new EquippedSkill(config, id));
+             }
+             timelines = AllTimelines();
+             ResetRun();
+@@ -162,8 +164,10 @@
+ 
+         public SkillAvailability GetSkillAvailability(string id)
+         {
++            int choice = SummonPact.ChoiceSlot(id);
++            if (choice >= 0) return SummonAvailability(choice);
+             if (BufferDuration(id) == 0) return SkillAvailability.Unknown;
+-            if (!build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
++            if (build.HasUnlockedSkill("summoner_basic") || !build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
+             foreach (var slot in equipped)
+                 if (slot.Definition.id == id) return Availability(slot);
+             return SkillAvailability.NotEquipped;
+@@ -171,6 +175,8 @@
+ 
+         public float GetSkillCooldownMs(string id)
+         {
++            int choice = SummonPact.ChoiceSlot(id);
++            if (choice >= 0) return Summon == null ? 0 : Summon.ChoiceTimers[choice] * TickMs;
+             foreach (var slot in equipped)
+                 if (slot.Definition.id == id) return slot.Timeline.CooldownMs;
+             return 0;
+@@ -808,6 +814,8 @@
+                 (1f + Math.Max(-50, build.damageTakenPercent) / 100f) *
+                 (1f - Math.Clamp(build.damageReductionPercent, 0, 90) / 100f));
+             if (Summon != null && Summon.IsActive(2)) taken = Math.Max(1, taken - 8);
++            if (Summon != null && Summon.Shelter > 0) taken = Math.Max(1, taken * .5f);
++            Summon?.CancelFeather();
+             Hp = Math.Max(0, Hp - taken);
+             hurtMs = 360;
+             if (Crossing > 0) FinishCrossing();
+--- a/Assets/Campaign/Runtime/Combat/CombatActor.cs
++++ b/Assets/Campaign/Runtime/Combat/CombatActor.cs
+@@ -3,7 +3,7 @@
+ namespace DnfPixel.Combat
+ {
+     public enum CombatAction { None, BasicAttack, Chase, Break, Guard, EquippedSkill, Traverse }
+-    public enum SkillAvailability { Unknown, Locked, NotEquipped, Inactive, Busy, Cooldown, LowMp, NeedsPerfectBlock, Ready }
++    public enum SkillAvailability { Unknown, Locked, NotEquipped, Inactive, Busy, Cooldown, LowMp, NeedsPerfectBlock, Ready, NeedsPartner, NeedsTarget }
+     public enum BattlePhase { Fighting, RoomCleared, Completed, Defeated }
+     public enum EnemyState { Approaching, Warning, Attacking, Recovering, Staggered, Dead }
+ 
+--- a/Assets/Campaign/Runtime/Combat/SummonBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/SummonBattle.cs
+@@ -7,6 +7,8 @@
+         public SummonPact Summon { get; private set; }
+         public event Action<SummonEvent> SummonSignal;
+         Func<long, Func<SummonEvent, bool, SummonBonus>> summonGear;
++        readonly string[] summonSlots = new string[3];
++        public string SummonSlot(int slot) => summonSlots[slot];
+         static readonly string[] familiarKeys = { "ember", "mist", "stone" };
+         static readonly int[] pactCosts = { 32, 28, 22 };
+ 
+@@ -33,6 +35,7 @@
+                 WardCooldown = old.WardCooldown, BlinkCooldown = old.BlinkCooldown,
+                 FoxCooldown = old.FoxCooldown, OwlCooldown = old.OwlCooldown, StoneCooldown = old.StoneCooldown
+             };
++            old.ChoiceTimers.CopyTo(Summon.ChoiceTimers, 0);
+         }
+ 
+         int ReportSummon(string kind, string outcome, float amount, long command, int slot = -1, bool hit = false)
+@@ -61,6 +64,12 @@
+         {
+             var s = Summon;
+             s.AgeOneTick();
++            if (s.Feather > 0 && --s.Feather == 0)
++            {
++                Sweep(2, s.FeatherX, s.FeatherY, s.FeatherCommand);
++                s.CancelFeather();
++                if (EnemiesRemaining() == 0) return default;
++            }
+             if (hurtMs > 0) { s.CancelHolds(); return new CombatCommand(c.Horizontal, c.Depth); }
+             if (s.Blink > 0)
+             {
+@@ -93,8 +102,101 @@
+                     if (s.Read(i + 1, down, c.Held, s.IsActive(i) && s.Life(i) <= SummonPact.Renewal,
+                         out bool renew)) DirectPet(i, renew);
+                 }
++                if (EnemiesRemaining() > 0) IssueChoice(c);
+             }
+             return new CombatCommand(c.Horizontal, c.Depth, jump: c.Jump, updraft: c.Updraft);
++        }
++
++        CombatEnemy FeatherTarget()
++        {
++            CombatEnemy farthest = null;
++            float distance = -1;
++            foreach (var enemy in enemies)
++            {
++                float dx = (enemy.X - X) * Facing;
++                if (!enemy.IsAlive || dx < 0 || dx > 700 || dx <= distance ||
++                    Math.Abs(enemy.Y - Y) > 88 || MineBlocked(enemy, preview: true)) continue;
++                distance = dx;
++                farthest = enemy;
++            }
++            return farthest;
++        }
++
++        SkillAvailability SummonAvailability(int choice)
++        {
++            string id = SummonPact.ChoiceId(choice);
++            if (!build.HasUnlockedSkill("summoner_basic") || !build.HasUnlockedSkill(id)) return SkillAvailability.Locked;
++            if (Array.IndexOf(summonSlots, id) < 0) return SkillAvailability.NotEquipped;
++            var s = Summon;
++            if (s == null || !RoomActive || Hp <= 0) return SkillAvailability.Inactive;
++            if (hurtMs > 0 || IsJumping || s.Blink > 0) return SkillAvailability.Busy;
++            if (s.ChoiceTimers[choice] > 0) return SkillAvailability.Cooldown;
++            int pet = SummonPact.ChoicePet(choice);
++            if (pet < 0 ? s.Active == 0 : !s.IsActive(pet)) return SkillAvailability.NeedsPartner;
++            if (Mp < SummonPact.ChoiceCost(choice)) return SkillAvailability.LowMp;
++            if (choice == 2 && FeatherTarget() == null) return SkillAvailability.NeedsTarget;
++            return SkillAvailability.Ready;
++        }
++
++        // Resolve at most one learned command per edge, in the immutable F/G/H order.
++        void IssueChoice(CombatCommand command)
++        {
++            var s = Summon;
++            foreach (string id in summonSlots)
++            {
++                if (id == null || !command.Requests(id)) continue;
++                int choice = SummonPact.ChoiceSlot(id);
++                var status = SummonAvailability(choice);
++                if (status != SkillAvailability.Ready)
++                {
++                    if (status == SkillAvailability.NeedsPartner) s.Notice("请先召唤对应伙伴");
++                    if (status == SkillAvailability.NeedsTarget) s.Notice("面向目标后再发落羽");
++                    if (status == SkillAvailability.LowMp) s.Notice("蓝量不足，手击命中可回蓝");
++                    if (status == SkillAvailability.Cooldown) s.Notice("指令冷却中");
++                    continue;
++                }
++                int pet = SummonPact.ChoicePet(choice);
++                s.ChoiceTimers[choice] = Math.Max(1, (int)Math.Round(SummonPact.ChoiceRest(choice) * build.cooldownScale));
++                s.Cast = 60;
++                if (pet >= 0) s.Attack[pet] = 62;
++                if (choice == 2)
++                {
++                    var mark = FeatherTarget();
++                    s.FeatherX = mark.X;
++                    s.FeatherY = mark.Y;
++                    s.Feather = SummonPact.FeatherDelay;
++                    s.FeatherCommand = s.Sequence + 1;
++                }
++                else if (choice == 1)
++                {
++                    s.CancelFeather();
++                    Array.Clear(s.Attack, 0, s.Attack.Length);
++                    s.Recall = SummonPact.RecallTime;
++                }
++                else if (choice == 3) s.Shelter = SummonPact.ShelterTime;
++                Order(id.Substring("summoner_".Length), "cast", SummonPact.ChoiceCost(choice), pet);
++                if (choice == 0) Sweep(choice, X, Y, s.Sequence);
++                else s.Notice(choice == 1 ? "回哨 · 下一次指令增伤" : choice == 2 ? "落羽 · 已锁定" : "镇场 · 受到伤害减半");
++                return;
++            }
++        }
++
++        // One attack receipt for the group. Individual deaths stay with ApplySummonHit.
++        void Sweep(int choice, float x, float y, long sequence)
++        {
++            int pet = SummonPact.ChoicePet(choice);
++            if (!Summon.IsActive(pet)) return;
++            string kind = "summon.hit." + familiarKeys[pet];
++            float damage = 0, power = SummonPact.ChoicePower(choice) * Math.Max(0, AttackScale);
++            foreach (var enemy in enemies)
++            {
++                if (!enemy.IsAlive || Math.Abs(enemy.X - x) > (choice == 0 ? 230 : 110) ||
++                    Math.Abs(enemy.Y - y) > (choice == 0 ? 64 : 56)) continue;
++                damage += ApplySummonHit(enemy, power, kind);
++            }
++            if (damage <= 0) { Summon.Notice("未命中 · 留意敌人脚下"); return; }
++            ReportSummon(kind, choice == 0 ? "drive" : "feather", damage, sequence, pet, true);
++            Emit(CombatEventType.Hit, "pet." + familiarKeys[pet] + "." + Summon.Instance[pet], null, damage, x, y, kind);
+         }
+ 
+         bool StartBlink(CombatCommand c)
+@@ -162,7 +264,9 @@
+             int bonus = Order(familiarKeys[i], outcome, cost, i);
+             if (renew || !intercept && summon) { s.Notice(renew ? "续约成功" : "契约成立，再按一次发令"); return; }
+             // The interruption is the owner's command; companion hits cannot operate a mechanism.
+-            PetStrike(i, outcome, intercept ? 23 * (1 + bonus / 100f) : pursuit ? 27 : 13, intercept);
++            float power = intercept ? 23 * (1 + bonus / 100f) : pursuit ? 27 : 13;
++            if (s.Recall > 0) power *= 1.5f;
++            if (PetStrike(i, outcome, power, intercept) > 0) s.Recall = 0;
+         }
+ 
+         void HandStrike()
+--- a/Assets/Campaign/Runtime/Combat/SummonPact.cs
++++ b/Assets/Campaign/Runtime/Combat/SummonPact.cs
+@@ -33,6 +33,41 @@
+         public const int Duration = 13 * 120, Renewal = 3 * 120, Confirm = 36;
+         public const int WardTime = 108, PerfectTime = 18, WardRest = 600;
+         public const int BlinkTime = 26, BlinkRest = 384, FoxRest = 480, OwlRest = 960;
++        public const int RecallTime = 360, ShelterTime = 360, FeatherDelay = 36;
++
++        // Stable order in the skill book, independent of the three physical slots.
++        static readonly (string id, string name, int level, int cost, int rest, int power, int pet)[] choices = {
++            ("summoner_drive",   "齐驱", 14, 32,  720, 42,  0),
++            ("summoner_recall",  "回哨", 22, 12,  600,  0, -1),
++            ("summoner_feather", "落羽", 32, 46, 1200, 66,  1),
++            ("summoner_shelter", "镇场", 44, 40, 1680,  0,  2)
++        };
++        public static int ChoiceSlot(string id)
++        {
++            for (int i = 0; i < choices.Length; ++i) if (choices[i].id == id) return i;
++            return -1;
++        }
++        public static int ChoiceCount => choices.Length;
++        public static string ChoiceId(int i) => choices[i].id;
++        public static string ChoiceName(int i) => choices[i].name;
++        public static int ChoiceLevel(int i) => choices[i].level;
++        public static int ChoiceCost(int i) => choices[i].cost;
++        public static int ChoiceRest(int i) => choices[i].rest;
++        public static int ChoicePower(int i) => choices[i].power;
++        public static int ChoicePet(int i) => choices[i].pet;
++
++        internal readonly int[] ChoiceTimers = new int[choices.Length];
++        public int Recall { get; internal set; }
++        public int Shelter { get; internal set; }
++        public int Feather { get; internal set; }
++        public float FeatherX { get; internal set; }
++        public float FeatherY { get; internal set; }
++        internal long FeatherCommand;
++
++        public int HoldTicks(SummonHold key) => key switch {
++            SummonHold.Attack => holdAge[0], SummonHold.Fox => holdAge[1],
++            SummonHold.Owl => holdAge[2], SummonHold.Stone => holdAge[3], _ => 0
++        };
+         static long nextRun;
+         public long RunId { get; } = Interlocked.Increment(ref nextRun);
+         internal readonly Func<SummonEvent, bool, SummonBonus> Gear;
+@@ -84,9 +119,18 @@
+ 
+         internal void CancelHolds() => Array.Clear(holdAge, 0, holdAge.Length);
+ 
++        internal void CancelFeather()
++        {
++            Feather = 0;
++            FeatherCommand = 0;
++            FeatherX = FeatherY = 0;
++        }
++
+         internal void Dismiss()
+         {
+             CancelHolds();
++            CancelFeather();
++            Recall = Shelter = 0;
+             Array.Clear(Remaining, 0, Remaining.Length);
+             Array.Clear(Attack, 0, Attack.Length);
+             Bond = Burst = Ward = Blink = Hand = Cast = HintTime = 0;
+@@ -96,6 +140,9 @@
+         internal void AgeOneTick()
+         {
+             Age++;
++            for (int i = 0; i < ChoiceTimers.Length; i++) if (ChoiceTimers[i] > 0) ChoiceTimers[i]--;
++            if (Recall > 0) Recall--;
++            if (Shelter > 0) Shelter--;
+             if (HintTime > 0 && --HintTime == 0) Hint = null;
+             if (Hand > 0) Hand--;
+             if (Cast > 0) Cast--;
+@@ -115,6 +162,9 @@
+                     // Never turn the release of a lapsed renewal into a new purchase.
+                     holdAge[i + 1] = 0;
+                     Attack[i] = 0;
++                    if (i == 1) CancelFeather();
++                    if (i == 2) Shelter = 0;
++                    if (Active == 0) Recall = 0;
+                 }
+             }
+         }
+--- a/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
++++ b/Assets/Campaign/Runtime/Progression/SkillLoadout.cs
+@@ -12,11 +12,11 @@
+             InputActionId.SkillSlotF, InputActionId.SkillSlotG, InputActionId.SkillSlotH
+         };
+         // SkillPlan.csv: first three prefer the matching slot; the fourth never displaces one.
+-        private static readonly string[] Choices = {
+-            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm",
+-            "summoner_drive", "summoner_recall", "summoner_feather", "summoner_shelter"
++        private static readonly string[] SwordChoices = {
++            "swordsman_whirlwind", "swordsman_parry", "swordsman_skyfall", "swordsman_edge_storm"
+         };
+-        internal static bool IsChoice(string id) => Array.IndexOf(Choices, id) >= 0;
++        static int ChoiceIndex(string id) => Math.Max(Array.IndexOf(SwordChoices, id), SummonPact.ChoiceSlot(id));
++        internal static bool IsChoice(string id) => ChoiceIndex(id) >= 0;
+         internal static readonly SkillLoadout Empty = new SkillLoadout(new string[Slots.Length]);
+         private readonly string[] ids;
+         private SkillLoadout(string[] ids) { this.ids = ids; }
+@@ -32,7 +32,7 @@
+ 
+         public InputActionId PreferredEmptySlot(string id, CombatBuild build)
+         {
+-            int index = Array.IndexOf(Choices, id) % 4;
++            int index = ChoiceIndex(id);
+             return index >= 0 && index < Slots.Length && ids[index] == null &&
+                 Array.IndexOf(ids, id) < 0 && build != null && build.HasUnlockedSkill(id)
+                 ? Slots[index] : InputActionId.None;
+@@ -49,7 +49,7 @@
+             if (expected == next) return "装配未变化";
+             if (next != null)
+             {
+-                if (Array.IndexOf(Choices, next) < 0) return "该技能不能装配";
++                if (!IsChoice(next)) return "该技能不能装配";
+                 if (!build.HasUnlockedSkill(next)) return "尚未学会该技能";
+                 if (Array.IndexOf(ids, next) >= 0) return "该技能已装在其他槽位";
+             }
+@@ -84,7 +84,7 @@
+             {
+                 if (!InputActionCatalog.TryGet(row.Key, out var action)) throw new ArgumentException("Unknown action");
+                 int index = Array.IndexOf(Slots, action.Id);
+-                if (index < 0 || !(row.Value is string id) || Array.IndexOf(Choices, id) < 0 ||
++                if (index < 0 || !(row.Value is string id) || !IsChoice(id) ||
+                     Array.IndexOf(ids, id) >= 0) throw new ArgumentException("Invalid skill binding: " + row.Key);
+                 ids[index] = id;
+             }
+--- a/Assets/Campaign/Runtime/Progression/SummonGear.cs
++++ b/Assets/Campaign/Runtime/Progression/SummonGear.cs
+@@ -5,7 +5,7 @@
+ namespace DnfPixel.Progression
+ {
+     // J21 emits accepted commands in strictly increasing order. Basic, pursuit and rally hits
+-    // resolve within that command; only the ward can resolve after a different button press.
++    // resolve within that command; ward and feather can resolve after a different button press.
+     public sealed class SummonGear
+     {
+         readonly long run;
+@@ -55,7 +55,13 @@
+                     case "summon.command.wind":
+                     case "summon.command.blink":
+                     case "summon.command.jump":
++                    case "summon.command.recall":
+                         if (e.Outcome != "cast" || e.PetInstanceId != 0) return default;
++                        break;
++                    case "summon.command.drive":
++                    case "summon.command.feather":
++                    case "summon.command.shelter":
++                        if (e.Outcome != "cast" || e.PetInstanceId <= 0) return default;
+                         break;
+                     case "summon.command.ember":
+                         if (e.PetInstanceId <= 0 || (e.Outcome != "summon" && e.Outcome != "renew" && e.Outcome != "pursuit")) return default;
+--- a/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
++++ b/Assets/Campaign/Runtime/Progression/SummonGrowth.cs
+@@ -24,11 +24,12 @@
+             Action("wind", "风跃", 0, 1680), Action("blink", "瞬移", 0, 384), Action("jump", "跳跃", 0, 0)
+         };
+ 
+-        // These unlocks are reserved until the four combat implementations and F/G/H bindings ship.
+-        public static string PlannedChoice(int level) => level switch {
+-            14 => "summoner_drive", 22 => "summoner_recall", 32 => "summoner_feather",
+-            44 => "summoner_shelter", _ => null
+-        };
++        public static string PlannedChoice(int level)
++        {
++            for (int i = 0; i < SummonPact.ChoiceCount; ++i)
++                if (SummonPact.ChoiceLevel(i) == level) return SummonPact.ChoiceId(i);
++            return null;
++        }
+ 
+         static string Map(string id) => CharacterClassCatalog.ForClass(Class, id);
+ 
+@@ -56,6 +57,8 @@
+                 if (!token.StartsWith("skill.", StringComparison.Ordinal)) unlocks.Add(token);
+             if (src.level == 1)
+                 foreach (var skill in actions) unlocks.Add("skill." + skill.id);
++            string choice = PlannedChoice(src.level);
++            if (choice != null) unlocks.Add("skill." + choice);
+             return new CharacterLevelData { id = src.id, level = src.level, expToNext = src.expToNext,
+                 baseHp = src.baseHp, baseMp = src.baseMp, baseAttack = src.baseAttack,
+                 unlocks = unlocks.ToArray() };
+@@ -75,6 +78,9 @@
+             // Sword timelines remain available to the shared simulation constructor, never to the loadout.
+             var skills = new List<SkillDefinition>(source.skills);
+             skills.AddRange(actions);
++            for (int i = 0; i < SummonPact.ChoiceCount; ++i)
++                skills.Add(Action(SummonPact.ChoiceId(i).Substring("summoner_".Length),
++                    SummonPact.ChoiceName(i), SummonPact.ChoiceCost(i), SummonPact.ChoiceRest(i)));
+             return new CombatConfig {
+                 animations = source.animations, skills = skills.ToArray(), enemies = source.enemies,
+                 enemyAttacks = source.enemyAttacks, equipmentSlots = source.equipmentSlots,

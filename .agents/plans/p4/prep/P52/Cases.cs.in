@@ -1,0 +1,161 @@
+        bool Mod(string n) => n?.StartsWith("townMod:")==true;
+        string[] Calls(Action paint)
+        {
+            GUI.draws.Clear(); paint();
+            return GUI.draws.Where(d=>!Mod(d.name)).Select(d=>$"{d.name}/{d.rect.x}/{d.rect.y}/{d.rect.width}/{d.rect.height}/{d.uv.x}/{d.uv.y}/{d.uv.width}/{d.uv.height}").ToArray();
+        }
+        void Compare(Action paint, float left, float top, float scale, bool lamps)
+        {
+            var s=canvas.Scenery;
+            var p=s.Active;
+            Must(p!=null && s.Select(null,out _),"disable");
+            var vanilla=Calls(paint);
+            Must(!GUI.draws.Any(d=>Mod(d.name)) && s.Select(p,out _),"enable");
+            Must(vanilla.SequenceEqual(Calls(paint)),"all original draw calls retained");
+            var mods=GUI.draws.Where(d=>Mod(d.name)).ToList();
+            int expected=0;
+            foreach(string line in File.ReadLines("tiles.txt"))
+            {
+                var fields=line.Split(' ');
+                if(fields[0]=="festival" && !lamps) continue;
+                float x=left+int.Parse(fields[1])*scale, y=top+int.Parse(fields[2])*scale;
+                if(x>=1280 || y>=720 || x+64*scale<=0 || y+32*scale<=0) continue;
+                Must(mods.Any(d=>d.name==fields[3] && d.rect.Equals(new Rect(x,y,64*scale,32*scale))),"pixel identity/placement "+line);
+                ++expected;
+            }
+            Must(mods.Count==expected && GUI.draws.First().name=="town_base" &&
+                GUI.draws.Skip(1).Take(expected).All(d=>Mod(d.name)),"between base and protected layers");
+        }
+        void SceneryPanel()
+        {
+            world.Shortcut(5); SyncPanel(); OpenTownMods();
+            Must(atlas==AtlasPage.TownMods && canvas.Scenery.Active==null,"street map entry");
+            Calls(DrawAtlas);
+            Must(GUI.draws.Count(d=>Mod(d.name))==3 && canvas.Scenery.Active==null,"preview only");
+            SetAtlas(AtlasPage.Closed);
+            Must(Texture2D.Live==0 && canvas.Scenery.Active==null,"preview cancelled");
+            world.Shortcut(5); SyncPanel(); OpenTownMods();
+            click="启用这套"; DrawAtlas(); click=null;
+            Must(canvas.Scenery.Active?.Id=="jade-koi","confirmed");
+            SetAtlas(AtlasPage.Closed);
+            LanternHost();
+            Must(canvas.Scenery.Active?.Id=="jade-koi","restored");
+        }
+        void CheckScenery()
+        {
+            ChapterLayers();
+            foreach(string job in new[]{"swordsman","summoner"})
+            foreach(string road in new[]{"unselected","bridge","clock"})
+            {
+                path=Path.Combine(Directory.CreateDirectory(job+road).FullName,"save.json");
+                new Campaign(config,path,job); LanternHost(); Qualify(false);
+                if (road!="unselected")
+                {
+                    Must(game.Service.TryCommitAtomic(p=>{p.materials.Add(new MaterialStack{itemId=WorldService.KeyMaterial,quantity=1});return null;},out _),"cord");
+                    Must(new WorldService(game.Service).Repair(road,"one").Ok,"road");
+                }
+                LanternHost();
+                var before=File.ReadAllBytes(path);
+                SceneryPanel();
+                Must(P.classId==job && world.Visual.BridgeOpen==(road=="bridge") && world.Visual.ClockRinging==(road=="clock"),"road projection");
+                foreach(var site in TownWalkV02.Sites)
+                {
+                    Walk(site.x,site.y);
+                    Must(world.Near==site.id && game.SitePrompt(site.id).Length>0,"prompt "+site.id);
+                    var f=world.Nav.Lens;
+                    Compare(()=>canvas.Draw(world),-2*f.X,-2*f.Y,2,false);
+                    Key(InputKey.Z); Must(game.ActiveSite==site.id,"open "+site.id);
+                    world.Close(); world.Sync(); Key();
+                }
+                Walk(846,602); Must(world.Near=="south_ring","ring");
+                Key(InputKey.Z); Key(InputKey.Z); Key(); Must(world.AtQuay,"quay");
+                for(int gate=0;gate<5;gate++)
+                {
+                    var q=world.Quay; q.PointTo(gate);
+                    foreach(var pt in q.Route().ToArray()) q.Move(pt%640-q.X,pt/640-q.Y);
+                    Must(world.Near==QuayMap.Ids[gate],"gate "+gate);
+                    Calls(()=>canvas.Draw(world));
+                    Must(!GUI.draws.Any(d=>Mod(d.name)),"no quay texture");
+                    Key(InputKey.Z); Must(world.Prompt==gate,"prompt gate "+gate);
+                    Key(InputKey.Escape); Key(); Must(!world.TravelOpen,"cancel gate "+gate);
+                }
+                Enter(5); Key();
+                Must(!world.AtQuay && world.Nav.X==782 && world.Nav.Y==602 && File.ReadAllBytes(path).SequenceEqual(before),"return; save identical");
+                Compare(()=>canvas.Overview(world),160,90,.625f,false);
+                foreach(var scene in new[]{LanternScene.CopperLeaf,LanternScene.PaperKite,LanternScene.Off})
+                    Compare(()=>canvas.Overview(world,scene,true),626,128,.375f,scene!=LanternScene.Off);
+                Must(game.Sides.FinishSolo(SideActivity.LanternWalk,Guid.NewGuid().ToString("N"),true,false)!=SideResult.Rejected,"fixture clean finish");
+                foreach(var scene in new[]{LanternScene.CopperLeaf,LanternScene.PaperKite,LanternScene.Off})
+                {
+                    Must(game.Sides.Choose(scene,true)!=SideResult.Rejected,"festival scene");
+                    var expected=File.ReadAllBytes(path);
+                    var decor=world.Decorations;
+                    Walk(400,470);
+                    var f=world.Nav.Lens;
+                    Compare(()=>canvas.Draw(world),-2*f.X,-2*f.Y,2,scene!=LanternScene.Off);
+                    Compare(()=>canvas.Overview(world),160,90,.625f,scene!=LanternScene.Off);
+                    Uninstall(scene);
+                    Must(expected.SequenceEqual(File.ReadAllBytes(path)) && world.Decorations.Equals(decor) && world.StreetLamps==scene,"no save, chapter or festival changes");
+                }
+                world.Shortcut(5); SyncPanel(); OpenTownMods();
+                click="恢复原街景"; DrawAtlas(); click=null; SetAtlas(AtlasPage.Closed);
+                LanternHost(); Must(canvas.Scenery.Active==null && Texture2D.Live==0,"restored vanilla");
+                Console.WriteLine("PASS "+job+"/"+road+" 12 sites + ring + 5 gates and return; scenes, reload, uninstall");
+            }
+        }
+        // Same required ledger and repair calls as the existing chapter probe, with a live Mod attached.
+        void ChapterLayers()
+        {
+            foreach(string road in new[]{"unselected","bridge","clock"})
+            for(int chapter=1; chapter<=4; ++chapter)
+            {
+                path=Path.Combine(Directory.CreateDirectory("chapter-"+road+chapter).FullName,"save.json");
+                LanternHost();
+                Must(game.Service.TryCommitAtomic(p=>{
+                    p.materials.Add(new MaterialStack{itemId=WorldService.KeyMaterial,quantity=1});
+                    foreach(var row in Ledger.Where(r=>r.Required==1))
+                    {
+                        p.claimedRewards.Add(row.RewardId);
+                        if(row.Trigger.StartsWith("clear:")) p.world.worldFlags.Add(row.Trigger);
+                        if(row.RewardId.Contains("_q03_") && !row.RewardId.StartsWith("c1"))
+                            p.world.worldFlags.Add("choice:C"+row.RewardId[1]+(road=="clock"?"-B":"-A"));
+                        game.Service.AddExperience(p,row.XP);
+                        if(row.RewardId==(chapter==1 ? "c1_q05_chapter_close" : "c"+chapter+"_q05_close")) break;
+                    }
+                    return null;
+                },out _),"chapter seed");
+                if(road!="unselected") Must(new WorldService(game.Service).Repair(road,"one").Ok,"repair");
+                LanternHost();
+                var current=canvas.Scenery;
+                Must(current.Select(current.Packs.Single(),out _),"chapter enable");
+                var bytes=File.ReadAllBytes(path);
+                var decor=world.Decorations;
+                Must(decor.Route!=TownDecor.Hidden && (decor.Awning!=TownDecor.Hidden)==(chapter>=2) &&
+                    (decor.Sail!=TownDecor.Hidden)==(chapter>=3) && (decor.Ruler!=TownDecor.Hidden)==(chapter==4),"chapter layers");
+                Compare(()=>canvas.Overview(world),160,90,.625f,false);
+                Must(GUI.draws.Count(d=>d.name=="chapter_decor")==chapter+1,"cumulative chapter decorations and ring");
+                Must(current.Select(null,out _) && File.ReadAllBytes(path).SequenceEqual(bytes),"chapter bytes");
+            }
+            Console.WriteLine("PASS 4 chapter closures x 3 routes, protected decorations and rings");
+        }
+        void Uninstall(LanternScene scene)
+        {
+            var s=canvas.Scenery;
+            var original=Calls(()=>canvas.Overview(world));
+            string pack="synthetic/Mods/Towns/jade-koi", removed="synthetic/removed";
+            Directory.Move(pack,removed); RefreshTownMods();
+            Must(s.Active==null && s.Issues.Count>0 && Texture2D.Live==0 && original.SequenceEqual(Calls(()=>canvas.Overview(world))) &&
+                GUI.draws.All(d=>!Mod(d.name)),"uninstall reverts only Mod");
+            Directory.Move(removed,pack); RefreshTownMods();
+            Must(s.Active!=null,"reinstall");
+            Texture2D.Fail=2;
+            Must(original.SequenceEqual(Calls(()=>canvas.Overview(world))) && Texture2D.Live==0 && !GUI.draws.Any(d=>Mod(d.name)),"failed texture upload is atomic");
+            RefreshTownMods();
+            if(scene!=LanternScene.Off)
+            {
+                Resources.Missing=scene==LanternScene.CopperLeaf ? "TownV02/Festival/copper_leaf" : "TownV02/Festival/paper_kite";
+                LanternHost(); Compare(()=>canvas.Overview(world),160,90,.625f,false);
+                Must(!GUI.draws.Any(d=>d.name.StartsWith("Festival/")),"missing lamp fallback");
+                Resources.Missing=null; LanternHost();
+            }
+        }

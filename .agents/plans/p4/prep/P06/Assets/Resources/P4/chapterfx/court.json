@@ -1,0 +1,150 @@
+{
+  "frameWidth": 176,
+  "frameHeight": 192,
+  "columns": 11,
+  "clips": [
+    {
+      "id": "court_glint_windup",
+      "event": "EnemyWarning",
+      "detail": "court_glint",
+      "start": 0,
+      "count": 7,
+      "fps": 8,
+      "anchor": "source",
+      "pivotX": 56,
+      "pivotY": 157
+    },
+    {
+      "id": "court_script_windup",
+      "event": "EnemyWarning",
+      "detail": "court_script",
+      "start": 7,
+      "count": 10,
+      "fps": 8,
+      "anchor": "source",
+      "pivotX": 46,
+      "pivotY": 152
+    },
+    {
+      "id": "court_arc_windup",
+      "event": "EnemyWarning",
+      "detail": "court_arc",
+      "start": 17,
+      "count": 9,
+      "fps": 8,
+      "anchor": "source",
+      "pivotX": 23,
+      "pivotY": 191
+    },
+    {
+      "id": "court_drain_windup",
+      "event": "EnemyWarning",
+      "detail": "court_drain",
+      "start": 26,
+      "count": 11,
+      "fps": 8,
+      "anchor": "source",
+      "pivotX": 47,
+      "pivotY": 191
+    },
+    {
+      "id": "court_seal_windup",
+      "event": "EnemyWarning",
+      "detail": "court_seal",
+      "start": 37,
+      "count": 9,
+      "fps": 8,
+      "anchor": "source",
+      "pivotX": 96,
+      "pivotY": 160
+    },
+    {
+      "id": "court_glint",
+      "event": "EnemyAttack",
+      "detail": "court_glint",
+      "start": 46,
+      "count": 8,
+      "fps": 20,
+      "anchor": "point",
+      "pivotX": 88,
+      "pivotY": 138
+    },
+    {
+      "id": "court_script",
+      "event": "EnemyAttack",
+      "detail": "court_script",
+      "start": 54,
+      "count": 8,
+      "fps": 20,
+      "anchor": "source",
+      "pivotX": 32,
+      "pivotY": 157
+    },
+    {
+      "id": "court_cut",
+      "event": "Interrupted",
+      "detail": "court_script",
+      "start": 62,
+      "count": 8,
+      "fps": 20,
+      "anchor": "source",
+      "pivotX": 32,
+      "pivotY": 157
+    },
+    {
+      "id": "court_arc",
+      "event": "EnemyAttack",
+      "detail": "court_arc",
+      "start": 70,
+      "count": 8,
+      "fps": 20,
+      "anchor": "source",
+      "pivotX": 3,
+      "pivotY": 182
+    },
+    {
+      "id": "court_drain",
+      "event": "EnemyAttack",
+      "detail": "court_drain",
+      "start": 78,
+      "count": 8,
+      "fps": 20,
+      "anchor": "point",
+      "pivotX": 88,
+      "pivotY": 156
+    },
+    {
+      "id": "court_seal",
+      "event": "EnemyAttack",
+      "detail": "court_seal",
+      "start": 86,
+      "count": 8,
+      "fps": 20,
+      "anchor": "source",
+      "pivotX": 88,
+      "pivotY": 153
+    },
+    {
+      "id": "court_echo",
+      "event": "EnemyAttack",
+      "detail": "court_echo",
+      "start": 94,
+      "count": 8,
+      "fps": 20,
+      "anchor": "point",
+      "pivotX": 88,
+      "pivotY": 154
+    },
+    {
+      "id": "court_core",
+      "event": "CourtCoreOpen",
+      "detail": "",
+      "start": 102,
+      "count": 8,
+      "fps": 20,
+      "anchor": "source",
+      "pivotX": 88,
+      "pivotY": 186
+    }
+  ]
+}

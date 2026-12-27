@@ -1,0 +1,212 @@
+Five-directory source: 2235 entries. Changed/missing in build copy vs source: ['Packages/manifest.json', 'Packages/packages-lock.json', 'ProjectSettings/ProjectSettings.asset'].
+
+driver-vuh4m6dx DLL SHA256 4e072d495f57ebbf50cac08b2f1e99850ab722461374a456025229069e20ecea
+fresh -> reopen 5 exact files (including backup, default character and input.json)
+  Characters/b30b4d03e60348cebd481e890f2cce05/save.json 6843f26008fcb33efc7266f73252544eda519e4a9ed689e01c9985518060ec0c
+extend -> reload 5 exact files (including backup, default character and input.json)
+  Characters/b30b4d03e60348cebd481e890f2cce05/save.json e4c4420060168f72e46abf2e7fb2a74c9a144c09ad6c093f9f404a7e26c66571
+
+driver-vuh4m6dx/fresh.log SHA256 451728002ca5c7307826d672b9d2a3835f8031cb53bcd7778e2d5801197aaed4
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: C1-01   出发 · 山道入口 · 山道前场 · Lv.1
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=default name=初行剑士 class=swordsman lv=1 exp=0 gold=0 rooms=0 rewards= objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=新档
+29: SOLO 8 PAUSE paused menu rows=5
+34: SOLO 14 ROSTER F2 opened Roster passes=0
+36: SOLO 26 CREATE no IMGUI in batchmode; invoke form callback
+39: SOLO 38 NEXT no IMGUI; invoke name validation
+41: SOLO 38 SWITCH no IMGUI; invoke create callback
+46: M4 campaign ready: C1-01   出发 · 山道入口 · 山道前场 · Lv.1
+50: SOLO 46 SWITCH disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-vuh4m6dx\Player\CampaignProfile\Characters\b30b4d03e60348cebd481e890f2cce05\save.json id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=1 exp=0 gold=0 rooms=0 rewards= objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=已读取存档
+54: SOLO 52 ROUTE row=C1-01   出发 · 山道入口 · 山道前场
+59: SOLO 816 TRAIL stone x=416.875 y=254
+136: SOLO 1045 TOWN wins=1 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=经验 +60，暮铁矿石 ×6，灰纹木料 ×5，暮铃铜丝绳，轻履，升级 Lv.1 → Lv.2
+140: SOLO 1051 CHECK disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-vuh4m6dx\Player\CampaignProfile\Characters\b30b4d03e60348cebd481e890f2cce05\save.json id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=进度已保存
+141: SOLO 1051 CHECK PASS saved id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=进度已保存
+142: NullReferenceException
+143:   at (wrapper managed-to-native) UnityEngine.SpriteRenderer.get_sprite(UnityEngine.SpriteRenderer)
+144:   at DnfPixel.Adventure.CombatSliceView.Dispose () [0x00041] in <7bfb61cbcb3f440f9a9a8cd4df32c440>:0 
+145:   at DnfPixel.Adventure.M4Game.OnDestroy () [0x0002d] in <7bfb61cbcb3f440f9a9a8cd4df32c440>:0 
+
+driver-vuh4m6dx/reopen.log SHA256 d82afb2e63ae8fe4a7235bea3f23273ba54f78fe7818aee1fc79a8429e8adc4e
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交巡山记录 · Lv.2
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-vuh4m6dx\Player\CampaignProfile\Characters\b30b4d03e60348cebd481e890f2cce05\save.json id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+
+driver-vuh4m6dx/extend.log SHA256 e39157a12c83fc8d7caf4fa8791f8e9efad27084536c83abcdd10b8dd92d1987
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交巡山记录 · Lv.2
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-vuh4m6dx\Player\CampaignProfile\Characters\b30b4d03e60348cebd481e890f2cce05\save.json id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=公告栏 · 交巡山记录
+37: SOLO 20 ROUTE row=C1-02   出发 · 碎石坡
+219: SOLO 599 TOWN wins=1 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=4 exp=0 gold=0 rooms=2 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear objective=公告栏 · 回报碎石坡 near=gate msg=经验 +120，灰纹木料 ×2，山行短衣，升级 Lv.3 → Lv.4
+223: SOLO 605 ROUTE row=公告栏 · 回报碎石坡
+229: SOLO 614 ROUTE row=C1-03   出发 · 哨塔外沿
+452: SOLO 1338 TOWN wins=2 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=6 exp=0 gold=0 rooms=3 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear objective=公告栏 · 提交哨塔勘察 near=gate msg=经验 +190，暮铁矿石，灰纹木料，轻履，升级 Lv.5 → Lv.6
+456: SOLO 1344 ROUTE row=公告栏 · 提交哨塔勘察
+462: SOLO 1353 ROUTE row=公告栏 · 听取守门人简报
+468: SOLO 1362 ROUTE row=C1-04   出发 · 旧门守门人
+581: SOLO 1698 TOWN wins=3 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=经验 +280，守门残片，旧塔蜡印 ×2，轻履，巡林人短刃，灰铸胸甲，图纸：回响佩饰，图纸：守势徽记，守门炉印 ×1，升级 Lv.8 → Lv.9
+585: SOLO 1704 CHECK disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-vuh4m6dx\Player\CampaignProfile\Characters\b30b4d03e60348cebd481e890f2cce05\save.json id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=进度已保存
+586: SOLO 1704 CHECK PASS saved id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=进度已保存
+
+driver-vuh4m6dx/reload.log SHA256 f72d16dc4e988935774f91da2a0f17b8abdfca0b821ce11c1a40cea58965504a
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交付首章委托 · Lv.9
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-vuh4m6dx\Player\CampaignProfile\Characters\b30b4d03e60348cebd481e890f2cce05\save.json id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=b30b4d03e60348cebd481e890f2cce05 name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+
+driver-i2y7xid6 DLL SHA256 f648cac910be2b7b8fdf5878b5acee29cbad38044d26a83b63042afe73d106e2
+fresh -> reopen 5 exact files (including backup, default character and input.json)
+  Characters/ad6585cde86c42068a6fbd720021a99c/save.json 713b1982808815e464090d6d36e85d10a443480460fcb1cc6b00dfb3cedd7f38
+extend -> reload 5 exact files (including backup, default character and input.json)
+  Characters/ad6585cde86c42068a6fbd720021a99c/save.json 0a97c080de46992d6a3330a70472d0ccbf87948e8e524b9fb49ee94a23286543
+deliver -> readc2 5 exact files (including backup, default character and input.json)
+  Characters/ad6585cde86c42068a6fbd720021a99c/save.json 5a6b0a206d250c2349744192d34fea3a753a85c4a489719aceddfee661315f76
+
+driver-i2y7xid6/fresh.log SHA256 5a19154fa9659a110bc452cc957861ac54509a19f964bdf4b8e1565d9413091d
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: C1-01   出发 · 山道入口 · 山道前场 · Lv.1
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=default name=初行剑士 class=swordsman lv=1 exp=0 gold=0 rooms=0 rewards= objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=新档
+29: SOLO 8 PAUSE paused menu rows=5
+34: SOLO 14 ROSTER F2 opened Roster passes=0
+36: SOLO 26 CREATE no IMGUI in batchmode; invoke form callback
+39: SOLO 38 NEXT no IMGUI; invoke name validation
+41: SOLO 38 SWITCH no IMGUI; invoke create callback
+46: M4 campaign ready: C1-01   出发 · 山道入口 · 山道前场 · Lv.1
+50: SOLO 46 SWITCH disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=1 exp=0 gold=0 rooms=0 rewards= objective=C1-01   出发 · 山道入口 · 山道前场 near=gate msg=已读取存档
+54: SOLO 52 ROUTE row=C1-01   出发 · 山道入口 · 山道前场
+59: SOLO 810 TRAIL stone x=416.875 y=254
+292: SOLO 1279 TOWN wins=1 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=经验 +60，暮铁矿石 ×6，灰纹木料 ×5，暮铃铜丝绳，轻履，升级 Lv.1 → Lv.2
+296: SOLO 1285 CHECK disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=进度已保存
+306: SOLO 1303 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near= msg=进度已保存
+309: NullReferenceException
+310:   at (wrapper managed-to-native) UnityEngine.SpriteRenderer.get_sprite(UnityEngine.SpriteRenderer)
+311:   at DnfPixel.Adventure.CombatSliceView.Dispose () [0x00041] in <375ea97b0dc64a3cbc86584d5297b08b>:0 
+312:   at DnfPixel.Adventure.M4Game.OnDestroy () [0x0002d] in <375ea97b0dc64a3cbc86584d5297b08b>:0 
+
+driver-i2y7xid6/reopen.log SHA256 b1aebc0089b99eab6c8e4c73a2261cb327b475327ba6dbdd86620dfe482a6cb8
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交巡山记录 · Lv.2
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+
+driver-i2y7xid6/extend.log SHA256 138fe7054170dad3faa57c4e1ee5968c842bc14d17efeab7b6af8bd13d792730
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交巡山记录 · Lv.2
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=2 exp=0 gold=0 rooms=1 rewards=c1_c01_clear objective=公告栏 · 交巡山记录 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=公告栏 · 交巡山记录
+37: SOLO 20 ROUTE row=C1-02   出发 · 碎石坡
+222: SOLO 598 TOWN wins=1 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=4 exp=0 gold=0 rooms=2 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear objective=公告栏 · 回报碎石坡 near=gate msg=经验 +120，灰纹木料 ×2，山行短衣，升级 Lv.3 → Lv.4
+226: SOLO 604 ROUTE row=公告栏 · 回报碎石坡
+232: SOLO 613 ROUTE row=C1-03   出发 · 哨塔外沿
+432: SOLO 1296 TOWN wins=2 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=6 exp=0 gold=0 rooms=3 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear objective=公告栏 · 提交哨塔勘察 near=gate msg=经验 +190，暮铁矿石，灰纹木料，轻履，升级 Lv.5 → Lv.6
+436: SOLO 1302 ROUTE row=公告栏 · 提交哨塔勘察
+442: SOLO 1311 ROUTE row=公告栏 · 听取守门人简报
+448: SOLO 1320 ROUTE row=C1-04   出发 · 旧门守门人
+588: SOLO 1646 TOWN wins=3 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=经验 +280，守门残片，旧塔蜡印 ×2，轻履，巡林人短刃，灰铸胸甲，图纸：回响佩饰，图纸：守势徽记，守门炉印 ×1，升级 Lv.8 → Lv.9
+592: SOLO 1652 CHECK disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=进度已保存
+602: SOLO 1670 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near= msg=进度已保存
+
+driver-i2y7xid6/reload.log SHA256 bf2c5485757e79713e0e571a7f6e746b3835cab68a7a13d27ea261700f6a852c
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交付首章委托 · Lv.9
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+
+driver-i2y7xid6/deliver.log SHA256 ac9ffe7904b9d107f4b007cdd34f5757e98eed2708e29ac94c51277676158072
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: 公告栏 · 交付首章委托 · Lv.9
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=9 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss objective=公告栏 · 交付首章委托 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=公告栏 · 交付首章委托
+37: SOLO 20 CHECK disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=进度已保存
+47: SOLO 38 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near= msg=进度已保存
+
+driver-i2y7xid6/readc2.log SHA256 888b62256d24e45862c2533534600dcfadb44c13a3315361ebd2137adb7e3764
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: C2-01   出发 · 空车轨道 · Lv.10
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+
+driver-i2y7xid6/chapter2.log SHA256 d2880aa2386d731ccfe980862b78852e1456a2340533985b28f4223dbc4394ad
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: C2-01   出发 · 空车轨道 · Lv.10
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-i2y7xid6\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=C2-01   出发 · 空车轨道
+233: SOLO 448 TOWN wins=1 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=11 exp=0 gold=0 rooms=5 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear objective=C2-01   交付 · 空车轨道 near=gate msg=经验 +1524，轨铜 ×2，护灯肩片，图纸：导轨护腿，升级 Lv.10 → Lv.11
+237: SOLO 454 ROUTE row=C2-01   交付 · 空车轨道
+243: SOLO 463 ROUTE row=C2-02   出发 · 提斗台
+523: SOLO 1195 TOWN wins=2 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=13 exp=539 gold=0 rooms=6 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear objective=C2-02   交付 · 提斗台 near=gate msg=经验 +1630，轨铜 ×2，图纸：调车腰带，升级 Lv.12 → Lv.13
+527: SOLO 1201 ROUTE row=C2-02   交付 · 提斗台
+533: SOLO 1210 ROUTE row=C2-A   选路 · 高坡风井
+539: SOLO 1219 ROUTE row=C2-03   出发 · 提升井
+1040: SOLO FAIL FIGHT System.InvalidOperationException: battle blocked id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=15 exp=0 gold=0 rooms=6 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch objective=C2-03   出发 · 提升井 near= msg=提升井
+
+driver-z13pnfa8 DLL SHA256 4ed078c31f8cc42edbbe8d518722a6286a5712c20854eb77ca9823ea5ea5c1d6
+chapter2 -> readc3 5 exact files (including backup, default character and input.json)
+  Characters/ad6585cde86c42068a6fbd720021a99c/save.json 4defce67845eaba9b463104a154fc494b7674a85c2ec4c70552cf3db4ec16b68
+
+driver-z13pnfa8/chapter2.log SHA256 0c66c5a4c5ba4bf8e1aa7985d0daad950b913203cdc1d164004a7a702dbd1660
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: C2-01   出发 · 空车轨道 · Lv.10
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-z13pnfa8\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=10 exp=0 gold=0 rooms=4 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close objective=C2-01   出发 · 空车轨道 near=gate msg=已读取存档
+31: SOLO 11 ROUTE row=C2-01   出发 · 空车轨道
+136: SOLO 551 TOWN wins=1 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=11 exp=0 gold=0 rooms=5 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear objective=C2-01   交付 · 空车轨道 near=gate msg=经验 +1524，轨铜 ×2，护灯肩片，图纸：导轨护腿，升级 Lv.10 → Lv.11
+140: SOLO 557 ROUTE row=C2-01   交付 · 空车轨道
+146: SOLO 566 ROUTE row=C2-02   出发 · 提斗台
+269: SOLO 1144 TOWN wins=2 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=13 exp=539 gold=0 rooms=6 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear objective=C2-02   交付 · 提斗台 near=gate msg=经验 +1630，轨铜 ×2，图纸：调车腰带，升级 Lv.12 → Lv.13
+273: SOLO 1150 ROUTE row=C2-02   交付 · 提斗台
+279: SOLO 1159 ROUTE row=C2-A   选路 · 高坡风井
+285: SOLO 1168 ROUTE row=C2-03   出发 · 提升井
+687: SOLO 2119 FIGHT defeat=提升井 hp=0 retries=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=15 exp=0 gold=0 rooms=6 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch objective=C2-03   出发 · 提升井 near= msg=提升井
+690: SOLO 2122 RETRY R retry=提升井 hp=335
+1033: SOLO 2881 TOWN wins=3 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=16 exp=373 gold=0 rooms=7 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear objective=C2-03   交付 · 提升井 near=gate msg=经验 +2240，轨铜 ×5，图纸：滑轮腕机，升级 Lv.15 → Lv.16
+1037: SOLO 2887 ROUTE row=C2-03   交付 · 提升井
+1043: SOLO 2896 ROUTE row=C2-04   出发 · 铜轨中枢
+1547: SOLO 3999 TOWN wins=4 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=19 exp=1024 gold=0 rooms=8 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear,c2_q04_bell,c2_c04_boss objective=C2-04   交付 · 铜轨中枢 near=gate msg=经验 +3100，督工机芯，暮铁矿石 ×5，灰纹木料 ×2，守门残片，图纸：潮痕指环，督工炉印 ×1，升级 Lv.18 → Lv.19
+1551: SOLO 4005 ROUTE row=C2-04   交付 · 铜轨中枢
+1557: SOLO 4014 CHECK disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-z13pnfa8\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear,c2_q04_bell,c2_c04_boss,c2_q05_close objective=C3-01   出发 · 潮尺滩 near=gate msg=进度已保存
+1567: SOLO 4032 EXIT_YES PASS saved id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear,c2_q04_bell,c2_c04_boss,c2_q05_close objective=C3-01   出发 · 潮尺滩 near= msg=进度已保存
+
+driver-z13pnfa8/readc3.log SHA256 94777dc6a2ca4082e301743eec2a3974a989ac9772e9201efdd1f30f626619be
+5: Initialize engine version: 2022.3.62f3 (96770f904ca7)
+7: Forcing GfxDevice: Null
+13: FMOD initialized on nosound output
+24: M4 campaign ready: C3-01   出发 · 潮尺滩 · Lv.20
+26: SOLO 5 BOOT scene=Campaign walking=True atlas=Closed gui=0 id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear,c2_q04_bell,c2_c04_boss,c2_q05_close objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+27: SOLO 5 BOOT disk=current match path=D:\dnf\.agents\tmp\p4-solo-player\solo-748qzss5\driver-z13pnfa8\Player\CampaignProfile\Characters\ad6585cde86c42068a6fbd720021a99c\save.json id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear,c2_q04_bell,c2_c04_boss,c2_q05_close objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档
+28: SOLO 5 BOOT PASS reopened id=ad6585cde86c42068a6fbd720021a99c name=独行实测 class=swordsman lv=20 exp=0 gold=0 rooms=8 rewards=c1_c01_clear,c1_q01_patrol_report,c1_c02_clear,c1_q02_slope_survey,c1_c03_clear,c1_q03_tower_route,c1_q04_tower_briefing,c1_c04_boss,c1_q05_chapter_close,c2_c01_clear,c2_q01_signal,c2_c02_clear,c2_q02_dispatch,c2_q03_switch,c2_c03_clear,c2_q04_bell,c2_c04_boss,c2_q05_close objective=C3-01   出发 · 潮尺滩 near=gate msg=已读取存档

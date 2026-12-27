@@ -1,0 +1,97 @@
+--- a/P19/Checks/Driver.cs
++++ b/P19/Checks/Driver.cs
+@@ -12,11 +12,12 @@
+ 
+ // Two independent local profiles; the guest only reads its own accepted P14 snapshot. No direct
+ // writes to simulated state: movement/skills use the mask, all other intents go through Request.
+-sealed class Driver
++sealed partial class Driver
+ {
+     static CombatConfig config;
+     static StreamWriter matrix, trace;
+-    const string Rules = "raid-v1", Version = "0.9-p19";
++    static string Rules;
++    const string Version = "p23-offline";
+     readonly string id, condition;
+     readonly string[] jobs = new string[2], loadouts = new string[2];
+     readonly ExpeditionOwner[] owners = new ExpeditionOwner[2];
+@@ -47,14 +48,12 @@
+         matrix.WriteLine("case,host,guest,hostClass,guestClass,rtt,jitter,minTicks,maxTicks,meanTicks,bursts,starts,losses,wins,returns,reconnects,hostFirst,guestFirst,ackRetry,shared,hud,hostSeq,guestSeq,guestSeenHost,guestSeenSelf,result");
+         trace.WriteLine("case,event,seat,owner,run,phase,map,x,y,transfer,epoch,tick,hostSeq,guestSeq,state,step,elapsed,boss,hp,mp,swaps,saves,damage,claim,receiptKey");
+         int covered = 0, failed = 0;
+-        foreach (string team in new[] { "SS", "SM", "MM" })
+-        foreach (int host in new[] { 0, 1 })
+-        foreach (string mode in new[] { "normal", "rtt120", "jitter", "drop", "returns" })
+-        {
+-            if (args[1] != "all" && args[1] != mode || args[0] == "smoke" && (team != "SM" || host != 0)) continue;
++        foreach (string team in new[] { "SS", "SM", "MS", "old" })
++        {
+             ++covered;
+-            string name = $"{team}-{host}-{mode}";
+-            try { new Driver(team, host, mode, name).Run(); }
++            Rules = team == "old" ? "raid-v1" : ExpeditionSession.CoreRules;
++            string name = "local-"+team;
++            try { new Driver(team == "old" ? "SS" : team, 0, "normal", name).Run(); }
+             catch (Exception e)
+             {
+                 Console.WriteLine($"FAIL {name}: {e.Message}");
+@@ -63,7 +62,7 @@
+                 ++failed;
+             }
+         }
+-        Console.WriteLine($"P19 passed={covered-failed}/{covered}");
++        Console.WriteLine($"P23 passed={covered-failed}/{covered}");
+         return covered > 0 && failed == 0 ? 0 : 1;
+     }
+ 
+@@ -82,6 +81,7 @@
+             var p = RaidProfiles.Create(new ProgressionCatalog(config), jobs[i], person == 0 ? "A" : "B");
+             p.materials.Add(new MaterialStack { itemId = WorldService.KeyMaterial, quantity = 1 });
+             services[i] = ExpeditionFixture.Open(config, Root(i), owners[i], jobs[i], p);
++            EquipForm(i);
+             loadouts[i] = RaidBuildLock.Pack(services[i].Profile);
+             links[i] = new ExpeditionLink(i == 0, Version, Rules, owners[i].PlayerId,
+                 loadouts[i], ExpeditionIntent.Mask, ExpeditionIntent.Taps);
+@@ -126,7 +126,9 @@
+     void Tick(int a = 0, int b = 0)
+     {
+         ++ticks;
++        var before = room.Frame;
+         loop.Tick(a,b);
++        if (before != null && before.State == TrialState.Fighting) ReadForms(before);
+         Check(!H.Closed && !G.Closed && G.HostSequence <= H.HostSequence && G.GuestSequence <= H.GuestSequence,
+             "peer state/sequence");
+         Observe(0);
+@@ -188,6 +190,7 @@
+         var v = V(i);
+         if (v.Quay.Phase != QuayPhase.Battle) return 0;
+         int bits = ExpeditionIntent.Encode(RaidPilot.Next(v.Battle, i), v.Slots);
++        bits = FormKeys(i, v, bits);
+         int edges = bits & ~(previous[i] & ExpeditionIntent.Taps);
+         previous[i] = bits;
+         return edges;
+@@ -216,6 +219,7 @@
+                 previous[1] = 0;
+             }
+             Tick(win ? Keys(0) : 0, win ? Keys(1) : 0);
++            if (win && id == "local-SS" && hits[1] > 0 && drops == 0) ResumeCore();
+             if (room.JournalBlocked && !blocked)
+             {
+                 Wait(() => guest.Battle?.State == TrialState.Cleared, "await blocked result");
+@@ -240,6 +244,7 @@
+                 services.All(s => !s.Profile.world.worldFlags.Contains(TrialGate.CompletionFlag)), "failed run paid");
+             return;
+         }
++        CheckForms();
+         wins++;
+         Check(phases[0] == 63 && phases[1] == 63 && guest.Battle.Seats.All(s => s.Swaps == 2 && s.CoreDamage > 0),
+             "missing stage/contribution");
+@@ -331,7 +336,7 @@
+             Settle();
+         }
+         Check(wins == rounds && losses == 1 && room.Starts == rounds+1 && returns == rounds &&
+-            first.All(v => v == 1) && drops == (condition == "drop" ? 3 : 0) && room.Rejected == 0 &&
++            first.All(v => v == 1) && drops == (id == "local-SS" ? 1 : 0) && room.Rejected == 0 &&
+             (!room.JournalBlocked && G.GuestSequence > 0 && G.HostSequence > 0), "round count");
+         double mean = loop.Bursts == 0 ? 0 : (double)loop.DelaySum / loop.Bursts;
+         Check(rtt == 0 ? loop.Bursts == 0 : loop.Bursts > 0 && (jitter > 0 ? loop.MaxDelayTicks > 8 &&

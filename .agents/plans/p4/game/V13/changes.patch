@@ -1,0 +1,3244 @@
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/ArchiveFence.cs
+@@ -0,0 +1,83 @@
++using System;
++using System.IO;
++using DnfPixel.Expedition;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Adventure
++{
++    internal static partial class CampaignDataFolder
++    {
++        // The envelope stays at v6 while the available skills and side activities change.
++        // Gate the directory before roster recovery can publish a new character.
++        internal const int ReaderVersion = 13;
++
++        // An older process can still hold exactly the same v6 bytes after a directory
++        // upgrade. Check the marker under its writer lock, before replacing either copy.
++        internal static void CheckSaveWriter(string file)
++        {
++            if (Path.GetFileName(file) != "save.json") return;
++            var dir = Directory.GetParent(file);
++            if (dir?.Parent?.Name == "Characters") dir = dir.Parent.Parent;
++            if (dir == null) return;
++            if (File.Exists(dir.FullName + ".upgrade.lock")) throw new IOException("版本迁移中，请稍后重新读取。");
++            CheckGeneration(dir.FullName, ReaderVersion);
++        }
++
++        static void CheckGeneration(string root, int reader)
++        {
++            string marker = Path.Combine(root, "adventures.version");
++            if (Directory.Exists(marker)) throw new InvalidDataException("版本标记被目录占用。");
++            string version;
++            try { version = File.ReadAllText(marker); }
++            catch (FileNotFoundException) { return; } // original V11 and pre-marker saves
++            if (version != "v12" && version != "v13" && version != "v14" && version != "v15" ||
++                String.CompareOrdinal(version, "v" + reader) > 0)
++                throw new InvalidDataException("请使用对应版本的迁前副本，不能覆盖新版存档。");
++        }
++
++        static void CheckHeaders(string root, int reader)
++        {
++            CheckGeneration(root, reader);
++            foreach (string name in new[] { "characters.json", "characters.json.bak" })
++            {
++                string file = Path.Combine(root, name);
++                if (File.Exists(file) && ProfileRecovery.Newer(File.ReadAllBytes(file), 2))
++                    throw new InvalidDataException("名册或备份来自新版本，请恢复对应版本的完整副本。");
++            }
++            // P74 import validation also applies to already installed and restored directories.
++            var roster = new CharacterRoster(root);
++            if (roster.Locked) throw new InvalidDataException(roster.Notice);
++            CheckExpeditionFiles(root, roster);
++            foreach (var slot in roster.Slots)
++            {
++                string file = roster.SavePath(slot.Id);
++                if (reader < 13 && File.Exists(file + ".side.pending"))
++                    throw new InvalidDataException("该角色有新版支线待领取，请使用对应版本的迁前副本。");
++                foreach (var path in new[] { file, file + ".bak" })
++                {
++                    if (!File.Exists(path)) continue;
++                    byte[] bytes = File.ReadAllBytes(path);
++                    if (ProfileRecovery.Newer(bytes)) throw new InvalidDataException("角色主档或备份来自新版本。");
++                    var copy = new ProfileStorage(path).Load();
++                    if (copy.Status != ProfileLoadStatus.Current) continue; // J20 owns damaged envelopes.
++                    var profile = copy.Profile;
++                    CheckOwner(profile, file);
++                    if (reader < 13 && profile.unlockedFeatures.Exists(k => k.StartsWith("cosmetic.adventure.", StringComparison.Ordinal)))
++                        throw new InvalidDataException("该角色已有新版支线纪念，请使用迁前副本。");
++                }
++            }
++        }
++
++        static void CheckOwner(GameProfile profile, string file)
++        {
++            foreach (string claim in profile.world.claimedWorldRewards)
++            {
++                if (!claim.StartsWith("expedition.v1.", StringComparison.Ordinal)) continue;
++                string id = Path.Combine(Path.GetDirectoryName(file), "expedition.id");
++                string[] fields = claim.Split('.');
++                if (!File.Exists(id) || fields.Length != 5 || fields[3] != ExpeditionOwner.Encode(File.ReadAllText(id)))
++                    throw new InvalidDataException("远征首胜与角色编号不符，请恢复同一份完整副本。");
++            }
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -26,7 +26,8 @@
+         internal int Selected;
+         internal bool InTrial => Trial.State != TrialState.Town;
+         internal bool InRoom => InTrial || Battle != null;
+-        internal bool Pending => HuntPending || EndingRetry || EchoPending || First.RewardBlocked || route.PendingNode != null;
++        internal DnfPixel.SideAdventures.SideStore Sides;
++        internal bool Pending => Sides?.Pending == true || HuntPending || EndingRetry || EchoPending || First.RewardBlocked || route.PendingNode != null;
+         internal bool EndingRetry { get; private set; }
+         internal Action ShowSummit;
+         internal Action<bool> ShowHomecoming;
+@@ -187,6 +188,13 @@
+             if (Trail.Active) return;
+             if (InTrial && Cleared) { ConfirmEnding(); return; }
+             if (EchoPending) { PayEcho(); return; }
++            if (Sides?.Pending == true)
++            {
++                Sides.Retry();
++                Message = Sides.PairPending ? "请重新连接原演武房主，核对双影凭据。" :
++                    Sides.Pending ? "纪念尚未保存，确认重试。" : "纪念已收录。";
++                return;
++            }
+             if (Range != null) { if (Range.Done) Leave(); return; }
+             if (Practice != null) { Leave(); return; }
+             if (Pending)
+--- a/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignDataFolder.cs
+@@ -8,7 +8,7 @@
+ {
+     // Resolve once, before reading the roster or constructing any store (even input).
+     // A missing directory is distinct from one that could not be inspected.
+-    internal static class CampaignDataFolder
++    internal static partial class CampaignDataFolder
+     {
+         const string Name = "CampaignProfile";
+         const string Pending = Name + ".pending-";
+@@ -34,7 +34,7 @@
+                     phase = "无法写入编辑器调试档，请检查项目目录权限后重新读取。";
+                     string editor = Path.Combine(install, ".agents", "tmp", "campaign-editor-save");
+                     EnsureFolder(editor);
+-                    Inspect(editor);
++                    if (Inspect(editor).Length != 0) CheckHeaders(editor, ReaderVersion);
+                     Probe(editor);
+                     return editor;
+                 }
+@@ -59,6 +59,8 @@
+                         return live;
+                     }
+ 
++                    if (Directory.GetFileSystemEntries(user, Name + ".before-v*").Length != 0)
++                        throw new InvalidOperationException("发现版本迁前备份，请先恢复完整存档，暂不新建或重新迁入。");
+                     // After a committed migration the install copy can be much older.
+                     // Do not silently roll a missing live tree back to that copy.
+                     foreach (string path in Directory.GetFileSystemEntries(user, Backup + "*"))
+@@ -179,8 +181,27 @@
+             return names.ToArray();
+         }
+ 
++        static void CheckExpeditionFiles(string root, CharacterRoster roster)
++        {
++            var identities = new HashSet<string>(StringComparer.Ordinal);
++            foreach (var slot in roster.Slots)
++            {
++                string path = roster.SavePath(slot.Id);
++                if (!File.Exists(path) && !File.Exists(path + ".bak"))
++                    throw new InvalidOperationException("名册中的角色缺少存档和备份。请恢复完整的旧档后重新读取。");
++                string key = Path.Combine(Path.GetDirectoryName(path), "expedition.id");
++                if (!File.Exists(key)) continue;
++                string playerId = File.ReadAllText(key);
++                if (!Expedition.ExpeditionIdentity.Valid(playerId) || !identities.Add(playerId))
++                    throw new InvalidOperationException("角色远征编号损坏或重复，请恢复完整旧档后重新读取。");
++            }
++            try { new Expedition.ExpeditionLedger(Path.Combine(root, "Expedition")).ValidateMigration(); }
++            catch (InvalidDataException e) { throw new InvalidOperationException("远征凭据异常，请恢复完整旧档后重试。", e); }
++        }
++
+         static void Ready(string root)
+         {
++            CheckHeaders(root, ReaderVersion);
+             // J25 may initiate a new default character when no save is visible. Never
+             // interpret a partial tree or unreadable roster as permission to do that.
+             var roster = new CharacterRoster(root);
+@@ -223,23 +244,6 @@
+                 Copy(old, original, names);
+                 Copy(original, working, names);
+                 Ready(working);
+-                // Check inactive and archived seats before publishing a migrated roster.
+-                // Existing user trees and damaged-but-present saves still go through J20.
+-                var roster = new CharacterRoster(working);
+-                var identities = new HashSet<string>(StringComparer.Ordinal);
+-                foreach (var slot in roster.Slots)
+-                {
+-                    string path = roster.SavePath(slot.Id);
+-                    if (!File.Exists(path) && !File.Exists(path + ".bak"))
+-                        throw new InvalidOperationException("名册中的角色缺少存档和备份。请恢复完整的旧档后重新读取。");
+-                    string key = Path.Combine(Path.GetDirectoryName(path), "expedition.id");
+-                    if (!File.Exists(key)) continue;
+-                    string playerId = File.ReadAllText(key);
+-                    if (!Expedition.ExpeditionIdentity.Valid(playerId) || !identities.Add(playerId))
+-                        throw new InvalidOperationException("角色远征编号损坏或重复，请恢复完整旧档后重新读取。");
+-                }
+-                try { new Expedition.ExpeditionLedger(Path.Combine(working, "Expedition")).ValidateMigration(); }
+-                catch (InvalidDataException e) { throw new InvalidOperationException("远征凭据异常，请恢复完整旧档后重试。", e); }
+                 foreach (string folder in new[] { old, original, working })
+                     if (!Inspect(folder).SequenceEqual(names)) throw new IOException();
+                 // Two same-volume, non-overwriting renames. A failure between them
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -54,7 +54,11 @@
+             try
+             {
+                 if (error != null) { DrawStartupError(); return; }
+-                if (game.Trail.Active) DrawTrailWorld();
++                if (world.FerryAway)
++                {
++                    if (focused && !controls.Paused && !settingsOpen && !(release && Event.current.isMouse)) world.DrawFerry();
++                }
++                else if (game.Trail.Active) DrawTrailWorld();
+                 else if (!game.InRoom) canvas.Draw(world);
+                 if (game.InRoom)
+                 {
+@@ -65,7 +69,8 @@
+                 if (release && Event.current.isMouse) return;
+                 if (settingsOpen) { SettingsHud(); return; }
+                 if (controls.Paused) { PauseHud(); return; }
+-                if (world.Departing) return;
++                if (world.Departing || world.FerryAway) return;
++                if (world.FerryMenu) { DrawFerryMenu(); return; }
+                 if (world.TravelOpen) { DrawTravelPrompt(); return; }
+                 if (game.Trail.Active) { DrawTrailHud(); return; }
+                 if (visitPage != VisitPage.Closed) { DrawHomecoming(); return; }
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/ChorusEntry.cs
+@@ -0,0 +1,36 @@
++using DnfPixel.Combat;
++
++namespace DnfPixel.Adventure
++{
++    // A ferry visit owns a separate simulation. Keep its input and build out of Campaign.Battle.
++    internal readonly struct ChorusEntry
++    {
++        readonly int level, selected;
++
++        internal ChorusEntry(Campaign game)
++        {
++            level = game.Summoner ? game.P.level : 0;
++            selected = 0;
++            for (int pet = 0; level > 0 && pet < 3; ++pet)
++                if (game.Chorus.Selected(pet)) selected |= 1 << pet;
++        }
++
++        internal void Admit(BattleSimulation room)
++        {
++            if (level <= 0 || room?.Summon == null) return;
++            int equipped = 0;
++            for (int slot = 0; slot < Campaign.Slots.Length; ++slot)
++                for (int pet = 0; pet < 3; ++pet)
++                    if (room.SummonSlot(slot) == PetVariantBook.Skill(pet)) equipped |= 1 << pet;
++            room.EnablePetVariants(selected & equipped);
++            room.EnableTidehart(level);
++        }
++
++        internal static string FerryGuide(string route) => route switch {
++            FerryBoard.Mist => "合奏与变招可用 · 点灯和发信号需亲自操作",
++            FerryBoard.Lantern => "灯会只用基础招式 · 合奏与变招停用",
++            FerryBoard.Mirror => "演武和练习靠拨镜与普攻 · 合奏与变招停用",
++            _ => "本场合奏与变招停用"
++        };
++    }
++}
+--- a/Assets/Campaign/Runtime/Adventure/ChorusHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/ChorusHud.cs
+@@ -28,7 +28,7 @@
+             var cfg = game.Service.Catalog.Config;
+             if (Button(74,133,164,"返回技能页")) { page.Close(); return; }
+             Label(266,133,200,"契灵合奏",title,50);
+-            Label(470,133,733,"仅单人章节和传闻挑战生效。回响、试炼、练习和组队停用。",small,50);
++            Label(470,133,733,"仅单人章节和部分支线可用。回响、试炼、练习和组队停用。",small,50);
+             TrialLine(74,190,1126,1,Gold);
+             Portrait(-1,85,207);
+             Label(162,198,320,$"引潮鹿   /   Lv.{Hart.Level}",body,37);
+@@ -60,13 +60,12 @@
+ 
+         static string Seconds(int ticks) => $"{Math.Ceiling(ticks/12d)/10:0.0}秒";
+ 
+-        string HartPrompt(SummonPact pact)
++        string HartPrompt(BattleSimulation battle, bool mist)
+         {
+-            var battle = game.Battle;
+             var tide = battle.Tide;
+-            if (!game.Chorus.Supported) return "本场合奏与变招停用 · 保留原装配";
++            if (!mist && !game.Chorus.Supported) return "本场合奏与变招停用 · 保留原装配";
+             if (!tide.Enabled) return $"Lv.{Hart.Level} 解锁";
+-            if (keys.Profile.GetKey(InputActionId.Tidehart) == InputKey.None) return "暂停 → 游戏设置 → 按键设置 · 绑定引潮鹿";
++            if (keys.Profile.GetKey(InputActionId.Tidehart) == InputKey.None) return mist ? "回镇后在技能页绑定引潮鹿" : "暂停 → 游戏设置 → 按键设置 · 绑定引潮鹿";
+             if (tide.Waiting)
+             {
+                 string next = tide.Age < Hart.DelayTicks ? "换位，稍候再按" :
+@@ -75,21 +74,20 @@
+             }
+             if (tide.EchoPending) return "踏浪 · 等待窄线回响";
+             if (tide.Cooldown > 0) return $"冷却 {Seconds(tide.Cooldown)}";
+-            if (pact.Active == 0) return "先召一位伙伴";
++            if (battle.Summon.Active == 0) return "先召一位伙伴";
+             return battle.Mp < Hart.EffectiveCost ? $"蓝量不足 · 需 {Hart.EffectiveCost}" : $"按一次留岸 · {Hart.EffectiveCost} 蓝";
+         }
+ 
+-        void ChorusBar(SummonPact pact)
++        void ChorusBar(BattleSimulation battle, bool mist, int top)
+         {
+-            var tide = game.Battle.Tide;
+-            Label(42,598,702,$"引潮鹿   {Key(InputActionId.Tidehart)}    {HartPrompt(pact)}",small,28);
++            var tide = battle.Tide;
++            Label(42,top+3,702,$"引潮鹿   {Key(InputActionId.Tidehart)}    {HartPrompt(battle, mist)}",small,28);
+             if (tide.Enabled && tide.Hint.Length != 0)
+-                Label(752,598,481,tide.Hint,small,28);
++                Label(752,top+3,481,tide.Hint,small,28);
+         }
+ 
+-        string VariantLabel(string id, string original, string status)
++        string VariantLabel(BattleSimulation battle, string id, string original, string status)
+         {
+-            var battle = game.Battle;
+             for (int i=0; i<3; ++i)
+             {
+                 if ((battle.PetVariants & (1 << i)) == 0 || PetVariantBook.Skill(i) != id) continue;
+--- a/Assets/Campaign/Runtime/Adventure/ChorusPage.cs
++++ b/Assets/Campaign/Runtime/Adventure/ChorusPage.cs
+@@ -77,15 +77,7 @@
+ 
+         internal void Begin()
+         {
+-            if (!Supported) return;
+-            var battle = game.Battle;
+-            int mask = 0;
+-            for (int pet = 0; pet < 3; ++pet)
+-                if (Selected(pet))
+-                    for (int i = 0; i < Campaign.Slots.Length; ++i)
+-                        if (battle.SummonSlot(i) == PetVariantBook.Skill(pet)) mask |= 1 << pet;
+-            battle.EnablePetVariants(mask);
+-            battle.EnableTidehart(game.P.level);
++            if (Supported) new ChorusEntry(game).Admit(game.Battle);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -94,6 +94,7 @@
+             rift.Draw(battle, stopped);
+             court.Draw(battle, stopped);
+             DrawHero(battle, worn);
++            if (battle.Crew != null) { DrawCrewBody(battle.Crew); return; }
+             EnsureEnemies(battle.Enemies.Length);
+             for (int i = 0; i < enemyViews.Count; i++)
+             {
+@@ -274,7 +275,7 @@
+             if (disposed) return;
+             disposed = true;
+             ReleaseHuntArt();
+-            mine.Dispose(); rift.Dispose(); court.Dispose();
++            ReleasePilotArt(); ReleaseCrewArt(); mine.Dispose(); rift.Dispose(); court.Dispose();
+             art.Dispose();
+             foreach (var view in enemyViews)
+             {
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/FerryContract.cs
+@@ -0,0 +1,67 @@
++namespace DnfPixel.Adventure
++{
++    // Native pixels, top-left origin. The sign has no QuayMap gate index.
++    public static class FerryBoard
++    {
++        public const string Site = "ferry_board", Quay = "bell_quay", Town = "dusk_town";
++        public const string Mist = "mist_crossing", Lantern = "lantern_walk", Mirror = "mirror_hall";
++        public const int X = 408, Y = 164, Radius = 32;
++        public const int ReturnX = 320, ReturnY = 224, TownX = 782, TownY = 602;
++        public static int ReturnSeatX(int seat) => seat == 0 ? 296 : seat == 1 ? 344 :
++            throw new System.ArgumentOutOfRangeException(nameof(seat));
++
++        // Geometry only: eligibility and both players' independent confirmations belong to the host.
++        public static bool CanTouch(double x, double y, byte[] walkmask)
++        {
++            double dx = X - x, dy = Y - y;
++            if (walkmask?.Length != 640 * 360 || !(dx * dx + dy * dy < Radius * Radius)) return false;
++            bool Open(int col, int row) => walkmask[row * 640 + col] == 255;
++            int i = (int)x, j = (int)y, sx = System.Math.Sign(dx), sy = System.Math.Sign(dy);
++            if (!Open(i, j)) return false;
++            while (i != X || j != Y)
++            {
++                double tx = i == X ? double.PositiveInfinity : (i + (sx > 0 ? 1 : 0) - x) / dx;
++                double ty = j == Y ? double.PositiveInfinity : (j + (sy > 0 ? 1 : 0) - y) / dy;
++                // A corner touches both orthogonal neighbours as well as the diagonal.
++                if (tx <= ty && !Open(i + sx, j) || ty <= tx && !Open(i, j + sy)) return false;
++                if (tx <= ty) i += sx;
++                if (ty <= tx) j += sy;
++                if (!Open(i, j)) return false;
++            }
++            return true;
++        }
++
++        public static bool CanBoard(FerryTrip trip, bool paired, bool mirrorVerified)
++        {
++            if (trip.Paired != paired || (trip.KiteFirst && trip.MapId != Lantern)) return false;
++            if (trip.Mode == FerryMode.Practice)
++                return !paired && trip.MapId == Mirror && (uint)trip.PracticePart < 3;
++            if (trip.Mode != FerryMode.Full || trip.PracticePart != 0) return false;
++            if (paired) return mirrorVerified && trip.MapId == Mirror;
++            return trip.MapId == Mist || trip.MapId == Lantern || trip.MapId == Mirror;
++        }
++    }
++
++    public enum FerryMode { Full, Practice }
++    public enum FerryExit { Stay, Quay, Town }
++
++    public readonly struct FerryTrip
++    {
++        public readonly string MapId;
++        public readonly FerryMode Mode;
++        public readonly bool Paired;
++        public readonly bool KiteFirst;
++        public readonly int PracticePart; // 0 留位, 1 折返, 2 破屏
++        public FerryTrip(string mapId, FerryMode mode = FerryMode.Full, bool paired = false,
++            bool kiteFirst = false, int practicePart = 0)
++        { MapId = mapId; Mode = mode; Paired = paired; KiteFirst = kiteFirst; PracticePart = practicePart; }
++    }
++
++    // A factory stages only a playable map. Null means unavailable; keep the quay.
++    public interface IFerryVisit : System.IDisposable
++    {
++        string MapId { get; }
++        FerryExit Step(float ms);
++        void Draw();
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/FerryDriver.cs
+@@ -0,0 +1,107 @@
++using System;
++using DnfPixel.Progression;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class WorldDriver
++    {
++        internal readonly FerryRoutes Ferries = new FerryRoutes();
++        internal Func<bool> PreferKite;
++        internal bool FerryMenu { get; private set; }
++        internal bool FerryAway => Ferries.Current != null;
++        internal int FerryRow { get; private set; }
++        internal int FerryOption { get; private set; }
++        internal bool FerrySign => AtQuay && Quay.FerryConnected && Ferries.Count != 0 &&
++            FerrySolo && EchoLedger.Open(game.P);
++        bool FerryNear => Free && FerrySign && Quay.CanTouchFerry();
++        bool kiteFirst, drawFailed;
++
++        void OpenFerryMenu()
++        {
++            if (!FerryNear || TravelOpen) return;
++            FerryMenu = true;
++            try { kiteFirst = PreferKite?.Invoke() == true; }
++            catch (Exception) { kiteFirst = false; }
++            game.DiscoverSailings(false);
++            PickFerry(JournalBoat());
++            FaceLanding(Motion.Frame.Face);
++            BlockTravelInput();
++        }
++
++        internal void PickFerry(int index)
++        {
++            if (!FerryMenu || waitRelease || (uint)index >= Ferries.Count) return;
++            FerryRow = index;
++            FerryOption = Ferries[index].Id == FerryBoard.Lantern && kiteFirst ? 1 : 0;
++        }
++
++        internal void PickFerryOption(int option)
++        {
++            if (!FerryMenu || waitRelease || (uint)option >= Ferries[FerryRow].Options.Length) return;
++            FerryOption = option;
++            if (Ferries[FerryRow].Id == FerryBoard.Lantern) kiteFirst = option == 1;
++        }
++
++        internal void DecideFerry(bool accept)
++        {
++            if (!FerryMenu || waitRelease) return;
++            FerryMenu = false;
++            BlockTravelInput();
++            if (!accept || !FerryNear) return;
++            if (!Ferries.TryOpen(FerryRow, FerryOption))
++            {
++                game.Message = "这趟船暂时停航，请留在埠内，稍后再试。";
++                return;
++            }
++            UnmarkDoor();
++            arrived = false;
++        }
++
++        internal void DrawFerry()
++        {
++            if (drawFailed) return;
++            try { Ferries.Visit.Draw(); }
++            catch (Exception) { drawFailed = true; } // Only Update may switch maps.
++        }
++
++        void VisitFrame(float ms)
++        {
++            FerryExit exit = FerryExit.Quay;
++            bool failed = drawFailed;
++            if (!failed)
++            {
++                try { exit = Ferries.Visit.Step(ms); }
++                catch (Exception) { failed = true; }
++            }
++            if (exit == FerryExit.Stay) return;
++            drawFailed = false;
++            Ferries.Close();
++            // Keep the loaded pier until town is fully staged, even on a forced evacuation.
++            Quay.Land(QuayMap.Home);
++            SyncJournalRoute();
++            FaceLanding(1);
++            BlockTravelInput();
++            if (exit == FerryExit.Town) { ReturnTown(false, false); return; }
++            game.Message = failed || exit != FerryExit.Quay ? "航程中断，已安全返埠。" : "已返埠。南栈桥可回暮铃镇。";
++        }
++
++        void FerryFrame(float ms)
++        {
++            keys.Poll();
++            try
++            {
++                if (keys.IsPressed(Mute)) controls.ToggleSound?.Invoke();
++                if (FerryAway) { VisitFrame(ms); return; }
++                int n = Ferries.Count, m = Ferries[FerryRow].Options.Length;
++                if (keys.IsPressed(Pause)) DecideFerry(false);
++                else if (keys.IsPressed(Interact)) DecideFerry(true);
++                else if (keys.IsPressed(MoveUp)) PickFerry((FerryRow + n - 1) % n);
++                else if (keys.IsPressed(MoveDown)) PickFerry((FerryRow + 1) % n);
++                else if (keys.IsPressed(MoveLeft)) PickFerryOption((FerryOption + m - 1) % m);
++                else if (keys.IsPressed(MoveRight)) PickFerryOption((FerryOption + 1) % m);
++            }
++            finally { keys.ClearUnconsumed(); }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/FerryHud.cs
+@@ -0,0 +1,70 @@
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class TownCanvas
++    {
++        // Keep the destination on the deck legible even when the caption sits above the roofline.
++        static void DrawFerryPointer()
++        {
++            const int x = 2 * FerryBoard.X, y = 2 * FerryBoard.Y;
++            var old = GUI.color;
++            for (int pass = 0; pass < 2; pass++)
++            {
++                int edge = pass == 0 ? 2 : 0;
++                GUI.color = pass == 0 ? new Color32(55,36,47,240) : new Color32(130,242,202,255);
++                void Dot(int dx, int dy) => GUI.DrawTexture(new Rect(x+dx-3-edge,y+dy-3-edge,6+2*edge,6+2*edge),Texture2D.whiteTexture);
++                for (int n = 0; n < 5; n++) Dot(0, -88 + 14*n);
++                for (int n = -4; n <= 4; n++) Dot(n*4, -4 - 4*System.Math.Abs(n));
++            }
++            GUI.color = old;
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        // Each release contributes one independent partial. A missing provider adds no menu row.
++        partial void RegisterMist();
++        partial void RegisterLantern();
++        partial void RegisterMirror();
++        partial void ReadLanternOrder(ref bool kiteFirst);
++        void AttachFerries()
++        {
++            // Optional registration must never prevent the original quay from loading.
++            try { RegisterMist(); } catch (System.Exception) { Debug.LogWarning("雾渡暂时停航。"); }
++            try { RegisterLantern(); } catch (System.Exception) { Debug.LogWarning("巡灯街暂时停航。"); }
++            try { RegisterMirror(); } catch (System.Exception) { Debug.LogWarning("双影馆暂时停航。"); }
++            world.PreferKite = () => { bool kite = false; ReadLanternOrder(ref kite); return kite; };
++        }
++
++        void FerrySignHud()
++        {
++            // Above the walker; the only clickable sign is the near-field prompt in QuayHud.
++            const int x = 2 * FerryBoard.X, y = 2 * FerryBoard.Y;
++            Panel(x - 53, y - 147, 106, 40);
++            Label(x - 35, y - 147, 90, "摆渡牌", world.Near == FerryBoard.Site ? small : body, 40);
++        }
++
++        void DrawFerryMenu()
++        {
++            var rows = world.Ferries;
++            int selected = world.FerryRow;
++            var route = rows[selected];
++            Panel(164, 97, 952, 526);
++            Label(210, 124, 680, "候钟埠   /   摆渡牌", title);
++            for (int i = 0; i < rows.Count; i++)
++                if (Button(210, 212 + 71*i, 286, rows[i].Label, selected == i))
++                { world.PickFerry(i); return; }
++            Label(538, 195, 518, route.Hint, body, 110);
++            if (game.Summoner) Label(538, 441, 518, ChorusEntry.FerryGuide(route.Id), small, 32);
++            for (int i = 0; i < route.Options.Length; i++)
++                if (Button(538 + 267*(i%2), 321 + 66*(i/2), 248, route.Options[i], world.FerryOption == i))
++                { world.PickFerryOption(i); return; }
++            if (Button(538, 477, 248, "确认前往", true)) { world.DecideFerry(true); return; }
++            if (Button(805, 477, 248, "留在埠内")) { world.DecideFerry(false); return; }
++            Label(210, 555, 868, Key(MoveUp)+" / "+Key(MoveDown)+" 换地点    "+
++                Key(MoveLeft)+" / "+Key(MoveRight)+" 换选项    "+Key(Interact)+" 确认    "+Key(Pause)+" 返回", small);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/FerryRoutes.cs
+@@ -0,0 +1,65 @@
++using System;
++using System.Collections.Generic;
++
++namespace DnfPixel.Adventure
++{
++    // Local visits never own a network ticket. A mirror room must go through the paired handshake.
++    internal sealed class FerryRoutes
++    {
++        internal sealed class Route
++        {
++            internal readonly string Id, Label, Hint;
++            internal readonly string[] Options;
++            internal Func<FerryTrip, IFerryVisit> Open;
++            internal Route(string id, string label, string hint, params string[] options)
++            { Id = id; Label = label; Hint = hint; Options = options; }
++        }
++
++        readonly Route[] routes = {
++            new Route(FerryBoard.Mist, "雾渡 · 夜航", "在缆桥和苇滩之间选路，取得信号后去北栈桥试灯。返埠后可另选一条路。", "登船去雾渡"),
++            new Route(FerryBoard.Lantern, "巡灯街 · 百工灯会", "引车到两座灯台，亲手点灯守火。失火可追回，也可等傀儡开罩。先点哪盏？", "先点铜叶", "先点纸鸢"),
++            new Route(FerryBoard.Mirror, "双影馆 · 演武", "留位引光，拨镜破屏后反击。完整演武可留纪念，单段练习不结算。", "完整演武", "练一段 · 留位", "练一段 · 折返", "练一段 · 破屏")
++        };
++        readonly List<Route> visible = new List<Route>();
++        internal int Count => visible.Count;
++        internal Route this[int i] => visible[i];
++        internal bool Register(string id, Func<FerryTrip, IFerryVisit> open)
++        {
++            var route = Array.Find(routes, r => r.Id == id);
++            if (route == null || open == null || route.Open != null) return false;
++            route.Open = open;
++            visible.Clear();
++            foreach (var row in routes) if (row.Open != null) visible.Add(row);
++            return true;
++        }
++
++        internal IFerryVisit Visit { get; private set; }
++        internal string Current { get; private set; }
++        internal bool TryOpen(int row, int option)
++        {
++            if (Visit != null || (uint)row >= Count || (uint)option >= visible[row].Options.Length) return false;
++            Route route = visible[row];
++            bool practice = route.Id == FerryBoard.Mirror && option > 0;
++            var trip = new FerryTrip(route.Id, practice ? FerryMode.Practice : FerryMode.Full,
++                kiteFirst: route.Id == FerryBoard.Lantern && option == 1, practicePart: practice ? option - 1 : 0);
++            if (!FerryBoard.CanBoard(trip, false, false)) return false;
++            try
++            {
++                Visit = route.Open(trip);
++                if (Visit?.MapId == route.Id) { Current = route.Id; return true; }
++            }
++            catch (Exception) { /* Failed staging leaves the existing quay intact. */ }
++            Close();
++            return false;
++        }
++
++        internal void Close()
++        {
++            var prior = Visit;
++            Visit = null;
++            Current = null;
++            try { prior?.Dispose(); }
++            catch (Exception) { /* A visit cannot hold the player on a failed map. */ }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/JournalRoute.cs
+@@ -0,0 +1,61 @@
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class QuayWalk
++    {
++        // The ferry is a sign, not a seventh indexed gate. Reuse the existing floor graph.
++        internal bool FerryGuide { get; private set; }
++        internal void PointToFerry()
++        {
++            if (FerryGuide || !FerryConnected) return;
++            Guide = -1;
++            Flood(new[] { FerryBoard.X, FerryBoard.Y });
++            FerryGuide = true;
++        }
++    }
++
++    internal sealed partial class WorldDriver
++    {
++        internal JournalTask QuayLead => AtQuay && FerrySolo && Destination < 0 ? game.OptionalLead : null;
++
++        void CrossWithJournal()
++        {
++            if (game.OptionalLead == null) game.StopTracking();
++            SyncJournalRoute();
++        }
++
++        // Only the selected optional target can own the path; never override five-door or party routing.
++        internal void SyncJournalRoute()
++        {
++            if (!AtQuay || !FerrySolo || Destination >= 0) return;
++            var lead = QuayLead;
++            if (lead?.Site == "south_ring")
++            {
++                if (FerrySign) { Quay.PointToFerry(); return; }
++                game.StopTracking();
++                game.Message = "摆渡牌暂时无法抵达。可从南栈桥回镇。";
++            }
++            else if (lead != null)
++            {
++                if (Quay.Guide != QuayMap.Home) Quay.PointTo(QuayMap.Home);
++                return;
++            }
++            if (Quay.FerryGuide || Quay.Guide == QuayMap.Home) Quay.PointTo(-1);
++        }
++
++        internal void CancelQuayLead()
++        {
++            if (QuayLead == null) return;
++            game.StopTracking();
++            SyncJournalRoute();
++        }
++
++        int JournalBoat()
++        {
++            var task = QuayLead;
++            if (task?.Site == "south_ring")
++                for (int i = 0; i < Ferries.Count; i++)
++                    if (task.Id == "sail:" + Ferries[i].Id) return i;
++            return 0;
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Adventure/JournalTasks.cs
++++ b/Assets/Campaign/Runtime/Adventure/JournalTasks.cs
+@@ -181,6 +181,7 @@
+             ListRegionalTasks(graph, rows, Fight, Delivery);
+             AddRumors(rows);
+             AddBounties(rows);
++            AddOptionalTasks(rows);
+         }
+ 
+         void ListRegionalTasks(ChapterOptions graph, List<JournalTask> rows,
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -44,7 +44,11 @@
+                 DataFolder = CampaignDataFolder.Open(Application.dataPath,
+                     Application.isEditor ? null : Application.persistentDataPath, Application.isEditor, out string folderNotice);
+                 string savePath = RosterSavePath();
++                CampaignDataFolder.UpgradeAdventures(DataFolder, config, 13);
+                 game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
++                CampaignDataFolder.MarkFirstCampaign(DataFolder, 13);
++                game.Sides = new DnfPixel.SideAdventures.SideStore(game.Service, RosterId, 13);
++                if (game.Sides.Pending) game.Message = "支线纪念仍待领取，请确认重试。";
+                 game.ShowSummit = OpenSummit;
+                 game.ShowHomecoming = first => world.OnHomecoming(first);
+                 keys = new InputRouter(new InputSettingsStore(Path.Combine(DataFolder, "input.json")));
+@@ -59,6 +63,7 @@
+                 InitPreferences();
+                 world = controls.OpenWorld(TownCanvas.Bytes("broken"),TownCanvas.Bytes("repaired"));
+                 canvas = new TownCanvas();
++                canvas.ReadKeepsakes = CurrentKeepsakes;
+                 AttachTravel();
+                 ConfigureExpedition(DataFolder, combatConfig.bytes);
+                 InitWardrobe();
+@@ -117,6 +122,7 @@
+ 
+         void DrawStage()
+         {
++            if (DrawMistStage()) return;
+             world.Sync();
+             var worn = Appearance;
+             trial.SetActive(game.InTrial);
+@@ -143,6 +149,11 @@
+             if (world==null) return;
+             FocusPreferences(focused);
+             if (focused) return;
++            if (world.Ferries.Visit is DnfPixel.MistCrossing.MistVisit mist)
++            {
++                mist.Click = mist.Back = false;
++                mist.Rooms.LoseFocus();
++            }
+             game?.Battle?.SuspendSummons();
+             game?.Trial.SuspendSummons();
+             world.Freeze();
+@@ -150,6 +161,7 @@
+         }
+         void OnDestroy()
+         {
++            world?.Ferries.Close();
+             StopExpedition();
+             CloseLobby();
+             DisposeFinale();
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistAcoustics.cs
+@@ -0,0 +1,89 @@
++using System;
++
++namespace DnfPixel.MistCrossing
++{
++    // One per visit. Read the completed 120 Hz frame before the next Step clears its flags.
++    // Nothing is scheduled ahead: a successful cut or flash must really cancel the attack.
++    internal sealed class MistAcoustics
++    {
++        readonly Action<string,int> queue;
++        int attempt, tick;
++        bool tested, lit;
++
++        internal MistAcoustics(Action<string,int> queue, bool ferryLamp)
++        {
++            this.queue = queue;
++            lit = ferryLamp;
++        }
++
++        void Play(string id, int ms = 0) => queue?.Invoke(id, ms);
++        static int Delay(int ticks) => (ticks * 1000 + 119) / 120;
++        internal void Silence() => Play("Reset");
++        internal void Begin(int next)
++        {
++            if (next <= attempt) return;
++            Silence();
++            attempt = next;
++            tick = 0;
++        }
++
++        bool Fresh(int room, int frame)
++        {
++            if (room <= 0 || room != attempt || frame <= tick) return false;
++            tick = frame;
++            return true;
++        }
++
++        internal void Map(MistVoyage voyage)
++        {
++            if (voyage.Exit != Exit.None) return;
++            if (!tested && voyage.Phase == MistPhase.Walk && voyage.LampTested)
++            {
++                tested = true;
++                Play(voyage.Signal == Signal.ShortFlash ? "MistFlash" : "MistBeam");
++            }
++            // P42 enters Complete only after the original seat has the saved receipt.
++            if (!lit && voyage.Phase == MistPhase.Complete)
++            {
++                lit = true;
++                Play("MistFerryLamp");
++            }
++        }
++
++        internal void Crew(int room, CrewBattle b)
++        {
++            if (!Fresh(room, b.Tick) || b.Cues == CrewCue.None) return;
++            bool Has(CrewCue flag) => (b.Cues & flag) != 0;
++            if (Has(CrewCue.Loss)) { Play("Defeat"); return; }
++            if (Has(CrewCue.Win)) { Play("RoomClear"); return; }
++            int until = Delay(CrewBattle.StrikeAt - b.Beat);
++            if (Has(CrewCue.Raise)) Play(b.Crab ? "MistHaul" : "MistWings", until);
++            if (Has(CrewCue.Lock)) Play(b.Crab ? "MistTaut" : "MistSwoop", until);
++            if (Has(CrewCue.Light)) Play("MistWick");
++            if (Has(CrewCue.Cut)) { Silence(); Play("MistSnap"); }
++            // Miss is also a Strike. A hollow landing replaces the body impact.
++            if (Has(CrewCue.Miss)) Play("MistHusk");
++            else if (Has(CrewCue.Strike)) Play(b.Crab ? "MistClaw" : "MistPounce");
++            if (Has(CrewCue.Hit)) Play("Hurt");
++        }
++
++        internal void Pilot(int room, PilotEncounter p)
++        {
++            if (!Fresh(room, p.Tick) || p.Cues == PilotCue.None) return;
++            bool Has(PilotCue flag) => (p.Cues & flag) != 0;
++            if (Has(PilotCue.Defeat)) { Play("Defeat"); return; }
++            if (Has(PilotCue.Victory)) { Play("RoomClear"); return; }
++            if (Has(PilotCue.Change)) { Silence(); Play("MistTurn"); return; }
++            if (Has(PilotCue.Tilt)) Play("MistOar", Delay(PilotEncounter.OutAt));
++            if (Has(PilotCue.Flash)) { Silence(); Play("MistFlash"); }
++            else if (Has(PilotCue.Lock)) Play("MistPin", Delay(PilotEncounter.OutAt - p.Age));
++            if (Has(PilotCue.Light)) Play("MistBeam");
++            if (Has(PilotCue.Spent)) Play("MistSpent");
++            if (Has(PilotCue.WaveOut)) Play(p.Phase == 1 ? "MistSwell" : "MistBreak");
++            if (Has(PilotCue.Reveal)) Play("MistGap", Delay(PilotEncounter.BackAt - p.Age));
++            if (Has(PilotCue.WaveBack)) Play("MistRecede");
++            if (Has(PilotCue.Hit)) Play("Hurt");
++            if (Has(PilotCue.Open)) Play("MistLoose");
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistContract.cs
+@@ -0,0 +1,6 @@
++namespace DnfPixel.MistCrossing
++{
++    public enum Route { None = 0, Cable = 1, Reed = 2 }
++    public enum Signal { None = 0, ShortFlash = 1, LongLight = 2 }
++    public enum Exit { None = 0, Quay = 1, Town = 2 }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistHud.cs
+@@ -0,0 +1,98 @@
++using System;
++using DnfPixel.Combat;
++using DnfPixel.MistCrossing;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class WorldDriver
++    {
++        internal void WalkMist(float ms, int x, int y, Func<double,double,bool> move) => MoveWalker(ms,x,y,move);
++    }
++
++    internal sealed partial class TownCanvas
++    {
++        internal static Texture2D LoadMistAtlas() => Load("Mist/mist-atlas",1920,1080);
++    }
++
++    public sealed partial class M4Game
++    {
++        partial void RegisterMist() => world.Ferries.Register(FerryBoard.Mist, trip =>
++            trip.MapId == FerryBoard.Mist && FerryBoard.CanBoard(trip,false,false) && !game.Pending ?
++                new MistVisit(game,world,keys,DrawMist) : null);
++
++        bool DrawMistStage()
++        {
++            if (!(world.Ferries.Visit is MistVisit visit) || !visit.Voyage.Fighting) return false;
++            trial.SetActive(false); view.SetVisible(true);
++            stage.orthographicSize = Mathf.Max(BattleSimulation.Height, BattleSimulation.Width / stage.aspect) / 64f;
++            var room = visit.Rooms;
++            view.SetBackdrop(battleMountain);
++            if (room.Crew != null) view.Draw(room.Crew.Battle,room.Paused,Appearance);
++            else view.DrawPilot(room.Pilot,room.Paused,Appearance);
++            return true;
++        }
++
++        void DrawMist(MistVisit visit)
++        {
++            var v = visit.Voyage;
++            var room = visit.Rooms;
++            string signal = v.Signal == MistCrossing.Signal.ShortFlash ? "短闪" : "长照";
++            string interact = Key(Interact), cancel = Key(Pause);
++            void Dialog(string titleText,string note,string primary,string secondary = null)
++            {
++                Panel(261,202,758,308);
++                Label(301,226,689,titleText,title);
++                Label(301,282,680,note,body,94);
++                if (Button(301,411,325,interact+"   "+primary,true)) visit.Click = true;
++                if (secondary != null && Button(657,411,322,cancel+"   "+secondary)) visit.Back = true;
++            }
++            if (v.Fighting)
++            {
++                if (room.Crew != null) DrawCrew(room.Crew);
++                else DrawPilotHud(room.Pilot);
++                if (room.Room.Summon != null) SummonBar(room.Room.Summon, room.Room);
++                if (room.Paused) Dialog("暂歇一刻", "离开后引航信号会熄灭。下一趟可重新选择航路。", "结束并返埠", "继续战斗");
++                return;
++            }
++            visit.Paint(canvas);
++            if (v.Phase == MistPhase.Record)
++            { Dialog("雾帆 · 待收录", "镇志尚未写入。请稍后再试，毋须重新挑战。", "重试收录"); return; }
++            if (v.Phase == MistPhase.Complete)
++            { Dialog("夜航归来", "「雾帆」已收入镇志，暮铃镇的渡口亮起了航灯。", "返回候钟埠"); return; }
++            if (v.Phase == MistPhase.Retry)
++            {
++                Dialog("雾中失航", v.LampTested ? "引航信号「"+signal+"」仍在。可从船头重新挑战艄公。" :
++                    "航路仍在。可以重新挑战，或返埠后另选一条。", "重试当前战斗", "返回候钟埠"); return;
++            }
++            if (v.Phase == MistPhase.Confirm)
++            {
++                switch (v.Prompt)
++                {
++                    case MistSite.Cable: Dialog("西侧缆桥 · 缆爪蟹", "引双钳锁住你，再回身打断绷索。胜后获得「短闪」。", "走缆桥", "再看看"); break;
++                    case MistSite.Reed: Dialog("东侧苇滩 · 罩灯蛾", "点亮一盏灯，待飞蛾扑来时闪开。胜后获得「长照」。", "走苇滩", "再看看"); break;
++                    case MistSite.Board: Dialog("北栈桥 · 逆桨艄公", signal+"已试亮。可用引航信号，也可避浪后绕背反击。", "登船挑战", "暂不上船"); break;
++                    case MistSite.Quay: Dialog("返回候钟埠", "本趟航程结束，信号随船熄灭。下次可另选航路。", "免费返埠", "继续夜航"); break;
++                }
++                return;
++            }
++            // Leave the ferry's sail and both hand signals unobstructed in the centre.
++            Panel(18,14,475,84);
++            Label(34,17,422,"雾渡  /  夜航",body,34);
++            Label(34,52,450,v.Route == Route.None ? "西行缆桥，东走苇滩。确认前可以换路。" :
++                v.LampTested ? signal+"已试亮 · 继续向北登船" : "已获「"+signal+"」 · 沿栈桥向北，在帆灯下试亮",small,36);
++            if (Button(1036,20,207,cancel+"  返埠")) visit.Back = true;
++            string hint = v.Nearby() switch {
++                MistSite.Cable => "查看缆桥", MistSite.Reed => "查看苇滩", MistSite.Board => "准备登船",
++                MistSite.Lamp => "试灯 · "+signal, MistSite.Quay => "返回候钟埠", _ => null
++            };
++            if (hint != null)
++            {
++                int y = v.Y > 264 ? 361 : 628;
++                Panel(431,y,418,74);
++                if (Button(447,y+12,386,interact+"   "+hint,true)) visit.Click = true;
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistRecord.cs
+@@ -0,0 +1,33 @@
++using System;
++using DnfPixel.SideAdventures;
++
++namespace DnfPixel.MistCrossing
++{
++    // The receipt belongs to the original seat and survives retries of this trip.
++    internal sealed class MistRecord
++    {
++        readonly ISideKeepsakes store;
++        readonly string character;
++        internal readonly string RunId = Guid.NewGuid().ToString("N");
++        bool submitted;
++
++        internal MistRecord(ISideKeepsakes store)
++        {
++            this.store = store;
++            character = store.State.CharacterId;
++            if (string.IsNullOrEmpty(character) || store.Pending) throw new InvalidOperationException();
++        }
++
++        internal void Save(MistVoyage voyage)
++        {
++            if (voyage.Phase != MistPhase.Record || store.State.CharacterId != character) return;
++            if (!submitted && store.Pending) return;
++            var result = submitted && store.Pending ? store.Retry() :
++                store.FinishSolo(SideActivity.MistCrossing, RunId, true, false);
++            submitted = true;
++            if ((result == SideResult.Applied || result == SideResult.AlreadyApplied) &&
++                !store.Pending && store.State.CharacterId == character && store.State.MistSail)
++                voyage.Recorded();
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistRooms.cs
+@@ -0,0 +1,125 @@
++using System;
++using System.Collections.Generic;
++using DnfPixel.Adventure;
++using DnfPixel.Combat;
++using DnfPixel.Input;
++using DnfPixel.Progression;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.MistCrossing
++{
++    // The ferry owns InputRouter.Poll/Clear. Buffer short taps over sub-tick frames here.
++    internal sealed class MistRooms
++    {
++        readonly CombatFrameClock clock = new CombatFrameClock();
++        readonly HashSet<InputActionId> taps = new HashSet<InputActionId>();
++        readonly CombatBuild build;
++        readonly CombatConfig config;
++        readonly string[] slots;
++        readonly bool summoner;
++        readonly ChorusEntry entry;
++        internal CrewBattle Crew { get; private set; }
++        internal PilotBattle Pilot { get; private set; }
++        internal BattleSimulation Room => Crew?.Battle ?? Pilot?.Room;
++        internal bool Paused { get; private set; }
++        internal readonly MistAcoustics Sounds;
++        int attempt;
++        int? tx, ty;
++        bool release;
++
++        internal MistRooms(Campaign game)
++        {
++            build = game.Service.CreateBuild(); config = game.Service.Catalog.Config;
++            summoner = game.Summoner;
++            entry = new ChorusEntry(game);
++            Sounds = new MistAcoustics(game.Sound, game.Sides.State.FerryLamp);
++            slots = game.P.skillLoadout.Snapshot(build);
++        }
++
++        internal void Start(MistVoyage v)
++        {
++            Clear();
++            attempt = v.Attempt;
++            Sounds.Begin(attempt);
++            if (v.Phase == MistPhase.Crew)
++                Crew = new CrewBattle(v.Route,summoner,config,build,slots,SummonGear.Attach);
++            else if (v.Phase == MistPhase.Pilot)
++                Pilot = new PilotBattle(v.Route,v.Signal,summoner,config,build,slots,SummonGear.Attach);
++            else throw new InvalidOperationException();
++            entry.Admit(Room);
++        }
++
++        internal void Clear()
++        {
++            ResetKeys();
++            Crew?.Retreat();
++            Pilot?.Room.DismissSummons();
++            Crew = null; Pilot = null; Paused = false;
++        }
++
++        internal void LoseFocus()
++        {
++            if (Room == null) return;
++            Paused = true;
++            Room.SuspendSummons();
++            Sounds.Silence();
++            ResetKeys();
++        }
++
++        void ResetKeys()
++        {
++            Room?.ClearPendingInput();
++            taps.Clear(); tx = ty = null; clock.Clear(); release = true;
++        }
++
++        internal void Step(MistVoyage v, float ms, Func<InputActionId,bool> pressed,
++            Func<InputActionId,bool> held, bool clicked = false, bool back = false)
++        {
++            if (release && !held(Interact)) release = false;
++            if (back || pressed(Pause)) { Paused = !Paused; if (Paused) Sounds.Silence(); ResetKeys(); return; }
++            if (Paused)
++            {
++                if (clicked || !release && pressed(Interact)) v.Dispose();
++                return;
++            }
++            int x = (held(MoveRight)?1:0)-(held(MoveLeft)?1:0);
++            int y = (held(MoveDown)?1:0)-(held(MoveUp)?1:0);
++            foreach (var a in InputActionCatalog.All)
++                if (a.Listed && pressed(a.Id) && !(a.Id == Interact && release)) taps.Add(a.Id);
++            if (taps.Contains(Traverse) && !tx.HasValue)
++            {
++                tx = x == 0 && y == 0 && !summoner ? Room.Facing : x; ty = y;
++            }
++            int ticks = clock.AccumulateMs(ms);
++            if (ticks == 0) return;
++            bool Down(InputActionId key) => taps.Contains(key);
++            string Slot(InputActionId key,int i) => Down(key) && i < slots.Length ? slots[i] : null;
++            var first = new CombatCommand(x,y,Down(BasicAttack),Down(Chase),Down(Break),Down(Guard),Down(Jump),
++                Slot(SkillSlotF,0),Slot(SkillSlotG,1),Slot(SkillSlotH,2),Down(Updraft),Down(Traverse),tx,ty);
++            if (summoner) first = SummonControls.Read(x,y,Down,held,true,tx,ty,first);
++            var repeat = new CombatCommand(x,y,held:first.Held);
++            bool interact = Down(Interact);
++            // Signals and lamps own the interaction edge, even on the second bank.
++            if (summoner && !interact && Down(InputActionId.Tidehart)) Room.PressTidehart();
++            taps.Clear(); tx = ty = null;
++            for (int i=0; i<ticks && v.Fighting; ++i)
++            {
++                var command = i == 0 ? first : repeat;
++                if (Crew != null)
++                {
++                    Crew.Step(command,i == 0 && interact);
++                    Sounds.Crew(attempt, Crew);
++                    if (Crew.Won || Crew.Lost)
++                        v.ResolveCrew(attempt,Crew.Route,Crew.Won,Crew.Signal);
++                }
++                else
++                {
++                    Pilot.Step(command,i == 0 && interact);
++                    Sounds.Pilot(attempt, Pilot.Pilot);
++                    if (Pilot.Result != PilotResult.Fighting)
++                        v.ResolvePilot(attempt,Pilot.Result == PilotResult.Victory);
++                }
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistVisit.cs
+@@ -0,0 +1,104 @@
++using System;
++using DnfPixel.Adventure;
++using DnfPixel.Input;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.MistCrossing
++{
++    internal sealed class MistVisit : IFerryVisit
++    {
++        public string MapId => FerryBoard.Mist;
++        internal readonly MistVoyage Voyage;
++        internal readonly MistRooms Rooms;
++        readonly MistRecord record;
++        readonly WorldDriver world;
++        readonly InputRouter keys;
++        readonly Action<MistVisit> draw;
++        readonly Texture2D atlas;
++        internal bool Click, Back;
++        bool disposed;
++        double litMs;
++
++        internal MistVisit(Campaign game, WorldDriver world, InputRouter keys, Action<MistVisit> draw)
++        {
++            this.world = world; this.keys = keys; this.draw = draw;
++            record = new MistRecord(game.Sides);
++            Rooms = new MistRooms(game);
++            try
++            {
++                var west = TownCanvas.Bytes("Mist/mist-west");
++                var east = TownCanvas.Bytes("Mist/mist-east");
++                atlas = TownCanvas.LoadMistAtlas();
++                Voyage = new MistVoyage(west,east,atlas != null);
++            }
++            catch (Exception)
++            {
++                Voyage = new MistVoyage(null,null,false);
++            }
++        }
++
++        public FerryExit Step(float ms)
++        {
++            var v = Voyage;
++            if (v.Exit == Exit.Town) return FerryExit.Town;
++            if (disposed || v.Exit != Exit.None) return FerryExit.Quay;
++            bool pressed = Click || keys.IsPressed(Interact);
++            bool back = Back || keys.IsPressed(Pause);
++            bool held = keys.IsHeld(Interact);
++            litMs += ms;
++            if (v.Fighting)
++            {
++                Rooms.Step(v,ms,keys.IsPressed,keys.IsHeld,Click,Back);
++                if (!v.Fighting)
++                {
++                    Rooms.Clear();
++                    if (v.Phase == MistPhase.Record) record.Save(v);
++                }
++            }
++            else if (v.Phase == MistPhase.Record)
++            {
++                if (pressed) record.Save(v);
++            }
++            else
++            {
++                if (v.Phase == MistPhase.Walk)
++                    world.WalkMist(ms,keys.Axis(MoveLeft,MoveRight),keys.Axis(MoveUp,MoveDown),v.Move);
++                bool test = v.Nearby() == MistSite.Lamp && pressed;
++                v.Input(pressed,held,back,keys.IsPressed(Retry));
++                if (test && v.LampTested) litMs = 0;
++                if (v.Fighting) Rooms.Start(v);
++            }
++            Rooms.Sounds.Map(v);
++            Click = Back = false;
++            return v.Exit == Exit.None ? FerryExit.Stay : FerryExit.Quay;
++        }
++
++        internal void Paint(TownCanvas canvas)
++        {
++            if (Event.current.type != EventType.Repaint || !atlas) return;
++            var rect = new Rect(0,0,1280,720);
++            void Tile(int i) => GUI.DrawTextureWithTexCoords(rect,atlas,
++                new Rect((i%3)/3f,(2-i/3)/3f,1f/3f,1f/3f),true);
++            Tile(0); Tile(1); Tile(2);
++            Tile(3+(int)Voyage.Route);
++            bool flash = Voyage.Signal == Signal.ShortFlash && world.Animate && litMs%1400 >= 320;
++            Tile(6 + (Voyage.LampTested && !flash ? (int)Voyage.Signal : 0));
++            canvas.DrawWalker(world,2*(int)(Voyage.X+.5),2*(int)(Voyage.Y+.5));
++        }
++
++        public void Draw()
++        {
++            if (!disposed && Voyage.Exit == Exit.None) draw(this);
++        }
++
++        public void Dispose()
++        {
++            if (disposed) return;
++            disposed = true;
++            if (Voyage.Exit != Exit.Town) Rooms.Sounds.Silence();
++            Voyage.Dispose(); Rooms.Clear();
++            if (atlas) UnityEngine.Object.Destroy(atlas);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/MistVoyage.cs
+@@ -0,0 +1,162 @@
++using System;
++using System.Security.Cryptography;
++
++namespace DnfPixel.MistCrossing
++{
++    internal enum MistPhase { Walk, Confirm, Crew, Pilot, Retry, Record, Complete, Left }
++    internal enum MistSite { None, Cable, Reed, Lamp, Board, Quay }
++
++    // One instance per ferry trip. Nothing here is a character flag or an inventory item.
++    internal sealed class MistVoyage : IDisposable
++    {
++        const string West = "F8FD8DEAE82366EC60E824B01A9C4F57629BD94E02842CF16AAA38725C2AB36B";
++        const string East = "F92E4787AD0A149C26592721D269882CCA20C9600EF1E8D7FC4AF5A97F1B5F6A";
++        readonly byte[] west, east;
++        internal double X { get; private set; } = 320;
++        internal double Y { get; private set; } = 248;
++        internal MistPhase Phase { get; private set; }
++        internal MistSite Prompt { get; private set; }
++        internal Route Route { get; private set; }
++        internal Signal Signal { get; private set; }
++        internal Exit Exit { get; private set; }
++        internal bool LampTested { get; private set; }
++        internal int Attempt { get; private set; }
++        internal bool Fighting => Phase == MistPhase.Crew || Phase == MistPhase.Pilot;
++        bool release = true;
++
++        internal MistVoyage(byte[] west, byte[] east, bool artReady)
++        {
++            if (!artReady || west?.Length != 640*360 || east?.Length != 640*360)
++            { Leave(Exit.Town); return; }
++            this.west = (byte[])west.Clone(); this.east = (byte[])east.Clone();
++            using var hash = SHA256.Create();
++            string Digest(byte[] data) => BitConverter.ToString(hash.ComputeHash(data)).Replace("-", "");
++            if (Digest(this.west) != West || Digest(this.east) != East) Leave(Exit.Town);
++        }
++
++        internal bool Open(int x, int y)
++        {
++            if (Exit != Exit.None || (uint)x >= 640 || (uint)y >= 360) return false;
++            int i = 640*y + x;
++            if (Signal == Signal.None) return y >= 172 && (west[i] != 0 || east[i] != 0);
++            return (LampTested || y >= 124) && (Route == Route.Cable ? west[i] : east[i]) != 0;
++        }
++
++        internal bool Move(double dx, double dy)
++        {
++            if (Phase != MistPhase.Walk || !(Math.Abs(dx) <= 640 && Math.Abs(dy) <= 360)) return false;
++            double ox = X, oy = Y;
++            int steps = (int)Math.Ceiling(Math.Max(Math.Abs(dx), Math.Abs(dy)));
++            for (int i=0; i<steps; ++i)
++            {
++                double nx = X + dx/steps, ny = Y + dy/steps;
++                if (Open((int)nx, (int)Y)) X = nx;
++                if (Open((int)X, (int)ny)) Y = ny;
++            }
++            return X != ox || Y != oy;
++        }
++
++        // A diagonal passing exactly through a corner must clear BOTH edge cells.
++        internal static bool InReach(double x, double y, int tx, int ty, Func<int,int,bool> floor)
++        {
++            double dx = tx-x, dy = ty-y;
++            if (!(dx*dx + dy*dy < 32*32)) return false;
++            int a = (int)x, b = (int)y, sx = Math.Sign(dx), sy = Math.Sign(dy);
++            if (!floor(a,b)) return false;
++            while (a != tx || b != ty)
++            {
++                double u = a == tx ? double.PositiveInfinity : (a + (sx>0 ? 1 : 0) - x)/dx;
++                double v = b == ty ? double.PositiveInfinity : (b + (sy>0 ? 1 : 0) - y)/dy;
++                if (u <= v && !floor(a+sx,b) || v <= u && !floor(a,b+sy)) return false;
++                if (u <= v) a += sx;
++                if (v <= u) b += sy;
++                if (!floor(a,b)) return false;
++            }
++            return true;
++        }
++
++        internal MistSite Nearby()
++        {
++            if (Phase != MistPhase.Walk && Phase != MistPhase.Confirm) return MistSite.None;
++            bool Near(int x,int y) => InReach(X,Y,x,y,Open);
++            if (Near(320,296)) return MistSite.Quay;
++            if (Route == Route.None && Near(144,192)) return MistSite.Cable;
++            if (Route == Route.None && Near(496,192)) return MistSite.Reed;
++            if (Signal != Signal.None && Near(320,144)) return MistSite.Lamp;
++            if (LampTested && Near(320,80)) return MistSite.Board;
++            return MistSite.None;
++        }
++
++        // Called once per input frame, never for a companion or an OnGUI repaint.
++        internal void Input(bool pressed, bool held, bool cancel = false, bool retry = false)
++        {
++            if (Phase == MistPhase.Left || Phase == MistPhase.Record || Fighting) return;
++            if (release && held) return;
++            release = held;
++            if (cancel)
++            {
++                if (Phase == MistPhase.Confirm) { Phase = MistPhase.Walk; Prompt = MistSite.None; }
++                else if (Phase == MistPhase.Walk) { Prompt = MistSite.Quay; Phase = MistPhase.Confirm; }
++                else Leave(Exit.Quay);
++                return;
++            }
++            if (!pressed && !(retry && Phase == MistPhase.Retry)) return;
++            if (Phase == MistPhase.Complete) { Leave(Exit.Quay); return; }
++            if (Phase == MistPhase.Retry) { StartRoom(); return; }
++            if (Phase == MistPhase.Walk)
++            {
++                var site = Nearby();
++                if (site == MistSite.Lamp) { LampTested = true; return; }
++                if (site != MistSite.None) { Prompt = site; Phase = MistPhase.Confirm; }
++                return;
++            }
++            if (Prompt == MistSite.Quay) { Leave(Exit.Quay); return; }
++            if (Nearby() != Prompt || Prompt == MistSite.None) return;
++            if (Prompt == MistSite.Cable || Prompt == MistSite.Reed)
++                Route = Prompt == MistSite.Cable ? Route.Cable : Route.Reed;
++            StartRoom();
++        }
++
++        void StartRoom()
++        {
++            Prompt = MistSite.None;
++            Phase = LampTested ? MistPhase.Pilot : MistPhase.Crew;
++            ++Attempt;
++        }
++
++        internal bool ResolveCrew(int attempt, Route route, bool won, Signal signal)
++        {
++            if (Phase != MistPhase.Crew || attempt != Attempt || route != Route) return false;
++            var expected = Route == Route.Cable ? Signal.ShortFlash : Signal.LongLight;
++            if (signal != (won ? expected : Signal.None)) return false;
++            Signal = signal;
++            if (won) { X = Route == Route.Cable ? 144 : 496; Y = 192; }
++            Phase = won ? MistPhase.Walk : MistPhase.Retry;
++            release = true;
++            return true;
++        }
++
++        internal bool ResolvePilot(int attempt, bool won)
++        {
++            if (Phase != MistPhase.Pilot || attempt != Attempt) return false;
++            Phase = won ? MistPhase.Record : MistPhase.Retry;
++            release = true;
++            return true;
++        }
++
++        internal void Recorded()
++        {
++            if (Phase == MistPhase.Record) Phase = MistPhase.Complete;
++        }
++
++        void Leave(Exit target)
++        {
++            if (Exit != Exit.None) return;
++            Phase = MistPhase.Left; Prompt = MistSite.None;
++            Route = Route.None; Signal = Signal.None; LampTested = false;
++            Exit = target;
++        }
++
++        public void Dispose() => Leave(Exit.Quay);
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/OptionalJournal.cs
+@@ -0,0 +1,95 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using DnfPixel.Progression;
++using DnfPixel.SideAdventures;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class Campaign
++    {
++        // Discovery is local to this character session; confirmed souvenirs survive reload.
++        readonly HashSet<string> seenSailings = new HashSet<string>(StringComparer.Ordinal);
++        FerryRoutes journalRoutes;
++        SideStore journalOwner;
++
++        internal void AttachJournalRoutes(FerryRoutes routes)
++        {
++            journalRoutes = routes;
++            leadSource = null;
++        }
++
++        bool ReadSailings(out SideState state)
++        {
++            if (Sides != journalOwner)
++            {
++                seenSailings.Clear();
++                journalOwner = Sides;
++            }
++            state = default;
++            if (Sides == null) return false;
++            var dir = Directory.GetParent(Service.StorageDescription);
++            string owner = dir?.Parent?.Name == "Characters" ? dir.Name : "default";
++            state = Sides.State;
++            return state.CharacterId == owner;
++        }
++
++        internal void DiscoverSailings(bool lanternOnly)
++        {
++            if (journalRoutes == null || !EchoLedger.Open(P) || !ReadSailings(out _)) return;
++            for (int i = 0; i < journalRoutes.Count; i++)
++            {
++                string id = journalRoutes[i].Id;
++                if (!lanternOnly || id == FerryBoard.Lantern) seenSailings.Add(id);
++            }
++        }
++
++        internal JournalTask OptionalLead
++        {
++            get
++            {
++                if (pinnedId == null || !(pinnedId.StartsWith("hunt:", StringComparison.Ordinal) ||
++                    pinnedId.StartsWith("sail:", StringComparison.Ordinal))) return null;
++                var current = JournalLead;
++                return pinnedId == current?.Id ? current : null;
++            }
++        }
++
++        // No call to a challenge factory, an award handler or a transaction from the journal.
++        void AddOptionalTasks(List<JournalTask> rows)
++        {
++            for (int chapter = 1; chapter <= 4; chapter++)
++            {
++                var rumor = Rumors.Chapter(chapter);
++                if (!rumor.Done) continue;
++                bool done = HasSeal(chapter);
++                string name = chapter switch { 1 => "引灯匠", 2 => "脱钩车", 3 => "引潮贝", _ => "校时官" };
++                string place = chapter switch { 1 => "东街 · 裂墙旧址", 2 => "北街 · 班次牌", 3 => "西河 · 渡口", _ => "南街 · 星井" };
++                rows.Add(new JournalTask(chapter, JournalGroup.Rumor, "hunt:" + chapter, "挑战 · " + name,
++                    done ? "原址可回看或再战，纪念只领一次" : "回访原址，选择挑战并击败" + name,
++                    place, rumor.Name + "原址 · 获胜自动收录", done ? "首胜 1/1 · 已收录" : "首胜 0/1 · 可选",
++                    SealLabel(chapter), done ? null : rumor.Site, done));
++            }
++
++            if (!ReadSailings(out var state)) return;
++            void Sailing(string map, bool done, string title, string goal, string contact, string reward)
++            {
++                if (!done && (!EchoLedger.Open(P) || !seenSailings.Contains(map))) return;
++                bool available = false;
++                for (int i = 0; i < (journalRoutes?.Count ?? 0); i++)
++                    if (journalRoutes[i].Id == map) available = true;
++                if (!done && !available) return;
++                var group = map == FerryBoard.Lantern ? JournalGroup.Commission : JournalGroup.Rumor;
++                rows.Add(new JournalTask(4, group, "sail:" + map, title, goal,
++                    "南街阵 → 候钟埠 · 摆渡牌", contact, done ? "首胜 1/1 · 已收录" : "首胜 0/1 · 可选",
++                    reward, done ? null : "south_ring", done));
++            }
++            Sailing(FerryBoard.Mist, state.MistSail, "雾渡夜航", "到雾渡选一路，试灯后完成夜航",
++                "雾渡 · 首航胜利后收录", "镇志「雾帆」插页、暮铃镇渡口航灯");
++            Sailing(FerryBoard.Lantern, state.LanternUnlocked, "百工灯会", "到巡灯街引车点亮两台，清场后举灯返镇",
++                "严砧和青棠 · 返镇后可在公告栏换景", "铜叶、纸鸢两景和青棠节装");
++            Sailing(FerryBoard.Mirror, state.MirrorBadge, "双影演武", "在双影馆完成整场演武，练一段不计",
++                "双影馆 · 单人也能完成", "「双影」名牌 · 单双人共用一次");
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Adventure/QuayCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayCanvas.cs
+@@ -97,7 +97,7 @@
+                 var marker = q.Map.sites[i].marker;
+                 Mark(i,2*marker[0],2*marker[1],i==near);
+             }
+-            if (q.Guide >= 0 && near != q.Guide)
++            if (q.FerryGuide ? !q.CanTouchFerry() : q.Guide >= 0 && near != q.Guide)
+             {
+                 int step = 0;
+                 var color = GUI.color;
+@@ -110,6 +110,7 @@
+                 }
+                 GUI.color = color;
+             }
++            if (world.FerrySign) DrawFerryPointer();
+             DrawWalker(world,2*(int)(q.X+.5),2*(int)(q.Y+.5));
+             GUI.DrawTexture(area,pier[3]);
+         }
+--- a/Assets/Campaign/Runtime/Adventure/QuayHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayHud.cs
+@@ -8,6 +8,7 @@
+         partial void BlockAtlasShortcut(ref bool blocked) => blocked |= world.AtQuay || world.TravelOpen || world.Party != null;
+         void AttachTravel()
+         {
++            AttachFerries();
+             world.LoadQuay = canvas.PrepareQuay;
+             world.LoadTown = canvas.PrepareTown;
+             world.HasLight = canvas.LoadTravelMarks();
+@@ -26,17 +27,29 @@
+             Panel(18,14,1244,62);
+             Label(38,22,300,"候钟埠   /   云栈街",title);
+             int target = world.Destination;
+-            Label(373,23,350,target < 0 ? "北院终局 · 四角回响 · 南阵回镇" : "引路 · " + QuayMap.Names[target],small);
++            var journalTarget = world.QuayLead;
++            if (journalTarget != null)
++            {
++                string via = journalTarget.Site == "south_ring" ? "摆渡牌" : "南阵回镇";
++                Label(373,23,350,via + " · " + journalTarget.Title,small);
++                if (Button(730,20,137,"取消追踪")) world.CancelQuayLead();
++            }
++            else Label(373,23,350,target < 0 ? "北院终局 · 四角回响 · 南阵回镇" : "引路 · " + QuayMap.Names[target],small);
+             if (target >= 0 && Button(730,20,137,"停止引路")) world.UnmarkDoor();
+             if (Button(877,20,131,world.Animate ? "关闭动效" : "开启动效")) world.Animate = !world.Animate;
+             if (Button(1017,20,110,world.Running ? "步行" : "跑步")) world.Running = !world.Running;
+             if (Button(1137,20,108,"暂停")) { controls.SetPaused(true); EnterPause(); return; }
+             const int y = 632;
+             int near = world.Quay.Nearby();
++            if (world.FerrySign) FerrySignHud();
+             Panel(18,y,520,74);
+             Panel(765,y,497,74);
+             Label(38,y+4,480,game.Message,small,66);
+-            if (near >= 0)
++            if (world.Near == FerryBoard.Site)
++            {
++                if (Button(785,y+12,457,Key(Interact)+"   摆渡牌 · 查看行程",true)) TouchSite();
++            }
++            else if (near >= 0)
+             {
+                 if (Button(785,y+12,457,Key(Interact)+"   "+QuayMap.Names[near],true)) TouchSite();
+             }
+--- a/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayTravel.cs
+@@ -8,7 +8,8 @@
+     internal sealed partial class WorldDriver
+     {
+         internal QuayWalk Quay { get; private set; }
+-        internal string MapId => Quay?.Map.mapId ?? "dusk_town";
++        bool FerrySolo => Party == null;
++        internal string MapId => Ferries.Current ?? Quay?.Map.mapId ?? "dusk_town";
+         internal Func<QuayWalk> LoadQuay;
+         internal Func<bool,TownWalkV02> LoadTown;
+         internal Action TravelFence, TitleRetry;
+@@ -16,9 +17,9 @@
+         internal int Destination { get; private set; } = -1;
+         internal int Prompt { get; private set; } = -1;
+         internal int Option { get; private set; }
+-        internal bool AtQuay => Quay != null;
++        internal bool AtQuay => Quay != null && !FerryAway;
+         internal bool SouthRingOpen => EchoLedger.Open(game.P) || game.ReadSummit().Ready;
+-        internal bool TravelOpen => Prompt >= 0 || Departing;
++        internal bool TravelOpen => Prompt >= 0 || Departing || FerryMenu || FerryAway;
+         internal bool Animate = true, HasLight;
+         internal bool Departing => departure >= 0;
+         internal double Millis { get; private set; }
+@@ -34,7 +35,7 @@
+         bool Free => game.Walking && Panel == 0 && !controls.Paused;
+         int NearDoor()
+         {
+-            if (!Free) return -1;
++            if (!Free || FerryMenu || FerryAway) return -1;
+             if (AtQuay) return Quay.Nearby();
+             double x = Nav.X - 846, y = Nav.Y - 602;
+             return x*x + y*y < 1600 && SouthRingOpen ? QuayMap.South : -1;
+@@ -64,6 +65,7 @@
+                 game.Message = AtQuay ? "单人回响，退组后可进。" : "集结中。请先前往南街阵，或离开队伍。";
+                 return;
+             }
++            if (id == FerryBoard.Site) { OpenFerryMenu(); return; }
+             if (gate < 0) { if (!AtQuay) game.OpenSite(id); return; }
+             Prompt = gate; Option = 0; Motion.Reset(); BlockTravelInput();
+         }
+@@ -94,7 +96,7 @@
+                     Quay = next;
+                 }
+                 catch (Exception) { game.Message = "栈桥未接通，仍在南街。靠近阵心重试。"; return; }
+-                game.StopTracking(); FaceLanding(1); BlockTravelInput();
++                CrossWithJournal(); FaceLanding(1); BlockTravelInput();
+                 arrived = true; elapsed = 0;
+                 game.Message = "南边的铜圈可随时回镇。";
+             }
+@@ -168,7 +170,8 @@
+                 if (titleOnFailure) TitleRetry?.Invoke();
+                 return false;
+             }
+-            entered = -1; Quay = null; UnmarkDoor(); game.StopTracking();
++            entered = -1; Quay = null; UnmarkDoor();
++            if (spawn || game.OptionalLead == null) game.StopTracking();
+             arrived = !spawn; elapsed = 0;
+             FaceLanding(spawn ? 1 : -1);
+             game.Message = spawn ? "已回到暮铃镇南门。" : "已回到南街。";
+@@ -180,6 +183,7 @@
+             {
+                 Millis += ms; elapsed += ms;
+                 if (game.TrackedSite != null && Destination >= 0) UnmarkDoor();
++                SyncJournalRoute();
+                 if (Departing)
+                 {
+                     if (elapsed >= 600)
+@@ -196,6 +200,7 @@
+                 if (waitRelease) { controls.Flush(); return true; }
+             }
+             if ((!TravelOpen && !DoorResult) || controls.Paused) return false;
++            if (FerryMenu || FerryAway) { FerryFrame(ms); return true; }
+             keys.Poll();
+             try
+             {
+--- a/Assets/Campaign/Runtime/Adventure/QuayWalk.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayWalk.cs
+@@ -51,6 +51,8 @@
+         internal double X { get; private set; }
+         internal double Y { get; private set; }
+         internal string Heading { get; private set; }
++        internal bool FerryConnected { get; }
++        internal bool CanTouchFerry() => FerryConnected && FerryBoard.CanTouch(X, Y, mask);
+         internal QuayWalk(QuayMap map, byte[] floor)
+         {
+             if (map?.Valid() != true || floor?.Length != parent.Length || Array.Exists(floor, p => p != 0 && p != 255))
+@@ -58,6 +60,7 @@
+             Map = map; mask = floor;
+             // All door centres, post-fight positions and the return ring must share the spawn component.
+             Flood(map.arrival.solo);
++            FerryConnected = parent[FerryBoard.Y * 640 + FerryBoard.X] != 0;
+             foreach (var g in map.sites)
+                 if (parent[Index(g.center)] == 0 || parent[Index(g.solo)] == 0)
+                     throw new ArgumentException("候钟埠栈道不通：" + g.label);
+@@ -95,12 +98,13 @@
+         internal int Guide { get; private set; } = -1;
+         internal void PointTo(int gate)
+         {
++            FerryGuide = false;
+             Guide = gate;
+             if (gate >= 0) Flood(Map.sites[gate].center);
+         }
+         internal IEnumerable<int> Route()
+         {
+-            if (Guide < 0) yield break;
++            if (Guide < 0 && !FerryGuide) yield break;
+             int p = (int)X + 640*(int)Y;
+             while (p >= 0) { yield return p; p = parent[p] - 1; }
+         }
+--- a/Assets/Campaign/Runtime/Adventure/SoloAbilityHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/SoloAbilityHud.cs
+@@ -8,8 +8,8 @@
+             Panel(276,70,728,444);
+             Label(315,87,658,name,title);
+             Label(315,137,658,note,body,78);
+-            string guide = !summit ? "沿用已装招式 · 进入后锁定，重试保留原槽" : game.Summoner ?
+-                "三契与护阵可用 · 额外手令停用，回镇保留装配" : "基础招式可用 · 留痕开核后可用挑星与远岫";
++            string guide = !summit ? (game.Summoner ? "进入后锁定原槽 · 回响停用合奏与变招" : "沿用已装招式 · 进入后锁定，重试保留原槽") : game.Summoner ?
++                "三契与护阵可用 · 手令、合奏与变招停用，保留装配" : "基础招式可用 · 留痕开核后可用挑星与远岫";
+             Label(315,221,658,guide,small,35);
+             for (int i = 0; i < rows.Length; i++)
+                 Label(315,264+41*i,658,rows[i].Caption(Key(Campaign.Slots[i])),
+--- a/Assets/Campaign/Runtime/Adventure/SoundBank.cs
++++ b/Assets/Campaign/Runtime/Adventure/SoundBank.cs
+@@ -69,6 +69,27 @@
+             "V12Far" => (2, 127),
+             "V12Clear" => (1, 256),
+             "V12Fail" => (1, 241),
++            "MistWick" => (1, 143),
++            "MistFlash" => (1, 154),
++            "MistBeam" => (1, 402),
++            "MistFerryLamp" => (1, 485),
++            "MistSpent" => (2, 109),
++            "MistHaul" => (0, 296),
++            "MistTaut" => (0, 204),
++            "MistSnap" => (1, 245),
++            "MistClaw" => (2, 174),
++            "MistWings" => (0, 305),
++            "MistSwoop" => (0, 219),
++            "MistPounce" => (2, 222),
++            "MistHusk" => (1, 236),
++            "MistOar" => (0, 272),
++            "MistPin" => (0, 196),
++            "MistSwell" => (1, 344),
++            "MistTurn" => (1, 418),
++            "MistBreak" => (1, 397),
++            "MistGap" => (0, 267),
++            "MistRecede" => (1, 462),
++            "MistLoose" => (1, 192),
+             _ => (4,0) };
+         internal static string Resolve(string id, string detail = null) => (id, detail) switch {
+             ("Warning", "watcher_charge") => "Warning",
+--- a/Assets/Campaign/Runtime/Adventure/SummonBar.cs
++++ b/Assets/Campaign/Runtime/Adventure/SummonBar.cs
+@@ -5,10 +5,13 @@
+ {
+     public sealed partial class M4Game
+     {
+-        void SummonBar(SummonPact s)
++        void SummonBar(SummonPact s, BattleSimulation crossing = null)
+         {
+-            Panel(22,595,1236,118);
+-            ChorusBar(s);
++            var battle = crossing ?? game.Battle;
++            // Keep the full pilot wave and the crab's floor warning visible under the HUD.
++            int top = crossing == null ? 595 : 148;
++            Panel(22,top,1236,118);
++            ChorusBar(battle, crossing != null, top);
+             string Status(int slot, int cd, string order, string cost)
+             {
+                 int life = s.Life(slot);
+@@ -16,20 +19,20 @@
+                 if (life <= SummonPact.Renewal) return $"剩 {life/120f:0.0}秒 · 长按续约";
+                 return $"{life/120f:0.0}秒 · " + (cd > 0 ? $"冷却 {cd/120f:0.0}" : order);
+             }
+-            Label(42,626,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,$"追令 {ManaRules.PetCost(0,false,false,20)}蓝",$"{ManaRules.PetCost(0,true,false,32)}蓝"),small,28);
+-            Label(436,626,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,$"截令 {ManaRules.PetCost(1,false,false,25)}蓝",$"并截令 {ManaRules.PetCost(1,true,false,25)}蓝"),small,28);
+-            Label(838,626,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞",$"{ManaRules.PetCost(2,true,false,22)}蓝"),small,28);
++            Label(42,top+31,390,Key(Chase)+" 火狐  "+Status(0,s.FoxCooldown,$"追令 {ManaRules.PetCost(0,false,false,20)}蓝",$"{ManaRules.PetCost(0,true,false,32)}蓝"),small,28);
++            Label(436,top+31,393,Key(Break)+" 铃鸮  "+Status(1,s.OwlCooldown,$"截令 {ManaRules.PetCost(1,false,false,25)}蓝",$"并截令 {ManaRules.PetCost(1,true,false,25)}蓝"),small,28);
++            Label(838,top+31,398,Key(Guard)+" 矿甲犰  "+Status(2,s.StoneCooldown,"冲撞",$"{ManaRules.PetCost(2,true,false,22)}蓝"),small,28);
+             for (int i = 0; i < Campaign.Slots.Length; ++i)
+             {
+-                if (game.Echo != null) { Label(42+i*398,654,394,EchoSlot(i),small,28); continue; }
+-                var id = game.Battle.SummonSlot(i);
++                if (crossing == null && game.Echo != null) { Label(42+i*398,top+59,394,EchoSlot(i),small,28); continue; }
++                var id = battle.SummonSlot(i);
+                 int k = SummonPact.ChoiceSlot(id);
+                 string text = "空槽";
+                 if (k >= 0)
+                 {
+-                    float cd = game.Battle.GetSkillCooldownMs(id) / 1000;
++                    float cd = battle.GetSkillCooldownMs(id) / 1000;
+                     int active = k == 1 ? s.Recall : k == 2 ? s.Feather : k == 3 ? s.Shelter : 0;
+-                    string hint = game.Battle.GetSkillAvailability(id) switch {
++                    string hint = battle.GetSkillAvailability(id) switch {
+                         SkillAvailability.NeedsPartner => SummonPact.ChoicePet(k) switch { 0 => "需火狐", 1 => "需铃鸮", 2 => "需矿甲犰", _ => "需伙伴" },
+                         SkillAvailability.NeedsTarget => "面向目标",
+                         SkillAvailability.LowMp => "蓝量不足",
+@@ -37,21 +40,22 @@
+                         _ => ""
+                     };
+                     string prompt = DnfPixel.Progression.SkillBook.Prompt(id,s.Orders);
+-                    text = VariantLabel(id,SummonPact.ChoiceName(k),prompt ?? (cd > 0 ?
++                    text = VariantLabel(battle,id,SummonPact.ChoiceName(k),prompt ?? (cd > 0 ?
+                         (active > 0 ? $"生效 {active/120f:0.0}  " : "") + $"冷却 {cd:0.0}秒" :
+                         $"{SummonPact.ChoiceCost(k)}蓝  {hint}"));
+                 }
+-                Label(42 + 398*i,654,394,Key(Campaign.Slots[i])+" "+text,small,28);
++                Label(42 + 398*i,top+59,394,Key(Campaign.Slots[i])+" "+text,small,28);
+             }
+             string ward = s.Ward > 0 ? "护阵中" : s.WardCooldown > 0 ? $"护阵 {s.WardCooldown/120f:0.0}秒" : "护阵";
+-            if (game.ClockFight && game.First.BellAvailable)
+-                foreach (var e in game.Battle.Enemies)
++            if (crossing != null) ward = crossing.Crew == null ? "发信号" : crossing.Crew.Crab ? "护阵停用" : "点灯";
++            else if (game.ClockFight && game.First.BellAvailable)
++                foreach (var e in battle.Enemies)
+                     if (e.IsAlive && e.Definition.kind == "boss" && e.CurrentAttack != null && (e.IsAttacking || e.IsWarning))
+                         ward = "敲钟优先";
+             string attack = s.Bond == 100 && s.Active > 0 ? "点按手击 · 长按 0.3秒合击" : "手击回蓝";
+-            Label(42,682,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,28);
+-            Label(540,682,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,28);
+-            Label(850,682,392,s.Hint ?? (Key(Pause)+" 暂停"),small,28);
++            Label(42,top+87,485,$"{Key(BasicAttack)} {attack}    共鸣 {s.Bond}",small,28);
++            Label(540,top+87,305,$"{Key(Interact)} {ward}    {Key(Jump)} 跳跃",small,28);
++            Label(850,top+87,392,s.Hint ?? (Key(Pause)+" 暂停"),small,28);
+         }
+     }
+ }
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -123,6 +123,7 @@
+         }
+         public void Dispose()
+         {
++            ReleaseKeepsakes();
+             if (chapterDecor) UnityEngine.Object.Destroy(chapterDecor);
+             DisposeQuay();
+             foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+--- a/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
++++ b/Assets/Campaign/Runtime/Adventure/WorldDriver.cs
+@@ -23,7 +23,8 @@
+             {
+                 int gate = NearDoor();
+                 if (gate >= 0) return QuayMap.Ids[gate];
+-                if (AtQuay) return null;
++                if (FerryAway) return null;
++                if (AtQuay) return FerryNear && !TravelOpen ? FerryBoard.Site : null;
+                 var site = Nav.Nearby(Visual.ClueHidden && !game.Rumors.Chapter(1).Done);
+                 return site != null && game.LandmarkVisible(site) ? site : null;
+             }
+@@ -36,6 +37,7 @@
+         internal WorldDriver(Campaign game, CampaignControls controls, InputRouter keys, byte[] broken, byte[] repaired)
+         {
+             this.game = game; this.controls = controls; this.keys = keys;
++            game.AttachJournalRoutes(Ferries);
+             if (game.P.classId == Progression.CharacterClassCatalog.Summoner) SummonMotion = new SummonTownMotion();
+             input = new TownInput(game, controls, keys) { Touch = Touch };
+             Nav = new TownWalkV02(broken, repaired);
+--- a/Assets/Campaign/Runtime/Combat/PetVariantBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/PetVariantBattle.cs
+@@ -98,7 +98,7 @@
+             string kind = "summon.hit." + familiarKeys[pet];
+             foreach (var enemy in enemies)
+             {
+-                if (!enemy.IsAlive || !c.Contains(enemy.X, enemy.Y) || !seen.Add(enemy.InstanceId)) continue;
++                if (enemy == Crew?.Knot || !enemy.IsAlive || !c.Contains(enemy.X, enemy.Y) || !seen.Add(enemy.InstanceId)) continue;
+                 total += ApplySummonHit(enemy, power, kind, intercept: false);
+             }
+             if (total <= 0) { Summon.Notice(Name(pet) + " · 未命中"); return; }
+--- a/Assets/Campaign/Runtime/Combat/TideBattle.cs
++++ b/Assets/Campaign/Runtime/Combat/TideBattle.cs
+@@ -64,7 +64,7 @@
+             float total = 0;
+             foreach (var target in enemies)
+             {
+-                if (!target.IsAlive || !Tide.Contains(target.X, target.Y, radius) || !seen.Add(target.InstanceId)) continue;
++                if (target == Crew?.Knot || !target.IsAlive || !Tide.Contains(target.X, target.Y, radius) || !seen.Add(target.InstanceId)) continue;
+                 float damage = ApplySummonHit(target, power, kind);
+                 if (damage <= 0) continue;
+                 total += damage;
+--- a/Assets/Campaign/Runtime/Features/j09/LandmarkHud.cs
++++ b/Assets/Campaign/Runtime/Features/j09/LandmarkHud.cs
+@@ -37,6 +37,7 @@
+             }
+             Layer(659, 95, LandmarkLayer(r, 2));
+             Layer(88, 510, LandmarkLayer(r, 3));
++            DrawVoyageLamp(left, top, scale);
+             Layer(488, 468, LandmarkLayer(r, 4));
+             if (r.FirstCopper) Layer(659, 95, "copper");
+             if (r.MountainGate) Layer(656, 680, "gate");
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/keepsake_display/KeepsakeArt.cs
+@@ -0,0 +1,92 @@
++using System;
++using DnfPixel.SideAdventures;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class TownCanvas
++    {
++        internal Func<SideState> ReadKeepsakes;
++        Texture2D keepsakeAtlas;
++        bool keepsakeUnavailable;
++
++        // Top-left source rectangles in Art/atlas.json; Unity UV origin is bottom left.
++        static readonly Rect Sail = new Rect(0, 0, 320, 88);
++        static readonly Rect Lamp = new Rect(0, 92, 48, 64);
++        static readonly Rect Badge = new Rect(56, 92, 72, 24);
++
++        bool PaintKeepsake(Rect source, Rect destination)
++        {
++            if (Event.current.type != EventType.Repaint || keepsakeUnavailable) return false;
++            if (!keepsakeAtlas)
++            {
++                try { keepsakeAtlas = Load("side_keepsakes", 320, 160); }
++                catch (InvalidOperationException) { keepsakeUnavailable = true; return false; }
++            }
++            var uv = new Rect(source.x / 320f, 1f - source.yMax / 160f, source.width / 320f, source.height / 160f);
++            GUI.DrawTextureWithTexCoords(destination, keepsakeAtlas, uv, true);
++            return true;
++        }
++
++        internal bool DrawSailInsert() => PaintKeepsake(Sail, new Rect(236, 20, 640, 176));
++        internal void DrawMirrorPlate() => PaintKeepsake(Badge, new Rect(724, 10, 144, 48));
++
++        // Same camera transform as the existing pier. Also covers the festival preview.
++        void DrawVoyageLamp(int left, int top, float scale)
++        {
++            var dest = new Rect(left + 144 * scale, top + 584 * scale, Lamp.width * scale, Lamp.height * scale);
++            if (dest.x >= 1280 || dest.y >= 720 || dest.xMax <= 0 || dest.yMax <= 0) return;
++            if (ReadKeepsakes?.Invoke().FerryLamp == true) PaintKeepsake(Lamp, dest);
++        }
++
++        void ReleaseKeepsakes()
++        {
++            ReadKeepsakes = null;
++            if (keepsakeAtlas) UnityEngine.Object.Destroy(keepsakeAtlas);
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        readonly KeepsakeReader insert = new KeepsakeReader();
++        GUIStyle mirrorText;
++        SideState CurrentKeepsakes() => KeepsakeReader.ForSeat(game?.Sides?.State ?? default, RosterId);
++
++        void DrawInsertButton(SideState state)
++        {
++            if (!state.MistSail) { Label(21, 11, 180, "暮铃镇志", title, 44); return; }
++            bool opened = insert.Reading(state);
++            if (Button(14, 9, 184, opened ? "返回正文" : "插页 · 雾帆", opened))
++            {
++                insert.Toggle(state);
++                game.Sound(opened ? "UiCancel" : "UiConfirm");
++            }
++        }
++
++        void DrawMistStory()
++        {
++            if (canvas == null || !canvas.DrawSailInsert())
++                Label(236, 20, 640, "西河渡口   /   首航夜记", title, 176);
++            Label(236, 203, 440, "雾帆", title, 46);
++            Label(690, 208, 184, "镇志   /   插页", small, 40);
++            Label(236, 252, 640, "靠岸时，帆上沾满了水珠。你抖了一抖，落了一船月亮。\n" +
++                "庄伯提来一盏灯，问你雾里能看多远。\n" +
++                "你往栈桥下游走了几步。\u201c放这儿吧。过了弯就能看见。\u201d", storyType, 112);
++            if (Button(236, 379, 176, "合起插页")) { insert.Close(); game.Sound("UiCancel"); }
++        }
++
++        void DrawKeepsakeName()
++        {
++            bool badge = KeepsakeReader.ShowBadge(CurrentKeepsakes(), rosterTarget);
++            Label(412, 14, badge ? 308 : 458, roster.Get(rosterTarget).Name, rosterHeading);
++            if (!badge) return;
++            canvas?.DrawMirrorPlate();
++            if (mirrorText == null)
++            {
++                mirrorText = Style(20, Ivory);
++                mirrorText.alignment = TextAnchor.MiddleCenter;
++            }
++            Label(766, 10, 60, "双影", mirrorText, 48);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/keepsake_display/KeepsakeReader.cs
+@@ -0,0 +1,28 @@
++using DnfPixel.SideAdventures;
++
++namespace DnfPixel.Adventure
++{
++    // The selected roster entry can change one frame before the new campaign binds.
++    // A bookmark is transient; no grant, profile or book index is stored here.
++    internal sealed class KeepsakeReader
++    {
++        string bookmark;
++
++        internal static SideState ForSeat(SideState committed, string rosterId) =>
++            !string.IsNullOrWhiteSpace(rosterId) && committed.CharacterId == rosterId ? committed : default;
++
++        internal static bool ShowBadge(SideState state, string target) =>
++            state.MirrorBadge && state.CharacterId == target;
++
++        internal bool Reading(SideState state)
++        {
++            if (!state.MistSail || bookmark != state.CharacterId) Close();
++            return bookmark != null;
++        }
++
++        internal void Toggle(SideState state) =>
++            bookmark = !Reading(state) && state.MistSail ? state.CharacterId : null;
++
++        internal void Close() => bookmark = null;
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
++++ b/Assets/Campaign/Runtime/Features/roster/CharacterRoster.cs
+@@ -220,6 +220,8 @@
+             {
+                 if (Read(path) != observed || Read(path + ".bak") != observedBackup)
+                     throw new InvalidOperationException("其他窗口已修改名册，请重新启动游戏。");
++                if (selected != Selected && File.Exists(SavePath(Selected) + ".side.pending"))
++                    throw new InvalidOperationException("请先领取当前角色的支线纪念。");
+                 string text = Encode(next, selected);
+                 string tmp = path + ".tmp";
+                 string draft = null;
+--- a/Assets/Campaign/Runtime/Features/roster/ProfileRecovery.cs
++++ b/Assets/Campaign/Runtime/Features/roster/ProfileRecovery.cs
+@@ -43,15 +43,15 @@
+         }
+ 
+         // Even an incomplete future envelope must be left to the newer build.
+-        static bool Newer(byte[] data)
++        internal static bool Newer(byte[] data, int supported = SaveEnvelope.CurrentVersion)
+         {
+             if (data == null) return false;
+             try
+             {
+                 var envelope = SaveJson.Parse(Encoding.UTF8.GetString(data).TrimStart('\uFEFF')) as Dictionary<string, object>;
+                 if (envelope == null || !envelope.TryGetValue("version", out object version)) return false;
+-                return version is long n && n > SaveEnvelope.CurrentVersion ||
+-                    version is double d && d > SaveEnvelope.CurrentVersion;
++                return version is long n && n > supported ||
++                    version is double d && d > supported;
+             }
+             catch (Exception e) when (e is ArgumentException || e is IndexOutOfRangeException) { return false; }
+         }
+--- a/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
++++ b/Assets/Campaign/Runtime/Features/roster/RosterHud.cs
+@@ -171,7 +171,7 @@
+             if (rosterTarget == null) { Label(412, 145, 445, "还没有归档角色。", rosterText); return; }
+             bool active = rosterTarget == RosterId;
+             var profile = active ? game.P : rosterPreview;
+-            Label(412, 14, 458, roster.Get(rosterTarget).Name, rosterHeading);
++            DrawKeepsakeName();
+             string classId = roster.Get(rosterTarget).ClassId;
+             RosterAppearance(active,profile,classId);
+             Label(540, 62, 324, CharacterClassCatalog.Name(classId) +
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/side_adventures/AdventureUpgrade.cs
+@@ -0,0 +1,95 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Text;
++using DnfPixel.Combat;
++using DnfPixel.Progression;
++using DnfPixel.SideAdventures;
++
++namespace DnfPixel.Adventure
++{
++    // P30's whole-tree copy retains every roster, recovery and sidecar file. The only new
++    // versioned datum written at startup is the marker: v6 features need no backfill.
++    internal static partial class CampaignDataFolder
++    {
++        // On a pristine installation no save exists until Campaign has initialized the first seat.
++        // Creating the marker earlier would leave a marker-only directory on failed initialization.
++        internal static void MarkFirstCampaign(string root, int target)
++        {
++            string marker = Path.Combine(root, "adventures.version");
++            if (target != ReaderVersion) throw new InvalidDataException("读取版本不符。");
++            if (File.Exists(marker)) { CheckGeneration(root, target); return; }
++            if (target < 13 || target > 15 || !File.Exists(Path.Combine(root, "save.json")))
++                throw new InvalidDataException("请先完成初始角色建档。");
++            string temp = marker + "." + Guid.NewGuid().ToString("N");
++            ProfileStorage.WriteComplete(temp, Encoding.ASCII.GetBytes("v" + target));
++            File.Move(temp, marker);
++        }
++
++        internal static string UpgradeAdventures(string root, CombatConfig config, int target)
++        {
++            if (target < 13 || target > 15) throw new ArgumentOutOfRangeException(nameof(target));
++            root = Absolute(root);
++            CheckParents(root);
++            string marker = Path.Combine(root, "adventures.version");
++            string previous = File.Exists(marker) ? File.ReadAllText(marker) : null;
++            if (target != ReaderVersion) throw new InvalidDataException("读取版本不符。");
++            if (previous == "v" + target) { CheckHeaders(root, target); return null; }
++            int from = previous == "v13" ? 13 : previous == "v14" ? 14 : previous == "v12" ? 12 : previous == null ? 11 : 99;
++            if (from >= target) throw new InvalidDataException("请使用对应版本的迁前副本，不能覆盖新版存档。");
++            string name = root + ".before-v" + target;
++            using (Exclusive(root + ".upgrade.lock"))
++            {
++                string[] names = Inspect(root);
++                if (names.Length == 0) return null; // first launch: let the campaign create its first save
++                if (names.Any(n => n.EndsWith(".writer", StringComparison.OrdinalIgnoreCase)))
++                    throw new IOException("存档正在写入，稍后重新读取。");
++                var held = new List<FileStream>();
++                try
++                {
++                    foreach (string file in names.Where(n => !IsDirectory(n)))
++                        held.Add(File.OpenRead(Path.Combine(root, file)));
++                    if ((File.Exists(marker) ? File.ReadAllText(marker) : null) != previous) throw new IOException("版本已改变。");
++                    var before = CheckSeats(root, config, from);
++                    string backup = name + "-" + Guid.NewGuid().ToString("N");
++                    string temporary = backup + ".partial";
++                    Copy(root, temporary, names);
++                    if (!Inspect(root).SequenceEqual(names) || !Inspect(temporary).SequenceEqual(names) ||
++                        !CheckSeats(temporary, config, from).SequenceEqual(before)) throw new IOException("迁前备份校验失败。");
++                    Directory.Move(temporary, backup);
++                    if (previous != null)
++                    {
++                        var stream = held.Single(h => h.Name == marker);
++                        stream.Dispose();
++                        if (File.ReadAllText(marker) != previous) throw new IOException("版本已改变。");
++                    }
++                    string temp = name + ".marker";
++                    ProfileStorage.WriteComplete(temp, Encoding.ASCII.GetBytes("v" + target));
++                    if (File.ReadAllText(temp) != "v" + target) throw new IOException("迁移版本写入失败。");
++                    if (previous == null) File.Move(temp, marker);
++                    else File.Replace(temp, marker, null);
++                    if (!CheckSeats(root, config, target).SequenceEqual(before)) throw new IOException("迁移核验失败。");
++                    return backup;
++                }
++                finally { foreach (var stream in held) stream.Dispose(); }
++            }
++        }
++
++        static string[] CheckSeats(string root, CombatConfig config, int version)
++        {
++            CheckHeaders(root, Math.Max(12, version));
++            var roster = new CharacterRoster(root);
++            var result = new List<string>();
++            foreach (var slot in roster.Slots)
++            {
++                string file = roster.SavePath(slot.Id);
++                var profile = roster.Preview(slot.Id, config) ?? throw new InvalidDataException("请先恢复受损的角色主档和备份。");
++                SideStore.Read(profile, slot.Id, version);
++                SideRequest.Load(file + ".side.pending", slot.Id, profile, version);
++                result.Add(slot.Id + ":" + ProfileCodec.Encode(profile));
++            }
++            return result.ToArray();
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/side_adventures/SideKeepsakes.cs
+@@ -0,0 +1,35 @@
++namespace DnfPixel.SideAdventures
++{
++    public enum SideActivity { MistCrossing = 13, LanternWalk = 14, MirrorHall = 15 }
++    public enum LanternScene { Off, CopperLeaf, PaperKite }
++    public enum SideResult { Rejected, Retry, Applied, AlreadyApplied }
++
++    // Display consumers only see confirmed choices on the active character.
++    public readonly struct SideState
++    {
++        public readonly string CharacterId;
++        public readonly bool MistSail, LanternUnlocked, MirrorBadge, QingTang06A;
++        public readonly LanternScene Scene;
++        public bool FerryLamp => MistSail;
++
++        public SideState(string characterId, bool mistSail, bool lanternUnlocked, bool mirrorBadge,
++            LanternScene scene, bool qingTang06A)
++        {
++            CharacterId = characterId;
++            MistSail = mistSail;
++            LanternUnlocked = lanternUnlocked;
++            MirrorBadge = mirrorBadge;
++            Scene = lanternUnlocked ? scene : LanternScene.Off;
++            QingTang06A = lanternUnlocked && qingTang06A;
++        }
++    }
++
++    public interface ISideKeepsakes
++    {
++        SideState State { get; }
++        bool Pending { get; }
++        SideResult FinishSolo(SideActivity activity, string runId, bool cleared, bool practice);
++        SideResult Choose(LanternScene scene, bool qingTang06A);
++        SideResult Retry();
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/side_adventures/SideRequest.cs
+@@ -0,0 +1,74 @@
++using System;
++using System.Globalization;
++using System.IO;
++using System.Text;
++using DnfPixel.Progression;
++
++namespace DnfPixel.SideAdventures
++{
++    // A request records an accepted terminal event only. No map, combat or replay state is restored.
++    internal sealed class SideRequest
++    {
++        internal readonly SideActivity Activity;
++        internal readonly string Run, Ticket;
++        static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
++        internal SideRequest(SideActivity activity, string run, string ticket = null)
++        { Activity = activity; Run = run; Ticket = ticket; }
++
++        internal bool Same(SideRequest other) => Activity == other.Activity && Run == other.Run && Ticket == other.Ticket;
++        internal static bool GuidId(string id) => Guid.TryParseExact(id, "N", out var guid) && guid.ToString("N") == id;
++        internal static bool Valid(SideActivity activity, string run, int version) =>
++            Enum.IsDefined(typeof(SideActivity), activity) && (int)activity <= version && GuidId(run);
++
++        // This is only a type and owner check. P49 verifies the fixed seat, player and committed match.
++        internal static bool MirrorTicket(string run, string id, string ticket)
++        {
++            if (!GuidId(run) || string.IsNullOrEmpty(ticket) || ticket.Length > 460) return false;
++            var f = ticket.Split('.');
++            if (f.Length != 7 || f[0] != "mirror" || f[1] != "v1" || f[2] != Convert.ToBase64String(Utf8.GetBytes(run)) ||
++                f[4] != "badge" || f[5] != id || !GuidId(f[6])) return false;
++            try
++            {
++                var player = Convert.FromBase64String(f[3]);
++                return player.Length > 0 && player.Length <= 128 && Utf8.GetString(player).Length != 0 &&
++                       Convert.ToBase64String(player) == f[3];
++            }
++            catch (Exception e) when (e is FormatException || e is DecoderFallbackException) { return false; }
++        }
++
++        string Encode(string id, GameProfile p)
++        {
++            string data = string.Join("|", "side.1", id, p.weaponForge.salt.ToString(CultureInfo.InvariantCulture),
++                Activity.ToString(), Run, Ticket ?? "");
++            return SaveEnvelope.Create(data, 1);
++        }
++
++        internal static SideRequest Load(string file, string id, GameProfile p, int version)
++        {
++            string text;
++            try { text = File.ReadAllText(file, Utf8); }
++            catch (FileNotFoundException) { return null; }
++            var obj = SaveJson.Parse(text) as System.Collections.Generic.Dictionary<string, object>;
++            if (obj != null && obj.TryGetValue("payload", out var value) && value is string data)
++            {
++                var f = data.Split('|');
++                if (f.Length == 6 && Enum.TryParse(f[3], out SideActivity activity) && Valid(activity, f[4], version) &&
++                    (f[5] == "" || activity == SideActivity.MirrorHall && MirrorTicket(f[4], id, f[5])))
++                {
++                    var request = new SideRequest(activity, f[4], f[5] == "" ? null : f[5]);
++                    if (request.Encode(id, p) == text) return request;
++                }
++            }
++            throw new InvalidDataException("待领取纪念与角色或版本不符，请恢复本角色的完整存档。");
++        }
++
++        internal void Store(string file, string id, GameProfile p)
++        {
++            string tmp = file + ".tmp";
++            var text = Encode(id, p);
++            ProfileStorage.WriteComplete(tmp, Utf8.GetBytes(text));
++            if (File.ReadAllText(tmp, Utf8) != text) throw new IOException("支线凭据写入失败。");
++            File.Move(tmp, file);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/side_adventures/SideStore.cs
+@@ -0,0 +1,178 @@
++using System;
++using System.IO;
++using System.Linq;
++using System.Text;
++using DnfPixel.Progression;
++
++namespace DnfPixel.SideAdventures
++{
++    // One instance per character. Match and mirror authority remain with the room owners.
++    public sealed class SideStore : ISideKeepsakes
++    {
++        readonly ProgressionService service;
++        readonly string id, root, path, journal;
++        readonly int version;
++        SideRequest pending;
++
++        public SideStore(ProgressionService service, string characterId, int version = 15)
++        {
++            this.service = service ?? throw new ArgumentNullException(nameof(service));
++            if (version < 13 || version > 15) throw new ArgumentOutOfRangeException(nameof(version));
++            this.version = version;
++            id = characterId;
++            path = service.StorageDescription;
++            if (string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path) || Path.GetFileName(path) != "save.json")
++                throw new ArgumentException("请选择名册中的角色存档。", nameof(service));
++            var dir = Directory.GetParent(path);
++            bool extra = dir?.Parent?.Name == "Characters";
++            if (dir == null || (extra ? !SideRequest.GuidId(id) || dir.Name != id : id != "default"))
++                throw new ArgumentException("角色编号与存档不符。", nameof(characterId));
++            root = extra ? dir.Parent.Parent.FullName : dir.FullName;
++            journal = path + ".side.pending";
++            CheckVersion();
++            Read(service.Profile, id, version);
++            pending = SideRequest.Load(journal, id, service.Profile, version);
++        }
++
++        public bool Pending => pending != null;
++        public bool PairPending => pending?.Ticket != null;
++        public SideState State { get { lock (service) return Read(service.Profile, id, version); } }
++
++        // A missing key is the pre-adventure default. No legacy story flag is a keepsake.
++        internal const string Prefix = "cosmetic.adventure.";
++        const string Sail = "mist_crossing.first", Festival = "lantern_walk.first", Badge = "mirror_hall.first";
++        const string Copper = "lantern_walk.copper", Kite = "lantern_walk.kite", Dress = "lantern_walk.06A";
++        string Key(string flag) => Prefix + id + "." + flag;
++
++        internal static SideState Read(GameProfile profile, string characterId, int version)
++        {
++            string head = Prefix + characterId + ".";
++            bool sail = false, festival = false, badge = false, dress = false;
++            var scene = LanternScene.Off;
++            foreach (string value in profile.unlockedFeatures)
++            {
++                if (!value.StartsWith(Prefix, StringComparison.Ordinal)) continue;
++                if (!value.StartsWith(head, StringComparison.Ordinal)) throw new InvalidDataException("支线纪念不属于当前角色。");
++                switch (value.Substring(head.Length))
++                {
++                    case Sail: sail = true; break;
++                    case Festival when version >= 14: festival = true; break;
++                    case Badge when version >= 15: badge = true; break;
++                    case Dress when version >= 14: dress = true; break;
++                    case Copper when version >= 14 && scene == LanternScene.Off: scene = LanternScene.CopperLeaf; break;
++                    case Kite when version >= 14 && scene == LanternScene.Off: scene = LanternScene.PaperKite; break;
++                    default: throw new InvalidDataException("无法识别支线版本或布景，原档已保留。");
++                }
++            }
++            if (!festival && (dress || scene != LanternScene.Off)) throw new InvalidDataException("未解锁灯会布景。");
++            return new SideState(characterId, sail, festival, badge, scene, dress);
++        }
++
++        void CheckVersion()
++        {
++            string marker = Path.Combine(root, "adventures.version");
++            if (File.Exists(marker) && File.ReadAllText(marker) != "v" + version)
++                throw new InvalidDataException("支线版本已改变，请使用对应的迁前副本。");
++        }
++
++        bool Busy => service.ActiveAdventures != 0 || service.Profile.echo.Pending != null;
++
++        public SideResult FinishSolo(SideActivity activity, string runId, bool cleared, bool practice)
++        {
++            if (!cleared || practice || !SideRequest.Valid(activity, runId, version)) return SideResult.Rejected;
++            return Submit(new SideRequest(activity, runId), null);
++        }
++
++        public SideResult FinishPair(string runId, string ticket, Func<string, string, string, bool> confirms)
++        {
++            if (version < 15 || confirms == null || !SideRequest.MirrorTicket(runId, id, ticket)) return SideResult.Rejected;
++            return Submit(new SideRequest(SideActivity.MirrorHall, runId, ticket), confirms);
++        }
++
++        public SideResult Retry()
++        {
++            lock (service)
++            {
++                if (!Pending) return SideResult.Rejected;
++                // The host must present and confirm the original receipt again after reconnect.
++                return PairPending ? SideResult.Retry : Submit(pending, null);
++            }
++        }
++
++        bool Current(bool allowBackup = false)
++        {
++            var disk = new ProfileStorage(path).WithCatalog(service.Catalog).Load();
++            return (disk.Status == ProfileLoadStatus.Current || allowBackup && disk.Status == ProfileLoadStatus.RecoveredBackup) &&
++                   ProfileCodec.Encode(disk.Profile) == ProfileCodec.Encode(service.Profile);
++        }
++
++        FileStream Fence() => new FileStream(journal + ".writer", FileMode.OpenOrCreate,
++            FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose);
++
++        SideResult Submit(SideRequest request, Func<string, string, string, bool> confirms)
++        {
++            lock (service)
++            try
++            {
++                if (!EchoLedger.Open(service.Profile) || Pending && !pending.Same(request)) return SideResult.Rejected;
++                if (request.Ticket != null && !confirms(request.Run, id, request.Ticket)) return SideResult.Rejected;
++                string flag = Key(request.Activity == SideActivity.MistCrossing ? Sail :
++                    request.Activity == SideActivity.LanternWalk ? Festival : Badge);
++                using (Fence())
++                {
++                    CheckVersion();
++                    var saved = SideRequest.Load(journal, id, service.Profile, version);
++                    if (saved != null && !saved.Same(request)) { pending = saved; return SideResult.Rejected; }
++                    bool first = !service.Profile.unlockedFeatures.Contains(flag);
++                    if (!first && !Pending && saved == null && Current()) return SideResult.AlreadyApplied;
++                    pending = request;
++                    if (!Current(true)) return SideResult.Retry;
++                    if (saved == null) pending.Store(journal, id, service.Profile);
++                    if (Busy) return SideResult.Retry;
++                    if (first && !service.TryCommitAtomic(p => { p.unlockedFeatures.Add(flag); return null; }, out _))
++                        return SideResult.Retry;
++                    // Keep the request until both copies can prove the grant, even if the process
++                    // stopped between the atomic replacement and clearing its request.
++                    var backup = new ProfileStorage(path + ".bak").WithCatalog(service.Catalog).Load();
++                    if (!Current() || backup.Status != ProfileLoadStatus.Current || !backup.Profile.unlockedFeatures.Contains(flag))
++                    {
++                        if (!service.SaveNow(out _) || !Current()) return SideResult.Retry;
++                    }
++                    File.Delete(journal);
++                    pending = null;
++                    return first ? SideResult.Applied : SideResult.AlreadyApplied;
++                }
++            }
++            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
++            {
++                // If even the request file is locked, keep the terminal frame in this process.
++                pending ??= request;
++                return SideResult.Retry;
++            }
++        }
++
++        public SideResult Choose(LanternScene scene, bool qingTang06A)
++        {
++            lock (service)
++            try
++            {
++                if (version < 14 || !Enum.IsDefined(typeof(LanternScene), scene) || Pending || Busy ||
++                    !State.LanternUnlocked || !EchoLedger.Open(service.Profile)) return SideResult.Rejected;
++                using (Fence())
++                {
++                    CheckVersion();
++                    if (File.Exists(journal) || !Current(true)) return SideResult.Retry;
++                    if (State.Scene == scene && State.QingTang06A == qingTang06A) return SideResult.AlreadyApplied;
++                    return service.TryCommitAtomic(p => {
++                        var flags = p.unlockedFeatures;
++                        flags.Remove(Key(Copper)); flags.Remove(Key(Kite)); flags.Remove(Key(Dress));
++                        if (scene != LanternScene.Off) flags.Add(Key(scene == LanternScene.CopperLeaf ? Copper : Kite));
++                        if (qingTang06A) flags.Add(Key(Dress));
++                        return null;
++                    }, out _) ? SideResult.Applied : SideResult.Retry;
++                }
++            }
++            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { return SideResult.Retry; }
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/story/StoryHud.cs
++++ b/Assets/Campaign/Runtime/Features/story/StoryHud.cs
+@@ -36,6 +36,7 @@
+ 
+         void StoryTurn(int index)
+         {
++            insert.Close();
+             if (storyIndex == index) return;
+             storyIndex = index;
+             game.Sound("UiConfirm");
+@@ -46,15 +47,18 @@
+             var book = ReadStory();
+             if (storyType == null) storyType = Style(20, Ivory);
+             Panel(5, 5, 202, 439);
+-            Label(21, 11, 180, "暮铃镇志", title, 44);
++            var keepsakes = CurrentKeepsakes();
++            DrawInsertButton(keepsakes);
++            bool inserted = insert.Reading(keepsakes);
+             for (int i = 0; i < StoryTabs.Length; i++)
+             {
+                 int y = 62 + 55 * i;
+                 if (book.First[i] < 0) Label(37, y, 160, "未到此地", small, 50);
+-                else if (Button(14, y, 184, StoryTabs[i], book.Pages[storyIndex].chapter == i)) StoryTurn(book.First[i]);
++                else if (Button(14, y, 184, StoryTabs[i], !inserted && book.Pages[storyIndex].chapter == i)) StoryTurn(book.First[i]);
+             }
+             Label(22, 397, 176, "归灯   " + book.Lamps + " / 4", small, 36);
+             Panel(217, 5, 678, 439);
++            if (insert.Reading(keepsakes)) { DrawMistStory(); return; }
+             int last = book.Pages.Count - 1;
+             if (storyIndex > 0 && Button(236, 379, 131, "上一页")) StoryTurn(storyIndex - 1);
+             if (storyIndex < last && Button(744, 379, 131, "下一页")) StoryTurn(storyIndex + 1);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/MistCrew/CrewBattle.cs
+@@ -0,0 +1,145 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.MistCrossing
++{
++    [Flags] public enum CrewCue { None=0, Raise=1, Lock=2, Strike=4, Cut=8, Light=16, Miss=32, Hit=64, Win=128, Loss=256 }
++
++    public sealed class CrewBattle
++    {
++        public const int West=486, Center=597, East=708, Lane=500, Period=360, LockAt=144, StrikeAt=240;
++        public Route Route { get; }
++        public bool Crab => Route == Route.Cable;
++        public string Name => Crab ? "缆爪蟹" : "罩灯蛾";
++        public string Guide => Crab ? "双钳横举时引它锁身。面朝蟹打断绷索，趁它翻倒追击。" :
++            "靠近任一苇灯点亮它。等扑点锁定后闪开，趁蛾落地追击。";
++        public BattleSimulation Battle { get; }
++        public CombatEnemy Foe { get; }
++        public CombatEnemy Knot { get; private set; }
++        public int Tick { get; private set; }
++        public int Cycle => (Tick-1)/Period+1;
++        public int Beat => (Tick-1)%Period+1;
++        public bool Won { get; private set; }
++        public bool Lost { get; private set; }
++        public bool Retreated { get; private set; }
++        public bool Finished => Won || Lost || Retreated;
++        public Signal Signal => !Won ? Signal.None : Crab ? Signal.ShortFlash : Signal.LongLight;
++        public CrewCue Cues { get; private set; }
++        public int Lamp { get; private set; }
++        public bool Exposed { get; private set; }
++        public float AimX { get; private set; }
++        public float AimY { get; private set; }
++        public int HalfWidth => Crab ? 64 : 76;
++        public int HalfDepth => Crab ? 24 : 32;
++        public bool Warning => !Finished && !Exposed && Beat >= 73 && Beat <= StrikeAt;
++        public bool Locked => Warning && Beat >= LockAt;
++        public bool Danger => Math.Abs(Battle.X-AimX) <= HalfWidth && Math.Abs(Battle.Y-AimY) <= HalfDepth;
++        public int NearLamp => Math.Abs(Battle.Y-Lane) > 24 ? 0 : Math.Abs(Battle.X-West) <= 28 ? West :
++            Math.Abs(Battle.X-East) <= 28 ? East : 0;
++        bool held;
++        int opened, approach;
++        float originX, originY;
++
++        public CrewBattle(Route route, bool summoner, CombatConfig config, CombatBuild build = null,
++            string[] slots = null, Action<BattleSimulation> attach = null)
++        {
++            if (route != Route.Cable && route != Route.Reed) throw new ArgumentOutOfRangeException(nameof(route));
++            Route = route;
++            var sync = build?.Clone() ?? new CombatBuild();
++            sync.maxHp = sync.maxMp = 100;
++            sync.attackScale = 1;
++            sync.damageReductionPercent = 0;
++            Battle = new BattleSimulation(config, false, sync, slots);
++            if (summoner)
++            {
++                if (attach == null) Battle.EnableSummoner(); else attach(Battle);
++                if (Battle.Summon == null) throw new InvalidOperationException("召唤契约未接入");
++            }
++            Foe = Battle.StartCrew(this);
++        }
++
++        public void Step(CombatCommand command, bool interactPressed = false, Action<CombatEvent> observe = null)
++        {
++            Cues = CrewCue.None;
++            if (Finished) return;
++            ++Tick;
++            int b = Beat;
++            if (b == 1) { Lamp = 0; Exposed = false; }
++            bool press = interactPressed && !held;
++            held = interactPressed;
++            Battle.StepCrewInput(command, Exposed);
++            void Drain() { while (Battle.TryDrainEvent(out var e)) observe?.Invoke(e); }
++            Drain();
++            if (!Foe.IsAlive) { Won = true; Cues |= CrewCue.Win; Close(); return; }
++            if (Knot != null && !Knot.IsAlive)
++            {
++                Cues |= CrewCue.Cut;
++                Expose();
++                Untie();
++            }
++            if (b <= LockAt)
++            {
++                if (!Crab && press && NearLamp != 0 && Lamp != NearLamp && Battle.HurtMs <= 0 &&
++                    !Battle.IsJumping && Battle.Summon?.Phased != true)
++                {
++                    Lamp = NearLamp;
++                    Cues |= CrewCue.Light;
++                }
++                AimX = Lamp == 0 ? Battle.X : Lamp;
++                AimY = Lamp == 0 ? Battle.Y : Lane;
++                Foe.Facing = AimX <= Foe.X ? -1 : 1;
++                if (b == 73) Cues |= CrewCue.Raise;
++                if (b == LockAt)
++                {
++                    Cues |= CrewCue.Lock;
++                    approach = Foe.Facing;
++                    originX = Foe.X; originY = Foe.Y;
++                    if (Crab) Knot = Battle.TieCrewKnot(AimX + Math.Clamp(originX-AimX,-60,60), AimY);
++                }
++            }
++            // The moth actually crosses the floor during the last 24 ticks. Only touchdown hurts.
++            if (!Crab && b > StrikeAt-24 && b <= StrikeAt)
++            {
++                float u = (b-StrikeAt+24)/24f;
++                Foe.X = originX+(AimX-originX)*u;
++                Foe.Y = originY+(AimY-originY)*u;
++            }
++            if (b != StrikeAt || Exposed) return;
++            Cues |= CrewCue.Strike;
++            Untie();
++            if (Danger)
++            {
++                float hp = Battle.Hp;
++                Battle.CrewImpact(approach != Battle.Facing);
++                Drain();
++                if (Battle.Hp < hp) Cues |= CrewCue.Hit;
++                if (Battle.Hp <= 0) { Lost = true; Cues |= CrewCue.Loss; Close(); }
++            }
++            else if (Lamp != 0) { Cues |= CrewCue.Miss; Expose(); }
++        }
++
++        void Untie() { Battle.ReleaseCrewKnot(); Knot = null; }
++        void Expose() { Exposed = true; opened = Tick; }
++        void Close()
++        {
++            Untie();
++            Lamp = 0;
++            Exposed = false;
++            Battle.ClearPendingInput();
++            Battle.DismissSummons();
++        }
++        public bool Retreat()
++        {
++            if (Finished) return false;
++            Retreated = true;
++            Cues = CrewCue.None;
++            Close();
++            return true;
++        }
++
++        public int Pose => Exposed ? 32 + Math.Min(7,(Tick-opened)/9) :
++            Beat <= 72 ? Math.Max(0,Beat-1)/9 : Beat < LockAt ? 8+(Beat-73)/9 :
++            Beat <= 216 ? 16+Math.Min(7,(Beat-LockAt)/9) : Beat <= StrikeAt ? 24+(Beat-217)/3 :
++            40+(Beat-241)/15;
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/MistCrew/CrewCombat.cs
+@@ -0,0 +1,58 @@
++using System;
++using DnfPixel.MistCrossing;
++
++namespace DnfPixel.Combat
++{
++    // Dedicated optional room; no chapter, bounty or trial listener. The knot is a real
++    // second hit target, so both professions keep their own hit box, clock and costs.
++    public sealed partial class BattleSimulation
++    {
++        internal CrewBattle Crew { get; private set; }
++        CombatEnemy[] crewSolo;
++
++        static CombatEnemy CrewTarget(string id, string name, float hp, float radius, float x, float y)
++        {
++            var attack = new EnemyAttackDefinition { id = id + ".impact", enemyId = id, damage = 26 };
++            var def = new EnemyDefinition { id = id, name = name, kind = "area_lock", maxHp = hp,
++                radius = radius, depthRadius = 16, attacks = new[] { attack.id } };
++            return new CombatEnemy(def, new[] { attack }, id, x, y);
++        }
++
++        internal CombatEnemy StartCrew(CrewBattle room)
++        {
++            if (enemyAi || ElapsedMs != 0 || Crew != null) throw new InvalidOperationException();
++            Crew = room;
++            X = CrewBattle.West;
++            Y = CrewBattle.Lane;
++            var foe = CrewTarget(room.Crab ? "mist.cable_crab" : "mist.lantern_moth", room.Name,
++                room.Crab ? 192 : 168, 24, CrewBattle.Center, CrewBattle.Lane);
++            enemies = crewSolo = new[] { foe };
++            events.Clear();
++            return foe;
++        }
++
++        internal CombatEnemy TieCrewKnot(float x, float y)
++        {
++            var knot = CrewTarget("mist.knot", "绷索结", 1, 10, x, y);
++            enemies = new[] { crewSolo[0], knot };
++            return knot;
++        }
++
++        internal void ReleaseCrewKnot() => enemies = crewSolo;
++
++        internal void StepCrewInput(CombatCommand command, bool exposed)
++        {
++            float prior = build.attackScale;
++            if (exposed) build.attackScale *= 1.5f;
++            try { Tick(command); }
++            finally { build.attackScale = prior; }
++        }
++
++        internal void CrewImpact(bool fromFront)
++        {
++            var foe = crewSolo[0];
++            ReceiveEnemyHit(foe, foe.Attacks[0], fromFront);
++            CheckRoom();
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/MistCrew/CrewView.cs
+@@ -0,0 +1,115 @@
++using UnityEngine;
++using DnfPixel.Combat;
++using DnfPixel.MistCrossing;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class CombatSliceView
++    {
++        readonly Sprite[] crewFrames = new Sprite[96];
++
++        internal static Texture2D CrewSheet(bool crab) => Resources.Load<Texture2D>(
++            "P4/MistCrossing/" + (crab ? "cable-crab" : "lantern-moth"));
++
++        Sprite CrewFrame(CrewBattle room)
++        {
++            int p = room.Pose, id = p + (room.Crab ? 0 : 48);
++            if (crewFrames[id]) return crewFrames[id];
++            var sheet = CrewSheet(room.Crab);
++            if (!sheet || sheet.width != 1024 || sheet.height != 768) return enemyFallback;
++            return crewFrames[id] = Sprite.Create(sheet, new Rect(128*(p%8),128*(5-p/8),128,128),
++                new Vector2(.5f,12f/128),32,0,SpriteMeshType.FullRect);
++        }
++
++        void DrawCrewBody(CrewBattle room)
++        {
++            EnsureEnemies(1);
++            for (int i=1; i<enemyViews.Count; ++i) DrawEnemy(enemyViews[i],null,room.Battle.ElapsedMs);
++            var v = enemyViews[0];
++            var e = room.Foe;
++            v.Warning.enabled = v.Edge.enabled = false;
++            v.Shadow.enabled = v.Body.enabled = e.IsAlive;
++            v.Body.sprite = CrewFrame(room);
++            v.Body.transform.position = v.Shadow.transform.position = Position(e.X,e.Y);
++            v.Body.sortingOrder = Mathf.RoundToInt(e.Y)*3+1;
++            v.Body.flipX = e.Facing>0;
++            v.Body.color = Color.Lerp(Color.white,new Color(1,.77f,.53f),Mathf.Clamp01(e.FlashMs/160));
++            v.Shadow.transform.localScale = new Vector3(1.4f,1,1);
++            chapterFx.Draw(room.Battle);
++        }
++
++        void ReleaseCrewArt()
++        {
++            foreach (var frame in crewFrames) if (frame) Object.Destroy(frame);
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        Texture2D crewProps;
++        readonly Texture2D[] crewGuideSheets = new Texture2D[2];
++
++        void CrewGuide(CrewBattle room)
++        {
++            int i=room.Crab ? 0 : 1;
++            if (!crewGuideSheets[i]) crewGuideSheets[i]=CombatSliceView.CrewSheet(room.Crab);
++            var sheet=crewGuideSheets[i];
++            if (sheet) GUI.DrawTextureWithTexCoords(new Rect(37,19,116,116),sheet,
++                new Rect(.5f,.5f,.125f,1f/6));
++            Label(1020,82,205,room.Crab ? "缆桥  /  短闪" : "苇滩  /  长照",small);
++        }
++
++        internal void DrawCrew(CrewBattle room)
++        {
++            float fit = Mathf.Min(Screen.width/1280f,Screen.height/720f);
++            float scale = Screen.height/(stage.orthographicSize*64f*fit);
++            int X(float x) => Mathf.RoundToInt(640+(x-BattleSimulation.Width/2)*scale);
++            int Y(float y) => Mathf.RoundToInt(360+(y-BattleSimulation.Height/2)*scale);
++            if (!crewProps) crewProps = Resources.Load<Texture2D>("P4/MistCrossing/crew-props");
++            void Prop(float x,float y,int i)
++            {
++                int size = Mathf.RoundToInt(48*scale);
++                if (crewProps) GUI.DrawTextureWithTexCoords(new Rect(X(x)-size/2,Y(y)-size+5,size,size),
++                    crewProps,new Rect(i/3f,0,1f/3,1));
++                else Label(X(x)-16,Y(y)-40,80,i==2 ? "结" : i==1 ? "亮" : "灯",small);
++            }
++            if (!room.Crab)
++            {
++                Prop(CrewBattle.West,CrewBattle.Lane,room.Lamp==CrewBattle.West?1:0);
++                Prop(CrewBattle.East,CrewBattle.Lane,room.Lamp==CrewBattle.East?1:0);
++            }
++            if (room.Warning)
++            {
++                int l=X(Mathf.Max(BattleSimulation.Left,room.AimX-room.HalfWidth));
++                int r=X(Mathf.Min(BattleSimulation.Right,room.AimX+room.HalfWidth));
++                int t=Y(Mathf.Max(BattleSimulation.Back,room.AimY-room.HalfDepth));
++                int b=Y(Mathf.Min(BattleSimulation.Front,room.AimY+room.HalfDepth));
++                Color c=room.Locked ? new Color32(255,103,76,255) : Gold;
++                TrialLine(l,t,r-l,b-t,new Color(c.r,c.g,c.b,.15f));
++                int span=room.Locked?2048:10;
++                for (int x=l;x<r;x+=span+6)
++                { int w=Mathf.Min(r-x,span); TrialLine(x,t,w,3,c); TrialLine(x,b-3,w,3,c); }
++                for (int y=t;y<b;y+=span+6)
++                { int h=Mathf.Min(b-y,span); TrialLine(l,y,3,h,c); TrialLine(r-3,y,3,h,c); }
++            }
++            var e=room.Foe;
++            if (room.Knot != null)
++            {
++                int x0=X(e.X), y0=Y(e.Y)-42, x1=X(room.AimX), y1=Y(room.AimY)-8;
++                int n=Mathf.Max(1,Mathf.Max(Mathf.Abs(x1-x0),Mathf.Abs(y1-y0))/4);
++                for(int i=0;i<=n;i++) TrialLine(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,5,5,i%3==0?Gold:Ivory);
++                Prop(room.Knot.X,room.Knot.Y,2);
++            }
++            Panel(22,18,1236,124);
++            CrewGuide(room);
++            Label(164,22,584,$"{room.Name}  {e.Health:0}/{e.MaxHealth:0}    生命 {room.Battle.Hp:0}   蓝量 {room.Battle.Mp:0}   第 {room.Cycle} 轮",small);
++            string cue = room.Exposed ? "破绽！伤害提高一半，趁现在反击。" : room.Locked ?
++                (room.Crab ? Key(BasicAttack)+"  攻击绳结，或" : "扑点已定，")+"离开实线框！" :
++                room.Beat> CrewBattle.StrikeAt ? "收势中，贴近反击。" :
++                (room.Crab ? "" : Key(Interact)+"  ")+room.Guide;
++            Label(164,82,834,cue,small);
++            ShowMobility(room.Battle);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/MistPilot/PilotBattle.cs
+@@ -0,0 +1,114 @@
++using System;
++using DnfPixel.Combat;
++using DnfPixel.MistCrossing;
++
++namespace DnfPixel.MistCrossing
++{
++    // No campaign observer, rewards or profile writes. Keep the locked admission
++    // snapshot on a retry, but not the room, hit receipts, keys or pact ledger.
++    public sealed class PilotBattle
++    {
++        public PilotEncounter Pilot { get; private set; }
++        public PilotResult Result => Pilot.Result;
++        public BattleSimulation Room { get; private set; }
++        public CombatEnemy Boss => Room.Enemies[0];
++        public float Damage { get; private set; }
++        public bool BackHit { get; private set; }
++        readonly Func<BattleSimulation> start;
++
++        public PilotBattle(Route route, Signal signal, bool summoner, CombatConfig config,
++            CombatBuild build = null, string[] slots = null, Action<BattleSimulation> attach = null)
++        {
++            Pilot = new PilotEncounter(route, signal);
++            var synced = build?.Clone() ?? new CombatBuild();
++            // Same projection as the four side hunts; preserve learned skills and gear hooks.
++            synced.maxHp = BattleSimulation.PlayerMaxHp;
++            synced.maxMp = BattleSimulation.PlayerMaxMp;
++            synced.attackScale = 1;
++            synced.damageReductionPercent = 0;
++            var skills = (string[])slots?.Clone();
++            start = () => {
++                var room = new BattleSimulation(config, false, synced, skills);
++                room.SpawnPilot();
++                if (summoner)
++                {
++                    if (attach != null) attach(room);
++                    else room.EnableSummoner();
++                }
++                return room;
++            };
++            Room = start();
++        }
++
++        public void Step(CombatCommand command, bool interactDown, Action<CombatEvent> observe = null)
++        {
++            if (Result != PilotResult.Fighting) return;
++            float before = Boss.Health;
++            bool behind = Pilot.Exposed(Room.X);
++            Room.TickPilot(command, behind);
++            Damage = before - Boss.Health;
++            BackHit = behind && Damage > 0;
++            // Resolve the owner's input first. A lethal hit or a phase change cancels
++            // even the crest that would otherwise reach the owner on this exact tick.
++            Pilot.Advance(Room.X, Room.Y, Boss.Health, interactDown);
++            Boss.Facing = Pilot.Facing;
++            if (Pilot.Contact(Room.X, Room.Y))
++            {
++                if (Room.PilotStrike(Pilot.Reflecting, Pilot.Direction)) Pilot.Hurt();
++                if (Room.Hp <= 0) Pilot.Finish(PilotResult.Defeat);
++            }
++            if (Result != PilotResult.Fighting)
++            {
++                Room.ClearPendingInput();
++                Room.DismissSummons();
++            }
++            while (Room.TryDrainEvent(out var e)) observe?.Invoke(e);
++        }
++
++        public bool Retry()
++        {
++            if (Result != PilotResult.Defeat) return false;
++            Room = start();
++            Pilot = new PilotEncounter(Pilot.Route, Pilot.Signal);
++            Damage = 0;
++            BackHit = false;
++            return true;
++        }
++    }
++}
++
++namespace DnfPixel.Combat
++{
++    public sealed partial class BattleSimulation
++    {
++        internal void SpawnPilot()
++        {
++            const string id = "mist_pilot";
++            var outgoing = new EnemyAttackDefinition { id = "mist_out", enemyId = id, damage = 28 };
++            var returning = new EnemyAttackDefinition { id = "mist_back", enemyId = id, damage = 32 };
++            var entity = new EnemyDefinition {
++                id = id, name = PilotEncounter.Name, kind = "boss", maxHp = PilotEncounter.BossHp,
++                radius = 26, depthRadius = 16, phaseThreshold = .5f, attacks = new[] { outgoing.id, returning.id }
++            };
++            enemies = new[] { new CombatEnemy(entity, new[] { outgoing, returning }, id,
++                PilotEncounter.BossX, PilotEncounter.BossY) };
++        }
++
++        internal void TickPilot(CombatCommand command, bool behind)
++        {
++            float saved = build.attackScale;
++            if (behind) build.attackScale *= 1.5f;
++            try { Tick(command); }
++            finally { build.attackScale = saved; }
++        }
++
++        internal bool PilotStrike(bool returning, int direction)
++        {
++            float before = Hp;
++            var boss = enemies[0];
++            ReceiveEnemyHit(boss, boss.Attacks[returning ? 1 : 0], Facing == -direction);
++            CheckRoom();
++            return Hp < before;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/MistPilot/PilotEncounter.cs
+@@ -0,0 +1,195 @@
++using System;
++
++namespace DnfPixel.MistCrossing
++{
++    public enum PilotResult { Fighting, Victory, Defeat }
++    public enum PilotStage { Tilt, Lock, Out, Turn, Back, Open, Change, End }
++
++    [Flags]
++    public enum PilotCue
++    {
++        None = 0, Tilt = 1, Lock = 2, Flash = 4, Light = 8, WaveOut = 16,
++        Reveal = 32, WaveBack = 64, Hit = 128, Open = 256, Change = 512,
++        Victory = 1024, Defeat = 2048, Spent = 4096
++    }
++
++    // All times are combat ticks at 120 Hz, all positions are J26 foot pixels.
++    // The HUD reads the very same band and wave coordinates as Contains().
++    public sealed class PilotEncounter
++    {
++        public const int LockAt = 72, OutAt = 144, Flight = 84, TurnAt = OutAt + Flight,
++            BackAt = TurnAt + 120, LandAt = BackAt + Flight, Opening = 252, Shift = 96;
++        public const int Left = 68, Right = 1126, North = 424, South = 582;
++        public const int BossX = 576, BossY = 503, BossHp = 540;
++        public const int LaneHalf = 30, GapHalf = 21, CrestHalf = 21;
++        public const string Name = "逆桨艄公";
++        public const string Guide = "看桨尖压向哪舷。实线锁桨后上下走，半血后走进双箭头缺口避开返浪。趁艄公喘息绕背攻击。";
++        public Route Route { get; }
++        public Signal Signal { get; }
++        public PilotResult Result { get; private set; }
++        public PilotStage Stage { get; private set; }
++        public PilotCue Cues { get; private set; }
++        public int Tick { get; private set; }
++        public int Phase { get; private set; } = 1;
++        public int Round { get; private set; } = 1;
++        public int Age { get; private set; } = -1;
++        public int Pose { get; private set; }
++        public int Facing { get; private set; } = -1;
++        public int LaneY { get; private set; } = BossY;
++        public int CrestX { get; private set; }
++        public int GapY => GapVisible ? gap : 0;
++        public bool GapVisible { get; private set; }
++        public bool Used { get; private set; }
++        public bool Cancelled { get; private set; }
++        public bool Lit { get; private set; }
++        public bool HasCrest => Stage == PilotStage.Back || Stage == PilotStage.Out && !Cancelled;
++        public bool ShowLane => !Cancelled && (Stage == PilotStage.Tilt || Stage == PilotStage.Lock || Stage == PilotStage.Out);
++        public bool Reflecting => Stage == PilotStage.Back;
++        public int Direction => Reflecting ? -Facing : Facing;
++        public int OpenAt => Phase == 1 ? TurnAt : LandAt;
++        public bool Exposed(float x) => Stage == PilotStage.Open && (x - BossX) * Facing < 0;
++        public string Hint => Stage switch {
++            PilotStage.Change => "逆桨换舷 · 浪会折返，看双箭头入缺口",
++            PilotStage.Tilt => "压舷 · 虚线跟脚，等实线再上下闪身",
++            PilotStage.Lock when Cancelled => "短闪截住首浪" + (Phase == 2 ? " · 还有返浪" : " · 准备绕背"),
++            PilotStage.Lock => "桨已锁 · 离开实线浪道",
++            PilotStage.Out when Cancelled => Phase == 2 ? "首浪已断 · 等返浪缺口" : "首浪已断 · 准备绕背",
++            PilotStage.Out => "首浪过舷 · 避开浪脊",
++            PilotStage.Turn or PilotStage.Back => GapY < BossY ? "返浪 · 向上走进双箭头" : "返浪 · 向下走进双箭头",
++            PilotStage.Open => Facing < 0 ? "喘息 · 从右侧打背，伤害增加一半" : "喘息 · 从左侧打背，伤害增加一半",
++            _ => Result == PilotResult.Victory ? "风平浪静" : "落水 · 可原路再战"
++        };
++        public string SignalHint => Used ? (Cancelled ? "短闪已截浪" : Lit ? "长照已照出缺口" : "本轮信号已错过") :
++            Signal == Signal.ShortFlash ? "短闪 · 锁桨后、首浪前使用" : "长照 · 二相锁桨后照出缺口";
++
++        int gap;
++        bool held, contacted;
++
++        public PilotEncounter(Route route, Signal signal)
++        {
++            if (!(route == Route.Cable && signal == Signal.ShortFlash || route == Route.Reed && signal == Signal.LongLight))
++                throw new ArgumentException("尚未取得本航线的引航信号");
++            Route = route;
++            Signal = signal;
++        }
++
++        void ClearWater()
++        {
++            GapVisible = Used = Cancelled = Lit = contacted = false;
++            LaneY = BossY;
++            CrestX = gap = 0;
++        }
++
++        internal void Finish(PilotResult result)
++        {
++            Result = result;
++            Stage = PilotStage.End;
++            ClearWater();
++            Cues |= result == PilotResult.Victory ? PilotCue.Victory : PilotCue.Defeat;
++        }
++
++        // Edge detection belongs to the visit, not to the wave: a carried key cannot
++        // recast on lock, on a new round, or when crossing the half-health threshold.
++        internal void Advance(float x, float y, float hp, bool interactDown)
++        {
++            Cues = PilotCue.None;
++            if (Result != PilotResult.Fighting) return;
++            Tick++;
++            bool edge = interactDown && !held;
++            held = interactDown;
++            if (hp <= 0) { Finish(PilotResult.Victory); return; }
++            if (Phase == 1 && hp <= BossHp / 2)
++            {
++                Phase = 2;
++                Age = -Shift - 1;
++                Cues = PilotCue.Change;
++                ClearWater();
++            }
++            ++Age;
++            if (Age < 0)
++            {
++                Stage = PilotStage.Change;
++                Pose = 48 + (Shift + Age) * 8 / Shift;
++                return;
++            }
++            if (Age == OpenAt + Opening) Age = 0;
++            if (Age == 0)
++            {
++                if (Tick > 1) Round++;
++                ClearWater();
++                Cues |= PilotCue.Tilt;
++            }
++            if (Age <= LockAt)
++            {
++                if (x != BossX) Facing = x < BossX ? -1 : 1;
++                LaneY = Math.Clamp((int)Math.Round(y), North + LaneHalf, South - LaneHalf);
++                // Even at the centreline the lit return gap must not overlap the first wave.
++                gap = LaneY < BossY ? BossY + 52 : BossY - 52;
++            }
++            if (Age == LockAt) Cues |= PilotCue.Lock;
++            if (edge && !Used && Age < OpenAt)
++            {
++                Used = true;
++                if (Signal == Signal.ShortFlash && Age >= LockAt && Age < OutAt)
++                {
++                    Cancelled = true;
++                    Cues |= PilotCue.Flash;
++                }
++                else if (Signal == Signal.LongLight && Phase == 2 && Age >= LockAt && Age < TurnAt)
++                {
++                    Lit = GapVisible = true;
++                    Cues |= PilotCue.Light;
++                }
++                else Cues |= PilotCue.Spent;
++            }
++
++            if (Age < LockAt) SetPose(PilotStage.Tilt, 0, 0, LockAt);
++            else if (Age < OutAt) SetPose(PilotStage.Lock, 1, LockAt, OutAt - LockAt);
++            else if (Age >= OpenAt)
++            {
++                if (Age == OpenAt) Cues |= PilotCue.Open;
++                GapVisible = false;
++                SetPose(PilotStage.Open, 5, OpenAt, Opening);
++            }
++            else if (Age < TurnAt)
++            {
++                if (Age == OutAt && !Cancelled) Cues |= PilotCue.WaveOut;
++                SetPose(PilotStage.Out, Cancelled ? 7 : 2, OutAt, Flight);
++            }
++            else if (Age < BackAt)
++            {
++                if (!GapVisible) Cues |= PilotCue.Reveal;
++                GapVisible = true;
++                SetPose(PilotStage.Turn, 3, TurnAt, BackAt - TurnAt);
++            }
++            else
++            {
++                if (Age == BackAt)
++                {
++                    contacted = false;
++                    Cues |= PilotCue.WaveBack;
++                }
++                SetPose(PilotStage.Back, 4, BackAt, Flight);
++            }
++            int offset = (Age - (Reflecting ? BackAt : OutAt)) * (Right - Left) / (Flight - 1);
++            CrestX = !HasCrest ? 0 : Direction > 0 ? Left + offset : Right - offset;
++        }
++
++        void SetPose(PilotStage stage, int row, int start, int span)
++        {
++            Stage = stage;
++            Pose = row * 8 + (Age - start) * 8 / span;
++        }
++
++        public bool Contains(float x, float y) => HasCrest && x >= Left && x <= Right && y >= North && y <= South &&
++            Math.Abs(x - CrestX) <= CrestHalf && (Reflecting ? Math.Abs(y - gap) > GapHalf : Math.Abs(y - LaneY) <= LaneHalf);
++
++        internal bool Contact(float x, float y)
++        {
++            if (contacted || !Contains(x, y)) return false;
++            return contacted = true;
++        }
++
++        internal void Hurt() => Cues |= PilotCue.Hit;
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/MistPilot/PilotView.cs
+@@ -0,0 +1,110 @@
++using DnfPixel.Combat;
++using DnfPixel.MistCrossing;
++using UnityEngine;
++using static DnfPixel.MistCrossing.PilotEncounter;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class CombatSliceView
++    {
++        const int PilotWidth = 192, PilotHeight = 160;
++        readonly Sprite[] pilotSprites = new Sprite[64];
++        Texture2D pilotAtlas;
++
++        Sprite PilotSprite(int pose)
++        {
++            if (pilotSprites[pose]) return pilotSprites[pose];
++            if (!pilotAtlas) pilotAtlas = Resources.Load<Texture2D>("P4/MistCrossing/pilot");
++            if (!pilotAtlas || pilotAtlas.width != PilotWidth * 8 || pilotAtlas.height != PilotHeight * 8)
++                return enemyFallback;
++            var rect = new Rect(PilotWidth * (pose % 8), PilotHeight * (7 - pose / 8), PilotWidth, PilotHeight);
++            return pilotSprites[pose] = Sprite.Create(pilotAtlas, rect, new Vector2(.5f, 12f / PilotHeight),
++                32, 0, SpriteMeshType.FullRect);
++        }
++
++        internal void ReleasePilotArt()
++        {
++            foreach (var frame in pilotSprites) if (frame) Object.Destroy(frame);
++        }
++
++        internal void DrawPilot(PilotBattle battle, bool stopped, WornAppearance worn)
++        {
++            var room = battle.Room;
++            DrawHero(room, worn);
++            EnsureEnemies(1);
++            for (int i = 1; i < enemyViews.Count; i++) DrawEnemy(enemyViews[i], null, room.ElapsedMs);
++            var v = enemyViews[0];
++            v.Warning.enabled = v.Edge.enabled = false;
++            v.Shadow.enabled = v.Body.enabled = battle.Boss.IsAlive;
++            v.Body.sprite = PilotSprite(battle.Pilot.Pose);
++            v.Body.flipX = battle.Pilot.Facing > 0;
++            v.Body.sortingOrder = BossY * 3 + 1;
++            v.Body.transform.position = v.Shadow.transform.position = Position(BossX, BossY);
++            v.Shadow.transform.localScale = new Vector3(2, 1.25f, 1);
++            v.Body.color = Color.Lerp(Color.white, new Color(1,.79f,.49f), Mathf.Clamp01(battle.Boss.FlashMs / 160f));
++            chapterFx.Draw(room);
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        internal void DrawPilotHud(PilotBattle battle)
++        {
++            var p = battle.Pilot;
++            var room = battle.Room;
++            float fit = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
++            float scale = Screen.height / (stage.orthographicSize * 64f * fit);
++            int X(int x) => Mathf.RoundToInt(640 + (x - BattleSimulation.Width / 2) * scale);
++            int Y(int y) => Mathf.RoundToInt(360 + (y - BattleSimulation.Height / 2) * scale);
++            Color hot = new Color32(255, 104, 80, 255);
++            void Band(int top, int bottom, bool dashed, bool safe)
++            {
++                int l = X(Left), r = X(Right), a = Y(top), b = Y(bottom);
++                var tint = safe ? Jade : dashed ? Gold : hot;
++                TrialLine(l, a, r-l, b-a, new Color(tint.r, tint.g, tint.b, .11f));
++                int step = dashed ? 16 : r-l;
++                for (int i = l; i < r; i += step)
++                {
++                    int w = Mathf.Min(dashed ? 10 : step, r-i);
++                    TrialLine(i, a, w, 3, tint);
++                    TrialLine(i, b-2, w, 3, tint);
++                }
++                // Double inward chevrons mean the safe lane, not a second attack.
++                if (safe) for (int i = l+16; i <= r-16; i += 112)
++                    for (int d = -7; d <= 7; d++)
++                    {
++                        int dy = 12 - Mathf.Abs(d);
++                        TrialLine(i+d, a+dy, 2, 3, Ivory);
++                        TrialLine(i+d, b-dy-2, 2, 3, Ivory);
++                    }
++            }
++            void Wave(int top, int bottom)
++            {
++                int l = X(Mathf.Max(Left, p.CrestX-CrestHalf)), r = X(Mathf.Min(Right, p.CrestX+CrestHalf));
++                int a = Y(top), b = Y(bottom);
++                TrialLine(l,a,r-l+1,b-a+1,new Color(1,.28f,.19f,.37f));
++                int edge = p.Direction > 0 ? r : l;
++                for (int y = a; y <= b; ++y)
++                {
++                    int x = edge - (Mathf.Abs((y-a)%18-9)+1)*p.Direction;
++                    TrialLine(x-2,y,5,1,Ink);
++                    TrialLine(x-1,y,3,1,Ivory);
++                }
++            }
++            if (p.ShowLane) Band(p.LaneY-LaneHalf, p.LaneY+LaneHalf, p.Stage == PilotStage.Tilt, false);
++            if (p.GapVisible) Band(p.GapY-GapHalf, p.GapY+GapHalf, false, true);
++            if (p.Reflecting)
++            {
++                Wave(North, p.GapY-GapHalf-1);
++                Wave(p.GapY+GapHalf+1, South);
++            }
++            else if (p.HasCrest) Wave(p.LaneY-LaneHalf, p.LaneY+LaneHalf);
++            Panel(22,18,1236,111);
++            Label(42,25,343,$"逆桨艄公  {p.Phase}相   {battle.Boss.Health:0}/{BossHp}",body);
++            Label(402,25,340,$"生命 {room.Hp:0}   蓝量 {room.Mp:0}",body);
++            Label(42,77,590,p.Hint,body);
++            Label(660,77,575,Key(DnfPixel.Input.InputActionId.Interact) + "   " + p.SignalHint,small);
++            ShowMobility(room);
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Progression/ProfileStorage.cs
++++ b/Assets/Campaign/Runtime/Progression/ProfileStorage.cs
+@@ -134,6 +134,7 @@
+                 FileShare.None, 1, FileOptions.DeleteOnClose);
+             try
+             {
++                DnfPixel.Adventure.CampaignDataFolder.CheckSaveWriter(SavePath);
+                 if (catalog != null && observed != CurrentFile())
+                     throw new IOException("进度已在其他会话改变，请重新载入");
+                 return writer;

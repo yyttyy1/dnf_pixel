@@ -1,0 +1,19 @@
+{
+  "mapId": "bell_quay",
+  "size": [640, 360],
+  "origin": "top-left",
+  "interactionRadius": 32,
+  "radiusExclusive": true,
+  "arrival": {"solo":[320,224], "duo":[[296,224],[344,224]], "facing":"north"},
+  "returnToTown": {"mapId":"dusk_town", "solo":[782,602], "facing":"west"},
+  "sites": [
+    {"id":"echo_road", "label":"悬铃棚", "destination":"C1-04", "center":[116,112], "marker":[58,102], "solo":[160,112], "duo":[]},
+    {"id":"echo_mine", "label":"吊斗房", "destination":"C2-04", "center":[116,220], "marker":[58,210], "solo":[160,220], "duo":[]},
+    {"id":"echo_rift", "label":"潮尺亭", "destination":"C3-04", "center":[524,220], "marker":[582,210], "solo":[480,220], "duo":[]},
+    {"id":"echo_court", "label":"月镜窗", "destination":"C4-04", "center":[524,112], "marker":[582,102], "solo":[480,112], "duo":[]},
+    {"id":"summit", "label":"双钟院", "destination":"ENDGAME_TRIAL", "center":[320,92], "marker":[252,102], "solo":[320,140], "duo":[[296,140],[344,140]]},
+    {"id":"home_ring", "label":"回暮铃镇", "destination":"dusk_town", "center":[320,280], "marker":[384,270], "solo":[320,224], "duo":[[296,224],[344,224]]}
+  ],
+  "states": {"frames":["bell_quay_state.png","bell_quay_state_b.png"], "frameMs":480, "still":0},
+  "mask": {"file":"bell_quay_walkmask.bytes", "rowStride":640, "open":255, "closed":0, "topDown":true}
+}

@@ -1,0 +1,9 @@
+tick,command,pet,attack,skill,phase,target,amount,killed,fromX,fromY,toX,toY,facing
+2,3,1,0,summoner_return_arc,cast,,20,False,280,500,480,500,1
+6,4,2,0,summoner_step_wall,cast,,24,False,280,500,360,500,1
+20,3,1,1,summoner_return_arc,out,thrower-1,16,False,280,500,480,500,1
+20,3,1,1,summoner_return_arc,out,thrower-2,16,False,280,500,480,500,1
+30,4,2,1,summoner_step_wall,step,thrower-1,18,False,280,500,360,500,1
+30,4,2,1,summoner_step_wall,step,thrower-2,18,False,280,500,360,500,1
+35,4,2,0,summoner_step_wall,block,,0,False,280,500,360,500,1
+65,3,1,0,summoner_return_arc,back,,0,False,480,500,280,562.334,1

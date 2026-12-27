@@ -1,0 +1,26 @@
+PASS Lv1: locked skill, quick save, F to V on reload
+PASS C1-01: pause, defeat and R retry, save unchanged
+PASS Lv10: 9 claims, 4 rooms, reload -> C2-01   出发 · 空车轨道
+PASS C2-03: pause, defeat and R retry, save unchanged
+PASS Lv35: 18 claims, 8 rooms, reload -> C3-01   出发 · 潮尺滩
+PASS Lv65: 27 claims, 12 rooms, reload -> C4-01   出发 · 月晷外廊
+PASS Lv90: 36 claims, 16 rooms, reload -> 终局试炼 · 抹平者
+PASS V/G/H casts, 36 checkpoints, trial slots suppressed, trial R retry, victory and Z ending persisted
+PASS standard: Lv10, 1880 XP, 4 wins at close, 0 rings, replay safe, C2-01 entered
+PASS bridge: recovery, exclusive bridge, 690 XP once, 1 real win(s)
+PASS bridge: Lv10, 1880 XP, 2 wins at close, 0 rings, replay safe, C2-01 entered
+PASS clock: recovery, exclusive clock, 690 XP once, 1 real win(s)
+PASS clock: Lv10, 1880 XP, 2 wins at close, 2 rings, replay safe, C2-01 entered
+PASS mixed: recovery, exclusive clock, 420 XP once, 2 real win(s)
+PASS mixed: Lv10, 1880 XP, 4 wins at close, 2 rings, replay safe, C2-01 entered
+PASS standard: mountain_trial, 0 bell, failed fight + R, repeat win unpaid, lock/retry, wall +80 XP, lit, 4 clears, reload -> 公告栏 · 交付首章委托
+PASS bridge: sentry_route, 0 bell, failed fight + R, repeat win unpaid, lock/retry, wall +80 XP, lit, 2 clears, reload -> C2-01   出发 · 空车轨道
+PASS clock: bell_gate, 1 bell, failed fight + R, repeat win unpaid, lock/retry, wall +80 XP, lit, 2 clears, reload -> C2-01   出发 · 空车轨道
+PASS all C2-01 entries; initial rescue hides revisit
+PASS pending delivery, practice, Lv.90 menu: 终局试炼 · 抹平者 | C2-H1   调查 · 第七班 | C3-H1   调查 · 迟归渡口 | C4-H1   调查 · 无名星位 | C1-02   补打 · 碎石坡 | C1-04   回访 · 旧塔微光 · 哨塔侧路
+PASS late: sentry_route, 0 bell, failed fight + R, repeat win unpaid, lock/retry, wall +0 XP, lit, 14 clears, reload -> 终局试炼 · 抹平者
+PASS page buttons + keyboard, capped XP, trial re-entry
+PASS guard 24/24 distinct routes
+PASS flow 24/24 distinct routes
+PASS chase 24/24 distinct routes
+PASS integrated rules

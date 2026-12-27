@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+  <title>月下染坊 · 邻里新衣</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">暮铃镇　✦　月下染坊</p><h1>邻里新衣</h1></div>
+    <div class="actions"><button id="help" aria-controls="guide" aria-expanded="false">使用说明</button>
+      <button class="primary" id="save" disabled>下载居民包</button></div>
+  </header>
+  <section id="guide" hidden>
+    <h2>把新衣带回镇上</h2>
+    <ol>
+      <li>点选居民，左边是原装，右边是新衣。点色块为整组待机动作换色，或在「手绘图集」中下载原图再创作。</li>
+      <li>为新作品起名，再填一个不同的编号。下载 ZIP，解压后将 <code>Mods</code> 文件夹放入 <code>%LOCALAPPDATA%\DnfPixel\</code>。</li>
+      <li>支持居民 Mod 的版本中，为对应居民启用外观。每套造型一次启用一包。停用可恢复原装；卸载时退出游戏，将编号目录移出 <code>Mods\Residents</code>。</li>
+    </ol>
+  </section>
+  <nav id="people" aria-label="选择居民"></nav>
+  <div class="compare">
+    <figure>
+      <canvas id="before" width="64" height="64" aria-label="原装待机"></canvas>
+      <figcaption><span>原装</span><strong id="person"></strong></figcaption>
+    </figure>
+    <figure>
+      <canvas id="after" width="64" height="64" aria-label="新衣待机"></canvas>
+      <figcaption><span id="state">试穿</span><strong id="outfit"></strong></figcaption>
+    </figure>
+  </div>
+  <div class="playback">
+    <div class="actions"><button id="prev" aria-label="上一帧">◀</button><button id="play">暂停</button><button id="next" aria-label="下一帧">▶</button></div>
+    <input type="range" id="frame" min="0" max="23" value="0" aria-label="待机帧">
+    <output id="counter" for="frame" aria-live="off">01 / 24</output>
+    <button id="toggle" aria-pressed="true">关闭试穿</button>
+  </div>
+  <section class="workbench">
+    <div class="heading"><h2 id="paletteTitle">衣料染色</h2><small id="tip">点色块换色，24 帧同步更新</small><button id="reset">重置配色</button></div>
+    <div id="colors"></div>
+    <details id="custom">
+      <summary>手绘图集</summary>
+      <p>下载这位居民的透明底稿或当前作品。保留 24 帧的顺序和透明度，只改可见像素的颜色。导入一张 1536 × 64 的 PNG 横图，可整组预览和导出。</p>
+      <div class="actions"><button id="template">下载原图</button><button id="sheet">下载作品图集</button>
+        <button id="load">导入手绘图集</button><input id="upload" type="file" accept="image/png" hidden></div>
+    </details>
+    <div class="download">
+      <label>编号 <input id="packId" maxlength="48" autocomplete="off" spellcheck="false"></label>
+      <label>名称 <input id="packName" maxlength="32" autocomplete="off"></label>
+      <button class="primary" id="export" disabled>导出整包 ZIP</button>
+    </div>
+  </section>
+  <p id="message" role="status">正在读取本地画稿…</p>
+  <footer><span>本机制作　/　只替换居民待机外观</span><a href="README.md">作者手册</a></footer>
+</main>
+<script src="assets.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

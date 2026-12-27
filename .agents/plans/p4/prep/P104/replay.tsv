@@ -1,0 +1,223 @@
+pair	tick	seat	command	result	active	remaining	mp	busyQ	cdQ	frozenQ	lastSequence	events(cast/preset/event@target)
+SS	0	1	cast	ok	1	0	40	1380	42000	0	1	
+SS	0	1	switch	busy	1	0	40	1380	42000	0	2	
+SS	0	0	cast	ok	0	0	40	1380	42000	0	1	
+SS	0	0	switch	busy	0	0	40	1380	42000	0	2	
+SS	0	0	resume	ok	0	0	40	1380	42000	0	2	
+SS	0	1	resume	ok	1	0	40	1380	42000	0	2	
+SS	26	0	resume	ok	0	0	40	730	41350	0	2	
+SS	26	1	resume	ok	1	0	40	730	41350	0	2	
+SS	27	0	resume	ok	0	0	40	705	41325	0	2	
+SS	27	1	resume	ok	1	0	40	705	41325	0	2	
+SS	31	0	resume	ok	0	0	40	605	41225	0	2	
+SS	31	1	resume	ok	1	0	40	605	41225	0	2	
+SS	32	0	resume	ok	0	0	40	580	41220	55	2	1/0/0@target-0
+SS	32	1	resume	ok	1	0	40	580	41220	55	2	1/1/0@target-0
+SS	34	0	resume	ok	0	0	40	530	41220	5	2	1/0/0@target-0
+SS	34	1	resume	ok	1	0	40	530	41220	5	2	1/1/0@target-0
+SS	40	0	resume	ok	0	0	40	380	41075	0	2	1/0/0@target-0
+SS	40	1	resume	ok	1	0	40	380	41075	0	2	1/1/0@target-0
+SS	53	0	resume	ok	0	0	40	55	40750	0	2	1/0/0@target-0
+SS	53	1	resume	ok	1	0	40	55	40750	0	2	1/1/0@target-0
+SS	54	0	resume	ok	0	0	40	30	40740	60	2	1/0/0@target-0;1/0/1@target-0
+SS	54	1	resume	ok	1	0	40	30	40740	60	2	1/1/0@target-0;1/1/1@target-0
+SS	55	0	resume	ok	0	0	40	5	40740	35	2	1/0/0@target-0;1/0/1@target-0
+SS	55	1	resume	ok	1	0	40	5	40740	35	2	1/1/0@target-0;1/1/1@target-0
+SS	56	0	resume	ok	0	0	40	0	40740	10	2	1/0/0@target-0;1/0/1@target-0
+SS	56	1	resume	ok	1	0	40	0	40740	10	2	1/1/0@target-0;1/1/1@target-0
+SS	56	0	retry-2	stale	0	0	40	0	40740	10	2	1/0/0@target-0;1/0/1@target-0
+SS	56	0	switch	ok	1	3600	40	0	40740	10	3	1/0/0@target-0;1/0/1@target-0
+SS	56	0	old-skill	skill_cd	1	3600	40	0	40740	10	4	1/0/0@target-0;1/0/1@target-0
+SS	56	0	follow	ok	1	3600	35	250	40740	10	5	1/0/0@target-0;1/0/1@target-0
+SS	57	0	resume	ok	1	3599	35	225	40725	0	5	1/0/0@target-0;1/0/1@target-0
+SS	57	1	resume	ok	1	0	40	0	40725	0	2	1/1/0@target-0;1/1/1@target-0
+SS	63	0	resume	ok	1	3593	35	75	40575	0	5	1/0/0@target-0;1/0/1@target-0
+SS	63	1	resume	ok	1	0	40	0	40575	0	2	1/1/0@target-0;1/1/1@target-0
+SS	63	1	retry-2	stale	1	0	40	0	40575	0	2	1/1/0@target-0;1/1/1@target-0
+SS	63	1	switch	ok	0	3600	40	0	40575	0	3	1/1/0@target-0;1/1/1@target-0
+SS	63	1	old-skill	skill_cd	0	3600	40	0	40575	0	4	1/1/0@target-0;1/1/1@target-0
+SS	63	1	follow	ok	0	3600	35	250	40575	0	5	1/1/0@target-0;1/1/1@target-0
+SS	64	0	resume	ok	1	3592	35	50	40550	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+SS	64	1	resume	ok	0	3599	35	225	40550	0	5	1/1/0@target-0;1/1/1@target-0
+SS	71	0	resume	ok	1	3585	35	0	40375	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+SS	71	1	resume	ok	0	3592	35	50	40375	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0
+SS	75	0	resume	ok	1	3581	35	0	40275	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+SS	75	1	resume	ok	0	3588	35	0	40275	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0
+SS	76	0	resume	ok	1	3580	35	0	40260	125	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	76	1	resume	ok	0	3587	35	0	40260	125	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	77	0	resume	ok	1	3579	35	0	40260	100	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	77	1	resume	ok	0	3586	35	0	40260	100	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	81	0	resume	ok	1	3575	35	0	40260	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	81	1	resume	ok	0	3582	35	0	40260	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	86	0	resume	ok	1	3570	35	0	40135	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	86	1	resume	ok	0	3577	35	0	40135	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	120	0	resume	ok	1	3536	35	0	39285	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	120	1	resume	ok	0	3543	35	0	39285	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	176	0	resume	ok	1	3480	35	0	37885	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	176	1	resume	ok	0	3487	35	0	37885	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	731	0	resume	ok	1	2925	35	0	24010	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	731	1	resume	ok	0	2932	35	0	24010	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	1692	0	resume	ok	1	1964	35	0	0	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	1692	1	resume	ok	0	1971	35	0	0	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3655	0	resume	ok	1	1	35	0	0	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3655	1	resume	ok	0	8	35	0	0	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3655	0	switch-back	cooling	1	1	35	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3655	1	switch-back	cooling	0	8	35	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3656	0	resume	ok	1	0	35	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3656	1	resume	ok	0	7	35	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3656	0	retry-6	stale	1	0	35	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3656	0	switch-back	ok	0	3600	35	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3662	0	resume	ok	0	3594	35	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3662	1	resume	ok	0	1	35	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3662	1	early	cooling	0	1	35	0	0	0	7	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3663	0	resume	ok	0	3593	35	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SS	3663	1	resume	ok	0	0	35	0	0	0	7	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SS	3663	1	switch-back	ok	1	3600	35	0	0	0	8	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	0	1	cast	ok	1	0	85	1000	18000	0	1	
+SC	0	1	switch	busy	1	0	85	1000	18000	0	2	
+SC	0	0	cast	ok	0	0	40	1380	42000	0	1	
+SC	0	0	switch	busy	0	0	40	1380	42000	0	2	
+SC	0	0	resume	ok	0	0	40	1380	42000	0	2	
+SC	0	1	resume	ok	1	0	85	1000	18000	0	2	
+SC	26	0	resume	ok	0	0	40	730	41350	0	2	
+SC	26	1	resume	ok	1	0	85	350	17350	0	2	
+SC	27	0	resume	ok	0	0	40	705	41325	0	2	
+SC	27	1	resume	ok	1	0	85	325	17325	0	2	
+SC	31	0	resume	ok	0	0	40	605	41225	0	2	
+SC	31	1	resume	ok	1	0	85	225	17225	0	2	
+SC	32	0	resume	ok	0	0	40	580	41220	55	2	1/0/0@target-0
+SC	32	1	resume	ok	1	0	85	200	17220	55	2	1/1/0@target-0
+SC	34	0	resume	ok	0	0	40	530	41220	5	2	1/0/0@target-0
+SC	34	1	resume	ok	1	0	85	150	17220	5	2	1/1/0@target-0
+SC	40	0	resume	ok	0	0	40	380	41075	0	2	1/0/0@target-0
+SC	40	1	resume	ok	1	0	85	0	17075	0	2	1/1/0@target-0
+SC	53	0	resume	ok	0	0	40	55	40750	0	2	1/0/0@target-0
+SC	53	1	resume	ok	1	0	85	0	16750	0	2	1/1/0@target-0
+SC	54	0	resume	ok	0	0	40	30	40740	60	2	1/0/0@target-0;1/0/1@target-0
+SC	54	1	resume	ok	1	0	85	0	16740	60	2	1/1/0@target-0;1/1/1@target-0
+SC	55	0	resume	ok	0	0	40	5	40740	35	2	1/0/0@target-0;1/0/1@target-0
+SC	55	1	resume	ok	1	0	85	0	16740	35	2	1/1/0@target-0;1/1/1@target-0
+SC	56	0	resume	ok	0	0	40	0	40740	10	2	1/0/0@target-0;1/0/1@target-0
+SC	56	1	resume	ok	1	0	85	0	16740	10	2	1/1/0@target-0;1/1/1@target-0
+SC	56	0	retry-2	stale	0	0	40	0	40740	10	2	1/0/0@target-0;1/0/1@target-0
+SC	56	0	switch	ok	1	3600	40	0	40740	10	3	1/0/0@target-0;1/0/1@target-0
+SC	56	0	old-skill	skill_cd	1	3600	40	0	40740	10	4	1/0/0@target-0;1/0/1@target-0
+SC	56	0	follow	ok	1	3600	35	250	40740	10	5	1/0/0@target-0;1/0/1@target-0
+SC	57	0	resume	ok	1	3599	35	225	40725	0	5	1/0/0@target-0;1/0/1@target-0
+SC	57	1	resume	ok	1	0	85	0	16725	0	2	1/1/0@target-0;1/1/1@target-0
+SC	63	0	resume	ok	1	3593	35	75	40575	0	5	1/0/0@target-0;1/0/1@target-0
+SC	63	1	resume	ok	1	0	85	0	16575	0	2	1/1/0@target-0;1/1/1@target-0
+SC	63	1	retry-2	stale	1	0	85	0	16575	0	2	1/1/0@target-0;1/1/1@target-0
+SC	63	1	switch	ok	0	3600	85	0	16575	0	3	1/1/0@target-0;1/1/1@target-0
+SC	63	1	old-skill	skill_cd	0	3600	85	0	16575	0	4	1/1/0@target-0;1/1/1@target-0
+SC	63	1	follow	ok	0	3600	80	250	16575	0	5	1/1/0@target-0;1/1/1@target-0
+SC	64	0	resume	ok	1	3592	35	50	40550	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+SC	64	1	resume	ok	0	3599	80	225	16550	0	5	1/1/0@target-0;1/1/1@target-0
+SC	71	0	resume	ok	1	3585	35	0	40375	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+SC	71	1	resume	ok	0	3592	80	50	16375	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0
+SC	75	0	resume	ok	1	3581	35	0	40275	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+SC	75	1	resume	ok	0	3588	80	0	16275	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0
+SC	76	0	resume	ok	1	3580	35	0	40260	125	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	76	1	resume	ok	0	3587	80	0	16260	125	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	77	0	resume	ok	1	3579	35	0	40260	100	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	77	1	resume	ok	0	3586	80	0	16260	100	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	81	0	resume	ok	1	3575	35	0	40260	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	81	1	resume	ok	0	3582	80	0	16260	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	86	0	resume	ok	1	3570	35	0	40135	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	86	1	resume	ok	0	3577	80	0	16135	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	120	0	resume	ok	1	3536	35	0	39285	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	120	1	resume	ok	0	3543	80	0	15285	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	176	0	resume	ok	1	3480	35	0	37885	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	176	1	resume	ok	0	3487	80	0	13885	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	731	0	resume	ok	1	2925	35	0	24010	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	731	1	resume	ok	0	2932	80	0	10	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	1692	0	resume	ok	1	1964	35	0	0	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	1692	1	resume	ok	0	1971	80	0	0	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3655	0	resume	ok	1	1	35	0	0	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3655	1	resume	ok	0	8	80	0	0	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3655	0	switch-back	cooling	1	1	35	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3655	1	switch-back	cooling	0	8	80	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3656	0	resume	ok	1	0	35	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3656	1	resume	ok	0	7	80	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3656	0	retry-6	stale	1	0	35	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3656	0	switch-back	ok	0	3600	35	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3662	0	resume	ok	0	3594	35	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3662	1	resume	ok	0	1	80	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3662	1	early	cooling	0	1	80	0	0	0	7	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3663	0	resume	ok	0	3593	35	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+SC	3663	1	resume	ok	0	0	80	0	0	0	7	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+SC	3663	1	switch-back	ok	1	3600	80	0	0	0	8	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	0	1	cast	ok	1	0	85	1000	18000	0	1	
+CC	0	1	switch	busy	1	0	85	1000	18000	0	2	
+CC	0	0	cast	ok	0	0	85	1000	18000	0	1	
+CC	0	0	switch	busy	0	0	85	1000	18000	0	2	
+CC	0	0	resume	ok	0	0	85	1000	18000	0	2	
+CC	0	1	resume	ok	1	0	85	1000	18000	0	2	
+CC	26	0	resume	ok	0	0	85	350	17350	0	2	
+CC	26	1	resume	ok	1	0	85	350	17350	0	2	
+CC	27	0	resume	ok	0	0	85	325	17325	0	2	
+CC	27	1	resume	ok	1	0	85	325	17325	0	2	
+CC	31	0	resume	ok	0	0	85	225	17225	0	2	
+CC	31	1	resume	ok	1	0	85	225	17225	0	2	
+CC	32	0	resume	ok	0	0	85	200	17220	55	2	1/0/0@target-0
+CC	32	1	resume	ok	1	0	85	200	17220	55	2	1/1/0@target-0
+CC	34	0	resume	ok	0	0	85	150	17220	5	2	1/0/0@target-0
+CC	34	1	resume	ok	1	0	85	150	17220	5	2	1/1/0@target-0
+CC	40	0	resume	ok	0	0	85	0	17075	0	2	1/0/0@target-0
+CC	40	1	resume	ok	1	0	85	0	17075	0	2	1/1/0@target-0
+CC	53	0	resume	ok	0	0	85	0	16750	0	2	1/0/0@target-0
+CC	53	1	resume	ok	1	0	85	0	16750	0	2	1/1/0@target-0
+CC	54	0	resume	ok	0	0	85	0	16740	60	2	1/0/0@target-0;1/0/1@target-0
+CC	54	1	resume	ok	1	0	85	0	16740	60	2	1/1/0@target-0;1/1/1@target-0
+CC	55	0	resume	ok	0	0	85	0	16740	35	2	1/0/0@target-0;1/0/1@target-0
+CC	55	1	resume	ok	1	0	85	0	16740	35	2	1/1/0@target-0;1/1/1@target-0
+CC	56	0	resume	ok	0	0	85	0	16740	10	2	1/0/0@target-0;1/0/1@target-0
+CC	56	1	resume	ok	1	0	85	0	16740	10	2	1/1/0@target-0;1/1/1@target-0
+CC	56	0	retry-2	stale	0	0	85	0	16740	10	2	1/0/0@target-0;1/0/1@target-0
+CC	56	0	switch	ok	1	3600	85	0	16740	10	3	1/0/0@target-0;1/0/1@target-0
+CC	56	0	old-skill	skill_cd	1	3600	85	0	16740	10	4	1/0/0@target-0;1/0/1@target-0
+CC	56	0	follow	ok	1	3600	80	250	16740	10	5	1/0/0@target-0;1/0/1@target-0
+CC	57	0	resume	ok	1	3599	80	225	16725	0	5	1/0/0@target-0;1/0/1@target-0
+CC	57	1	resume	ok	1	0	85	0	16725	0	2	1/1/0@target-0;1/1/1@target-0
+CC	63	0	resume	ok	1	3593	80	75	16575	0	5	1/0/0@target-0;1/0/1@target-0
+CC	63	1	resume	ok	1	0	85	0	16575	0	2	1/1/0@target-0;1/1/1@target-0
+CC	63	1	retry-2	stale	1	0	85	0	16575	0	2	1/1/0@target-0;1/1/1@target-0
+CC	63	1	switch	ok	0	3600	85	0	16575	0	3	1/1/0@target-0;1/1/1@target-0
+CC	63	1	old-skill	skill_cd	0	3600	85	0	16575	0	4	1/1/0@target-0;1/1/1@target-0
+CC	63	1	follow	ok	0	3600	80	250	16575	0	5	1/1/0@target-0;1/1/1@target-0
+CC	64	0	resume	ok	1	3592	80	50	16550	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+CC	64	1	resume	ok	0	3599	80	225	16550	0	5	1/1/0@target-0;1/1/1@target-0
+CC	71	0	resume	ok	1	3585	80	0	16375	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+CC	71	1	resume	ok	0	3592	80	50	16375	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0
+CC	75	0	resume	ok	1	3581	80	0	16275	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0
+CC	75	1	resume	ok	0	3588	80	0	16275	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0
+CC	76	0	resume	ok	1	3580	80	0	16260	125	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	76	1	resume	ok	0	3587	80	0	16260	125	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	77	0	resume	ok	1	3579	80	0	16260	100	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	77	1	resume	ok	0	3586	80	0	16260	100	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	81	0	resume	ok	1	3575	80	0	16260	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	81	1	resume	ok	0	3582	80	0	16260	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	86	0	resume	ok	1	3570	80	0	16135	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	86	1	resume	ok	0	3577	80	0	16135	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	120	0	resume	ok	1	3536	80	0	15285	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	120	1	resume	ok	0	3543	80	0	15285	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	176	0	resume	ok	1	3480	80	0	13885	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	176	1	resume	ok	0	3487	80	0	13885	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	731	0	resume	ok	1	2925	80	0	10	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	731	1	resume	ok	0	2932	80	0	10	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	1692	0	resume	ok	1	1964	80	0	0	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	1692	1	resume	ok	0	1971	80	0	0	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3655	0	resume	ok	1	1	80	0	0	0	5	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3655	1	resume	ok	0	8	80	0	0	0	5	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3655	0	switch-back	cooling	1	1	80	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3655	1	switch-back	cooling	0	8	80	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3656	0	resume	ok	1	0	80	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3656	1	resume	ok	0	7	80	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3656	0	retry-6	stale	1	0	80	0	0	0	6	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3656	0	switch-back	ok	0	3600	80	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3662	0	resume	ok	0	3594	80	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3662	1	resume	ok	0	1	80	0	0	0	6	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3662	1	early	cooling	0	1	80	0	0	0	7	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3663	0	resume	ok	0	3593	80	0	0	0	7	1/0/0@target-0;1/0/1@target-0;2/1/0@target-0;1/0/2@target-0
+CC	3663	1	resume	ok	0	0	80	0	0	0	7	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0
+CC	3663	1	switch-back	ok	1	3600	80	0	0	0	8	1/1/0@target-0;1/1/1@target-0;2/0/0@target-0;1/1/2@target-0

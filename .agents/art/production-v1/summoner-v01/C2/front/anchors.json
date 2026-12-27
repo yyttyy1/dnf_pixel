@@ -1,0 +1,159 @@
+{
+  "code": "C2",
+  "view": "front",
+  "canvas": [
+    256,
+    192
+  ],
+  "PPU": 32,
+  "pivot": [
+    128,
+    192
+  ],
+  "ground": [
+    128,
+    179.5
+  ],
+  "bounds": [
+    76,
+    98,
+    171,
+    180
+  ],
+  "grip": [
+    109,
+    158
+  ],
+  "gesture": [
+    147,
+    158
+  ],
+  "face_origin": [
+    128,
+    98
+  ],
+  "joints": {
+    "root": [
+      128,
+      179.5
+    ],
+    "head": [
+      128,
+      98
+    ],
+    "neck": [
+      128,
+      144
+    ],
+    "pelvis": [
+      128,
+      155
+    ],
+    "nearHip": [
+      123,
+      156
+    ],
+    "nearKnee": [
+      123,
+      167
+    ],
+    "nearAnkle": [
+      121,
+      174
+    ],
+    "nearSole": [
+      121,
+      180
+    ],
+    "nearShoulder": [
+      121,
+      149
+    ],
+    "nearElbow": [
+      115,
+      155
+    ],
+    "nearHand": [
+      109,
+      158
+    ],
+    "farHip": [
+      133,
+      156
+    ],
+    "farKnee": [
+      133,
+      166
+    ],
+    "farAnkle": [
+      135,
+      173
+    ],
+    "farSole": [
+      135,
+      179
+    ],
+    "farShoulder": [
+      135,
+      148
+    ],
+    "farElbow": [
+      141,
+      155
+    ],
+    "farHand": [
+      147,
+      158
+    ]
+  },
+  "order": [
+    [
+      "locks",
+      "Head"
+    ],
+    [
+      "farBoot",
+      "LowerBody"
+    ],
+    [
+      "nearBoot",
+      "LowerBody"
+    ],
+    [
+      "farSleeve",
+      "UpperBody"
+    ],
+    [
+      "hem",
+      "LowerBody"
+    ],
+    [
+      "nearSleeve",
+      "UpperBody"
+    ],
+    [
+      "dress",
+      "UpperBody"
+    ],
+    [
+      "crown",
+      "Head"
+    ],
+    [
+      "face",
+      "Expression"
+    ],
+    [
+      "sign",
+      "UpperBody"
+    ],
+    [
+      "focus",
+      "Weapon"
+    ],
+    [
+      "palm",
+      "UpperBody"
+    ]
+  ]
+}

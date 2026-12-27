@@ -1,0 +1,16 @@
+J23 PASS 0be224868f9b5e1cc01b43d387eac1a17fbbc4b3b742fae3b4d0f970fde77d22: 1994 files, exact mirror, candidate unchanged; compiled inputs 6808ac83846cd38028989f021db2aca9ca79ec78f70ee2304d3eea2a5e7f9b28
+626 unique GUIDs, 230 unique Resources keys. J38: 18 original PNGs, 156 body layer composites and 20 three-layer endpoints exact. J57: four staves + inventory, forge and source hooks. Point, clamp, NPOT, no mipmap/compression (metadata only).
+J20 roster PASS: v1 -> v2, creation failure, both classes, weapons, presets, skills, archive, switch, reload, reset
+J20 migration PASS: 76434 XP states, 179 v5/v6 boundaries, 274 invalid level/XP pairs, class rules, pending echo
+J20 old saves PASS: v0-v4 class fallback, v4 backup, archived source and v6 reload
+J20 disk PASS: preview read-only, v5 original survives rotating backups, v6 re-entry
+J20 recovery PASS: valid backup, cancel, implicit reset denied, profile/roster locks, stale main/backup, callback failure/retry, archived originals, single files, future versions, full roster, summoner campaign reopened, input/audio/display unchanged
+J23 roster PASS: stale rename denied, backup roster + rejected original, damaged pair locks publishing, both profiles intact
+J23 disk PASS: 6 versions x primary/backup, preview + locked migration, Lv41+73 -> Lv22+863 (21686 XP), retained receipts, 3 save/reloads, one exact read-only original each
+J57 swordsman: 31 items x 8 sizes incl. 20 forge entries
+J57 summoner: 31 items x 8 sizes incl. 20 forge entries
+J57 no draw: 6 unknown/empty IDs + 4 invalid sheets x 4 keys before and after sword
+J38 side 1: same-heading braking from run support = 17 source px
+J38 side -1: same-heading braking from run support = 17 source px
+J38 PASS: 136 runtime slots, 3-layer path + UV capture, missing sheet fallbacks, bilateral cycles, turns, depth, release, reversal, wall, frame cap, sword/staff/sword world freeze with candidate masks
+J38 Ground PASS: 1880 sampled ticks, bilateral starts/turns/stops, walk support -> accelerate -> run R0/L4, 2 cycles, 3 actual layer keys and no mirroring

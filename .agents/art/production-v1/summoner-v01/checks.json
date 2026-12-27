@@ -1,0 +1,149 @@
+{
+  "views": [
+    {
+      "code": "A",
+      "view": "front",
+      "bbox": [
+        80,
+        97,
+        153,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "A",
+      "view": "idle",
+      "bbox": [
+        80,
+        98,
+        159,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "A",
+      "view": "side",
+      "bbox": [
+        96,
+        97,
+        182,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "A",
+      "view": "back",
+      "bbox": [
+        104,
+        97,
+        177,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "B",
+      "view": "front",
+      "bbox": [
+        87,
+        99,
+        152,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "B",
+      "view": "idle",
+      "bbox": [
+        98,
+        98,
+        158,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "B",
+      "view": "side",
+      "bbox": [
+        99,
+        99,
+        160,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    },
+    {
+      "code": "B",
+      "view": "back",
+      "bbox": [
+        106,
+        99,
+        170,
+        180
+      ],
+      "joints_ok": true,
+      "binary": true,
+      "recomposed": true,
+      "extras_separate": true
+    }
+  ],
+  "scale": "7/16",
+  "actors": [
+    "A",
+    "sword",
+    "B"
+  ],
+  "townFeet": [
+    [
+      625,
+      463
+    ],
+    [
+      704,
+      463
+    ],
+    [
+      781,
+      463
+    ]
+  ],
+  "walkable": true,
+  "townHeightToGround": [
+    36,
+    48,
+    36
+  ],
+  "idleSourceHeight": [
+    82,
+    108,
+    82
+  ],
+  "oraReadback": true,
+  "elbowPoseGripCheck": true
+}

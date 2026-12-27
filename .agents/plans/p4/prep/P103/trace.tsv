@@ -1,0 +1,129 @@
+job	case	result	revision	progress	stock	sand	receipts
+swordsman	P54:select:mock_A	no_sand	1	5	3	0	1
+swordsman	P54:grind:drop:win6	ok	2	5	2	1	2
+swordsman	P54:grind:drop:win6	replay	2	5	2	1	2
+swordsman	P54:select:mock_A	mismatch	2	5	2	1	2
+swordsman	P54:select:mock_A	ok	3	5	3	0	3
+swordsman	P54:select:mock_A	replay	3	5	3	0	3
+swordsman	P54:select:mock_A2	mismatch	3	5	3	0	3
+swordsman	P54:grind:drop:win12	ok	4	5	2	1	4
+swordsman	P54:grind:drop:win12	replay	4	5	2	1	4
+swordsman	P54:select:mock_A2	mismatch	4	5	2	1	4
+swordsman	P54:select:mock_A2	ok	5	5	3	0	5
+swordsman	P54:select:mock_A2	replay	5	5	3	0	5
+swordsman	P54:select:mock_B	mismatch	5	5	3	0	5
+swordsman	P54:grind:drop:win18	ok	6	5	2	1	6
+swordsman	P54:grind:drop:win18	replay	6	5	2	1	6
+swordsman	P54:select:mock_B	mismatch	6	5	2	1	6
+swordsman	P54:select:mock_B	ok	7	5	3	0	7
+swordsman	P54:select:mock_B	replay	7	5	3	0	7
+swordsman	P54:select:mock_A	mismatch	7	5	3	0	7
+swordsman	equip after preview	equipped	2	0	2	1	0
+swordsman	backup still refers	referenced	4	0	2	1	0
+swordsman	same kind different instance	ok	5	0	1	2	1
+swordsman	unreferencing requires new preview	stale	6	0	1	2	1
+swordsman	enter during grind	locked	7	0	1	2	1
+swordsman	enter during redeem	locked	7	0	1	2	1
+swordsman	denied offer cannot revive	locked	7	0	1	2	1
+swordsman	return during redeem	stale	7	0	1	2	1
+swordsman	return during grind	stale	7	0	1	2	1
+swordsman	first valid redeem	ok	8	0	2	1	2
+swordsman	another request spent sand	stale	8	0	2	1	2
+swordsman	balance changed before grind	stale	8	0	2	1	2
+swordsman	last sand	ok	9	0	3	0	3
+swordsman	spent after preview	no_sand	9	0	3	0	3
+swordsman	grind once	ok	10	0	2	1	4
+swordsman	already removed	missing	10	0	2	1	4
+swordsman	fourth kind grind	incompatible	1	0	5	1	0
+swordsman	fourth kind redeem	incompatible	1	0	5	1	0
+swordsman	wrong job	incompatible	1	0	5	1	0
+swordsman	default exchange	pool_closed	1	0	5	1	0
+swordsman	default store	pool_closed	0	0	0	0	0
+swordsman	foreign quote	wrong_owner	0	0	0	0	0
+swordsman	foreign quote	wrong_owner	0	0	0	0	0
+summoner	foreign quote	wrong_owner	0	0	0	0	0
+swordsman	legacy & forbidden tokens x113 both ways	rejected	1	0	5	1	0
+swordsman	null	invalid	1	0	5	1	0
+swordsman	invalid id	invalid	1	0	5	1	0
+swordsman	invalid id	invalid	1	0	5	1	0
+swordsman	invalid id	invalid	1	0	5	1	0
+swordsman	invalid id	invalid	1	0	5	1	0
+swordsman	overflow	invalid	2	0	1	2147483647	0
+swordsman	new id collision	invalid	2	0	1	2147483647	0
+swordsman	inventory full	invalid	3	0	4096	2147483647	0
+swordsman	other writer changed backup preset	referenced	2	0	5	0	0
+swordsman	other writer entered	locked	4	0	5	0	0
+swordsman	identical values later revision	stale	4	0	5	0	0
+swordsman	locked writer grind	write_failed	4	0	5	0	0
+swordsman	retry grind on another handle	ok	5	0	4	1	1
+swordsman	lost acknowledgement	replay	5	0	4	1	1
+swordsman	locked writer select	write_failed	5	0	4	1	1
+swordsman	retry redeem after reopen	ok	6	0	5	0	2
+swordsman	lost redeem acknowledgement	replay	6	0	5	0	2
+swordsman	backup keeps original receipt	replay	6	0	5	0	2
+swordsman	first receipt beyond 128	replay	136	0	5	0	132
+swordsman	consumed instance remains consumed	replay	136	0	5	0	132
+summoner	P54:select:mock_C	no_sand	1	5	3	0	1
+summoner	P54:grind:drop:win6	ok	2	5	2	1	2
+summoner	P54:grind:drop:win6	replay	2	5	2	1	2
+summoner	P54:select:mock_C	mismatch	2	5	2	1	2
+summoner	P54:select:mock_C	ok	3	5	3	0	3
+summoner	P54:select:mock_C	replay	3	5	3	0	3
+summoner	P54:select:mock_C2	mismatch	3	5	3	0	3
+summoner	P54:grind:drop:win12	ok	4	5	2	1	4
+summoner	P54:grind:drop:win12	replay	4	5	2	1	4
+summoner	P54:select:mock_C2	mismatch	4	5	2	1	4
+summoner	P54:select:mock_C2	ok	5	5	3	0	5
+summoner	P54:select:mock_C2	replay	5	5	3	0	5
+summoner	P54:select:mock_D	mismatch	5	5	3	0	5
+summoner	P54:grind:drop:win18	ok	6	5	2	1	6
+summoner	P54:grind:drop:win18	replay	6	5	2	1	6
+summoner	P54:select:mock_D	mismatch	6	5	2	1	6
+summoner	P54:select:mock_D	ok	7	5	3	0	7
+summoner	P54:select:mock_D	replay	7	5	3	0	7
+summoner	P54:select:mock_C	mismatch	7	5	3	0	7
+summoner	equip after preview	equipped	2	0	2	1	0
+summoner	backup still refers	referenced	4	0	2	1	0
+summoner	same kind different instance	ok	5	0	1	2	1
+summoner	unreferencing requires new preview	stale	6	0	1	2	1
+summoner	enter during grind	locked	7	0	1	2	1
+summoner	enter during redeem	locked	7	0	1	2	1
+summoner	denied offer cannot revive	locked	7	0	1	2	1
+summoner	return during redeem	stale	7	0	1	2	1
+summoner	return during grind	stale	7	0	1	2	1
+summoner	first valid redeem	ok	8	0	2	1	2
+summoner	another request spent sand	stale	8	0	2	1	2
+summoner	balance changed before grind	stale	8	0	2	1	2
+summoner	last sand	ok	9	0	3	0	3
+summoner	spent after preview	no_sand	9	0	3	0	3
+summoner	grind once	ok	10	0	2	1	4
+summoner	already removed	missing	10	0	2	1	4
+summoner	fourth kind grind	incompatible	1	0	5	1	0
+summoner	fourth kind redeem	incompatible	1	0	5	1	0
+summoner	wrong job	incompatible	1	0	5	1	0
+summoner	default exchange	pool_closed	1	0	5	1	0
+summoner	default store	pool_closed	0	0	0	0	0
+summoner	foreign quote	wrong_owner	0	0	0	0	0
+summoner	foreign quote	wrong_owner	0	0	0	0	0
+swordsman	foreign quote	wrong_owner	0	0	0	0	0
+summoner	legacy & forbidden tokens x113 both ways	rejected	1	0	5	1	0
+summoner	null	invalid	1	0	5	1	0
+summoner	invalid id	invalid	1	0	5	1	0
+summoner	invalid id	invalid	1	0	5	1	0
+summoner	invalid id	invalid	1	0	5	1	0
+summoner	invalid id	invalid	1	0	5	1	0
+summoner	overflow	invalid	2	0	1	2147483647	0
+summoner	new id collision	invalid	2	0	1	2147483647	0
+summoner	inventory full	invalid	3	0	4096	2147483647	0
+summoner	other writer changed backup preset	referenced	2	0	5	0	0
+summoner	other writer entered	locked	4	0	5	0	0
+summoner	identical values later revision	stale	4	0	5	0	0
+summoner	locked writer grind	write_failed	4	0	5	0	0
+summoner	retry grind on another handle	ok	5	0	4	1	1
+summoner	lost acknowledgement	replay	5	0	4	1	1
+summoner	locked writer select	write_failed	5	0	4	1	1
+summoner	retry redeem after reopen	ok	6	0	5	0	2
+summoner	lost redeem acknowledgement	replay	6	0	5	0	2
+summoner	backup keeps original receipt	replay	6	0	5	0	2
+summoner	first receipt beyond 128	replay	136	0	5	0	132
+summoner	consumed instance remains consumed	replay	136	0	5	0	132

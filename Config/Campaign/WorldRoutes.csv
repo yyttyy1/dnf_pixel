@@ -1,0 +1,4 @@
+id,area,name,layer,requiredChoice,requiredFlag,entryFlag,mode,description,successText
+mountain_trial,mountain_road,山道·巡山偶与试炼,1,,,,standard,从山道入口逐房出战，回镇交付后查看下一步。,山道试炼已推进，回镇不要求重打普通房。
+sentry_route,mountain_road,哨塔侧路·守门人,3,bridge,world.choice.bridge,world.choice.bridge,boss_direct,修桥后可绕过碎石坡和哨塔外沿。交勘察、听简报后从侧路挑战守门人。,哨塔侧路已经走通；回镇传送点保留，首领不重复结算。
+bell_gate,old_tower,钟楼旧门·守门人,3,clock,world.choice.clock,world.choice.clock,boss_bell,旧门后仍是同一位守门人；战斗中按交互键可敲一次铃打断当前招式。,钟楼旧门已经走通；铜铃只在本房生效，不提供永久攻击垄断。

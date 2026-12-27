@@ -1,0 +1,52 @@
+        // J26 opt-in. Only exercise a candidate which already admits summoners through the real gate.
+        void DualDoors()
+        {
+            path=Path.GetFullPath("staff-doors.json");
+            new Campaign(config,path,"summoner"); Host();
+            Must(P.classId=="summoner" && !world.SouthRingOpen,"staff starter");
+            Qualify(); Host(); Must(world.SouthRingOpen && game.ReadSummit().Ready && game.CanEcho,"staff admission");
+            Crossing();
+            for(int gate=0;gate<4;gate++)
+            {
+                Enter(gate); Must(game.Echo?.Index==gate && game.Battle.Summon!=null,"staff echo admitted");
+                var pilot=new EchoPilot();
+                for(int t=0;t<30000 && game.Running;t++) game.Tick(pilot.Read(game,t));
+                Must(world.DoorResult && P.echo.Wins==gate+1,"staff echo paid"); Record("staff-win-"+gate);
+                world.ChooseExit(0); Must(game.Running && game.Echo.Index==gate,"staff same door"); game.Leave(); Landing(gate);
+            }
+            Enter(4); Must(game.InTrial && game.Trial.Caster!=null,"staff trial");
+            for(int attempt=0;attempt<2;attempt++)
+            {
+                if(attempt>0) { Crossing(); Enter(4); }
+                var T=game.Trial; int seen=0;
+                void Tick(InputKey k=InputKey.None,int x=0,int y=0)
+                {
+                    seen|=1<<T.Step;
+                    UnityKeyboardAdapter.X=x; UnityKeyboardAdapter.Y=y;
+                    UnityKeyboardAdapter.Down=k==UnityKeyboardAdapter.Held ? InputKey.None : k;
+                    UnityKeyboardAdapter.Held=k; controls.Frame(CombatFrameClock.TickMs);
+                }
+                void Until(int n) { int step=T.Step; while(game.Running && T.Step==step && T.LocalTick<n) Tick(); Must(T.Step==step && T.LocalTick==n,"staff until "+n); }
+                void Align() { int y=Math.Sign(T.TargetY-T.Y); for(int n=0;game.Running&&Math.Abs(T.TargetY-T.Y)>2&&n<200;n++) Tick(y:y); }
+                Tick(InputKey.A); Tick(InputKey.D);
+                for(int step=0;step<2;step++) { int n=Cues[step].OpenTick; Until(n-1); Tick(InputKey.X); Until(n+42); Tick(InputKey.X); }
+                Until(46); Tick(InputKey.X); Until(91); Tick(InputKey.X); Until(170); Tick(InputKey.Z); Until(180); Tick(InputKey.S);
+                for(int step=3;step<=4;step++)
+                {
+                    Align(); Until(105); Tick(InputKey.X); Tick();
+                    for(int n=0;n<56;n++) Tick(x:step==3?1:-1);
+                    Tick(x:1); Tick(InputKey.X); Tick();
+                }
+                Align(); Until(60); for(int n=0;n<36;n++) Tick(InputKey.X);
+                UnityKeyboardAdapter.Down=UnityKeyboardAdapter.Held=InputKey.None;
+                Must(game.Cleared && seen==63,"staff six stages");
+                if(attempt==0)
+                {
+                    game.Confirm(); Must(game.Ended && !world.AtQuay && visitPage==VisitPage.SouthGate,"staff first handoff");
+                    CloseVisit(); world.Sync(); Record("staff-handoff");
+                }
+                else { world.ChooseExit(1); Landing(4); }
+            }
+            Enter(5); Must(!world.AtQuay && world.SummonMotion.Face==-1 && world.Nav.X==782 && P.echo.Wins==4,"staff west");
+            Record("staff-west"); Console.WriteLine("PASS J26 staff four echo wins and withdrawals, six stages twice, handoff and north/west returns");
+        }

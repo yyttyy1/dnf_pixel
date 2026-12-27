@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双影馆 · 听镜</title>
+<style>
+body{margin:0 auto;padding:6vh 5vw;max-width:780px;background:#121e2b;color:#f9ebcf;font:17px/1.6 system-ui}h1{margin:0}h2,output{color:#8edde1;font-size:1em}section{display:flex;flex-wrap:wrap;gap:10px}button{cursor:pointer;color:inherit;font:inherit;background:#1a3043;padding:.55em 1em;border:1px solid #426073;border-radius:6px}button:hover,button:focus,button.on{border-color:#edb85d;background:#314359}p{color:#c5ced5;font-size:.93em}output{display:block;margin:1em 0;min-height:2em}small{display:block;color:#acbdc9;font-size:.74em}input{vertical-align:middle;accent-color:#edb85d}
+</style>
+<h1>双影馆 · 听镜</h1><p>双人第一轮，留印后半秒锁向。另一席马上拨镜，射线折回震碎影屏。点单条可单独听。</p>
+<section><button id="duet">▶ 双人首轮</button><button id="solo">▶ 单人首轮</button><button id="stop">停止</button><label>音量 <input type="range" id="gain" value="64"></label></section>
+<output aria-live="polite" id="note">等候留印</output>
+<h2>场内</h2><section id="hall"></section><h2>战后回看</h2><section id="panel"></section>
+<script>
+const by=id=>document.getElementById(id), sounds={}, keys={}, names={}, timers=[];
+function stop(){timers.splice(0).forEach(clearTimeout);for(const a of Object.values(sounds))a.pause();for(const b of Object.values(keys))b.className='';by('note').textContent='等候留印'}
+function play(k,t){let a=sounds[k];a.currentTime=0;a.volume=by('gain').value/100;keys[k].className='on';by('note').textContent=(t==null?'':`第 ${t} 拍 · `)+names[k];a.play().catch(()=>by('note').textContent='未能播放，请检查 Wav 文件夹及浏览器声音权限。')}
+function row(area,items){for(const [k,label,ms] of items){const b=document.createElement('button');b.textContent=label;const small=document.createElement('small');small.textContent=ms+' ms';b.append(small);by(area).append(b);keys[k]=b;names[k]=label;sounds[k]=new Audio('Wav/'+(area==='hall'?'Mirror':'UiMirror')+k+'.wav');sounds[k].onended=()=>b.className='';b.onclick=()=>{stop();play(k)}}}
+row('hall',[['Sample','摹影留印',213],['Lock','锁向',168],['Turn','拨镜',117],['Ray','射线',147],['Rebound','折返破屏',363],['Break','破屏练习',223],['Hit','反击',105],['Miss','错失',162],['Clear','完演',268],['Defeat','失手',250]]);
+row('panel',[['Open','展开',110],['Seek','移拍',54],['Play','播放',81],['Pause','暂停',72],['Close','收起',110]]);
+function run(pair){stop();play('Sample',0);const list=[[60,'Lock'],[pair?61:207,'Turn'],[300,'Rebound'],[373,'Hit']];if(!pair)list.push([409,'Hit']);for(const [t,k] of list)timers.push(setTimeout(()=>play(k,t),t*1000/120))}
+by('duet').onclick=()=>run(true);by('solo').onclick=()=>run(false);by('stop').onclick=stop;
+by('gain').oninput=()=>Object.values(sounds).forEach(a=>a.volume=by('gain').value/100);
+document.onvisibilitychange=()=>{if(document.hidden)stop()};
+</script></html>

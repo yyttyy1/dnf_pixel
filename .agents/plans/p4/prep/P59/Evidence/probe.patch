@@ -1,0 +1,41 @@
+--- a/Assets/Campaign/Runtime/Adventure/Campaign.cs
++++ b/Assets/Campaign/Runtime/Adventure/Campaign.cs
+@@ -226,6 +226,12 @@
+         }
+ 
+         internal void Tick(CombatCommand command)
++        {
++            ReplayProbe.Begin(Battle, command);
++            try { ReplayTick(command); } finally { ReplayProbe.End(Battle); }
++        }
++
++        void ReplayTick(CombatCommand command)
+         {
+             stepSounds.Clear();
+             if (Practice != null)
+--- a/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
++++ b/Assets/Campaign/Runtime/Combat/BattleSimulation.cs
+@@ -761,6 +761,7 @@
+ 
+         private bool ResolveCharge(CombatEnemy enemy, EnemyAttackDefinition attack, float fromX, float toX)
+         {
++            DnfPixel.Adventure.ReplayProbe.CheckZone(this, enemy, attack, fromX, toX);
+             float low = Math.Min(fromX, toX) - enemy.Radius;
+             float high = Math.Max(fromX, toX) + enemy.Radius;
+             if (X < low || X > high) return false;
+@@ -772,6 +773,7 @@
+ 
+         private bool ResolveArea(CombatEnemy enemy, EnemyAttackDefinition attack)
+         {
++            DnfPixel.Adventure.ReplayProbe.CheckZone(this, enemy, attack, null, null);
+             if (attack.id == "thrower_stone")
+             {
+                 bool hit = Math.Abs(X - enemy.TargetX) <= attack.rangeX * .5f + 10 &&
+@@ -789,6 +791,7 @@
+ 
+         private void ReceiveEnemyHit(CombatEnemy enemy, EnemyAttackDefinition attack, bool? frontOverride = null)
+         {
++            DnfPixel.Adventure.ReplayProbe.Contact();
+             if (hurtMs > 0 || Hp <= 0) return;
+             bool fromFront = frontOverride ?? (enemy.X - X) * Facing >= -8;
+             if (Summon != null && DefendSummon(enemy, attack, fromFront)) return;

@@ -1,0 +1,158 @@
+frame,node,tick,event,detail
+3,C1-01,0,gate,C1-01   出发 · 山道入口 · 山道前场
+1999,C1-01,459,EnemyDied,watcher-1:
+2040,C1-01,500,RoomCleared,:C1-01
+2046,公告栏,0,gate,公告栏 · 交巡山记录
+2052,C1-02,0,gate,C1-02   出发 · 碎石坡
+2834,C1-02,781,EnemyDied,thrower-1:
+3005,C1-02,952,EnemyDied,thrower-2:
+3046,C1-02,993,RoomCleared,:C1-02
+3052,公告栏,0,gate,公告栏 · 回报碎石坡
+3058,C1-03,0,gate,C1-03   出发 · 哨塔外沿
+3416,C1-03,357,EnemyDied,watcher-1:
+4196,C1-03,1137,EnemyDied,thrower-1:
+4237,C1-03,1178,RoomCleared,:C1-03
+4243,公告栏,0,gate,公告栏 · 提交哨塔勘察
+4249,公告栏,0,gate,公告栏 · 听取守门人简报
+4255,C1-04,0,gate,C1-04   出发 · 旧门守门人
+4648,C1-04,392,EnteredPhase,player:2
+4888,C1-04,632,EnemyDied,gatekeeper-1:
+4929,C1-04,673,RoomCleared,:C1-04
+4935,公告栏,0,gate,公告栏 · 交付首章委托
+4941,C2-01,0,gate,C2-01   出发 · 空车轨道
+5044,C2-01,102,Interrupted,rail-1:mine_cart
+5892,C2-01,950,EnemyDied,rail-1:
+5933,C2-01,991,RoomCleared,:C2-01
+5939,C2-01,0,gate,C2-01   交付 · 空车轨道
+5945,C2-02,0,gate,C2-02   出发 · 提斗台
+6398,C2-02,452,EnemyDied,ore-1:break
+7491,C2-02,1545,EnemyDied,rail-1:
+7532,C2-02,1586,RoomCleared,:C2-02
+7538,C2-02,0,gate,C2-02   交付 · 提斗台
+7544,C2-A,0,gate,C2-A   选路 · 高坡风井
+7550,C2-03,0,gate,C2-03   出发 · 提升井
+8048,C2-03,497,EnemyDied,ore-1:
+8668,C2-03,1117,Interrupted,rail-1:mine_cart
+8739,C2-03,1188,EnemyDied,rail-1:
+9451,C2-03,1900,EnemyDied,rail-2:
+9492,C2-03,1941,RoomCleared,:C2-03
+9498,C2-03,0,gate,C2-03   交付 · 提升井
+9504,C2-04,0,gate,C2-04   出发 · 铜轨中枢
+9819,C2-04,314,EnemyDied,ore-1:
+10050,C2-04,545,Interrupted,foreman-1:mine_hammer
+10768,C2-04,1263,EnteredPhase,player:2
+11594,C2-04,2089,Interrupted,foreman-1:mine_hammer
+11779,C2-04,2274,EnemyDied,foreman-1:
+11820,C2-04,2315,RoomCleared,:C2-04
+11826,C2-04,0,gate,C2-04   交付 · 铜轨中枢
+11832,C3-01,0,gate,C3-01   出发 · 潮尺滩
+11971,C3-01,138,Interrupted,c3-01-post:rift_ebb
+12270,C3-01,437,EnemyDied,c3-01-post:
+12311,C3-01,478,RoomCleared,:C3-01
+12317,C3-01,0,gate,C3-01   交付 · 潮尺滩
+12323,C3-02,0,gate,C3-02   出发 · 回流堤
+12467,C3-02,143,Interrupted,c3-02-post:rift_ebb
+12750,C3-02,426,EnemyDied,c3-02-post:
+13170,C3-02,846,EnemyDied,c3-02-hammer:
+13218,C3-02,894,RoomCleared,:C3-02
+13224,C3-02,0,gate,C3-02   交付 · 回流堤
+13230,C3-A,0,gate,C3-A   选路 · 东泄口
+13236,C3-03,0,gate,C3-03   出发 · 潮眼
+13304,C3-03,67,Interrupted,c3-03-near:rift_ebb
+13546,C3-03,309,EnemyDied,c3-03-near:
+14334,C3-03,1097,EnemyDied,c3-03-hammer:
+14454,C3-03,1217,Interrupted,c3-03-far:rift_flood
+14696,C3-03,1459,EnemyDied,c3-03-far:
+14737,C3-03,1500,RoomCleared,:C3-03
+14743,C3-03,0,gate,C3-03   交付 · 潮眼
+14749,C3-04,0,gate,C3-04   出发 · 逆潮闸心
+15070,C3-04,320,Interrupted,c3-04-boss:rift_reflux
+15924,C3-04,1174,EnteredPhase,player:2
+16342,C3-04,1592,tide-locked,453.33203:500
+16427,C3-04,1677,Interrupted,c3-04-boss:rift_rebound
+16427,C3-04,1677,tide-rebound,
+17088,C3-04,2338,Interrupted,c3-04-boss:rift_reflux
+17330,C3-04,2580,EnemyDied,c3-04-boss:
+17371,C3-04,2621,RoomCleared,:C3-04
+17377,C3-04,0,gate,C3-04   交付 · 逆潮闸心
+17383,C4-01,0,gate,C4-01   出发 · 月晷外廊
+18704,C4-01,1320,EnemyDied,mirror-1:
+18745,C4-01,1361,RoomCleared,:C4-01
+18751,C4-01,0,gate,C4-01   交付 · 月晷外廊
+18757,C4-02,0,gate,C4-02   出发 · 复写天井
+18900,C4-02,142,Interrupted,scribe-1:court_script
+19305,C4-02,547,EnemyDied,scribe-1:
+19865,C4-02,1107,EnemyDied,mirror-1:
+19906,C4-02,1148,RoomCleared,:C4-02
+19912,C4-02,0,gate,C4-02   交付 · 复写天井
+19918,C4-A,0,gate,C4-A   选路 · 晨星台
+19924,C4-03,0,gate,C4-03   出发 · 连镜回廊
+21085,C4-03,1160,EnemyDied,mirror-1:
+21524,C4-03,1599,Interrupted,scribe-1:court_script
+21604,C4-03,1679,EnemyDied,scribe-1:
+22552,C4-03,2627,EnemyDied,mirror-2:
+22593,C4-03,2668,RoomCleared,:C4-03
+22599,C4-03,0,gate,C4-03   交付 · 连镜回廊
+22605,C4-04,0,gate,C4-04   出发 · 晷心深庭
+23051,C4-04,445,Interrupted,keeper-1:court_drain
+23051,C4-04,445,open,汲能中断
+23434,C4-04,828,open,
+24133,C4-04,1527,Interrupted,keeper-1:court_drain
+24133,C4-04,1527,open,汲能中断
+24318,C4-04,1712,EnteredPhase,player:2
+24616,C4-04,2010,gate-cross,549.2499:573.2499:508:564
+24632,C4-04,2026,on-dial,631.2499:536
+24732,C4-04,2126,Interrupted,keeper-1:court_echo
+24732,C4-04,2126,open,逆转归位
+24791,C4-04,2185,core-hit,138
+25216,C4-04,2610,Interrupted,keeper-1:court_drain
+25216,C4-04,2610,open,汲能中断
+25692,C4-04,3086,open,
+25828,C4-04,3222,EnemyDied,keeper-1:
+26196,C4-04,3590,EnemyDied,scribe-1:
+26237,C4-04,3631,RoomCleared,:C4-04
+26243,C4-04,0,gate,C4-04   交付 · 晷心深庭
+26261,echo-board,0,gate,回响追件   ·   四地首领
+28462,echo-board,0,cross,bell_quay
+30983,echo-0,0,door,echo_road
+31791,echo-0,804,Interrupted,gatekeeper-1:gate_charge
+32056,echo-0,1069,EnteredPhase,player:2
+32987,echo-0,2000,EnemyDied,gatekeeper-1:
+33028,echo-0,2041,RoomCleared,:C1-04
+34402,echo-1,2041,door,echo_mine
+34523,echo-1,117,Interrupted,foreman-1:mine_hammer
+35245,echo-1,839,EnteredPhase,player:2
+35560,echo-1,1154,Interrupted,foreman-1:mine_hammer
+36109,echo-1,1703,EnemyDied,foreman-1:
+36146,echo-1,1740,RoomCleared,:C2-04
+39840,echo-2,1740,door,echo_rift
+40152,echo-2,308,Interrupted,c3-04-boss:rift_reflux
+40683,echo-2,839,EnteredPhase,player:2
+41153,echo-2,1309,Interrupted,c3-04-boss:rift_reflux
+41478,echo-2,1634,EnemyDied,c3-04-boss:
+41519,echo-2,1675,RoomCleared,:C3-04
+42893,echo-3,1675,door,echo_court
+43411,echo-3,514,Interrupted,keeper-1:court_drain
+43793,echo-3,896,EnteredPhase,player:2
+44395,echo-3,1498,Interrupted,keeper-1:court_drain
+44841,echo-3,1944,EnemyDied,keeper-1:
+44882,echo-3,1985,RoomCleared,:C4-04
+44903,echo-buy,1985,gate,回响追件   ·   四地首领
+44948,summit,1985,gate,终局试炼 · 抹平者
+47149,summit,1985,cross,bell_quay
+48466,summit,1985,door,summit
+48472,summit,2,phase:0,hp=100:mp=100
+48741,summit,271,phase:1,hp=100:mp=100
+48929,summit,459,phase:2,hp=100:mp=0
+49179,summit,709,phase:3,hp=100:mp=17
+49425,summit,955,phase:4,hp=100:mp=49
+49647,summit,1177,phase:5,hp=100:mp=81
+50154,summit-rematch,1675,gate,已通关 · 再战 · 抹平者
+52370,summit-rematch,1675,cross,bell_quay
+53687,summit-rematch,1675,door,summit
+53693,summit-rematch,2,phase:0,hp=100:mp=100
+53962,summit-rematch,271,phase:1,hp=100:mp=100
+54150,summit-rematch,459,phase:2,hp=100:mp=0
+54400,summit-rematch,709,phase:3,hp=100:mp=17
+54646,summit-rematch,955,phase:4,hp=100:mp=49
+54868,summit-rematch,1177,phase:5,hp=100:mp=81

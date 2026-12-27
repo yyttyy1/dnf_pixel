@@ -1,0 +1,194 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -111,4 +111,7 @@
+             if (Button(928,25,181,Key(Pause)+"   返回")) { world.Close(); SyncPanel(); return; }
+             canvas.Overview(world);
++            var target = new StreetRoute(game,world);
++            string route = RouteDirections(target,true);
++            Label(521,29,390,"方块是你 · 金线为可走路线",small);
+             int px=160+(int)Math.Round(world.Nav.X*.625), py=90+(int)Math.Round(world.Nav.Y*.625);
+             foreach(var site in mapSites)
+@@ -119,4 +122,5 @@
+                 if (site.id == "shift_board") labelY = y - 85;
+                 Panel(x-58,labelY,116,38);
++                if (site.id == target.Site) TrialLine(x-58,labelY+34,116,4,Gold);
+                 if (site.id == "south_ring")
+                 {
+@@ -129,5 +133,6 @@
+             TrialLine(px-10,py-10,21,21,Ink);
+             TrialLine(px-7,py-7,15,15,Jade);
+-            Label(166,646,935,"青色方块是你的位置。靠近金色地标后按 "+Key(Interact)+" 互动，南门可选择出战路线。",body);
++            Label(166,634,935,target.Title,body,33);
++            Label(166,667,935,route,small,33);
+         }
+         static readonly (string id,string name,int x,int y)[] mapSites = TownWalkV02.Sites.Concat(new[] { ("south_ring", "南街阵", 846, 602) }).ToArray();
+@@ -158,25 +163,8 @@
+                 // The south edge fits above the lower strip at spawn. Keep feet visible near the borders.
+                 int y = world.Nav.Lens.FootY > 286 ? 94 : 621;
+-                bool trackingRumor = game.TrackedSite != null;
+-                if (trackingRumor || world.Destination >= 0) DrawGateLead();
+-                else if (game.JournalLead?.Site is string site && site != "atlas") DrawGateLead(site);
+-                Panel(18,y,1244,84);
+-                if (world.Destination >= 0 && !trackingRumor)
+-                {
+-                    Label(40,y+3,497,"经南街阵 · " + QuayMap.Names[world.Destination],body,36);
+-                    Label(40,y+37,520,game.Message,small,44);
+-                    if (Button(571,y+17,148,"停止引路")) { world.UnmarkDoor(); return; }
+-                }
+-                else if (trackingRumor)
+-                {
+-                    var r = game.Rumors.Chapter(game.TrackedChapter);
+-                    Label(40,y+3,497,"引路 · " + r.Name,body,36);
+-                    Label(40,y+37,520,r.Directions,small,44);
+-                    if (Button(571,y+17,148,"停止引路")) { game.StopTracking(); return; }
+-                }
+-                else JournalStreet(y);
++                JournalStreet(y);
+                 if (near != null)
+                 {
+-                    if (Button(746,y+17,498,Key(Interact)+"   "+(near == "south_ring" ? "去候钟埠" : game.SitePrompt(near)),true)) TouchSite();
++                    if (Button(746,y+17,498,RouteKey+"   "+(near == "south_ring" ? "去候钟埠" : game.SitePrompt(near)),true)) TouchSite();
+                 }
+                 else
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -101,4 +101,5 @@
+             var row = TownWorld.Interactables.FirstOrDefault(r => r.id == id);
+             if (row == null || (id == "cracked_wall" && TownVisualState.ClueHidden)) return false;
++            var routeTask = id == "gate" && HasJournalPin ? JournalLead : null;
+             Refresh(); // rebuild Offers from the current profile, including OfferFirstChapter
+             ActiveSite = id;
+@@ -106,5 +107,5 @@
+             switch (id)
+             {
+-                case "gate": break; // show the complete original Options with original paging
++                case "gate": RouteHighlightGate(routeTask); break;
+                 case "storage": SiteTab = 1; break;
+                 case "workshop": SiteTab = 2; break;
+--- a/Assets/Campaign/Runtime/Adventure/JournalHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/JournalHud.cs
+@@ -105,38 +105,5 @@
+         string journalNotice;
+         double journalUntil;
+-        void JournalStreet(int y)
+-        {
+-            var task = game.JournalLead;
+-            if (task == null)
+-            {
+-                Label(40,y+3,692,game.Ended ? "主线已完成 · 可在手记查看补遗" : game.Objective,body,36);
+-                Label(40,y+37,702,GateAdvice(),small,44);
+-                return;
+-            }
+-            string notice = GateAdvice();
+-            if (notice != journalNotice)
+-            {
+-                journalNotice = notice;
+-                journalUntil = Now + 5;
+-            }
+-            if (!string.IsNullOrWhiteSpace(notice) && Now < journalUntil)
+-            {
+-                int top = y < 300 ? y + 88 : y - 70;
+-                Panel(18,top,704,66);
+-                Label(40,top,660,notice,small,66);
+-            }
+-            int width = game.HasJournalPin ? 518 : 685;
+-            Label(40,y+1,width,(game.HasJournalPin ? "追踪 · " : "主线 · ") + task.Title,body,32);
+-            if (task.Site == "atlas")
+-            {
+-                if (Button(40,y+33,450,"打开冒险册 · 委托册领章"))
+-                { bountyRegion = task.Chapter - 1; SetAtlas(AtlasPage.Bounty); }
+-            }
+-            else
+-            {
+-                Label(40,y+37,width,task.Place + "  ·  " + JournalInteract,small,44);
+-            }
+-            if (game.HasJournalPin && Button(571,y+17,148,"取消追踪")) game.StopTracking();
+-        }
++        void JournalStreet(int y) => RouteStreet(y);
+     }
+ }
+--- a/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
++++ b/Assets/Campaign/Runtime/Features/j01/WhiteStoneHud.cs
+@@ -14,38 +14,4 @@
+             if (!game.GateLead || (game.Message != "新档" && game.Message != "已读取存档")) return game.Message;
+             return "青棠：巡山偶守着门外的白石。先看它脚下。";
+-        }
+-
+-        void DrawGateLead(string journalSite = null)
+-        {
+-            if (Event.current.type != EventType.Repaint) return;
+-            var gate = Array.Find(mapSites, p => p.id == (journalSite ?? game.TrackedSite ?? (world.Destination >= 0 ? "south_ring" : "gate")));
+-            var lens = world.Nav.Lens;
+-            int tx = (gate.x - lens.X)*2, ty = (gate.y - lens.Y)*2;
+-            // Share GuideHud's mask, search and last result. A marker is never a move command.
+-            if (world.Near != gate.id)
+-            {
+-                if (guideDestination != gate.id || guideBridge != world.Visual.BridgeOpen || Now >= j01NextPath)
+-                {
+-                    UpdateGuidePath(gate.id, gate.x, gate.y);
+-                    j01NextPath = Now + .2;
+-                }
+-                var path = guidePath.Points;
+-                for (int i = path.Count - 1; i >= 0; i -= 4)
+-                {
+-                    int x = (path[i] % TownWalkV02.Width - lens.X)*2;
+-                    int y = (path[i] / TownWalkV02.Width - lens.Y)*2;
+-                    if (x < 12 || x > 1268 || y < 92 || y > 705) continue;
+-                    if (Math.Abs(x - lens.FootX*2) < 38 && Math.Abs(y - lens.FootY*2) < 44) continue;
+-                    TrialLine(x-6,y-4,12,9,Ink);
+-                    TrialLine(x-4,y-2,8,5,Gold);
+-                }
+-            }
+-            if (tx < 26 || tx > 1254 || ty < 122 || ty > 705) return;
+-            for (int i = 0; i < 4; ++i)
+-            {
+-                int r = 15 - i*4;
+-                TrialLine(tx-r-2,ty-23+i*4,r*2+4,7,Ink);
+-                TrialLine(tx-r,ty-22+i*4,r*2,4,Gold);
+-            }
+         }
+ 
+@@ -70,4 +36,5 @@
+             GUI.DrawTextureWithTexCoords(new Rect(guardX*2-96,guardY*2-170,192,192),j01Guard,
+                 new Rect((frame + (east ? 1 : 0))/8f,4/6f,east ? -1/8f : 1/8f,1/6f),true);
++            RouteWhiteStone(trail);
+             canvas.DrawWalker(world,2*(int)Math.Round(trail.X),2*(int)Math.Round(trail.Y));
+         }
+@@ -78,5 +45,5 @@
+             Panel(18,16,670,68);
+             Label(38,29,350,"暮铃山道   /   白石坡",title);
+-            Label(397,29,275,"走近东侧白石",small);
++            Label(397,29,275,trail.Near == TrailStop.Stone ? "已到达白石 · 可接战" : "沿金点到东侧白石",small);
+             if (Button(907,24,145,world.Running ? "改步行" : "改跑步")) world.Running = !world.Running;
+             if (Button(1060,24,192,Key(Pause) + "   暂停")) { controls.SetPaused(true); EnterPause(); return; }
+--- a/Assets/Campaign/Runtime/Adventure/QuayHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayHud.cs
+@@ -27,5 +27,5 @@
+             Label(38,22,300,"候钟埠   /   云栈街",title);
+             int target = world.Destination;
+-            Label(373,23,350,target < 0 ? "北院终局 · 四角回响 · 南阵回镇" : "引路 · " + QuayMap.Names[target],small);
++            Label(373,23,350,target < 0 ? "北院终局 · 四角回响 · 南阵回镇" : (world.Quay.Nearby() == target ? "已到达 · " : "沿金点 · ") + QuayMap.Names[target],small);
+             if (target >= 0 && Button(730,20,137,"停止引路")) world.UnmarkDoor();
+             if (Button(877,20,131,world.Animate ? "关闭动效" : "开启动效")) world.Animate = !world.Animate;
+@@ -39,7 +39,7 @@
+             if (near >= 0)
+             {
+-                if (Button(785,y+12,457,Key(Interact)+"   "+QuayMap.Names[near],true)) TouchSite();
++                if (Button(785,y+12,457,RouteKey+"   "+QuayMap.Names[near],true)) TouchSite();
+             }
+-            else Label(790,y+15,444,"靠近门口后按 " + Key(Interact) + " 或点击提示。",small);
++            else Label(790,y+15,444,"靠近门口后" + JournalInteract + "。",small);
+         }
+         void DrawTravelPrompt()
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -91,6 +91,7 @@
+             Label(495, 269, 382, (reached ? "已到达  ·  " : "目的地  ·  ") + target.name, guideTitle, 37);
+             string action = keys.Profile.GetKey(Interact) == InputKey.None ? "点击互动提示" : $"按 {Key(Interact)} 互动";
+-            string walk = reached ? "回到街上即可" : guidePath.Points.Count > 1 ? "沿金线走到旗子附近，" : "请打开街区图，靠近地标后";
+-            Label(495, 306, 382, walk + action + "。" + (direct ? "" : GuidePick(id)), guideText, 77);
++            string walk = reached ? "回到街上即可" : "沿金线走到旗子附近，";
++            Label(495, 306, 382, guidePath.Points.Count == 0 ? "当前不可达，请回街上暂停后脱困。" :
++                walk + action + "。" + (direct ? "" : GuidePick(id)), guideText, 77);
+             if (!world.SouthRingOpen) Label(495, 386, 382, direct ? "点左侧地标换目的地，点主线继续。" :
+                 count > 1 ? "上项、下项可查看其他路线，不会选定。" : "点左侧地标可查看设施和路线。", guideTip, 50);

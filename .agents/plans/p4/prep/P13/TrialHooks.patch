@@ -1,0 +1,60 @@
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs b/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialPlayer.cs
+@@ -42,6 +42,19 @@
+             Add(CombatAction.Chase, "swordsman_chase");
+             Add(CombatAction.Break, "swordsman_break");
+             Add(CombatAction.Guard, "swordsman_guard");
++        }
++
++        internal float TrialBreakCooldown => times[CombatAction.Break].CooldownMs;
++
++        // A pickup keeps MP and paid cooldowns, but never resumes an interrupted strike.
++        internal void RescueInTrial(float hp)
++        {
++            if (Hp > 0) return;
++            foreach (var time in times.Values) time.CancelCurrent();
++            Action = CombatAction.None;
++            hurt = jump = chaseWindow = 0;
++            empowered = dashed = false;
++            Hp = Math.Min(build.maxHp, hp);
+         }
+ 
+         public void Drain() { Mp = 0; chaseWindow = 0; }
+diff --git a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+@@ -20,6 +20,15 @@
+             enemies = new[] { new CombatEnemy(target, new[] { pulse }, rules.Node, X, Y) };
+         }
+ 
++        // TrialPulse leaves a fallen caster in Fighting; its room stops ticking until pickup.
++        internal void RescueTrialCaster(float hp)
++        {
++            if (Hp > 0 || Summon == null || !RoomActive) return;
++            hurtMs = jumpRemainingMs = jumpBufferMs = 0;
++            Windborne = false;
++            Hp = Math.Min(MaxHp, hp);
++        }
++
+         internal void DrainTrialCaster() => Mp = 0;
+ 
+         internal void EndTrialCaster()
+@@ -30,7 +39,7 @@
+             TrialAction = CombatAction.None;
+         }
+ 
+-        internal float TickTrialCaster(CombatCommand input, Mechanic phase, int x, int y, bool open, float hp)
++        internal float TickTrialCaster(CombatCommand input, Mechanic phase, int x, int y, bool open, float hp, bool exposedCast = false)
+         {
+             var target = enemies[0];
+             // Keep movement, summons and misses live while the conductor is closed. The owner's
+@@ -38,7 +47,7 @@
+             bool aligned = open && Math.Abs(Y - y) <= 32;
+             target.X = x;
+             target.Y = aligned ? y : -Height;
+-            target.State = phase == Mechanic.Drain ? EnemyState.Warning : EnemyState.Approaching;
++            target.State = phase == Mechanic.Drain || exposedCast ? EnemyState.Warning : EnemyState.Approaching;
+             target.CurrentAttack = target.IsWarning ? target.Attacks[0] : null;
+             // Outside the core this is a nonlethal conductor; only an actual interrupt carries
+             // damage forward. It must survive a same-tick rally plus the owner's intercept.

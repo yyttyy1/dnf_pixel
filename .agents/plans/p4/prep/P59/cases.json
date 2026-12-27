@@ -1,0 +1,14 @@
+[
+  {"Id":"road","Ticks":228,"Held":{"MoveRight":[1,120]},"Expect":"hurt"},
+  {"Id":"near","Ticks":180,"X":360,"Expect":"hurt"},
+  {"Id":"inner","Ticks":180,"X":360,"Depth":37,"Held":{"MoveDown":[13,48]},"Expect":"hurt"},
+  {"Id":"edge","Ticks":180,"X":360,"Depth":38,"Held":{"MoveDown":[13,48]},"Expect":"hurt"},
+  {"Id":"outer","Ticks":180,"X":360,"Depth":39,"Held":{"MoveDown":[13,48]},"Expect":"miss"},
+  {"Id":"interrupt","Ticks":180,"X":360,"Held":{"Break":[13,13]},"Expect":"interrupt"},
+  {"Id":"block","Ticks":180,"X":360,"Held":{"Guard":[97,97]},"Expect":"block"},
+  {"Id":"perfect","Ticks":180,"X":360,"Held":{"Guard":[121,121]},"Expect":"perfect"},
+  {"Id":"tap","Ticks":180,"X":360,"Held":{"Guard":[119,119]},"Expect":"perfect"},
+  {"Id":"stone","Ticks":120,"Enemy":"stone_thrower","X":660,"Expect":"hurt"},
+  {"Id":"evade","Ticks":120,"Enemy":"stone_thrower","X":660,"Held":{"MoveRight":[13,36]},"Expect":"miss"},
+  {"Id":"slam","Ticks":108,"Enemy":"gatekeeper","X":350,"Sequence":1,"Expect":"hurt"}
+]

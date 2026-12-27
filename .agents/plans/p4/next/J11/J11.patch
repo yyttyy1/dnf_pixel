@@ -1,0 +1,458 @@
+--- a/Assets/Campaign/Runtime/Adventure/MineCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/MineCues.cs
+@@ -11,7 +11,7 @@
+     {
+         private readonly Transform root;
+         private readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
+-        private readonly Sprite shield, broken, priority, locked, clasp, link, copperPin, armedPin;
++        private readonly Sprite shield, broken, priority, bracket, locked, clasp, link, copperPin, armedPin;
+         private int used;
+         private bool disposed;
+ 
+@@ -62,6 +62,7 @@
+                 "...#www#...",
+                 "....#w#....",
+                 ".....#.....");
++            bracket = Icon("Focus foot", ".###....", "#wa#....", "#wa#....", "#wa####.", "#waaaaw#", ".######.");
+             locked = Icon("Rear covered",
+                 "...#####...",
+                 "..#wwwww#..",
+@@ -100,23 +101,24 @@
+             }
+             int previous = used;
+             used = 0;
+-            CombatEnemy rear = null, boss = null;
+-            foreach (var e in battle.Enemies)
+-            {
+-                if (!e.IsAlive) continue;
+-                if (e.Definition.id == "mine_slinger") rear = e;
+-                else if (e.Definition.id == "mine_overseer") boss = e;
+-            }
+-            if (rear != null)
+-            {
+-                // Same slot: never tell the player to attack the worker while the lock is closed.
+-                if (boss != null && battle.MineLinkActive) DrawChain(boss, rear);
+-                else Show(priority, rear.X, rear.Y - 132);
++            var target = battle.MinePriority;
++            if (battle.MineLinkActive) DrawChain(battle.MineForeman, battle.MineSlinger);
++            if (target != null)
++            {
++                // Close overlaps can put the number over the hero's hair. Pin its feet too.
++                float markerY = target.Y - 132;
++                float feet = battle.Y - battle.JumpHeight;
++                if (Mathf.Abs(target.X - battle.X) < 46 && markerY < feet + 16)
++                    markerY = feet >= 382 ? Mathf.Min(markerY, feet - 154) : feet + 20;
++                Show(priority, target.X, markerY);
++                Show(bracket, target.X - target.Radius - 4, target.Y - 4);
++                Show(bracket, target.X + target.Radius + 4, target.Y - 4, true);
+             }
+             if (battle.MinePinPresent) Show(battle.MinePinLocked ? armedPin : copperPin,
+                 BattleSimulation.MinePinX, battle.MinePinY - 7);
+             foreach (var e in battle.Enemies)
+-                if (e.IsAlive && e.Definition.id == "mine_shield") ShowRail(e, battle.MineShieldRaised(e));
++                if (e.IsAlive && e.Definition.id == "mine_shield" && (e != target || battle.MineShieldRaised(e)))
++                    ShowRail(e, battle.MineShieldRaised(e));
+             HideTo(previous);
+         }
+ 
+@@ -214,7 +216,7 @@
+             disposed = true;
+             Clear();
+             if (root) Object.Destroy(root.gameObject);
+-            foreach (var sprite in new[] { shield, broken, priority, locked, clasp, link, copperPin, armedPin })
++            foreach (var sprite in new[] { shield, broken, priority, bracket, locked, clasp, link, copperPin, armedPin })
+                 if (sprite) { Object.Destroy(sprite.texture); Object.Destroy(sprite); }
+         }
+     }
+--- a/Assets/Campaign/Runtime/Combat/MineEncounter.cs
++++ b/Assets/Campaign/Runtime/Combat/MineEncounter.cs
+@@ -2,26 +2,49 @@
+ 
+ namespace DnfPixel.Combat
+ {
++    public enum MineResponse { None, Escaped, Jumped, Parried, Blocked, BackTurned, Scalded }
++
+     // Single-node adapter over ChapterRoom.cs. No player input, HUD or save dependencies.
+     public sealed partial class BattleSimulation
+     {
+         private const string MineArea = "echo_mine";
+         private const string Rail = "mine_shield", Ore = "mine_slinger", Foreman = "mine_overseer";
+-        private CombatEnemy mineBoss, mineRear;
++        private CombatEnemy mineBoss, mineRear, mineLead, mineReserve;
++        private int mineHammerPhase, mineOpeningPhase;
+         // Only an intact chain can transmit the first shock. The two switches feed opposite rails.
+-        private bool mineChainCut, mineHeatCounter, mineValveUsed, mineOpened, mineHammerLanded;
++        private bool mineChainCut, mineValveUsed, mineHammerLanded;
+         public CombatEnemy MineForeman => mineBoss;
++        public CombatEnemy MineSlinger => mineRear != null && mineRear.IsAlive ? mineRear : null;
++        public MineResponse MineVentResponse { get; private set; }
++        public bool MineHammerStopped => mineBoss != null && mineBoss.State == EnemyState.Staggered &&
++            mineHammerPhase == mineBoss.Phase;
++        private bool MineHeatCounter => MineVentResponse == MineResponse.Jumped || MineVentResponse == MineResponse.Parried;
+         public const float MinePinX = 404, MineCoolRadius = 36, MineJumpClearance = 12;
+         public float MinePinY => EncounterBranch == "C2-B" ? 556 : 450;
+         public bool MinePinPresent => mineBoss != null && mineBoss.IsAlive && mineBoss.Phase == 1 && !mineChainCut;
+         public bool MinePinLocked => MinePinPresent && (mineBoss.IsWarning || mineBoss.IsAttacking) && MineHammerCoversPin();
+-        public bool MineExposed => mineOpened && mineBoss != null && mineBoss.State == EnemyState.Staggered;
+-        public bool MineCounterExposure => MineExposed && mineHeatCounter;
++        public bool MineExposed => mineBoss != null && mineBoss.State == EnemyState.Staggered &&
++            mineOpeningPhase == mineBoss.Phase;
++        public bool MineCounterExposure => MineExposed && MineHeatCounter;
+         public bool MineChainCut => mineChainCut;
+         public bool MineVenting => mineBoss != null && mineBoss.IsAlive && mineBoss.CurrentAttack == mineVent;
+         public bool MineInnerVent { get; private set; }
+         public bool MineVentHits(float y) => MineVenting &&
+             (Math.Abs(y - mineBoss.TargetY) <= MineCoolRadius) == MineInnerVent;
++
++        // Exactly 36 px belongs to the inner rail. Don't point into a wall at the end rails.
++        public int MineExitDirection
++        {
++            get
++            {
++                if (!MineVentHits(Y)) return 0;
++                float aim = mineBoss.TargetY;
++                if (!MineInnerVent) return Math.Sign(aim - Y);
++                if (aim - MineCoolRadius <= Back) return 1;
++                if (aim + MineCoolRadius >= Front) return -1;
++                return Y < aim ? -1 : 1;
++            }
++        }
+ 
+         // The original hammer still locks an ellipse. The second-phase blow reuses its locked
+         // depth. The first exhaust tests the lane occupied at the start of its tell. No tracking
+@@ -35,8 +58,10 @@
+ 
+         private void BeginMineRoom()
+         {
+-            mineBoss = mineRear = null;
+-            mineChainCut = mineHeatCounter = mineValveUsed = mineOpened = MineInnerVent = mineHammerLanded = false;
++            mineBoss = mineRear = mineLead = mineReserve = null;
++            mineHammerPhase = mineOpeningPhase = 0;
++            MineVentResponse = MineResponse.None;
++            mineChainCut = mineValveUsed = MineInnerVent = mineHammerLanded = false;
+             if (!InMine) return;
+             if (EncounterId == "C2-03") Y = EncounterBranch == "C2-B" ? 544 : 458;
+             foreach (var e in enemies)
+@@ -45,7 +70,11 @@
+                 {
+                     case Foreman: mineBoss = e; e.NextDecisionMs = 500; break;
+                     case Ore: mineRear = e; e.NextDecisionMs = 540; break;
+-                    case Rail: break;
++                    case Rail:
++                        if (mineLead == null || Math.Abs(e.Y - Y) < Math.Abs(mineLead.Y - Y))
++                        { mineReserve = mineLead; mineLead = e; }
++                        else mineReserve = e;
++                        break;
+                     default: throw new InvalidOperationException("Unknown mine enemy: " + e.Definition.id);
+                 }
+             }
+@@ -54,6 +83,20 @@
+         // Read by both the indication layer and the actual hit filter. A stopped cart has no guard.
+         public bool MineShieldRaised(CombatEnemy e) => InMine && e.Definition.id == Rail && e.IsAlive &&
+             (e.State == EnemyState.Approaching || e.IsWarning || e.IsAttacking);
++
++        public bool MineShieldFacingPlayer(CombatEnemy e) => MineShieldRaised(e) && (X - e.X) * e.Facing >= 0;
++
++        // The rear worker is first. Once he falls, point to an opening rather than the next shield face.
++        public CombatEnemy MinePriority
++        {
++            get
++            {
++                if (MineSlinger != null) return MineLinkActive ? null : mineRear;
++                if (mineReserve != null && mineReserve.IsAlive && !MineShieldFacingPlayer(mineReserve)) return mineReserve;
++                if (mineLead != null && mineLead.IsAlive && !MineShieldFacingPlayer(mineLead)) return mineLead;
++                return null;
++            }
++        }
+ 
+         public bool MineLinkActive => MinePinPresent && mineRear != null &&
+             mineBoss.IsAlive && mineRear.IsAlive &&
+@@ -64,7 +107,7 @@
+         {
+             if (!InMine) return false;
+             bool covered = e == mineRear && MineLinkActive;
+-            bool guarded = MineShieldRaised(e) && action != CombatAction.Break && (X - e.X) * e.Facing >= 0;
++            bool guarded = MineShieldFacingPlayer(e) && action != CombatAction.Break;
+             if (!covered && !guarded) return false;
+             Emit(CombatEventType.Blocked, covered ? mineBoss.InstanceId : e.InstanceId, e.InstanceId,
+                 0, e.X, e.Y, covered ? "mine.link" : "mine.guard");
+@@ -92,7 +135,7 @@
+             DamageEnemy(mineBoss, recoil, detail);
+             Emit(CombatEventType.WallStunned, mineBoss.InstanceId, null, recoil, mineBoss.X, mineBoss.Y, detail);
+             if (!mineBoss.IsAlive) return;
+-            mineOpened = true;
++            mineOpeningPhase = mineBoss.Phase;
+             EnemyBrain.Interrupt(mineBoss, fromPin ? 2500 : 2220);
+         }
+ 
+@@ -100,7 +143,8 @@
+         // impact. A break, phase transition or death cancels the combo before it can start.
+         private bool AdvanceForeman(CombatEnemy e, float ms)
+         {
+-            if (e.State != EnemyState.Staggered) mineOpened = false;
++            if (e.State != EnemyState.Staggered) mineOpeningPhase = 0;
++            if (!e.IsWarning && e.State != EnemyState.Staggered) mineHammerPhase = 0;
+             bool afterHammer = mineHammerLanded && e.State == EnemyState.Recovering;
+             mineHammerLanded = e.IsAttacking && e.CurrentAttack == e.Attacks[0];
+             if (afterHammer)
+@@ -117,7 +161,9 @@
+                     e.State = EnemyState.Warning;
+                     e.CurrentAttack = mineVent;
+                     e.StateDurationMs = mineVent.warningMs;
+-                    mineHeatCounter = e.AttackResolved = false;
++                    MineVentResponse = MineResponse.None;
++                    e.StateMs = 0;
++                    e.AttackResolved = false;
+                     Emit(CombatEventType.EnemyWarning, e.InstanceId, null, 0, e.TargetX, e.TargetY, mineVent.id);
+                     return true;
+                 }
+@@ -128,18 +174,23 @@
+             if (!e.AttackResolved)
+             {
+                 e.AttackResolved = true;
+-                if (MineVentHits(Y))
+-                {
+-                    bool airborne = JumpHeight >= MineJumpClearance;
+-                    mineHeatCounter = airborne || (PerfectGuardActive && (e.X - X) * Facing >= -8);
+-                    if (!airborne) ReceiveEnemyHit(e, mineVent);
++                // Latch the one actual response. Walking or turning during the steam tail
++                // must never change a miss into a counter or a parry into a miss.
++                if (!MineVentHits(Y)) MineVentResponse = MineResponse.Escaped;
++                else if (JumpHeight >= MineJumpClearance) MineVentResponse = MineResponse.Jumped;
++                else
++                {
++                    bool facing = (e.X - X) * Facing >= -8;
++                    MineVentResponse = !GuardActive ? MineResponse.Scalded : !facing ? MineResponse.BackTurned :
++                        PerfectGuardActive ? MineResponse.Parried : MineResponse.Blocked;
++                    ReceiveEnemyHit(e, mineVent, facing);
+                 }
+             }
+             e.StateMs += ms;
+             if (e.StateMs >= e.StateDurationMs)
+             {
+                 e.CurrentAttack = null;
+-                if (mineHeatCounter) OpenMineFurnace(false);
++                if (MineHeatCounter) OpenMineFurnace(false);
+                 else
+                 {
+                     e.State = EnemyState.Recovering;
+@@ -159,7 +210,18 @@
+             if (e.State != EnemyState.Approaching) return false;
+             var a = e.Attacks[0];
+             bool cart = e.Definition.id == Rail;
++            // Entering from the low switch makes the lower cart lead. The reserve holds
++            // a different track until the lead sweeps through or the player breaks it.
++            bool paired = cart && mineReserve != null && mineLead.IsAlive && mineReserve.IsAlive;
++            if (paired && e == mineReserve && !MineShieldRaised(mineLead))
++                (mineLead, mineReserve) = (mineReserve, mineLead);
++            bool hold = paired && e == mineReserve;
+             float dx = X - e.X, dy = Y - e.Y;
++            if (hold)
++            {
++                float track = mineLead.IsWarning || mineLead.IsAttacking ? mineLead.TargetY : Y;
++                dy = (track < (Back + Front) / 2 ? Front - e.DepthRadius : Back + e.DepthRadius) - e.Y;
++            }
+             if (dx != 0) e.Facing = Math.Sign(dx);
+             e.NextDecisionMs = Math.Max(0, e.NextDecisionMs - deltaMs);
+             if (e != mineRear)
+@@ -170,7 +232,7 @@
+                     e.X = Clamp(e.X + Clamp(dx, -step, step), Left + e.Radius, Right - e.Radius);
+                 float lateral = step * e.Definition.depthWeight;
+                 e.Y = Clamp(e.Y + Clamp(dy, -lateral, lateral), Back + e.DepthRadius, Front - e.DepthRadius);
+-                if (Math.Abs(X - e.X) > trigger || Math.Abs(Y - e.Y) > e.DepthRadius) return true;
++                if (hold || Math.Abs(X - e.X) > trigger || Math.Abs(Y - e.Y) > e.DepthRadius) return true;
+             }
+             if (e.NextDecisionMs > 0) return true;
+             // Only one cart may paint or sweep a rail, even after an interruption or a delayed rejoin.
+@@ -180,6 +242,11 @@
+                         return true;
+ 
+             e.CurrentAttack = a;
++            if (e == mineBoss)
++            {
++                mineHammerPhase = e.Phase;
++                MineVentResponse = MineResponse.None;
++            }
+             e.State = EnemyState.Warning;
+             e.StateMs = 0;
+             e.StateDurationMs = a.warningMs;
+--- a/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
+@@ -6,20 +6,54 @@
+ {
+     public sealed partial class M4Game
+     {
++        void ShowMineCart(BattleSimulation battle)
++        {
++            CombatEnemy rush = null;
++            int guards = 0;
++            foreach (var foe in battle.Enemies)
++            {
++                if (!foe.IsAlive || foe.Definition.id != "mine_shield") continue;
++                guards++;
++                if (foe.IsWarning || foe.IsAttacking) rush = foe;
++            }
++            var focus = battle.MinePriority;
++            string route = battle.EncounterId == "C2-03" ? (battle.EncounterBranch == "C2-A" ? "上道岔" : "下道岔") : "矿车道";
++            string move;
++            if (rush != null && !rush.AttackResolved && Mathf.Abs(battle.Y - rush.TargetY) <= rush.CurrentAttack.rangeDepth/2 + 12 &&
++                (battle.X - rush.X) * rush.Facing >= -rush.Radius && (battle.X - rush.TargetX) * rush.Facing <= rush.Radius)
++                move = (rush.TargetY < (BattleSimulation.Back + BattleSimulation.Front)/2 ? "往下" : "往上") + "让开冲锋线";
++            else if (battle.MineSlinger != null)
++                move = guards == 0 ? "只剩运石手 · 贴近截断抛石" : "绕到盾后 · 先打 1 号运石手";
++            else if (focus != null) move = battle.MineShieldRaised(focus) ? "转火 1 号 · 趁它背对你出手" : "转火 1 号 · 收盾时可正面追击";
++            else if (battle.BreakCooldownMs <= 0 && battle.Mp >= 25)
++                move = $"正面举盾 · 贴近用 {Key(InputActionId.Break)} 破势，或绕背";
++            else move = "正面举盾 · 引它冲过头再回身追击";
++            // Leave both ends clear for the combo and guard notices in ReportHud.
++            Panel(198,149,884,64);
++            Label(218,158,850,$"{route}   {guards} 面盾    {move}", body,42);
++        }
++
+         // FightHud coordinates (1280x720). The map at right stays readable when a fighter's
+         // feet are under the skill strip. All animation phases come from the 120 Hz snapshot.
+         void ShowBoss2(BattleSimulation battle)
+         {
+-            var boss = battle?.MineForeman;
+-            if (boss == null || !boss.IsAlive || !battle.RoomActive) return;
++            if (battle == null || !battle.RoomActive) return;
++            var boss = battle.MineForeman;
++            if (boss == null || !boss.IsAlive)
++            {
++                if (battle.EncounterId == "C2-01" || battle.EncounterId == "C2-02" || battle.EncounterId == "C2-03")
++                    ShowMineCart(battle);
++                return;
++            }
+             Color old = GUI.color;
+             Color hot = new Color32(255, 113, 75, 255);
+-            bool vent = battle.MineVenting;
+             float advance = boss.StateProgress;
++            float seconds = (boss.StateDurationMs-boss.StateMs)/1000;
+             float px = Screen.height / (64f * stage.orthographicSize * GUI.matrix.m00);
+             const float back = BattleSimulation.Back, front = BattleSimulation.Front;
+             float Floor(float y) => 360 + (y - BattleSimulation.Height / 2) * px;
+             float Mini(float y) => 157 + (y - back) * 52 / (front - back);
++            float Across(float x) => 640 + (x - BattleSimulation.Width / 2) * px;
+ 
+             void Mark(float x, float y, float w, float h, Color ink)
+             {
+@@ -30,7 +64,7 @@
+             {
+                 if (to <= from) return;
+                 Color c = hazard ? hot : Jade;
+-                float y = Floor(from), end = Mathf.Min(Floor(to), 596);
++                float y = Floor(from), end = Floor(to);
+                 Mark(1074, Mini(from), 151, Mini(to)-Mini(from), c * new Color(1,1,1,.72f));
+                 if (end <= y) return;
+                 float left = 640 + (BattleSimulation.Left - BattleSimulation.Width/2) * px;
+@@ -55,49 +89,94 @@
+             string hint;
+             Color bar = Gold;
+             float progress = 0;
+-            if (vent)
++            string track = battle.MineInnerVent ? "内轨" : "外轨";
++            bool warning = battle.MineVenting && battle.MineVentResponse == MineResponse.None;
++            if (warning)
+             {
+                 float lo = Mathf.Clamp(boss.TargetY - BattleSimulation.MineCoolRadius, back, front);
+                 float hi = Mathf.Clamp(boss.TargetY + BattleSimulation.MineCoolRadius, back, front);
+                 Rail(back, lo, !battle.MineInnerVent);
+                 Rail(lo, hi, battle.MineInnerVent);
+                 Rail(hi, front, !battle.MineInnerVent);
+-                string move = battle.MineInnerVent ? "离开锤痕" : "回到锤痕";
+-                hint = boss.IsWarning
+-                    ? $"泄压  {((boss.StateDurationMs-boss.StateMs)/1000):0.0} 秒 · {move}避开叉纹，或在热轨上 {Key(InputActionId.Jump)} 跳起 / {Key(InputActionId.Guard)} 精挡反震"
+-                    : "蒸汽喷发 · 当心灼伤";
++                int exit = battle.MineExitDirection;
++                bar = exit == 0 ? Jade : hot;
++                if (exit != 0)
++                {
++                    // The two chevrons point at a reachable safe rail, even at either depth limit.
++                    float x = Across(battle.X) + (battle.X < boss.X ? -45 : 45);
++                    float y = Floor(battle.Y) - 17;
++                    void Arrows(Color color, float edge)
++                    {
++                        for (int j = 0; j < 2; j++)
++                        for (int i = -4; i <= 4; i++)
++                        {
++                            float row = y + exit * (j * 13 - Mathf.Abs(i) * 2);
++                            Mark(x + i*2 - 3 - edge,row - 1 - edge,6 + 2*edge,4 + 2*edge,color);
++                        }
++                    }
++                    Arrows(Ink,2);
++                    Arrows(Jade,0);
++                }
++                string move = exit == 0 ? "已在安全轨" : exit < 0 ? "上移避险" : "下移避险";
++                string counter = battle.GuardCooldownMs > 0 ? "" : $" / {Key(InputActionId.Guard)} 迎面精挡";
++                hint = $"{track}泄压 {(boss.IsWarning ? seconds : 0):0.0} 秒 · {move}   叉纹上 {Key(InputActionId.Jump)} 跳起{counter}可反震";
+                 progress = boss.IsWarning ? advance : 1;
+-                bar = battle.MineVentHits(battle.Y) ? hot : Jade;
+             }
+             else if (battle.MineExposed)
+             {
+-                string reward = battle.MineCounterExposure ? "反震成功 · 炉心熄火" : "铜栓崩断 · 护链已毁";
+-                hint = $"{reward}   趁机追击！余 {((boss.StateDurationMs-boss.StateMs)/1000):0.0} 秒";
++                string reward = battle.MineCounterExposure
++                    ? (battle.MineVentResponse == MineResponse.Jumped ? "起跳反震" : "精挡反震") + " · 炉心熄火"
++                    : "铜栓崩断 · 护链已毁";
++                hint = $"{reward}   趁机追击！余 {seconds:0.0} 秒";
+                 bar = Jade;
+                 progress = 1-advance;
+             }
++            else if (battle.MineHammerStopped)
++            {
++                hint = boss.Phase == 2 ? "破势截锤 · 本轮不再泄压，贴身追击" :
++                    battle.MinePinPresent ? "破势截锤 · 铜栓还在，下次引锤后侧移" : "破势截锤 · 贴身追击";
++                bar = Jade;
++                progress = 1-advance;
++            }
++            else if (battle.MineVentResponse != MineResponse.None && (battle.MineVenting || boss.State == EnemyState.Recovering))
++            {
++                hint = track + "泄压 · " + (battle.MineVentResponse switch {
++                    MineResponse.Escaped => "换轨避开 · 炉心仍在运转",
++                    MineResponse.Blocked => "普通格挡 · 临近喷发再按回风守可反震",
++                    MineResponse.BackTurned => "背对督工受击 · 转身迎锤再挡",
++                    MineResponse.Scalded => "被蒸汽灼伤 · 下次沿绿箭头换轨",
++                    MineResponse.Jumped => "跳过冲击 · 蒸汽倒灌",
++                    _ => "迎面精挡 · 蒸汽倒灌"
++                });
++                bar = battle.MineVentResponse == MineResponse.BackTurned || battle.MineVentResponse == MineResponse.Scalded ? hot : Jade;
++            }
+             else if (battle.MinePinPresent)
+             {
+-                float x = 640 + (BattleSimulation.MinePinX - BattleSimulation.Width/2) * px;
++                float x = Across(BattleSimulation.MinePinX);
+                 float y = Floor(battle.MinePinY);
+                 bar = battle.MinePinLocked ? Jade : Gold;
+                 Mark(x - 31, y-2, 12, 4, bar); Mark(x + 19, y-2, 12, 4, bar);
+                 Mark(1074, Mini(battle.MinePinY)-2, 150, 4, bar);
+                 Mark(1074, Mini(boss.Y)-1, 150, 2, hot);
+-                string pin = battle.MinePinY < 500 ? "上轨" : "下轨";
+-                hint = battle.MinePinLocked ? "铜栓已锁定 · 立即侧移让锤砸断铜链！"
+-                    : boss.IsWarning ? $"落锤偏离铜栓 · {Key(InputActionId.Break)} 破势或移出红圈"
+-                    : $"{pin}有铜栓 · 把督工引到金标旁，等他举锤再侧移";
++                string pin = battle.MinePinY < 500 ? "上道岔" : "下道岔";
++                hint = pin + " · " + (battle.MinePinLocked ? (boss.IsWarning ? "铜栓已锁定 · 立即移出锤圈断链！" : "落锤砸栓")
++                    : boss.IsWarning ? "落锤偏离铜栓 · 移出红圈后再引锤"
++                    : "站到金色铜栓旁，引督工举锤再侧移");
+                 progress = boss.WarningProgress;
+             }
+             else if (boss.Phase == 2)
+             {
+-                hint = $"炉心过载 · 落锤后交替封锁内外轨，{Key(InputActionId.Break)} 破势可提前中止落锤";
++                hint = boss.IsWarning && battle.BreakCooldownMs <= 0 && battle.Mp >= 25 && seconds > .35f
++                    ? $"炉心过载 · 贴身 {Key(InputActionId.Break)} 破势截锤可阻止泄压"
++                    : "炉心过载 · 让开锤圈，落锤后内外轨交替泄压";
+                 progress = boss.WarningProgress;
+             }
+             else hint = "护链已毁 · 留意督工的落锤，贴身打断他的蓄力";
+-            Mark(1065, Mini(battle.Y)-4, 169, 8, Ink);
+-            Mark(1068, Mini(battle.Y)-2, 163, 4, Color.white);
++            if (warning || (battle.MinePinPresent && !battle.MineHammerStopped))
++            {
++                Mark(1065, Mini(battle.Y)-4, 169, 8, Ink);
++                Mark(1068, Mini(battle.Y)-2, 163, 4, Color.white);
++            }
+             if (progress > 0) Mark(45, 207, 979 * Mathf.Clamp01(progress), 4, bar);
+             GUI.color = Color.white;
+             Label(45, 159, 1005, hint, body, 45);
