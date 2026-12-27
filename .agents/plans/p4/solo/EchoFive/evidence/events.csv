@@ -1,0 +1,200 @@
+case,frame,node,tick,event,detail
+seed-0,3,C1-01,0,gate,C1-01   出发 · 山道入口 · 山道前场
+seed-0,1999,C1-01,459,EnemyDied,watcher-1:
+seed-0,2040,C1-01,500,RoomCleared,:C1-01
+seed-0,2046,公告栏,0,gate,公告栏 · 交巡山记录
+seed-0,2052,C1-02,0,gate,C1-02   出发 · 碎石坡
+seed-0,2834,C1-02,781,EnemyDied,thrower-1:
+seed-0,3005,C1-02,952,EnemyDied,thrower-2:
+seed-0,3046,C1-02,993,RoomCleared,:C1-02
+seed-0,3052,公告栏,0,gate,公告栏 · 回报碎石坡
+seed-0,3058,C1-03,0,gate,C1-03   出发 · 哨塔外沿
+seed-0,3416,C1-03,357,EnemyDied,watcher-1:
+seed-0,4196,C1-03,1137,EnemyDied,thrower-1:
+seed-0,4237,C1-03,1178,RoomCleared,:C1-03
+seed-0,4243,公告栏,0,gate,公告栏 · 提交哨塔勘察
+seed-0,4249,公告栏,0,gate,公告栏 · 听取守门人简报
+seed-0,4255,C1-04,0,gate,C1-04   出发 · 旧门守门人
+seed-0,4648,C1-04,392,EnteredPhase,player:2
+seed-0,4888,C1-04,632,EnemyDied,gatekeeper-1:
+seed-0,4929,C1-04,673,RoomCleared,:C1-04
+seed-0,4935,公告栏,0,gate,公告栏 · 交付首章委托
+seed-0,4941,C2-01,0,gate,C2-01   出发 · 空车轨道
+seed-0,5044,C2-01,102,Interrupted,rail-1:mine_cart
+seed-0,5892,C2-01,950,EnemyDied,rail-1:
+seed-0,5933,C2-01,991,RoomCleared,:C2-01
+seed-0,5939,C2-01,0,gate,C2-01   交付 · 空车轨道
+seed-0,5945,C2-02,0,gate,C2-02   出发 · 提斗台
+seed-0,6398,C2-02,452,EnemyDied,ore-1:break
+seed-0,7491,C2-02,1545,EnemyDied,rail-1:
+seed-0,7532,C2-02,1586,RoomCleared,:C2-02
+seed-0,7538,C2-02,0,gate,C2-02   交付 · 提斗台
+seed-0,7544,C2-A,0,gate,C2-A   选路 · 高坡风井
+seed-0,7550,C2-03,0,gate,C2-03   出发 · 提升井
+seed-0,8048,C2-03,497,EnemyDied,ore-1:
+seed-0,8668,C2-03,1117,Interrupted,rail-1:mine_cart
+seed-0,8739,C2-03,1188,EnemyDied,rail-1:
+seed-0,9451,C2-03,1900,EnemyDied,rail-2:
+seed-0,9492,C2-03,1941,RoomCleared,:C2-03
+seed-0,9498,C2-03,0,gate,C2-03   交付 · 提升井
+seed-0,9504,C2-04,0,gate,C2-04   出发 · 铜轨中枢
+seed-0,9819,C2-04,314,EnemyDied,ore-1:
+seed-0,10050,C2-04,545,Interrupted,foreman-1:mine_hammer
+seed-0,10768,C2-04,1263,EnteredPhase,player:2
+seed-0,11594,C2-04,2089,Interrupted,foreman-1:mine_hammer
+seed-0,11779,C2-04,2274,EnemyDied,foreman-1:
+seed-0,11820,C2-04,2315,RoomCleared,:C2-04
+seed-0,11826,C2-04,0,gate,C2-04   交付 · 铜轨中枢
+seed-0,11832,C3-01,0,gate,C3-01   出发 · 潮尺滩
+seed-0,11971,C3-01,138,Interrupted,c3-01-post:rift_ebb
+seed-0,12270,C3-01,437,EnemyDied,c3-01-post:
+seed-0,12311,C3-01,478,RoomCleared,:C3-01
+seed-0,12317,C3-01,0,gate,C3-01   交付 · 潮尺滩
+seed-0,12323,C3-02,0,gate,C3-02   出发 · 回流堤
+seed-0,12467,C3-02,143,Interrupted,c3-02-post:rift_ebb
+seed-0,12750,C3-02,426,EnemyDied,c3-02-post:
+seed-0,13170,C3-02,846,EnemyDied,c3-02-hammer:
+seed-0,13218,C3-02,894,RoomCleared,:C3-02
+seed-0,13224,C3-02,0,gate,C3-02   交付 · 回流堤
+seed-0,13230,C3-A,0,gate,C3-A   选路 · 东泄口
+seed-0,13236,C3-03,0,gate,C3-03   出发 · 潮眼
+seed-0,13304,C3-03,67,Interrupted,c3-03-near:rift_ebb
+seed-0,13546,C3-03,309,EnemyDied,c3-03-near:
+seed-0,14334,C3-03,1097,EnemyDied,c3-03-hammer:
+seed-0,14454,C3-03,1217,Interrupted,c3-03-far:rift_flood
+seed-0,14696,C3-03,1459,EnemyDied,c3-03-far:
+seed-0,14737,C3-03,1500,RoomCleared,:C3-03
+seed-0,14743,C3-03,0,gate,C3-03   交付 · 潮眼
+seed-0,14749,C3-04,0,gate,C3-04   出发 · 逆潮闸心
+seed-0,15070,C3-04,320,Interrupted,c3-04-boss:rift_reflux
+seed-0,15924,C3-04,1174,EnteredPhase,player:2
+seed-0,16342,C3-04,1592,tide-locked,453.33203:500
+seed-0,16427,C3-04,1677,Interrupted,c3-04-boss:rift_rebound
+seed-0,16427,C3-04,1677,tide-rebound,
+seed-0,17088,C3-04,2338,Interrupted,c3-04-boss:rift_reflux
+seed-0,17330,C3-04,2580,EnemyDied,c3-04-boss:
+seed-0,17371,C3-04,2621,RoomCleared,:C3-04
+seed-0,17377,C3-04,0,gate,C3-04   交付 · 逆潮闸心
+seed-0,17383,C4-01,0,gate,C4-01   出发 · 月晷外廊
+seed-0,18704,C4-01,1320,EnemyDied,mirror-1:
+seed-0,18745,C4-01,1361,RoomCleared,:C4-01
+seed-0,18751,C4-01,0,gate,C4-01   交付 · 月晷外廊
+seed-0,18757,C4-02,0,gate,C4-02   出发 · 复写天井
+seed-0,18900,C4-02,142,Interrupted,scribe-1:court_script
+seed-0,19305,C4-02,547,EnemyDied,scribe-1:
+seed-0,19865,C4-02,1107,EnemyDied,mirror-1:
+seed-0,19906,C4-02,1148,RoomCleared,:C4-02
+seed-0,19912,C4-02,0,gate,C4-02   交付 · 复写天井
+seed-0,19918,C4-A,0,gate,C4-A   选路 · 晨星台
+seed-0,19924,C4-03,0,gate,C4-03   出发 · 连镜回廊
+seed-0,21085,C4-03,1160,EnemyDied,mirror-1:
+seed-0,21524,C4-03,1599,Interrupted,scribe-1:court_script
+seed-0,21604,C4-03,1679,EnemyDied,scribe-1:
+seed-0,22552,C4-03,2627,EnemyDied,mirror-2:
+seed-0,22593,C4-03,2668,RoomCleared,:C4-03
+seed-0,22599,C4-03,0,gate,C4-03   交付 · 连镜回廊
+seed-0,22605,C4-04,0,gate,C4-04   出发 · 晷心深庭
+seed-0,23051,C4-04,445,Interrupted,keeper-1:court_drain
+seed-0,23051,C4-04,445,open,汲能中断
+seed-0,23434,C4-04,828,open,
+seed-0,24133,C4-04,1527,Interrupted,keeper-1:court_drain
+seed-0,24133,C4-04,1527,open,汲能中断
+seed-0,24318,C4-04,1712,EnteredPhase,player:2
+seed-0,24616,C4-04,2010,gate-cross,549.2499:573.2499:508:564
+seed-0,24632,C4-04,2026,on-dial,631.2499:536
+seed-0,24732,C4-04,2126,Interrupted,keeper-1:court_echo
+seed-0,24732,C4-04,2126,open,逆转归位
+seed-0,24791,C4-04,2185,core-hit,138
+seed-0,25216,C4-04,2610,Interrupted,keeper-1:court_drain
+seed-0,25216,C4-04,2610,open,汲能中断
+seed-0,25692,C4-04,3086,open,
+seed-0,25828,C4-04,3222,EnemyDied,keeper-1:
+seed-0,26196,C4-04,3590,EnemyDied,scribe-1:
+seed-0,26237,C4-04,3631,RoomCleared,:C4-04
+seed-0,26243,C4-04,0,gate,C4-04   交付 · 晷心深庭
+original-0,3,summit,0,gate,终局试炼 · 抹平者
+original-0,2203,summit,0,cross,bell_quay
+original-0,3520,summit,0,door,summit
+original-0,3526,summit,2,phase:0,
+original-0,3795,summit,271,phase:1,
+original-0,3983,summit,459,phase:2,
+original-0,4233,summit,709,phase:3,
+original-0,4479,summit,955,phase:4,
+original-0,4701,summit,1177,phase:5,
+fixed-0,3,summit,0,gate,终局试炼 · 抹平者
+fixed-0,2203,summit,0,cross,bell_quay
+fixed-0,3520,summit,0,door,summit
+fixed-0,3526,summit,2,phase:0,
+fixed-0,3795,summit,271,phase:1,
+fixed-0,3983,summit,459,phase:2,
+fixed-0,4233,summit,709,phase:3,
+fixed-0,4479,summit,955,phase:4,
+fixed-0,4701,summit,1177,phase:5,
+seed-2,2194,create,0,cross,bell_quay
+seed-2,4714,echo-0,0,door,echo_road
+seed-2,5522,echo-0,804,Interrupted,gatekeeper-1:gate_charge
+seed-2,5787,echo-0,1069,EnteredPhase,player:2
+seed-2,6718,echo-0,2000,EnemyDied,gatekeeper-1:
+seed-2,6759,echo-0,2041,RoomCleared,:C1-04
+seed-2,8133,echo-1,2041,door,echo_mine
+seed-2,8254,echo-1,117,Interrupted,foreman-1:mine_hammer
+seed-2,8976,echo-1,839,EnteredPhase,player:2
+seed-2,9291,echo-1,1154,Interrupted,foreman-1:mine_hammer
+seed-2,9840,echo-1,1703,EnemyDied,foreman-1:
+seed-2,9877,echo-1,1740,RoomCleared,:C2-04
+original-2,3,summit,0,gate,终局试炼 · 抹平者
+original-2,2203,summit,0,cross,bell_quay
+original-2,3520,summit,0,door,summit
+original-2,3526,summit,2,phase:0,
+original-2,3795,summit,271,phase:1,
+original-2,3983,summit,459,phase:2,
+original-2,4233,summit,709,phase:3,
+original-2,4479,summit,955,phase:4,
+original-2,4701,summit,1177,phase:5,
+fixed-2,3,summit,0,gate,终局试炼 · 抹平者
+fixed-2,2203,summit,0,cross,bell_quay
+fixed-2,3520,summit,0,door,summit
+fixed-2,3526,summit,2,phase:0,
+fixed-2,3795,summit,271,phase:1,
+fixed-2,3983,summit,459,phase:2,
+fixed-2,4233,summit,709,phase:3,
+fixed-2,4479,summit,955,phase:4,
+fixed-2,4701,summit,1177,phase:5,
+seed-3,2194,create,0,cross,bell_quay
+seed-3,4801,echo-2,0,door,echo_rift
+seed-3,5113,echo-2,308,Interrupted,c3-04-boss:rift_reflux
+seed-3,5644,echo-2,839,EnteredPhase,player:2
+seed-3,6114,echo-2,1309,Interrupted,c3-04-boss:rift_reflux
+seed-3,6439,echo-2,1634,EnemyDied,c3-04-boss:
+seed-3,6480,echo-2,1675,RoomCleared,:C3-04
+original-3,3,summit,0,gate,终局试炼 · 抹平者
+original-3,2203,summit,0,cross,bell_quay
+original-3,3520,summit,0,door,summit
+fixed-3,3,summit,0,gate,终局试炼 · 抹平者
+fixed-3,2203,summit,0,cross,bell_quay
+fixed-3,3520,summit,0,door,summit
+fixed-3,3526,summit,2,phase:0,
+fixed-3,3795,summit,271,phase:1,
+fixed-3,3983,summit,459,phase:2,
+fixed-3,4233,summit,709,phase:3,
+fixed-3,4479,summit,955,phase:4,
+fixed-3,4701,summit,1177,phase:5,
+seed-4,2194,create,0,cross,bell_quay
+seed-4,4699,echo-3,0,door,echo_court
+seed-4,5217,echo-3,514,Interrupted,keeper-1:court_drain
+seed-4,5599,echo-3,896,EnteredPhase,player:2
+seed-4,6201,echo-3,1498,Interrupted,keeper-1:court_drain
+seed-4,6647,echo-3,1944,EnemyDied,keeper-1:
+seed-4,6688,echo-3,1985,RoomCleared,:C4-04
+original-4,3,summit,0,gate,终局试炼 · 抹平者
+original-4,2203,summit,0,cross,bell_quay
+original-4,3520,summit,0,door,summit
+fixed-4,3,summit,0,gate,终局试炼 · 抹平者
+fixed-4,2203,summit,0,cross,bell_quay
+fixed-4,3520,summit,0,door,summit
+fixed-4,3526,summit,2,phase:0,
+fixed-4,3795,summit,271,phase:1,
+fixed-4,3983,summit,459,phase:2,
+fixed-4,4233,summit,709,phase:3,
+fixed-4,4479,summit,955,phase:4,
+fixed-4,4701,summit,1177,phase:5,

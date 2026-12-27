@@ -1,0 +1,10 @@
+--- a/Assets/Campaign/Runtime/Adventure/RaidBuildWire.cs
++++ b/Assets/Campaign/Runtime/Adventure/RaidBuildWire.cs
+@@ -120,6 +120,7 @@
+             p.echo.Rewarded = r.ReadInt64();
+             p.echo.Found = ReadList(r);
+             p.echo.Bought = ReadList(r);
++            p.market = MarketBook.Start(p); // Wire omits the market; derive its round from the projected wins.
+             int count = r.ReadByte();
+             if (count != FixedOutfit.Plans.Count) throw new ArgumentException("预设数量不符");
+             for (int n = 0; n < count; n++)

@@ -1,0 +1,16 @@
+PASS original echo=0 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=1 attempts=17 frames=31451 checks=41 endings=1 System.Net=0
+PASS original echo=0 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=1 attempts=1 frames=5223 checks=6 endings=1 System.Net=0
+PASS original echo=2 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=1 attempts=19 frames=45343 checks=45 endings=1 System.Net=0
+PASS original echo=2 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=1 attempts=1 frames=5223 checks=6 endings=1 System.Net=0
+REPRO original echo=3 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=0 attempts=19 frames=50213 checks=44 endings=0 System.Net=0
+REPRO original echo=3 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=0 attempts=0 frames=3526 checks=2 endings=0 System.Net=0
+REPRO original echo=4 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=0 attempts=20 frames=54841 checks=46 endings=0 System.Net=0
+REPRO original echo=4 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=0 attempts=0 frames=3526 checks=2 endings=0 System.Net=0
+PASS fixed echo=0 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=1 attempts=17 frames=31451 checks=41 endings=1 System.Net=0
+PASS fixed echo=0 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=1 attempts=1 frames=5223 checks=6 endings=1 System.Net=0
+PASS fixed echo=2 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=1 attempts=19 frames=45343 checks=45 endings=1 System.Net=0
+PASS fixed echo=2 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=1 attempts=1 frames=5223 checks=6 endings=1 System.Net=0
+PASS fixed echo=3 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=1 attempts=20 frames=51892 checks=47 endings=1 System.Net=0
+PASS fixed echo=3 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=1 attempts=1 frames=5223 checks=6 endings=1 System.Net=0
+PASS fixed echo=4 cold=False swordsman AAA Lv50 XP=76433 claims=36 main=16 trial=1 attempts=21 frames=56520 checks=49 endings=1 System.Net=0
+PASS fixed echo=4 cold=True swordsman AAA Lv50 XP=76433 claims=36 main=0 trial=1 attempts=1 frames=5223 checks=6 endings=1 System.Net=0

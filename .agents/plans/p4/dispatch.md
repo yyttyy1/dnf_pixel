@@ -1,5 +1,11 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-27 23:16 上海 · `dd62f059f2`。** 龙已核待回执，独立只读 `accept_1227_dd62` 已完成本轮信号验收，核过双职流程、两项活动和复建 87 件证据、召唤原记录 92 件、四份项目 8,260 件。此前五组已停。`twin_sword` 续 [EchoSword](solo/EchoSword/progress.md)，`echo_five` [EchoFive](solo/EchoFive/progress.md)，`echo_wire` [EchoWire](game/EchoWire/progress.md)，`echo_join` [EchoJoin](game/EchoJoin/progress.md) 均交卷。五景、双职均复现回响第 3、4 胜后入山误拒；[同一行修正](solo/TwinSummon/admission.patch)后均通过。回环、对端与独立回退核过，双职修正版副本 Walk `d0f3c561…` 与 Solo `986ced49…`，未覆盖旧包。分工已验，勿重复派发或回执，勿运行 tick。
+
+用户要多套城镇 UI 供选，参考其他像素游戏的留白、快捷栏和互动，不复制素材。只读 `p4-walkbuild/run-walk01/Project`。`town_hud`、`town_paper`、`town_crest` 分别负责 `solo/TownHud`、`TownPaper`、`TownCrest` 三版布局；`town_enamel` 和 `town_frames` 在 `TownEnamel`、`TownFrames` 交 13 枚图标和主题控件；`town_join` 独占 `TownJoin` 合流。`town_build` 在 `TownBuild` 唯一构建三案预览，`town_capture` 在 `TownCapture` 唯一隔离实机截图，`pixel_ui_review` 在 `TownLookReview` 参考实机并复核。切换本次有效，用户定稿前保留三套，与五个城景分开。严禁修改玩家档、旧包或根工程。
+
+用户要逐项选背景音乐及音效，技能延后。`score_a/b/c` 各自独占 `solo/ScoreA/B/C`，三种风格分别 12 景；`sfx_action/steps/ui` 独占 `FoleyAction/Steps/UI` 对应 7 项战斗及通关、4 项脚步、11 项 UI。`sound_desk` 独占 `SoundDesk` 和 `Builds/暮铃镇-视听选稿台/`，`sound_check` 仅 `SoundCheck` 独验。试听为原创离线候选，选择前不替换游戏声音。以上各临时区 `.agents/tmp/p4-<目录名小写>/`（game 分组加 `game-`）。禁止子组改 Git、转派、巡检、回执。保留 WalkLens、.t0、在写目录及临时构建，不归档进 Git。
+
 **2026-12-27 22:28 上海 · `c01d332aaf`。** 独立只读验收 `accept_1227_c01d` 已核五景单机包 140 件、实录 14 项及双职 [Win15Walk](solo/Win15Walk/progress.md)。`walk15_close` 已收工，以 `ready-ddr9mvch/qa-rwxorxgm` 为准；龙复核 15 项证据、12 份结果、2,065 件候选。此版离线菜单、手记、比例染色和终局矩阵通过，仍缺整场流程。此前组均已停止，无须重派旧包或预检。
 
 本轮独立写区 `.agents/plans/p4/solo/<目录>/` 与 `.agents/tmp/p4-<目录小写>/`，只读 `.agents/tmp/p4-win15walk/ready-ddr9mvch/Project`（`e81a24b1…`）。`twin_sword` → `TwinSword` 默认剑士普通线；`twin_summon` → `TwinSummon` 新建召唤桥钟线，分别从新档验证四章、单人终局和读档。`twin_mist` → `TwinMist` 雾渡夜航；`twin_lantern` → `TwinLantern` 百工灯会，分别补双职活动整场、首胜与重开。`restore_twins` 独占 `game/RestoreTwins` 与 `.agents/tmp/p4-game-restoretwins/`，从 Git 复建至同版。只用临时合成档，修补仅供差分复验，勿动上游、实档或成品，不启动 Unity / Player，不开放 J35、D1-Check、双影联机或正式护石。下一轮先看实绩和真实占位。

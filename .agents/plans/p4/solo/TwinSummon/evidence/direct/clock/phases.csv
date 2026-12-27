@@ -1,0 +1,7 @@
+step,name,start,end,hp,mp,beats,interrupts,swaps,coreDamage,boss,state
+0,起拍,0,229,100,100,2,0,0,0,100,Fighting
+1,错拍,229,374,100,0,4,0,0,0,100,Fighting
+2,倒流,374,472,100,3,4,1,0,0,77,Fighting
+3,折线,472,623,100,31,4,1,1,0,77,Fighting
+4,返照,623,762,100,59,4,1,2,0,77,Fighting
+5,留痕,762,1117,100,100,4,1,2,77,0,Cleared

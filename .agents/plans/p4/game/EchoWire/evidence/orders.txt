@@ -1,0 +1,25 @@
+PASS swordsman: 229 locked layouts x 8 tap combinations
+PASS summoner: 229 locked layouts x 8 tap combinations
+PASS all six summoner commands in each slot: 18 authoritative casts
+PASS closed & shifted slots, no pet, 18/120 and 24/144 ticks, 16+16+18 damage, pulse, solo isolation
+PASS denied underlevel: 远征需要 50 级
+PASS denied unlearned: 装配了尚未学会的技能
+PASS denied wrong class: 技能不存在或与职业不符
+PASS denied duplicate: 技能重复或槽位不符
+PASS denied changed slots: 席位或构筑已锁定
+PASS paired casts with equal local pet numbers, no-input defeat, fresh retry, original slots
+PASS both denied version: 远征版本不匹配，请使用同一游戏版本。
+PASS both denied table: 规则表或操作版本不匹配。
+PASS both denied seat: 房主角色席位不一致。
+PASS both denied identity: 规则表或操作版本不匹配。
+PASS both denied gate: 队友构筑不可用：请先完成第四章收尾
+PASS reconnect host=0 owner=1 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=arc expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=1 owner=0 order=wall expired=False: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=arc expired=True: same pact, paid once, elapsed ticks deducted
+PASS reconnect host=0 owner=1 order=wall expired=True: same pact, paid once, elapsed ticks deducted
+PASS pre-V12 swordsman/summoner host=0 cleared, builds released
+PASS pre-V12 summoner/summoner host=0 cleared, builds released
+PASS pre-V12 swordsman/summoner host=1 cleared, builds released
+PASS pre-V12 summoner/summoner host=1 cleared, builds released

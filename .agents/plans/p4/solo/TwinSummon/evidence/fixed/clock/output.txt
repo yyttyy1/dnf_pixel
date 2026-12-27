@@ -1,0 +1,15 @@
+START summoner-clock
+C1 lv=10 xp=1880 wins=2 claims=9 ready=False
+C2 lv=20 xp=17043 wins=6 claims=18 ready=False
+C3 lv=35 xp=44236 wins=10 claims=27 ready=False
+C4 lv=50 xp=76433 wins=14 claims=36 ready=True
+PASS summoner-clock Lv50
+PASS crafted belt/ring, equipped mail/staff + accessories
+C1-04 echo ticks=2257 hp=699.696 cmds=30 hits=17 kills=1 counter=True wins=1
+C2-04 echo ticks=2203 hp=535.36786 cmds=29 hits=16 kills=2 counter=True wins=2
+C3-04 echo ticks=1562 hp=859.6 cmds=29 hits=14 kills=0 counter=True wins=3
+C4-04 echo ticks=1529 hp=908.5072 cmds=22 hits=13 kills=1 counter=True wins=4
+solo commands=18 petHits=1
+PASS solo 6 phases, 1 ending; map=dusk_town, wins=4, claims=36
+PASS clock start System.Net=0
+PASS clock restart System.Net=0

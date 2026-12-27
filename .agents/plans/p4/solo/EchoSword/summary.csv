@@ -1,0 +1,9 @@
+variant,wins,status,frames,checks,fights,coldFrames,coldChecks,coldFights,ended,gold
+original,0,PASS,31451,41,17,5223,6,1,True,840
+original,2,PASS,45343,45,19,5223,6,1,True,920
+original,3,REPRO,50213,44,19,3526,2,0,False,960
+original,4,REPRO,54841,46,20,3526,2,0,False,1000
+fixed,0,PASS,31451,41,17,5223,6,1,True,840
+fixed,2,PASS,45343,45,19,5223,6,1,True,920
+fixed,3,PASS,51892,47,20,5223,6,1,True,960
+fixed,4,PASS,56520,49,21,5223,6,1,True,1000
