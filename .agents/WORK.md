@@ -1,5 +1,13 @@
 # dnf_pixel 工作记录
 
+## 2026-12-27 19:02 上海 · 旧档迁移与灯会
+
+[Windows 同版旧合成档](plans/p4/solo/WinSword/QA/Summit/progress.md) 迁入、终局首胜、重开已过。[百工灯会](plans/p4/game/V14/progress.md)、双职界面、角色与居民外观、双职组队同步各自完成离线验证。现合并灯会与双职十页五景、双人寄售，双影馆和玩家自制镇景并行，见[分工](plans/p4/dispatch.md)。这些增量未打入已交剑士单机包。
+
+## 2026-12-27 14:00 上海 · 单机自动通关
+
+五景 Win64 剑士版在同版隔离测试副本通过十页、换景、四章 16 胜、50 级、六段终局及七次读回，[详见 QA](plans/p4/solo/WinSword/QA/progress.md)。生产原版已验证启动，真人和双机未验。已推 `cc5f7a2`。双职后续开发本 [V11–V13 还原](plans/p4/game/Restore/progress.md) 4,961 件文件回读一致；[双人寄售](plans/p4/game/ExchangeJoin/progress.md) 同机 TCP 通过，另在本体推进灯会、双影馆和双职界面合流。
+
 ## 2026-12-27 13:45 上海 · 五景单机版与双职本体
 
 [归档还原](plans/p4/archive/README.md) 已从暂存对象核验 J34 1,488 件和剑士全量工程 1,557 件。Win64 剑士十页五景版 `Builds/暮铃镇-剑士单机版-20261227-130030-五景.zip` 在本机，SHA-256 `90b9647f1e687f65113e4291fe0cf6b595dd3b624715e3b4802e6b448136716e`。原 DLL 启动与打包 3×140 件已过；同版自动流程由 QA 在隔离副本续验。本体离线接入至 [v1.3 雾渡夜航](plans/p4/game/V13/progress.md)，正在并行接入灯会、双职界面、换装与多人拍卖，见[巡检总单](plans/p4/dispatch.md)。

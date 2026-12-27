@@ -1,0 +1,81 @@
+V13 c937cfffee83ac3d694a6104d7f28cc4eeb0de6ad4839e4f3f6bad08a22517c4
+Hub input c86bbd6531145c14d6910fa43315ce944907832151519cd07de1a3731de943a6
+Entry exclusion 4e0ee0a7f36601794881288b41880c2326722a7f9f1d2b20dddf04bbf4e29cf8
+Candidate e4a99db3aba304200fa79d1448aa8147196d4dc7c3dd68c18851d707f508f3d9
+Rollback c937cfffee83ac3d694a6104d7f28cc4eeb0de6ad4839e4f3f6bad08a22517c4
+Build from UI e4a99db3aba304200fa79d1448aa8147196d4dc7c3dd68c18851d707f508f3d9
+Rebuild from overlay e4a99db3aba304200fa79d1448aa8147196d4dc7c3dd68c18851d707f508f3d9
+{
+  "DnfPixel.Characters": {
+    "files": 1,
+    "J16_rsp": "93251ae43d4f3ba143545291c400b467a956c91e29f4f21235c36e573867176a"
+  },
+  "DnfPixel.Campaign": {
+    "files": 315,
+    "J16_rsp": "b1c0b7461413bf33f321d2838973f4606ae5a6e1d451032b9ed9081b16ae39c6"
+  },
+  "Assembly-CSharp": {
+    "files": 49,
+    "J16_rsp": "4d8869e058c6a8512bb7fc437328e534165b45dbefdef23d9ca54acb485718a5"
+  },
+  "Assembly-CSharp-Editor": {
+    "files": 10,
+    "J16_rsp": "bf232b68d0a64435095a213a4806a2832ae136c578eb1a7ba9c7ae22d4e45294"
+  }
+}
+WORK\build-jrwuwmwv\Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,85): warning CS0169: 从不使用字段“M4Game.lampGateOn”
+WORK\build-jrwuwmwv\Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,33): warning CS0169: 从不使用字段“M4Game.townBase”
+WORK\build-jrwuwmwv\Project\Assets\Campaign\Runtime\Adventure\M4Game.cs(18,97): warning CS0169: 从不使用字段“M4Game.lampsAllOn”
+WORK\build-jrwuwmwv\Project\Assets\Scripts\Adventure\M2AdventureHud.cs(21,42): warning CS0169: 从不使用字段“M2AdventureHud.recipeScroll”
+
+[ledger prepare] verify-hb1iwv_i/ledger/prepare.log
+economy passed: 288, chapter gold 840
+auction passed: 40000, sizes 9736,20177,10087, rare per chapter 989,1021,950,1001
+prepare passed: 104
+[ledger reopen] verify-hb1iwv_i/ledger/reopen.log
+reopen passed: 6
+[V13 matrix] verify-hb1iwv_i/matrix/run.log
+swordsman,bridge,reed,old,False,True,2543,9097,100,100,0,0,0,8,1,140
+swordsman,bridge,cable,old,False,False,2903,9097,100,100,0,0,0,8,0,108
+swordsman,clock,cable,old,True,True,1421,9097,100,100,0,0,16,8,1,131
+swordsman,clock,reed,old,True,False,2107,9097,100,100,0,0,8,8,0,108
+swordsman,unselected,reed,new,False,True,2467,11105,100,100,2,13,0,11,1,158
+swordsman,unselected,cable,new,False,False,2827,11105,100,100,2,13,0,11,0,126
+swordsman,bridge,cable,new,True,True,1341,11105,100,100,2,13,19,11,1,149
+swordsman,bridge,reed,new,True,False,1823,11105,100,100,2,13,11,11,0,122
+summoner,clock,reed,old,False,True,2514,5807,100,100,0,0,0,5,1,110
+summoner,clock,cable,old,False,False,2874,5807,100,100,0,0,0,5,0,78
+summoner,unselected,cable,old,True,True,1392,5807,100,100,0,0,10,5,1,101
+summoner,unselected,reed,old,True,False,1794,5807,100,100,0,0,5,5,0,74
+summoner,bridge,reed,new,False,True,2154,7756,100,100,2,5,0,8,1,125
+summoner,bridge,cable,new,False,False,2154,7756,100,100,2,5,0,8,0,90
+summoner,clock,cable,new,True,True,1032,10446,100,100,2,5,17,12,1,140
+summoner,clock,reed,new,True,False,1434,5601,100,100,2,6,5,5,0,70
+PASS 8 profiles; 93339 assertions
+[V13 chorus] verify-yjg35yn8/chorus/run.log
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+v1 old → chorus → old: remaps preserved; 6 collisions, cancel, swap, digit guard, restore, malformed and duplicate rejected
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+[Hub recorder] verify-gzavgm3a/hub/run.log
+swordsman: 242 checks; menu roles, all shortcuts + collisions, journal route, gear -> bag, purchase, 5 scenes, save/reload/failure, battle return
+summoner: 245 checks; menu roles, all shortcuts + collisions, journal route, gear -> bag, purchase, 5 scenes, save/reload/failure, battle return
+[seed] verify-m3pi9tbv/old/seed.log
+seed: both Lv50 legacy trios and J remap OK
+[upgrade] verify-m3pi9tbv/migration/upgrade.log
+PASS: V13 two seats v6 -> v7; mixed envelope restart, trios, J binding, v6 originals, shared style, no early sailing reward
+[reject] verify-m3pi9tbv/migration/reject.log
+PASS: old V13 reader rejected v7 before roster writes
+[original] verify-m3pi9tbv/old/original.log
+original: both Lv50 legacy trios and J remap OK
+matrix.csv b4b92a0c380a8731c8e34b6676b255e3c80ffc97bcf8da175bca08e2443e7e88
+replay.csv e676cfda3fb53239a272bbb4da4b99188f7214398b657d0c15ef3a2df0305f1f

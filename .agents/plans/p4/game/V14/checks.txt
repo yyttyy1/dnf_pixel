@@ -1,0 +1,83 @@
+V14 1836 files b13a654ca6f2510ec50e3779f266faf47f5c3f551d0cf54dee2481ffc8ffa421
+V13 1769 files c937cfffee83ac3d694a6104d7f28cc4eeb0de6ad4839e4f3f6bad08a22517c4
+938 distinct GUIDs; 12 Lantern WAVs
+V13 rollback: 9 replacements, 67 additions excluded, 1769 paths verified
+Matched P84 routes and audio (LF), P47 duel and P108 chorus; 54 distinct town layers
+production: 299 sources, 3 CS0169
+matrix: 211 sources, 0 CS0169
+PASS swordsman,CopperFirst,Guarded,1019,100,False,25
+PASS swordsman,KiteFirst,Guarded,1019,100,False,25
+PASS missing/wrong size 06A -> 06B; missing copper -> original + 06A, paper available
+PASS same roster switch to fresh summoner and back to decorated swordsman
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS swordsman/unselected notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS zero-hidden handoff -> real tower wall rescue -> 3 original-site puzzles with locked settlement and retry -> full ending
+PASS all addenda first, silent guard, no grant to original seat, lamp retained
+PASS swordsman,CopperFirst,Reclaimed,1141,100,True,27
+PASS swordsman,KiteFirst,Reclaimed,1227,100,True,27
+PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering
+PASS swordsman/bridge notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS swordsman,CopperFirst,Uncovered,1290,82,False,29
+PASS swordsman,KiteFirst,Uncovered,1453,64,False,29
+PASS swordsman/clock notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Guarded,961,100,False,25
+PASS summoner,KiteFirst,Guarded,961,100,False,25
+PASS summoner/unselected notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Reclaimed,1083,100,True,27
+PASS summoner,KiteFirst,Reclaimed,1041,100,True,27
+PASS 6 residents x 24 frames, clicks, feet, phase, portraits and layering
+PASS summoner/bridge notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS summoner,CopperFirst,Uncovered,1232,82,False,28
+PASS summoner,KiteFirst,Uncovered,1319,82,False,29
+PASS summoner/clock notice, two orders, ferry, locked reward + retry, wardrobe reload, 3 endings x 3 scenes
+PASS 12 journeys, 12 cues, V13 lamp + skip, backup, missing art, safe return
+V14 PASS assertions=2260
+audio: 86 sources, 0 CS0169
+PASS CopperFirst,Swordsman,Guarded frames=1510 cues=25 HP=100
+PASS CopperFirst,Swordsman,Reclaimed frames=1690 cues=27 HP=100
+PASS CopperFirst,Swordsman,Uncovered frames=1820 cues=29 HP=82
+PASS CopperFirst,Summoner,Guarded frames=1160 cues=22 HP=100
+PASS CopperFirst,Summoner,Reclaimed frames=1331 cues=24 HP=100
+PASS CopperFirst,Summoner,Uncovered frames=1472 cues=26 HP=82
+PASS KiteFirst,Swordsman,Guarded frames=1510 cues=25 HP=100
+PASS KiteFirst,Swordsman,Reclaimed frames=1670 cues=27 HP=100
+PASS KiteFirst,Swordsman,Uncovered frames=1818 cues=29 HP=82
+PASS KiteFirst,Summoner,Guarded frames=1160 cues=22 HP=100
+PASS KiteFirst,Summoner,Reclaimed frames=1296 cues=24 HP=100
+PASS KiteFirst,Summoner,Uncovered frames=1469 cues=26 HP=82
+PASS 12 outcomes x 4 replays: 71624 identical states + hints; 12 effects reached
+PASS 4 same-tick rescues, 4 idle losses/retries/aborts, write locks, duplicate callbacks, mixer routing, pause/focus, missing clip
+masks: 301 sources, 3 CS0169
+blade,SideLight,Guarded: 977 ticks, HP 100, Cleared, replay identical
+blade,SideLight,Reclaimed: 1157 ticks, HP 100, Theft/Reclaim/Cleared, replay identical
+blade,SideLight,Uncovered: 1287 ticks, HP 82, Theft/Sealed/Uncovered/Cleared, replay identical
+hand,SideLight,Guarded: 627 ticks, HP 100, Cleared, replay identical
+hand,SideLight,Reclaimed: 798 ticks, HP 100, Theft/Reclaim/Cleared, replay identical
+hand,SideLight,Uncovered: 939 ticks, HP 82, Theft/Sealed/Uncovered/Cleared, replay identical
+blade,WindVane,Guarded: 977 ticks, HP 100, Cleared, replay identical
+blade,WindVane,Reclaimed: 1137 ticks, HP 100, Theft/Reclaim/Cleared, replay identical
+blade,WindVane,Uncovered: 1285 ticks, HP 82, Theft/Sealed/Uncovered/Cleared, replay identical
+hand,WindVane,Guarded: 627 ticks, HP 100, Cleared, replay identical
+hand,WindVane,Reclaimed: 763 ticks, HP 100, Theft/Reclaim/Cleared, replay identical
+hand,WindVane,Uncovered: 936 ticks, HP 82, Theft/Sealed/Uncovered/Cleared, replay identical
+PASS: 4 simultaneous theft/reclaim + no repeat; 4 last-tick pursuits; 4 idle defeat/retry/stale attempts
+PASS: 4 frontal rejections, guard/ward/jump and rear recovery; decoy, held pet, command and cooldown
+chorus: 310 sources, 3 CS0169
+P96: tide constants, 3 variant names/IDs/delays and 6 original fees/cooldowns agree
+capture handlers: keyboard and mouse, Esc, held-release fence, C conflict defaults to cancel, lost focus, K accepted
+book: sword hidden; Lv49/50, unbound, study/equip guard, keyboard and click, swap back, lock in battle, no slot mutation
+real CampaignControls: K short tap, no partner, hold, pause/unpause, distance gate, bank 2, echo, exactly one fee, focus cancel, echo mode off
+P99: 8 masks in C1-01, real pet casts and live cues, rebound owl target lock, no second fee, gap lock at tick 36
+Journal: track → skill → chorus toggle → escape twice → untrack, no cross-input or profile writes
+Mist: 3 optional orders including remap, cleanup, unchanged original slot cast
+Mist Cable: actual crew 551 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Mist Reed: actual crew 598 + pilot 5327 ticks, 46+18 each, MP 100→68→32, retry ×2, focus/priority; record + duplicate guard; HUD 148..266 clear of header/wave, P97 line and hart sampled
+Lantern x2: base orders only, no chorus damage or extra cost; range gate
+Four optional hunts: chapter roster → site → 2 presses → retreat; no seal, no pending echo; solo trial gated
+PASS P98 chorus page and controls
+v13-reader: 287 sources, 3 CS0169
+archive: 301 sources, 3 CS0169
+PASS seed v13: two level 50 trios, J, first voyage, second pending
+PASS upgrade v14: two level 50 trios, J, first voyage, second pending, lock, backup, resume + reopen
+PASS read v13: two level 50 trios, J, first voyage, second pending
+PASS V13 rejects live v14 marker in isolated clone

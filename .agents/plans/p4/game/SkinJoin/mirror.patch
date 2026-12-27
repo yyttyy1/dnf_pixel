@@ -1,0 +1,174 @@
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -94,16 +94,6 @@
+             }
+         }
+ 
+-        void ChangeOutfit()
+-        {
+-            if (!IsSwordLook)
+-            {
+-                world.Close();
+-                game.CloseSite();
+-                SyncPanel();
+-            }
+-            SwitchWardrobeSleeve();
+-        }
+         void StreetMap()
+         {
+             Panel(136,12,1008,696);
+@@ -191,7 +181,7 @@
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+             Label(451,43,462,$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}");
+-            if (tab == 1 && Button(900,41,168,"切换外观")) { ChangeOutfit(); return; }
++            if (tab == 1 && Button(900,41,168,"试衣镜")) { OpenFittingRoom(); return; }
+             if (game.ActiveSite==null && (craft==null || craft.Request==null) && Button(1080,41,145,"游戏设置")) { OpenPreferences(); return; }
+             if (tab == 0)
+             {
+--- a/Assets/Campaign/Runtime/Features/wardrobe/SkinModPanel.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/SkinModPanel.cs
+@@ -27,7 +27,7 @@
+             ReleaseSkinMods();
+             try
+             {
+-                skinMods = new SkinModStore(validate:skinCloth.Validate);
++                skinMods = new SkinModStore(LocalClothesRoot,validate:skinCloth.Validate);
+                 var pack = skinMods.Selected(game.P.classId);
+                 if (pack != null) wornMod = draftMod = new SkinModView(skinCloth,pack);
+                 wardrobeNotice = skinMods.Issues.Count > 0 ? skinMods.Issues[0] : wardrobeNotice;
+@@ -86,7 +86,7 @@
+                 var choices = skinMods?.ForActor(game.P.classId);
+                 int count = choices?.Count ?? 0, current = 0;
+                 for (int i=0;i<count;++i) if (choices[i] == draftMod?.Pack) current = i+1;
+-                Label(438,68,440,"已穿戴："+(wornMod?.Pack.Name ?? "原装"),small,56);
++                Label(438,68,440,"已穿戴："+(wornMod?.Failed == true ? "原装（包失效）" : wornMod?.Pack.Name ?? "原装"),small,56);
+                 void Select(int step)
+                 {
+                     int next = (current+step+count+1) % (count+1);
+--- a/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
++++ b/Assets/Campaign/Runtime/Features/wardrobe/Wardrobe.cs
+@@ -42,17 +42,11 @@
+         void CloseWardrobe()
+         {
+             CancelMod();
+-            modPage = false;
++            modPage = tonePage = false;
+             if (mirror != null) wardrobeNotice = null;
+             wardrobeDraft = wardrobeWorn;
+             mirror = null;
+             previewReady = false;
+-        }
+-
+-        void SwitchWardrobeSleeve()
+-        {
+-            if (!IsSwordLook) { SetAtlas(AtlasPage.Wardrobe); return; }
+-            WearWardrobe(wardrobeWorn.WithSleeve(1 - wardrobeWorn.Sleeve));
+         }
+ 
+         void WearWardrobe(WardrobeLook candidate)
+@@ -114,7 +108,7 @@
+                     mirror.Mod = draftMod;
+                     mirror.Draw(new Rect(80,61,256,192), wardrobeDraft, MirrorWeapon());
+                     previewReady = draftMod?.Failed != true || !modPage;
+-                    if (draftMod?.Failed == true) wardrobeNotice = "皮肤 Mod 图像不可用，已显示原装。";
++                    if (draftMod?.Failed == true) wardrobeNotice = draftMod.Pack.Name + " 图像不可用，已显示原装。";
+                 }
+ #if UNITY_EDITOR || DEVELOPMENT_BUILD
+                 if (Button(260,9,136,mirror.Lab ? "返回试穿" : "动作检查")) mirror.ToggleLab();
+@@ -125,7 +119,7 @@
+                     if (Button(26,279,118,"向左转")) mirror.Rotate(-1);
+                     Label(181,284,80,WardrobeMirror.Views[mirror.View],body);
+                     if (Button(272,279,118,"向右转")) mirror.Rotate(1);
+-                    Label(26,359,360,WornLabel,small);
++                    DrawEquippedLook();
+                 }
+             }
+             catch (Exception)
+@@ -140,25 +134,31 @@
+         void DrawWardrobeOptions()
+         {
+             Panel(422,5,472,436);
+-            if (Button(438,11,214,"服装与肤色",!modPage) && modPage) SwitchModPage(false);
+-            if (Button(664,11,214,"皮肤 Mod",modPage) && !modPage) SwitchModPage(true);
++            DrawMirrorTabs();
+             if (modPage) { DrawSkinMods(); return; }
+-            if (IsSwordLook)
++            if (!tonePage)
+             {
+-                if (Button(438,68,214,"行旅束袖", wardrobeDraft.Sleeve == 0)) TryWardrobe(wardrobeDraft.WithSleeve(0));
+-                if (Button(664,68,214,"霜蓝阔袖", wardrobeDraft.Sleeve == 1)) TryWardrobe(wardrobeDraft.WithSleeve(1));
++                if (IsSwordLook)
++                {
++                    if (Button(438,68,214,"行旅束袖", wardrobeDraft.Sleeve == 0)) TryWardrobe(wardrobeDraft.WithSleeve(0));
++                    if (Button(664,68,214,"霜蓝阔袖", wardrobeDraft.Sleeve == 1)) TryWardrobe(wardrobeDraft.WithSleeve(1));
++                }
++                else Label(438,72,440,"星钥裙装   ·   手杖跟随装备",body);
++                Label(438,143,440,"从「皮肤 Mod」选择本机衣装，或切到「皮肤颜色」调整肤色。",small,90);
+             }
+-            else Label(438,72,440,"星钥裙装   ·   手杖跟随装备",body);
+-            Label(438,125,440,"皮肤颜色",body);
+-            for (int i = 0; i < WardrobeLook.Ids.Length; ++i)
++            else
+             {
+-                int x = 438 + i % 3 * 150, y = 172 + i / 3 * 58;
+-                if (Button(x,y,140,"   " + WardrobeLook.Names[i],wardrobeDraft.Tone == i))
+-                    TryWardrobe(wardrobeDraft.WithTone(i));
+-                var old = GUI.color;
+-                GUI.color = i == 0 && !IsSwordLook ? new Color32(255,226,184,255) : SkinSwatches[i];
+-                GUI.DrawTexture(new Rect(x+17,y+15,20,20),Texture2D.whiteTexture);
+-                GUI.color = old;
++                Label(438,80,440,"仅调整当前角色的肤色，衣装与武器不变。",small,64);
++                for (int i = 0; i < WardrobeLook.Ids.Length; ++i)
++                {
++                    int x = 438 + i % 3 * 150, y = 172 + i / 3 * 58;
++                    if (Button(x,y,140,"   " + WardrobeLook.Names[i],wardrobeDraft.Tone == i))
++                        TryWardrobe(wardrobeDraft.WithTone(i));
++                    var old = GUI.color;
++                    GUI.color = i == 0 && !IsSwordLook ? new Color32(255,226,184,255) : SkinSwatches[i];
++                    GUI.DrawTexture(new Rect(x+17,y+15,20,20),Texture2D.whiteTexture);
++                    GUI.color = old;
++                }
+             }
+             bool dirty = wardrobeWorn.Tone != wardrobeDraft.Tone || wardrobeWorn.Bits != wardrobeDraft.Bits;
+             Label(438,289,440,wardrobeNotice ?? (dirty ? "试穿中，离开衣橱将取消本次改动。" : "外观仅对当前角色生效，不改变装备属性。"),small,67);
+@@ -166,7 +166,7 @@
+             bool enabled = GUI.enabled;
+             try
+             {
+-                GUI.enabled = enabled && previewReady;
++                GUI.enabled = enabled && previewReady && !ModLocked;
+                 if (Button(664,366,214,"确认穿戴",true) && previewReady) WearWardrobe(wardrobeDraft);
+             }
+             finally { GUI.enabled = enabled; }
+--- a/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
++++ b/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
+@@ -43,6 +43,7 @@
+             if (disposed || !group) return false;
+             if (fallback) { fallback.enabled = false; fallback.sprite = null; }
+             if (!fallback || !book.Prepare(worn,clip,slot,face)) return Hide();
++            book.PrepareCloth(worn.Mod);
+             group.sortingLayerID = fallback.sortingLayerID;
+             group.sortingOrder = fallback.sortingOrder;
+             for (int i = 0; i < layers.Length; ++i)
+@@ -67,7 +68,7 @@
+                 layer.sprite = sprite;
+                 layer.enabled = true;
+                 layer.transform.localPosition = new Vector3((book.Flip ? -cell.dx : cell.dx) / 32f, cell.dy / 32f, 0);
+-                var tile = worn.Mod?.Get(book.Source,i,id);
++                var tile = book.ClothLayer(i);
+                 if (tile != null)
+                 {
+                     if (!cloth[i])
+--- a/Assets/Campaign/Runtime/Features/j51/WornActions.cs
++++ b/Assets/Campaign/Runtime/Features/j51/WornActions.cs
+@@ -80,7 +80,8 @@
+ 
+         internal void PaintPose(Rect rect, bool flip, SkinModView mod = null)
+         {
+-            foreach (int i in Behind ? Reverse : Normal) Source.Paint(rect,Id[i],flip,mod?.Get(Source,i,Id[i]));
++            PrepareCloth(mod);
++            foreach (int i in Behind ? Reverse : Normal) Source.Paint(rect,Id[i],flip,ClothLayer(i));
+         }
+     }
+ }

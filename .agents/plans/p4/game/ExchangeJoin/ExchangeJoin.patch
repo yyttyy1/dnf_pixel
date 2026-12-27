@@ -1,0 +1,93 @@
+--- a/Assets/Campaign/Runtime/Features/lobby/LobbySession.cs
++++ b/Assets/Campaign/Runtime/Features/lobby/LobbySession.cs
+@@ -7,7 +7,8 @@
+     // publishes seat changes and starts/ends a fight; clients submit requests.
+     internal sealed class LobbySession : IDisposable
+     {
+-        const string Prefix = "L|1|";
++        readonly Action<string> marketPacket;
++        string Prefix => marketPacket == null ? "L|1|" : "M|1|";
+         readonly LanPeer peer = new LanPeer();
+         readonly Action<bool> changeBattle;
+         readonly Action<string> battlePacket;
+@@ -29,8 +30,9 @@
+         internal string Message { get; private set; }
+         internal int Port => peer.Port;
+ 
+-        internal LobbySession(Action<bool> changeBattle, Action<string> battlePacket)
+-        {
++        internal LobbySession(Action<bool> changeBattle, Action<string> battlePacket, Action<string> marketPacket = null)
++        {
++            this.marketPacket = marketPacket;
+             this.changeBattle = changeBattle;
+             this.battlePacket = battlePacket;
+         }
+@@ -117,6 +119,8 @@
+             return false;
+         }
+ 
++        internal bool SendMarket(string text) => marketPacket != null && Active && Joined && Send(text);
++
+         internal void SendDuel(string text)
+         {
+             if (Fighting && !leavingBattle && text != null && text.StartsWith("D|", StringComparison.Ordinal)) Send(text);
+@@ -173,6 +177,7 @@
+ 
+         void Receive(string text)
+         {
++            if (marketPacket != null && Joined) { marketPacket(text); return; }
+             if (text.StartsWith("D|", StringComparison.Ordinal))
+             {
+                 // Ignore any final in-flight frames after a return to the hall.
+--- a/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
++++ b/Assets/Campaign/Runtime/Features/Market/M4Game.Trade.cs
+@@ -131,7 +131,10 @@
+             if (!TradeReady()) { Label(20, 180, 850, "请先回到镇上再准备交易。"); return; }
+             TradeText(14, 0, 270, 52, "面对面交易  ·  准备报价", Gold, 21);
+             if (tradeSeat == null)
+-                TradeText(297, 0, 582, 52, "单机 · 未连接对方。报价仅供预览，不扣款、不占用物品。", Ivory);
++            {
++                TradeText(293, 0, 432, 52, "单机报价仅供预览，不扣款、不占用物品。", Ivory);
++                if (TradeButton(734, 7, 158, 38, "联机寄售", true, true)) { SetAtlas(ExchangePage); return; }
++            }
+             else
+             {
+                 TradeText(292, 0, 592, 52, "交易对象  ·  " + tradeView.Peer, Ivory);
+--- a/Assets/Campaign/Runtime/Features/Market/TownHub.cs
++++ b/Assets/Campaign/Runtime/Features/Market/TownHub.cs
+@@ -71,6 +71,7 @@
+ 
+         HubTab HubFind(AtlasPage id)
+         {
++            if (id == ExchangePage) return exchangeTab ??= new HubTab(ExchangePage, "联机寄售", draw: DrawExchange, open: OpenExchange);
+             foreach (var tab in HubTabs) if (tab.Id == id) return tab;
+             return null;
+         }
+--- a/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownAtlas.cs
+@@ -69,6 +69,7 @@
+             if (next != TownStylePage && !HubAllowed(next)) return;
+             if (world.Party != null && next != AtlasPage.Closed || next == atlas || (next != AtlasPage.Closed && (!game.Walking || world.AtQuay || world.TravelOpen))) return;
+             if (atlas == AtlasPage.Lobby) { if (openingExpedition) StopExpedition(); CloseLobby(); }
++            if (atlas == ExchangePage) CloseExchange();
+             HubFind(atlas)?.Close?.Invoke();
+             CancelRosterForm();
+             clearAtlasFocus = true;
+@@ -85,6 +86,7 @@
+         {
+             if (atlas == AtlasPage.Closed) return OpenAtlasShortcut();
+             if (!game.Walking) { SetAtlas(AtlasPage.Closed); return false; }
++            if (atlas == ExchangePage) { ExchangeTick(!PreferencesFrame()); return true; }
+             if (PreferencesFrame()) return true;
+             if (atlas == TownStylePage) { TownStyleKeys(); return true; }
+             if (atlas == AtlasPage.EchoHunt) { EchoBoardKeys(); return true; }
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -152,6 +152,7 @@
+         void OnDestroy()
+         {
+             StopExpedition();
++            CloseExchange();
+             CloseLobby();
+             DisposeFinale();
+             sounds?.Dispose(); view?.Dispose(); canvas?.Dispose();

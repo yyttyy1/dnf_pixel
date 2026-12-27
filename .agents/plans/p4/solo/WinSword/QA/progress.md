@@ -2,6 +2,20 @@
 
 2026-12-27 上海，`D:/dnf`。只在 `.agents/tmp/p4-sword-qa/` 新建独立测试副本；不把驱动、测试档或临时产品名放入交付。`replay.py` 默认只编译，需指定同版工程、供读包目录和 `--play` 才运行 Player。未启动 Unity Editor。
 
+## 13:44 起 · 十页五景候选 `run-uzww46nv`
+
+同版 `--play journey --gui` 在 `.agents/tmp/p4-sword-qa/journey-69ivvbe8/`。137 项原包逐件相符，`raw.sha256` 哈希 `9bfc6268d587e42411b7918209ee40a01fa0b6ad3c03fbcd152c70d517e80615`；生产 `DnfPixel.Campaign.dll` 哈希 `38bf161c7aad7232514eb6f1d2b5554852b36396b1e4acc63cb6dd7403c15b0e`。`inputs.json` 记同版 Windows `.rsp`、249 源指纹、测试 DLL 和独立身份。仅副本替换测试 DLL 和等长 Unity 名称；有实际 D3D11、IMGUI 重绘，输入在适配器和表单中自动注入，不等于真人点击、原 DLL 操作或音频体验。
+
+```powershell
+python -B -X utf8 .agents/plans/p4/solo/WinSword/QA/replay.py .agents/tmp/p4-win-sword/run-uzww46nv/Project --package .agents/tmp/p4-win-sword/run-uzww46nv/Project/Builds/Campaign --play journey --gui
+```
+
+- `fresh.log`：新建剑士后按 P/I/T/B/V/O/L/J 依次打开并退回，街上触发任务引路，首战后打开结算。角色、道具、交易、商店、分解、拍卖、邮箱、任务、引路、战后全部有实际重绘。新档空邮箱、无钱的拍卖限制、使用中装备不可分解均有显示。单人报价页仅核显示；未实测成交、邮件领取、多人或真人。
+- `overview.jpg` 总览及 15 张 1280×720 原图在上述私区；`screens.sha256` 清单摘要 `2902ae72ae3002a9c0d188eefb0bfd4dcc25312c767666757c5086d801500f88`。五景按 1 春庭 → 2 雾港 → 3 雪松 → 4 夜市 → 0 原貌 → 4 夜市应用，每次 `town-style-v1.txt`、场景索引与预期相符。中心 960×540 地图画面对比原貌有显著变化。另预览原貌后 Esc 取消，仍为夜市，角色存档未改。`reopen.log` 重启恢复夜市，角色 Lv2、30 金币，6 文件不变。
+- `journey` 完整执行退出码 0，14 次 D3D11 进程、7 次保存退出、7 次独立读回（每次 6 文件字节相同）。同一新剑士四章 16 场胜利，结章 Lv10/20/35/50，金币 120/300/540/840。第二章提升井战败 1 次，R 重试 HP 回到 335 并打通。第三、四章沿用驱动 `Time.captureFramerate=30`，非真实性能计时。
+- `finale.log` 起拍、错拍、倒流、折线、返照、留痕各确认 `silencer` 贴图；第 2146 帧 bossHp=0，2149 帧 SouthGate 已存首胜。`profile-readfinal` 与 `profile-finale` 的角色 payload 只追加一次 `ending:ENDGAME_TRIAL`；`ended.log` 重启仍为已通关、50 级、16 场、840 金币。
+- 原包前后 137 项汇总指纹均 `3fdf76cc3c0429b6ccf62b69395ff01b6ded52e337b8b86975433a28db3272e0`。私区 `evidence.sha256` 合计 120 项（驱动输入、日志、截图和合成档快照），清单摘要 `f68f1bd67ef1521a6e5134cfed20c962baa9ae199ef8726dc7de2d7c36df6829`。测试材料不进成品。回退只需停用 QA 副本，原件无修改。
+
 ## 12:44 基础包结论
 
 `run-qzimnut0`（J34 + Entry，未含十页五镇）校验 `raw.sha256` 的 137 项，清单 SHA-256 `22db41a533d5c3adea45919d0ab67811cd15bbee0e1cae053cc8dc70f398df98`；原包复算 `b23658a5f5498bdc2a4d71828fc0adcbf93ef7722313f4cf1ca56b4901ab9134` 前后一致。

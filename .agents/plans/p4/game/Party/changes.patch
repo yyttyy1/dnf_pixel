@@ -1,0 +1,506 @@
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionForms.cs
+@@ -0,0 +1,95 @@
++using System;
++using DnfPixel.Adventure;
++using DnfPixel.Combat;
++using DnfPixel.Input;
++using DnfPixel.Progression;
++
++namespace DnfPixel.Expedition
++{
++    // A saved slot is not necessarily usable in this encounter. Keep all three indices,
++    // even the locked ones; a disabled key must never cast a different skill.
++    internal static class ExpeditionForms
++    {
++        internal const string Version = "1.3-party-1";
++        internal static bool Supports(string job, string id) => job == CharacterClassCatalog.Swordsman ? SwordForms.Includes(id) :
++            job == CharacterClassCatalog.Summoner && SummonPact.ChoiceSlot(id) >= 0;
++
++        internal static string Reason(Exception error)
++        {
++            if (!(error is ArgumentException)) return "构筑无法读取";
++            string why = error.Message;
++            if (why.StartsWith("Unknown skill:", StringComparison.Ordinal)) return "技能不存在或与职业不符";
++            if (why.StartsWith("Unlearned equipped skill:", StringComparison.Ordinal)) return "装配了尚未学会的技能";
++            if (why.StartsWith("Invalid skill binding:", StringComparison.Ordinal) ||
++                why.IndexOf("skill", StringComparison.OrdinalIgnoreCase) >= 0) return "技能重复或槽位不符";
++            return why;
++        }
++
++        internal static string[] Playable(string job, string[] slots)
++        {
++            if (slots == null || slots.Length != 3) throw new ArgumentException("远征技能栏需要三个槽位");
++            return Array.ConvertAll(slots, id => Supports(job, id) ? id : null);
++        }
++
++        // Both peers use the shared projection. No lookups against the guest's own
++        // profession table for a partner, and no new build when the connection returns.
++        internal sealed class Roster
++        {
++            readonly string[] jobs = new string[2];
++            readonly string[][] locked = new string[2][];
++
++            public string Admit(ExpeditionLink link, ProgressionCatalog shared, string rules, string admission,
++                int remoteSeat, string player, string wire)
++            {
++                if (remoteSeat != link.PeerSeat) return "远征席位不符";
++                using var gate = new RaidBuildLock(shared, rules, "roster");
++                if (!gate.TryEnterWire(remoteSeat, player, rules, wire, out var other, out string reason))
++                    return "房主构筑不可用：" + reason;
++                if (!gate.TryEnterWire(link.LocalSeat, link.PlayerId, rules, admission, out var mine, out reason))
++                    return "本席构筑不可用：" + reason;
++                jobs[remoteSeat] = other.ClassId;
++                jobs[link.LocalSeat] = mine.ClassId;
++                locked[remoteSeat] = other.Skills;
++                locked[link.LocalSeat] = mine.Skills;
++                return "";
++            }
++
++            public bool Matches(ExpeditionView view, int seat)
++            {
++                var mine = locked[seat];
++                if (mine == null || view?.Slots?.Length != mine.Length) return false;
++                for (int i = 0; i < mine.Length; i++) if (view.Slots[i] != mine[i]) return false;
++                if (view.Battle == null) return true;
++                if (view.Battle.Seats?.Length != jobs.Length) return false;
++                for (int i = 0; i < jobs.Length; i++)
++                {
++                    var member = view.Battle.Seats[i];
++                    if (member == null || member.Job != jobs[i] || !ExpeditionOrders.Matches(member, i, locked[i])) return false;
++                    if (member.FormId != null && (!Supports(member.Job, member.FormId) ||
++                        Array.IndexOf(locked[i], member.FormId) < 0)) return false;
++                }
++                return true;
++            }
++        }
++
++        internal static string Hints(ExpeditionView view, int seat, InputRouter keys, CombatConfig local)
++        {
++            var frame = view.Battle;
++            var member = frame?.Seats[seat];
++            string Hint(int i)
++            {
++                string id = view.Slots[i];
++                string label = keys.KeyLabel(Campaign.Slots[i]) + " ";
++                if (id == null) return label + "空";
++                var skill = local.Skill(id);
++                label += skill.name;
++                if (!Supports(skill.@class, id)) return label + "停用";
++                if (member == null || frame.Step != 5 || frame.LocalTick < frame.OpenTick) return label + "开核后";
++                if (member.Orders != null) return label + member.Orders.Hint(i, member);
++                float cd = id == SwordForms.Lift ? member.LiftCooldownMs : member.ArcCooldownMs;
++                return label + (cd > 0 ? Math.Ceiling(cd / 1000) + "秒" : member.Mp < skill.mp ? "缺蓝" : skill.mp + "蓝");
++            }
++            return Hint(0) + "  ·  " + Hint(1) + "  ·  " + Hint(2);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionForms.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 39cb11a955bc4d8fa7c5001df88ecc27
+--- a/Assets/Campaign/Runtime/Adventure/ExpeditionHall.cs
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionHall.cs
+@@ -40,7 +40,7 @@
+     // socket, including unread E2 bytes; reconnects keep using E2's session and build checks.
+     internal sealed class ExpeditionHall : IQuayRoom
+     {
+-        internal const string Version = "0.9-J30";
++        internal const string Version = ExpeditionForms.Version;
+         const string Hello = "DuskHall1";
+         readonly string root, bind;
+         readonly byte[] campaign;
+--- a/Assets/Campaign/Runtime/Adventure/ExpeditionSession.cs
++++ b/Assets/Campaign/Runtime/Adventure/ExpeditionSession.cs
+@@ -102,7 +102,9 @@
+                     builds[seat] = entry.Build;
+                     slots[seat] = entry.Skills;
+                 }
+-                var next = new EraserRaid(catalog.Config, seed, jobs, builds);
++                var next = new EraserRaid(catalog.Config, seed, jobs, builds, slots);
++                // The encounter owns the original frozen rows. Resolve input only from the usable subset.
++                for (int seat = 0; seat < 2; seat++) slots[seat] = ExpeditionForms.Playable(jobs[seat], slots[seat]);
+                 if (!host.SetRun(id)) return false;
+                 frozen = candidate;
+                 raid = next;
+--- a/Assets/Campaign/Runtime/Adventure/QuayPanel.cs
++++ b/Assets/Campaign/Runtime/Adventure/QuayPanel.cs
+@@ -28,7 +28,7 @@
+                 if (Button(40,328,380,"创建练习 · 双剑士")) LobbyConnect(true);
+                 if (Button(480,328,380,"加入练习 · 双剑士")) LobbyConnect(false);
+             }
+-            Label(40,386,826,expedition.Status ?? "远征：双方准备后，各自前往南街阵确认。练习不发奖励。",small,56);
++            Label(40,386,826,expedition.Status ?? "远征：双方准备后，各自前往南街阵确认。双剑练习停用装配技，无奖励。",small,56);
+         }
+ 
+         void ExpeditionPanel()
+@@ -48,7 +48,13 @@
+             {
+ #if UNITY_5_3_OR_NEWER
+                 var seat = expedition.Seat;
+-                if (seat?.HudView?.Battle != null) expeditionHud.Draw(seat.HudView.Battle,keys,font,seat.Link);
++                var view = seat?.HudView;
++                if (view?.Battle != null)
++                {
++                    var mapped = RaidHudUnity.ReadKeys(keys);
++                    mapped.SlotHint = ExpeditionForms.Hints(view, seat.Link.LocalSeat, keys, game.Service.Catalog.Config);
++                    expeditionHud.Draw(RaidHudAdapter.Project(view.Battle, seat.Link.LocalSeat, mapped, seat.Link), font);
++                }
+                 if (seat?.Link.Reconnecting == true || keys.Profile.GetKey(InputActionId.Pause) == InputKey.None)
+                     if (Button(1022,76,218,"远征菜单")) ExpeditionAction(InputActionId.Pause);
+ #endif
+@@ -78,6 +84,11 @@
+             if (s.Phase==QuayPhase.Lobby && expedition is ExpeditionHall hall && !s.Ready)
+             {
+                 Panel(18,85,660,60);
++                if (hall.Seat.View?.Slots != null)
++                {
++                    Panel(680,85,582,60);
++                    Label(690,94,562,ExpeditionForms.Hints(hall.Seat.View, s.Ticket.Seat, keys, game.Service.Catalog.Config),small);
++                }
+                 Label(35,94,626,hall.RoomName+"   /   "+(hall.Seat.Link.Host?"队友":"房主")+" · "+hall.PartnerName,small);
+             }
+             if (s.Phase==QuayPhase.Lobby && !s.Ready)
+--- a/Assets/Campaign/Runtime/Adventure/RaidBuildLock.cs
++++ b/Assets/Campaign/Runtime/Adventure/RaidBuildLock.cs
+@@ -102,7 +102,7 @@
+             out RaidBuildSeat entry, out string reason)
+         {
+             try { return TryEnterWire(seat, playerId, rulesVersion, Pack(profile), out entry, out reason); }
+-            catch (Exception e) when (Invalid(e)) { entry = null; reason = e.Message; return false; }
++            catch (Exception e) when (Invalid(e)) { entry = null; reason = ExpeditionForms.Reason(e); return false; }
+         }
+ 
+         public bool TryEnterWire(int seat, string playerId, string rulesVersion, string wire,
+@@ -124,7 +124,7 @@
+                 { reason = "席位或构筑已锁定"; return false; }
+                 try { entry = Project(playerId, digest, RaidBuildWire.Read(wire)); }
+                 catch (Exception e) when (Invalid(e))
+-                { reason = e is ArgumentException ? e.Message : "构筑无法读取"; return false; }
++                { reason = ExpeditionForms.Reason(e); return false; }
+                 wires[seat] = wire;
+                 seats[seat] = entry;
+                 reason = "";
+--- a/Assets/Campaign/Runtime/Eraser/EraserRaid.cs
++++ b/Assets/Campaign/Runtime/Eraser/EraserRaid.cs
+@@ -72,7 +72,7 @@
+         void Start()
+         {
+             events.Clear();
+-            for (int i = 0; i < team.Length; i++) team[i] = new RaidFighter(config, rules, jobs[i], builds[i], lockedSlots[i]);
++            for (int i = 0; i < team.Length; i++) team[i] = new RaidFighter(config, rules, jobs[i], builds[i], lockedSlots[i], Pair ? i : -1);
+             failure = null;
+             state = TrialState.Fighting;
+             hp = Pool;
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/ExpeditionOrders.cs
+@@ -0,0 +1,133 @@
++using System;
++using DnfPixel.Combat;
++using DnfPixel.SummonTactics;
++
++namespace DnfPixel.Expedition
++{
++    // A read-only projection from the host's live pact, never an input to combat. Identity is
++    // (Quay.RunId, Owner, Pact, Command, Pet). Two casters can both own pet 1 and command 2.
++    [Serializable]
++    public sealed class ExpeditionOrders
++    {
++        public int Owner;
++        public long Pact;
++        public string[] Slots;
++        public int[] Cooldowns;
++        public int Feather, Recall, Shelter;
++        public Flight Arc, Wall;
++        public Leg Out, Back, Step;
++
++        // Sparse snapshots may skip an entire return. These are observations of the latest
++        // cast only. RaidSeat.CoreDamage, never the count of observations, is the credit.
++        [Serializable]
++        public struct Leg
++        {
++            public long Command, Pet, Strike;
++            public int Tick;
++        }
++
++        internal sealed class Ledger
++        {
++            long pact;
++            Leg outward, back, step;
++
++            public void Observe(OrderEvent e)
++            {
++                if (pact != e.RunId) { pact = e.RunId; outward = back = step = default; }
++                var leg = new Leg { Command = e.CommandSequence, Pet = e.PetInstanceId,
++                    Strike = e.AttackSequence, Tick = e.Tick };
++                switch (e.Phase)
++                {
++                    case "cast":
++                        if (e.SkillId == OrderState.Arc) outward = back = default;
++                        else step = default;
++                        break;
++                    case "out": outward = leg; break;
++                    case "back": back = leg; break;
++                    case "step": step = leg; break;
++                }
++            }
++
++            public ExpeditionOrders Read(int owner, BattleSimulation caster)
++            {
++                var result = Capture(owner, caster);
++                if (result == null || result.Pact != pact) return result;
++                result.Out = outward; result.Back = back; result.Step = step;
++                return result;
++            }
++        }
++
++        [Serializable]
++        public sealed class Flight
++        {
++            public long Command, Pet;
++            public int Windup, Remaining, Facing;
++            public float FromX, FromY, ToX, ToY;
++
++            internal static Flight Read(OrderLeg leg, int delay, int remaining) => leg.SkillId == null ? null :
++                new Flight { Command = leg.CommandSequence, Pet = leg.PetInstanceId, Windup = delay,
++                    Remaining = remaining, Facing = leg.Facing, FromX = leg.FromX, FromY = leg.FromY,
++                    ToX = leg.ToX, ToY = leg.ToY };
++        }
++
++        static ExpeditionOrders Capture(int owner, BattleSimulation caster)
++        {
++            if (owner < 0 || caster == null) return null;
++            var pact = caster.Summon;
++            var state = pact.orders;
++            var view = new ExpeditionOrders {
++                Owner = owner, Pact = pact.RunId, Slots = new string[3], Cooldowns = new int[3],
++                Feather = pact.Feather, Recall = pact.Recall, Shelter = pact.Shelter,
++                Arc = Flight.Read(state.Active(OrderState.Arc), state.ArcWindup, state.ReturnTicks),
++                Wall = Flight.Read(state.Active(OrderState.Wall), state.WallWindup, state.WallTicks)
++            };
++            for (int i = 0; i < view.Slots.Length; i++)
++            {
++                view.Slots[i] = caster.SummonSlot(i);
++                int choice = SummonPact.ChoiceSlot(view.Slots[i]);
++                if (choice >= 0) view.Cooldowns[i] = pact.ChoiceTimers[choice];
++            }
++            return view;
++        }
++
++        internal string Hint(int i, RaidSeat seat)
++        {
++            var id = Slots[i];
++            if (id == OrderState.Arc && Arc != null)
++                return Arc.Windup > 0 ? "出发" : $"收回{Arc.Remaining / 120f:0.0}秒";
++            if (id == OrderState.Wall && Wall != null)
++                return Wall.Windup > 0 ? "筑垒" : "垒不挡机关";
++            if (Cooldowns[i] > 0) return Math.Ceiling(Cooldowns[i] / 120d) + "秒";
++            int choice = SummonPact.ChoiceSlot(id);
++            int pet = SummonPact.ChoicePet(choice);
++            if (pet == 0 && seat.FoxLife == 0) return "需火狐";
++            if (pet == 1 && seat.OwlLife == 0) return "需铃鸮";
++            if (pet == 2 && seat.StoneLife == 0) return "需矿甲犰";
++            if (pet < 0 && seat.FoxLife + seat.OwlLife + seat.StoneLife == 0) return "需伙伴";
++            int cost = SummonPact.ChoiceCost(choice);
++            return seat.Mp < cost ? "缺蓝" : cost + "蓝";
++        }
++
++        internal static bool Matches(RaidSeat seat, int owner, string[] locked)
++        {
++            if (seat == null) return false;
++            var view = seat.Orders;
++            if (seat.Job != Progression.CharacterClassCatalog.Summoner) return view == null;
++            if (seat.FormId != null) return false;
++            if (view == null || view.Owner != owner || view.Pact <= 0 || view.Slots?.Length != 3 ||
++                view.Cooldowns?.Length != 3 || locked?.Length != 3) return false;
++            for (int i = 0; i < 3; ++i)
++            {
++                string id = view.Slots[i];
++                if (id != locked[i] || view.Cooldowns[i] < 0 || (id == null ? view.Cooldowns[i] != 0 :
++                    SummonPact.ChoiceSlot(id) < 0 || Array.IndexOf(view.Slots, id) != i)) return false;
++            }
++            bool Valid(Flight f, string id, int life, int delay, int duration) => f == null ||
++                (life > 0 && Array.IndexOf(locked, id) >= 0 && f.Command > 0 && f.Pet > 0 &&
++                (f.Facing == 1 || f.Facing == -1) && (f.Windup > 0 && f.Windup <= delay && f.Remaining == 0 ||
++                 f.Windup == 0 && f.Remaining > 0 && f.Remaining <= duration));
++            return Valid(view.Arc, OrderState.Arc, seat.FoxLife, OrderState.ArcDelay, OrderState.ReturnWindow) &&
++                Valid(view.Wall, OrderState.Wall, seat.StoneLife, OrderState.WallDelay, OrderState.WallDuration);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Eraser/ExpeditionOrders.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 8f2f19b7766843418494add1383706ee
+--- a/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
++++ b/Assets/Campaign/Runtime/Eraser/RaidFighter.cs
+@@ -7,11 +7,13 @@
+ 
+ namespace DnfPixel.Expedition
+ {
+-    // One actual M4 player per seat. Only the two locked sword forms can use optional slots, during open Core.
++    // One actual M4 player per seat. Optional slots are limited to the open Core; summoner orders are for pairs only.
+     internal sealed class RaidFighter
+     {
+         readonly TrialPlayer sword;
+         readonly BattleSimulation caster;
++        readonly int orderOwner;
++        readonly ExpeditionOrders.Ledger orders;
+         internal TrialPlayer Sword => sword;
+         internal BattleSimulation Caster => caster;
+         internal string PulseSignal { get; private set; }
+@@ -38,14 +40,20 @@
+         int liftContacts, arcContacts;
+         internal bool Marked;
+ 
+-        internal RaidFighter(CombatConfig config, TrialRules rules, string job, CombatBuild build, string[] slots = null)
++        internal RaidFighter(CombatConfig config, TrialRules rules, string job, CombatBuild build, string[] slots = null, int owner = -1)
+         {
+             this.rules = rules;
+             this.job = job;
+             if (job == CharacterClassCatalog.Summoner)
+             {
+                 var data = SummonGrowth.Project(config, job);
+-                caster = new BattleSimulation(data, false, build);
++                orderOwner = owner;
++                caster = new BattleSimulation(data, false, build, owner >= 0 ? slots : null);
++                if (owner >= 0)
++                {
++                    orders = new ExpeditionOrders.Ledger();
++                    caster.OrderSignal += orders.Observe;
++                }
+                 SummonGear.Attach(caster);
+                 caster.StartTrialCaster(rules);
+                 cost = caster.TrialInterceptCost;
+@@ -143,6 +151,7 @@
+             var pact = caster?.Summon;
+             return new RaidSeat {
+                 Job = job, X = X, Y = Y, Hp = Hp, Mp = sword?.Mp ?? caster.Mp,
++                Orders = orders?.Read(orderOwner, caster),
+                 FormId = sword?.FormId, LiftContacts = liftContacts, ArcContacts = arcContacts,
+                 FormSegment = sword?.FormId == null ? null : sword.VisualSegment,
+                 FormProgress = sword?.FormId == null ? 0 : sword.VisualProgress,
+--- a/Assets/Campaign/Runtime/Eraser/RaidFrame.cs
++++ b/Assets/Campaign/Runtime/Eraser/RaidFrame.cs
+@@ -48,6 +48,7 @@
+     {
+         public string Job, Feedback;             // swordsman / summoner; transient cue, null if none
+         public float X, Y, Hp, Mp, MaxHp, MaxMp, InterruptCost;
++        public ExpeditionOrders Orders;
+         public string FormId, FormSegment;
+         public float FormProgress, LiftCooldownMs, ArcCooldownMs;
+         public int LiftContacts, ArcContacts;
+--- a/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudCues.cs
+@@ -99,6 +99,12 @@
+                 int statusY = Tall ? 158 : 169;
+                 Block(12,statusY,Tall ? 760 : 385,Tall ? 48 : 36,Ink);
+                 Label(17,statusY,Tall ? 750 : 375,Tall ? 48 : 36,status,HostPlaying ? Red : Cyan,Tall ? 28 : 19);
++                if (!string.IsNullOrEmpty(key.SlotHint))
++                {
++                    int row = Tall ? 208 : statusY;
++                    Block(Tall ? 12 : 403,row,Tall ? 1169 : 518,Tall ? 45 : 36,Ink);
++                    Label(Tall ? 17 : 408,row,Tall ? 1159 : 508,Tall ? 45 : 36,key.SlotHint,White,Tall ? 27 : 18);
++                }
+                 string feedback = Fold && f.ExtraTicks>0 ? "救援宽限 +"+Time(f.ExtraTicks) : me.Feedback;
+                 if (!string.IsNullOrEmpty(feedback))
+                 {
+--- a/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs
++++ b/Assets/Campaign/Runtime/Eraser/RaidHudFrame.cs
+@@ -8,6 +8,7 @@
+ 
+     public sealed class RaidHudKeys
+     {
++        public string SlotHint;
+         public string Attack = "X", Chase = "A", Break = "S", Guard = "D", Interact = "Z", Retry = "R", Jump = "C";
+         public string Up = "↑", Down = "↓", Left = "←", Right = "→";
+     }
+--- a/Assets/Campaign/Runtime/Features/j28/ExpeditionSeat.cs
++++ b/Assets/Campaign/Runtime/Features/j28/ExpeditionSeat.cs
+@@ -21,6 +21,8 @@
+         readonly ProgressionCatalog shared;
+         readonly string room, rules, build;
+         readonly GuestBuildGate guestGuard;
++        readonly ExpeditionForms.Roster roster;
++        readonly string[] playable;
+         bool released, routed;
+         ExpeditionView remote;
+ 
+@@ -57,6 +59,7 @@
+             using var writer = new BinaryWriter(fields, Encoding.UTF8, true);
+             writer.Write(sha.ComputeHash(campaign));
+             writer.Write(Tables);
++            writer.Write(ExpeditionForms.Version);
+             writer.Write(room);
+             writer.Write(first.Key);
+             writer.Write(second.Key);
+@@ -76,6 +79,7 @@
+             bool localFirst = host == (hostSeat == 0);
+             rules = Rules(campaignBytes, room, localFirst ? owner : partner, localFirst ? partner : owner);
+             build = RaidBuildLock.Pack(service.Profile);
++            playable = ExpeditionForms.Playable(service.Profile.classId, service.Profile.skillLoadout.Snapshot(service.CreateBuild()));
+             Link = new ExpeditionLink(host, gameVersion, rules, owner.PlayerId, build,
+                 ExpeditionIntent.Mask, ExpeditionIntent.Taps, hostSeat);
+             Controls = new ExpeditionControls(Link, router, service.Profile.classId == CharacterClassCatalog.Summoner,
+@@ -83,6 +87,9 @@
+             if (host) Authority = new ExpeditionSession(Link, room, rules, seed, commonConfig, service, owner, partner, journal);
+             else
+             {
++                roster = new ExpeditionForms.Roster();
++                Link.ValidateBuild = (seat, player, wire) => player != partner.PlayerId ? "房主席位与名册不符" :
++                    roster.Admit(Link, shared, rules, build, seat, player, wire);
+                 guestGuard = new GuestBuildGate(Link, rules, shared, build);
+                 Link.SnapshotReceived = _ => Receive(partner);
+             }
+@@ -101,7 +108,7 @@
+                 Link.Leave();
+                 return;
+             }
+-            if (!guestGuard.Sync(view, local))
++            if (!roster.Matches(view, Link.LocalSeat) || !guestGuard.Sync(view, local))
+             {
+                 failure = "入场构筑已改变，请返回大厅重新准备。";
+                 Link.Leave();
+@@ -141,7 +148,7 @@
+             var view = View;
+             bool fighting = view != null && view.Quay.Phase == QuayPhase.Battle &&
+                 view.Quay.Arrived && view.Battle?.State == TrialState.Fighting;
+-            Controls.Frame(seconds, focused, settings, fighting, view?.Slots);
++            Controls.Frame(seconds, focused, settings, fighting, playable);
+             if (Link.Closed) Dispose();
+         }
+ 
+--- a/Assets/Campaign/Runtime/Features/j28/ExpeditionWire.cs
++++ b/Assets/Campaign/Runtime/Features/j28/ExpeditionWire.cs
+@@ -181,6 +181,11 @@
+                 (current != RunId && (!established || !Label(current) || runs.Contains(current))) ||
+                 (established && (id != PeerId || loadout != PeerBuild || room != RoomId || session != a[7])))
+             { Reject("房主版本、房间或构筑不匹配，请返回大厅。"); return; }
++            if (!established && ValidateBuild != null)
++            {
++                string reason = ValidateBuild(PeerSeat, id, loadout);
++                if (!string.IsNullOrEmpty(reason)) { Reject(reason); return; }
++            }
+             PeerId = id;
+             PeerBuild = loadout;
+             RoomId = room;
+--- a/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
++++ b/Assets/Campaign/Runtime/SoloTrial/TrialCaster.cs
+@@ -53,8 +53,13 @@
+             // damage forward. It must survive a same-tick rally plus the owner's intercept.
+             target.Health = phase == Mechanic.Core ? hp : float.MaxValue;
+             TrialAction = CombatAction.None;
++            // Forward only an edge in its original frozen slot, during an open Core.
++            // A solo caster has no such slots. Never buffer a request from an earlier phase.
++            string Edge(int i, string id) => phase == Mechanic.Core && open && id == SummonSlot(i) ? id : null;
+             Tick(new CombatCommand(input.Horizontal, input.Depth, input.BasicAttack, input.Chase,
+-                input.Break, input.Guard, input.Jump, updraft: input.Updraft, traverse: input.Traverse,
++                input.Break, input.Guard, input.Jump,
++                Edge(0, input.EquippedSkillId), Edge(1, input.SecondSkillId), Edge(2, input.ThirdSkillId),
++                updraft: input.Updraft, traverse: input.Traverse,
+                 traverseX: input.TraverseX, traverseY: input.TraverseY, ward: input.Ward, held: input.Held));
+ 
+             float hit = 0;

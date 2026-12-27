@@ -1,5 +1,11 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-27 19:02 上海 · `a7d67c2e0c` 恢复**：503 后原七人按原范围续接。[旧合成档](solo/WinSword/QA/Summit/progress.md) v6 迁入→终局首胜→v7 重开已过；[V14](game/V14/progress.md)、[HubJoin](game/HubJoin/progress.md)、[SkinJoin](game/SkinJoin/progress.md)、[Party](game/Party/progress.md) 已交，龙核 54 项证据无差异。以上五人已结束，勿重派。
+
+- `game_merge14` 负责 `game/Merge14` 与 `p4-game-merge14`；先在 V14 合 HubJoin，首层 `1c7e36b9…` 1,905 件，继续离线复验后接 Exchange 与 ExchangeJoin。`game_v15` 只在 V14 上合双影馆，独占 `game/V15` 与 `p4-game-v15`。`game_townmod` 独占 `game/TownMod`、`p4-game-townmod`，用 V14、SkinJoin 及 P91 接三类本机外观共存、镇景包和回退。均隔离、禁改上游和单机包、严禁触碰玩家档。先核各自实际交付，再由唯一合流人按共同祖先接外观、组队同步与演武。保留测试和正式发布的区分；真人、独立双机及 J35 未验。
+
+**2026-12-27 14:00 上海 · `a7d67c2e0c` 续核**：正式候选 [QA](solo/WinSword/QA/progress.md) 隔离 D3D11 自动输入十页五景、四章 16 胜 Lv50、终局六段、7 次保存读回通过，原包 137/137 未变。`qa_close` 已结束，仅 `qa_summit` 补旧档迁移到 `QA/Summit`。归档 `cc5f7a2` 已推送，补齐 [V11–13 还原](game/Restore/progress.md) 及 [72 路](game/V11Routes/progress.md)。[双人寄售入口](game/ExchangeJoin/progress.md) 已交 78 项同机回环，须移植到后续双职整合本。`game_mod` 已停，只有 `skinjoin_close` 续 SkinJoin。`game_party` 在 V13 副本独占 `game/Party` 接 P79+P81 组队换招，和寄售的大厅改动在合流时核对。`game_v14` 已交可读 `b13a654c…` 1,836 件，继续封存；`game_v15` 独占 `game/V15` 和 `p4-game-v15` 复用 P85–90 等接双影馆。`game_hub` 仍独占 HubJoin。优先接双职界面与灯会，后叠外观、联机；保留各自版本档案和回退，不合并单机专用入口。下一轮核实新成果及真实会话状态，勿重复派工。
+
 **2026-12-27 13:45 上海 · `a7d67c2e0c`**：`accept_1227_130x` 独立只读验收。五景版 `run-uzww46nv` 原版 D3D11 到南门，原始 137 件与发布目录、ZIP 的 Player 一致，三个打包检查均 140/140。ZIP `90b9647f…8136716e`。仅 `qa_close` 在独立副本 `journey-69ivvbe8` 复验本版十页、换景、保存退出、16 战 Lv50 和结局重开。旧版结果不转记本版，真人、实体双机和 J35 未签。每 20 分钟先确认待回执，再新开独立只读验收，龙核真实空位后补派并回执。
 
 开发父本 [V11](game/V11/progress.md) → [V12](game/V12/progress.md) → [V13](game/V13/progress.md) 已交离线版。`game_v11` 仅取既有 72 路输出补 `game/V11Routes`；`game_v14` 从 V13 `c937cfff…` 接百工灯会到 `game/V14`，签出才接 V15；`game_hub` 从 V13 移植双职十页五景至 `game/HubJoin`，保留双职和多人入口；`game_mod` 从 V13 适配 [角色外观](game/Skin/progress.md) 后接 M-NPC 至 `game/SkinJoin`，M-TOWN 等 V14 和 M-NPC；`game_exchange` 从 Hub 和 [寄售](game/Exchange/progress.md) 接多人入口、客端及重连至 `game/ExchangeJoin`。均在独立的 `.agents/tmp/p4-game-*/` 写入，分别交可复用增量、测试证据与回退。各线不得覆盖上游、根、单机包、真实档，禁止转派、提交、巡检和回执。后续由龙核对双改点再派唯一合流人。

@@ -1,0 +1,4041 @@
+{
+  "animations": [
+    {
+      "id": "idle",
+      "frames": [
+        "swordsman_idle_0",
+        "swordsman_idle_1",
+        "swordsman_idle_2",
+        "swordsman_idle_3"
+      ],
+      "frameMs": 200,
+      "loop": true
+    },
+    {
+      "id": "walk",
+      "frames": [
+        "swordsman_walk_0",
+        "swordsman_walk_1",
+        "swordsman_walk_2",
+        "swordsman_walk_3"
+      ],
+      "frameMs": 110,
+      "loop": true
+    },
+    {
+      "id": "atk_windup",
+      "frames": [
+        "swordsman_atk_windup"
+      ],
+      "frameMs": 200,
+      "loop": false
+    },
+    {
+      "id": "atk_strike",
+      "frames": [
+        "swordsman_atk_strike"
+      ],
+      "frameMs": 140,
+      "loop": false
+    },
+    {
+      "id": "atk_recovery",
+      "frames": [
+        "swordsman_atk_recovery"
+      ],
+      "frameMs": 180,
+      "loop": false
+    },
+    {
+      "id": "chase_dash",
+      "frames": [
+        "swordsman_chase_dash"
+      ],
+      "frameMs": 90,
+      "loop": false
+    },
+    {
+      "id": "chase_strike",
+      "frames": [
+        "swordsman_chase_strike"
+      ],
+      "frameMs": 110,
+      "loop": false
+    },
+    {
+      "id": "chase_recovery",
+      "frames": [
+        "swordsman_chase_recovery"
+      ],
+      "frameMs": 180,
+      "loop": false
+    },
+    {
+      "id": "break_windup",
+      "frames": [
+        "swordsman_break_windup"
+      ],
+      "frameMs": 280,
+      "loop": false
+    },
+    {
+      "id": "break_strike",
+      "frames": [
+        "swordsman_break_strike"
+      ],
+      "frameMs": 140,
+      "loop": false
+    },
+    {
+      "id": "break_recovery",
+      "frames": [
+        "swordsman_break_recovery"
+      ],
+      "frameMs": 180,
+      "loop": false
+    },
+    {
+      "id": "guard_perfect",
+      "frames": [
+        "swordsman_guard_perfect"
+      ],
+      "frameMs": 150,
+      "loop": false
+    },
+    {
+      "id": "guard_hold",
+      "frames": [
+        "swordsman_guard_hold"
+      ],
+      "frameMs": 160,
+      "loop": false
+    },
+    {
+      "id": "guard_recovery",
+      "frames": [
+        "swordsman_guard_recovery"
+      ],
+      "frameMs": 100,
+      "loop": false
+    },
+    {
+      "id": "whirlwind_windup",
+      "frames": [
+        "swordsman_whirlwind_windup"
+      ],
+      "frameMs": 150,
+      "loop": false
+    },
+    {
+      "id": "whirlwind_sweep",
+      "frames": [
+        "swordsman_whirlwind_sweep"
+      ],
+      "frameMs": 300,
+      "loop": false
+    },
+    {
+      "id": "whirlwind_recovery",
+      "frames": [
+        "swordsman_whirlwind_recovery"
+      ],
+      "frameMs": 170,
+      "loop": false
+    },
+    {
+      "id": "parry_draw",
+      "frames": [
+        "swordsman_parry_draw"
+      ],
+      "frameMs": 70,
+      "loop": false
+    },
+    {
+      "id": "parry_riposte",
+      "frames": [
+        "swordsman_parry_riposte"
+      ],
+      "frameMs": 100,
+      "loop": false
+    },
+    {
+      "id": "parry_recovery",
+      "frames": [
+        "swordsman_parry_recovery"
+      ],
+      "frameMs": 130,
+      "loop": false
+    },
+    {
+      "id": "skyfall_windup",
+      "frames": [
+        "swordsman_skyfall_windup"
+      ],
+      "frameMs": 360,
+      "loop": false
+    },
+    {
+      "id": "skyfall_strike",
+      "frames": [
+        "swordsman_skyfall_strike"
+      ],
+      "frameMs": 160,
+      "loop": false
+    },
+    {
+      "id": "skyfall_recovery",
+      "frames": [
+        "swordsman_skyfall_recovery"
+      ],
+      "frameMs": 240,
+      "loop": false
+    },
+    {
+      "id": "edge_storm_windup",
+      "frames": [
+        "swordsman_edge_storm_windup"
+      ],
+      "frameMs": 220,
+      "loop": false
+    },
+    {
+      "id": "edge_storm_wave",
+      "frames": [
+        "swordsman_edge_storm_wave"
+      ],
+      "frameMs": 400,
+      "loop": false
+    },
+    {
+      "id": "edge_storm_recovery",
+      "frames": [
+        "swordsman_edge_storm_recovery"
+      ],
+      "frameMs": 240,
+      "loop": false
+    },
+    {
+      "id": "star_lift_windup",
+      "frames": [
+        "swordsman_star_lift_windup"
+      ],
+      "frameMs": 100,
+      "loop": false
+    },
+    {
+      "id": "star_lift_strike",
+      "frames": [
+        "swordsman_star_lift_strike"
+      ],
+      "frameMs": 120,
+      "loop": false
+    },
+    {
+      "id": "star_lift_recovery",
+      "frames": [
+        "swordsman_star_lift_recovery"
+      ],
+      "frameMs": 180,
+      "loop": false
+    },
+    {
+      "id": "far_arc_windup",
+      "frames": [
+        "swordsman_far_arc_windup"
+      ],
+      "frameMs": 185,
+      "loop": false
+    },
+    {
+      "id": "far_arc_strike",
+      "frames": [
+        "swordsman_far_arc_strike"
+      ],
+      "frameMs": 120,
+      "loop": false
+    },
+    {
+      "id": "far_arc_recovery",
+      "frames": [
+        "swordsman_far_arc_recovery"
+      ],
+      "frameMs": 180,
+      "loop": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "swordsman_basic_attack",
+      "name": "普通攻击",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 0,
+      "cooldown": 0.35,
+      "charges": 1,
+      "target": "direction",
+      "facing": "cursor",
+      "moveAllowed": false,
+      "interruptible": false,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "atk_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "atk_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.35,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                72,
+                52
+              ],
+              "offset": [
+                40,
+                -30
+              ],
+              "damage": 12,
+              "hitstopMs": 70
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "atk_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0.12
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_chase",
+      "name": "追斩",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 20,
+      "cooldown": 4,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "dash",
+          "anim": "chase_dash",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "chase_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.35,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                80,
+                52
+              ],
+              "offset": [
+                44,
+                -29
+              ],
+              "damage": 18,
+              "hitstopMs": 55
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "chase_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_break",
+      "name": "破势",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 25,
+      "cooldown": 8,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "break_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "break_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.45,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                84,
+                58
+              ],
+              "offset": [
+                42,
+                -30
+              ],
+              "damage": 20,
+              "hitstopMs": 90
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "break_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_guard",
+      "name": "回风守",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 0,
+      "cooldown": 5,
+      "charges": 1,
+      "target": "self",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "perfect",
+          "anim": "guard_perfect",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "guard",
+          "anim": "guard_hold",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "guard_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_whirlwind",
+      "name": "旋风",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 32,
+      "cooldown": 6,
+      "charges": 1,
+      "target": "self",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "whirlwind_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "sweep",
+          "anim": "whirlwind_sweep",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.2,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                152,
+                52
+              ],
+              "offset": [
+                0,
+                -30
+              ],
+              "damage": 10,
+              "hitstopMs": 30
+            },
+            {
+              "at": 0.8,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                152,
+                52
+              ],
+              "offset": [
+                0,
+                -30
+              ],
+              "damage": 12,
+              "hitstopMs": 40
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "whirlwind_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_parry",
+      "name": "招架",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 12,
+      "cooldown": 5,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "draw",
+          "anim": "parry_draw",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "riposte",
+          "anim": "parry_riposte",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.3,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                84,
+                52
+              ],
+              "offset": [
+                38,
+                -29
+              ],
+              "damage": 16,
+              "hitstopMs": 45
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "parry_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_skyfall",
+      "name": "天落",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 46,
+      "cooldown": 10,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "skyfall_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "skyfall_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.5,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                92,
+                58
+              ],
+              "offset": [
+                116,
+                -30
+              ],
+              "damage": 34,
+              "hitstopMs": 85
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "skyfall_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_edge_storm",
+      "name": "刃风",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 60,
+      "cooldown": 14,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "edge_storm_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "wave",
+          "anim": "edge_storm_wave",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0.1,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                128,
+                52
+              ],
+              "offset": [
+                64,
+                -30
+              ],
+              "damage": 11,
+              "hitstopMs": 25
+            },
+            {
+              "at": 0.5,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                128,
+                52
+              ],
+              "offset": [
+                112,
+                -30
+              ],
+              "damage": 13,
+              "hitstopMs": 25
+            },
+            {
+              "at": 0.9,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                128,
+                52
+              ],
+              "offset": [
+                160,
+                -30
+              ],
+              "damage": 16,
+              "hitstopMs": 45
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "edge_storm_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_star_lift",
+      "name": "挑星",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 18,
+      "cooldown": 3,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "star_lift_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "star_lift_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                113,
+                64
+              ],
+              "offset": [
+                56.5,
+                -30
+              ],
+              "damage": 12,
+              "hitstopMs": 25
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "star_lift_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    },
+    {
+      "id": "swordsman_far_arc",
+      "name": "远岫",
+      "class": "swordsman",
+      "kind": "active",
+      "mp": 30,
+      "cooldown": 5.5,
+      "charges": 1,
+      "target": "direction",
+      "facing": "input",
+      "moveAllowed": false,
+      "interruptible": true,
+      "guard": false,
+      "segments": [
+        {
+          "id": "windup",
+          "anim": "far_arc_windup",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "strike",
+          "anim": "far_arc_strike",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [
+            {
+              "at": 0,
+              "type": "hitbox",
+              "active": true,
+              "shape": "rect",
+              "size": [
+                185,
+                64
+              ],
+              "offset": [
+                92.5,
+                -30
+              ],
+              "damage": 20,
+              "hitstopMs": 25
+            }
+          ],
+          "chain": "next",
+          "cancelWindow": 0
+        },
+        {
+          "id": "recovery",
+          "anim": "far_arc_recovery",
+          "durationScale": 1,
+          "carrier": "actor",
+          "events": [],
+          "chain": "end",
+          "cancelWindow": 0
+        }
+      ],
+      "overrideSlots": [
+        "segments[].durationScale",
+        "segments[].carrier",
+        "segments[].events[].active"
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "watcher_guard",
+      "name": "巡山偶",
+      "kind": "watcher",
+      "maxHp": 70,
+      "moveSpeed": 92,
+      "depthWeight": 0.28,
+      "radius": 24,
+      "depthRadius": 20,
+      "phaseThreshold": 0,
+      "attacks": [
+        "watcher_charge"
+      ]
+    },
+    {
+      "id": "stone_thrower",
+      "name": "抛石偶",
+      "kind": "thrower",
+      "maxHp": 55,
+      "moveSpeed": 78,
+      "depthWeight": 0.25,
+      "radius": 22,
+      "depthRadius": 18,
+      "phaseThreshold": 0,
+      "attacks": [
+        "thrower_stone"
+      ]
+    },
+    {
+      "id": "gatekeeper",
+      "name": "双阶段守门人",
+      "kind": "boss",
+      "maxHp": 240,
+      "moveSpeed": 96,
+      "depthWeight": 0.32,
+      "radius": 38,
+      "depthRadius": 28,
+      "phaseThreshold": 0.5,
+      "attacks": [
+        "gate_charge",
+        "gate_slam",
+        "gate_wall_charge"
+      ]
+    },
+    {
+      "id": "mine_shield",
+      "name": "轨盾卫",
+      "kind": "watcher",
+      "maxHp": 260,
+      "moveSpeed": 152,
+      "depthWeight": 0.75,
+      "radius": 26,
+      "depthRadius": 20,
+      "phaseThreshold": 0,
+      "attacks": [
+        "mine_cart"
+      ]
+    },
+    {
+      "id": "mine_slinger",
+      "name": "运石手",
+      "kind": "thrower",
+      "maxHp": 180,
+      "moveSpeed": 0,
+      "depthWeight": 1,
+      "radius": 22,
+      "depthRadius": 18,
+      "phaseThreshold": 0,
+      "attacks": [
+        "mine_ore"
+      ]
+    },
+    {
+      "id": "mine_overseer",
+      "name": "铜轨督工",
+      "kind": "boss",
+      "maxHp": 1850,
+      "moveSpeed": 145,
+      "depthWeight": 0.9,
+      "radius": 36,
+      "depthRadius": 26,
+      "phaseThreshold": 0.5,
+      "attacks": [
+        "mine_hammer"
+      ]
+    },
+    {
+      "id": "rift_siphon",
+      "name": "汲能桩",
+      "kind": "area_lock",
+      "maxHp": 510,
+      "moveSpeed": 0,
+      "depthWeight": 1,
+      "radius": 24,
+      "depthRadius": 18,
+      "phaseThreshold": 0,
+      "attacks": [
+        "rift_ebb",
+        "rift_flood"
+      ]
+    },
+    {
+      "id": "rift_warden",
+      "name": "守堤者",
+      "kind": "charge",
+      "maxHp": 660,
+      "moveSpeed": 128,
+      "depthWeight": 0.72,
+      "radius": 28,
+      "depthRadius": 20,
+      "phaseThreshold": 0,
+      "attacks": [
+        "rift_hammer"
+      ]
+    },
+    {
+      "id": "rift_lockmaster",
+      "name": "逆潮司闸",
+      "kind": "boss",
+      "maxHp": 3250,
+      "moveSpeed": 116,
+      "depthWeight": 0.6,
+      "radius": 38,
+      "depthRadius": 26,
+      "phaseThreshold": 0.5,
+      "attacks": [
+        "rift_flash",
+        "rift_reflux"
+      ]
+    },
+    {
+      "id": "court_mirror",
+      "name": "月镜影",
+      "kind": "front_guard",
+      "maxHp": 920,
+      "moveSpeed": 96,
+      "depthWeight": 0.64,
+      "radius": 24,
+      "depthRadius": 18,
+      "phaseThreshold": 0,
+      "attacks": [
+        "court_glint"
+      ]
+    },
+    {
+      "id": "court_scribe",
+      "name": "复写吏",
+      "kind": "summon",
+      "maxHp": 810,
+      "moveSpeed": 0,
+      "depthWeight": 1,
+      "radius": 22,
+      "depthRadius": 16,
+      "phaseThreshold": 0,
+      "attacks": [
+        "court_script"
+      ]
+    },
+    {
+      "id": "court_keeper",
+      "name": "守晷人",
+      "kind": "boss",
+      "maxHp": 4700,
+      "moveSpeed": 114,
+      "depthWeight": 0.68,
+      "radius": 36,
+      "depthRadius": 26,
+      "phaseThreshold": 0.5,
+      "attacks": [
+        "court_arc",
+        "court_drain",
+        "court_seal"
+      ]
+    }
+  ],
+  "enemyAttacks": [
+    {
+      "id": "watcher_charge",
+      "enemyId": "watcher_guard",
+      "name": "巡山冲撞",
+      "shape": "line",
+      "warningMs": 900,
+      "activeMs": 500,
+      "recoveryMs": 1100,
+      "damage": 24,
+      "rangeX": 350,
+      "rangeDepth": 52,
+      "speed": 520,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "thrower_stone",
+      "enemyId": "stone_thrower",
+      "name": "抛石落点",
+      "shape": "circle",
+      "warningMs": 750,
+      "activeMs": 1,
+      "recoveryMs": 350,
+      "damage": 22,
+      "rangeX": 86,
+      "rangeDepth": 64,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "gate_charge",
+      "enemyId": "gatekeeper",
+      "name": "守门冲撞",
+      "shape": "line",
+      "warningMs": 820,
+      "activeMs": 500,
+      "recoveryMs": 950,
+      "damage": 26,
+      "rangeX": 380,
+      "rangeDepth": 58,
+      "speed": 560,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "gate_slam",
+      "enemyId": "gatekeeper",
+      "name": "短距砸击",
+      "shape": "circle",
+      "warningMs": 520,
+      "activeMs": 130,
+      "recoveryMs": 880,
+      "damage": 24,
+      "rangeX": 150,
+      "rangeDepth": 74,
+      "speed": 0,
+      "interruptible": false,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "gate_wall_charge",
+      "enemyId": "gatekeeper",
+      "name": "撞墙冲锋",
+      "shape": "line",
+      "warningMs": 720,
+      "activeMs": 500,
+      "recoveryMs": 720,
+      "damage": 32,
+      "rangeX": 500,
+      "rangeDepth": 62,
+      "speed": 620,
+      "interruptible": true,
+      "phase": 2,
+      "wallStun": true
+    },
+    {
+      "id": "mine_cart",
+      "enemyId": "mine_shield",
+      "name": "车盾横冲",
+      "shape": "line",
+      "warningMs": 880,
+      "activeMs": 500,
+      "recoveryMs": 1050,
+      "damage": 46,
+      "rangeX": 300,
+      "rangeDepth": 40,
+      "speed": 600,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "mine_ore",
+      "enemyId": "mine_slinger",
+      "name": "提斗抛石",
+      "shape": "circle",
+      "warningMs": 920,
+      "activeMs": 100,
+      "recoveryMs": 740,
+      "damage": 39,
+      "rangeX": 96,
+      "rangeDepth": 48,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "mine_hammer",
+      "enemyId": "mine_overseer",
+      "name": "铜轨落锤",
+      "shape": "circle",
+      "warningMs": 1020,
+      "activeMs": 150,
+      "recoveryMs": 1580,
+      "damage": 72,
+      "rangeX": 340,
+      "rangeDepth": 44,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "rift_ebb",
+      "enemyId": "rift_siphon",
+      "name": "浅滩汲能",
+      "shape": "circle",
+      "warningMs": 1350,
+      "activeMs": 80,
+      "recoveryMs": 1100,
+      "damage": 35,
+      "rangeX": 320,
+      "rangeDepth": 224,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "rift_flood",
+      "enemyId": "rift_siphon",
+      "name": "深滩汲能",
+      "shape": "circle",
+      "warningMs": 1350,
+      "activeMs": 80,
+      "recoveryMs": 1100,
+      "damage": 44,
+      "rangeX": 560,
+      "rangeDepth": 224,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "rift_hammer",
+      "enemyId": "rift_warden",
+      "name": "截潮突槌",
+      "shape": "line",
+      "warningMs": 800,
+      "activeMs": 300,
+      "recoveryMs": 930,
+      "damage": 82,
+      "rangeX": 228,
+      "rangeDepth": 42,
+      "speed": 760,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "rift_flash",
+      "enemyId": "rift_lockmaster",
+      "name": "拍浪试手",
+      "shape": "circle",
+      "warningMs": 370,
+      "activeMs": 70,
+      "recoveryMs": 240,
+      "damage": 48,
+      "rangeX": 240,
+      "rangeDepth": 76,
+      "speed": 0,
+      "interruptible": false,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "rift_reflux",
+      "enemyId": "rift_lockmaster",
+      "name": "回流闭闸",
+      "shape": "circle",
+      "warningMs": 1460,
+      "activeMs": 100,
+      "recoveryMs": 1800,
+      "damage": 116,
+      "rangeX": 2400,
+      "rangeDepth": 448,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "court_glint",
+      "enemyId": "court_mirror",
+      "name": "映月",
+      "shape": "circle",
+      "warningMs": 830,
+      "activeMs": 75,
+      "recoveryMs": 960,
+      "damage": 68,
+      "rangeX": 156,
+      "rangeDepth": 70,
+      "speed": 0,
+      "interruptible": false,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "court_script",
+      "enemyId": "court_scribe",
+      "name": "双列复写",
+      "shape": "court_wall",
+      "warningMs": 1200,
+      "activeMs": 75,
+      "recoveryMs": 1150,
+      "damage": 62,
+      "rangeX": 24,
+      "rangeDepth": 56,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "court_arc",
+      "enemyId": "court_keeper",
+      "name": "分昼弧",
+      "shape": "arc",
+      "warningMs": 1050,
+      "activeMs": 75,
+      "recoveryMs": 720,
+      "damage": 118,
+      "rangeX": 224,
+      "rangeDepth": 104,
+      "speed": 0,
+      "interruptible": false,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "court_drain",
+      "enemyId": "court_keeper",
+      "name": "漏刻汲能",
+      "shape": "circle",
+      "warningMs": 1350,
+      "activeMs": 75,
+      "recoveryMs": 960,
+      "damage": 82,
+      "rangeX": 254,
+      "rangeDepth": 102,
+      "speed": 0,
+      "interruptible": true,
+      "phase": 1,
+      "wallStun": false
+    },
+    {
+      "id": "court_seal",
+      "enemyId": "court_keeper",
+      "name": "封时镜",
+      "shape": "court_wall",
+      "warningMs": 1050,
+      "activeMs": 75,
+      "recoveryMs": 1920,
+      "damage": 94,
+      "rangeX": 24,
+      "rangeDepth": 56,
+      "speed": 0,
+      "interruptible": false,
+      "phase": 1,
+      "wallStun": false
+    }
+  ],
+  "progression": [
+    {
+      "id": "swordsman_lv_1",
+      "level": 1,
+      "expToNext": 60,
+      "baseHp": 100,
+      "baseMp": 100,
+      "baseAttack": 10,
+      "unlocks": [
+        "skill.swordsman_basic_attack",
+        "skill.swordsman_chase",
+        "skill.swordsman_break",
+        "skill.swordsman_guard"
+      ]
+    },
+    {
+      "id": "swordsman_lv_2",
+      "level": 2,
+      "expToNext": 90,
+      "baseHp": 110,
+      "baseMp": 105,
+      "baseAttack": 11,
+      "unlocks": [
+        "equipment.accessory"
+      ]
+    },
+    {
+      "id": "swordsman_lv_3",
+      "level": 3,
+      "expToNext": 120,
+      "baseHp": 120,
+      "baseMp": 110,
+      "baseAttack": 12,
+      "unlocks": [
+        "recipe.tempered_blade"
+      ]
+    },
+    {
+      "id": "swordsman_lv_4",
+      "level": 4,
+      "expToNext": 150,
+      "baseHp": 135,
+      "baseMp": 115,
+      "baseAttack": 14,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_5",
+      "level": 5,
+      "expToNext": 190,
+      "baseHp": 150,
+      "baseMp": 120,
+      "baseAttack": 16,
+      "unlocks": [
+        "recipe.ashguard_mail"
+      ]
+    },
+    {
+      "id": "swordsman_lv_6",
+      "level": 6,
+      "expToNext": 230,
+      "baseHp": 165,
+      "baseMp": 130,
+      "baseAttack": 18,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_7",
+      "level": 7,
+      "expToNext": 280,
+      "baseHp": 180,
+      "baseMp": 140,
+      "baseAttack": 20,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_8",
+      "level": 8,
+      "expToNext": 340,
+      "baseHp": 200,
+      "baseMp": 150,
+      "baseAttack": 23,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_9",
+      "level": 9,
+      "expToNext": 420,
+      "baseHp": 220,
+      "baseMp": 160,
+      "baseAttack": 26,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_10",
+      "level": 10,
+      "expToNext": 1524,
+      "baseHp": 240,
+      "baseMp": 175,
+      "baseAttack": 30,
+      "unlocks": [
+        "equipment.head",
+        "equipment.bottom"
+      ]
+    },
+    {
+      "id": "swordsman_lv_11",
+      "level": 11,
+      "expToNext": 1056,
+      "baseHp": 261,
+      "baseMp": 181,
+      "baseAttack": 33,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_12",
+      "level": 12,
+      "expToNext": 1091,
+      "baseHp": 275,
+      "baseMp": 185,
+      "baseAttack": 36,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_13",
+      "level": 13,
+      "expToNext": 1701,
+      "baseHp": 290,
+      "baseMp": 189,
+      "baseAttack": 38,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_14",
+      "level": 14,
+      "expToNext": 1783,
+      "baseHp": 312,
+      "baseMp": 196,
+      "baseAttack": 41,
+      "unlocks": [
+        "skill.swordsman_whirlwind",
+        "equipment.belt"
+      ]
+    },
+    {
+      "id": "swordsman_lv_15",
+      "level": 15,
+      "expToNext": 1867,
+      "baseHp": 335,
+      "baseMp": 203,
+      "baseAttack": 45,
+      "unlocks": [
+        "skill.swordsman_star_lift"
+      ]
+    },
+    {
+      "id": "swordsman_lv_16",
+      "level": 16,
+      "expToNext": 1294,
+      "baseHp": 358,
+      "baseMp": 210,
+      "baseAttack": 48,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_17",
+      "level": 17,
+      "expToNext": 1334,
+      "baseHp": 374,
+      "baseMp": 215,
+      "baseAttack": 50,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_18",
+      "level": 18,
+      "expToNext": 2076,
+      "baseHp": 390,
+      "baseMp": 221,
+      "baseAttack": 52,
+      "unlocks": [
+        "equipment.bracelet",
+        "recipe.forge_steel"
+      ]
+    },
+    {
+      "id": "swordsman_lv_19",
+      "level": 19,
+      "expToNext": 1437,
+      "baseHp": 414,
+      "baseMp": 228,
+      "baseAttack": 56,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_20",
+      "level": 20,
+      "expToNext": 2235,
+      "baseHp": 430,
+      "baseMp": 234,
+      "baseAttack": 58,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_21",
+      "level": 21,
+      "expToNext": 1545,
+      "baseHp": 455,
+      "baseMp": 242,
+      "baseAttack": 62,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_22",
+      "level": 22,
+      "expToNext": 1591,
+      "baseHp": 472,
+      "baseMp": 248,
+      "baseAttack": 64,
+      "unlocks": [
+        "skill.swordsman_parry"
+      ]
+    },
+    {
+      "id": "swordsman_lv_23",
+      "level": 23,
+      "expToNext": 812,
+      "baseHp": 489,
+      "baseMp": 254,
+      "baseAttack": 66,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_24",
+      "level": 24,
+      "expToNext": 2508,
+      "baseHp": 498,
+      "baseMp": 257,
+      "baseAttack": 67,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_25",
+      "level": 25,
+      "expToNext": 1732,
+      "baseHp": 524,
+      "baseMp": 266,
+      "baseAttack": 70,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_26",
+      "level": 26,
+      "expToNext": 1780,
+      "baseHp": 542,
+      "baseMp": 272,
+      "baseAttack": 73,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_27",
+      "level": 27,
+      "expToNext": 908,
+      "baseHp": 560,
+      "baseMp": 279,
+      "baseAttack": 75,
+      "unlocks": [
+        "equipment.ring"
+      ]
+    },
+    {
+      "id": "swordsman_lv_28",
+      "level": 28,
+      "expToNext": 2801,
+      "baseHp": 569,
+      "baseMp": 282,
+      "baseAttack": 76,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_29",
+      "level": 29,
+      "expToNext": 1931,
+      "baseHp": 596,
+      "baseMp": 292,
+      "baseAttack": 80,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_30",
+      "level": 30,
+      "expToNext": 1983,
+      "baseHp": 614,
+      "baseMp": 298,
+      "baseAttack": 82,
+      "unlocks": [
+        "skill.swordsman_far_arc"
+      ]
+    },
+    {
+      "id": "swordsman_lv_31",
+      "level": 31,
+      "expToNext": 2037,
+      "baseHp": 633,
+      "baseMp": 305,
+      "baseAttack": 84,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_32",
+      "level": 32,
+      "expToNext": 1038,
+      "baseHp": 652,
+      "baseMp": 312,
+      "baseAttack": 86,
+      "unlocks": [
+        "skill.swordsman_skyfall"
+      ]
+    },
+    {
+      "id": "swordsman_lv_33",
+      "level": 33,
+      "expToNext": 2118,
+      "baseHp": 662,
+      "baseMp": 316,
+      "baseAttack": 87,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_34",
+      "level": 34,
+      "expToNext": 2174,
+      "baseHp": 681,
+      "baseMp": 323,
+      "baseAttack": 90,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_35",
+      "level": 35,
+      "expToNext": 2230,
+      "baseHp": 700,
+      "baseMp": 330,
+      "baseAttack": 92,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_36",
+      "level": 36,
+      "expToNext": 2286,
+      "baseHp": 720,
+      "baseMp": 337,
+      "baseAttack": 94,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_37",
+      "level": 37,
+      "expToNext": 1165,
+      "baseHp": 740,
+      "baseMp": 345,
+      "baseAttack": 96,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_38",
+      "level": 38,
+      "expToNext": 2374,
+      "baseHp": 750,
+      "baseMp": 348,
+      "baseAttack": 98,
+      "unlocks": [
+        "equipment.sub_equipment",
+        "equipment.magic_stone"
+      ]
+    },
+    {
+      "id": "swordsman_lv_39",
+      "level": 39,
+      "expToNext": 2433,
+      "baseHp": 770,
+      "baseMp": 356,
+      "baseAttack": 100,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_40",
+      "level": 40,
+      "expToNext": 2493,
+      "baseHp": 790,
+      "baseMp": 364,
+      "baseAttack": 102,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_41",
+      "level": 41,
+      "expToNext": 2555,
+      "baseHp": 810,
+      "baseMp": 372,
+      "baseAttack": 104,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_42",
+      "level": 42,
+      "expToNext": 1300,
+      "baseHp": 831,
+      "baseMp": 380,
+      "baseAttack": 106,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_43",
+      "level": 43,
+      "expToNext": 1316,
+      "baseHp": 842,
+      "baseMp": 384,
+      "baseAttack": 108,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_44",
+      "level": 44,
+      "expToNext": 2680,
+      "baseHp": 852,
+      "baseMp": 388,
+      "baseAttack": 109,
+      "unlocks": [
+        "skill.swordsman_edge_storm",
+        "equipment.earring"
+      ]
+    },
+    {
+      "id": "swordsman_lv_45",
+      "level": 45,
+      "expToNext": 2744,
+      "baseHp": 873,
+      "baseMp": 396,
+      "baseAttack": 111,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_46",
+      "level": 46,
+      "expToNext": 1396,
+      "baseHp": 894,
+      "baseMp": 405,
+      "baseAttack": 113,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_47",
+      "level": 47,
+      "expToNext": 2840,
+      "baseHp": 905,
+      "baseMp": 409,
+      "baseAttack": 114,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_48",
+      "level": 48,
+      "expToNext": 1445,
+      "baseHp": 927,
+      "baseMp": 417,
+      "baseAttack": 117,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_49",
+      "level": 49,
+      "expToNext": 2940,
+      "baseHp": 938,
+      "baseMp": 422,
+      "baseAttack": 118,
+      "unlocks": []
+    },
+    {
+      "id": "swordsman_lv_50",
+      "level": 50,
+      "expToNext": 0,
+      "baseHp": 960,
+      "baseMp": 431,
+      "baseAttack": 120,
+      "unlocks": []
+    }
+  ],
+  "equipmentSlots": [
+    {
+      "slot": "weapon",
+      "name": "武器",
+      "group": "weapon",
+      "level": 1,
+      "unlock": "",
+      "legacySlot": "weapon"
+    },
+    {
+      "slot": "top",
+      "name": "上衣",
+      "group": "armor",
+      "level": 1,
+      "unlock": "",
+      "legacySlot": "top"
+    },
+    {
+      "slot": "shoulder",
+      "name": "头肩",
+      "group": "armor",
+      "level": 10,
+      "unlock": "equipment.head",
+      "legacySlot": ""
+    },
+    {
+      "slot": "bottom",
+      "name": "下装",
+      "group": "armor",
+      "level": 10,
+      "unlock": "equipment.bottom",
+      "legacySlot": ""
+    },
+    {
+      "slot": "belt",
+      "name": "腰带",
+      "group": "armor",
+      "level": 14,
+      "unlock": "equipment.belt",
+      "legacySlot": ""
+    },
+    {
+      "slot": "boots",
+      "name": "鞋",
+      "group": "armor",
+      "level": 1,
+      "unlock": "",
+      "legacySlot": "boots"
+    },
+    {
+      "slot": "bracelet",
+      "name": "手镯",
+      "group": "jewelry",
+      "level": 18,
+      "unlock": "equipment.bracelet",
+      "legacySlot": ""
+    },
+    {
+      "slot": "necklace",
+      "name": "项链",
+      "group": "jewelry",
+      "level": 2,
+      "unlock": "equipment.accessory",
+      "legacySlot": "accessory"
+    },
+    {
+      "slot": "ring",
+      "name": "戒指",
+      "group": "jewelry",
+      "level": 27,
+      "unlock": "equipment.ring",
+      "legacySlot": ""
+    },
+    {
+      "slot": "sub_equipment",
+      "name": "辅助装备",
+      "group": "special",
+      "level": 38,
+      "unlock": "equipment.sub_equipment",
+      "legacySlot": ""
+    },
+    {
+      "slot": "magic_stone",
+      "name": "魔法石",
+      "group": "special",
+      "level": 38,
+      "unlock": "equipment.magic_stone",
+      "legacySlot": ""
+    },
+    {
+      "slot": "earring",
+      "name": "耳环",
+      "group": "special",
+      "level": 44,
+      "unlock": "equipment.earring",
+      "legacySlot": ""
+    }
+  ],
+  "firstClears": [
+    {
+      "nodeId": "C1-01",
+      "rewardId": "c1_c01_clear",
+      "grants": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 6
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 5
+        },
+        {
+          "itemId": "bell_cord",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 1
+    },
+    {
+      "nodeId": "C1-02",
+      "rewardId": "c1_c02_clear",
+      "grants": [
+        {
+          "itemId": "ash_wood",
+          "quantity": 2
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 2
+    },
+    {
+      "nodeId": "C1-03",
+      "rewardId": "c1_c03_clear",
+      "grants": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 1
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 1
+    },
+    {
+      "nodeId": "C1-04",
+      "rewardId": "c1_c04_boss",
+      "grants": [
+        {
+          "itemId": "gate_shard",
+          "quantity": 1
+        },
+        {
+          "itemId": "tower_seal",
+          "quantity": 2
+        },
+        {
+          "itemId": "windstep_boots",
+          "quantity": 1
+        },
+        {
+          "itemId": "watchman_blade",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [
+        "recipe.echo_charm",
+        "recipe.duelist_charm"
+      ],
+      "optionalPool": 3
+    },
+    {
+      "nodeId": "C2-01",
+      "rewardId": "c2_c01_clear",
+      "grants": [
+        {
+          "itemId": "pit_shoulders",
+          "quantity": 1
+        },
+        {
+          "itemId": "rail_copper",
+          "quantity": 2
+        }
+      ],
+      "blueprints": [
+        "recipe.rail_trousers"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C2-02",
+      "rewardId": "c2_c02_clear",
+      "grants": [
+        {
+          "itemId": "rail_copper",
+          "quantity": 2
+        }
+      ],
+      "blueprints": [
+        "recipe.signal_belt"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C2-03",
+      "rewardId": "c2_c03_clear",
+      "grants": [
+        {
+          "itemId": "rail_copper",
+          "quantity": 5
+        }
+      ],
+      "blueprints": [
+        "recipe.pulley_bracelet"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C2-04",
+      "rewardId": "c2_c04_boss",
+      "grants": [
+        {
+          "itemId": "rail_core",
+          "quantity": 1
+        },
+        {
+          "itemId": "iron_ore",
+          "quantity": 5
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 2
+        },
+        {
+          "itemId": "gate_shard",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [
+        "recipe.tide_ring"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C3-01",
+      "rewardId": "c3_c01_clear",
+      "grants": [
+        {
+          "itemId": "rift_salt",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C3-02",
+      "rewardId": "c3_c02_clear",
+      "grants": [
+        {
+          "itemId": "rift_salt",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C3-03",
+      "rewardId": "c3_c03_clear",
+      "grants": [
+        {
+          "itemId": "rift_salt",
+          "quantity": 4
+        }
+      ],
+      "blueprints": [
+        "ascend.rift_temper"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C3-04",
+      "rewardId": "c3_c04_boss",
+      "grants": [
+        {
+          "itemId": "tide_core",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [
+        "recipe.dial_compass"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C4-01",
+      "rewardId": "c4_c01_clear",
+      "grants": [
+        {
+          "itemId": "moon_quartz",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C4-02",
+      "rewardId": "c4_c02_clear",
+      "grants": [
+        {
+          "itemId": "moon_quartz",
+          "quantity": 3
+        }
+      ],
+      "blueprints": [
+        "recipe.reflection_stone"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C4-03",
+      "rewardId": "c4_c03_clear",
+      "grants": [
+        {
+          "itemId": "moon_quartz",
+          "quantity": 5
+        }
+      ],
+      "blueprints": [
+        "ascend.moon_temper",
+        "recipe.moon_earring"
+      ],
+      "optionalPool": 0
+    },
+    {
+      "nodeId": "C4-04",
+      "rewardId": "c4_c04_boss",
+      "grants": [
+        {
+          "itemId": "dial_core",
+          "quantity": 1
+        }
+      ],
+      "blueprints": [],
+      "optionalPool": 0
+    }
+  ],
+  "ascensions": [
+    {
+      "id": "rift_temper",
+      "item": "rail_shoulders",
+      "fromRank": 0,
+      "toRank": 1,
+      "name": "截潮",
+      "materialCosts": [
+        {
+          "itemId": "rift_salt",
+          "quantity": 4
+        }
+      ],
+      "requiredLevel": 27,
+      "unlockFlag": "ascend.rift_temper",
+      "attackDelta": 20
+    },
+    {
+      "id": "moon_temper",
+      "item": "rail_shoulders",
+      "fromRank": 1,
+      "toRank": 2,
+      "name": "分光",
+      "materialCosts": [
+        {
+          "itemId": "moon_quartz",
+          "quantity": 4
+        }
+      ],
+      "requiredLevel": 44,
+      "unlockFlag": "ascend.moon_temper",
+      "attackDelta": 30
+    }
+  ],
+  "items": [
+    {
+      "id": "worn_sword",
+      "name": "旧制短剑",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 2
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "watchman_blade",
+      "name": "巡林人短刃",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 3
+        }
+      ],
+      "effectIds": [
+        "basic_mp_4"
+      ],
+      "recipeId": ""
+    },
+    {
+      "id": "tempered_blade",
+      "name": "暮铁长剑",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 7
+        }
+      ],
+      "effectIds": [
+        "chase_refund_800"
+      ],
+      "recipeId": "tempered_blade"
+    },
+    {
+      "id": "gatebreaker_edge",
+      "name": "断门锋",
+      "kind": "equipment",
+      "slot": "weapon",
+      "rarity": "epic",
+      "requiredLevel": 6,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 12
+        }
+      ],
+      "effectIds": [
+        "perfect_break_75"
+      ],
+      "recipeId": "gatebreaker_edge"
+    },
+    {
+      "id": "scout_jacket",
+      "name": "山行短衣",
+      "kind": "equipment",
+      "slot": "top",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 15
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "ashguard_mail",
+      "name": "灰铸胸甲",
+      "kind": "equipment",
+      "slot": "top",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 25
+        },
+        {
+          "stat": "Defense",
+          "value": 8
+        }
+      ],
+      "effectIds": [],
+      "recipeId": "ashguard_mail"
+    },
+    {
+      "id": "windstep_boots",
+      "name": "轻履",
+      "kind": "equipment",
+      "slot": "boots",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 10
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "reckless_boots",
+      "name": "逐风战靴",
+      "kind": "equipment",
+      "slot": "boots",
+      "rarity": "rare",
+      "requiredLevel": 2,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": -15
+        }
+      ],
+      "effectIds": [
+        "reckless_guard",
+        "reckless_cooldown"
+      ],
+      "recipeId": "reckless_boots"
+    },
+    {
+      "id": "watch_charm",
+      "name": "巡山护符",
+      "kind": "equipment",
+      "slot": "necklace",
+      "rarity": "common",
+      "requiredLevel": 2,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 15
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "echo_charm",
+      "name": "回响佩饰",
+      "kind": "equipment",
+      "slot": "necklace",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 25
+        }
+      ],
+      "effectIds": [
+        "basic_high_hp_6"
+      ],
+      "recipeId": "echo_charm"
+    },
+    {
+      "id": "duelist_charm",
+      "name": "守势徽记",
+      "kind": "equipment",
+      "slot": "necklace",
+      "rarity": "rare",
+      "requiredLevel": 3,
+      "baseStats": [
+        {
+          "stat": "Attack",
+          "value": 2
+        }
+      ],
+      "effectIds": [
+        "perfect_break_50"
+      ],
+      "recipeId": "duelist_charm"
+    },
+    {
+      "id": "iron_ore",
+      "name": "暮铁矿石",
+      "kind": "material",
+      "slot": "",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "ash_wood",
+      "name": "灰纹木料",
+      "kind": "material",
+      "slot": "",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "gate_shard",
+      "name": "守门残片",
+      "kind": "material",
+      "slot": "",
+      "rarity": "rare",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "bell_cord",
+      "name": "暮铃铜丝绳",
+      "kind": "material",
+      "slot": "",
+      "rarity": "rare",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "pit_shoulders",
+      "name": "护灯肩片",
+      "kind": "equipment",
+      "slot": "shoulder",
+      "rarity": "common",
+      "requiredLevel": 10,
+      "baseStats": [
+        {
+          "stat": "Defense",
+          "value": 3
+        }
+      ],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "rail_shoulders",
+      "name": "锻钢肩甲",
+      "kind": "equipment",
+      "slot": "shoulder",
+      "rarity": "rare",
+      "requiredLevel": 18,
+      "baseStats": [
+        {
+          "stat": "Defense",
+          "value": 3
+        },
+        {
+          "stat": "Attack",
+          "value": 12
+        }
+      ],
+      "effectIds": [],
+      "recipeId": "forge_steel"
+    },
+    {
+      "id": "rail_trousers",
+      "name": "导轨护腿",
+      "kind": "equipment",
+      "slot": "bottom",
+      "rarity": "rare",
+      "requiredLevel": 10,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 30
+        },
+        {
+          "stat": "Defense",
+          "value": 2
+        }
+      ],
+      "effectIds": [],
+      "recipeId": "rail_trousers"
+    },
+    {
+      "id": "signal_belt",
+      "name": "调车腰带",
+      "kind": "equipment",
+      "slot": "belt",
+      "rarity": "rare",
+      "requiredLevel": 14,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 20
+        }
+      ],
+      "effectIds": [],
+      "recipeId": "signal_belt"
+    },
+    {
+      "id": "pulley_bracelet",
+      "name": "滑轮腕机",
+      "kind": "equipment",
+      "slot": "bracelet",
+      "rarity": "rare",
+      "requiredLevel": 18,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 20
+        }
+      ],
+      "effectIds": [
+        "chase_refund_200"
+      ],
+      "recipeId": "pulley_bracelet"
+    },
+    {
+      "id": "tide_ring",
+      "name": "潮痕指环",
+      "kind": "equipment",
+      "slot": "ring",
+      "rarity": "artifact",
+      "requiredLevel": 27,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 15
+        }
+      ],
+      "effectIds": [
+        "basic_mp_2"
+      ],
+      "recipeId": "tide_ring"
+    },
+    {
+      "id": "dial_compass",
+      "name": "影长罗盘",
+      "kind": "equipment",
+      "slot": "sub_equipment",
+      "rarity": "artifact",
+      "requiredLevel": 38,
+      "baseStats": [
+        {
+          "stat": "MaxHp",
+          "value": 50
+        }
+      ],
+      "effectIds": [
+        "dial_cdr_5"
+      ],
+      "recipeId": "dial_compass"
+    },
+    {
+      "id": "reflection_stone",
+      "name": "回流镜石",
+      "kind": "equipment",
+      "slot": "magic_stone",
+      "rarity": "legendary",
+      "requiredLevel": 38,
+      "baseStats": [
+        {
+          "stat": "MaxMp",
+          "value": 35
+        }
+      ],
+      "effectIds": [
+        "basic_high_hp_2"
+      ],
+      "recipeId": "reflection_stone"
+    },
+    {
+      "id": "moon_earring",
+      "name": "守晷耳坠",
+      "kind": "equipment",
+      "slot": "earring",
+      "rarity": "epic",
+      "requiredLevel": 44,
+      "baseStats": [
+        {
+          "stat": "Defense",
+          "value": 3
+        }
+      ],
+      "effectIds": [
+        "perfect_break_10"
+      ],
+      "recipeId": "moon_earring"
+    },
+    {
+      "id": "tower_seal",
+      "name": "旧塔蜡印",
+      "kind": "material",
+      "slot": "",
+      "rarity": "rare",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "rail_copper",
+      "name": "轨铜",
+      "kind": "material",
+      "slot": "",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "rail_core",
+      "name": "督工机芯",
+      "kind": "material",
+      "slot": "",
+      "rarity": "rare",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "rift_salt",
+      "name": "裂谷潮盐",
+      "kind": "material",
+      "slot": "",
+      "rarity": "common",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "tide_core",
+      "name": "司闸水眼",
+      "kind": "material",
+      "slot": "",
+      "rarity": "artifact",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "moon_quartz",
+      "name": "月庭镜晶",
+      "kind": "material",
+      "slot": "",
+      "rarity": "rare",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    },
+    {
+      "id": "dial_core",
+      "name": "守晷星针",
+      "kind": "material",
+      "slot": "",
+      "rarity": "legendary",
+      "requiredLevel": 1,
+      "baseStats": [],
+      "effectIds": [],
+      "recipeId": ""
+    }
+  ],
+  "recipes": [
+    {
+      "id": "tempered_blade",
+      "outputItem": "tempered_blade",
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 2
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.tempered_blade",
+      "repeatable": false
+    },
+    {
+      "id": "ashguard_mail",
+      "outputItem": "ashguard_mail",
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 3
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.ashguard_mail",
+      "repeatable": false
+    },
+    {
+      "id": "reckless_boots",
+      "outputItem": "reckless_boots",
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 1
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "",
+      "repeatable": false
+    },
+    {
+      "id": "gatebreaker_edge",
+      "outputItem": "gatebreaker_edge",
+      "materialCosts": [
+        {
+          "itemId": "gate_shard",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "",
+      "repeatable": false
+    },
+    {
+      "id": "echo_charm",
+      "outputItem": "echo_charm",
+      "materialCosts": [
+        {
+          "itemId": "tower_seal",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.echo_charm",
+      "repeatable": false
+    },
+    {
+      "id": "duelist_charm",
+      "outputItem": "duelist_charm",
+      "materialCosts": [
+        {
+          "itemId": "tower_seal",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.duelist_charm",
+      "repeatable": false
+    },
+    {
+      "id": "rail_trousers",
+      "outputItem": "rail_trousers",
+      "materialCosts": [
+        {
+          "itemId": "rail_copper",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.rail_trousers",
+      "repeatable": false
+    },
+    {
+      "id": "signal_belt",
+      "outputItem": "signal_belt",
+      "materialCosts": [
+        {
+          "itemId": "rail_copper",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.signal_belt",
+      "repeatable": false
+    },
+    {
+      "id": "pulley_bracelet",
+      "outputItem": "pulley_bracelet",
+      "materialCosts": [
+        {
+          "itemId": "rail_copper",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.pulley_bracelet",
+      "repeatable": false
+    },
+    {
+      "id": "forge_steel",
+      "outputItem": "rail_shoulders",
+      "materialCosts": [
+        {
+          "itemId": "rail_copper",
+          "quantity": 3
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.forge_steel",
+      "repeatable": false
+    },
+    {
+      "id": "tide_ring",
+      "outputItem": "tide_ring",
+      "materialCosts": [
+        {
+          "itemId": "rail_core",
+          "quantity": 1
+        },
+        {
+          "itemId": "rift_salt",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.tide_ring",
+      "repeatable": false
+    },
+    {
+      "id": "dial_compass",
+      "outputItem": "dial_compass",
+      "materialCosts": [
+        {
+          "itemId": "tide_core",
+          "quantity": 1
+        },
+        {
+          "itemId": "moon_quartz",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.dial_compass",
+      "repeatable": false
+    },
+    {
+      "id": "reflection_stone",
+      "outputItem": "reflection_stone",
+      "materialCosts": [
+        {
+          "itemId": "moon_quartz",
+          "quantity": 3
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.reflection_stone",
+      "repeatable": false
+    },
+    {
+      "id": "moon_earring",
+      "outputItem": "moon_earring",
+      "materialCosts": [
+        {
+          "itemId": "dial_core",
+          "quantity": 1
+        },
+        {
+          "itemId": "moon_quartz",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "unlockFlag": "recipe.moon_earring",
+      "repeatable": false
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "basic_mp_4",
+      "trigger": "BasicHit",
+      "condition": "",
+      "operation": "RestoreMp",
+      "value": 4,
+      "cap": 8
+    },
+    {
+      "id": "basic_high_hp_6",
+      "trigger": "BasicHit",
+      "condition": "HpAbove:70",
+      "operation": "RestoreMp",
+      "value": 6,
+      "cap": 12
+    },
+    {
+      "id": "chase_refund_800",
+      "trigger": "ChaseHit",
+      "condition": "",
+      "operation": "RefundCooldownMs",
+      "value": 800,
+      "cap": 1200
+    },
+    {
+      "id": "perfect_break_75",
+      "trigger": "PerfectBlock",
+      "condition": "",
+      "operation": "EmpowerNextBreakPercent",
+      "value": 75,
+      "cap": 100
+    },
+    {
+      "id": "perfect_break_50",
+      "trigger": "PerfectBlock",
+      "condition": "",
+      "operation": "EmpowerNextBreakPercent",
+      "value": 50,
+      "cap": 100
+    },
+    {
+      "id": "reckless_guard",
+      "trigger": "Build",
+      "condition": "",
+      "operation": "DamageTakenPercent",
+      "value": 20,
+      "cap": 35
+    },
+    {
+      "id": "reckless_cooldown",
+      "trigger": "Build",
+      "condition": "",
+      "operation": "CooldownReductionPercent",
+      "value": 25,
+      "cap": 40
+    },
+    {
+      "id": "chase_refund_200",
+      "trigger": "ChaseHit",
+      "condition": "",
+      "operation": "RefundCooldownMs",
+      "value": 200,
+      "cap": 1200
+    },
+    {
+      "id": "basic_mp_2",
+      "trigger": "BasicHit",
+      "condition": "",
+      "operation": "RestoreMp",
+      "value": 2,
+      "cap": 8
+    },
+    {
+      "id": "dial_cdr_5",
+      "trigger": "Build",
+      "condition": "",
+      "operation": "CooldownReductionPercent",
+      "value": 5,
+      "cap": 40
+    },
+    {
+      "id": "basic_high_hp_2",
+      "trigger": "BasicHit",
+      "condition": "HpAbove:70",
+      "operation": "RestoreMp",
+      "value": 2,
+      "cap": 12
+    },
+    {
+      "id": "perfect_break_10",
+      "trigger": "PerfectBlock",
+      "condition": "",
+      "operation": "EmpowerNextBreakPercent",
+      "value": 10,
+      "cap": 100
+    }
+  ],
+  "dropTable": [
+    {
+      "id": "floor_1_xp",
+      "room": 1,
+      "entryKind": "xp",
+      "entry": "xp",
+      "weight": 1,
+      "quantity": 60,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_iron",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "iron_ore",
+      "weight": 1,
+      "quantity": 3,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_bell_cord",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "bell_cord",
+      "weight": 1,
+      "quantity": 1,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_random_blade",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "watchman_blade",
+      "weight": 60,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_random_boots",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "windstep_boots",
+      "weight": 25,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_1_random_charm",
+      "room": 1,
+      "entryKind": "item",
+      "entry": "watch_charm",
+      "weight": 15,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_xp",
+      "room": 2,
+      "entryKind": "xp",
+      "entry": "xp",
+      "weight": 1,
+      "quantity": 90,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_ash",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "ash_wood",
+      "weight": 1,
+      "quantity": 2,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_random_jacket",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "scout_jacket",
+      "weight": 35,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_random_boots",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "reckless_boots",
+      "weight": 35,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_2_random_charm",
+      "room": 2,
+      "entryKind": "item",
+      "entry": "echo_charm",
+      "weight": 30,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_xp",
+      "room": 3,
+      "entryKind": "xp",
+      "entry": "xp",
+      "weight": 1,
+      "quantity": 120,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_shard",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "gate_shard",
+      "weight": 1,
+      "quantity": 1,
+      "guarantee": true,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_random_charm",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "duelist_charm",
+      "weight": 40,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_random_mail",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "ashguard_mail",
+      "weight": 45,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    },
+    {
+      "id": "floor_3_random_shard",
+      "room": 3,
+      "entryKind": "item",
+      "entry": "gate_shard",
+      "weight": 15,
+      "quantity": 1,
+      "guarantee": false,
+      "firstClearOnly": true
+    }
+  ],
+  "dungeons": [
+    {
+      "id": "trial_1",
+      "layer": 1,
+      "name": "巡山偶教学",
+      "requiredLevel": 1,
+      "requiredFlag": "",
+      "seedSalt": 101
+    },
+    {
+      "id": "trial_2",
+      "layer": 2,
+      "name": "抛石偶组合",
+      "requiredLevel": 2,
+      "requiredFlag": "equipment.accessory",
+      "seedSalt": 211
+    },
+    {
+      "id": "trial_3",
+      "layer": 3,
+      "name": "守门人深处",
+      "requiredLevel": 3,
+      "requiredFlag": "weapon.enhancement.1",
+      "seedSalt": 307
+    }
+  ],
+  "enhancements": [
+    {
+      "fromLevel": 0,
+      "toLevel": 1,
+      "attackBonus": 2,
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 1
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "successChance": 1,
+      "failureLoss": "materials_only"
+    },
+    {
+      "fromLevel": 1,
+      "toLevel": 2,
+      "attackBonus": 4,
+      "materialCosts": [
+        {
+          "itemId": "iron_ore",
+          "quantity": 2
+        },
+        {
+          "itemId": "ash_wood",
+          "quantity": 1
+        }
+      ],
+      "goldCost": 0,
+      "successChance": 0.75,
+      "failureLoss": "materials_only"
+    },
+    {
+      "fromLevel": 2,
+      "toLevel": 3,
+      "attackBonus": 7,
+      "materialCosts": [
+        {
+          "itemId": "gate_shard",
+          "quantity": 1
+        },
+        {
+          "itemId": "iron_ore",
+          "quantity": 2
+        }
+      ],
+      "goldCost": 0,
+      "successChance": 0.5,
+      "failureLoss": "materials_only"
+    }
+  ],
+  "worldAreas": [
+    {
+      "id": "dusk_town",
+      "name": "暮铃镇",
+      "palette": "town",
+      "description": "暖米石街巷、赭红屋顶与金色灯火组成的山城入口。",
+      "backdrop": "town",
+      "boundsMinX": 28,
+      "boundsMinY": 34,
+      "boundsMaxX": 612,
+      "boundsMaxY": 326,
+      "entryX": 320,
+      "entryY": 110
+    },
+    {
+      "id": "mountain_road",
+      "name": "暮铃山道",
+      "palette": "mountain",
+      "description": "苔绿坡地与土色石径，通往巡山偶与守门人的旧试炼场。",
+      "backdrop": "battle_mountain",
+      "boundsMinX": 28,
+      "boundsMinY": 34,
+      "boundsMaxX": 612,
+      "boundsMaxY": 326,
+      "entryX": 88,
+      "entryY": 88
+    },
+    {
+      "id": "old_tower",
+      "name": "钟楼旧门",
+      "palette": "tower",
+      "description": "蓝灰石墙与铜色机关围成的旧塔侧门。",
+      "backdrop": "battle_tower",
+      "boundsMinX": 28,
+      "boundsMinY": 34,
+      "boundsMaxX": 612,
+      "boundsMaxY": 326,
+      "entryX": 88,
+      "entryY": 88
+    }
+  ],
+  "worldInteractables": [
+    {
+      "id": "dojo",
+      "area": "dusk_town",
+      "kind": "facility",
+      "name": "暮铃道场",
+      "x": 118,
+      "y": 211,
+      "prompt": "查看技能装配与练习",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "panel",
+      "outcomeValue": "dojo",
+      "outcomeFlag": "Open",
+      "description": "在道场装配已学技能。舟册练习开放时可在这里试招。",
+      "confirmText": "",
+      "successText": "已打开道场。"
+    },
+    {
+      "id": "notice_board",
+      "area": "dusk_town",
+      "kind": "facility",
+      "name": "公告栏",
+      "x": 232,
+      "y": 174,
+      "prompt": "查看公告、线索与已完成变化",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "panel",
+      "outcomeValue": "notice_board",
+      "outcomeFlag": "Open",
+      "description": "木板会随首通、修复选择和隐藏事件更新，不显示尚未实现的功能。",
+      "confirmText": "",
+      "successText": "已打开公告栏。"
+    },
+    {
+      "id": "workshop",
+      "area": "dusk_town",
+      "kind": "facility",
+      "name": "工坊",
+      "x": 334,
+      "y": 211,
+      "prompt": "打开工坊炉口与制作台",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "panel",
+      "outcomeValue": "workshop",
+      "outcomeFlag": "Open",
+      "description": "查看配方和材料来源，制作装备或为肩甲升阶。",
+      "confirmText": "",
+      "successText": "已打开工坊。"
+    },
+    {
+      "id": "storage",
+      "area": "dusk_town",
+      "kind": "facility",
+      "name": "仓库与装备架",
+      "x": 432,
+      "y": 180,
+      "prompt": "查看十二个装备槽、背包和预设",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "panel",
+      "outcomeValue": "storage",
+      "outcomeFlag": "Open",
+      "description": "对比装备并切换三套预设。不同预设可以共用同一件装备。",
+      "confirmText": "",
+      "successText": "已打开仓库。"
+    },
+    {
+      "id": "inn",
+      "area": "dusk_town",
+      "kind": "facility",
+      "name": "旅馆与药铺",
+      "x": 520,
+      "y": 122,
+      "prompt": "进入旅馆药铺休整",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "rest",
+      "outcomeValue": "inn",
+      "outcomeFlag": "Open",
+      "description": "药炉仍可休整：提交后生命与 MP 恢复到满值，并把旅馆标为营业。",
+      "confirmText": "",
+      "successText": "已打开旅馆与药铺。"
+    },
+    {
+      "id": "gate",
+      "area": "dusk_town",
+      "kind": "facility",
+      "name": "山门与路牌",
+      "x": 318,
+      "y": 74,
+      "prompt": "查看当前可进入的地区与路线",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "panel",
+      "outcomeValue": "gate",
+      "outcomeFlag": "Open",
+      "description": "只列出当前真正可进入的试炼和已修通路线；未开放内容不会显示空按钮。",
+      "confirmText": "",
+      "successText": "已打开山门路牌。"
+    },
+    {
+      "id": "bridge",
+      "area": "dusk_town",
+      "kind": "repair",
+      "name": "断桥",
+      "x": 108,
+      "y": 112,
+      "prompt": "查看断桥修复条件",
+      "requirementKind": "item",
+      "requirementValue": "bell_cord",
+      "requirementAmount": 1,
+      "requirementFlag": "",
+      "outcomeKind": "repair",
+      "outcomeValue": "bridge",
+      "outcomeFlag": "world.choice.bridge",
+      "description": "修桥后可走哨塔侧路。交勘察、听简报后可挑战守门人，碎石坡和哨塔外沿能补打。",
+      "confirmText": "消耗 1 根暮铃铜丝绳；本局不能再修钟楼。",
+      "successText": "桥板已经接通，哨塔侧路与传送点开放。"
+    },
+    {
+      "id": "clock",
+      "area": "dusk_town",
+      "kind": "repair",
+      "name": "钟楼",
+      "x": 580,
+      "y": 196,
+      "prompt": "查看钟楼修复条件",
+      "requirementKind": "item",
+      "requirementValue": "bell_cord",
+      "requirementAmount": 1,
+      "requirementFlag": "",
+      "outcomeKind": "repair",
+      "outcomeValue": "clock",
+      "outcomeFlag": "world.choice.clock",
+      "description": "修好后旧门开启；守门人战中可敲一次铜铃打断当前招式。",
+      "confirmText": "消耗 1 根暮铃铜丝绳；本局不能再修断桥。",
+      "successText": "铜钟重新摆动，旧门路线与传送点开放。"
+    },
+    {
+      "id": "cracked_wall",
+      "area": "dusk_town",
+      "kind": "clue",
+      "name": "塔下裂墙",
+      "x": 562,
+      "y": 86,
+      "prompt": "观察裂墙与盾沿高度",
+      "requirementKind": "none",
+      "requirementValue": "",
+      "requirementAmount": 0,
+      "requirementFlag": "",
+      "outcomeKind": "clue",
+      "outcomeValue": "hidden.lamplighter",
+      "outcomeFlag": "clue.lamplighter",
+      "description": "墙上裂痕与守门人盾沿齐高；引他冲锋撞墙，可能有人被困在墙后。",
+      "confirmText": "",
+      "successText": "裂痕后传来微弱的灯油味。"
+    }
+  ],
+  "worldRoutes": [
+    {
+      "id": "mountain_trial",
+      "area": "mountain_road",
+      "name": "山道·巡山偶与试炼",
+      "layer": 1,
+      "requiredChoice": "",
+      "requiredFlag": "",
+      "entryFlag": "",
+      "mode": "standard",
+      "description": "从山道入口逐房出战，回镇交付后查看下一步。",
+      "successText": "山道试炼已推进，回镇不要求重打普通房。"
+    },
+    {
+      "id": "sentry_route",
+      "area": "mountain_road",
+      "name": "哨塔侧路·守门人",
+      "layer": 3,
+      "requiredChoice": "bridge",
+      "requiredFlag": "world.choice.bridge",
+      "entryFlag": "world.choice.bridge",
+      "mode": "boss_direct",
+      "description": "修桥后可绕过碎石坡和哨塔外沿。交勘察、听简报后从侧路挑战守门人。",
+      "successText": "哨塔侧路已经走通；回镇传送点保留，首领不重复结算。"
+    },
+    {
+      "id": "bell_gate",
+      "area": "old_tower",
+      "name": "钟楼旧门·守门人",
+      "layer": 3,
+      "requiredChoice": "clock",
+      "requiredFlag": "world.choice.clock",
+      "entryFlag": "world.choice.clock",
+      "mode": "boss_bell",
+      "description": "旧门后仍是同一位守门人；战斗中按交互键可敲一次铃打断当前招式。",
+      "successText": "钟楼旧门已经走通；铜铃只在本房生效，不提供永久攻击垄断。"
+    }
+  ],
+  "chapterRooms": [
+    {
+      "nodeId": "C1-01",
+      "name": "山道入口",
+      "areaId": "mountain_road",
+      "legacyDungeonId": "trial_1",
+      "roomIndex": 0,
+      "spawns": [
+        {
+          "enemyId": "watcher_guard",
+          "instanceId": "watcher-1",
+          "x": 760,
+          "y": 500
+        }
+      ],
+      "entrances": [
+        {
+          "route": "standard",
+          "worldRouteId": "mountain_trial",
+          "priorClaims": [],
+          "priorClears": []
+        }
+      ]
+    },
+    {
+      "nodeId": "C1-02",
+      "name": "碎石坡",
+      "areaId": "mountain_road",
+      "legacyDungeonId": "trial_2",
+      "roomIndex": 1,
+      "spawns": [
+        {
+          "enemyId": "stone_thrower",
+          "instanceId": "thrower-1",
+          "x": 850,
+          "y": 448
+        },
+        {
+          "enemyId": "stone_thrower",
+          "instanceId": "thrower-2",
+          "x": 760,
+          "y": 560
+        }
+      ],
+      "entrances": [
+        {
+          "route": "standard",
+          "worldRouteId": "mountain_trial",
+          "priorClaims": [
+            "c1_c01_clear",
+            "c1_q01_patrol_report"
+          ],
+          "priorClears": [
+            "clear:C1-01"
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "C1-03",
+      "name": "哨塔外沿",
+      "areaId": "mountain_road",
+      "legacyDungeonId": "",
+      "roomIndex": 3,
+      "spawns": [
+        {
+          "enemyId": "watcher_guard",
+          "instanceId": "watcher-1",
+          "x": 620,
+          "y": 500
+        },
+        {
+          "enemyId": "stone_thrower",
+          "instanceId": "thrower-1",
+          "x": 780,
+          "y": 560
+        }
+      ],
+      "entrances": [
+        {
+          "route": "standard",
+          "worldRouteId": "mountain_trial",
+          "priorClaims": [
+            "c1_c01_clear",
+            "c1_q01_patrol_report",
+            "c1_c02_clear",
+            "c1_q02_slope_survey"
+          ],
+          "priorClears": [
+            "clear:C1-01",
+            "clear:C1-02"
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "C1-04",
+      "name": "旧门守门人",
+      "areaId": "old_tower",
+      "legacyDungeonId": "trial_3",
+      "roomIndex": 2,
+      "spawns": [
+        {
+          "enemyId": "gatekeeper",
+          "instanceId": "gatekeeper-1",
+          "x": 830,
+          "y": 500
+        }
+      ],
+      "entrances": [
+        {
+          "route": "standard",
+          "worldRouteId": "mountain_trial",
+          "priorClaims": [
+            "c1_c01_clear",
+            "c1_q01_patrol_report",
+            "c1_c02_clear",
+            "c1_q02_slope_survey",
+            "c1_c03_clear",
+            "c1_q03_tower_route",
+            "c1_q04_tower_briefing"
+          ],
+          "priorClears": [
+            "clear:C1-01",
+            "clear:C1-02",
+            "clear:C1-03"
+          ]
+        },
+        {
+          "route": "bridge",
+          "worldRouteId": "sentry_route",
+          "priorClaims": [
+            "c1_c01_clear",
+            "c1_q01_patrol_report",
+            "c1_c02_clear",
+            "c1_q02_slope_survey",
+            "c1_c03_clear",
+            "c1_q03_tower_route",
+            "c1_q04_tower_briefing"
+          ],
+          "priorClears": [
+            "clear:C1-01"
+          ]
+        },
+        {
+          "route": "clock",
+          "worldRouteId": "bell_gate",
+          "priorClaims": [
+            "c1_c01_clear",
+            "c1_q01_patrol_report",
+            "c1_c02_clear",
+            "c1_q02_slope_survey",
+            "c1_c03_clear",
+            "c1_q03_tower_route",
+            "c1_q04_tower_briefing"
+          ],
+          "priorClears": [
+            "clear:C1-01"
+          ]
+        }
+      ]
+    },
+    {
+      "nodeId": "C2-01",
+      "name": "空车轨道",
+      "areaId": "echo_mine",
+      "legacyDungeonId": "",
+      "roomIndex": 4,
+      "spawns": [
+        {
+          "enemyId": "mine_shield",
+          "instanceId": "rail-1",
+          "x": 508,
+          "y": 500
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C2-02",
+      "name": "提斗台",
+      "areaId": "echo_mine",
+      "legacyDungeonId": "",
+      "roomIndex": 5,
+      "spawns": [
+        {
+          "enemyId": "mine_shield",
+          "instanceId": "rail-1",
+          "x": 544,
+          "y": 500
+        },
+        {
+          "enemyId": "mine_slinger",
+          "instanceId": "ore-1",
+          "x": 766,
+          "y": 500
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C2-03",
+      "name": "提升井",
+      "areaId": "echo_mine",
+      "legacyDungeonId": "",
+      "roomIndex": 6,
+      "spawns": [
+        {
+          "enemyId": "mine_shield",
+          "instanceId": "rail-1",
+          "x": 600,
+          "y": 458
+        },
+        {
+          "enemyId": "mine_slinger",
+          "instanceId": "ore-1",
+          "x": 806,
+          "y": 502
+        },
+        {
+          "enemyId": "mine_shield",
+          "instanceId": "rail-2",
+          "x": 670,
+          "y": 544
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C2-04",
+      "name": "铜轨中枢",
+      "areaId": "echo_mine",
+      "legacyDungeonId": "",
+      "roomIndex": 7,
+      "spawns": [
+        {
+          "enemyId": "mine_overseer",
+          "instanceId": "foreman-1",
+          "x": 538,
+          "y": 500
+        },
+        {
+          "enemyId": "mine_slinger",
+          "instanceId": "ore-1",
+          "x": 762,
+          "y": 500
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C3-01",
+      "name": "潮尺滩",
+      "areaId": "rift_vale",
+      "legacyDungeonId": "",
+      "roomIndex": 8,
+      "spawns": [
+        {
+          "enemyId": "rift_siphon",
+          "instanceId": "c3-01-post",
+          "x": 422,
+          "y": 500
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C3-02",
+      "name": "回流堤",
+      "areaId": "rift_vale",
+      "legacyDungeonId": "",
+      "roomIndex": 9,
+      "spawns": [
+        {
+          "enemyId": "rift_siphon",
+          "instanceId": "c3-02-post",
+          "x": 426,
+          "y": 500
+        },
+        {
+          "enemyId": "rift_warden",
+          "instanceId": "c3-02-hammer",
+          "x": 578,
+          "y": 534
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C3-03",
+      "name": "潮眼",
+      "areaId": "rift_vale",
+      "legacyDungeonId": "",
+      "roomIndex": 10,
+      "spawns": [
+        {
+          "enemyId": "rift_siphon",
+          "instanceId": "c3-03-near",
+          "x": 424,
+          "y": 500
+        },
+        {
+          "enemyId": "rift_warden",
+          "instanceId": "c3-03-hammer",
+          "x": 768,
+          "y": 548
+        },
+        {
+          "enemyId": "rift_siphon",
+          "instanceId": "c3-03-far",
+          "x": 606,
+          "y": 484
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C3-04",
+      "name": "逆潮闸心",
+      "areaId": "rift_vale",
+      "legacyDungeonId": "",
+      "roomIndex": 11,
+      "spawns": [
+        {
+          "enemyId": "rift_lockmaster",
+          "instanceId": "c3-04-boss",
+          "x": 482,
+          "y": 500
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C4-01",
+      "name": "月晷外廊",
+      "areaId": "moon_court",
+      "legacyDungeonId": "",
+      "roomIndex": 12,
+      "spawns": [
+        {
+          "enemyId": "court_mirror",
+          "instanceId": "mirror-1",
+          "x": 580,
+          "y": 500
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C4-02",
+      "name": "复写天井",
+      "areaId": "moon_court",
+      "legacyDungeonId": "",
+      "roomIndex": 13,
+      "spawns": [
+        {
+          "enemyId": "court_scribe",
+          "instanceId": "scribe-1",
+          "x": 600,
+          "y": 500
+        },
+        {
+          "enemyId": "court_mirror",
+          "instanceId": "mirror-1",
+          "x": 530,
+          "y": 452
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C4-03",
+      "name": "连镜回廊",
+      "areaId": "moon_court",
+      "legacyDungeonId": "",
+      "roomIndex": 14,
+      "spawns": [
+        {
+          "enemyId": "court_mirror",
+          "instanceId": "mirror-1",
+          "x": 510,
+          "y": 452
+        },
+        {
+          "enemyId": "court_scribe",
+          "instanceId": "scribe-1",
+          "x": 765,
+          "y": 500
+        },
+        {
+          "enemyId": "court_mirror",
+          "instanceId": "mirror-2",
+          "x": 610,
+          "y": 554
+        }
+      ],
+      "entrances": []
+    },
+    {
+      "nodeId": "C4-04",
+      "name": "晷心深庭",
+      "areaId": "moon_court",
+      "legacyDungeonId": "",
+      "roomIndex": 15,
+      "spawns": [
+        {
+          "enemyId": "court_keeper",
+          "instanceId": "keeper-1",
+          "x": 675,
+          "y": 488
+        },
+        {
+          "enemyId": "court_scribe",
+          "instanceId": "scribe-1",
+          "x": 585,
+          "y": 548
+        }
+      ],
+      "entrances": []
+    }
+  ],
+  "riftRules": [
+    {
+      "nodeId": "C3-01",
+      "instanceId": "c3-01-post",
+      "mainAttackId": "rift_ebb",
+      "openingMs": 300,
+      "drainMp": 36
+    },
+    {
+      "nodeId": "C3-02",
+      "instanceId": "c3-02-post",
+      "mainAttackId": "rift_ebb",
+      "openingMs": 540,
+      "drainMp": 36
+    },
+    {
+      "nodeId": "C3-02",
+      "instanceId": "c3-02-hammer",
+      "mainAttackId": "rift_hammer",
+      "openingMs": 0,
+      "drainMp": 0
+    },
+    {
+      "nodeId": "C3-03",
+      "instanceId": "c3-03-near",
+      "mainAttackId": "rift_ebb",
+      "openingMs": 200,
+      "drainMp": 36
+    },
+    {
+      "nodeId": "C3-03",
+      "instanceId": "c3-03-hammer",
+      "mainAttackId": "rift_hammer",
+      "openingMs": 600,
+      "drainMp": 0
+    },
+    {
+      "nodeId": "C3-03",
+      "instanceId": "c3-03-far",
+      "mainAttackId": "rift_flood",
+      "openingMs": 1350,
+      "drainMp": 48
+    },
+    {
+      "nodeId": "C3-04",
+      "instanceId": "c3-04-boss",
+      "mainAttackId": "rift_reflux",
+      "openingMs": 300,
+      "drainMp": 70
+    }
+  ]
+}

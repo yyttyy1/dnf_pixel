@@ -1,0 +1,11 @@
+id,name,class,kind,mp,cooldown,charges,target,facing,moveAllowed,interruptible,guard,overrideSlots
+swordsman_basic_attack,普通攻击,swordsman,active,0,0.35,1,direction,cursor,false,false,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_chase,追斩,swordsman,active,20,4,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_break,破势,swordsman,active,25,8,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_guard,回风守,swordsman,active,0,5,1,self,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_whirlwind,旋风,swordsman,active,32,6,1,self,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_parry,招架,swordsman,active,12,5,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_skyfall,天落,swordsman,active,46,10,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_edge_storm,刃风,swordsman,active,60,14,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_star_lift,挑星,swordsman,active,18,3,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active
+swordsman_far_arc,远岫,swordsman,active,30,5.5,1,direction,input,false,true,false,segments[].durationScale|segments[].carrier|segments[].events[].active

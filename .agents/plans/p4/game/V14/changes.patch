@@ -1,0 +1,1726 @@
+--- a/Assets/Campaign/Runtime/Adventure/ArchiveFence.cs
++++ b/Assets/Campaign/Runtime/Adventure/ArchiveFence.cs
+@@ -9,7 +9,7 @@
+     {
+         // The envelope stays at v6 while the available skills and side activities change.
+         // Gate the directory before roster recovery can publish a new character.
+-        internal const int ReaderVersion = 13;
++        internal const int ReaderVersion = 14;
+ 
+         // An older process can still hold exactly the same v6 bytes after a directory
+         // upgrade. Check the marker under its writer lock, before replacing either copy.
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -194,6 +194,7 @@
+                 if (ResidentClick()) SetAtlas(AtlasPage.Residents);
+                 return;
+             }
++            if (game.ActiveSite == "notice_board" && game.Festival?.Open == true) { DrawLanternNotice(); return; }
+             if (tab == 5) { StreetMap(); return; }
+             Panel(28,24,1224,82);
+             Label(58,42,389,"暮铃镇   /   远征手记",title);
+--- a/Assets/Campaign/Runtime/Adventure/CampaignSounds.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignSounds.cs
+@@ -73,6 +73,7 @@
+                     if (item.id=="Reset") mixer.Clear();
+                     else if (item.id=="StopPreview") mixer.Stop("UiPreview");
+                     else if (item.id=="StopPulse") mixer.Stop("TrialPulseWarning");
++                    else if (item.id==DnfPixel.LanternWalk.LanternCues.Stop) LanternVoices.Stop(mixer);
+                     else if (mixer.SfxGain>0 && Clip(item.id)) mixer.Emit(item.id,item.ms);
+                 }
+                 if (!ready) return;
+--- a/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignTown.cs
+@@ -58,6 +58,7 @@
+         void EndSite()
+         {
+             HuntOffer = null;
++            EndLantern();
+             ActiveSite = null;
+             SiteTab = dialogIndex = 0;
+             dialog.Clear();
+@@ -117,6 +118,7 @@
+                     foreach (var offer in siteOffers)
+                         if (offer.site == id) AddSiteOption(offer.index);
+                     if (!journal) OfferRange();
++                    if (journal) OfferLantern();
+                     if (dialog.Count == 1) SiteTab = tab;
+                     break;
+                 case "inn":
+@@ -178,6 +180,7 @@
+             }
+             if (index == 1 && HuntOffer != null) { EnterHunt(); return; }
+             if (RumorPanel > 1) { RespondAtLandmark(RumorPanel, index); return; }
++            if (PickLantern(index)) return;
+             var item = dialog[index];
+             if (ActiveSite == "dojo" && PickRange(item.option)) return;
+             if (item.tab != 0) { SiteTab = item.tab; return; }
+--- a/Assets/Campaign/Runtime/Adventure/FerryRoutes.cs
++++ b/Assets/Campaign/Runtime/Adventure/FerryRoutes.cs
+@@ -17,7 +17,7 @@
+ 
+         readonly Route[] routes = {
+             new Route(FerryBoard.Mist, "雾渡 · 夜航", "在缆桥和苇滩之间选路，取得信号后去北栈桥试灯。返埠后可另选一条路。", "登船去雾渡"),
+-            new Route(FerryBoard.Lantern, "巡灯街 · 百工灯会", "引车到两座灯台，亲手点灯守火。失火可追回，也可等傀儡开罩。先点哪盏？", "先点铜叶", "先点纸鸢"),
++            new Route(FerryBoard.Lantern, "巡灯街 · 百工灯会", "本场用基础招式，原装配保留。引车点亮两台，失火可追回或等开罩。先点哪盏？", "先点铜叶", "先点纸鸢"),
+             new Route(FerryBoard.Mirror, "双影馆 · 演武", "留位引光，拨镜破屏后反击。完整演武可留纪念，单段练习不结算。", "完整演武", "练一段 · 留位", "练一段 · 折返", "练一段 · 破屏")
+         };
+         readonly List<Route> visible = new List<Route>();
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternActions.cs
+@@ -0,0 +1,189 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.LanternWalk
++{
++    // Festival loadout: base actions only. No profile, gear callbacks or reward ledger.
++    public sealed partial class LanternDuel
++    {
++        public int X { get; private set; }
++        public int Y { get; private set; }
++        public int Facing { get; private set; }
++        public int MaxHp => 100;
++        public int MaxMp => 100;
++        public int Hp { get; private set; } = 100;
++        public int Mp { get; private set; } = 100;
++        public bool Summoner { get; }
++        public CombatAction Action { get; private set; }
++        public int JumpHeight => (int)Math.Round(26 * Math.Sin(Math.PI * jump / 68));
++        public int PartnerHits { get; private set; }
++        public bool PartnerActive => pact != null && pact.IsActive(0);
++        public bool OwlActive => pact != null && pact.IsActive(1);
++        public bool StoneActive => pact != null && pact.IsActive(2);
++        public int LastHitTick { get; private set; } = -100;
++        public int LastHurtTick { get; private set; } = -100;
++        public int LastGuardTick { get; private set; } = -100;
++        public string Segment => active?.SegmentId;
++        public float SegmentT => active?.SegmentProgress ?? 0f;
++        public SummonEvent LastSummon { get; private set; }
++        public int LastSummonTick { get; private set; } = -100;
++        public int JumpTicks => jump;
++        public int WardTicks => pact?.Ward ?? 0;
++
++        int jump, chase;
++        SkillTimeline[] moves;
++        SkillTimeline active;
++        SummonPact pact;
++
++        void PrepareActions(CombatConfig config)
++        {
++            if (config == null) throw new ArgumentNullException(nameof(config));
++            if (Summoner) pact = new SummonPact(null, null, null);
++            else moves = new[] {
++                new SkillTimeline(config, "swordsman_basic_attack"), new SkillTimeline(config, "swordsman_chase"),
++                new SkillTimeline(config, "swordsman_break"), new SkillTimeline(config, "swordsman_guard")
++            };
++        }
++
++        void CloseActions()
++        {
++            pact?.Dismiss();
++            active?.CancelCurrent();
++            active = null;
++            Action = CombatAction.None;
++            jump = 0;
++        }
++
++        void ReadOwner(CombatCommand c)
++        {
++            if (jump > 0) jump--;
++            if (chase > 0) chase--;
++            pact?.AgeOneTick();
++            bool free = active == null && Tick - LastHurtTick >= 16;
++            if (free)
++            {
++                if (c.Horizontal != 0) Facing = c.Horizontal;
++                int speed = c.Horizontal != 0 && c.Depth != 0 ? 1 + Tick % 2 : 2;
++                X = Math.Clamp(X + speed * c.Horizontal, LanternRoute.West, LanternRoute.East);
++                Y = Math.Clamp(Y + c.Depth, LanternRoute.North, LanternRoute.South);
++                if (jump == 0 && c.Jump) jump = 68;
++            }
++            if (Summoner) ReadPact(free && jump == 0 ? c : default);
++            else ReadSword((free || Action == CombatAction.BasicAttack) && jump == 0 ? c : default);
++        }
++
++        void ReadSword(CombatCommand c)
++        {
++            if (c.Chase && chase > 0 && Start(CombatAction.Chase)) chase = 0;
++            else if (active == null && c.Break) Start(CombatAction.Break);
++            else if (active == null && c.Guard) Start(CombatAction.Guard);
++            else if (c.BasicAttack) Start(CombatAction.BasicAttack);
++            foreach (var move in moves) if (move != active) move.Advance(CombatFrameClock.TickMs, null);
++            if (active == null) return;
++            string previous = Segment;
++            active.Advance(CombatFrameClock.TickMs, SwordHit);
++            if (Action == CombatAction.Chase && previous == "dash" && Segment == "strike")
++                X = Math.Clamp(X + Facing * 46, LanternRoute.West, LanternRoute.East);
++            if (!active.IsCasting) { active = null; Action = CombatAction.None; }
++        }
++
++        bool Start(CombatAction next)
++        {
++            var move = moves[(int)next - 1];
++            if (move.MpCost > Mp || !move.TryStart()) return false;
++            if (active != move) active?.CancelCurrent();
++            active = move;
++            Action = next;
++            Mp -= (int)move.MpCost;
++            return true;
++        }
++
++        bool SwordHit(SkillEvent hit)
++        {
++            // Campaign floor is 1194 px wide. Keep actor overlap tolerance at either scale.
++            int reach = (int)Math.Round((hit.offset[0] + hit.size[0] / 2f) * 640 / 1194) + 12;
++            bool landed = Strike(reach, 22, (int)hit.damage);
++            if (landed && Action == CombatAction.BasicAttack) { chase = 54; Mp = Math.Min(MaxMp, Mp + 8); }
++            return landed;
++        }
++
++        void ReadPact(CombatCommand c)
++        {
++            if (c.Ward && pact.WardCooldown == 0)
++            {
++                pact.Ward = SummonPact.WardTime;
++                pact.WardCooldown = SummonPact.WardRest;
++                Remember("ward", "cast");
++                pact.WardSequence = pact.Sequence;
++            }
++            if (c.BasicAttack && pact.Hand == 0)
++            {
++                pact.Hand = 40;
++                Remember("basic", "cast");
++                if (Strike(78, 22, 12)) Mp = Math.Min(MaxMp, Mp + 8);
++            }
++            else if (c.Chase) Order(0);
++            else if (c.Break) Order(1);
++            else if (c.Guard) Order(2);
++            Action = pact.Hand > 0 ? CombatAction.BasicAttack : pact.Ward > 0 ? CombatAction.Guard :
++                pact.Cast > 0 ? CombatAction.EquippedSkill : CombatAction.None;
++        }
++
++        void Remember(string key, string outcome, int slot = -1, int cost = 0)
++        {
++            LastSummon = new SummonEvent(pact.RunId, ++pact.Sequence, slot < 0 ? 0 : pact.Instance[slot], 0,
++                "summon.command." + key, outcome, cost);
++            LastSummonTick = Tick;
++        }
++
++        // Every partner strike comes from a fresh command edge. The first fox/stone
++        // order only summons; the owl intercepts on its first command as in J26.
++        void Order(int slot)
++        {
++            bool summon = !pact.IsActive(slot);
++            int cost = slot == 1 ? 25 : slot == 0 ? summon ? 32 : 20 : summon ? 22 : 0;
++            if (Mp < cost || slot == 1 && pact.OwlCooldown > 0 || !summon &&
++                (slot == 0 && pact.FoxCooldown > 0 || slot == 2 && pact.StoneCooldown > 0)) return;
++            Mp -= cost;
++            pact.Cast = 36;
++            if (summon)
++            {
++                pact.Instance[slot] = ++pact.NextPet;
++                pact.Remaining[slot] = SummonPact.Duration;
++            }
++            Remember(slot == 0 ? "ember" : slot == 1 ? "mist" : "stone",
++                summon ? slot == 1 ? "cast_and_summon" : "summon" :
++                slot == 0 ? "pursuit" : slot == 1 ? "intercept" : "bash", slot, cost);
++            if (summon && slot != 1) return;
++            if (slot == 0) pact.FoxCooldown = SummonPact.FoxRest;
++            if (slot == 1) pact.OwlCooldown = SummonPact.OwlRest;
++            if (slot == 2) pact.StoneCooldown = 240;
++            Strike(slot == 0 ? 180 : slot == 1 ? 380 : 92, slot == 1 ? 44 : 24,
++                slot == 0 ? 27 : slot == 1 ? 23 : 13, true);
++        }
++
++        void Sweep(int damage)
++        {
++            if (Math.Abs(X - WarningX) > WarningHalfWidth || Math.Abs(Y - WarningY) > WarningHalfDepth ||
++                JumpHeight >= 16) return;
++            if (Summoner ? pact.Ward > 0 : Facing == -EnemyFacing && (Segment == "perfect" || Segment == "guard"))
++            {
++                LastGuardTick = Tick;
++                Mp = Math.Min(MaxMp, Mp + 16);
++                if (Summoner)
++                {
++                    bool perfect = Facing == -EnemyFacing && pact.Ward > SummonPact.WardTime - SummonPact.PerfectTime;
++                    LastSummon = new SummonEvent(pact.RunId, pact.WardSequence, 0, 0,
++                        "summon.guard.success", perfect ? "perfect" : "success", 16);
++                    LastSummonTick = Tick;
++                }
++                return;
++            }
++            Hp = Math.Max(0, Hp - damage);
++            LastHurtTick = Tick;
++            active?.CancelCurrent();
++            active = null;
++            Action = CombatAction.None;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternAppearance.cs
+@@ -0,0 +1,100 @@
++using DnfPixel.Combat;
++using DnfPixel.LanternWalk;
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class BattleHeroPose
++    {
++        internal void Lantern(LanternDuel d,bool moving)
++        {
++            float u = d.SegmentT;
++            var segment = d.Segment;
++            if (d.Hp <= 0) Set("hurt",110);
++            else if (d.Action == CombatAction.Guard)
++                Set("D",segment == "perfect" ? 150*u : segment == "guard" ? 150+160*u : 310+100*u);
++            else if (d.Action == CombatAction.Break) Slash("S",segment,u,.45f,280,343,420,600);
++            else if (d.Action == CombatAction.Chase) Slash("A",segment,u,.35f,90,128.5f,200,380);
++            else if (d.Action == CombatAction.BasicAttack) Slash("X",segment,u,.35f,200,249,340,520);
++            else if (d.Tick-d.LastHurtTick<16) Set("hurt",(d.Tick-d.LastHurtTick)*1000f/120);
++            else if (d.JumpTicks>0) Set("jump",(68-d.JumpTicks)*560f/68);
++            else Set(moving ? "run" : "idle",d.Tick*1000f/120 % (moving ? 420 : 1680));
++        }
++    }
++
++    internal sealed partial class BattleHeroArt
++    {
++        internal (string,int) LanternPose(LanternDuel d,bool moving)
++        {
++            pose.Lantern(d,moving);
++            if (!clips.TryGetValue(pose.Clip,out var frames) || frames.Count==0) return ("idle",0);
++            int i=frames.Count-1;
++            while (i>0 && frames[i].ms>pose.Ms+.0001f) i--;
++            return (pose.Clip=="idle" ? "combatIdle" : pose.Clip,i);
++        }
++    }
++
++    internal sealed partial class Signal
++    {
++        internal static int LanternPose(LanternDuel d)
++        {
++            if (d.Hp<=0) return DownDefeated.Slot(0,d.Facing);
++            if (d.Tick-d.LastHurtTick<16) return HurtGround.Slot(d.Tick-d.LastHurtTick,d.Facing);
++            if (d.JumpTicks>0) return JumpNormal.Slot(68-d.JumpTicks,d.Facing);
++            var signal=Order(d.LastSummon);
++            int tick=d.Tick-d.LastSummonTick;
++            if (signal!=null && tick<signal.Duration && d.Action!=CombatAction.None)
++                return signal.Slot(tick,d.Facing);
++            if (d.WardTicks>0) return WardCast.Slot(SummonPact.WardTime-d.WardTicks,d.Facing);
++            return -1;
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        sealed partial class LanternVisit
++        {
++            readonly BattleHeroArt swordArt = new BattleHeroArt();
++            readonly Texture2D[] pets = new Texture2D[3];
++            static readonly string[] species = { "ember", "mist", "stone" };
++
++            void Partner(int slot,int dx,int dy)
++            {
++                if (!pets[slot]) pets[slot]=Resources.Load<Texture2D>("P4/familiar/"+species[slot]);
++                int x=run.X+dx*run.Facing;
++                if (x<28 || x>612) x=2*run.X-x;
++                if (pets[slot]) Cell(pets[slot],run.Age/15%8,At(x-24,run.Y+dy-42,48,48),64,run.Facing<0);
++            }
++
++            (string,int) Pose()
++            {
++                if (!run.Summoner)
++                {
++                    if (D!=null) return swordArt.LanternPose(D,run.Moving);
++                    return run.Moving ? ("town",24+run.Age*10/36%14) : ("idle",run.Age/34%6);
++                }
++                if (D!=null)
++                {
++                    int action=Signal.LanternPose(D);
++                    if (action>=0) return ("action",action);
++                }
++                return run.Moving ? ("motion",(run.Facing<0 ? 24 : 16)+run.Age/4%8) : ("idle",run.Age/12%60);
++            }
++
++            void Owner()
++            {
++                if (D?.PartnerActive==true) Partner(0,48,-6);
++                if (D?.OwlActive==true) Partner(1,-48,-32);
++                if (D?.StoneActive==true) Partner(2,-37,10);
++                // During the escort the owner stands on the near side of the shaft. Keep
++                // the virtual foot at the actual interaction point; never move combat art.
++                int x=run.X, y=run.Y;
++                Box(At(x-12,y-2,24,4),new Color32(35,22,39,112));
++                var (clip,slot)=Pose();
++                var rect=At(x-TownMotion.FootX,y-TownMotion.FootY-(D?.JumpHeight??0),TownMotion.DrawWidth,TownMotion.DrawHeight);
++                if (!ui.cards.Paint(rect,ui.Appearance,clip,slot,run.Facing))
++                    ui.Label(2*x-64,2*y-68,150,"角色图像缺失",ui.small);
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternAudio.cs
+@@ -0,0 +1,30 @@
++using DnfPixel.LanternWalk;
++
++namespace DnfPixel.Adventure
++{
++    internal static class LanternVoices
++    {
++        internal static void Stop(CampaignMixer mixer)
++        {
++            foreach (var voice in mixer.Voices)
++                if (voice != null && voice.Id.StartsWith("Lantern",System.StringComparison.Ordinal))
++                    mixer.Stop(voice.Id);
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        readonly LanternCues lanternCues = new LanternCues();
++
++        partial void LanternSound(LanternRoute route, LanternDuel duel, LanternBeat beat)
++        {
++            var cue = lanternCues.Observe(route,duel,beat);
++            if (cue.id != null) sounds?.Queue(cue.id,cue.ms);
++        }
++
++        void LeaveLantern(LanternRoute route)
++        {
++            if (lanternCues.Leave(route)) sounds?.Queue(LanternCues.Stop,0);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternContract.cs
+@@ -0,0 +1,17 @@
++using System;
++
++namespace DnfPixel.LanternWalk
++{
++    // The first stand supplies the cue. The second stand holds the contested flame.
++    public enum LanternOrder { CopperFirst = 1, KiteFirst = 2 }
++    public enum LanternAid { None = 0, SideLight = 1, WindVane = 2 }
++    public enum LanternState { Unlit, Burning, Stolen, Recovered }
++    public enum LanternEnding { None, Guarded, Reclaimed, Uncovered }
++
++    // One authoritative 120 Hz combat tick. Combine simultaneous events before delivery.
++    [Flags]
++    public enum LanternBeat
++    {
++        None = 0, Theft = 1, Reclaim = 2, Sealed = 4, Uncovered = 8, Cleared = 16, Fallen = 32
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternCues.cs
+@@ -0,0 +1,76 @@
++using System;
++
++namespace DnfPixel.LanternWalk
++{
++    // A presentation cursor, owned by the local UI. Read only after Step + Resolve.
++    internal sealed class LanternCues
++    {
++        internal const string Stop = "StopLantern";
++        LanternRoute current;
++        LanternState copper, kite;
++        int attempt, cart, wheelAt, lastTick;
++
++        internal bool Leave(LanternRoute route)
++        {
++            if (current != route) return false;
++            current = null;
++            return true;
++        }
++
++        internal (string id,int ms) Observe(LanternRoute route, LanternDuel duel, LanternBeat beat)
++        {
++            if (route.Left) return Leave(route) ? (Stop,0) : default;
++            if (route != current || attempt != route.Attempt)
++            {
++                bool retry = current != null;
++                current = route;
++                attempt = route.Attempt;
++                cart = 320;
++                wheelAt = lastTick = -1;
++                copper = kite = LanternState.Unlit;
++                if (retry) return (Stop,0);
++            }
++
++            if (duel == null || duel.Tick == 0)
++            {
++                bool moved = cart != route.CartX;
++                bool litCopper = copper == LanternState.Unlit && route.Copper == LanternState.Burning;
++                bool litKite = kite == LanternState.Unlit && route.Kite == LanternState.Burning;
++                cart = route.CartX;
++                copper = route.Copper;
++                kite = route.Kite;
++                if (litCopper || litKite)
++                {
++                    wheelAt = -1;
++                    return (litCopper ? "LanternCopper" : "LanternKite",0);
++                }
++                if (!moved) return default;
++                if (route.Docked) return ("LanternDock",0);
++                // Count distance, not callbacks. Leave the final stretch clear for the brake.
++                if (Math.Abs(cart-wheelAt) >= 36 && Math.Abs(cart-route.TargetX) >= 22)
++                {
++                    wheelAt = cart;
++                    return ("LanternWheel",0);
++                }
++                return default;
++            }
++
++            if (duel.Tick != route.Tick || duel.Tick <= lastTick) return default;
++            lastTick = duel.Tick;
++            if ((beat & LanternBeat.Fallen) != 0) return (Stop,0);
++            // A hit can close the bag AND take the flame in one tick. Play only its result.
++            if ((beat & LanternBeat.Reclaim) != 0) return ("LanternReclaim",0);
++            if ((beat & LanternBeat.Uncovered) != 0) return ("LanternFree",0);
++            if ((beat & LanternBeat.Sealed) != 0) return ("LanternSeal",0);
++            if ((beat & LanternBeat.Theft) != 0) return ("LanternTheft",0);
++            if (!route.InCombat || duel.PhaseTick != 0) return default;
++            return duel.Phase switch {
++                MaskPhase.Grab => ("LanternGrab", LanternDuel.GrabTicks * 1000 / 120),
++                MaskPhase.Pounce when duel.Warning => ("LanternPounce",600),
++                MaskPhase.Raise => ("LanternRaise", LanternDuel.RaiseTicks * 1000 / 120),
++                MaskPhase.Open => ("LanternOpen",0),
++                _ => default
++            };
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternDuel.cs
+@@ -0,0 +1,211 @@
++using System;
++using DnfPixel.Combat;
++
++namespace DnfPixel.LanternWalk
++{
++    public enum MaskPhase { Approach, Grab, Flee, Pounce, Stun, Arrive, Lure, Raise, Swing, Open, Finish, Fallen }
++
++    // One visit owns one duel. The route is the only writer of stand and reward state.
++    public sealed partial class LanternDuel
++    {
++        public const int GrabTicks = 96, EscapeTicks = 192, RaiseTicks = 108, SwingTicks = 28, OpenTicks = 186;
++        const int PounceTicks = 72, StunTicks = 108;
++        public LanternAid Aid { get; }
++        public int Tick { get; private set; }
++        public int PhaseTick { get; private set; }
++        public MaskPhase Phase { get; private set; }
++        public LanternEnding Ending { get; private set; }
++        public bool Puppet { get; private set; }
++        public bool Sealed { get; private set; }
++        public bool Carrying => Phase == MaskPhase.Flee;
++        public int EnemyX { get; private set; }
++        public int EnemyY { get; private set; }
++        public int EnemyFacing { get; private set; }
++        public int EnemyHp { get; private set; }
++        public int MaxEnemyHp => Puppet ? 60 : 36;
++        public int StandX => Aid == LanternAid.SideLight ? LanternRoute.KiteX : LanternRoute.CopperX;
++        public bool Done => Phase == MaskPhase.Finish || Phase == MaskPhase.Fallen;
++        public bool HasDecoy => (Phase == MaskPhase.Approach || Phase == MaskPhase.Flee) && Math.Abs(EnemyY - DecoyY) >= 36;
++        public int DecoyX => EnemyX;
++        public int DecoyY => 2 * LanternRoute.StandY - EnemyY;
++        public bool Warning => Phase == MaskPhase.Raise || Phase == MaskPhase.Pounce && locked;
++        public int WarningHalfWidth => Puppet ? 64 : 48;
++        public int WarningHalfDepth => Puppet ? 32 : 23;
++        public int WarningX => EnemyX + EnemyFacing * WarningHalfWidth;
++        public int WarningY => EnemyY;
++        public bool SafeSide => Puppet && (Warning || Phase == MaskPhase.Swing || Phase == MaskPhase.Open);
++        public int SafeX => EnemyX - EnemyFacing * 38;
++        public int SafeY => EnemyY;
++
++        readonly int towardStand, lane;
++        LanternBeat events;
++        LanternEnding outcome = LanternEnding.Guarded;
++        bool locked;
++
++        public LanternDuel(LanternAid aid, bool summoner, int x, int y, CombatConfig config)
++        {
++            if (aid != LanternAid.SideLight && aid != LanternAid.WindVane)
++                throw new ArgumentOutOfRangeException(nameof(aid));
++            Aid = aid;
++            towardStand = aid == LanternAid.SideLight ? 1 : -1;
++            lane = (x + y) % 2 == 0 ? -towardStand : towardStand;
++            X = Math.Clamp(x, LanternRoute.West, LanternRoute.East);
++            Y = Math.Clamp(y, LanternRoute.North, LanternRoute.South);
++            Facing = -towardStand;
++            Summoner = summoner;
++            PrepareActions(config);
++            EnemyFacing = towardStand;
++            EnemyX = StandX - towardStand * 156;
++            EnemyY = LanternRoute.StandY + lane * 44;
++            EnemyHp = MaxEnemyHp;
++            Enter(MaskPhase.Approach);
++        }
++
++        public LanternBeat Step(CombatCommand command)
++        {
++            if (Done) return LanternBeat.None;
++            Tick++;
++            PhaseTick++;
++            events = LanternBeat.None;
++            MoveEnemy();
++            ReadOwner(command);
++            // A strike on the bag-closing tick sees the stolen flame. Resolve the two
++            // flags together; at the far end of the chase a hit also beats handoff.
++            if (EnemyHp == 0) Defeated();
++            else ResolvePhase();
++            if (Hp == 0)
++            {
++                Enter(MaskPhase.Fallen);
++                events = LanternBeat.Fallen;
++            }
++            if (Done) CloseActions();
++            return events;
++        }
++
++        void Enter(MaskPhase phase)
++        {
++            Phase = phase;
++            PhaseTick = 0;
++            locked = false;
++        }
++
++        static int Toward(int from, int to, int speed) => from + Math.Clamp(to - from, -speed, speed);
++
++        void MoveEnemy()
++        {
++            switch (Phase)
++            {
++                case MaskPhase.Approach:
++                    EnemyX = Toward(EnemyX, StandX - towardStand * 16, 1);
++                    if (PhaseTick > 102) EnemyY = Toward(EnemyY, LanternRoute.StandY, 2);
++                    break;
++                case MaskPhase.Grab:
++                    if (PhaseTick == GrabTicks) events |= LanternBeat.Theft;
++                    break;
++                case MaskPhase.Flee:
++                    EnemyX = Toward(EnemyX, 320, 1);
++                    EnemyY = Toward(EnemyY, LanternRoute.StandY + lane * 44, 2);
++                    break;
++                case MaskPhase.Pounce:
++                case MaskPhase.Lure:
++                    if (locked) break;
++                    if (X != EnemyX) EnemyFacing = Math.Sign(X - EnemyX);
++                    bool near = Math.Abs(X - EnemyX) <= (Puppet ? 92 : 74);
++                    if (!near) EnemyX = Toward(EnemyX, X, 2);
++                    EnemyY = Toward(EnemyY, Y, 1);
++                    if (near && Math.Abs(Y - EnemyY) <= 16)
++                    {
++                        if (Puppet) Enter(MaskPhase.Raise);
++                        else { locked = true; PhaseTick = 0; }
++                    }
++                    break;
++            }
++        }
++
++        void ResolvePhase()
++        {
++            switch (Phase)
++            {
++                case MaskPhase.Approach when EnemyX == StandX - towardStand * 16:
++                    Enter(MaskPhase.Grab);
++                    break;
++                case MaskPhase.Grab when PhaseTick == GrabTicks:
++                    EnemyFacing = -towardStand;
++                    Enter(MaskPhase.Flee);
++                    break;
++                case MaskPhase.Flee when PhaseTick == EscapeTicks:
++                    events |= LanternBeat.Sealed;
++                    Sealed = true;
++                    Enter(MaskPhase.Pounce);
++                    break;
++                case MaskPhase.Pounce when locked && PhaseTick == PounceTicks:
++                    Sweep(18);
++                    Enter(MaskPhase.Stun);
++                    break;
++                case MaskPhase.Stun when PhaseTick == StunTicks:
++                    Enter(MaskPhase.Pounce);
++                    break;
++                case MaskPhase.Arrive when PhaseTick == 72:
++                    Enter(MaskPhase.Lure);
++                    break;
++                case MaskPhase.Raise when PhaseTick == RaiseTicks:
++                    Sweep(28);
++                    Enter(MaskPhase.Swing);
++                    break;
++                case MaskPhase.Swing when PhaseTick == SwingTicks:
++                    Enter(MaskPhase.Open);
++                    break;
++                case MaskPhase.Open when PhaseTick == OpenTicks:
++                    Enter(MaskPhase.Lure);
++                    break;
++            }
++        }
++
++        bool Strike(int reach, int depth, int power, bool partner = false)
++        {
++            int forward = (EnemyX - X) * Facing;
++            if (forward < -8 || forward > reach || Math.Abs(EnemyY - Y) > depth) return false;
++            if (Puppet)
++            {
++                if (Phase != MaskPhase.Open) return false;
++                if (Sealed)
++                {
++                    if ((X - EnemyX) * EnemyFacing > -8) return false;
++                    events |= LanternBeat.Uncovered;
++                    outcome = LanternEnding.Uncovered;
++                    Sealed = false;
++                }
++            }
++            else if (Phase == MaskPhase.Approach || Phase == MaskPhase.Grab || Carrying)
++            {
++                if (Carrying || (events & LanternBeat.Theft) != 0)
++                {
++                    events |= LanternBeat.Reclaim;
++                    outcome = LanternEnding.Reclaimed;
++                }
++                Enter(MaskPhase.Stun);
++            }
++            EnemyHp = Math.Max(0, EnemyHp - power);
++            if (partner) PartnerHits++;
++            LastHitTick = Tick;
++            return true;
++        }
++
++        void Defeated()
++        {
++            if (Puppet)
++            {
++                Ending = outcome;
++                events |= LanternBeat.Cleared;
++                Enter(MaskPhase.Finish);
++                return;
++            }
++            Puppet = true;
++            EnemyHp = MaxEnemyHp;
++            EnemyX = 320;
++            EnemyY = LanternRoute.StandY;
++            EnemyFacing = X < EnemyX ? -1 : 1;
++            Enter(MaskPhase.Arrive);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternGuide.cs
+@@ -0,0 +1,40 @@
++using System;
++
++namespace DnfPixel.LanternWalk
++{
++    // Called at draw time, even with a muted or absent device. All directions are
++    // screen-relative from the owner's feet, independent of facing and the decoy.
++    internal static class LanternGuide
++    {
++        static string Direction(int dx, int dy)
++        {
++            string x = dx < -4 ? "左" : dx > 4 ? "右" : "";
++            string y = dy < -4 ? "上" : dy > 4 ? "下" : "";
++            return x.Length + y.Length == 0 ? "已到位" : x+y;
++        }
++
++        internal static string Hint(string text, LanternRoute route, LanternDuel duel)
++        {
++            if (route.Stage == LanternStage.Leading)
++            {
++                if (route.Docked && !route.CanLight)
++                    return text+"　灯台："+Direction(route.TargetX-route.X,LanternRoute.StandY-route.Y);
++                if (!route.Docked && !route.AtCart)
++                    return text+"　灯车："+Direction(route.CartX-route.X,LanternRoute.RailY-route.Y);
++                return text; // P46 already names the stand, rail direction and remapped key.
++            }
++            if (!route.InCombat || duel == null) return text;
++            if (duel.SafeSide && (duel.Phase != MaskPhase.Open || duel.Sealed))
++                return text+"　背侧："+Direction(duel.SafeX-duel.X,duel.SafeY-duel.Y);
++            if (duel.Warning)
++            {
++                if (Math.Abs(duel.X-duel.WarningX) > duel.WarningHalfWidth ||
++                    Math.Abs(duel.Y-duel.WarningY) > duel.WarningHalfDepth) return text+"　已离开";
++                bool up = duel.WarningY-duel.WarningHalfDepth > LanternRoute.North;
++                bool down = duel.WarningY+duel.WarningHalfDepth < LanternRoute.South;
++                return text+(up && (!down || duel.Y <= duel.WarningY) ? "　向上避开" : "　向下避开");
++            }
++            return text+(duel.Puppet ? "　灯罩傀：" : "　真身：")+Direction(duel.EnemyX-duel.X,duel.EnemyY-duel.Y);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternMasks.cs
+@@ -0,0 +1,43 @@
++namespace DnfPixel.LanternWalk
++{
++    public sealed partial class LanternDuel
++    {
++        public const int FrameSize = 80, AnchorX = 40, AnchorY = 72, Columns = 8;
++        public string Name => Puppet ? "灯罩傀" : "剪影狸";
++        public string Hint => Phase switch {
++            MaskPhase.Approach => Aid == LanternAid.SideLight ? "侧光照真身，迎面截下布袋" : "跟风标找真身，迎面截下布袋",
++            MaskPhase.Grab => "袋口将合，打断偷火！",
++            MaskPhase.Flee => Aid == LanternAid.SideLight ? "追上亮影，击中夺火！" : "沿风标追击，夺回灯芯！",
++            MaskPhase.Pounce when Warning => "扑击锁向，离开警戒区",
++            MaskPhase.Pounce => Sealed ? "灯芯已封，先击退剪影狸" : "灯芯安全，击退剪影狸",
++            MaskPhase.Stun => "剪影狸失衡，追击！",
++            MaskPhase.Arrive or MaskPhase.Lure => Sealed ? "靠近诱它举罩，绕后取回灯芯" : "靠近诱它抡空罩，等它露出破绽",
++            MaskPhase.Raise or MaskPhase.Swing => "已锁向，绕到傀儡背后",
++            MaskPhase.Open => Sealed ? "罩已掀开，攻击背侧取火！" : "空罩露隙，趁机攻击！",
++            MaskPhase.Fallen => "引车重来，仍可守灯",
++            _ => "灯火齐全，举灯返镇"
++        };
++
++        // Top-left row-major. The last four rows have parallel empty and burning frames.
++        public int SpriteIndex
++        {
++            get
++            {
++                int shell = Sealed ? 4 : 0;
++                return Phase switch {
++                    MaskPhase.Approach => PhaseTick / 9 % 8,
++                    MaskPhase.Grab => 8 + PhaseTick * 8 / GrabTicks,
++                    MaskPhase.Flee => 16 + PhaseTick / 7 % 8,
++                    MaskPhase.Pounce => locked ? 24 + PhaseTick * 4 / PounceTicks : PhaseTick / 9 % 8,
++                    MaskPhase.Stun => 28 + PhaseTick * 4 / StunTicks,
++                    MaskPhase.Arrive or MaskPhase.Lure => 32 + shell + PhaseTick / 14 % 4,
++                    MaskPhase.Raise => 40 + shell + PhaseTick * 4 / RaiseTicks,
++                    MaskPhase.Swing => 48 + shell + PhaseTick * 4 / SwingTicks,
++                    MaskPhase.Open => 56 + shell + PhaseTick / 15 % 4,
++                    MaskPhase.Finish => 59,
++                    _ => Puppet ? 32 + shell : 0
++                };
++            }
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternRoute.cs
+@@ -0,0 +1,141 @@
++using System;
++
++namespace DnfPixel.LanternWalk
++{
++    public enum LanternStage { Leading, Defending, Defeated, Raising, Returned, Aborted }
++
++    // Owner input and encounter ticks only. No profile, wall clock or companion movement.
++    public sealed class LanternRoute
++    {
++        public const string Map = "lantern_walk";
++        public const int CopperX = 144, KiteX = 496, StandY = 204, RailY = 224;
++        public const int West = 48, East = 592, North = 152, South = 284;
++        public const int GuideRadius = 40, TouchRadius = 32;
++        public LanternOrder Order { get; }
++        public LanternStage Stage { get; private set; }
++        public int Attempt { get; private set; }
++        public int Tick { get; private set; }
++        public int X { get; private set; }
++        public int Y { get; private set; }
++        public int CartX { get; private set; }
++        public int Facing { get; private set; }
++        public bool Sealed { get; private set; }
++        public LanternEnding Ending { get; private set; }
++        public LanternAid Aid { get; private set; }
++        public LanternState Copper { get; private set; }
++        public LanternState Kite { get; private set; }
++        public bool InCombat => Stage == LanternStage.Defending;
++        public bool Left => Stage == LanternStage.Aborted || Stage == LanternStage.Returned;
++        public bool FirstCopper => Order == LanternOrder.CopperFirst;
++        public int TargetX => (Aid == LanternAid.None) == FirstCopper ? CopperX : KiteX;
++        public bool Docked => CartX == TargetX;
++        public bool AtCart => Near(CartX, RailY, GuideRadius);
++        public bool CanLight => Stage == LanternStage.Leading && Docked && Near(TargetX, StandY, TouchRadius);
++        public LanternState Flame => FirstCopper ? Kite : Copper;
++        bool heldLast;
++
++        public LanternRoute(LanternOrder order)
++        {
++            if (order != LanternOrder.CopperFirst && order != LanternOrder.KiteFirst)
++                throw new ArgumentOutOfRangeException(nameof(order));
++            Order = order;
++            Start();
++        }
++
++        void Start()
++        {
++            Attempt++;
++            Tick = 0;
++            Stage = LanternStage.Leading;
++            Copper = Kite = LanternState.Unlit;
++            Sealed = false;
++            Ending = LanternEnding.None;
++            Aid = LanternAid.None;
++            X = CartX = 320;
++            Y = RailY;
++            Facing = FirstCopper ? -1 : 1;
++            heldLast = true; // The ferry / retry key cannot light a stand.
++        }
++
++        bool Near(int x, int y, int radius) => (X-x)*(X-x) + (Y-y)*(Y-y) < radius*radius;
++
++        // Called at 120 Hz, using the owner's current axes and remapped interaction edge.
++        // The cart stays put when the owner moves away, stops, or goes against the route.
++        public void Step(int dx, int dy, bool pressed, bool held)
++        {
++            bool edge = pressed && !heldLast;
++            heldLast = held;
++            if (Stage != LanternStage.Leading) return;
++            bool guiding = AtCart;
++            int old = X;
++            X = Math.Max(West, Math.Min(East, X + Math.Sign(dx)));
++            Y = Math.Max(North, Math.Min(South, Y + Math.Sign(dy)));
++            if (dx != 0) Facing = Math.Sign(dx);
++            int travel = Math.Sign(TargetX - CartX);
++            if (guiding && AtCart && X - old == travel && (X - CartX) * travel > 0)
++                CartX += travel;
++            if (!edge || !CanLight) return;
++            if (TargetX == CopperX) Copper = LanternState.Burning;
++            else Kite = LanternState.Burning;
++            if (Aid == LanternAid.None) Aid = FirstCopper ? LanternAid.SideLight : LanternAid.WindVane;
++            else Stage = LanternStage.Defending;
++        }
++
++        // Resolve each combat tick exactly once. Do not carry an old duel into a new attempt.
++        public bool Resolve(int attempt, int tick, LanternBeat beat)
++        {
++            const LanternBeat allowed = LanternBeat.Theft | LanternBeat.Reclaim | LanternBeat.Sealed |
++                                        LanternBeat.Uncovered | LanternBeat.Cleared | LanternBeat.Fallen;
++            if (!InCombat || attempt != Attempt || tick != Tick + 1 || (beat & ~allowed) != 0) return false;
++            Tick = tick;
++            if ((beat & LanternBeat.Fallen) != 0)
++            {
++                Stage = LanternStage.Defeated;
++                return true;
++            }
++
++            var flame = Flame;
++            if (flame == LanternState.Burning && (beat & LanternBeat.Theft) != 0)
++                flame = LanternState.Stolen;
++            if (flame == LanternState.Stolen && !Sealed && (beat & LanternBeat.Reclaim) != 0)
++                flame = LanternState.Recovered;
++            if (flame == LanternState.Stolen && (beat & LanternBeat.Sealed) != 0) Sealed = true;
++            if (flame == LanternState.Stolen && Sealed && (beat & LanternBeat.Uncovered) != 0)
++                flame = LanternState.Recovered;
++            if (FirstCopper) Kite = flame;
++            else Copper = flame;
++
++            if ((beat & LanternBeat.Cleared) != 0 && flame != LanternState.Stolen)
++            {
++                Ending = flame == LanternState.Burning ? LanternEnding.Guarded :
++                    Sealed ? LanternEnding.Uncovered : LanternEnding.Reclaimed;
++                Stage = LanternStage.Raising;
++            }
++            return true;
++        }
++
++        public bool Retry()
++        {
++            if (Stage != LanternStage.Defeated) return false;
++            Start();
++            return true;
++        }
++
++        // Victory is only consumed if the external per-character transaction succeeds.
++        public bool Raise(bool pressed, bool held, Func<LanternEnding,bool> commit)
++        {
++            bool edge = pressed && !heldLast;
++            heldLast = held;
++            if (!edge || Stage != LanternStage.Raising || commit == null || !commit(Ending)) return false;
++            Stage = LanternStage.Returned;
++            return true;
++        }
++
++        public void Abort()
++        {
++            if (Left) return;
++            Ending = LanternEnding.None;
++            Stage = LanternStage.Aborted;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternRun.cs
+@@ -0,0 +1,104 @@
++using System;
++using DnfPixel.Combat;
++using DnfPixel.Input;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.LanternWalk
++{
++    internal enum LanternSave { Unavailable, Retry, Saved }
++
++    // Fixed-tick input adapter shared with the headless replay. The ferry already polls keys.
++    internal sealed class LanternRun
++    {
++        readonly CombatConfig config;
++        readonly CombatFrameClock clock = new CombatFrameClock();
++        readonly ActionInputBuffer edges = new ActionInputBuffer();
++        static readonly InputActionId[] Actions = { BasicAttack, Chase, Break, Guard, Jump, Interact, InputActionId.Retry };
++        internal readonly LanternRoute Route;
++        internal readonly bool Summoner;
++        internal readonly string RunId = Guid.NewGuid().ToString("N");
++        internal LanternDuel Duel { get; private set; }
++        internal int Age { get; private set; }
++        internal bool Moving { get; private set; }
++        internal int X => Duel?.X ?? Route.X;
++        internal int Y => Duel?.Y ?? Route.Y;
++        internal int Facing => Duel?.Facing ?? Route.Facing;
++        internal bool Pending { get; private set; }
++        internal Action<LanternRoute,LanternDuel,LanternBeat> Cue;
++        internal Func<LanternEnding,LanternSave> Commit;
++
++        internal LanternRun(LanternOrder order, bool summoner, CombatConfig config)
++        {
++            this.config = config ?? throw new ArgumentNullException(nameof(config));
++            Summoner = summoner;
++            Route = new LanternRoute(order);
++        }
++
++        internal void Frame(float ms, int x, int y, Func<InputActionId,bool> pressed, bool held)
++        {
++            if (Route.Left) return;
++            if (pressed(Pause))
++            {
++                if (!Pending) Route.Abort();
++                edges.Clear();
++                return;
++            }
++            foreach (var action in Actions) if (pressed(action)) edges.Press(action);
++            int ticks = clock.AccumulateMs(ms);
++            while (ticks-- > 0 && !Route.Left)
++            {
++                int oldX = X, oldY = Y;
++                var beat = LanternBeat.None;
++                Age++;
++                bool interact = edges.IsPressed(Interact);
++                switch (Route.Stage)
++                {
++                    case LanternStage.Leading:
++                        Route.Step(x,y,interact,held);
++                        if (Route.InCombat) Duel = new LanternDuel(Route.Aid,Summoner,Route.X,Route.Y,config);
++                        break;
++                    case LanternStage.Defending:
++                        var command = new CombatCommand(x, y, edges.IsPressed(BasicAttack), edges.IsPressed(Chase),
++                            edges.IsPressed(Break), edges.IsPressed(Guard), edges.IsPressed(Jump), ward: Summoner && interact);
++                        beat = Duel.Step(command);
++                        if (!Route.Resolve(Route.Attempt,Duel.Tick,beat) || Duel.Ending != Route.Ending)
++                            throw new InvalidOperationException("巡灯街交战时序不一致");
++                        break;
++                    case LanternStage.Defeated:
++                        if (edges.IsPressed(InputActionId.Retry) && Route.Retry()) { Duel = null; Age = 0; }
++                        break;
++                    case LanternStage.Raising:
++                        Route.Raise(interact,held,Save);
++                        break;
++                }
++                edges.Clear();
++                Moving = oldX != X || oldY != Y;
++                Cue?.Invoke(Route,Duel,beat);
++            }
++        }
++
++        bool Save(LanternEnding ending)
++        {
++            var result = Commit?.Invoke(ending) ?? LanternSave.Unavailable;
++            Pending = result == LanternSave.Retry;
++            return result == LanternSave.Saved;
++        }
++
++        internal string Hint(Func<InputActionId,string> key)
++        {
++            if (Route.Stage == LanternStage.Defeated) return $"{key(InputActionId.Retry)} 重新引车 · 两座灯台一同重置";
++            if (Route.Stage == LanternStage.Raising)
++            {
++                string end = Route.Ending == LanternEnding.Guarded ? "双灯长明" :
++                    Route.Ending == LanternEnding.Reclaimed ? "追影夺火" : "掀罩取火";
++                return $"{end}　{key(Interact)} 举灯返镇";
++            }
++            if (Route.InCombat) return Duel.Hint;
++            string name = Route.TargetX == LanternRoute.CopperX ? "铜叶台" : "纸鸢台";
++            if (Route.CanLight) return $"{key(Interact)} 点亮{name}" + (Route.Aid == LanternAid.None ? "，再引车去另一台" : "，准备守灯");
++            if (Route.Docked) return $"灯车已停 · 走近{name}再按 {key(Interact)} 点灯";
++            if (!Route.AtCart) return "灯车停下了 · 先回到车旁再引路";
++            return $"沿铜轨向{(Route.TargetX < Route.CartX ? "左" : "右")}走，带车到{name} · 停靠后按 {key(Interact)} 点灯";
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/LanternVisit.cs
+@@ -0,0 +1,183 @@
++using System;
++using DnfPixel.LanternWalk;
++using DnfPixel.Progression;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        partial void RegisterLantern() => world.Ferries.Register(FerryBoard.Lantern, trip =>
++            trip.MapId == LanternRoute.Map && FerryBoard.CanBoard(trip,false,false) ? new LanternVisit(this,trip) : null);
++
++        // Implemented by the town package and the optional sound package, respectively.
++        partial void FinishLantern(LanternEnding ending, string runId, bool practice, ref bool saved, ref string message);
++        partial void LanternSound(LanternRoute route, LanternDuel duel, LanternBeat beat);
++
++        sealed partial class LanternVisit : IFerryVisit
++        {
++            readonly M4Game ui;
++            readonly LanternRun run;
++            readonly Texture2D street, signs, masks;
++            readonly bool practice;
++            string message;
++            LanternRoute R => run.Route;
++            LanternDuel D => run.Duel;
++            public string MapId => LanternRoute.Map;
++
++            public LanternVisit(M4Game ui, FerryTrip trip)
++            {
++                this.ui = ui;
++                practice = trip.Mode == FerryMode.Practice;
++                run = new LanternRun(trip.KiteFirst ? LanternOrder.KiteFirst : LanternOrder.CopperFirst,
++                    ui.game.P.classId == CharacterClassCatalog.Summoner, ui.config);
++                run.Commit = Commit;
++                run.Cue = (r,d,b) => ui.LanternSound(r,d,b);
++                try
++                {
++                    street = TownCanvas.LoadLantern("street",360);
++                    signs = TownCanvas.LoadLantern("signs",240);
++                    masks = TownCanvas.LoadLantern("masks",640);
++                }
++                catch { Dispose(); throw; }
++            }
++
++            LanternSave Commit(LanternEnding ending)
++            {
++                bool saved = false;
++                message = null;
++                ui.FinishLantern(ending,run.RunId,practice,ref saved,ref message);
++                if (saved) return LanternSave.Saved;
++                if (message != null) return LanternSave.Retry;
++                // Staging builds without a provider have no pending receipt.
++                message = "巡灯记录暂不可用，已保留本场。";
++                return LanternSave.Unavailable;
++            }
++
++            public FerryExit Step(float ms)
++            {
++                var k = ui.keys;
++                run.Frame(ms,k.Axis(MoveLeft,MoveRight),k.Axis(MoveUp,MoveDown),k.IsPressed,k.IsHeld(Interact));
++                return R.Stage == LanternStage.Returned ? FerryExit.Town : R.Left ? FerryExit.Quay : FerryExit.Stay;
++            }
++
++            public void Dispose()
++            {
++                ui.LeaveLantern(R);
++                if (street) UnityEngine.Object.Destroy(street);
++                if (signs) UnityEngine.Object.Destroy(signs);
++                if (masks) UnityEngine.Object.Destroy(masks);
++                swordArt.Dispose();
++            }
++
++            static Rect At(float x,float y,float w,float h) => new Rect(x*2,y*2,w*2,h*2);
++            static void Box(Rect rect,Color color)
++            {
++                var old = GUI.color;
++                GUI.color = color;
++                GUI.DrawTexture(rect,Texture2D.whiteTexture);
++                GUI.color = old;
++            }
++            static void Cell(Texture2D tex,int n,Rect rect,int size=80,bool flip=false)
++            {
++                float u = (float)size/tex.width, v = (float)size/tex.height;
++                int cols = tex.width/size;
++                GUI.DrawTextureWithTexCoords(rect,tex,new Rect((n%cols+(flip ? 1 : 0))*u,
++                    1-(n/cols+1)*v,flip ? -u : u,v),true);
++            }
++            void Sign(int n,int x,int y) => Cell(signs,n,At(x-40,y-76,80,80));
++            void Arrow(int x,int y,int dx,int dy)
++            {
++                int dir = (8 + (int)Math.Round(Math.Atan2(dy,dx)*4/Math.PI))%8;
++                Cell(signs,16+dir,At(x-40,y-45,80,80));
++            }
++            void Warning()
++            {
++                int x = D.WarningX-D.WarningHalfWidth, y = D.WarningY-D.WarningHalfDepth;
++                int w = D.WarningHalfWidth*2, h = D.WarningHalfDepth*2;
++                Box(At(x,y,w,h),new Color32(211,40,50,98));
++                Color rim = new Color32(255,164,91,255);
++                Box(At(x,y,w,2),rim); Box(At(x,y+h-2,w,2),rim);
++                Box(At(x,y,2,h),rim); Box(At(x+w-2,y,2,h),rim);
++                for (int i=8;i<w-3;i+=12) Box(At(x+i,y+4,5,2),rim);
++            }
++            void Enemy(int x,int y)
++            {
++                Cell(masks,D.SpriteIndex,At(x-LanternDuel.AnchorX,y-LanternDuel.AnchorY,80,80),80,D.EnemyFacing<0);
++            }
++
++            public void Draw()
++            {
++                if (Event.current.type != EventType.Repaint) return;
++                GUI.DrawTexture(At(0,0,640,360),street);
++                Sign((int)R.Copper,LanternRoute.CopperX,LanternRoute.StandY);
++                Sign(4+(int)R.Kite,LanternRoute.KiteX,LanternRoute.StandY);
++                if (R.Stage == LanternStage.Leading)
++                {
++                    int cx = R.CartX;
++                    Sign(13,R.TargetX,LanternRoute.StandY-10);
++                    if (!R.AtCart && !R.Docked) Arrow(run.X,run.Y-78,cx-run.X,LanternRoute.RailY-run.Y);
++                    else if (!R.Docked) Arrow(cx,132,R.TargetX-cx,0);
++                }
++                if (R.InCombat)
++                {
++                    if (D.Warning) Warning();
++                    if (D.SafeSide) Sign(15,D.SafeX,D.SafeY+10);
++                    if (R.Aid==LanternAid.SideLight)
++                        Cell(signs,12,At(D.EnemyX-76,D.EnemyY-80,152,100));
++                    if (D.HasDecoy) Enemy(D.DecoyX,D.DecoyY);
++                    if (D.EnemyY <= run.Y) Enemy(D.EnemyX,D.EnemyY);
++                }
++                Owner();
++                if (R.Stage == LanternStage.Leading)
++                {
++                    // The guide pin rides on the rail. Draw the carriage on its near side
++                    // so the owner's feet, the stand and the wheels do not share a silhouette.
++                    int pin = LanternRoute.RailY;
++                    Box(At(R.CartX-2,pin,4,23),Ink);
++                    Box(At(R.CartX-1,pin+1,2,19),Gold);
++                    Sign(8+(R.CartX/3)%4,R.CartX,pin+59);
++                }
++                if (R.InCombat && D.EnemyY>run.Y) Enemy(D.EnemyX,D.EnemyY);
++                if (R.InCombat && R.Aid==LanternAid.WindVane)
++                {
++                    // Anchor at the true silhouette. Even if two angles round to the same
++                    // octant, the vane cannot point at the mirrored lane by coincidence.
++                    Arrow(D.EnemyX,D.EnemyY-76,D.EnemyX-run.X,D.EnemyY-run.Y);
++                }
++                if (R.Stage==LanternStage.Raising) Sign(14,run.X+run.Facing*17,run.Y-31);
++                Hud();
++            }
++
++            static string State(LanternState s) => s switch {
++                LanternState.Burning => "燃烧", LanternState.Stolen => "被盗",
++                LanternState.Recovered => "追回", _ => "未点"
++            };
++
++            void Hud()
++            {
++                ui.Panel(22,15,429,54);
++                ui.Label(36,21,406,$"铜叶 · {State(R.Copper)}　　 纸鸢 · {State(R.Kite)}");
++                if (R.InCombat)
++                {
++                    ui.Panel(502,15,756,54);
++                    ui.Label(522,21,720,$"{(R.FirstCopper ? "侧光照影" : "风标引路")}　　体力 {D.Hp}/{D.MaxHp}　魔力 {D.Mp}/{D.MaxMp}　　 {D.Name} {D.EnemyHp}/{D.MaxEnemyHp}");
++                }
++                ui.Panel(22,614,1236,92);
++                ui.Label(43,619,1168,LanternGuide.Hint(run.Hint(ui.Key),R,D));
++                string detail = R.InCombat ? ui.Key(BasicAttack)+" 普攻　"+(run.Summoner ?
++                    $"{ui.Key(Chase)} 火狐　{ui.Key(Break)} 雾鸮　{ui.Key(Guard)} 石兽　{ui.Key(Interact)} 护盾" :
++                    $"{ui.Key(Chase)} 追斩　{ui.Key(Break)} 破势　{ui.Key(Guard)} 回风守") :
++                    message ?? (R.FirstCopper ? "铜叶先亮 · 侧光照亮真身" : "纸鸢先亮 · 顺着风标找真身");
++                ui.Label(43,658,1012,detail,ui.small);
++                ui.Label(1063,658,188,run.Pending ? "待保存 · 暂留" : ui.Key(Pause)+" 返回候钟埠",ui.small);
++            }
++        }
++    }
++
++    internal sealed partial class TownCanvas
++    {
++        internal static Texture2D LoadLantern(string name,int height) => Load("Lantern/"+name,640,height);
++    }
++}
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -44,10 +44,10 @@
+                 DataFolder = CampaignDataFolder.Open(Application.dataPath,
+                     Application.isEditor ? null : Application.persistentDataPath, Application.isEditor, out string folderNotice);
+                 string savePath = RosterSavePath();
+-                CampaignDataFolder.UpgradeAdventures(DataFolder, config, 13);
++                CampaignDataFolder.UpgradeAdventures(DataFolder, config, 14);
+                 game = new Campaign(config, savePath, roster.Get(RosterId).ClassId);
+-                CampaignDataFolder.MarkFirstCampaign(DataFolder, 13);
+-                game.Sides = new DnfPixel.SideAdventures.SideStore(game.Service, RosterId, 13);
++                CampaignDataFolder.MarkFirstCampaign(DataFolder, 14);
++                game.Sides = new DnfPixel.SideAdventures.SideStore(game.Service, RosterId, 14);
+                 if (game.Sides.Pending) game.Message = "支线纪念仍待领取，请确认重试。";
+                 game.ShowSummit = OpenSummit;
+                 game.ShowHomecoming = first => world.OnHomecoming(first);
+--- a/Assets/Campaign/Runtime/Adventure/SoundBank.cs
++++ b/Assets/Campaign/Runtime/Adventure/SoundBank.cs
+@@ -90,6 +90,18 @@
+             "MistGap" => (0, 267),
+             "MistRecede" => (1, 462),
+             "MistLoose" => (1, 192),
++            "LanternWheel" => (3, 114),
++            "LanternDock" => (2, 152),
++            "LanternCopper" => (1, 338),
++            "LanternKite" => (1, 301),
++            "LanternGrab" => (0, 198),
++            "LanternTheft" => (1, 231),
++            "LanternReclaim" => (1, 263),
++            "LanternSeal" => (1, 213),
++            "LanternPounce" => (0, 175),
++            "LanternRaise" => (0, 243),
++            "LanternOpen" => (1, 216),
++            "LanternFree" => (1, 294),
+             _ => (4,0) };
+         internal static string Resolve(string id, string detail = null) => (id, detail) switch {
+             ("Warning", "watcher_charge") => "Warning",
+--- a/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
++++ b/Assets/Campaign/Runtime/Adventure/TownCanvas.cs
+@@ -88,6 +88,7 @@
+             if (s.LamplighterRescued) Paint(7);
+             DrawChapterDecorations(world, -2*f.X, -2*f.Y, 2);
+             DrawLandmarks(world.Rumors, -2*f.X, -2*f.Y, 2);
++            DrawFestival(world.StreetLamps, dest, uv);
+             DrawSouth(world, -2*f.X, -2*f.Y, 2);
+             ResidentStreet.Draw(world, false);
+             DrawWalker(world, 2*f.FootX, 2*f.FootY);
+@@ -102,11 +103,14 @@
+             var rect=new Rect(px-2*TownMotion.FootX,py-2*TownMotion.FootY,2*TownMotion.DrawWidth,2*TownMotion.DrawHeight);
+             PaintWalker(world,rect);
+         }
+-        internal void Overview(WorldDriver world)
++        internal void Overview(WorldDriver world) => Overview(world, world.StreetLamps, false);
++        internal void Overview(WorldDriver world, DnfPixel.SideAdventures.LanternScene scene, bool preview)
+         {
+             if (Event.current.type != EventType.Repaint) return;
+             var s=world.Visual;
+-            var r=new Rect(160,90,960,540);
++            int left = preview ? 626 : 160, top = preview ? 128 : 90;
++            float scale = preview ? .375f : .625f;
++            var r=new Rect(left,top,1536*scale,864*scale);
+             void Paint(int i) => GUI.DrawTexture(r,maps[i]);
+             Paint(0);
+             if(s.BridgeOpen) Paint(1);
+@@ -115,8 +119,10 @@
+             if(s.AllLit) Paint(5);
+             if(s.InnOpen) Paint(6);
+             if(s.LamplighterRescued) Paint(7);
+-            DrawChapterDecorations(world, 160, 90, .625f);
+-            DrawLandmarks(world.Rumors, 160, 90, .625f);
++            DrawChapterDecorations(world, left, top, scale);
++            DrawLandmarks(world.Rumors, left, top, scale);
++            DrawFestival(scene, r, new Rect(0,0,1,1));
++            if (preview) return;
+             GUI.color=new Color32(22,29,42,91);
+             GUI.DrawTexture(r,Texture2D.whiteTexture);
+             GUI.color=Color.white;
+@@ -125,6 +131,7 @@
+         {
+             ReleaseKeepsakes();
+             if (chapterDecor) UnityEngine.Object.Destroy(chapterDecor);
++            foreach (var lamp in flowerLamps) if (lamp) UnityEngine.Object.Destroy(lamp);
+             DisposeQuay();
+             foreach(var image in landmarks.Values) if(image) UnityEngine.Object.Destroy(image);
+             foreach(var image in maps) if(image) UnityEngine.Object.Destroy(image);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/lanternTown/LanternBoard.cs
+@@ -0,0 +1,112 @@
++using DnfPixel.LanternWalk;
++using DnfPixel.Progression;
++using DnfPixel.SideAdventures;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class Campaign
++    {
++        LanternTown lantern;
++        int lanternNotice = -1;
++        internal LanternTown Festival => Sides == null ? null : lantern != null && lantern.Owns(Sides)
++            ? lantern : (lantern = new LanternTown(Sides));
++
++        void OfferLantern()
++        {
++            if (Sides == null || Sides.Pending || !EchoLedger.Open(P)) return;
++            lanternNotice = dialog.Count;
++            dialog.Add((Festival.Accepted ? "百工灯会 · " + Festival.Target : "百工灯会 · 严砧和青棠的委托",
++                "预览两种花灯。到南街阵，经候钟埠摆渡牌去巡灯街。", -1, 0));
++        }
++
++        void EndLantern()
++        {
++            lanternNotice = -1;
++            lantern?.Close();
++        }
++
++        // The original site router handles rebinding, simultaneous buttons, pause and pointer selection.
++        bool PickLantern(int index)
++        {
++            if (ActiveSite != "notice_board" || (lanternNotice != index && lantern?.Open != true)) return false;
++            var f = Festival;
++            if (f == null || Sides.Pending || !EchoLedger.Open(P)) { CloseSite(); return true; }
++            void Done(string text)
++            {
++                Sound("UiConfirm");
++                Refresh();
++                Message = text;
++            }
++            if (!f.Open)
++            {
++                if (!f.Begin()) { CloseSite(); return true; }
++                DiscoverSailings(true);
++                lanternNotice = -1;
++                index = 0;
++            }
++            else if (f.Decorating)
++            {
++                switch (index)
++                {
++                    case 0: f.CycleScene(); break;
++                    case 1: f.ToggleSuit(); break;
++                    case 2:
++                        if (f.Save()) { Done("暮铃镇 · " + f.Draft + "。随时可回公告栏更换。"); return true; }
++                        break;
++                    default: CloseSite(); return true;
++                }
++            }
++            else
++            {
++                switch (index)
++                {
++                    case 0: f.ToggleOrder(); break;
++                    case 1:
++                        if (f.Accept()) Done("巡灯 · " + f.Target + "。经南街阵，到候钟埠摆渡牌出发。");
++                        return true;
++                    case 2: f.ToggleSuit(); break;
++                    case 3 when f.Unlocked: f.Decorate(); index = 0; break;
++                    default: CloseSite(); return true;
++                }
++            }
++            dialog.Clear();
++            void Row(string label, string hint) => dialog.Add((label, hint, -1, 0));
++            if (f.Decorating)
++            {
++                Row("换花灯   /   " + LanternTown.Name(f.Scene), "关灯、铜叶、纸鸢依次切换。只换街饰，原来的路灯依旧。");
++                Row("青棠   /   " + LanternTown.Outfit(f.Suit), "常装与节装可单独选。关掉花灯，也能穿节装。");
++                Row((f.Failed ? "重试   /   " : "保存   /   ") + f.Draft, "确认后为当前角色保存。已接的巡灯顺序不变。");
++            }
++            else
++            {
++                Row(f.DraftKite ? "换顺序   /   纸鸢 → 铜叶" : "换顺序   /   铜叶 → 纸鸢",
++                    f.DraftKite ? "纸鸢先亮：看风标找偷火的狸。" : "铜叶先亮：借侧光辨出狸的真身。");
++                Row(f.Accepted ? "更新巡灯委托" : "接下巡灯委托", "只记下这次顺序。经南街阵去候钟埠，到摆渡牌前还能改选。");
++                Row("试穿   /   青棠的" + LanternTown.Outfit(f.Suit), "这里只试穿。完成巡灯后可在公告栏保存节景。");
++                if (f.Unlocked) Row("布置暮铃镇", "按已保存的花灯和衣装开始布置，两样都能随时换回。");
++            }
++            Row("返回街上", "放下预览，保留原来的街景和衣装。");
++            dialogIndex = index;
++            Sound("UiConfirm");
++            return true;
++        }
++    }
++
++    internal sealed partial class WorldDriver
++    {
++        internal LanternScene StreetLamps => game.Sides?.State.Scene ?? LanternScene.Off;
++        internal bool GuardInFestivalDress => game.Sides?.State.QingTang06A == true;
++    }
++
++    public sealed partial class M4Game
++    {
++        partial void ReadLanternOrder(ref bool kiteFirst) => kiteFirst = game.Festival?.KiteFirst == true;
++
++        partial void FinishLantern(LanternEnding ending, string runId, bool practice, ref bool saved, ref string message)
++        {
++            saved = false;
++            if (game.Festival == null) { message = "巡灯记录暂不可用，请保留本局。"; return; }
++            saved = game.Festival.Finish(ending, runId, practice, out message);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/lanternTown/LanternTown.cs
+@@ -0,0 +1,142 @@
++using System;
++using DnfPixel.SideAdventures;
++
++namespace DnfPixel.LanternWalk
++{
++    // A commission is a suggestion for the next ferry menu. Only Choose writes a display preference.
++    internal sealed class LanternTown
++    {
++        readonly ISideKeepsakes store;
++        readonly string owner;
++        string retryRun;
++        bool draftKite, failed;
++        LanternScene draftScene;
++        bool draftSuit;
++
++        internal LanternTown(ISideKeepsakes store)
++        {
++            this.store = store ?? throw new ArgumentNullException(nameof(store));
++            owner = store.State.CharacterId;
++        }
++
++        internal bool Owns(ISideKeepsakes current) => current == store && owner == store.State.CharacterId;
++        internal bool Open { get; private set; }
++        internal bool Decorating { get; private set; }
++        internal bool Accepted { get; private set; }
++        internal bool KiteFirst { get; private set; }
++        internal bool DraftKite => draftKite;
++        internal bool Unlocked => store.State.LanternUnlocked;
++        internal bool Failed => failed;
++        internal LanternScene Scene => !Open || failed ? store.State.Scene : draftScene;
++        internal bool Suit => !Open || failed ? store.State.QingTang06A : draftSuit;
++        internal string Target => KiteFirst ? "纸鸢 → 铜叶" : "铜叶 → 纸鸢";
++
++        internal bool Begin()
++        {
++            if (store.Pending || !Owns(store)) return false;
++            Open = true;
++            Decorating = failed = false;
++            draftKite = KiteFirst;
++            draftScene = draftKite ? LanternScene.PaperKite : LanternScene.CopperLeaf;
++            draftSuit = store.State.QingTang06A;
++            return true;
++        }
++
++        internal void Close() => Open = Decorating = failed = false;
++
++        internal void ToggleOrder()
++        {
++            if (!Open || Decorating) return;
++            draftKite = !draftKite;
++            draftScene = draftKite ? LanternScene.PaperKite : LanternScene.CopperLeaf;
++        }
++
++        internal bool Accept()
++        {
++            if (!Open || Decorating || !Owns(store) || store.Pending) return false;
++            Accepted = true;
++            KiteFirst = draftKite;
++            Close();
++            return true;
++        }
++
++        internal bool Decorate()
++        {
++            if (!Open || !Unlocked || !Owns(store) || store.Pending) return false;
++            Decorating = true;
++            ResetDraft();
++            return true;
++        }
++
++        void ResetDraft()
++        {
++            failed = false;
++            draftScene = store.State.Scene;
++            draftSuit = store.State.QingTang06A;
++        }
++
++        internal void CycleScene()
++        {
++            if (!Open || !Decorating) return;
++            if (failed) ResetDraft();
++            draftScene = draftScene switch {
++                LanternScene.Off => LanternScene.CopperLeaf,
++                LanternScene.CopperLeaf => LanternScene.PaperKite,
++                _ => LanternScene.Off
++            };
++        }
++
++        internal void ToggleSuit()
++        {
++            if (!Open) return;
++            if (failed) ResetDraft();
++            draftSuit = !draftSuit;
++        }
++
++        internal string Draft => Name(draftScene) + " · " + Outfit(draftSuit);
++        internal static string Name(LanternScene scene) => scene switch {
++            LanternScene.CopperLeaf => "铜叶", LanternScene.PaperKite => "纸鸢", _ => "关灯"
++        };
++        internal static string Outfit(bool suit) => suit ? "节装" : "常装";
++
++        internal bool Save()
++        {
++            if (!Open || !Decorating || !Owns(store) || !Unlocked || store.Pending) return false;
++            var result = store.Choose(draftScene, draftSuit);
++            if (result != SideResult.Applied && result != SideResult.AlreadyApplied)
++            {
++                // Show the last saved look. Confirm again to retry exactly the proposed pair.
++                failed = true;
++                return false;
++            }
++            Close();
++            return true;
++        }
++
++        internal bool Finish(LanternEnding ending, string run, bool practice, out string message)
++        {
++            message = "巡灯记录不符，请保留本局。";
++            if (!Owns(store) || string.IsNullOrWhiteSpace(run) || Open ||
++                (ending != LanternEnding.Guarded && ending != LanternEnding.Reclaimed && ending != LanternEnding.Uncovered))
++                return false;
++            // The common recovery screen can finish the same persisted receipt after a forced evacuation.
++            if (retryRun != null && !store.Pending && Unlocked) retryRun = null;
++            if (retryRun != null && (run != retryRun || practice)) return false;
++            if (store.Pending && retryRun == null) return false;
++            if (practice) { message = "练习结束，本次不记入灯会。"; return true; }
++            var result = retryRun != null && store.Pending ? store.Retry()
++                : store.FinishSolo(SideActivity.LanternWalk, run, true, false);
++            if (result == SideResult.Retry)
++            {
++                retryRun = run;
++                message = "未能记下巡灯结果，请再次举灯保存后返程。";
++                return false;
++            }
++            if ((result != SideResult.Applied && result != SideResult.AlreadyApplied) || !Unlocked) return false;
++            retryRun = null;
++            Accepted = KiteFirst = false;
++            message = "举灯归来！回暮铃镇公告栏，可布置铜叶、纸鸢，也可为青棠换装。";
++            return true;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/lanternTown/LanternView.cs
+@@ -0,0 +1,112 @@
++using DnfPixel.LanternWalk;
++using DnfPixel.SideAdventures;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    internal sealed partial class TownCanvas
++    {
++        readonly Texture2D[] flowerLamps = new Texture2D[2];
++        readonly bool[] lampTried = new bool[2];
++
++        internal Texture2D FestivalTexture(LanternScene scene)
++        {
++            int i = (int)scene - 1;
++            if ((uint)i >= flowerLamps.Length) return null;
++            if (!lampTried[i])
++            {
++                lampTried[i] = true;
++                try { flowerLamps[i] = Load(i == 0 ? "Festival/copper_leaf" : "Festival/paper_kite", 1536, 864); }
++                catch (System.InvalidOperationException e) { Debug.LogWarning(e.Message); }
++            }
++            return flowerLamps[i];
++        }
++
++        void DrawFestival(LanternScene scene, Rect target, Rect uv)
++        {
++            var lamp = FestivalTexture(scene);
++            if (lamp) GUI.DrawTextureWithTexCoords(target, lamp, uv, true);
++        }
++    }
++
++    internal static partial class ResidentStreet
++    {
++        static Texture2D dress;
++        static bool triedDress;
++        static Texture2D Dress()
++        {
++            if (!triedDress)
++            {
++                triedDress = true;
++                var image = Resources.Load<Texture2D>("P4/idle/06A");
++                if (image && image.width == 64 * IdleCount && image.height == 64)
++                {
++                    image.filterMode = FilterMode.Point;
++                    image.wrapMode = TextureWrapMode.Clamp;
++                    dress = image;
++                }
++            }
++            return dress;
++        }
++
++        internal static string ActiveSkin(string id, bool festive) => id != "guard" || !festive
++            ? DefaultSkin(id) : Dress() ? "06A" : null;
++
++        static Texture2D StreetImage(int i, bool festive, out bool idle)
++        {
++            var id = ResidentStories.People[i].id;
++            var skin = ActiveSkin(id, festive);
++            var image = skin == "06A" ? dress : Art(i, false);
++            idle = skin == "06A" || HasIdle[i];
++            // P51 optional skin resolver
++            return image;
++        }
++
++        static void DrawIdle(int i, Texture2D image, bool idle, Rect rect)
++        {
++            int count = idle ? IdleCount : 4;
++            int frame = idle ? ((int)(Time.unscaledTimeAsDouble / .120) + i * 3) % IdleCount
++                : ((int)(Time.unscaledTimeAsDouble * 4) + i) % 4;
++            GUI.DrawTextureWithTexCoords(rect, image, new Rect(frame / (float)count, 0, 1f / count, 1));
++        }
++
++        internal static bool ShowGuard(bool festive, Rect rect)
++        {
++            int i = System.Array.FindIndex(ResidentStories.People, p => p.id == "guard");
++            if (i < 0) return false;
++            var image = StreetImage(i, festive, out bool idle);
++            if (image) DrawIdle(i, image, idle, rect);
++            return image && (!festive || dress);
++        }
++    }
++
++    public sealed partial class M4Game
++    {
++        void DrawLanternNotice()
++        {
++            var f = game.Festival;
++            Panel(36, 28, 1208, 664);
++            Label(70, 52, 700, f.Decorating ? "百工灯会   /   布置暮铃镇" : "百工灯会   /   严砧与青棠", title);
++            Label(800, 52, 420, Key(MoveUp) + " / " + Key(MoveDown) + " 选择    " + Key(Interact) + " 确认    " + Key(Pause) + " 返回", small);
++            Label(70, 116, 505, f.Decorating ? "青棠：花灯和衣裳，随你怎么配。" : "严砧：灯车做好了，还缺个领路人。", body);
++            Label(70, 164, 513, f.Decorating ? "确认后留在这位旅人的暮铃镇。" : "青棠：引车点亮两台，丢了火也能夺回。", small);
++            for (int i = 0; i < game.SiteCount; i++)
++            {
++                bool selected = game.SiteIndex == i;
++                if (Button(70, 235 + 60*i, 500, (selected ? "›   " : "") + game.SiteRow(i).title, selected))
++                {
++                    game.PickSiteRow(i); controls.Flush(); SyncPanel(); DrawStage(); return;
++                }
++            }
++            Label(70, 546, 501, game.SiteRow(game.SiteIndex).hint, small, 84);
++            canvas.Overview(world, f.Scene, true);
++            bool sceneOk = f.Scene == LanternScene.Off || canvas.FestivalTexture(f.Scene);
++            bool dressOk = ResidentStreet.ShowGuard(f.Suit, new Rect(622, 472, 192, 192));
++            Label(825, 498, 380, (f.Failed ? "已恢复" : "预览") + "   /   " + (sceneOk ? LanternTown.Name(f.Scene) : "原街景"), body);
++            Label(825, 542, 380, "青棠   /   " + LanternTown.Outfit(f.Suit && dressOk), body);
++            Label(825, 588, 388, f.Failed ? "未能保存。可重试或返回。" : !sceneOk || !dressOk ? "图像缺失，暂用原貌。" :
++                f.Unlocked ? "街饰与巡灯顺序可分别设置。" : "完成一次巡灯，即可保存布置。", small, 65);
++        }
++    }
++}
+--- a/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
++++ b/Assets/Campaign/Runtime/Features/residents/ResidentStreet.cs
+@@ -2,7 +2,7 @@
+ 
+ namespace DnfPixel.Adventure
+ {
+-    internal static class ResidentStreet
++    internal static partial class ResidentStreet
+     {
+         static readonly Texture2D[] Figures = new Texture2D[ResidentStories.People.Length];
+         static readonly Texture2D[] Faces = new Texture2D[ResidentStories.People.Length];
+@@ -54,17 +54,13 @@
+                 if ((ResidentStories.People[i].y > f.Y + f.FootY) != foreground) continue;
+                 var rect = Footprint(f, i);
+                 if (rect.xMax <= 0 || rect.x >= 1280 || rect.yMax <= 0 || rect.y >= 720) continue;
+-                var image = Art(i, false);
++                var image = StreetImage(i, world.GuardInFestivalDress, out bool idle);
+                 if (!image) continue;
+                 GUI.color = new Color32(55, 35, 37, 82);
+                 GUI.DrawTexture(new Rect(rect.x + 44, rect.y + 111, 40, 8), Texture2D.whiteTexture);
+                 GUI.DrawTexture(new Rect(rect.x + 38, rect.y + 113, 52, 4), Texture2D.whiteTexture);
+                 GUI.color = Color.white;
+-                int count = HasIdle[i] ? IdleCount : 4;
+-                int frame = HasIdle[i]
+-                    ? ((int)(Time.unscaledTimeAsDouble / .120) + i * 3) % IdleCount
+-                    : ((int)(Time.unscaledTimeAsDouble * 4) + i) % 4;
+-                GUI.DrawTextureWithTexCoords(rect, image, new Rect(frame / (float)count, 0, 1f / count, 1));
++                DrawIdle(i, image, idle, rect);
+             }
+             GUI.color = color;
+         }
