@@ -1,5 +1,9 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-27 22:28 上海 · `c01d332aaf`。** 独立只读验收 `accept_1227_c01d` 已核五景单机包 140 件、实录 14 项及双职 [Win15Walk](solo/Win15Walk/progress.md)。`walk15_close` 已收工，以 `ready-ddr9mvch/qa-rwxorxgm` 为准；龙复核 15 项证据、12 份结果、2,065 件候选。此版离线菜单、手记、比例染色和终局矩阵通过，仍缺整场流程。此前组均已停止，无须重派旧包或预检。
+
+本轮独立写区 `.agents/plans/p4/solo/<目录>/` 与 `.agents/tmp/p4-<目录小写>/`，只读 `.agents/tmp/p4-win15walk/ready-ddr9mvch/Project`（`e81a24b1…`）。`twin_sword` → `TwinSword` 默认剑士普通线；`twin_summon` → `TwinSummon` 新建召唤桥钟线，分别从新档验证四章、单人终局和读档。`twin_mist` → `TwinMist` 雾渡夜航；`twin_lantern` → `TwinLantern` 百工灯会，分别补双职活动整场、首胜与重开。`restore_twins` 独占 `game/RestoreTwins` 与 `.agents/tmp/p4-game-restoretwins/`，从 Git 复建至同版。只用临时合成档，修补仅供差分复验，勿动上游、实档或成品，不启动 Unity / Player，不开放 J35、D1-Check、双影联机或正式护石。下一轮先看实绩和真实占位。
+
 **2026-12-27 21:56 上海 · 五景剑士起步比例已修，实录已交。** `dac5fa3391` 由新只读会话 `accept_1227_dac5` 独验。用户限定角色比例；研究暂停已解除，镜头、速度、操作、存档均沿用原版，`WalkLens` 不接入。`walk_art` 以站姿重制 290 个运动槽，[WalkScale](solo/WalkScale/README.md) 验过 17,400 种合层，侧身头部 61×54。`walk_build` 仅替换七件美术，构建 `run-walk01`；`walk_qa` 用同一版可执行文件实录南门，龙目检起步、折返、收步连续帧。新旧对照及全景均为 416 帧，证据 14/14。`Builds/暮铃镇-城镇行走实录-20261227-215207/` 两段 MP4 和对照图，配套 [五景单机修正版](solo/WalkBuild/progress.md) ZIP `572e34e6…414773d8`，勿再派同版录制或构建。
 
 双职开发本 [WalkJoin](game/WalkJoin/progress.md) 为 Summit 加七件图集及两件染色数据，2,065 项 `7a043065…`，18 项证据相符。`win15_ready` 已生成候选 `e81a24b1…` 并核过回退，随后失去工作区访问并停止。现仅 `walk15_close` 续 `solo/Win15Walk` 和 `.agents/tmp/p4-win15walk/` 的 `qa-7q04v2cq`，以此版补双职离线入口预检，未获实机验证。暂不启动双职 Unity 构建，不动真实存档、成品或上游；J35、D1-Check、实体双机和正式护石仍待验。后续仅按脚本实际待回执处理，勿重复。

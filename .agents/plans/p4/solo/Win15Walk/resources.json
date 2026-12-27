@@ -1,0 +1,48 @@
+{
+  "guids": 1054,
+  "scene": {
+    "m_Script": "Assets/Campaign/Runtime/Adventure/M4Game.cs",
+    "combatConfig": "Assets/Data/Campaign.json",
+    "heroPrefab": "Assets/Art/Characters/Swordsman/Hero.prefab",
+    "enemySprite": "Assets/Art/Training/TrainingDummy.png",
+    "townBase": "Assets/Art/World/DuskTown/town_base.png",
+    "bridgeOpen": "Assets/Art/World/DuskTown/town_bridge_open.png",
+    "clockStopped": "Assets/Art/World/DuskTown/town_clock_stopped.png",
+    "clockRinging": "Assets/Art/World/DuskTown/town_clock_ringing.png",
+    "lampGateOn": "Assets/Art/World/DuskTown/town_lamp_gate_on.png",
+    "lampsAllOn": "Assets/Art/World/DuskTown/town_lamps_all_on.png",
+    "innOpen": "Assets/Art/World/DuskTown/town_inn_open.png",
+    "lamplighterRescued": "Assets/Art/World/DuskTown/town_lamplighter_rescued.png",
+    "battleMountain": "Assets/Art/World/DuskTown/battle_mountain.png",
+    "battleTower": "Assets/Art/World/DuskTown/battle_tower.png"
+  },
+  "styles": {
+    "town_base": "dc377053f8d7b6ea411cee71d63c0f088bb6420521ff17bfad4376745075f457",
+    "town_style_spring": "b74ef524b1ba84d6af197a7471b96b05130a1e5f13284218332719aa4c2dcf5f",
+    "town_style_harbor": "0eae71c115769f4204016fde1003cd896676e4f44d006ec814046ea72216c645",
+    "town_style_snow": "7b3d064ba5ff7905189980e3eba5acfeb897f82e3026d8fce1700c5fbc7f7d56",
+    "town_style_lantern": "f41c17b3f964b79ca3216c0ce8fe82d3661edb158702336052b267d555529839"
+  },
+  "interfaces": {
+    "角色": "DrawCharacter",
+    "背包": "DrawItems",
+    "商店": "DrawShop",
+    "分解": "DrawSalvage",
+    "拍卖": "DrawAuction",
+    "交易": "DrawTrade",
+    "邮箱": "DrawMail",
+    "任务": "DrawJournalBoard",
+    "引路": "RouteStreet",
+    "战后": "DrawResult"
+  },
+  "textures": 199,
+  "binaryPNG": 56,
+  "audio": 116,
+  "actors": {
+    "atlases": 7,
+    "pages": 27,
+    "cells": 21928,
+    "frames": 3973,
+    "clothing": 7
+  }
+}
