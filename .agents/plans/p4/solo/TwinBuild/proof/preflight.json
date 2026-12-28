@@ -1,0 +1,90 @@
+{
+  "candidate": "986ced499d90ae36a9f04369e3b904988d4051d0c9f243b342fc519e554cdbc4",
+  "rollback": "986ced499d90ae36a9f04369e3b904988d4051d0c9f243b342fc519e554cdbc4",
+  "project": "ec3d51cd1f1d2e6548ead9465f38afd51949f715c0c3f9785df637f51569bb0d",
+  "files": 2065,
+  "ui_changes": 0,
+  "company": "DuskBell",
+  "product": "TwinJourney15",
+  "groups": {
+    "DnfPixel.Characters": {
+      "files": 1,
+      "J16_rsp": "93251ae43d4f3ba143545291c400b467a956c91e29f4f21235c36e573867176a"
+    },
+    "DnfPixel.Campaign": {
+      "files": 376,
+      "J16_rsp": "b1c0b7461413bf33f321d2838973f4606ae5a6e1d451032b9ed9081b16ae39c6"
+    },
+    "Assembly-CSharp": {
+      "files": 49,
+      "J16_rsp": "4d8869e058c6a8512bb7fc437328e534165b45dbefdef23d9ca54acb485718a5"
+    },
+    "Assembly-CSharp-Editor": {
+      "files": 10,
+      "J16_rsp": "bf232b68d0a64435095a213a4806a2832ae136c578eb1a7ba9c7ae22d4e45294"
+    }
+  },
+  "existing_CS0169": 4,
+  "assets": {
+    "guids": 1054,
+    "scene": {
+      "m_Script": "Assets/Campaign/Runtime/Adventure/M4Game.cs",
+      "combatConfig": "Assets/Data/Campaign.json",
+      "heroPrefab": "Assets/Art/Characters/Swordsman/Hero.prefab",
+      "enemySprite": "Assets/Art/Training/TrainingDummy.png",
+      "townBase": "Assets/Art/World/DuskTown/town_base.png",
+      "bridgeOpen": "Assets/Art/World/DuskTown/town_bridge_open.png",
+      "clockStopped": "Assets/Art/World/DuskTown/town_clock_stopped.png",
+      "clockRinging": "Assets/Art/World/DuskTown/town_clock_ringing.png",
+      "lampGateOn": "Assets/Art/World/DuskTown/town_lamp_gate_on.png",
+      "lampsAllOn": "Assets/Art/World/DuskTown/town_lamps_all_on.png",
+      "innOpen": "Assets/Art/World/DuskTown/town_inn_open.png",
+      "lamplighterRescued": "Assets/Art/World/DuskTown/town_lamplighter_rescued.png",
+      "battleMountain": "Assets/Art/World/DuskTown/battle_mountain.png",
+      "battleTower": "Assets/Art/World/DuskTown/battle_tower.png"
+    },
+    "styles": {
+      "town_base": "dc377053f8d7b6ea411cee71d63c0f088bb6420521ff17bfad4376745075f457",
+      "town_style_spring": "b74ef524b1ba84d6af197a7471b96b05130a1e5f13284218332719aa4c2dcf5f",
+      "town_style_harbor": "0eae71c115769f4204016fde1003cd896676e4f44d006ec814046ea72216c645",
+      "town_style_snow": "7b3d064ba5ff7905189980e3eba5acfeb897f82e3026d8fce1700c5fbc7f7d56",
+      "town_style_lantern": "f41c17b3f964b79ca3216c0ce8fe82d3661edb158702336052b267d555529839"
+    },
+    "interfaces": {
+      "角色": "DrawCharacter",
+      "背包": "DrawItems",
+      "商店": "DrawShop",
+      "分解": "DrawSalvage",
+      "拍卖": "DrawAuction",
+      "交易": "DrawTrade",
+      "邮箱": "DrawMail",
+      "任务": "DrawJournalBoard",
+      "引路": "RouteStreet",
+      "战后": "DrawResult"
+    },
+    "textures": 199,
+    "binaryPNG": 56,
+    "audio": 116,
+    "actors": {
+      "atlases": 7,
+      "pages": 27,
+      "cells": 21928,
+      "frames": 3973,
+      "clothing": 7
+    }
+  },
+  "resource_count": 404,
+  "dependencies": "a4f67e8ff17a7c7940f5ab0819058b5f97aef6fb4d2d208e6921570a9bf5c4f1",
+  "offline_files": 6443,
+  "menus": "entry + 274 checks per class",
+  "editor": false,
+  "player": false,
+  "release": false,
+  "results": {
+    "resources.json": "8d37748f71c02b00c2eca66a5ff5d860b3a5c088ce9e6db40b34ba8f1772c175",
+    "menu/run.log": "d039b8d5e4fdb88194849d2b953abbf66a32d4b94d5e99a1cb5d04adc176aaf4",
+    "finale/run.log": "2be14ff462c9df023a72644d66176a13634de1dac0d3293ad9d645f08cd35203",
+    "finale/matrix.csv": "0f1032b63c6dd1d545dbba28660226305b068260e0af78abc002d9036e21cf38",
+    "finale/hud.txt": "125fb3f688047a99a6f1ee302d4deb55f9f3ec50864b0577ad95b74743545435"
+  }
+}

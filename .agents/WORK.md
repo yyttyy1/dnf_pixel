@@ -1,5 +1,15 @@
 # dnf_pixel 工作记录
 
+## 2026-12-28 上海 · 暮铃集市第六版源码归档
+
+[联合稿与复核方法](plans/p4/solo/PolishJoin06/progress.md) · [界面规则与分工](plans/p4/solo/PolishPlan/DECISIONS.md)。剑士单机版共 17 组合流，含战斗遮挡、预警和连击改稿，六套负字距伤害数字及随机礼包，商店九格、拍卖点选后选量、金币调整、踩圈传送与结算。交互键仅在按键设置内标明。按钮文字统一居中，按实际字宽预留译文空间，尚未提供完整译文或语言切换。
+
+已冻结 107 件，272 份 C# 编译、程序集检查及同源预演中文 51 项、德法分页 24 项通过。第六版尚未生成正式 Win64 包。巡检保持禁用。
+
+## 2026-12-28 上海 · 剑士画面精修
+
+自动巡检保持停止。独立基线 `run-battle01`，按[分工和画面目标](plans/p4/solo/PolishPlan/DECISIONS.md)处理遮挡、连段、预警、伤害字、人物落地感和界面。遮挡先核对[端游公开实机图](plans/p4/solo/PolishRef/README.md)，只在被挡住的部位显示剪影。[晷刻字形预览](plans/p4/solo/PolishDigits/字稿预览.png)是设计稿。十组 [28 件冻结改稿](plans/p4/solo/PolishJoin/progress.md)，战斗三案均保留。
+
 ## 2026-12-28 上海 · 三套城镇界面与原创视听选稿
 
 剑士单机版 `Builds/暮铃镇-剑士单机版-20261228-000142-界面三案预览/Player/Campaign.exe`，右上亭子进入「城镇风格」，预览图下任选界面。三套与五景独立，界面重启恢复 A。原十页和修正步态均保留，同时带回响第三胜后入山修正。[单机包](plans/p4/solo/TownBuild/progress.md) · [实拍验收](plans/p4/solo/TownCapture/progress.md) · [布局研究](plans/p4/solo/TownLookReview/progress.md)。

@@ -1,5 +1,13 @@
 # 策划 4.0 · 本轮并行总单
 
+**2026-12-28 上海 · 用户已暂停巡检，优先于下文及旧交接。** `DNF-AutoDispatch-3m`（实际间隔 20 分钟）已禁用且已停止运行中的实例，项目 `dispatch-3m.py` 的 `paused` 已置为 `true`。旧信号 `565d54965e` 留存，不再处理、回执、派巡检或执行 tick，不自动恢复。当前按用户要求直接核实游戏画面，判断是否达到成品水准。
+
+**2026-12-28 上海 · `2c486d1d62`。** 原验收限流后，独立只读 `accept_battle_recover` 已核 [BattleLook](solo/BattleLook/DECISIONS.md) 三案、旧包和双职两树各 2,077 件及 21 项证据。双职已完成同版离线预检，未出包。剑士以 `p4-townbuild/run-town02/Project` 为只读父本，镜头不变，战斗剑士统一 0.68。`blade_ref` → `blade_pose`（BattleMotion），`battle_anchor`（BattleAnchor）承接影子光环。`battle_style` 三案审校、`battle_stats` 数据、`battle_notice` 警示、`battle_glyph` 图标各自独占 BattleLook 对应文件，`battle_hud` 负责 BattleHud 切换和接线。`battle_join` 独占 BattleJoin 离线合流，龙验清单后才交 `battle_pack` 独占 BattleBuild 及 Win64 构建，`battle_camera` 独占 BattleFilm 实拍与录像，验后再发新版。`twin_rebase` 在 game/TwinBattle 单独备双职移植。不得重派、覆盖原包、真档或冻结父本。保留候选声音，技能声暂缓。只按实际待回执处理一次，不跑 tick。
+
+**2026-12-28 续报**：`5d31cc3a0b` 龙已回执，勿重复。[TwinTown](game/TwinTown/progress.md) 三案已合流，Walk `4d97a424…`、Solo `f74c4cb0…` 各 2,077 件，四程序集与回退已过，龙核 13 项证据。已由 `town_ship` 在原独占区接同版离线预检，未启动双职构建。另已录制 Windows 剑士第四章守晷人 20 秒，`fight_mix` 负责事件原声同步，脚本及中间件留本地。勿重复派单。
+
+**2026-12-28 上海 · `5d31cc3a0b`。** 已核待回执，独立只读 `accept_1228_5d31` 核过剑士包、视听选稿台、双职回响修正及依赖。`restore_twins` 已交 [RestoreEcho](game/RestoreEcho/progress.md)，`town_ship` 已交 [TwinBuild](solo/TwinBuild/progress.md)，龙回读两份证据 3/3、10/10；双职实机及出包仍待同版合流。`town_join` 已停，留下三份差异；仅 `twintown_merge` 接手 `game/TwinTown` 和 `.agents/tmp/p4-game-twintown/`，保留双职与单机各自入口，先离线编译、校验与回退。勿重复派单。用户另要剑士单机战斗实录，`fight_route` 只读核对路线，龙在独立测试身份和副本中采集。勿动真档、上游、现有成品及选稿，勿运行 tick。
+
 **2026-12-28 上海 · 城镇选稿交付。** [五款像素游戏布局研究](solo/TownLookReview/progress.md) 后，A 精简身份牌、悬停显示标签，B 卷轴侧栏，C 底部战徽，三版仅在可用动作上显示交互键。`town_build` 交还后龙执行二轮 `build` 和 `restore`，`town_capture` 同版复验 62 帧与昼夜，`town_ship` 已交[三案剑士单机包](solo/TownBuild/progress.md)（含回响入山修正）。`sound_desk` 和 `sound_check` 已交[视听选稿台](solo/SoundCheck/progress.md)：35 项含一项界面，102 段实播。勿重复构建、实拍和验收。等玩家选稿，保留备选，不提前换掉实包音频，技能音效暂缓。双职实机、跨设备与正式护石尚未验收。后续仍按 20 分钟信号核编号、独立只读验收、查实空位再分配，仅龙回执。`dd62f059f2` 已回执。
 
 **2026-12-27 23:16 上海 · `dd62f059f2`。** 龙已核待回执，独立只读 `accept_1227_dd62` 已完成本轮信号验收，核过双职流程、两项活动和复建 87 件证据、召唤原记录 92 件、四份项目 8,260 件。此前五组已停。`twin_sword` 续 [EchoSword](solo/EchoSword/progress.md)，`echo_five` [EchoFive](solo/EchoFive/progress.md)，`echo_wire` [EchoWire](game/EchoWire/progress.md)，`echo_join` [EchoJoin](game/EchoJoin/progress.md) 均交卷。五景、双职均复现回响第 3、4 胜后入山误拒；[同一行修正](solo/TwinSummon/admission.patch)后均通过。回环、对端与独立回退核过，双职修正版副本 Walk `d0f3c561…` 与 Solo `986ced49…`，未覆盖旧包。分工已验，勿重复派发或回执，勿运行 tick。

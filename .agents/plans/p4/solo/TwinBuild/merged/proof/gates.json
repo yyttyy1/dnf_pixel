@@ -1,0 +1,27 @@
+{
+  "preflight": "26574427dc9fd402b09efdaf4fc9d708dc959be6fd93ce7f427108aeb960bfdb",
+  "ui_delta": 29,
+  "rejected": {
+    "network": "unexpected UI delta",
+    "profile": "unexpected UI delta",
+    "admission": "unexpected UI delta",
+    "editor": "unexpected UI delta",
+    "missing_image": "wrong source or missing files",
+    "missing_audio": "('bad audio imports', 115, [('town', 2, 4608000, 48000)], [])",
+    "single_class_limit": "('bad audio imports', 47, [('MistSpent', 1, 5232, 48000), ('Resolved', 1, 10368, 48000), ('V12Expire', 1, 7632, 48000), ('RepairSuccess', 1, 114",
+    "duplicated_audio": "('bad audio imports', 116, [('town', 2, 4608000, 48000)], [])",
+    "bad_rate": "('bad audio imports', 116, [('town', 2, 4608000, 48000)], [('town', 2, 4608000, 44100)])",
+    "wrong_frames": "('bad audio imports', 116, [('town', 2, 4608000, 48000)], [('town', 2, 1, 48000)])"
+  },
+  "synthetic_audio_rows": 116,
+  "documents": {
+    "已知限制.txt": "2e6b588386b17e9e71fb0749987e435b334f61c1257065283bb126f74d05bdb9",
+    "开始游戏.txt": "eea68c528acb5a79a2c637c04041dceaeea16f6661b13ab319675d3b42538e9b",
+    "玩法说明.txt": "599951e22da2c32a77b67981c9d9d4ec48106eff5b24a78197cbe3ef1a5bcd13"
+  },
+  "script_hashes": {
+    "twin.py": "0353af155f7d20f361c9d25a7ef2e16787776464544a1886861b31c625d29b8e",
+    "ship.py": "0ec7375d53b4e05db436e2e193c7510ce41fded0c61bb2fcb5e1778d54df235e",
+    "check.py": "1a215d3564df4280cf248517a03077363577236200b8b010bdc3d9efd934a5d7"
+  }
+}

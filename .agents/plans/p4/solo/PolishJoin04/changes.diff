@@ -1,0 +1,2720 @@
+--- /dev/null
++++ b/Assets/Campaign/Resources/CombatSilhouette.shader
+@@ -0,0 +1,87 @@
++Shader "Hidden/DuskTown/CombatSilhouette"
++{
++    Properties
++    {
++        [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
++        _Color ("Tint", Color) = (1, 1, 1, 1)
++        [HideInInspector] _RendererColor ("Renderer color", Color) = (1, 1, 1, 1)
++        [HideInInspector] _Flip ("Flip", Vector) = (1, 1, 1, 1)
++        _HeroMask ("Solid equipment layers", 2D) = "black" {}
++        _Ink ("Veil", Color) = (.095, .155, .31, .76)
++        _Rim ("Edge", Color) = (.66, .935, 1, .96)
++    }
++    SubShader
++    {
++        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" "CanUseSpriteAtlas"="True" }
++        Cull Off Lighting Off ZWrite Off
++        Blend One OneMinusSrcAlpha
++
++        Pass
++        {
++            CGPROGRAM
++            #pragma target 3.0
++            #pragma vertex vert
++            #pragma fragment frag
++            #pragma multi_compile_local __ HERO_MASK_WRITE
++            #include "UnitySprites.cginc"
++
++            sampler2D _HeroMask;
++            float4 _HeroBox; // World min.xy, inverse side, one logical pixel in UVs.
++            float4 _HeroTile;
++            fixed4 _Ink, _Rim;
++
++            struct MaskVertex
++            {
++                float4 position : SV_POSITION;
++                float2 uv : TEXCOORD0;
++                float2 mask : TEXCOORD1;
++                fixed4 color : COLOR;
++            };
++
++            MaskVertex vert(appdata_t v)
++            {
++                MaskVertex o;
++                #ifdef HERO_MASK_WRITE
++                    float4 local = v.vertex; // Sprite mirrors are in the quad matrix, mesh mirrors in its vertices.
++                    o.uv = v.texcoord * _HeroTile.zw + _HeroTile.xy;
++                    o.color = 1;
++                #else
++                    float4 local = UnityFlipSprite(v.vertex.xyz, _Flip);
++                    o.uv = v.texcoord;
++                    o.color = v.color * _Color * _RendererColor;
++                #endif
++                o.mask = (mul(unity_ObjectToWorld, local).xy - _HeroBox.xy) * _HeroBox.z;
++                #ifdef HERO_MASK_WRITE
++                    o.position = float4(o.mask * 2 - 1, .5, 1);
++                    #if UNITY_UV_STARTS_AT_TOP
++                        o.position.y = -o.position.y;
++                    #endif
++                #else
++                    o.position = UnityObjectToClipPos(local);
++                #endif
++                return o;
++            }
++
++            fixed4 frag(MaskVertex i) : SV_Target
++            {
++                fixed4 c = SampleSpriteTexture(i.uv) * i.color;
++                #ifdef HERO_MASK_WRITE
++                    clip(c.a - .35);
++                    return 1;
++                #else
++                    // Inner edge of the union, never a halo around the monster or the blade trail.
++                    float2 dx = float2(_HeroBox.w, 0), dy = dx.yx;
++                    fixed inside = tex2D(_HeroMask, i.mask).r;
++                    fixed core = min(min(tex2D(_HeroMask, i.mask + dx).r, tex2D(_HeroMask, i.mask - dx).r),
++                                     min(tex2D(_HeroMask, i.mask + dy).r, tex2D(_HeroMask, i.mask - dy).r));
++                    fixed4 veil = lerp(_Rim, _Ink, core);
++                    c.rgb = lerp(c.rgb, veil.rgb, inside * veil.a);
++                    c.rgb *= c.a; // Keep the actual monster's alpha and normal SpriteRenderer blending.
++                    return c;
++                #endif
++            }
++            ENDCG
++        }
++    }
++    Fallback Off
++}
+--- /dev/null
++++ b/Assets/Campaign/Resources/CombatSilhouette.shader.meta
+@@ -0,0 +1,9 @@
++fileFormatVersion: 2
++guid: 37878ba33faf4ea3b039c7920d920f6c
++ShaderImporter:
++  externalObjects: {}
++  defaultTextures: []
++  nonModifiableTextures: []
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Campaign/Resources.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: fc67123fe6af42ac88ce45c8a70d3535
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/BattleAtmosphere.cs
+@@ -0,0 +1,169 @@
++using System;
++using DnfPixel.Combat;
++using UnityEngine;
++using Object = UnityEngine.Object;
++
++namespace DnfPixel.Adventure
++{
++    // Campaign backgrounds use a 1194 x 672 grid. Keep the lights tied to the painted
++    // fixtures, and keep the floor free of moving marks that resemble attack tells.
++    internal sealed class BattleAtmosphere : IDisposable
++    {
++        enum Room { None, Hill, Bell, Mine, Water, Court }
++        Room room;
++        bool boss;
++        string current;
++        readonly Texture2D atlas;
++        readonly Sprite small, regular, heavy, giant, glow, pool, fleck, ripple;
++        readonly SpriteRenderer[] lamps = new SpriteRenderer[2], spills = new SpriteRenderer[2];
++        readonly SpriteRenderer[] dust = new SpriteRenderer[12];
++
++        public BattleAtmosphere(Func<string, Sprite, int, SpriteRenderer> layer)
++        {
++            atlas = new Texture2D(256, 192, TextureFormat.RGBA32, false) {
++                name = "Battle ground light", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
++            };
++            var pixels = new Color32[atlas.width * atlas.height];
++            small = Stamp(0, 0, 48, 12, Contact);
++            regular = Stamp(48, 0, 58, 14, Contact);
++            heavy = Stamp(106, 0, 68, 16, Contact);
++            giant = Stamp(0, 16, 100, 22, Contact);
++            glow = Stamp(144, 16, 112, 112, Light);
++            pool = Stamp(0, 128, 256, 64, Light);
++            fleck = Stamp(0, 40, 4, 4, (x,y) => White(Mathf.Abs(x)+Mathf.Abs(y) < 1 ? 255 : 0));
++            ripple = Stamp(4, 40, 20, 4, (x,y) => White(y > 0 ? (x < .55f ? 240 : 0) : (x > .12f ? 134 : 0)));
++            atlas.SetPixels32(pixels);
++            atlas.Apply(false, true);
++            for (int i = 0; i < lamps.Length; ++i)
++            {
++                lamps[i] = layer("Reflected lamplight", glow, -79);
++                spills[i] = layer("Light on stone", pool, -80);
++            }
++            for (int i = 0; i < dust.Length; ++i) dust[i] = layer("Distant motes", fleck, -70);
++            Use(null);
++
++            Sprite Stamp(int left, int bottom, int w, int h, Func<float, float, Color32> paint)
++            {
++                for (int y = 0; y < h; ++y)
++                for (int x = 0; x < w; ++x)
++                    pixels[(bottom + y) * atlas.width + left + x] = paint((2*x+1f)/w-1, (2*y+1f)/h-1);
++                return Sprite.Create(atlas, new Rect(left,bottom,w,h), new Vector2(.5f,.5f), 32, 0, SpriteMeshType.FullRect);
++            }
++        }
++
++        static Color32 White(int a) => new Color32(255,255,255,(byte)a);
++
++        static Color32 Light(float x, float y)
++        {
++            float falloff = Mathf.Max(0, 1 - x*x - y*y);
++            return White(Mathf.RoundToInt(21 * falloff * falloff) * 12);
++        }
++
++        static Color32 Contact(float x, float y)
++        {
++            // Shallow penumbra, then two darker points directly beneath the soles.
++            float r = x*x+y*y;
++            float foot = Mathf.Abs(x)-.39f;
++            int alpha = r >= 1 ? 0 : r > .72f ? 38 : r > .47f ? 70 : 100;
++            if (foot*foot + y*y < .125f) alpha = 158;
++            return new Color32(26, 20, 45, (byte)alpha);
++        }
++
++        internal void GroundHero(SpriteRenderer shadow, BattleSimulation battle)
++        {
++            shadow.sprite = battle.Summon == null ? small : heavy;
++            float lift = Mathf.Clamp01(battle.JumpHeight / BattleSimulation.JumpPeakPixels);
++            shadow.color = new Color(1, 1, 1, 1 - .5f * lift);
++        }
++
++        internal Sprite Footprint(bool isBoss, string id)
++        {
++            if (isBoss) return giant;
++            switch (id)
++            {
++                case "stone_thrower": case "mine_slinger": case "court_scribe": return small;
++                case "rift_siphon": case "rift_warden": return heavy;
++                default: return regular;
++            }
++        }
++
++        internal void Use(string path)
++        {
++            if (current == path && room != Room.None) return;
++            current = path;
++            switch (path)
++            {
++                case "P4/monsters/field": case "P4/monsters/pair": case "P4/monsters/sentry": room = Room.Hill; break;
++                case "P4/monsters/available": case "P4/monsters/used": room = Room.Bell; break;
++                case "P4/mine/field": case "P4/mine/boss": room = Room.Mine; break;
++                case "P4/rift/field": case "P4/rift/boss": room = Room.Water; break;
++                case "P4/court/field": case "P4/court/boss": room = Room.Court; break;
++                default: room = Room.None; break;
++            }
++            boss = path != null && path.EndsWith("/boss", StringComparison.Ordinal);
++            for (int i = 0; i < lamps.Length; ++i)
++                lamps[i].enabled = spills[i].enabled = room != Room.None && room != Room.Water;
++            foreach (var mote in dust)
++            {
++                mote.enabled = room != Room.None;
++                mote.sprite = room == Room.Water ? ripple : fleck;
++            }
++        }
++
++        internal void Draw(float elapsedMs)
++        {
++            if (room == Room.None) return;
++            float t = elapsedMs * .001f;
++            for (int i = 0; i < lamps.Length; ++i)
++            {
++                float pulse = .5f + .5f * Mathf.Sin(2.1f*t + i*2.4f);
++                switch (room)
++                {
++                    case Room.Court: Lamp(i, i == 0 ? (boss ? 303 : 189) : (boss ? 891 : 1005), 315, .15f + .14f*pulse); break;
++                    case Room.Mine: Lamp(i, i == 0 ? (boss ? 471 : 467) : (boss ? 723 : 831), boss ? 342 : 276, .12f + .1f*pulse); break;
++                    case Room.Hill: Lamp(i, i == 0 ? 266 : 524, i == 0 ? 173 : 132, .065f + .035f*pulse); break;
++                    case Room.Bell: Lamp(i, i == 0 ? 224 : 937, 185, .09f + .05f*pulse); break;
++                }
++            }
++            for (int i = 0; i < dust.Length; ++i)
++            {
++                // All phase, position and brightness come from the battle tick, even on resume/retry.
++                bool left = (i & 1) == 0;
++                float phase = Mathf.Repeat(t / ((room == Room.Water ? 1.6f : 4.6f) + .39f*(i % 5)) + .38197f*i, 1);
++                float fade = Mathf.Sin(Mathf.PI * phase);
++                float x = (i * 73) % 207, y = (i * 37) % 46;
++                if (room == Room.Water)
++                {
++                    // Gaps in the quay, clear of the painted boat and its sails.
++                    x = (left ? 218+x : boss ? 748+x : 943+x*.5f) + phase*27;
++                    Put(dust[i], x, 309+y, new Color(.72f, 1, .98f, .58f*fade));
++                }
++                else
++                {
++                    x += (left ? 139 : 831) + 13*Mathf.Sin(6.28f*phase+i);
++                    bool leaves = room == Room.Hill || room == Room.Bell;
++                    y += leaves ? 227 + 104*phase : 334 - 92*phase;
++                    Put(dust[i], x, y, room == Room.Court ? new Color(.65f,.9f,1,.78f*fade) : new Color(1,.84f,.4f,.82f*fade));
++                }
++            }
++        }
++
++        void Lamp(int i, float x, float y, float intensity)
++        {
++            Put(lamps[i], x, y, new Color(1,.71f,.32f,intensity));
++            Put(spills[i], x, 432, new Color(1,.75f,.43f,intensity*.47f));
++        }
++
++        static void Put(SpriteRenderer layer, float x, float y, Color tint)
++        {
++            layer.transform.position = CombatSliceView.Position(x, y);
++            layer.color = tint;
++        }
++
++        public void Dispose()
++        {
++            foreach (var s in new[] { small, regular, heavy, giant, glow, pool, fleck, ripple }) Object.Destroy(s);
++            Object.Destroy(atlas);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/BattleAtmosphere.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 54df5b99bb025644afd6827ca760e4b9
+--- a/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
++++ b/Assets/Campaign/Runtime/Adventure/CampaignHud.cs
+@@ -154,6 +154,32 @@
+             SyncPanel();
+             DrawStage();
+         }
++        // A single gate offer is a prompt beside the street, not a five-row selector.
++        // Keep the actual offer, hint and input dispatch; a gate offer need not be a fight.
++        void SingleGatePrompt()
++        {
++            var row = game.SiteRow(0);
++            TownFrames.Plate(new Rect(48,462,1184,238),true,dark:true);
++            GUI.DrawTexture(new Rect(76,482,40,40),TownGlyphs.Get("pin"));
++            TownFrames.Text(new Rect(126,478,152,46),"南门  /  推荐",font,21,Jade,dark:true);
++            TownFrames.Text(new Rect(286,474,640,52),row.title,font,28,Gold,dark:true);
++            Label(78,524,844,row.hint,body,62);
++            string confirm = keys.Profile.GetKey(Interact) == InputKey.None ? "" : Key(Interact)+"    ";
++            if (TownFrames.Button(new Rect(950,490,254,76),confirm+"确认",font,true,null,26))
++            {
++                game.PickSiteRow(0); controls.Flush(); SyncPanel(); DrawStage(); return;
++            }
++
++            if (TownFrames.Button(new Rect(76,594,184,50),"任务手记",font,false,TownGlyphs.Get("quest"))) { Shortcut(4); return; }
++            if (TownFrames.Button(new Rect(268,594,156,50),"技能装配",font,false,TownGlyphs.Get("sword"))) { Shortcut(3); return; }
++            if (TownFrames.Button(new Rect(432,594,156,50),"装备预设",font,false,TownGlyphs.Get("style"))) { Shortcut(1); return; }
++            if (TownFrames.Button(new Rect(596,594,156,50),"制作升阶",font,false,TownGlyphs.Get("coin"))) { Shortcut(2); return; }
++            if (Button(760,594,182,"山门条件")) { world.Close(); SyncPanel(); OpenSummit(); return; }
++            string back = keys.Profile.GetKey(Pause) == InputKey.None ? "" : Key(Pause)+"    ";
++            if (Button(950,594,254,back+"返回街上")) { world.Close(); SyncPanel(); return; }
++            TownFrames.Text(new Rect(78,650,492,32),$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}",font,18,Ivory,dark:true);
++            TownFrames.Text(new Rect(578,650,624,32),game.Message,font,18,Jade,TextAnchor.MiddleRight,dark:true);
++        }
+         void TownHud()
+         {
+             if (world.AtQuay) { QuayHud(); return; }
+@@ -168,6 +194,8 @@
+                 return;
+             }
+             if (tab == 5) { StreetMap(); return; }
++            if (tab == 0 && game.ActiveSite == "gate" && game.SiteRoutes && game.SiteCount == 1 && game.RumorPanel <= 1)
++            { SingleGatePrompt(); return; }
+             TownFrames.Plate(new Rect(48,24,1180,82),true);
+             TownHeading(75,41,324,tab == 4 ? "quest" : "bell","暮铃镇  /  冒险手记");
+             TownFrames.Text(new Rect(405,41,478,50),$"{CharacterClassCatalog.Name(game.P.classId)}    Lv.{game.P.level}    金币 {game.P.gold}    首胜 {game.P.encounterCounter}/{game.RoomCount}",font,21,Ivory);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/CombatSilhouette.cs
+@@ -0,0 +1,145 @@
++using System;
++using UnityEngine;
++using UnityEngine.Rendering;
++using Object = UnityEngine.Object;
++
++namespace DnfPixel.Adventure
++{
++    // The enemy shades its own opaque pixels, so the player's exposed pixels never get redrawn.
++    // One GPU mask per intersecting frame, independent of enemy count. No atlas readback.
++    internal sealed class CombatSilhouette : IDisposable
++    {
++        const int Side = 512;
++        static readonly int MainTex = Shader.PropertyToID("_MainTex");
++        static readonly int Tile = Shader.PropertyToID("_HeroTile");
++        static readonly int Box = Shader.PropertyToID("_HeroBox");
++        readonly Renderer[] parts = new Renderer[WornBook.Count];
++        readonly float ppu;
++        int count, order;
++        bool ready, unavailable;
++        Bounds bounds;
++        Mesh quad;
++        RenderTexture mask;
++        Material write, cover;
++        MaterialPropertyBlock properties;
++        CommandBuffer commands;
++
++        internal CombatSilhouette(int pixelsPerUnit) { ppu = pixelsPerUnit; }
++
++        internal void Begin(LayeredHeroSprites hero, int footOrder)
++        {
++            ready = false;
++            order = footOrder;
++            count = 0;
++            if (unavailable) return;
++            for (int i = 0; i < parts.Length; ++i)
++            {
++                var part = hero.SilhouettePart(i);
++                if (!part) continue;
++                if (count == 0) bounds = part.bounds;
++                else bounds.Encapsulate(part.bounds);
++                parts[count++] = part;
++            }
++        }
++
++        internal void Apply(SpriteRenderer enemy, Material original)
++        {
++            var material = original;
++            if (count > 0 && enemy.enabled && enemy.sprite && enemy.sortingOrder > order &&
++                bounds.Intersects(enemy.bounds) && (ready || RenderMask()))
++                material = cover;
++            if (enemy.sharedMaterial != material) enemy.sharedMaterial = material;
++        }
++
++        bool Allocate()
++        {
++            if (unavailable) return false;
++            if (!mask)
++            {
++                var shader = Resources.Load<Shader>("CombatSilhouette");
++                if (!shader || !shader.isSupported || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
++                {
++                    unavailable = true;
++                    if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
++                        Debug.LogWarning("CombatSilhouette shader unavailable; using normal actor depth.");
++                    return false;
++                }
++                var format = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8)
++                    ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
++                mask = new RenderTexture(Side, Side, 0, format, RenderTextureReadWrite.Linear) {
++                    name = "Hero solid layers", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
++                };
++                write = new Material(shader);
++                write.EnableKeyword("HERO_MASK_WRITE");
++                cover = new Material(shader);
++                cover.SetTexture("_HeroMask", mask);
++                commands = new CommandBuffer { name = "Hero occlusion" };
++                properties = new MaterialPropertyBlock();
++                quad = new Mesh {
++                    name = "Equipment tile",
++                    vertices = new[] { Vector3.zero, Vector3.right, Vector3.up, new Vector3(1, 1, 0) },
++                    uv = new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one },
++                    triangles = new[] { 0, 2, 1, 1, 2, 3 }
++                };
++            }
++            return mask.IsCreated() || mask.Create();
++        }
++
++        bool RenderMask()
++        {
++            if (!Allocate()) return false;
++            // World-aligned, normally two samples per logical pixel. Leave a blank border for Clamp.
++            int radius = Mathf.Max(Side / 4, 3 + Mathf.CeilToInt(Mathf.Max(bounds.extents.x, bounds.extents.y) * ppu));
++            var box = new Vector4((Mathf.Round(bounds.center.x * ppu) - radius) / ppu,
++                (Mathf.Round(bounds.center.y * ppu) - radius) / ppu, ppu / (2 * radius), .5f / radius);
++            write.SetVector(Box, box);
++            cover.SetVector(Box, box);
++            commands.Clear();
++            commands.SetRenderTarget(mask);
++            commands.ClearRenderTarget(false, true, Color.clear);
++            for (int i = 0; i < count; ++i)
++            {
++                var part = parts[i];
++                if (part is SpriteRenderer sprite) DrawTile(sprite);
++                else if (part.TryGetComponent<MeshFilter>(out var filter) && filter.sharedMesh)
++                {
++                    // Use the live bent geometry and the atlas assigned to this particular sleeve/body.
++                    part.GetPropertyBlock(properties);
++                    if (!properties.GetTexture(MainTex)) continue;
++                    properties.SetVector(Tile, new Vector4(0, 0, 1, 1));
++                    commands.DrawMesh(filter.sharedMesh, part.localToWorldMatrix, write, 0, 0, properties);
++                }
++            }
++            Graphics.ExecuteCommandBuffer(commands);
++            ready = true;
++            return true;
++        }
++
++        void DrawTile(SpriteRenderer part)
++        {
++            // WornBook creates unrotated FullRect sprites. Their pivots and crop offsets vary per pose.
++            var sprite = part.sprite;
++            if (!sprite) return;
++            var texture = sprite.texture;
++            var rect = sprite.rect;
++            float sx = (part.flipX ? -1 : 1) / sprite.pixelsPerUnit;
++            float sy = (part.flipY ? -1 : 1) / sprite.pixelsPerUnit;
++            var tile = Matrix4x4.TRS(new Vector3(-sprite.pivot.x * sx, -sprite.pivot.y * sy, 0),
++                Quaternion.identity, new Vector3(rect.width * sx, rect.height * sy, 1));
++            properties.Clear();
++            properties.SetTexture(MainTex, texture);
++            properties.SetVector(Tile, new Vector4(rect.x / texture.width, rect.y / texture.height,
++                rect.width / texture.width, rect.height / texture.height));
++            commands.DrawMesh(quad, part.transform.localToWorldMatrix * tile, write, 0, 0, properties);
++        }
++
++        public void Dispose()
++        {
++            commands?.Release();
++            if (mask) { mask.Release(); Object.Destroy(mask); }
++            if (write) Object.Destroy(write);
++            if (cover) Object.Destroy(cover);
++            if (quad) Object.Destroy(quad);
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Adventure/CombatSilhouette.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 11a3b1188c8947f78ff0ebc36f511b9b
+--- a/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
++++ b/Assets/Campaign/Runtime/Adventure/CombatSliceView.cs
+@@ -22,6 +22,7 @@
+         private SummonArt summoner;
+         private readonly BattleHeroArt motion = new BattleHeroArt();
+         private readonly BattleEnemyArt monsters = new BattleEnemyArt();
++        private readonly BattleAtmosphere atmosphere;
+         private readonly BattleScenery scenery = new BattleScenery();
+         private readonly MonsterSkillFx monsterFx;
+         private readonly ChapterSkillFx chapterFx;
+@@ -31,12 +32,14 @@
+         private readonly HeroIdle idle;
+         private readonly Animator animator;
+         private readonly List<EnemyView> enemyViews = new List<EnemyView>();
++        private readonly CombatSilhouette silhouette = new CombatSilhouette(PixelsPerUnit);
+         private bool disposed;
+         internal string AppearanceIssue => layers.Issue;
+ 
+         private sealed class EnemyView
+         {
+             public SpriteRenderer Body, Shadow, Warning, Edge;
++            public Material BodyMaterial;
+             // These generated sprites outlive their renderers during scene teardown.
+             public Sprite WarningMask, WarningOutline;
+             public Rect WarningBounds;
+@@ -47,6 +50,7 @@
+ 
+         public CombatSliceView(GameObject heroPrefab, Sprite backdrop, Sprite enemySprite)
+         {
++            atmosphere = new BattleAtmosphere(Layer);
+             mine = new MineCues(root);
+             rift = new RiftCues(root);
+             court = new CourtCues(root);
+@@ -90,15 +94,19 @@
+ 
+         public void Draw(BattleSimulation battle, bool stopped, WornAppearance worn)
+         {
++            atmosphere.Draw(battle.ElapsedMs);
+             mine.Draw(battle, stopped);
+             rift.Draw(battle, stopped);
+             court.Draw(battle, stopped);
+             DrawHero(battle, worn);
+             EnsureEnemies(battle.Enemies.Length);
++            // Hero order uses planted Y * 3 + 2, enemies + 1. Ties belong to the player even in midair.
++            silhouette.Begin(layers, hero.sortingOrder);
+             for (int i = 0; i < enemyViews.Count; i++)
+             {
+                 bool active = i < battle.Enemies.Length;
+                 DrawEnemy(enemyViews[i], active ? battle.Enemies[i] : null, battle.ElapsedMs);
++                silhouette.Apply(enemyViews[i].Body, enemyViews[i].BodyMaterial);
+             }
+             monsterFx.Draw(battle, stopped);
+             chapterFx.Draw(battle);
+@@ -114,6 +122,7 @@
+         public void SetBackdrop(Sprite replacement)
+         {
+             if (background == null || background.sprite == replacement) return;
++            atmosphere.Use(null);
+             background.sprite = replacement;
+             if (replacement)
+                 background.transform.localScale = new Vector3(BattleSimulation.Width / replacement.rect.width,
+@@ -126,14 +135,14 @@
+             string path = BattleScenery.PathFor(campaign.Battle.EncounterId, campaign.ClockFight, campaign.First.BellAvailable);
+             var active = scenery.Resolve(path);
+             SetBackdrop(active ? active : campaign.ClockFight ? tower : mountain);
++            atmosphere.Use(active ? path : null);
+         }
+ 
+         private void DrawHero(BattleSimulation battle, WornAppearance worn)
+         {
+             sweep.enabled = guardAura.enabled = false;
+             // The shared shadow stays on the ground, outside the jumping sprite group.
+-            float scale = battle.Summon == null ? LayeredHeroSprites.SwordsmanScale : 1f;
+-            heroShadow.transform.localScale = new Vector3(scale, scale, 1);
++            atmosphere.GroundHero(heroShadow, battle);
+             if (battle.Summon != null)
+             {
+                 if (summoner == null) summoner = new SummonArt(root);
+@@ -152,8 +161,9 @@
+                     Body = Layer("Enemy", enemyFallback, 1),
+                     Shadow = Layer("Enemy shadow", art.Shadow, 0),
+                     Warning = Layer("Enemy warning", null, 2),
+-                    Edge = Layer("Locked attack outline", null, 1900)
++                    Edge = Layer("Locked attack outline", null, 8)
+                 };
++                view.BodyMaterial = view.Body.sharedMaterial;
+                 enemyViews.Add(view);
+             }
+         }
+@@ -174,7 +184,7 @@
+             view.Body.sprite = sprite ? sprite : enemyFallback;
+             view.Body.transform.position = feet;
+             view.Shadow.transform.position = feet;
+-            view.Shadow.transform.localScale = enemy.Definition.kind == "boss" ? new Vector3(1.6f, 1.35f, 1) : Vector3.one;
++            view.Shadow.sprite = atmosphere.Footprint(view.Pose.Boss, enemy.Definition.id);
+             view.Body.sortingOrder = Mathf.RoundToInt(enemy.Y) * 3 + 1;
+             float flash = enemy.FlashMs > 0 ? Mathf.Clamp01(enemy.FlashMs / 160f) : 0;
+             view.Body.color = Color.Lerp(Color.white, new Color(1, .87f, .5f), flash);
+@@ -182,9 +192,11 @@
+ 
+             if (!view.Warning.enabled) return;
+             DrawWarning(view, enemy);
+-            view.Edge.color = enemy.StateDurationMs-enemy.StateMs <= 300 ? Color.white : new Color(1,.75f,.30f);
+-            float pulse = .82f + .18f * Mathf.Sin(enemy.WarningProgress * Mathf.PI);
+-            view.Warning.color = Color.Lerp(new Color(1, .62f, .18f, pulse), new Color(1, .20f, .16f, pulse),
++            // Keep a legible amber edge over light stone. The last 300 ms warm the fill
++            // and light the rim, without animating the boundary away from the hit area.
++            float lockIn = 1f - Mathf.Clamp01((enemy.StateDurationMs - enemy.StateMs) / 300f);
++            view.Edge.color = Color.Lerp(new Color(1, .76f, .34f), new Color(1, .98f, .84f), lockIn);
++            view.Warning.color = Color.Lerp(new Color(1, .86f, .58f, .86f), new Color(1, .48f, .44f),
+                 enemy.WarningProgress);
+         }
+ 
+@@ -243,15 +255,16 @@
+                 float u = dx / rxPx, v = dy / ryPx;
+                 float distance = ellipse ? u * u + v * v : Mathf.Max(Mathf.Abs(u), v);
+                 float inset = ellipse ? (1 - Mathf.Sqrt(distance)) * ryPx : Mathf.Min(rxPx - Mathf.Abs(dx), ryPx - dy);
+-                float guide = direction == 0 ? float.MaxValue : dy;
+-                if (direction != 0 && dy < 13)
+-                    guide = Mathf.Min(guide, Mathf.Abs((rxPx - direction * dx) % 32 - 5 - dy));
+-                // 判定内的明暗双线在角色和刀光之上，填充和方向箭头留在地面。
++                // Broken chevrons read as travel rather than a second collision edge.
++                float guide = direction != 0 && dy < 11
++                    ? Mathf.Abs((rxPx - direction * dx) % 38 - 8 - dy) : float.MaxValue;
++                // Draw the bright guides and their dark keyline above all fills, below actors.
+                 int index = (height - y - 1) * width + x;
+-                outline[index] = distance > 1 || inset >= 5 ? default : inset < 1.5f || inset >= 3.5f
+-                    ? new Color32(42, 32, 61, 238) : new Color32(255, 255, 255, 255);
+-                pixels[index] = distance > 1 ? default : guide < 1.5f ? new Color32(255, 255, 255, 255)
+-                    : guide < 3f ? new Color32(55, 42, 96, 255) : new Color32(255, 132, 155, 84);
++                outline[index] = distance > 1 ? default : inset < 4
++                    ? (inset < 1 || inset >= 3 ? new Color32(63, 36, 56, 246) : new Color32(255, 255, 255, 255))
++                    : guide < 2 ? new Color32(255, 244, 204, 248)
++                    : guide < 3 ? new Color32(77, 44, 46, 234) : default;
++                pixels[index] = distance > 1 ? default : new Color32(255, 115, 94, 92);
+             }
+             texture.Apply(false, true);
+             ReleaseWarning(view.WarningMask);
+@@ -276,12 +289,14 @@
+             if (disposed) return;
+             disposed = true;
+             mine.Dispose(); rift.Dispose(); court.Dispose();
++            atmosphere.Dispose();
+             art.Dispose();
+             foreach (var view in enemyViews)
+             {
+                 ReleaseWarning(view.WarningMask);
+                 ReleaseWarning(view.WarningOutline);
+             }
++            silhouette.Dispose();
+             layers.Dispose();
+             summoner?.Dispose(); monsterFx.Dispose(); motion.Dispose(); monsters.Dispose(); scenery.Dispose();
+             chapterFx.Dispose();
+--- a/Assets/Campaign/Runtime/Adventure/CourtCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/CourtCues.cs
+@@ -21,6 +21,7 @@
+         readonly Sprite[] verdict = new Sprite[32];
+         Texture2D verdictSheet;
+         const int Foreground = 1950;
++        const int FloorRim = 9;
+         SpriteRenderer wall, arc;
+         CombatEnemy wallCaster, arcCaster;
+         (float left, float right, float top, float bottom, bool upper, bool lower, bool solid) wallKey;
+@@ -62,7 +63,7 @@
+                 Mark(battle.CourtOnDial ? charged : dial, battle.CourtDialX, battle.CourtDialY, 7);
+                 // The marker stays visible above the player's anchored feet.
+                 if (battle.CourtOnDial) Mark(waiting, battle.CourtDialX, battle.CourtDialY - 152, Foreground);
+-                Mark(dialRim, battle.CourtDialX, battle.CourtDialY, Foreground);
++                Mark(dialRim, battle.CourtDialX, battle.CourtDialY, FloorRim);
+                 MarkRim(danger, battle.CourtEchoX, battle.CourtEchoY, CourtEchoRx, CourtEchoRy);
+             }
+             else if (battle.CourtResult != CourtEchoResult.None)
+@@ -94,13 +95,13 @@
+             for (int i = used; i < marks.Count; i++) marks[i].enabled = false;
+         }
+ 
+-        // Keep four edge accents above feet and VFX, leaving the actual mask under actors.
++        // Ground accents sit above overlapping danger fills, never across an actor's body.
+         void MarkRim(Sprite symbol, float x, float y, int rx, int ry)
+         {
+-            Mark(symbol, x - rx, y, Foreground);
+-            Mark(symbol, x + rx, y, Foreground);
+-            Mark(symbol, x, y - ry, Foreground);
+-            Mark(symbol, x, y + ry, Foreground);
++            Mark(symbol, x - rx, y, FloorRim);
++            Mark(symbol, x + rx, y, FloorRim);
++            Mark(symbol, x, y - ry, FloorRim);
++            Mark(symbol, x, y + ry, FloorRim);
+         }
+ 
+         void Verdict(int row, float elapsed, float x, float y)
+@@ -162,10 +163,10 @@
+             // fill in the opening: other moves can still hit the player there.
+             // A broken panel expands movement, but the original passage still matters.
+             float middle = (gate.GapTop + gate.GapBottom) * .5f;
+-            Mark(pointer, gate.LeftX - 12, middle, Foreground + 1);
+-            Mark(pointer, gate.RightX + 12, middle, Foreground + 1, true);
+-            Mark(notch, (gate.LeftX + gate.RightX) * .5f, gate.GapTop, Foreground);
+-            Mark(notch, (gate.LeftX + gate.RightX) * .5f, gate.GapBottom, Foreground);
++            Mark(pointer, gate.LeftX - 12, middle, FloorRim + 1);
++            Mark(pointer, gate.RightX + 12, middle, FloorRim + 1, true);
++            Mark(notch, (gate.LeftX + gate.RightX) * .5f, gate.GapTop, FloorRim);
++            Mark(notch, (gate.LeftX + gate.RightX) * .5f, gate.GapBottom, FloorRim);
+             var key = (gate.LeftX, gate.RightX, gate.GapTop, gate.GapBottom, gate.Upper, gate.Lower, gate.Active);
+             if (wall.sprite && wallKey == key) return;
+             wallKey = key;
+@@ -243,8 +244,7 @@
+                 float inner = (x*x)/(rx*rx) + (y*y)/(ry*ry);
+                 if (rimOnly)
+                 {
+-                    // The keeper can overlap the entire dial. Draw a hollow rim on top,
+-                    // but keep its centre transparent so it never masks a character.
++                    // The rim reinforces the dial over other floor fills, leaving its centre clear.
+                     if (inner >= .72f)
+                         pixels[(height-j-1)*width+i] = inner > .92f || inner < .79f ? Ink : accent;
+                     continue;
+--- a/Assets/Campaign/Runtime/Adventure/FightHudSkin.cs
++++ b/Assets/Campaign/Runtime/Adventure/FightHudSkin.cs
+@@ -123,28 +123,38 @@
+         {
+             var c = FightColors();
+             var pointer = Event.current.mousePosition;
+-            FightTile(1054, 12, 216, 102, c.ink);
++            // Leave the third row to the scene unless the player is browsing skins.
++            FightTile(1054, 12, 216, 78, c.ink);
+             FRect(1066, 14, 192, 2, c.trim);
+             FRect(1066, 14, 38, 2, c.accent);
+             string room = game.Battle.CurrentRoomName;
+             if (game.Echo != null) room = "回响 · " + room;
+-            FText(1064, 17, 196, 30, room, 18, c.text, TextAnchor.MiddleCenter, true);
++            bool bound = keys.Profile.GetKey(Pause) != InputKey.None;
++            FText(1064, 17, bound ? 132 : 196, 30, room, 18, c.text, TextAnchor.MiddleCenter, true);
++            if (bound)
++            {
++                FRect(1198, 24, 2, 16, c.trim);
++                FText(1202, 17, 62, 30, Key(Pause), 15, c.accent);
++            }
+ 
+-            int preview = fightTheme;
++            int preview = -1;
+             for (int i = 0; i < 4; i++)
+             {
+                 Rect rect = FightButtonRect(i);
+                 int x = (int)rect.x, w = (int)rect.width;
+                 bool selected = i == fightTheme, over = rect.Contains(pointer);
+                 if (over && i < 3) preview = i;
+-                FightTile(x, 50, w, 36, selected ? c.accent : over ? c.trim : c.plate);
++                FightTile(x, 50, w, 36, selected ? c.accent : c.plate);
+                 FRect(x + 6, 50, w - 12, 2, over || selected ? c.text : c.trim);
+-                FText(x + 2, 50, w - 4, 34, i == 3 ? "暂停" : fightTabs[i], i == 3 ? 16 : 19,
+-                    selected ? c.ink : c.text, TextAnchor.MiddleCenter, true);
++                if (over) FRect(x + 6, 84, w - 12, 2, selected ? c.text : c.accent);
++                FText(x + 2, 48, w - 4, 36, i == 3 ? "暂停" : fightTabs[i], i == 3 ? 16 : 19,
++                    selected ? c.ink : over ? c.accent : c.text, TextAnchor.MiddleCenter, true);
+             }
+-            FText(1064, 87, 128, 24, (preview == fightTheme ? "界面 · " : "切换 · ") + fightTitles[preview], 15, c.accent);
+-            if (keys.Profile.GetKey(Pause) != InputKey.None)
+-                FText(1202, 87, 64, 24, Key(Pause), 14, c.text);
++            if (preview >= 0)
++            {
++                FightTile(1054, 90, 148, 26, c.ink);
++                FText(1060, 88, 136, 26, (preview == fightTheme ? "界面 · " : "切换 · ") + fightTitles[preview], 15, c.accent);
++            }
+         }
+ 
+         void DrawFightTip(FightSlot slot)
+--- a/Assets/Campaign/Runtime/Adventure/FightNotices.cs
++++ b/Assets/Campaign/Runtime/Adventure/FightNotices.cs
+@@ -92,43 +92,8 @@
+                 NoticePlate(s,14,162,156,42,$"{r.Combo} 连击",23,s.Light,1-(b.ElapsedMs-r.LastHitMs)/BattleReport.WindowMs);
+             if (r.Notice!=null)
+                 NoticePlate(s,1110,162,156,42,r.Notice,21,r.NoticeGood ? s.Safe : s.Heat);
+-            if (r.Count==0) return;
+-
+-            // Keep the original report's merged amounts and lifetime. Reserve the
+-            // columns occupied by high heads before placing the newest hit first.
+-            if (noticeDamage==null)
+-            {
+-                noticeDamage=Style(25,Color.white);
+-                noticeDamage.wordWrap=false;
+-                noticeDamage.alignment=TextAnchor.MiddleCenter;
+-                noticeDamage.fontStyle=FontStyle.Bold;
+-            }
+-            int taken=0;
+-            for (int k=0;k<12;k++)
+-            {
+-                int x=90+100*k;
+-                if (BellScreenY(b.Y-b.JumpHeight)<430 && Mathf.Abs(x-BellScreenX(b.X))<108) taken|=1<<k;
+-                foreach (var e in b.Enemies)
+-                    if (e.IsAlive && e.Definition.kind=="boss" && BellScreenY(e.Y)<544 && Mathf.Abs(x-BellScreenX(e.X))<178)
+-                        taken|=1<<k;
+-            }
+-            for (int i=r.Count-1;i>=0;i--)
+-            {
+-                var pop=r.Numbers[i];
+-                int col=-1, best=int.MaxValue, goal=BellScreenX(pop.WorldX);
+-                for (int k=0;k<12;k++)
+-                {
+-                    int cost=Mathf.Abs(90+100*k-goal);
+-                    if ((taken & (1<<k))==0 && cost<best) { col=k; best=cost; }
+-                }
+-                if (col<0) break;
+-                taken|=1<<col;
+-                float left=Mathf.Clamp01(1-pop.Age/BattleReport.FloatLife);
+-                ReportInk(new Rect(42+100*col,220+Mathf.Round(28*left*left),96,38),pop.Label,
+-                    noticeDamage,pop.Actor<0 ? s.Heat : s.Light,Mathf.Clamp01(left*3));
+-            }
+-        }
+-        GUIStyle noticeDamage;
++            DrawDamage(b,s.Light,s.Heat);
++        }
+ 
+         void NoticeThreats(BattleSimulation b, NoticeSkin s)
+         {
+@@ -413,25 +378,8 @@
+             {
+                 if (to <= from) return;
+                 Color c = hazard ? hot : Jade;
+-                float y = Floor(from), end = Floor(to);
++                // MineCues draws the actual lanes behind the actors; keep only the inset here.
+                 Mark(970, Mini(from), 108, Mini(to)-Mini(from), c * new Color(1,1,1,.72f));
+-                if (end <= y) return;
+-                float left = 640 + (BattleSimulation.Left - BattleSimulation.Width/2) * px;
+-                float width = 1280 - 2*left;
+-                c.a = hazard ? (boss.IsWarning ? .10f + .16f*advance : .45f) : .08f;
+-                Mark(left, y, width, end-y, c);
+-                c.a = .90f;
+-                Mark(left, y, width, 2, c);
+-                Mark(left, end - 2, width, 2, c);
+-                // Crosses vs pairs of rails distinguish the active lanes without hue.
+-                if (!hazard || end-y < 10) return;
+-                for (float x = left + 22; x < left + width; x += 55)
+-                {
+-                    float mid = (y + end) * .5f;
+-                    Mark(x - 4, mid-4, 3, 3, c); Mark(x + 2, mid-4, 3, 3, c);
+-                    Mark(x - 1, mid-1, 3, 3, c);
+-                    Mark(x - 4, mid+2, 3, 3, c); Mark(x + 2, mid+2, 3, 3, c);
+-                }
+             }
+ 
+             string hint;
+--- a/Assets/Campaign/Runtime/Adventure/Forge.cs
++++ b/Assets/Campaign/Runtime/Adventure/Forge.cs
+@@ -123,46 +123,54 @@
+                     if (half>0) FRect(cx-half,714-filled,2*half,2,mp ? ForgeIce : ForgeFlame);
+                 }
+             }
+-            // The bottom liquid pixel ends at y=695. Keep it visible even at one HP.
+-            FRect(cx-42,696,84,20,ForgeInk);
+-            FRect(cx-38,694,32,2,ForgeBrass);
+-            FRect(cx+6,694,32,2,ForgeBrass);
+-            FRect(cx-38,716,76,2,ForgeBronze);
++            // Seat the readout inside the bezel, leaving the surface and the last
++            // two rows of liquid visible. A low-life warning never blinks the digits.
++            bool low=!mp && ratio<=.25f;
++            Color32 rim=low ? ForgeFlame : mp ? ForgeIce : ForgeLight;
++            FRect(cx-41,642,82,30,low ? ForgeRuby : ForgeBronze);
++            FRect(cx-45,646,90,22,ForgeInk);
++            FRect(cx-41,644,82,26,ForgeInk);
++            FRect(cx-39,642,78,2,rim);
++            FRect(cx-45,652,2,10,rim); FRect(cx+43,652,2,10,rim);
+             int shown=mp ? Mathf.FloorToInt(amount) : Mathf.CeilToInt(amount);
+-            FText(cx-40,696,80,20,$"{shown}/{max:0}",16,ForgeIvory);
+-            FText(cx-29,625,58,24,mp?"魔力":"生命",15,ForgeInk,TextAnchor.MiddleCenter,true);
+-            FText(cx-29,623,58,24,mp?"魔力":"生命",15,ForgeIvory,TextAnchor.MiddleCenter,true);
++            FText(cx-41,642,82,26,$"{shown}/{max:0}",18,low ? ForgeFlame : ForgeIvory,TextAnchor.MiddleCenter,true);
++            string label=mp ? "魔力" : low ? "危急" : "生命";
++            FText(cx-29,620,58,24,label,15,ForgeInk,TextAnchor.MiddleCenter,true);
++            FText(cx-29,618,58,24,label,15,low ? ForgeFlame : ForgeIvory,TextAnchor.MiddleCenter,true);
+         }
+ 
+         void ForgeSlot(FightSlot slot,int i,int x)
+         {
+-            Color32 metal=slot.Active ? ForgeIvory : slot.Disabled ? ForgeSteel : ForgeBrass;
+-            Color32 key=slot.Active ? ForgeIce : slot.Disabled ? new Color32(192,184,179,255) : ForgeLight;
+-            FRect(x+2,620,60,82,ForgeInk);
+-            FRect(x+6,618,52,86,ForgeInk);
+-            FRect(x+4,622,56,56,metal);
+-            FRect(x+6,620,52,2,slot.Disabled ? ForgeSteel : ForgeLight);
+-            FRect(x+6,624,52,52,ForgeIron);
+-            FRect(x+8,626,48,48,slot.Active ? ForgeBronze : ForgeInk);
+-            FIcon(slot.Icon,x+8,626,48,slot.Disabled);
++            bool note=!string.IsNullOrEmpty(slot.Note);
++            bool timer=note && char.IsDigit(slot.Note[0]);
++            Color32 metal=slot.Active ? ForgeIce : slot.Disabled ? ForgeSteel : ForgeBrass;
++            Color32 key=slot.Active ? ForgeInk : slot.Disabled ? new Color32(212,209,222,255) : ForgeLight;
++            FRect(x+2,622,60,82,ForgeInk);
++            FRect(x+6,620,52,86,ForgeInk);
++            FRect(x+4,624,56,56,metal);
++            FRect(x+6,622,52,2,slot.Active ? ForgeIvory : slot.Disabled ? ForgeSteel : ForgeLight);
++            FRect(x+6,626,52,52,ForgeIron);
++            FRect(x+8,628,48,48,ForgeInk);
++            // The disabled atlas is already desaturated; a second dark wipe hid the
++            // icon during cooldown. Keep its silhouette above the countdown instead.
++            FIcon(slot.Icon,x+8,628,48,slot.Disabled);
+             float ready=Mathf.Clamp01(slot.Ready);
+-            int mask=ready>=1 ? 0 : Mathf.Max(2,Mathf.RoundToInt((1-ready)*48));
+-            if (mask>0) FRect(x+8,626,48,mask,new Color32(8,12,29,172));
+-            if (!string.IsNullOrEmpty(slot.Note))
+-            {
+-                FRect(x+4,650,56,24,new Color32(16,13,28,223));
+-                FText(x+4,650,56,24,slot.Note,16,ForgeIvory);
++            if (note)
++            {
++                Color32 hint=slot.Active ? ForgeIce : timer ? ForgeIvory : slot.Disabled ? ForgeFlame : ForgeLight;
++                FRect(x+5,652,54,24,new Color32(16,13,28,237));
++                FText(x+5,650,54,26,slot.Note,timer ? 19 : 16,hint,TextAnchor.MiddleCenter,true);
+             }
+             if (ready<1 || slot.Active)
+             {
+-                FRect(x+4,676,56,4,ForgeSteel);
+-                int charge=ready>=1 ? 56 : Mathf.Min(54,Mathf.RoundToInt(56*ready));
+-                if (charge>0) FRect(x+4,676,charge,4,ForgeIce);
+-            }
+-            FRect(x+6,680,52,20,slot.Active ? ForgeSteel : ForgeIron);
+-            FRect(x+10,700,44,2,slot.Active ? ForgeIce : ForgeBronze);
+-            FText(x+5,678,54,24,slot.Key,17,key,TextAnchor.MiddleCenter,true);
+-            FHover(i,x+2,618,60,86);
++                FRect(x+4,676,56,4,ForgeIron);
++                int charge=ready>=1 ? 56 : Mathf.Min(27,Mathf.RoundToInt(28*ready))*2;
++                if (charge>0) FRect(x+4,676,charge,4,timer || slot.Active ? ForgeIce : ForgeLight);
++            }
++            FRect(x+6,680,52,22,slot.Active ? ForgeIce : ForgeIron);
++            FRect(x+10,702,44,2,slot.Active ? ForgeIvory : slot.Disabled ? ForgeSteel : ForgeBronze);
++            FText(x+5,676,54,26,slot.Key,19,key,TextAnchor.MiddleCenter,true);
++            FHover(i,x+2,620,60,86);
+         }
+ 
+         void ForgeTarget(FightRead f)
+--- a/Assets/Campaign/Runtime/Adventure/M4Game.cs
++++ b/Assets/Campaign/Runtime/Adventure/M4Game.cs
+@@ -156,6 +156,7 @@
+             DisposeCrest();
+             DisposeForge();
+             DisposeFightIcons();
++            damageDigits.Dispose();
+             StopExpedition();
+             CloseLobby();
+             DisposeFinale();
+--- a/Assets/Campaign/Runtime/Adventure/MineCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/MineCues.cs
+@@ -6,12 +6,13 @@
+ 
+ namespace DnfPixel.Adventure
+ {
+-    // Only status cues. CombatSliceView already matches the mine's rail sweep and both ellipses.
++    // Status cues and the foreman's vent. CombatSliceView owns the rail sweep and both ellipses.
+     internal sealed class MineCues : IDisposable
+     {
+         private readonly Transform root;
+         private readonly List<SpriteRenderer> pool = new List<SpriteRenderer>();
+         private readonly Sprite shield, broken, priority, bracket, locked, clasp, link, copperPin, armedPin;
++        private readonly Sprite strip, crosses;
+         private int used;
+         private bool disposed;
+ 
+@@ -19,6 +20,11 @@
+         {
+             this.root = new GameObject("Mine status").transform;
+             this.root.SetParent(root, false);
++            strip = Icon("Vent strip", "+");
++            // A single row of crosses per hot lane. No per-frame textures or per-cross renderers.
++            string Repeat(string row) => string.Concat(System.Linq.Enumerable.Repeat(".........." + row + "...........", 20));
++            string tips = Repeat("+...+"), arms = Repeat(".+.+."), centre = Repeat("..+..");
++            crosses = Icon("Vent crosses", tips, arms, centre, arms, tips);
+             shield = Icon("Rail face",
+                 "..###....",
+                 ".#www##..",
+@@ -119,7 +125,51 @@
+             foreach (var e in battle.Enemies)
+                 if (e.IsAlive && e.Definition.id == "mine_shield" && (e != target || battle.MineShieldRaised(e)))
+                     ShowRail(e, battle.MineShieldRaised(e));
++            // Add ground sprites last so marker collision checks only see status icons.
++            if (battle.MineVenting && battle.MineVentResponse == MineResponse.None)
++                DrawVent(battle);
+             HideTo(previous);
++        }
++
++        private void DrawVent(BattleSimulation battle)
++        {
++            var boss = battle.MineForeman;
++            const float back = BattleSimulation.Back, front = BattleSimulation.Front;
++            float lo = Mathf.Clamp(boss.TargetY - BattleSimulation.MineCoolRadius, back, front);
++            float hi = Mathf.Clamp(boss.TargetY + BattleSimulation.MineCoolRadius, back, front);
++            float heat = boss.IsWarning ? .10f + .16f * boss.StateProgress : .45f;
++            Lane(back, lo, !battle.MineInnerVent, heat);
++            Lane(lo, hi, battle.MineInnerVent, heat);
++            Lane(hi, front, !battle.MineInnerVent, heat);
++        }
++
++        private void Lane(float from, float to, bool hot, float heat)
++        {
++            if (to <= from) return;
++            const float width = BattleSimulation.Right - BattleSimulation.Left;
++            const float centre = (BattleSimulation.Left + BattleSimulation.Right) * .5f;
++            float mid = (from + to) * .5f, height = to - from;
++            Color tint = hot ? new Color32(255, 113, 75, 255) : new Color32(95, 235, 190, 255);
++            tint.a = hot ? heat : .08f;
++            var fill = Show(strip, centre, mid);
++            fill.sortingOrder = 3;
++            fill.color = tint;
++            fill.transform.localScale = new Vector3(width * .5f, height * .5f, 1);
++            tint.a = .9f;
++            float edge = Mathf.Min(2, height);
++            void Rule(float y)
++            {
++                var rule = Show(strip, centre, y);
++                rule.sortingOrder = 9;
++                rule.color = tint;
++                rule.transform.localScale = new Vector3(width * .5f, edge * .5f, 1);
++            }
++            Rule(from + edge * .5f);
++            if (height > edge) Rule(to - edge * .5f);
++            if (!hot || height < 14) return;
++            var row = Show(crosses, centre, mid);
++            row.sortingOrder = 9;
++            row.color = tint;
+         }
+ 
+         private void ShowRail(CombatEnemy e, bool raised)
+@@ -156,7 +206,7 @@
+             Show(locked, rear.X, rear.Y - 132);
+         }
+ 
+-        private void Show(Sprite sprite, float x, float y, bool flip = false)
++        private SpriteRenderer Show(Sprite sprite, float x, float y, bool flip = false)
+         {
+             if (pool.Count == used)
+             {
+@@ -166,10 +216,13 @@
+             }
+             var view = pool[used++];
+             view.sprite = sprite;
++            view.color = Color.white;
++            view.transform.localScale = Vector3.one;
+             view.sortingOrder = sprite == link ? 1950 : 1951;
+             view.transform.position = CombatSliceView.Position(x, y);
+             view.flipX = flip;
+             view.enabled = true;
++            return view;
+         }
+ 
+         private void HideTo(int previous)
+@@ -194,6 +247,7 @@
+             {
+                 char cell = rows[y / 2][x / 2];
+                 pixels[(height - 1 - y) * width + x] =
++                    cell == '+' ? new Color32(255, 255, 255, 255) :
+                     cell == '#' ? new Color32(31, 27, 46, 255) :
+                     cell == 'w' ? new Color32(255, 250, 220, 255) :
+                     cell == 'g' ? new Color32(255, 191, 86, 255) :
+@@ -216,7 +270,7 @@
+             disposed = true;
+             Clear();
+             if (root) Object.Destroy(root.gameObject);
+-            foreach (var sprite in new[] { shield, broken, priority, bracket, locked, clasp, link, copperPin, armedPin })
++            foreach (var sprite in new[] { strip, crosses, shield, broken, priority, bracket, locked, clasp, link, copperPin, armedPin })
+                 if (sprite) { Object.Destroy(sprite.texture); Object.Destroy(sprite); }
+         }
+     }
+--- a/Assets/Campaign/Runtime/Adventure/RiftCues.cs
++++ b/Assets/Campaign/Runtime/Adventure/RiftCues.cs
+@@ -140,7 +140,7 @@
+                 markers[i].Lure = Layer("Rift seal", 5, block);
+                 markers[i].Trail = new SpriteRenderer[48];
+                 for (int j = 0; j < markers[i].Trail.Length; j++)
+-                    markers[i].Trail[j] = Layer("Rift current", 2010, block);
++                    markers[i].Trail[j] = Layer("Rift current", 9, block);
+             }
+ 
+             // Match OnDryBank's inclusive foot boundary. This strip stays below all charge and flash masks.
+--- a/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
++++ b/Assets/Campaign/Runtime/Features/boss2/ForemanHud.cs
+@@ -67,25 +67,8 @@
+             {
+                 if (to <= from) return;
+                 Color c = hazard ? hot : Jade;
+-                float y = Floor(from), end = Floor(to);
++                // MineCues draws the actual lanes behind the actors; keep only the inset here.
+                 Mark(1074, Mini(from), 151, Mini(to)-Mini(from), c * new Color(1,1,1,.72f));
+-                if (end <= y) return;
+-                float left = 640 + (BattleSimulation.Left - BattleSimulation.Width/2) * px;
+-                float width = 1280 - 2*left;
+-                c.a = hazard ? (boss.IsWarning ? .10f + .16f*advance : .45f) : .08f;
+-                Mark(left, y, width, end-y, c);
+-                c.a = .90f;
+-                Mark(left, y, width, 2, c);
+-                Mark(left, end - 2, width, 2, c);
+-                // Crosses vs pairs of rails distinguish the active lanes without hue.
+-                if (!hazard || end-y < 10) return;
+-                for (float x = left + 22; x < left + width; x += 55)
+-                {
+-                    float mid = (y + end) * .5f;
+-                    Mark(x - 4, mid-4, 3, 3, c); Mark(x + 2, mid-4, 3, 3, c);
+-                    Mark(x - 1, mid-1, 3, 3, c);
+-                    Mark(x - 4, mid+2, 3, 3, c); Mark(x + 2, mid+2, 3, 3, c);
+-                }
+             }
+ 
+             Panel(22,149,1236,68);
+--- a/Assets/Campaign/Runtime/Features/chapterfx/ChapterSkillFx.cs
++++ b/Assets/Campaign/Runtime/Features/chapterfx/ChapterSkillFx.cs
+@@ -42,7 +42,8 @@
+         CombatEnemy[] room;
+         Clip[] clips;
+         bool coreOpen;
+-        int order, used;
++        const int Contact = 1830;
++        int groundOrder, used;
+ 
+         public ChapterSkillFx(Transform parent)
+         {
+@@ -103,7 +104,7 @@
+                 if (key == null) return false;
+                 if (!sheets.TryGetValue(key, out clips)) sheets.Add(key, clips = Load(key));
+                 // Rift banks start at -6, water at 1. Elsewhere the warning fill starts at 2.
+-                order = key == "rift" ? -7 : 1;
++                groundOrder = key == "rift" ? -7 : 1;
+             }
+             return clips != null && clips.Length > 0;
+         }
+@@ -205,7 +206,10 @@
+                     pool.Add(r);
+                 }
+                 var view = pool[count++];
+-                view.sortingOrder = order;
++                // Windups, trails and area decoration stay behind the fighters. A settled
++                // point or target burst must remain visible even under the keeper's feet.
++                view.sortingOrder = clip.anchor != "source" || clip.@event == "Interrupted" ||
++                    clip.@event == "WallStunned" ? Contact : groundOrder;
+                 view.sprite = clip.sprites[(int)(ms * clip.fps / 1000f)];
+                 view.flipX = cue.mirror;
+                 view.transform.position = clip.anchor == "source" ? CombatSliceView.Position(cue.owner.X, cue.owner.Y) :
+--- a/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
++++ b/Assets/Campaign/Runtime/Features/guide/GuideHud.cs
+@@ -9,7 +9,7 @@
+     {
+         int guideMode, guideChapter, guideOption, guideFrame = -2;
+         string guideSite, guideDestination;
+-        bool guideBridge;
++        bool guideBridge, guideChoosingSite;
+         double guideX, guideY;
+         byte[] guideMask;
+         GuidePath guidePath;
+@@ -29,6 +29,7 @@
+             if (guideFrame + 1 < frame)
+             {
+                 guideSite = null;
++                guideChoosingSite = false;
+                 guideOption = guideMode = guideChapter = 0;
+                 while (guideChapter < 4 && GuideFinished(guideChapter)) guideChapter++;
+             }
+@@ -61,25 +62,39 @@
+             int count = game.Options.Count;
+             if (guideOption >= count) guideOption = 0;
+             if (GuideButton(494, 65, 143, game.Ended ? "回看终局" : "当前主线", guideSite == null && guideOption == 0))
+-            { guideSite = null; guideOption = 0; }
++            { guideChoosingSite = false; guideSite = null; guideOption = 0; }
+             if (count > 1)
+             {
+-                if (GuideButton(650, 65, 66, "上项")) { guideSite = null; guideOption = (guideOption + count - 1) % count; }
++                if (GuideButton(650, 65, 66, "上项")) { guideChoosingSite = false; guideSite = null; guideOption = (guideOption + count - 1) % count; }
+                 Label(731, 65, 70, $"{guideOption + 1} / {count}", guideText, 39);
+-                if (GuideButton(811, 65, 67, "下项")) { guideSite = null; guideOption = (guideOption + 1) % count; }
++                if (GuideButton(811, 65, 67, "下项")) { guideChoosingSite = false; guideSite = null; guideOption = (guideOption + 1) % count; }
+             }
+             string id = guideSite ?? (count == 0 ? "notice_board" : game.GuideDestination(guideOption));
+-            for (int i = 0; i < mapSites.Length; ++i)
+-            {
+-                var site = mapSites[i];
+-                if (!MapSiteVisible(site.id)) continue;
+-                if (site.id == "south_ring")
++            if (!guideChoosingSite)
++            {
++                TrialLine(32,365,12,12,Jade);
++                Label(54,350,162,"你的位置",guideText);
++                TrialLine(32,396,3,18,Gold);
++                TrialLine(35,396,12,10,Gold);
++                Label(54,382,162,"前往目标",guideText);
++                if (TownFrames.Button(new Rect(222,352,224,54),"选择城镇地标",font,false,TownGlyphs.Get("pin")))
++                    guideChoosingSite = true;
++            }
++            else
++            {
++                for (int i = 0; i < mapSites.Length; ++i)
+                 {
+-                    if (GuideButton(493,390,161,site.name,id == site.id)) id = guideSite = site.id;
+-                    continue;
++                    var site = mapSites[i];
++                    if (!MapSiteVisible(site.id)) continue;
++                    bool pick = site.id == "south_ring"
++                        ? GuideButton(493,390,161,site.name,id == site.id)
++                        : GuideButton(14+(i%4)*113,320+(i/4)*41,109,site.name,id == site.id,36);
++                    if (!pick) continue;
++                    id = guideSite = site.id;
++                    guideChoosingSite = false;
++                    break;
+                 }
+-                if (GuideButton(14+(i%4)*113, 320+(i/4)*41, 109, site.name, id == site.id, 36))
+-                    id = guideSite = site.id;
++                if (GuideButton(704,390,164,"收起地标")) guideChoosingSite = false;
+             }
+             var target = Array.Find(mapSites, s => s.id == id);
+             GuideMapTo(id, target.x, target.y);
+@@ -95,8 +110,8 @@
+             string walk = reached ? "回到街上即可" : "沿金线走到旗子附近，";
+             Label(495, 306, 382, guidePath.Points.Count == 0 ? "当前不可达，请回街上暂停后脱困。" :
+                 walk + action + "。" + (direct ? "" : GuidePick(id)), guideText, 77);
+-            if (!world.SouthRingOpen) Label(495, 386, 382, direct ? "点左侧地标换目的地，点主线继续。" :
+-                count > 1 ? "上项、下项可查看其他路线，不会选定。" : "点左侧地标可查看设施和路线。", guideTip, 50);
++            if (!guideChoosingSite) Label(495, 386, 382, direct ? "点上方主线，回到任务路线。" :
++                count > 1 ? "上项、下项可查看其他路线，不会选定。" : "选择城镇地标可查看设施和路线。", guideTip, 50);
+         }
+ 
+         string GuideTipForOffer(int index)
+@@ -119,7 +134,7 @@
+         {
+             if (id == "bridge" || id == "clock") return game.P.world.landmarkChoice == id ? "此处已修好，选同名项即可交付或出发。" : "确认修复前仍能返回。";
+             if (id == "shift_board" || id == "ferry_pier" || id == "star_well") return "按线索调查。";
+-            if (id == "gate") return $"选第 {guideOption / Campaign.TownRows + 1} 页第 {guideOption % Campaign.TownRows + 1} 项。";
++            if (id == "gate") return game.Options.Count == 1 ? "确认后继续。" : $"选第 {guideOption / Campaign.TownRows + 1} 页第 {guideOption % Campaign.TownRows + 1} 项。";
+             return "选择上方同名选项，或到南门选路线。";
+         }
+ 
+@@ -200,8 +215,11 @@
+             }
+             TrialLine(Px(guideX)-8,Py(guideY)-8,17,17,Ink);
+             TrialLine(Px(guideX)-5,Py(guideY)-5,11,11,Jade);
+-            TrialLine(20,65,190,32,Ink);
+-            Label(26,64,184,"青点是你  ·  金旗是目标",guideTip,32);
++            if (guideChoosingSite)
++            {
++                TrialLine(20,65,190,32,Ink);
++                Label(26,64,184,"青点是你  ·  金旗是目标",guideTip,32);
++            }
+         }
+ 
+         static readonly string[] GuideChapters = { "一   暮铃山道", "二   回声铜矿", "三   逆潮裂谷", "四   月痕深庭", "终局   抹平者" };
+--- a/Assets/Campaign/Runtime/Features/hero/HeroMobilityArt.cs
++++ b/Assets/Campaign/Runtime/Features/hero/HeroMobilityArt.cs
+@@ -30,7 +30,15 @@
+                     aura.color = Color.white;
+                 }
+             }
+-            if (!battle.Traversing) return -1;
++            if (!battle.Traversing)
++            {
++                // At the link boundary the simulation releases the action before it
++                // consumes another E. Stay side-on for the live link, not an idle frame.
++                bool linking = battle.RoomActive && battle.Action == CombatAction.None &&
++                    battle.LinkRemaining > 0 && (battle.Crossing == 1 || battle.Crossing == 2) &&
++                    !battle.Walking && !battle.IsJumping && battle.HurtMs <= 0 && battle.Hp > 0;
++                return linking ? battle.Crossing * 8 - 1 : -1;
++            }
+             int tick = battle.CrossingTick;
+             int frameIndex = tick <= 5 ? (tick-1)*2/5 : tick <= 19 ? 2 + (tick-6)*4/14 :
+                 6 + (tick-20)*2/(battle.CrossingLength-19);
+--- a/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
++++ b/Assets/Campaign/Runtime/Features/j50/LayeredHeroSprites.cs
+@@ -40,6 +40,15 @@
+             }
+         }
+ 
++        // The occlusion pass must use exactly the visible pose (including bent sleeves).
++        internal Renderer SilhouettePart(int i)
++        {
++            if (disposed || !group || !group.gameObject.activeSelf || WornBook.IsLight(i)) return null;
++            if (layers[i] && layers[i].enabled) return layers[i];
++            var mesh = blade[i]?.Renderer;
++            return mesh && mesh.enabled ? mesh : null;
++        }
++
+         internal bool Draw(WornAppearance worn, string clip, int slot, int face)
+         {
+             if (disposed || !group) return false;
+@@ -53,6 +62,17 @@
+             group.transform.localScale = swordsman ? Vector3.one * SwordsmanScale : Vector3.one;
+             var body = book.Source.cells[book.Id[WornBook.Body] - 1];
+             var pose = bend ? new BladePose(clip, slot, body) : default;
++            // Use the actual hand crop as a shared hinge: hands, equipped blade and both
++            // light passes rotate together. Rear-facing foreshortened cuts have no hinge.
++            var turn = Quaternion.identity;
++            Vector3 hinge = Vector3.zero;
++            if (pose.Wrist != 0 && book.Id[5] > 0)
++            {
++                var hand = book.Source.cells[book.Id[5] - 1];
++                float gx = hand.dx + hand.w * .5f;
++                hinge = new Vector3(book.Flip ? -gx : gx, hand.dy + hand.h * .5f, 0);
++                turn = Quaternion.AngleAxis(book.Flip ? -pose.Wrist : pose.Wrist, Vector3.forward);
++            }
+             for (int i = 0; i < layers.Length; ++i)
+             {
+                 var layer = layers[i];
+@@ -86,10 +106,15 @@
+                 layer.enabled = true;
+                 // Keep the actual atlas tiles (including two-handed grips and weapon variants).
+                 // Guard glints and the basic slash trail follow the grip; large traversal FX stay at the foot.
+-                var offset = bend && (i == WornBook.Weapon || i == 5 || clip != "cut" && WornBook.IsLight(i))
+-                    ? pose.GripMove : Vector2.zero;
+-                float x = cell.dx + offset.x;
+-                layer.transform.localPosition = new Vector3((book.Flip ? -x : x) / 32f, (cell.dy + offset.y) / 32f, 0);
++                bool held = bend && (i == WornBook.Weapon || i == 5 || clip != "cut" && WornBook.IsLight(i));
++                Vector3 origin = new Vector3(book.Flip ? -cell.dx : cell.dx, cell.dy, 0);
++                if (held)
++                {
++                    Vector2 offset = pose.GripMove;
++                    origin = hinge + turn * (origin - hinge) + new Vector3(book.Flip ? -offset.x : offset.x, offset.y, 0);
++                }
++                layer.transform.localRotation = held ? turn : Quaternion.identity;
++                layer.transform.localPosition = origin / 32f;
+             }
+             if (!group.gameObject.activeSelf) group.gameObject.SetActive(true);
+             return true;
+@@ -126,9 +151,10 @@
+         readonly struct BladePose
+         {
+             // Axis landmarks in pixels above the planted foot; the jaw and crown move with the source frame.
+-            const float Hip = 30, Ankle = 9;
++            const float Ankle = 9;
+             internal const float RearEdge = 3, FrontEdge = 9;
+-            readonly float neck, headCenter, step, lift, crouch, lean, pitch;
++            readonly float hip, neck, headCenter, step, lift, crouch, lean, pitch, waist;
++            internal readonly float Wrist;
+             internal Vector2 GripMove => new Vector2(Mathf.Round(lean * .68f), Mathf.Round(-crouch));
+ 
+             // Keys are drawn-pose slots, so paused hit frames and modified segment timings stay in sync.
+@@ -137,24 +163,25 @@
+                 0,0,0,0,0, 7,-4,1,3,-2, 10,-7,0,4,-4, 13,-2,5,4,0,
+                 17,9,15,0,5, 20,9,17,0,8, 25,5,15,0,3, 30,2,6,2,1, 34,0,0,0,0
+             };
+-            // A: lower into the dash, reach across the planted front heel, pick it up in recovery.
++            // A: load the rear boot, drive a long step into a rising cut and roll back off the heel.
+             static readonly float[] Chase = {
+-                0,0,0,0,0, 4,4,5,5,4, 8,5,13,4,9, 11,4,18,0,9,
+-                15,3,17,0,7, 19,1,11,2,3, 24,0,1,0,0
+-            };
+-            // S: shoulder back on the raise; stamp on 17 and ride the lower follow-through.
++                0,0,0,0,0, 4,6,2,5,-4, 6,6,9,6,4, 8,6,23,3,13, 11,5,29,0,17,
++                14,2,29,0,14, 17,0,24,0,8, 20,2,14,4,1, 24,0,1,0,0
++            };
++            // S: hold the raised guard on the rear leg, then stamp and linger on the heavy finish.
+             static readonly float[] Break = {
+-                0,0,0,0,0, 5,3,-3,2,-4, 9,-1,0,0,-10, 12,-2,1,0,-10,
+-                15,0,9,5,-2, 17,5,19,0,9, 21,6,20,0,9, 24,3,14,2,4, 28,0,0,0,0
++                0,0,0,0,0, 4,5,-2,1,-5, 9,-3,0,3,-15, 12,-4,1,6,-16,
++                14,-2,8,7,-9, 16,1,21,4,4, 17,6,27,0,12, 21,7,28,0,15,
++                23,5,26,0,13, 25,3,19,1,6, 27,1,6,3,0, 28,0,0,0,0
+             };
+             static readonly float[] Guard = {
+                 0,0,0,0,0, 4,4,5,0,-4, 7,5,6,0,-4, 12,4,6,0,-3, 16,0,0,0,0
+             };
+             static readonly float[] Cross = {
+-                0,0,0,0,0, 1,3,4,3,1, 3,6,9,3,7, 4,3,12,0,8, 7,1,3,0,0,
++                0,0,0,0,0, 1,2,2,2,0, 3,2,6,3,3, 4,1,8,0,3, 7,1,3,0,0,
+                 8,3,0,0,-4, 10,5,6,4,2, 12,6,13,0,8, 15,0,2,0,0,
+-                16,2,0,0,-3, 18,-1,0,0,-7, 19,0,8,4,-1, 20,4,14,0,8,
+-                22,5,15,0,8, 23,1,4,0,2
++                16,1,2,0,0, 18,2,5,0,-1, 19,2,7,2,2, 20,2,10,0,5,
++                22,3,10,0,4, 23,1,4,0,2
+             };
+             static readonly float[] Equipped = {
+                 0,0,0,0,0, 2,5,-2,1,-6, 5,3,10,2,5, 7,4,12,0,8,
+@@ -169,12 +196,15 @@
+             internal BladePose(string clip, int slot, WardrobeMirror.Cell body)
+             {
+                 float crown = body.dy + body.h;
+-                neck = crown - 74;
++                bool accent = clip == "A" || clip == "S";
++                // Keep low cuffs (y=26) rigid with the wrist; the turn starts at the belt below.
++                hip = accent || clip == "cut" ? 26 : 30;
++                neck = crown - (accent || clip == "cut" ? 68 : 74);
+                 // Side-view hair occupies the top 81 px even when the boots extend past it.
+                 headCenter = clip == "run" ? 27 : body.dx + 40.5f;
+                 float[] keys = clip == "X" ? Basic : clip == "A" ? Chase : clip == "S" ? Break :
+                     clip == "D" ? Guard : clip == "cut" ? Cross : clip == "j14" ? Equipped : null;
+-                crouch = step = lift = lean = pitch = 0;
++                crouch = step = lift = lean = pitch = waist = Wrist = 0;
+                 if (keys == null) return;
+                 int i = 0;
+                 while (i + 5 < keys.Length && keys[i + 5] <= slot) i += 5;
+@@ -187,6 +217,19 @@
+                 lift = Mathf.Lerp(keys[i + 3], keys[next + 3], t);
+                 lean = Mathf.Lerp(keys[i + 4], keys[next + 4], t);
+                 pitch = lean * -.007f;
++                // Counter-rotation at the belt keeps the torso from sliding as one block.
++                if (accent) waist = -lean * .25f;
++                if (clip == "A")
++                    Wrist = 21 * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(7, 13, slot)) *
++                        Mathf.SmoothStep(0, 1, Mathf.InverseLerp(22, 16, slot));
++                if (clip == "S")
++                {
++                    Wrist = -16 * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(4, 9, slot)) *
++                        Mathf.SmoothStep(0, 1, Mathf.InverseLerp(16, 12, slot));
++                    // Longest equipped tips dip 2–3 atlas pixels below the foot during follow-through.
++                    if (slot >= 18 && slot <= 23)
++                        crouch = Mathf.Min(crouch, slot == 18 || slot == 23 ? 0 : slot == 19 || slot == 22 ? -2 : -3);
++                }
+             }
+ 
+             internal Vector2 Map(float x, float y)
+@@ -198,17 +241,17 @@
+                     return new Vector2(x + GripMove.x + head * (-.15f * dx + lean * .45f),
+                         y + GripMove.y + head * (pitch * dx - (y - neck) * .07f));
+                 }
+-                if (y >= Hip) return new Vector2(x + GripMove.x, y + GripMove.y);
+-                float floorT = Mathf.InverseLerp(Hip, Ankle, y);
++                if (y >= hip) return new Vector2(x + GripMove.x, y + GripMove.y);
++                float floorT = Mathf.InverseLerp(hip, Ankle, y);
+                 float front = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(RearEdge, FrontEdge, x));
+                 float footDx = step * front;
+-                float kneePush = Mathf.Max(crouch, 0) * .33f * (1 - Mathf.Abs(floorT * 2 - 1));
++                float kneePush = (Mathf.Max(crouch, 0) * .33f + waist) * (1 - Mathf.Abs(floorT * 2 - 1));
+                 return new Vector2(x + Mathf.Lerp(GripMove.x, footDx, floorT) + kneePush,
+                     y + Mathf.Lerp(GripMove.y, lift * front, floorT));
+             }
+ 
+-            internal float Seam(int row) => row == 1 ? Ankle : row == 2 ? (Ankle + Hip) * .5f :
+-                row == 3 ? Hip : row == 4 ? neck : neck + 6;
++            internal float Seam(int row) => row == 1 ? Ankle : row == 2 ? (Ankle + hip) * .5f :
++                row == 3 ? hip : row == 4 ? neck : neck + 6;
+         }
+ 
+         sealed class BladeMesh
+--- a/Assets/Campaign/Runtime/Features/Market/BattleResultHud.cs
++++ b/Assets/Campaign/Runtime/Features/Market/BattleResultHud.cs
+@@ -1,4 +1,5 @@
+ using System;
++using System.Collections.Generic;
+ using System.Linq;
+ using DnfPixel.Combat;
+ using DnfPixel.Input;
+@@ -19,52 +20,134 @@
+         GameProfile resultOwner;
+         string resultNext, resultReceipt;
+         bool resultReload;
+-        GUIStyle resultText, resultHeading;
++        GUIStyle resultHeading, resultFit;
++        ResultSpoils resultSpoils;
++        static readonly Color ResultSlate = new Color32(44,44,64,255), ResultMist = new Color32(184,198,222,255);
+ 
+         void CloseResult()
+         {
+             resultOwner = null;
+             resultNext = resultReceipt = null;
++            resultSpoils = null;
+             resultReload = false;
+         }
+ 
+         string ResultKey(InputActionId action) => keys.Profile.GetKey(action) == InputKey.None ? "点击" : Key(action);
+ 
+-        // ChapterClaims puts fixed grants before the optional draw, then diagrams, coins and seals.
+-        // Use only the live paid summary for values, never a new roll or a quoted gold rate.
+-        string ResultFirst(string node, RewardSummary paid)
+-        {
+-            if (paid == null) return "本次回访没有新的首胜奖励。\n" + game.Message;
+-            var pack = game.Service.Catalog.Config.firstClears.Single(w => w.nodeId == node);
++        sealed class ResultSpoils
++        {
++            internal string Xp, Level, Coins;
++            internal readonly List<(string tag,string text,string id)> Items = new List<(string,string,string)>();
++        }
++
++        // Only the settled receipt supplies quantities. Chapter one can award the same material
++        // twice, so partition fixed equipment and materials before tagging the optional draw.
++        ResultSpoils ReadSpoils(string node, RewardSummary paid, string receipt)
++        {
++            var loot = new ResultSpoils();
++            var catalog = game.Service.Catalog;
++            void Add(string row, string tag)
++            {
++                if (row.StartsWith("金币 +",StringComparison.Ordinal)) { loot.Coins = row; return; }
++                if (row.StartsWith("经验 +",StringComparison.Ordinal)) { loot.Xp = row; return; }
++                if (row.StartsWith("升级 Lv.",StringComparison.Ordinal)) { loot.Level = row.Substring(3); return; }
++                if (row.StartsWith("图纸：",StringComparison.Ordinal)) { tag = "图纸"; row = row.Substring(3); }
++                if (row.Contains("炉印")) tag = "炉印";
++                var item = catalog.Config.items.FirstOrDefault(i => row == i.name || row.StartsWith(i.name + " ×",StringComparison.Ordinal));
++                loot.Items.Add((tag,row,item?.id));
++            }
++            if (paid == null)
++            {
++                // Regional claims publish RewardSummary.Describe() on the route. Preserve any
++                // unrecognised entry verbatim, rather than inferring a drop from the catalog.
++                foreach (string row in receipt.Split('，')) Add(row,"固定");
++                return loot;
++            }
++            if (paid.experience > 0) loot.Xp = "经验 +" + paid.experience;
++            if (paid.levelAfter > paid.levelBefore) loot.Level = $"Lv.{paid.levelBefore} → Lv.{paid.levelAfter}";
++            var pack = catalog.Config.firstClears.Single(w => w.nodeId == node);
+             int equipment = 0, materials = 0;
+             foreach (var row in pack.grants)
+-                if (game.Service.Catalog.Item(row.itemId).kind == "equipment") equipment += row.quantity;
++                if (catalog.Item(row.itemId).kind == "equipment") equipment += row.quantity;
+                 else materials++;
+-            string fixedLoot = string.Join("、", paid.materials.Take(materials).Concat(paid.items.Take(equipment)));
+-            var extra = paid.materials.Skip(materials).Concat(paid.items.Skip(equipment)).ToArray();
+-            string draw = pack.optionalPool > 0 && extra.Length > 0 ? extra[0] : null;
+-            string growth = paid.experience > 0 ? "经验 +" + paid.experience : "经验已结算";
+-            if (paid.levelAfter > paid.levelBefore) growth += $"    Lv.{paid.levelBefore} → Lv.{paid.levelAfter}";
+-            string rest = string.Join("、", extra.Skip(draw == null ? 0 : 1));
+-            return growth + "\n固定   " + fixedLoot + (draw == null ? "" : "\n随机   " + draw) +
+-                (rest.Length == 0 ? "" : "\n" + rest);
++            foreach (string row in paid.materials.Take(materials).Concat(paid.items.Take(equipment))) Add(row,"固定");
++            bool draw = pack.optionalPool > 0;
++            foreach (string row in paid.materials.Skip(materials).Concat(paid.items.Skip(equipment)))
++            { Add(row,draw ? "随机" : "奖励"); draw = false; }
++            return loot;
+         }
+ 
+         string ResultDestination(string node)
+         {
+             var next = game.ReadJournal().Tasks.Find(t => t.Primary && t.CanTrack);
+             if (next == null) return "回镇后可翻阅暮铃镇志，或前往候钟埠再战。";
+-            string forge = node == "C1-01" ? "，再去东北工坊查看暮铁长剑" : "";
+-            return next.Site == "notice_board" ? "回铃庭公告栏，找庄伯「" + next.Title + "」" + forge + "。" :
++            string forge = node == "C1-01" ? "   →   东北工坊 · " + (IsSwordLook ? "暮铁长剑" : "查看武器") : "";
++            return next.Site == "notice_board" ? "铃庭公告栏 · 找庄伯「" + next.Title + "」" + forge :
+                 next.Place + "   ·   " + next.Title;
+         }
+ 
++        void ResultCaption(int x,int y,int w,int h,string text,int size,Color color,bool center=false)
++        {
++            if (Event.current.type != EventType.Repaint || string.IsNullOrEmpty(text)) return;
++            resultFit ??= new GUIStyle { font=font, wordWrap=true, richText=false, clipping=TextClipping.Clip };
++            resultFit.alignment = center ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
++            resultFit.normal.textColor = color;
++            var caption = new GUIContent(text);
++            resultFit.fontSize = size;
++            while (resultFit.fontSize > 14 && resultFit.CalcHeight(caption,w) > h) resultFit.fontSize--;
++            GUI.Label(new Rect(x,y,w,h),caption,resultFit);
++        }
++
++        void ResultRoute(string next)
++        {
++            TrialLine(26,259,848,74,new Color32(32,57,66,255));
++            GUI.DrawTexture(new Rect(40,276,40,40),TownGlyphs.Get("pin"));
++            ResultCaption(88,259,92,74,"下一步",21,Jade);
++            ResultCaption(180,261,677,70,next,21,Ivory);
++        }
++
++        void DrawSpoils(ResultSpoils loot)
++        {
++            int count = loot.Items.Count;
++            if (count == 0 || count > 8)
++            {
++                ResultBlock(count == 0 && loot.Xp == null && loot.Coins == null ? "回访记录" : "本场所得",resultReceipt,resultNext);
++                return;
++            }
++            TrialLine(29,107,176,140,new Color32(35,48,63,255));
++            ResultCaption(33,111,168,32,"首胜已入账",20,Jade,true);
++            ResultCaption(33,143,168,34,loot.Xp ?? "经验已结算",23,Ivory,true);
++            ResultCaption(33,177,168,28,loot.Level ?? $"Lv.{game.P.level}",18,ResultMist,true);
++            if (loot.Coins != null)
++            {
++                GUI.DrawTexture(new Rect(46,215,20,20),TownGlyphs.Get("coin"));
++                ResultCaption(73,208,128,34,loot.Coins,20,Gold);
++            }
++            int columns = Math.Min(count,4), step = 666 / columns;
++            for (int i = 0; i < count; i++)
++            {
++                var row = loot.Items[i];
++                bool tall = count <= 4, rare = row.tag == "随机" || row.tag == "图纸";
++                int x = 212 + i % columns * step, y = 107 + i / columns * 73, w = step-5;
++                int size = tall ? 48 : 36;
++                TrialLine(x,y,w,tall ? 140 : 67,rare ? new Color32(65,51,53,255) : ResultSlate);
++                TrialLine(x,y,w,2,rare ? Gold : new Color32(79,98,123,255));
++                int ix = tall ? x+(w-size)/2 : x+6, iy = tall ? y+40 : y+16;
++                if (row.id != null && (ItemIcons.Tile(row.id) >= 0 || row.id.EndsWith("_staff",StringComparison.Ordinal)))
++                    ForgeTile(row.id,ix,iy,size);
++                else GUI.DrawTexture(new Rect(ix,iy,size,size),TownGlyphs.Get(row.tag == "图纸" ? "book" : "bell"));
++                int tx = tall ? x+4 : x+47, tw = tall ? w-8 : w-51;
++                ResultCaption(tx,y+5,tw,tall ? 32 : 25,row.tag,17,rare ? Gold : ResultMist,tall);
++                ResultCaption(tx,y+(tall ? 92 : 30),tw,tall ? 43 : 33,row.text,tall ? 20 : 18,Ivory,tall);
++            }
++            ResultRoute(resultNext);
++        }
++
+         void ResultBlock(string heading, string detail, string next)
+         {
+             Label(40,118,140,heading,resultHeading,119);
+-            Label(188,116,672,detail,resultText,124);
+-            Label(40,259,140,"下一步",resultHeading,70);
+-            Label(188,259,672,next,body,70);
++            ResultCaption(188,116,672,124,detail,20,Ivory);
++            ResultRoute(next);
+         }
+ 
+         void ResultPending()
+@@ -125,7 +208,6 @@
+ 
+         void DrawResult(Rect area)
+         {
+-            resultText ??= Style(20,Ivory);
+             resultHeading ??= Style(22,Gold);
+             if (resultOwner != game.P) { CloseResult(); resultOwner = game.P; }
+             bool pending = game.Pending, defeat = game.Defeated, trial = game.InTrial;
+@@ -138,13 +220,17 @@
+             string room = trial ? "终局  /  双钟院" : echo ? "回响追件" : "暮铃镇";
+             if (node != null) room = (echo ? "回响" : node) + "  /  " + game.Service.Catalog.Config.chapterRooms.FirstOrDefault(r => r.nodeId == node)?.name;
+             Panel(0,0,area.width,area.height);
+-            TrialLine(26,20,5,33,defeat || pending ? Gold : Jade);
+-            Label(46,13,315,heading,title,48);
+-            Label(367,15,507,room + $"     Lv.{game.P.level}    金币 {game.P.gold}",small,44);
++            GUI.DrawTexture(new Rect(28,13,40,40),TownGlyphs.Get(defeat ? "sword" : pending ? "book" : "bell"));
++            ResultCaption(80,9,242,48,heading,31,Gold);
++            ResultCaption(324,11,300,44,room,21,Ivory);
++            ResultCaption(630,11,80,44,$"Lv.{game.P.level}",19,Jade);
++            GUI.DrawTexture(new Rect(716,23,20,20),TownGlyphs.Get("coin"));
++            ResultCaption(745,11,129,44,game.P.gold.ToString(),20,Gold);
+             string stats = trial ? $"试炼用时 {game.Trial.Elapsed * CombatFrameClock.TickMs / 1000f:0.00} 秒     生命 {game.Trial.Hp:0.#}     蓝量 {game.Trial.Mp:0.#}" :
+                 fight == null ? "角色进度   /   首胜 " + game.P.encounterCounter + " 场" :
+                 $"用时 {fight.ElapsedMs / 1000f:0.0} 秒    最长 {battleReport.Best} 连击    受击 {battleReport.HitsTaken} 次    破招 {battleReport.Breaks} 次    精准防御 {battleReport.Perfect} 次";
+-            Label(28,63,844,stats,resultText,36);
++            TrialLine(26,62,848,38,ResultSlate);
++            ResultCaption(34,62,832,38,stats,19,ResultMist,true);
+             TrialLine(26,107,848,140,Ink);
+             TrialLine(26,107,3,140,defeat || pending ? Gold : Jade);
+             if (pending) { ResultPending(); return; }
+@@ -165,9 +251,12 @@
+             else if (paid)
+             {
+                 bool first = game.First.Active;
+-                resultReceipt ??= first ? ResultFirst(node,game.First.LastReward) : game.ResultRegionReceipt;
++                var summary = first ? game.First.LastReward : null;
++                resultReceipt ??= first ? summary?.Describe() ?? ("本次回访没有新的首胜奖励。\n" + game.Message) : game.ResultRegionReceipt;
+                 resultNext ??= ResultDestination(node);
+-                ResultBlock(first && game.First.LastReward == null ? "回访记录" : "首胜已入账", resultReceipt,resultNext);
++                if (first && summary == null) ResultBlock("回访记录",resultReceipt,resultNext);
++                else if (string.IsNullOrWhiteSpace(resultReceipt)) ResultBlock("通关记录","本次没有新的奖励。",resultNext);
++                else DrawSpoils(resultSpoils ??= ReadSpoils(node,summary,resultReceipt));
+             }
+             else ResultBlock("未结算",game.Message,"回镇核对手记，重新选择路线。");
+             ResultActions();
+--- a/Assets/Campaign/Runtime/Features/Market/CharacterView.cs
++++ b/Assets/Campaign/Runtime/Features/Market/CharacterView.cs
+@@ -54,8 +54,15 @@
+             characterCursor = characterPage = 0;
+         }
+ 
++        void CharacterDigits()
++        {
++            SetAtlas(AtlasPage.HubShop);
++            if (atlas == AtlasPage.HubShop) OpenDigitShop(true);
++        }
++
+         void CharacterKeys()
+         {
++            if (keys.IsPressed(BasicAttack)) { CharacterDigits(); return; }
+             CharacterRefresh();
+             int h = keys.IsPressed(MoveLeft) ? -1 : keys.IsPressed(MoveRight) ? 1 : 0;
+             if (h != 0) { CharacterSelect(characterTab + h); return; }
+@@ -92,7 +99,9 @@
+             if (xp == 0 || p.experience > 0) ForgeFill(new Rect(317, 35, xp == 0 ? 268 : 268f * p.experience / xp, 6), Jade);
+             Label(314, 43, 292, xp == 0 ? "已达到等级上限" : $"再获 {xp - p.experience} 经验升至 Lv.{p.level + 1}", characterText, 28);
+             Label(625, 6, 268, "金币   " + p.gold, characterHeading, 32);
+-            Label(625, 39, 268, $"首胜   {p.encounterCounter} / {game.RoomCount}", characterText, 30);
++            Label(625, 39, 111, $"首胜  {p.encounterCounter}/{game.RoomCount}", characterText, 30);
++            if (TownFrames.Button(new Rect(738, 35, 153, 36), $"{Key(BasicAttack)}  伤害数字", font, size: 17))
++            { CharacterDigits(); return; }
+             Panel(0, 84, 323, 366);
+             Panel(331, 84, 569, 366);
+             CharacterStats(level);
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/DigitShopHud.cs
+@@ -0,0 +1,184 @@
++using DnfPixel.Input;
++using DnfPixel.Progression;
++using UnityEngine;
++using static DnfPixel.Input.InputActionId;
++
++namespace DnfPixel.Adventure
++{
++    public sealed partial class M4Game
++    {
++        const int DigitColumns = 3;
++        bool digitPage, digitFromCharacter, digitReview, digitError;
++        int digitChoice;
++        string digitNote;
++
++        void OpenDigitShop(bool fromCharacter)
++        {
++            if (atlas != AtlasPage.HubShop || !ShopReady() || shop.Reviewing) return;
++            digitPage = true;
++            digitFromCharacter = fromCharacter;
++            digitReview = false;
++            SelectDigit(DigitStyles.Current(shop.Owner));
++        }
++
++        void CloseDigitShop()
++        {
++            digitPage = digitFromCharacter = digitReview = digitError = false;
++            digitChoice = 0;
++            digitNote = null;
++        }
++
++        void SelectDigit(int id)
++        {
++            digitChoice = id;
++            digitNote = null;
++            digitError = false;
++        }
++
++        void DigitKeys()
++        {
++            if (digitReview)
++            {
++                if (keys.IsPressed(Interact)) BuyDigitGift();
++                return;
++            }
++            if (keys.IsPressed(BasicAttack)) SwitchShopShelf(0);
++            else if (keys.IsPressed(MoveLeft)) SelectDigit((digitChoice + DigitStyles.Count - 1) % DigitStyles.Count);
++            else if (keys.IsPressed(MoveRight)) SelectDigit((digitChoice + 1) % DigitStyles.Count);
++            else if (keys.IsPressed(MoveUp) || keys.IsPressed(MoveDown)) SelectDigit((digitChoice + DigitColumns) % DigitStyles.Count);
++            else if (keys.IsPressed(Jump)) ReviewDigitGift();
++            else if (keys.IsPressed(Interact)) EquipDigit();
++        }
++
++        void DigitFeedback(bool ok, string message)
++        {
++            digitError = !ok;
++            digitNote = message;
++            game.Sound(ok ? "Saved" : "UiError");
++            Fence();
++        }
++
++        void EquipDigit()
++        {
++            if (digitChoice == DigitStyles.Current(shop.Owner)) return;
++            if (!DigitStyles.Owns(shop.Owner, digitChoice))
++            {
++                DigitFeedback(false, "尚未获得，可从随机礼包中开出。");
++                return;
++            }
++            bool ok = DigitStyles.Equip(game.Service, shop.Owner, digitChoice, out string message);
++            if (ok) shop = new ShopCounter(game.Service);
++            DigitFeedback(ok, ok ? $"已启用「{DigitStyles.Name(digitChoice)}」" : message);
++        }
++
++        void ReviewDigitGift()
++        {
++            string reason = DigitStyles.BuyBlock(shop.Owner);
++            if (reason != null) { DigitFeedback(false, reason); return; }
++            digitReview = true;
++            game.Sound("UiConfirm");
++            Fence();
++        }
++
++        void BuyDigitGift()
++        {
++            if (!digitReview) return;
++            digitReview = false;
++            // Use the exact profile behind the quote. A purchase never auto-equips the draw.
++            bool ok = DigitStyles.Buy(game.Service, shop.Owner, out int won, out string message);
++            if (ok)
++            {
++                shop = new ShopCounter(game.Service);
++                SelectDigit(won);
++                message = $"获得「{DigitStyles.Name(won)}」！   {Key(Interact)}  立即启用";
++            }
++            DigitFeedback(ok, message);
++        }
++
++        // Render the actual battle atlas, including the selected HUD's heavy and hurt rows.
++        void DigitSample(Rect rect, int id, string text, bool heavy = false, bool hurt = false)
++        {
++            if (Event.current.type == EventType.Repaint)
++                damageDigits.Preview(rect, id, game.Summoner ? 0 : fightTheme, text, heavy, hurt);
++        }
++
++        void DrawDigitShop()
++        {
++            if (digitReview) { DrawDigitGiftReview(); return; }
++            var owner = shop.Owner;
++            int current = DigitStyles.Current(owner), left = DigitStyles.Remaining(owner);
++            bool owned = DigitStyles.Owns(owner, digitChoice), worn = digitChoice == current;
++            ShopLabel(14, 0, 175, 35, "伤害数字 · " + DigitStyles.Name(digitChoice), Gold, 21);
++            ShopLabel(14, 35, 175, 31, "使用中  /  " + DigitStyles.Name(current), Jade, 16);
++            ShopLabel(185, 0, 96, 24, "普通", Ivory, 16, true);
++            ShopLabel(281, 0, 126, 24, "破势", Ivory, 16, true);
++            ShopLabel(407, 0, 120, 24, "受击", Ivory, 16, true);
++            DigitSample(new Rect(185,25,96,41), digitChoice, "62");
++            DigitSample(new Rect(281,25,126,41), digitChoice, "230", true);
++            DigitSample(new Rect(407,25,120,41), digitChoice, "−48", false, true);
++            string caption = worn ? "使用中" : owned ? Key(Interact) + "  启用" : "仅预览";
++            if (ShopButton(544, 12, 144, 45, caption, true, owned && !worn)) { EquipDigit(); return; }
++            ShopLabel(698, 6, 196, 55, $"金币  {owner.gold}", Gold, owner.gold > 999999999L ? 15 : 19, true);
++
++            Panel(6, 72, 553, 317);
++            if (ShopTabs()) return;
++            ShopLabel(411, 80, 139, 38, $"收藏  {DigitStyles.Count - left} / {DigitStyles.Count}", Gold, 17, true);
++            for (int i = 0; i < DigitStyles.Count; i++)
++            {
++                int x = 16 + (i % DigitColumns) * 178, y = 127 + (i / DigitColumns) * 109;
++                var rect = new Rect(x, y, 172, 101);
++                bool selected = digitChoice == i;
++                bool has = DigitStyles.Owns(owner, i);
++                var tint = selected ? Gold : rect.Contains(Event.current.mousePosition) ? Ivory : (Color)new Color32(75,83,105,255);
++                ForgeFill(rect, tint);
++                ForgeFill(new Rect(x+2,y+2,168,97), selected ? new Color32(66,51,47,255) : new Color32(32,40,61,255));
++                ShopLabel(x+10, y+5, 72, 30, DigitStyles.Name(i), selected ? Gold : Ivory, 19);
++                ShopLabel(x+89, y+5, 78, 30, i == current ? "使用中" : has ? "已获得" : "未获得",
++                    i == current ? Jade : has ? Ivory : ForgeMuted, 16, true);
++                DigitSample(new Rect(x+8,y+39,156,54), i, "1286");
++                if (GUI.Button(rect, GUIContent.none, GUIStyle.none)) { SelectDigit(i); return; }
++            }
++            ShopLabel(16, 343, 530, 37, digitNote ?? "选择数字预览效果，切换外观不改变伤害。",
++                digitError ? ForgeRose : digitNote != null ? Jade : ForgeMuted, 16, true);
++
++            Panel(568, 72, 326, 317);
++            GUI.DrawTexture(new Rect(584,89,40,40), TownGlyphs.Get("style"));
++            ShopLabel(632, 86, 250, 45, "伤害数字随机礼包", Gold, 22);
++            ShopLabel(583, 139, 296, 40, $"{DigitStyles.Price} 金币  /  份", Ivory, 20, true);
++            ForgeFill(new Rect(585,181,292,1), new Color32(102,88,71,255));
++            ShopLabel(583, 188, 296, 34, "每份永久解锁 1 款新外观", Ivory, 18, true);
++            ShopLabel(583, 221, 296, 34, left == 0 ? "已全部收集" : $"剩余 {left} 款  ·  每款概率 1/{left}", Jade, 17, true);
++            string reason = DigitStyles.BuyBlock(owner);
++            ShopLabel(584, 257, 294, 66, left == 0 ? "六款外观均可自由切换。" : reason ?? "确认后立即开启，不会重复。",
++                left > 0 && reason != null ? ForgeRose : ForgeMuted, 16, true);
++            string purchase = left == 0 ? "已集齐" : reason != null ? "暂不可购" : Key(Jump) + "  核对购买";
++            if (ShopButton(590, 333, 282, 44, purchase, true, reason == null)) { ReviewDigitGift(); return; }
++            string help = $"{Key(BasicAttack)} 切换货架     {Key(MoveLeft)} / {Key(MoveRight)} 预览     " +
++                $"{Key(Interact)} 启用     {Key(Jump)} 核对礼包";
++            ShopLabel(16, 395, 870, 49, help, ForgeMuted, 17, true);
++        }
++
++        void DrawDigitGiftReview()
++        {
++            var owner = shop.Owner;
++            int count = DigitStyles.Remaining(owner);
++            Panel(56, 73, 788, 368);
++            ShopLabel(78, 84, 744, 44, "核对购买  /  伤害数字随机礼包", Gold, 23, true);
++            ShopLabel(78, 130, 744, 35, $"从以下 {count} 款未拥有的外观中抽取 1 款，每款概率 1/{count}。", Ivory, 18, true);
++            int x = 450 - count * 85;
++            for (int i = DigitStyles.FreeCount; i < DigitStyles.Count; i++)
++            {
++                if (DigitStyles.Owns(owner, i)) continue;
++                ForgeFill(new Rect(x+3, 174, 164, 90), new Color32(35,44,63,255));
++                ShopLabel(x+3, 176, 164, 32, DigitStyles.Name(i), Gold, 18, true);
++                DigitSample(new Rect(x+6, 209, 158, 48), i, "1286");
++                x += 170;
++            }
++            ShopLabel(75, 272, 750, 41, $"支付 {DigitStyles.Price} 金币       余额  {owner.gold}  →  {owner.gold - DigitStyles.Price}", Jade, 19, true);
++            ShopLabel(75, 317, 750, 36, "确认后立即开启，外观永久保留，当前使用的数字不变。", Ivory, 17, true);
++            string back = keys.Profile.GetKey(Pause) == InputKey.None ? "Esc" : Key(Pause);
++            if (Button(128, 383, 251, back + "  取消")) { ShopBack(); game.Sound("UiCancel"); Fence(); return; }
++            if (Button(498, 383, 251, Key(Interact) + "  确认购买", true)) BuyDigitGift();
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/Market/DigitShopHud.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 7dd27cd37f50403795c07aff03d14e9c
+--- a/Assets/Campaign/Runtime/Features/Market/ShopHud.cs
++++ b/Assets/Campaign/Runtime/Features/Market/ShopHud.cs
+@@ -9,12 +9,22 @@
+     {
+         const int ShopPageSize = 5;
+         static readonly int shopMerchant = Array.FindIndex(ResidentStories.People, npc => npc.id == "granny");
+-        static readonly string[] shopShelves = { "买入", "卖材料", "卖装备" };
++        static readonly string[] shopShelves = { "买入", "卖材料", "卖装备", "随机道具" };
+         ShopCounter shop;
+         GUIStyle shopText;
+ 
+-        void CloseShop() => shop = null;
+-        bool ShopBack() => shop != null && shop.Cancel();
++        void CloseShop()
++        {
++            CloseDigitShop();
++            shop = null;
++        }
++
++        bool ShopBack()
++        {
++            if (digitReview) { digitReview = false; return true; }
++            if (digitFromCharacter) { SetAtlas(AtlasPage.HubCharacter); return true; }
++            return shop != null && shop.Cancel();
++        }
+ 
+         bool ShopReady()
+         {
+@@ -23,7 +33,12 @@
+                 CloseShop();
+                 return false;
+             }
+-            if (shop == null || shop.Owner != game.P) shop = new ShopCounter(game.Service, shop != null);
++            if (shop == null || shop.Owner != game.P)
++            {
++                // Invalidate the original quote and selection before accepting another action.
++                CloseDigitShop();
++                shop = new ShopCounter(game.Service, shop != null);
++            }
+             return true;
+         }
+ 
+@@ -38,12 +53,13 @@
+         void ShopKeys()
+         {
+             if (!ShopReady()) return;
++            if (digitPage) { DigitKeys(); return; }
+             if (shop.Reviewing)
+             {
+                 if (keys.IsPressed(Interact)) ShopAdvance();
+                 return;
+             }
+-            if (keys.IsPressed(BasicAttack)) shop.Switch((ShopCounter.Shelf)(((int)shop.Tab + 1) % shopShelves.Length));
++            if (keys.IsPressed(BasicAttack)) SwitchShopShelf((int)shop.Tab + 1);
+             else if (keys.IsPressed(MoveUp)) shop.Select(shop.Index - 1);
+             else if (keys.IsPressed(MoveDown)) shop.Select(shop.Index + 1);
+             else if (keys.IsPressed(MoveLeft)) shop.SetQuantity(shop.Quantity - 1);
+@@ -73,6 +89,7 @@
+                 return;
+             }
+             ForgeFill(area, Ink);
++            if (digitPage) { DrawDigitShop(); return; }
+             var npc = ResidentStories.People[shopMerchant];
+             var portrait = ResidentStreet.Art(shopMerchant, true);
+             if (portrait) GUI.DrawTexture(new Rect(8, 2, 64, 64), portrait, ScaleMode.ScaleToFit);
+@@ -91,20 +108,33 @@
+                 ShopLabel(445, 154, 428, 100, shop.Buying ? "本章暂无商品。" : "背包中暂无这类物品。", Ivory, 20, true);
+             else ShopDetails();
+ 
+-            string help = $"{Key(BasicAttack)} 切换买卖    {Key(MoveUp)} / {Key(MoveDown)} 选物    " +
++            string help = $"{Key(BasicAttack)} 切换货架    {Key(MoveUp)} / {Key(MoveDown)} 选物    " +
+                 $"{Key(MoveLeft)} / {Key(MoveRight)} 改数量    {Key(Interact)} 核对";
+             ShopLabel(16, 395, 870, 49, shop.Note ?? help, shop.Failed ? ForgeRose : shop.Note == null ? ForgeMuted : Jade, 17, true);
+         }
+ 
++        void SwitchShopShelf(int index)
++        {
++            if (index == shopShelves.Length - 1) { OpenDigitShop(false); return; }
++            CloseDigitShop();
++            shop.Switch((ShopCounter.Shelf)index);
++        }
++
++        bool ShopTabs()
++        {
++            int active = digitPage ? shopShelves.Length - 1 : (int)shop.Tab;
++            for (int i = 0; i < shopShelves.Length; i++)
++            {
++                if (!ShopButton(14 + i * 100, 81, 95, 37, shopShelves[i], i == active) || i == active) continue;
++                SwitchShopShelf(i);
++                return true;
++            }
++            return false;
++        }
++
+         bool ShopList()
+         {
+-            for (int i = 0; i < shopShelves.Length; i++)
+-            {
+-                bool selected = i == (int)shop.Tab;
+-                if (!ShopButton(14 + i * 133, 81, 128, 37, (selected ? "› " : "") + shopShelves[i], selected)) continue;
+-                shop.Switch((ShopCounter.Shelf)i);
+-                return true;
+-            }
++            if (ShopTabs()) return true;
+             int first = shop.Index / ShopPageSize * ShopPageSize;
+             for (int i = first; i < Math.Min(shop.Rows.Count, first + ShopPageSize); ++i)
+             {
+--- a/Assets/Campaign/Runtime/Features/Market/TownHub.cs
++++ b/Assets/Campaign/Runtime/Features/Market/TownHub.cs
+@@ -128,27 +128,47 @@
+             return normal;
+         }
+ 
++        // Each section opens a real page. The current page is the source of truth,
++        // even if a keyboard shortcut or another panel opened it directly.
++        static readonly (string title, string icon, AtlasPage[] pages)[] HubSections = {
++            ("远行与见闻", "map", new[] { AtlasPage.Guide, AtlasPage.Bounty, AtlasPage.Codex, AtlasPage.Story }),
++            ("角色与装备", "sword", new[] { AtlasPage.HubCharacter, AtlasPage.HubItems, AtlasPage.Forge, AtlasPage.Wardrobe }),
++            ("集市与交易", "coin", new[] { AtlasPage.HubShop, AtlasPage.HubSalvage, AtlasPage.HubAuction, AtlasPage.HubTrade }),
++            ("信箱与名册", "mail", new[] { AtlasPage.HubMail, AtlasPage.Residents, AtlasPage.Roster, AtlasPage.Saves })
++        };
++
+         bool HubMenu()
+         {
+-            int i = 0;
+-            foreach (var item in HubTabs)
++            int y = 136;
++            foreach (var section in HubSections)
+             {
+-                bool journal = item.Id == AtlasPage.HubJournal;
+-                int x = journal ? 63 : 63 + i % 2 * 122, y = journal ? 595 : 135 + i / 2 * 56;
+-                int width = journal || i % 2 == 0 && i + 2 == HubTabs.Length ? 238 : 116;
+-                if (!journal) ++i;
+-                bool active = item.Id == atlas;
+-                string text = item.Id == AtlasPage.HubMail ? HubMailLabel(item.Name) : journal ? "任务 · 冒险手记" : item.Name;
+-                if (journal && HubFree(item.Key)) text += "  " + item.Key;
+-                if (text == item.Name && HubFree(item.Key)) text += "  " + item.Key;
+-                if (TownFrames.Button(new Rect(x,y,width,50),text,font,active,
+-                    journal ? TownGlyphs.Get("quest") : null,journal ? 19 : 18) && !active)
++                HubTab first = null;
++                foreach (var id in section.pages) if ((first = HubFind(id)) != null) break;
++                if (first == null) continue;
++                bool open = Array.IndexOf(section.pages, atlas) >= 0;
++                string heading = !open && first.Id == AtlasPage.HubMail ? HubMailLabel(section.title) : section.title;
++                if (TownFrames.Button(new Rect(63,y,238,50),heading,font,open,TownGlyphs.Get(section.icon)) && !open)
++                { GUI.FocusControl(null); HubChoose(first.Id); return true; }
++                y += 58;
++                if (!open) continue;
++                foreach (var id in section.pages)
+                 {
+-                    GUI.FocusControl(null);
+-                    HubChoose(item.Id);
+-                    return true;
++                    var item = HubFind(id);
++                    if (item == null) continue;
++                    bool active = item.Id == atlas;
++                    string text = id == AtlasPage.HubMail ? HubMailLabel(item.Name) : item.Name;
++                    if (HubFree(item.Key)) text += "    " + item.Key;
++                    if (active) TrialLine(74,y+10,4,24,Gold);
++                    if (TownFrames.Button(new Rect(88,y,213,44),text,font,active,null,19) && !active)
++                    { GUI.FocusControl(null); HubChoose(id); return true; }
++                    y += 50;
+                 }
++                y += 8;
+             }
++            var journal = HubFind(AtlasPage.HubJournal);
++            string task = "任务 · 冒险手记" + (HubFree(journal.Key) ? "  " + journal.Key : "");
++            if (TownFrames.Button(new Rect(63,595,238,50),task,font,false,TownGlyphs.Get("quest"),19))
++            { GUI.FocusControl(null); HubChoose(journal.Id); return true; }
+             return false;
+         }
+     }
+--- a/Assets/Campaign/Runtime/Features/monsterfx/MonsterSkillFx.cs
++++ b/Assets/Campaign/Runtime/Features/monsterfx/MonsterSkillFx.cs
+@@ -67,8 +67,7 @@
+ 
+         public void Draw(BattleSimulation battle, bool stopped)
+         {
+-            if (clips.Count == 0 || battle == null || !battle.RoomActive ||
+-                (battle.EncounterId.Length > 0 && !battle.EncounterId.StartsWith("C1-", StringComparison.Ordinal)))
++            if (clips.Count == 0 || battle == null || !battle.RoomActive)
+             {
+                 Clear();
+                 return;
+@@ -82,7 +81,10 @@
+             // even when stopped: retrying a room must not leave the last cast on screen.
+             int previous = used;
+             used = 0;
+-            foreach (var e in room) if (e.IsAlive) DrawEnemy(e);
++            // Casts belong to the mountain; the player's hit spark and guard arc are
++            // shared responses in every chapter, triggered only by settled events.
++            if (battle.EncounterId.Length == 0 || battle.EncounterId.StartsWith("C1-", StringComparison.Ordinal))
++                foreach (var e in room) if (e.IsAlive) DrawEnemy(e);
+             float heroScale = battle.Summon == null ? LayeredHeroSprites.SwordsmanScale : 1f;
+             if (pending)
+             {
+@@ -131,18 +133,21 @@
+             if (attack == null) return;
+             if (e.IsWarning)
+             {
++                // Weapon glints sit on the caster. Keep a nearer actor in front of
++                // them, reserving the foreground for the moving rock and contacts.
++                int weapon = behind + 2;
+                 float left = e.StateDurationMs-t;
+                 switch (attack.id)
+                 {
+-                    case "watcher_charge": Pin("flint", left, e, d); break;
+-                    case "gate_charge": Pin("latch", left, e, d); break;
+-                    case "gate_wall_charge": Pin("split", left, e, d); break;
++                    case "watcher_charge": Pin("flint", left, e, d, weapon); break;
++                    case "gate_charge": Pin("latch", left, e, d, weapon); break;
++                    case "gate_wall_charge": Pin("split", left, e, d, weapon); break;
+                     case "gate_slam":
+-                        Pin("crown", left-90, e, d);
++                        Pin("crown", left-90, e, d, weapon);
+                         Pin("drop", left, e, d, behind);
+                         break;
+                     case "thrower_stone":
+-                        Pin("quartz", left-300, e, d);
++                        Pin("quartz", left-300, e, d, weapon);
+                         if (left <= 300) Flight(e, d, 300-left);
+                         break;
+                 }
+@@ -175,7 +180,7 @@
+             // Begin at the last held pose retained by the sprite sheet, then join the full arc.
+             var pins = clips["quartz"].pins;
+             float u = ms/300f, sx = e.X+d*pins[pins.Length-2], sy = e.Y+pins[pins.Length-1];
+-            Play("cast", ms, sx, sy, d<0);
++            Play("cast", ms, sx, sy, d<0, Mathf.RoundToInt(e.Y)*3 + 2);
+             sx = Mathf.Lerp(sx, e.X+d*37, ms/30);
+             sy = Mathf.Lerp(sy, e.Y-73, ms/30);
+             float x = Mathf.Lerp(sx, e.TargetX, u);
+@@ -183,7 +188,7 @@
+             Play("stone", (int)(u*8)%8, x, y, d>0, Foreground+1);
+         }
+ 
+-        void Pin(string name, float remaining, CombatEnemy e, int d, int order = Foreground)
++        void Pin(string name, float remaining, CombatEnemy e, int d, int order)
+         {
+             var c = clips[name];
+             if (remaining <= 0 || remaining > c.ms) return;
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/report/ArtDigitForms.cs
+@@ -0,0 +1,81 @@
++namespace DnfPixel.Adventure
++{
++    // Original twelve 12 x 18 glyphs per design. Rows: 0..9, minus, less-than.
++    // Dots are transparent; * and + reserve light and shade on the enamel.
++    internal static class ArtDigitForms
++    {
++        internal static readonly string[][] Faces = {
++            null, // Default cut: supplied by ArtDigits.Signs.
++            new string[] { // Frost
++                "...******.....########...*.####++.*.*##......*#####......######......#####+......##+.##......##.##........####........##.##......##.##+......##+###......######......###*##......*##.*.******.*...########.....++++++...", // 0
++                ".......**#.......*.###......##.###.....###.###....###..###....++...###.........###.........###.....................***.........###.........###.........###.........###.........###.........##......########...++++++++..", // 1
++                "...******.....########.....####++.*..........*##.........###.........###.........##+....*****##...########....########...##+++++....##+.........###.........###.........*##..........*.******.....########.....++++++...", // 2
++                "...******.....########.....####++.*..........*##.........###.........###.........##+....*****##...########....########.....+++++.##..........##+.........###.........###.........*##...******.*...########.....++++++...", // 3
++                ".**.......**###......###.*........*.*##......*#####......######......#####+......##+.##.*****##...########....########.....+++++.##..........##+.........###.........###.........*##..........*..........###.........++.", // 4
++                "...******.....########...*.####++...*##.........###.........###.........##+..........##.*****.....########....########.....+++++.##..........##+.........###.........###.........*##...******.*...########.....++++++...", // 5
++                "...******.....########...*.####++...*##.........###.........###.........##+..........##.*****.....########....########...##+++++.##.##+......##+###......######......###*##......*##.*.******.*...########.....++++++...", // 6
++                "...******.....########...*.####++.*.###......*#####......###++.......###.........##+.........##..................................##..........##+.........###.........###.........*##..........*..........###.........++.", // 7
++                "...******.....########...*.####++.*.*##......*#####......######......#####+......##+.##.*****##...########....########...##+++++.##.##+......##+###......######......###*##......*##.*.******.*...########.....++++++...", // 8
++                "...******.....########...*.####++.*.*##......*#####......######......#####+......##+.##.*****##...########....########.....+++++.##..........##+.........###.........###.........*##...******.*...########.....++++++...", // 9
++                "......................................................................................********...##########..##########...++++++++......................................................................................", // -
++                ".............................................*##........*###......*###.......*###......*###.......*###........+###.........+###..........+###.........+###..........+###.........+##....................................", // <
++            },
++            new string[] { // Astral
++                "...#######....*########..*########*+*########*+#####....*+######....+#######....########....###**###....*#*+*##*....**+#*#*+....*+######....########....########....########*+######.*#*+#######..*+#######....*######..", // 0
++                "....#####......*#####.....*######....*#######...########*...#######*+.....####*+#.......#*+##.......*+###.......+####.......*###*.......#####.......#####.......#####.......*+###.....**+######..**+########**+#######..", // 1
++                "...#######....*########..*########*+*########*+#.###....*+##..##....+###........####.....*+####*..*#*+####*+.*#*+####*+#*#*+####*+..####........####........####........####*+######*##*+#######*#*+########**+#########", // 2
++                ".#########..*##########.*#########*+*########*+#........*+##........+###........####....#*+####*..*#*+####*...**+####*......*###*+##........####........####........########*+######*##*+#######*#*+#######.**+#######..", // 3
++                "....####.......*####......*###.......*####..**+#######..*+########..+########...#########*+####**###*+####*+*##*+####*+#*#*+####*+##.###########........####........####........####........*###........*###........*##.", // 4
++                "..##########.*#########**#########*.*########*..####........####........####........#####*+##...*###*+####..*##*+####*+.*#*+####*+##........####..##....####.###....########*+######.*#*+#######..*+#######....*######..", // 5
++                "...#########..*########*.*########*.*########*..####........####........####........#####*+###..*###*+####*.*##*+####*+#*#*+####*+######....########....########....########*+######.*#*+#######..*+#######....*######..", // 6
++                ".###########*##########**#########*+*########*+####.....*+####......+####......+###........####.......*###........*##*.......*##*........####.......####........####.......#*+#........*+##.......*+##........+###......", // 7
++                "...#######....*########..*########*+*########*+#####....*+######....+#######....#########*+####*.*##*+####*..*#*+####*+.*#*+####*+######....########....########....########*+######.*#*+#######..*+#######....*######..", // 8
++                "...#######....*########..*########*+*########*+#####....*+######....+#######....#########*+####**###*+####*+.*#*+####*+#...+####*+##........####........####........########*+######*##*+#######*#*+#######.**+#######..", // 9
++                ".....................................................................................####*+####**###*+####*+*##*+####*+#.**+####*+......................................................................................", // -
++                ".................................**+........**+#......##*+#......##*+#.....###*+......###*+.....*###*.......*##*+.........*+###........#####.........#####........#####.........####.........*##........................", // <
++            },
++            new string[] { // Flame
++                "...........*....#******#...#########.######.##########..###*####....#**+####....*+######....#######*....#####**+....####*+##....###*####....#*+#####....+#######..**#######*.*#####.#*+######...+#######....#...........", // 0
++                "........*.........**#......##*###.....#######.....#######....########...#...###**.......#**+#.......*+###.......#####.......#####.......#####.......###*+..*....#*+##**...#*+######..*+#######...#########..#...........", // 1
++                "...........*..###******#..##########.###########.##########*#......##**+.......**+##......*+####.....*#####.....######....######.....######.....######.....*#####******.###*+######.#*+#######..+#########..#...........", // 2
++                "...........*..###******#.###########.######################*.......##**+.......**+##....#**+##.....**+###......+#####***..#########*.......##*+#.......*+###..###**#####..#*+######..*+######....#######....#...........", // 3
++                "..........*.......****#......*#####......######.....#######....###.##**...###..**+#...###..+###*.##*...######**....#####*+###**####*#########*+########*+##.......+####.......#####.......#####.......###.........#.....", // 4
++                "...........*......*****.#####*#####.##########..##########..#####.......#####......*#####******####**+#######**+########*+#########*#......##*+#.......*+###..###**#####..#*+######..*+######....#######....#...........", // 5
++                "...........*....#******....########...########....########...#####......######.....*#####******####**+#######**+########*+##....###*####....#*+#####....+#######..**#######*.*#####.#*+######...+#######....#...........", // 6
++                "...........*.####******#.###########.######################*####...##**.####..***+#.......*+##.......*####.......####.......#####.......####.......####*.......##*+........*+##.......+###........##..........#.........", // 7
++                "...........*....#******#...#########.######.##########..###*####....#**+####....*+######.***###.###**+####....*+######**.+#####.###*####....#*+#####....+#######..**#######*.*#####.#*+######...+#######....#...........", // 8
++                "...........*....#******#...#########.######.##########..###*####....#**+####....*+######.***#######**+#######**+########*+#########*#.....###*+#......#*+##...###*+###....#*+#####...*+######....#######....#...........", // 9
++                "...................................................................................*..###******...#**######..**#######...#########..#...................................................................................", // -
++                "......................*.........**#........*###......**####....######**...#####**...#####**+....###**+......#**+##**....*+######*.....#######**.....###*+##.......+####.........###...........#.........................", // <
++            },
++            new string[] { // Pearl
++                "....****......***#####...**########..***#######.***##..#####*##+....###+*##+....###+*##+....###+*##+....###+*##+....*##+*##+....###+*#**....###+*###....###+*####..*##++.#####**##+..*#######++...+####+++......++++....", // 0
++                ".....**.........**##.......**###......**####.....**#####....**######.....#+#####+.....+.####+.......*###+.......*###*.......*###+.......*###+........###+........*###.....****#####..**#######++.*#######++...++++++++..", // 1
++                "....****......***#####...**########..***#######.***##..#####*##+....###+.+++...*##++.......*##+......***#++.....**##*+....***##++.....**##++.....**#+++.....**###.......*#####**###.*##########+*#########++.++++++++++.", // 2
++                "....****......***#####...**########..***#######..**##..####..*++...*##++.....***##+.....**###++....**#####......####*#+......+#####........####+****....###+*####..*##++*#####**##+..########++...+####+++......++++....", // 3
++                ".......*#.........**##.......**###......**####......*#####.....**####+....**#####+...**######+..**########..*#######*##.*##########+*#**#######+.++++####+++......###+........*##+........*##+........*#++.........++...", // 4
++                "..******###..**########..*##########.***#######..**##........*####*......*#######...**########..*##########..#+++++#*##+..+.....###+........###+.***....###+**###..*##++*#####**##+..########++...+####+++......++++....", // 5
++                ".....***#.......**####....***#####....**######...**####......*###........*####**....**########..*#########+.*####+##*##.*##+++.####+*#**....###+*###....###+*####..*###+.#####**##++.*#######++...+####+++......++++....", // 6
++                ".*******###.**##########*###########*#**########*#*#...#####.+++..**#++......**##+.......*##++.......*##+.......**#+*.......*##+.......**##+.......*##++.......*##+........*##+........*##+........*##+.........+++.....", // 7
++                "....****......***#####...**########..***#######..**##..####.**###..*##++.#####**##+..*#######++...########...**#####*#+..*##++#####.****+..####+*###....##++.####..*##+..*####**##+..*#######++...+####+++......++++....", // 8
++                "....****......***#####...**########.****#######.*#*##..#####*##+....###+*###....###+*####.**###+.#####*####+.*######*##+..+#######++....++####+........###+......***#++...****###+....*####+++....*###++.......++++.....", // 9
++                ".....................................................................................*******##+..*########+..*######*#+..*+++++++++.....................................................................................", // -
++                "................................###........*###......***###.....**###++...***##+++...**###++.....*####+......*#####......*######......**######......######+......+####+........###+.........+++.........................", // <
++            },
++            new string[] { // Arcade
++                "..########....########..############################....########....########..##########..##########..##########..############..##########..########....########....############################..########....########..", // 0
++                "....####........####......######......######....########....########........####........####........####........####........####........####........####........####....################################################", // 1
++                "##########..##########..########################........####........####........####........######################################..##########..####........####........################################################", // 2
++                "##########..##########..########################........####........####....########....########....######......######..........####........####........####........######################################..##########..", // 3
++                "####....########....########....########....########....########....########....########....####################################################........####........####........####........####........####........####", // 4
++                "####################################################........####........##########..##########..########################........####........####........####........######################################..##########..", // 5
++                "..##########..######################################........####........##########..##########..############################....########....########....########....############################..########....########..", // 6
++                "################################################........####........####......######......######......####........####......######......######......####........####........####........####........####........####....", // 7
++                "..########....########..############################....########....########....########....####..########....########..####....########....########....########....############################..########....########..", // 8
++                "..########....########..############################....########....########....########....############################..##########..##########........####........######################################..##########..", // 9
++                "................................................................................................################################################........................................................................", // -
++                "................................####........####......######......######..########....########..########....########......########....########........######......######........####........####........................", // <
++            },
++        };
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/report/ArtDigitForms.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 6676f25f919c471daa1edf5b4c5f38fd
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/report/ArtDigits.cs
+@@ -0,0 +1,186 @@
++using UnityEngine;
++
++namespace DnfPixel.Adventure
++{
++    // The shop and combat share one point-filtered atlas. Each design has its own
++    // strokes, raised highlights and contour; only the default follows the HUD hue.
++    internal sealed class ArtDigits
++    {
++        const int W = 20, H = 24, Step = 16, Rows = 8, Columns = 12;
++        const int Outline = Rows-1;
++        static readonly int AtlasRows = ArtDigitForms.Faces.Length * Rows;
++        static readonly string[] Signs = {
++            "011110110011110011110011110011110011110011110011011110", // 0
++            "001100011100111100001100001100001100001100001100111111", // 1
++            "011110110011000011000011001110011100110000110000111111", // 2
++            "111110000011000011000011011110000011000011000011111110", // 3
++            "000110001110011110110110110110111111000110000110000110", // 4
++            "111111110000110000111110000011000011000011110011011110", // 5
++            "001111011000110000111110110011110011110011110011011110", // 6
++            "111111110011000011000110000110001100001100011000011000", // 7
++            "011110110011110011110011011110110011110011110011011110", // 8
++            "011110110011110011110011110011011111000011000110111100", // 9
++            "000000000000000000000000111111111111000000000000000000", // minus
++            "000000000011000110011100110000011100000110000011000000"  // <1
++        };
++
++        // Edge light, enamel, lower bevel, reflected light. Heavy strikes use hot amber,
++        // lime or electric yellow against the corresponding normal numeral colour.
++        static readonly uint[,] Ramps = {
++            { 0xfffef2, 0xffedab, 0xffbf52, 0xb75c24 },
++            { 0xffffec, 0xe4ffb4, 0x91eaa8, 0x387974 },
++            { 0xf3ffff, 0xacfaff, 0x58d9ff, 0x4260d6 },
++            { 0xfffed1, 0xffcf41, 0xff8726, 0xd43c25 },
++            { 0xffffdf, 0xffeb65, 0xffaf38, 0xc35a26 },
++            { 0xffffec, 0xfff066, 0xff9e42, 0xd23c8e },
++            { 0xfff5e9, 0xff9f8a, 0xff495c, 0xbc2550 }
++        };
++        // Paired normal and heavy surfaces, followed by the dark separator colour.
++        static readonly uint[,] Enamels = {
++            { 0xf8ffff, 0xb6fcff, 0x52dffc, 0x237cd2, 0xffffff, 0xe2ffff, 0x85f8ff, 0x238bf6, 0x10233e }, // Frost
++            { 0xe1faff, 0xc9b1ff, 0xa882ff, 0x5534b2, 0xffffff, 0xffdafe, 0xdc95ff, 0x6844ed, 0x201637 }, // Astral
++            { 0xfff3cf, 0xffcc59, 0xff8f32, 0xcd3b18, 0xffffe8, 0xfff768, 0xffb00d, 0xef3a0d, 0x391320 }, // Flame
++            { 0xfff4ff, 0xffc8ec, 0xff91d5, 0xc14989, 0xffffff, 0xffefd2, 0xffb6ea, 0xc63d92, 0x381632 }, // Pearl
++            { 0xebff92, 0xebff92, 0x7de773, 0x7de773, 0xfffcc2, 0xfffcc2, 0xbcff4e, 0xbcff4e, 0x112330 }  // Arcade
++        };
++        Texture2D atlas;
++
++        static char Ink(int style, int glyph, int x, int y)
++        {
++            if (y < 2 || y >= 20) return '.';
++            x -= style == 0 || style == 3 ? 2 + (19-y)/5 : style <= 2 ? 3 + (19-y)/7 : 4;
++            if (x < 0 || x >= 12) return '.';
++            if (style == 0) return Signs[glyph][(y-2)/2*6 + x/2] == '1' ? '#' : '.';
++            return ArtDigitForms.Faces[style][glyph][(y-2)*12+x];
++        }
++
++        static int Shade(int style, int glyph, int x, int y)
++        {
++            char ink = Ink(style,glyph,x,y);
++            if (ink != '.')
++            {
++                if (ink == '*') return 0;
++                if (ink == '+') return 3;
++                if (style == 0 || style == 3)
++                {
++                    if (Ink(style,glyph,x,y-1) == '.' || y <= 3) return 0;
++                    if (Ink(style,glyph,x,y+1) == '.') return 3;
++                }
++                return y < 10 ? 1 : 2;
++            }
++            for (int dy=-2; dy<=2; dy++)
++            for (int dx=-2; dx<=2; dx++)
++                if (dx*dx+dy*dy <= 5 && Ink(style,glyph,x+dx,y+dy) != '.') return 4;
++            return Ink(style,glyph,x-1,y-4) != '.' || Ink(style,glyph,x-2,y-4) != '.' ? 5 : 6;
++        }
++
++        static uint Colour(int style, int row, int shade)
++        {
++            if (shade == 5) return 0x150f26;
++            if (shade == 4) return style == 0 ? 0x251727u : Enamels[style-1,8];
++            if (style == 0 || row == 6) return Ramps[row,shade];
++            return Enamels[style-1,(row >= 3 ? 4 : 0)+shade];
++        }
++
++        void Bake()
++        {
++            var pixels = new Color32[Columns*W*AtlasRows*H];
++            for (int style=0; style<ArtDigitForms.Faces.Length; style++)
++            for (int glyph=0; glyph<Columns; glyph++)
++            for (int y=0; y<H; y++)
++            for (int x=0; x<W; x++)
++            {
++                int shade = Shade(style,glyph,x,y);
++                if (shade == 6) continue;
++                // Keep the full outline under the word. Only a one-pixel leading seam
++                // travels with each face, separating overlapping strokes such as 88.
++                bool seam = shade == 4 && Ink(style,glyph,x+1,y) != '.';
++                for (int left=x-1; seam && left>=0; --left)
++                    seam = Ink(style,glyph,left,y) == '.';
++                int first = shade >= 4 && !seam ? Outline : 0;
++                for (int r=first; r<(shade >= 4 ? Rows : Outline); r++)
++                {
++                    uint rgb = Colour(style,r,shade);
++                    pixels[((style*Rows+r+1)*H-1-y)*W*Columns + glyph*W+x] = new Color32(
++                        (byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,shade==5 ? (byte)171 : (byte)255);
++                }
++            }
++            atlas = new Texture2D(W*Columns,H*AtlasRows,TextureFormat.RGBA32,false) {
++                name = "Clockwork digits", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
++            };
++            atlas.SetPixels32(pixels);
++            atlas.Apply(false,true);
++        }
++
++        // Reserve the widest pop, not the current scale. Every digit lands on integer
++        // boundaries so held numbers never shimmer even as their neighbours animate.
++        static int Peak(BattleReport.Pop p) => p.Heavy ? 22 : 19;
++        // Overlap the 12px faces by one pixel at rest; scale the pitch with the pop.
++        static int Advance(int size) => Mathf.RoundToInt(11f*size/Step);
++        static int CellWidth(int size) => Mathf.RoundToInt(W*size/(float)Step);
++        static int Span(int length, int size) => (length-1)*Advance(size)+CellWidth(size);
++        internal static int HalfWidth(BattleReport.Pop p) => (Span(p.Label.Length,Peak(p))+1)/2 + 2;
++
++        internal void Draw(BattleReport.Pop p, int theme, int rise) => Draw(p,theme,rise,0);
++
++        internal void Draw(BattleReport.Pop p, int theme, int rise, int style)
++        {
++            float t = p.Age;
++            int rest = p.Heavy ? 19 : Step;
++            int size = Mathf.RoundToInt(t < .05f ? Mathf.Lerp(rest,Peak(p),t/.05f) :
++                Mathf.Lerp(Peak(p),rest,(t-.05f)/.078f));
++            int pitch = Advance(size), w = CellWidth(size), h = Mathf.RoundToInt(H*size/(float)Step);
++            int x = p.LabelX - Span(p.Label.Length,size)/2;
++            float fade = Mathf.Clamp01((BattleReport.FloatLife-t)/.24f);
++            float shift = 6*Mathf.Clamp01(t/.095f) + (rise-6)*Mathf.Clamp01((t-.315f)/(BattleReport.FloatLife-.315f));
++            int y = p.LabelY - Mathf.RoundToInt(shift) - h/2;
++            Paint(p.Label,style,Row(theme,p.Heavy,p.Actor < 0),x,y,w,h,pitch,fade);
++        }
++
++        static int Row(int theme, bool heavy, bool hurt) => hurt ? 6 : (heavy ? 3 : 0) + (theme >= 0 && theme < 3 ? theme : 0);
++
++        internal void Preview(Rect bounds, int style, int theme, string text, bool heavy = false, bool hurt = false)
++        {
++            if (Event.current.type != EventType.Repaint || string.IsNullOrEmpty(text)) return;
++            int size = heavy ? 19 : Step;
++            int height = Mathf.RoundToInt(H*size/(float)Step);
++            float scale = Mathf.Min(2f, Mathf.Min(bounds.width/Span(text.Length,size),bounds.height/height));
++            if (scale <= 0) return;
++            int w = Mathf.RoundToInt(CellWidth(size)*scale), h = Mathf.RoundToInt(height*scale);
++            int pitch = Mathf.RoundToInt(Advance(size)*scale);
++            int span = (text.Length-1)*pitch+w;
++            if (span > bounds.width && text.Length > 1)
++            {
++                pitch--;
++                span = (text.Length-1)*pitch+w;
++            }
++            if (w < 1 || h < 1 || pitch < 1) return;
++            int x = Mathf.RoundToInt(bounds.x+(bounds.width-span)*.5f);
++            int y = Mathf.RoundToInt(bounds.y+(bounds.height-h)*.5f);
++            Paint(text,style,Row(theme,heavy,hurt),x,y,w,h,pitch,1);
++        }
++
++        void Paint(string text, int style, int row, int x, int y, int w, int h, int pitch, float fade)
++        {
++            if (!atlas) Bake();
++            int first = style >= 0 && style < ArtDigitForms.Faces.Length ? style*Rows : 0;
++            var old = GUI.color;
++            GUI.color = new Color(1,1,1,fade);
++            for (int layer=0; layer<2; ++layer)
++            for (int i=0; i<text.Length; ++i)
++            {
++                char c = text[i];
++                int glyph = c >= '0' && c <= '9' ? c-'0' : c=='<' ? 11 : 10;
++                GUI.DrawTextureWithTexCoords(new Rect(x+pitch*i,y,w,h),atlas,
++                    new Rect(glyph/(float)Columns,(first+(layer==0 ? Outline : row))/(float)AtlasRows,1f/Columns,1f/AtlasRows));
++            }
++            GUI.color = old;
++        }
++
++        internal void Dispose()
++        {
++            if (atlas) Object.Destroy(atlas);
++            atlas = null;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Features/report/ArtDigits.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: b3c2a0aee14f4a5395a4871e33d40896
+--- a/Assets/Campaign/Runtime/Features/report/BattleReport.cs
++++ b/Assets/Campaign/Runtime/Features/report/BattleReport.cs
+@@ -10,9 +10,12 @@
+         internal const float WindowMs = 1650, FloatLife = .79f;
+         internal struct Pop
+         {
+-            public float WorldX, Age, Amount;
++            // Capture the feet at settlement: even a killing blow must retain its anchor.
++            public float WorldX, WorldY, Age, Amount;
+             public int Actor;
++            public bool Heavy;
+             public string Label;
++            public int LabelX, LabelY, HalfWidth;
+         }
+ 
+         internal readonly Pop[] Numbers = new Pop[7];
+@@ -55,15 +58,17 @@
+             Count = kept;
+         }
+ 
+-        void Float(int actor, float x, float amount)
++        void Float(int actor, float x, float y, float amount)
+         {
+             if (amount <= 0) return;
+             int index = Count;
++            bool heavy = false;
+             for (int i = Count - 1; i >= 0; --i)
+                 if (Numbers[i].Actor == actor && Numbers[i].Age < .13f)
+                 {
+                     index = i;
+                     amount += Numbers[i].Amount;
++                    heavy = Numbers[i].Heavy;
+                     break;
+                 }
+             if (index == Numbers.Length)
+@@ -72,7 +77,7 @@
+                 index = Count;
+             }
+             if (index == Count) Count++;
+-            Numbers[index] = new Pop { Actor = actor, WorldX = x, Amount = amount,
++            Numbers[index] = new Pop { Actor = actor, Heavy = heavy, WorldX = x, WorldY = y, Amount = amount,
+                 Label = (actor == -1 ? "−" : "") + (amount >= 1 ? amount.ToString("0") : "<1") };
+         }
+ 
+@@ -90,14 +95,19 @@
+             if (battle == null) return;
+             for (int i = 0; i < enemies.Length; i++)
+             {
+-                Float(i, enemies[i].X, health[i] - enemies[i].Health);
++                Float(i, enemies[i].X, enemies[i].Y, health[i] - enemies[i].Health);
+                 health[i] = enemies[i].Health;
+             }
+-            Float(-1, battle.X, hp - battle.Hp);
++            Float(-1, battle.X, battle.Y - battle.JumpHeight, hp - battle.Hp);
+             hp = battle.Hp;
+             switch (e.Type)
+             {
+                 case CombatEventType.Hit:
++                    // EnemyDied / Interrupted may report the health change before the Hit
++                    // event. Accent this pulse, not every label left from the previous skill.
++                    if (e.Detail == "Break" && e.Damage > 0)
++                        for (int i = 0; i < Count; i++)
++                            if (Numbers[i].Actor >= 0 && Numbers[i].Age == 0) Numbers[i].Heavy = true;
+                     if (battle.ElapsedMs - LastHitMs > WindowMs) Combo = 0;
+                     LastHitMs = battle.ElapsedMs;
+                     Best = Math.Max(Best, ++Combo);
+--- a/Assets/Campaign/Runtime/Features/report/ReportHud.cs
++++ b/Assets/Campaign/Runtime/Features/report/ReportHud.cs
+@@ -1,4 +1,5 @@
+ using DnfPixel.Combat;
++using DnfPixel.Progression;
+ using UnityEngine;
+ 
+ namespace DnfPixel.Adventure
+@@ -6,7 +7,7 @@
+     public sealed partial class M4Game
+     {
+         readonly BattleReport battleReport = new BattleReport();
+-        GUIStyle reportNumber, reportBadge, reportTip;
++        GUIStyle reportBadge, reportTip;
+         BattleSimulation ReportScene => game?.Practice == null ? game?.Battle : null;
+ 
+         void ObserveReport(CombatEvent e)
+@@ -42,22 +43,20 @@
+             GUI.color = old;
+         }
+ 
+-        // Reserve the top corners for streak and defence. Floating values use the strip
+-        // below chapter hints, picking the nearest free column away from high heads/labels.
++        // The two HUDs share damage feedback, but keep their own badges and panels.
+         void DrawReport()
+         {
+             var b = ReportScene;
+             if (b == null || !focused || controls.Paused || settingsOpen || Event.current.type != EventType.Repaint) return;
+             var r = battleReport;
+             r.Bind(b);
+-            if (reportNumber == null)
++            if (reportBadge == null)
+             {
+-                reportNumber = Style(28, Color.white);
+                 reportBadge = Style(23, Color.white);
+                 reportTip = Style(21, Ivory);
+-                reportNumber.alignment = reportBadge.alignment = TextAnchor.MiddleCenter;
+-                reportNumber.wordWrap = reportBadge.wordWrap = false;
+-                reportNumber.fontStyle = reportBadge.fontStyle = FontStyle.Bold;
++                reportBadge.alignment = TextAnchor.MiddleCenter;
++                reportBadge.wordWrap = false;
++                reportBadge.fontStyle = FontStyle.Bold;
+             }
+             if (game.Defeated && !game.Pending)
+             {
+@@ -78,33 +77,87 @@
+             if (r.Notice != null)
+                 ReportInk(new Rect(1100,164+offset,156,42),r.Notice,reportBadge,r.NoticeGood ? Jade : Ivory,
+                     Mathf.Clamp01((1.1f - r.NoticeAge) * 4));
+-            if (r.Count == 0) return;
+-            const float scale = 720f / BattleSimulation.Height;
+-            int used = offset == 0 ? 0 : ((r.Combo >= 2 ? 3 : 0) | (r.Notice == null ? 0 : 3 << 10));
+-            for (int i = r.Count-1; i >= 0; --i)
++            DrawDamage(b, Gold, new Color(1,.54f,.49f));
++        }
++
++        // Nominal visible crowns in atlas pixels, measured from the foot pivot. Do not
++        // count raised weapons or use the full transparent 128 / 224 px animation cell.
++        static int DamageHeight(BattleSimulation b, int actor)
++        {
++            if (actor < 0) return b.Summon == null ? 89 : 124;
++            var foe = b.Enemies[actor].Definition;
++            switch (foe.id)
+             {
+-                var pop = r.Numbers[i];
+-                float best = float.PositiveInfinity;
+-                int column = -1;
+-                for (int k = 0; k < 12; k++)
++                case "court_keeper": return 170;
++                case "mine_overseer": return 119;
++                case "mine_shield": return 63;
++                case "rift_siphon": case "court_scribe": case "court_mirror": return 97;
++                default: return foe.kind == "boss" ? 141 : 83;
++            }
++        }
++
++        const int DamageRise = 23;
++        readonly ArtDigits damageDigits = new ArtDigits();
++
++        // Reserve each label's short upward path only once. Expired hits, pause and HUD
++        // changes must not pull the remaining numbers into newly vacant positions.
++        void PlaceDamage(ref BattleReport.Pop p, int x, int y)
++        {
++            int half = ArtDigits.HalfWidth(p);
++            int best = int.MaxValue;
++            for (int row = 0; row <= 2; row++)
++            for (int step = 0; step <= 12; step++)
++            {
++                int dx = (step % 2 == 0 ? 1 : -1) * ((step+1)/2) * 16;
++                int cx = Mathf.Clamp(x+dx, half+8, 1272-half);
++                int cy = Mathf.Clamp(y-row*39, 226+DamageRise, 557);
++                int cost = Mathf.Abs(cx-x) + Mathf.Abs(cy-y);
++                if (cost >= best) continue;
++                for (int k=0; k<battleReport.Count; k++)
+                 {
+-                    if ((used & (1 << k)) != 0) continue;
+-                    float x = 90 + k * 100;
+-                    float cost = Mathf.Abs(x - pop.WorldX * scale);
+-                    if (cost >= best) continue;
+-                    foreach (var foe in b.Enemies)
+-                        if (foe.IsAlive && foe.Y * scale < 544 && foe.Definition.kind == "boss" &&
+-                            Mathf.Abs(x - foe.X * scale) < 178) { cost = float.PositiveInfinity; break; }
+-                    if ((b.Y - b.JumpHeight) * scale < 430 && Mathf.Abs(x - b.X * scale) < 108) continue;
+-                    if (cost < best) { best = cost; column = k; }
++                    var prev = battleReport.Numbers[k];
++                    if (prev.HalfWidth == 0 || Mathf.Abs(prev.LabelX-cx) >= half+prev.HalfWidth) continue;
++                    int gap = cy-prev.LabelY;
++                    // The older label is already rising. A new one above it needs extra room.
++                    if (gap < 36 && gap > -(36+DamageRise)) cost += 1000;
+                 }
+-                if (column < 0) continue;
+-                used |= 1 << column;
+-                float t = Mathf.Clamp01(pop.Age / BattleReport.FloatLife);
+-                float y = 223 + Mathf.Round(31 * (1 - t) * (1 - t));
+-                ReportInk(new Rect(42 + 100 * column,y,96,40),pop.Label,reportNumber,
+-                    pop.Actor < 0 ? new Color(1,.54f,.49f) : Gold,Mathf.Clamp01((1 - t) * 3));
++                if (cost >= best) continue;
++                best = cost;
++                p.LabelX = cx; p.LabelY = cy;
++                if (cost == 0) break;
+             }
++            p.HalfWidth = half;
++        }
++
++        // A four-point glint follows the *victim*, even for a single pulse that hits
++        // several enemies. Player hurt / guard effects belong to MonsterSkillFx.
++        void DamageGlint(int x, int y, float age, Color tint)
++        {
++            float t = Mathf.Clamp01(age / .15f);
++            int r = 3 + Mathf.RoundToInt(15*t), n = 2 + Mathf.RoundToInt(9*(1-t));
++            tint.a = 1-t*t;
++            FRect(x-r-n, y-1, n, 3, tint); FRect(x+r, y-1, n, 3, tint);
++            FRect(x-1, y-r-n, 3, n, tint); FRect(x-1, y+r, 3, n, tint);
++            if (age >= .067f) return;
++            FRect(x-7,y-1,15,3,Color.white); FRect(x-1,y-6,3,13,Color.white);
++            FRect(x-3,y-3,7,7,Color.white);
++        }
++
++        void DrawDamage(BattleSimulation b, Color hit, Color hurt)
++        {
++            if (battleReport.Count == 0) return;
++            for (int i=0; i<battleReport.Count; i++)
++            {
++                ref var p = ref battleReport.Numbers[i];
++                int h = DamageHeight(b,p.Actor), x = BellScreenX(p.WorldX);
++                if (p.HalfWidth == 0) PlaceDamage(ref p,x,BellScreenY(p.WorldY-h)-20);
++                if (p.Actor >= 0 && p.Age < .15f)
++                    DamageGlint(x,BellScreenY(p.WorldY-h*.51f),p.Age,hit);
++            }
++            int theme = UsesSwordHud ? fightTheme : 0;
++            int style = DigitStyles.Current(game.P);
++            for (int i=0; i<battleReport.Count; i++)
++                damageDigits.Draw(battleReport.Numbers[i], theme, DamageRise, style);
+         }
+     }
+ }
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Progression/DigitStyles.cs
+@@ -0,0 +1,116 @@
++using System;
++using DnfPixel.Adventure;
++
++namespace DnfPixel.Progression
++{
++    // Indices are permanent. The existing per-character feature list survives older v7
++    // clients, paired trades and profile clones. A fresh character needs no extra fields.
++    internal static class DigitStyles
++    {
++        internal const int Count = 6, FreeCount = 2, Price = 20;
++        const string Prefix = "digits.";
++        static readonly string[] Names = { "晷刻", "霜棱", "星裂", "炽锋", "珠露", "街机" };
++        static readonly string[] Owned = { null, null, "digits.own.2", "digits.own.3", "digits.own.4", "digits.own.5" };
++        static readonly string[] Active = { null, "digits.use.1", "digits.use.2", "digits.use.3", "digits.use.4", "digits.use.5" };
++
++        internal static string Name(int id) => id >= 0 && id < Count ? Names[id] : "未知外观";
++        internal static bool Owns(GameProfile p, int id) => p != null && id >= 0 && id < Count &&
++            (id < FreeCount || p.unlockedFeatures.Contains(Owned[id]));
++
++        internal static int Current(GameProfile p)
++        {
++            if (p != null)
++                for (int id = 1; id < Count; id++)
++                    if (p.unlockedFeatures.Contains(Active[id])) return id;
++            return 0;
++        }
++
++        internal static int Remaining(GameProfile p)
++        {
++            int left = 0;
++            for (int id = FreeCount; id < Count; id++) if (!Owns(p, id)) left++;
++            return left;
++        }
++
++        // Called after ProfileCodec has rejected null, empty and duplicate flags.
++        internal static void Validate(GameProfile p)
++        {
++            bool selected = false;
++            foreach (string flag in p.unlockedFeatures)
++            {
++                if (!flag.StartsWith(Prefix, StringComparison.Ordinal)) continue;
++                if (Array.IndexOf(Owned, flag) >= FreeCount) continue;
++                int id = Array.IndexOf(Active, flag);
++                if (selected || !Owns(p, id)) throw new ArgumentException("伤害数字外观记录无效");
++                selected = true;
++            }
++        }
++
++        internal static string BuyBlock(GameProfile p)
++        {
++            if (p == null) return "请先选择角色";
++            if (Remaining(p) == 0) return "伤害数字已集齐";
++            if (p.echo.Pending != null) return "请先完成回响结算";
++            if (p.gold < Price) return $"金币不足，还差 {Price - p.gold} 金币";
++            if (p.gold - Price < MarketEconomy.ReserveGold(p)) return "需保留冒险金币";
++            return null;
++        }
++
++        static string Blocked(ProgressionService service, GameProfile expected)
++        {
++            if (service.Profile != expected) return "角色或进度已变化，请重新确认";
++            if (service.ActiveAdventures != 0) return "请先回镇再调整伤害数字";
++            return expected.echo.Pending != null ? "请先完成回响结算" : null;
++        }
++
++        internal static bool Equip(ProgressionService service, GameProfile expected, int id, out string message)
++        {
++            if (service == null) { message = "请先选择角色"; return false; }
++            bool ok = service.TryCommitAtomic(p => {
++                string error = Blocked(service, expected);
++                if (error != null) return error;
++                if (!Owns(p, id)) return "尚未获得这套伤害数字";
++                int old = Current(p);
++                if (old == id) return "这套伤害数字已启用";
++                if (old != 0) p.unlockedFeatures.Remove(Active[old]);
++                if (id != 0) p.unlockedFeatures.Add(Active[id]);
++                return null;
++            }, out message);
++            if (ok && string.IsNullOrEmpty(message)) message = "已启用「" + Name(id) + "」";
++            return ok;
++        }
++
++        // Stable per character and pool size. Reopening a preview or retrying a failed
++        // write never rerolls a pack or advances the combat/drop RNG.
++        static int Draw(GameProfile p)
++        {
++            int left = Remaining(p);
++            ulong state = unchecked((ulong)(p.seed ^ p.weaponForge.salt) ^ 0x4449474954530000UL ^ (ulong)left);
++            int pick = DeterministicRng.Range(ref state, left);
++            for (int id = FreeCount; id < Count; id++)
++                if (!Owns(p, id) && pick-- == 0) return id;
++            throw new InvalidOperationException("伤害数字奖池异常");
++        }
++
++        internal static bool Buy(ProgressionService service, GameProfile expected, out int won, out string message)
++        {
++            won = -1;
++            if (service == null) { message = "请先选择角色"; return false; }
++            int draw = -1;
++            bool ok = service.TryCommitAtomic(p => {
++                string error = Blocked(service, expected) ?? BuyBlock(p);
++                if (error != null) return error;
++                draw = Draw(p);
++                p.unlockedFeatures.Add(Owned[draw]);
++                p.gold -= Price;
++                // Advancing the shop revision mirrors the receipt into the rotating backup.
++                p.market.Revision = checked(p.market.Revision + 1);
++                return null;
++            }, out message);
++            if (!ok) return false;
++            won = draw;
++            if (string.IsNullOrEmpty(message)) message = "获得伤害数字「" + Name(won) + "」";
++            return true;
++        }
++    }
++}
+--- /dev/null
++++ b/Assets/Campaign/Runtime/Progression/DigitStyles.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 611d79b64bb44bd4927a0fe6c1d3a53c
+--- a/Assets/Campaign/Runtime/Progression/ProfileCodec.cs
++++ b/Assets/Campaign/Runtime/Progression/ProfileCodec.cs
+@@ -185,6 +185,7 @@
+             if (profile.skillLoadout == null) throw new ArgumentException("Missing skill loadout");
+             profile.skillLoadout.Validate(profile.unlockedSkills.Contains);
+             Unique(profile.unlockedFeatures, "feature");
++            DigitStyles.Validate(profile);
+             Unique(profile.claimedRewards, "claimed reward");
+             Unique(profile.processedRequestIds, "request");
+             var itemIds = new HashSet<string>(StringComparer.Ordinal);
